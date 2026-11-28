@@ -1129,7 +1129,7 @@ export default function App() {
         ? `⛅ Sistemas Meteorológicos Atuantes: ${panoramaData.sistemas.join('; ')}`
         : '',
       ``,
-      `Acompanhe a cobertura oficial completa em tempo real no portal: https://tempoemriodasostras.com.br`,
+      `Acompanhe a cobertura oficial completa em tempo real: @tempoemriodasostras`,
       `#RioDasOstras #Meteorologia #Chuva #PrevisaoDoTempo #DefesaCivil #Clima #Novembro2026`
     ].filter(Boolean);
     return lines.join('\n');
@@ -9490,7 +9490,6 @@ export default function App() {
                           <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1 text-xs">
                             <div className="font-semibold text-white">Siga e Acompanhe:</div>
                             <div className="font-mono text-[#FF8244] text-sm">@tempoemriodasostras</div>
-                            <div className="text-[11px] text-slate-400">tempoemriodasostras.com.br</div>
                           </div>
                         </div>
                       )}
