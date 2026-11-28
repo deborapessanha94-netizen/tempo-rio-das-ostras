@@ -1077,9 +1077,9 @@ export default function App() {
       labelPeriodo = `${startParts[2]}/${startParts[1]}/${startParts[0]} (Dia Único)`;
     } else if (startParts[1] === endParts[1] && startParts[0] === endParts[0]) {
       const mName = monthNames[parseInt(startParts[1], 10)];
-      labelPeriodo = `${startParts[2]} a ${endParts[2]} de ${mName}/${startParts[0]} (${totalDias} dias)`;
+      labelPeriodo = `${startParts[2]} a ${endParts[2]} de ${mName}/${startParts[0]}`;
     } else {
-      labelPeriodo = `${startParts[2]}/${startParts[1]} a ${endParts[2]}/${endParts[1]}/${endParts[0]} (${totalDias} dias)`;
+      labelPeriodo = `${startParts[2]}/${startParts[1]} a ${endParts[2]}/${endParts[1]}/${endParts[0]}`;
     }
 
     const isOutubroFull = start === '2026-10-01' && end === '2026-10-31';
@@ -8985,10 +8985,7 @@ export default function App() {
                   <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-500 dark:text-[#E5E5E5]/70">
                     <span>Clique em um dia de {panoramaStart.startsWith('2026-11') ? 'Novembro' : 'Outubro'}:</span>
                     <span className="font-mono text-slate-600 dark:text-[#E5E5E5]/80">
-                      Período ativo: {panoramaStart.slice(8, 10)}/{panoramaStart.slice(5, 7)} a {panoramaEnd.slice(8, 10)}/{panoramaEnd.slice(5, 7)} ({(() => {
-                        const count = panoramaData?.totalDias ?? Math.max(1, Math.round((new Date(panoramaEnd).getTime() - new Date(panoramaStart).getTime()) / 86400000) + 1);
-                        return `${count} ${count === 1 ? 'dia' : 'dias'}`;
-                      })()})
+                      Período ativo: {panoramaStart.slice(8, 10)}/{panoramaStart.slice(5, 7)} a {panoramaEnd.slice(8, 10)}/{panoramaEnd.slice(5, 7)}
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1">
