@@ -2,7 +2,7 @@
   "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
   "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
   "data_boletim": "29/11/2026",
-  "atualizacao": "28/11/2026 17:23",
+  "atualizacao": "28/11/2026 22:17",
   "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/29-11-2026-previsao-de-riscos-geo-hidrologicos",
   "cemaden_rj_tempo_real": {
     "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -31,16 +31,15 @@
       "hidrologico": {
         "total_municipios": 92,
         "contagens": {
-          "MODERADO": 76,
-          "ALTO": 15,
+          "ALTO": 40,
+          "MODERADO": 51,
           "SEM DADOS": 1
         }
       },
       "geologico": {
         "total_municipios": 92,
         "contagens": {
-          "MODERADO": 68,
-          "BAIXO": 21,
+          "MODERADO": 89,
           "ALTO": 2,
           "SEM DADOS": 1
         }
