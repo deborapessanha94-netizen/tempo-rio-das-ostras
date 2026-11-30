@@ -172,23 +172,34 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
     minVal = 0;
     maxVal = Math.max(2, Math.ceil(maxVal * 1.25 * 10) / 10);
   } else if (metric === 'temp') {
-    minVal = Math.floor(minVal - 3);
+    minVal = Math.floor(minVal - 6);
     maxVal = Math.ceil(maxVal + 4);
   } else if (metric === 'wind') {
     minVal = 0;
-    maxVal = Math.max(15, Math.ceil(maxVal * 1.18));
+    maxVal = Math.max(15, Math.ceil(maxVal * 1.22));
+  } else if (metric === 'pressure') {
+    minVal = Math.floor(minVal - 2);
+    maxVal = Math.ceil(maxVal + 2);
+  } else if (metric === 'humidity') {
+    minVal = Math.max(0, Math.floor((minVal - 5) / 5) * 5);
+    maxVal = Math.min(100, Math.ceil((maxVal + 6) / 5) * 5);
+    if (minVal === maxVal) {
+      minVal = Math.max(0, minVal - 5);
+      maxVal = Math.min(100, maxVal + 5);
+    }
   } else if (minVal === maxVal) {
     minVal -= 1;
     maxVal += 1;
   }
 
+  const leftGutter = 58;
   const chartHeight =
-    metric === 'wind' ? 236 : metric === 'temp' ? 232 : metric === 'rain' ? 220 : 210;
-  const colWidth = isSingleDay ? 42 : 54;
-  const chartWidth = Math.max(points.length * colWidth, 480);
+    metric === 'wind' ? 258 : metric === 'temp' ? 252 : metric === 'rain' ? 226 : 216;
+  const colWidth = isSingleDay ? 46 : 56;
+  const chartWidth = leftGutter + Math.max(points.length * colWidth, 480);
   const paddingBottom =
-    metric === 'wind' ? 66 : metric === 'temp' ? 58 : metric === 'rain' ? 48 : 42;
-  const paddingTop = metric === 'temp' || metric === 'wind' ? 38 : 30;
+    metric === 'wind' ? 54 : metric === 'temp' ? 48 : metric === 'rain' ? 48 : 42;
+  const paddingTop = metric === 'temp' || metric === 'wind' ? 44 : 34;
   const innerHeight = chartHeight - paddingTop - paddingBottom;
 
   const getY = (val: number) => {
@@ -197,7 +208,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
   };
 
   const svgPoints = points.map((p, i) => {
-    const x = i * colWidth + colWidth / 2;
+    const x = leftGutter + i * colWidth + colWidth / 2;
     const primaryVal = getMetricValue(p);
     const secVal = getSecondaryValue(p);
     return {
@@ -391,9 +402,19 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
               </linearGradient>
             </defs>
 
+            {/* Coluna dedicada do Eixo Y (sem colisão com pontos/barras) */}
+            <line
+              x1={leftGutter}
+              y1={paddingTop}
+              x2={leftGutter}
+              y2={chartHeight - paddingBottom}
+              stroke="currentColor"
+              strokeOpacity="0.12"
+            />
+
             {/* Linha do Topo (Máximo) */}
             <line
-              x1="0"
+              x1={leftGutter}
               y1={paddingTop}
               x2={chartWidth}
               y2={paddingTop}
@@ -402,16 +423,17 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
               strokeDasharray="4 4"
             />
             <text
-              x="6"
-              y={paddingTop - 5}
-              className="text-[10px] font-mono font-bold fill-slate-500 dark:fill-[#E5E5E5]/70"
+              x={leftGutter - 6}
+              y={paddingTop + 3}
+              textAnchor="end"
+              className="text-[9.5px] font-mono font-bold fill-slate-500 dark:fill-[#E5E5E5]/70"
             >
-              Máx: {maxVal.toFixed(metric === 'rain' ? 1 : 0)}{getMetricUnit()}
+              {maxVal.toFixed(metric === 'rain' ? 1 : 0)}{getMetricUnit()}
             </text>
 
             {/* Linha Central de Referência */}
             <line
-              x1="0"
+              x1={leftGutter}
               y1={paddingTop + innerHeight / 2}
               x2={chartWidth}
               y2={paddingTop + innerHeight / 2}
@@ -420,16 +442,17 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
               strokeDasharray="3 3"
             />
             <text
-              x="6"
-              y={paddingTop + innerHeight / 2 - 4}
-              className="text-[9px] font-mono fill-slate-400 dark:fill-[#E5E5E5]/40"
+              x={leftGutter - 6}
+              y={paddingTop + innerHeight / 2 + 3}
+              textAnchor="end"
+              className="text-[9px] font-mono fill-slate-400 dark:fill-[#E5E5E5]/45"
             >
               {((maxVal + minVal) / 2).toFixed(metric === 'rain' ? 1 : 0)}{getMetricUnit()}
             </text>
 
             {/* Linha da Base (Mínimo) */}
             <line
-              x1="0"
+              x1={leftGutter}
               y1={chartHeight - paddingBottom}
               x2={chartWidth}
               y2={chartHeight - paddingBottom}
@@ -437,11 +460,12 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
               strokeOpacity="0.15"
             />
             <text
-              x="6"
-              y={chartHeight - paddingBottom - 4}
-              className="text-[10px] font-mono font-bold fill-slate-500 dark:fill-[#E5E5E5]/70"
+              x={leftGutter - 6}
+              y={chartHeight - paddingBottom + 3}
+              textAnchor="end"
+              className="text-[9.5px] font-mono font-bold fill-slate-500 dark:fill-[#E5E5E5]/70"
             >
-              Mín: {minVal.toFixed(metric === 'rain' ? 1 : 0)}{getMetricUnit()}
+              {minVal.toFixed(metric === 'rain' ? 1 : 0)}{getMetricUnit()}
             </text>
 
             {/* Barras de Chuva ou Linhas */}
@@ -556,9 +580,9 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
                   {/* Linha vertical divisora de dia */}
                   {showDayHeader && i > 0 && (
                     <line
-                      x1={i * colWidth}
+                      x1={leftGutter + i * colWidth}
                       y1={paddingTop - 10}
-                      x2={i * colWidth}
+                      x2={leftGutter + i * colWidth}
                       y2={chartHeight - 10}
                       stroke="currentColor"
                       strokeOpacity="0.18"
@@ -566,11 +590,140 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
                     />
                   )}
 
-                  {/* Tag destacada apenas no ponto único de MÍN / MÁX (Temperatura) */}
-                  {isMaxTemp && (
+                  {/* Valores numéricos diretamente nas curvas sem sobreposição */}
+                  {showValues && (() => {
+                    if (metric === 'rain') {
+                      if (pt.val <= 0) return null;
+                      return (
+                        <text
+                          x={pt.x}
+                          y={Math.min(pt.y - 6, chartHeight - paddingBottom - 10)}
+                          textAnchor="middle"
+                          fill="#2563EB"
+                          className="text-[10px] font-mono font-bold select-none dark:text-[#60A5FA]"
+                        >
+                          {pt.val.toFixed(1)}
+                          <tspan className="text-[7.5px] opacity-75 font-normal">mm</tspan>
+                        </text>
+                      );
+                    }
+
+                    if (metric === 'wind') {
+                      const baseLine = chartHeight - paddingBottom;
+                      const secY = pt.secY ?? pt.y;
+                      const gapPx = pt.y - secY;
+                      let gustY = secY - 8;
+                      let windY = pt.y - 7;
+                      if (gapPx < 26) {
+                        if (pt.y + 16 <= baseLine) {
+                          gustY = secY - 8;
+                          windY = pt.y + 14;
+                        } else {
+                          windY = pt.y - 7;
+                          gustY = Math.min(secY - 8, pt.y - 19);
+                        }
+                      }
+                      return (
+                        <>
+                          {pt.secVal !== null && (
+                            <text
+                              x={pt.x}
+                              y={gustY}
+                              textAnchor="middle"
+                              fill="#F59E0B"
+                              className={`${isMaxGust ? 'text-[10.5px]' : 'text-[9.5px]'} font-mono font-bold select-none`}
+                            >
+                              {Math.round(pt.secVal)}
+                            </text>
+                          )}
+                          <text
+                            x={pt.x}
+                            y={windY}
+                            textAnchor="middle"
+                            fill="#10B981"
+                            className="text-[9.5px] font-mono font-bold select-none"
+                          >
+                            {Math.round(pt.val)}
+                          </text>
+                        </>
+                      );
+                    }
+
+                    if (metric === 'temp') {
+                      const baseLine = chartHeight - paddingBottom;
+                      const hasSec = pt.secY !== null && pt.secVal !== null;
+                      const secHigher = hasSec ? (pt.secY as number) <= pt.y : true;
+                      const tempY = hasSec && secHigher ? Math.min(baseLine - 13, pt.y + 14) : pt.y - 8;
+                      const feelsY = hasSec ? (secHigher ? (pt.secY as number) - 8 : Math.min(baseLine - 4, (pt.secY as number) + 14)) : 0;
+                      const badgeY = hasSec && secHigher ? Math.min(baseLine - 3, tempY + 11) : tempY - 11;
+                      return (
+                        <>
+                          {hasSec && (
+                            <text
+                              x={pt.x}
+                              y={feelsY}
+                              textAnchor="middle"
+                              fill="#F43F5E"
+                              className="text-[9.5px] font-mono font-bold select-none"
+                            >
+                              {Math.round(pt.secVal as number)}°
+                            </text>
+                          )}
+                          <text
+                            x={pt.x}
+                            y={tempY}
+                            textAnchor="middle"
+                            fill="currentColor"
+                            className="text-[10px] font-mono font-bold select-none text-slate-700 dark:text-slate-100"
+                          >
+                            {Math.round(pt.val)}°
+                          </text>
+                          {isMaxTemp && (
+                            <text
+                              x={pt.x}
+                              y={badgeY}
+                              textAnchor="middle"
+                              fill="#FF8244"
+                              className="text-[8px] font-mono font-black tracking-wide select-none"
+                            >
+                              MÁX
+                            </text>
+                          )}
+                          {isMinTemp && !isMaxTemp && (
+                            <text
+                              x={pt.x}
+                              y={badgeY}
+                              textAnchor="middle"
+                              fill="#38BDF8"
+                              className="text-[8px] font-mono font-black tracking-wide select-none"
+                            >
+                              MÍN
+                            </text>
+                          )}
+                        </>
+                      );
+                    }
+
+                    return (
+                      <text
+                        x={pt.x}
+                        y={pt.y - 8}
+                        textAnchor="middle"
+                        fill="currentColor"
+                        className="text-[9.5px] font-mono font-bold select-none text-slate-700 dark:text-slate-200"
+                      >
+                        {Math.round(pt.val)}
+                        {metric === 'humidity' && (
+                          <tspan className="text-[7.5px] opacity-75 font-normal">%</tspan>
+                        )}
+                      </text>
+                    );
+                  })()}
+
+                  {!showValues && isMaxTemp && (
                     <text
                       x={pt.x}
-                      y={showValues ? pt.y - 20 : pt.y - 10}
+                      y={pt.y - 10}
                       textAnchor="middle"
                       fill="#FF8244"
                       className="text-[8px] font-mono font-black tracking-wide select-none"
@@ -578,10 +731,10 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
                       MÁX
                     </text>
                   )}
-                  {isMinTemp && !isMaxTemp && (
+                  {!showValues && isMinTemp && !isMaxTemp && (
                     <text
                       x={pt.x}
-                      y={showValues ? pt.y - 20 : pt.y - 10}
+                      y={pt.y - 10}
                       textAnchor="middle"
                       fill="#38BDF8"
                       className="text-[8px] font-mono font-black tracking-wide select-none"
@@ -590,100 +743,28 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
                     </text>
                   )}
 
-                  {/* Valores numéricos principais */}
-                  {showValues && (
-                    <>
-                      {metric === 'rain' ? (
-                        pt.val > 0 ? (
-                          <text
-                            x={pt.x}
-                            y={Math.min(pt.y - 7, chartHeight - paddingBottom - 10)}
-                            textAnchor="middle"
-                            fill="#2563EB"
-                            className="text-[10px] font-mono font-bold select-none dark:text-[#60A5FA]"
-                          >
-                            {pt.val.toFixed(1)}
-                            <tspan className="text-[8px] opacity-75 font-normal">
-                              {getMetricUnit()}
-                            </tspan>
-                          </text>
-                        ) : null
-                      ) : metric === 'wind' ? (
-                        /* No Vento: Rajadas em âmbar ficam acima da curva superior (zero colisão com vento médio) */
-                        pt.secY !== null && pt.secVal !== null ? (
-                          <text
-                            x={pt.x}
-                            y={pt.secY - 8}
-                            textAnchor="middle"
-                            fill="#F59E0B"
-                            className={`${isMaxGust ? 'text-[10.5px]' : 'text-[9.5px]'} font-mono font-bold select-none`}
-                          >
-                            {Math.round(pt.secVal)}
-                          </text>
-                        ) : null
-                      ) : (
-                        <text
-                          x={pt.x}
-                          y={pt.y - 8}
-                          textAnchor="middle"
-                          fill="currentColor"
-                          className={`${isSingleDay && metric === 'pressure' ? 'text-[8.5px]' : 'text-[10px]'} font-mono font-bold select-none text-slate-700 dark:text-slate-200`}
-                        >
-                          {Math.round(pt.val)}
-                          <tspan className="text-[8px] opacity-75 font-normal">
-                            {metric === 'temp' ? '°' : getMetricUnit()}
-                          </tspan>
-                        </text>
-                      )}
-                    </>
-                  )}
-
                   {/* Hora */}
                   <text
                     x={pt.x}
                     y={chartHeight - paddingBottom + 16}
                     textAnchor="middle"
                     fill="currentColor"
-                    className={`${isSingleDay ? 'text-[9.5px]' : 'text-[10.5px]'} font-mono font-medium text-slate-500 dark:text-[#E5E5E5]/70 select-none`}
+                    className={`${isSingleDay ? 'text-[9.5px]' : 'text-[10px]'} font-mono font-medium text-slate-500 dark:text-[#E5E5E5]/70 select-none`}
                   >
                     {pt.p.hour.slice(0, 5)}
                   </text>
 
-                  {/* Sub-linha alinhada abaixo das horas para Sensação Térmica (Temperatura) */}
-                  {metric === 'temp' && showValues && pt.secVal !== null && (
+                  {/* Direção cardeal do vento abaixo das horas */}
+                  {metric === 'wind' && (
                     <text
                       x={pt.x}
                       y={chartHeight - paddingBottom + 29}
                       textAnchor="middle"
-                      fill="#F43F5E"
-                      className="text-[9px] font-mono font-semibold opacity-95 select-none"
+                      fill="currentColor"
+                      className="text-[8.5px] font-mono font-medium text-slate-400 dark:text-[#E5E5E5]/60 select-none"
                     >
-                      {Math.round(pt.secVal)}°
+                      {pt.p.windDir}
                     </text>
-                  )}
-
-                  {/* Sub-linha alinhada abaixo das horas para Vento Médio + Direção (Vento) */}
-                  {metric === 'wind' && showValues && (
-                    <>
-                      <text
-                        x={pt.x}
-                        y={chartHeight - paddingBottom + 29}
-                        textAnchor="middle"
-                        fill="#10B981"
-                        className="text-[9.5px] font-mono font-bold select-none"
-                      >
-                        {Math.round(pt.val)}
-                      </text>
-                      <text
-                        x={pt.x}
-                        y={chartHeight - paddingBottom + 41}
-                        textAnchor="middle"
-                        fill="currentColor"
-                        className="text-[8px] font-mono text-slate-400 dark:text-[#E5E5E5]/55 select-none"
-                      >
-                        {pt.p.windDir}
-                      </text>
-                    </>
                   )}
 
                   {/* Probabilidade de Chuva (%) */}
@@ -707,16 +788,10 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
                         chartHeight -
                         paddingBottom +
                         (metric === 'wind'
-                          ? showValues
-                            ? 55
-                            : 32
-                          : metric === 'temp'
-                            ? showValues
-                              ? 44
-                              : 31
-                            : metric === 'rain'
-                              ? 41
-                              : 30)
+                          ? 43
+                          : metric === 'rain'
+                            ? 41
+                            : 32)
                       }
                       textAnchor="middle"
                       fill="currentColor"
@@ -737,11 +812,11 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
         <div className="flex flex-wrap items-center justify-center gap-4 mt-1 pt-2 border-t border-[#E5E5E5]/60 dark:border-[#233354]/60 text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/70">
           <span className="flex items-center gap-1.5">
             <span className="w-3.5 h-0.5 bg-[#FF8244] inline-block rounded-full" />
-            Temperatura (°C · topo do ponto)
+            <span className="text-[#FF8244] font-bold">Temperatura</span> (°C · linha laranja)
           </span>
           <span className="flex items-center gap-1.5">
             <span className="w-3.5 border-t-2 border-dashed border-rose-500 inline-block" />
-            <span className="text-rose-500 font-bold">Sensação Térmica</span> (°C · linha rosa abaixo das horas)
+            <span className="text-rose-500 font-bold">Sensação Térmica</span> (°C · linha rosa)
           </span>
           <span className="flex items-center gap-2">
             <span className="text-sky-400 font-bold">● MÍN</span>
@@ -754,14 +829,14 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({
         <div className="flex flex-wrap items-center justify-center gap-4 mt-1 pt-2 border-t border-[#E5E5E5]/60 dark:border-[#233354]/60 text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/70">
           <span className="flex items-center gap-1.5">
             <span className="w-3.5 border-t-2 border-dashed border-amber-500 inline-block" />
-            <span className="text-amber-500 font-bold">Rajadas</span> (km/h · linha superior)
+            <span className="text-amber-500 font-bold">Rajadas</span> (km/h · linha âmbar)
           </span>
           <span className="flex items-center gap-1.5">
             <span className="w-3.5 h-0.5 bg-emerald-500 inline-block rounded-full" />
-            <span className="text-emerald-500 font-bold">Vento médio</span> (km/h · abaixo das horas)
+            <span className="text-emerald-500 font-bold">Vento médio</span> (km/h · linha verde)
           </span>
           <span className="flex items-center gap-1.5 text-slate-400 dark:text-[#E5E5E5]/55">
-            Direção cardeal por hora abaixo do vento
+            Direção cardeal abaixo das horas
           </span>
         </div>
       )}

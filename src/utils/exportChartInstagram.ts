@@ -270,7 +270,7 @@ function pickCleanHourTickIndices(
 }
 
 export async function exportChartToInstagramPng(opts: ExportChartOptions): Promise<string> {
-  const { points, metric, periodLabel, format, darkTheme, siteBase = '.' } = opts;
+  const { points, metric, periodLabel, format, darkTheme, showValues = true, siteBase = '.' } = opts;
   if (!points || points.length === 0) {
     throw new Error('Sem dados horários para exportar.');
   }
@@ -392,6 +392,7 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
   // Pré-cálculo dos extremos para destacar na curva
   let minTIdx = 0;
   let maxTIdx = 0;
+  let maxFIdx = 0;
   let maxWIdx = 0;
   let maxGIdx = 0;
   let totalRain = 0;
@@ -410,6 +411,9 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
   points.forEach((p, idx) => {
     if (p.temp < points[minTIdx].temp) minTIdx = idx;
     if (p.temp > points[maxTIdx].temp) maxTIdx = idx;
+    const fCur = p.apparentTemp ?? p.temp;
+    const fMax = points[maxFIdx].apparentTemp ?? points[maxFIdx].temp;
+    if (fCur > fMax) maxFIdx = idx;
     if (p.windKmh > points[maxWIdx].windKmh) maxWIdx = idx;
     const gCur = p.windGustKmh ?? p.windKmh;
     const gMax = points[maxGIdx].windGustKmh ?? points[maxGIdx].windKmh;
@@ -503,8 +507,8 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
   const dataRightX = plotFrameX + plotFrameW - plotSideMargin;
   const dataW = Math.max(100, dataRightX - dataLeftX);
 
-  const dataTopY = plotFrameY + dayHeaderH + 104;
-  const dataBotY = plotFrameY + plotFrameH - 56;
+  const dataTopY = plotFrameY + dayHeaderH + 112;
+  const dataBotY = plotFrameY + plotFrameH - 82;
   const dataH = Math.max(150, dataBotY - dataTopY);
 
   const getPxX = (i: number) =>
@@ -685,12 +689,22 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
 
   const overlapsCurve = (rect: Rect): boolean => {
     if (metric === 'rain') return false;
+    const hitPoint = (px: number, py: number) =>
+      px >= rect.x - 12 && px <= rect.x + rect.w + 12 && py >= rect.y - 10 && py <= rect.y + rect.h + 10;
     for (let i = 0; i < plotPts.length; i++) {
       const pt = plotPts[i];
-      if (pt.x >= rect.x - 14 && pt.x <= rect.x + rect.w + 14) {
-        if (pt.y >= rect.y - 10 && pt.y <= rect.y + rect.h + 10) return true;
-        if (pt.secY !== null && pt.secY >= rect.y - 10 && pt.secY <= rect.y + rect.h + 10) {
-          return true;
+      if (hitPoint(pt.x, pt.y)) return true;
+      if (pt.secY !== null && hitPoint(pt.x, pt.secY)) return true;
+      if (i + 1 < plotPts.length) {
+        const nx = plotPts[i + 1];
+        for (const t of [0.25, 0.5, 0.75]) {
+          const sx = pt.x + (nx.x - pt.x) * t;
+          const sy = pt.y + (nx.y - pt.y) * t;
+          if (hitPoint(sx, sy)) return true;
+          if (pt.secY !== null && nx.secY !== null) {
+            const ssy = pt.secY + (nx.secY - pt.secY) * t;
+            if (hitPoint(sx, ssy)) return true;
+          }
         }
       }
     }
@@ -730,8 +744,8 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
     const baseClampedX = Math.max(minLeft, Math.min(maxLeft, cx - pw / 2));
 
     // topY offsets relativos ao ponto âncora (ph = 68 -> acima = -(ph + 26) = -94, abaixo = +26)
-    const topYOffsets = preferBelow ? [26, -94, 62, -128] : [-94, 26, -128, 62];
-    const xNudges = [0, -56, 56];
+    const topYOffsets = preferBelow ? [26, 66, -96, -134] : [-96, -134, 26, 66];
+    const xNudges = [0, -72, 72, -148, 148];
 
     const placeAt = (cand: Rect) => {
       placedBoxes.push(cand);
@@ -894,6 +908,7 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
     if (metric === 'temp') {
       keyIndices.add(minTIdx);
       keyIndices.add(maxTIdx);
+      keyIndices.add(maxFIdx);
     } else if (metric === 'wind') {
       keyIndices.add(maxWIdx);
       keyIndices.add(maxGIdx);
@@ -906,12 +921,14 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
       if (!tickSet.has(i) && !keyIndices.has(i)) return;
       const isKey = keyIndices.has(i);
 
-      if (pt.secY !== null && (tickSet.has(i) || (metric === 'wind' && i === maxGIdx))) {
+      const isSecHighlight =
+        (metric === 'wind' && i === maxGIdx) || (metric === 'temp' && i === maxFIdx);
+      if (pt.secY !== null && (tickSet.has(i) || isSecHighlight)) {
         ctx.beginPath();
-        ctx.arc(pt.x, pt.secY, i === maxGIdx && metric === 'wind' ? 13 : 8, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.secY, isSecHighlight ? 13 : 8, 0, Math.PI * 2);
         ctx.fillStyle = meta.secColor;
         ctx.fill();
-        if (i === maxGIdx && metric === 'wind') {
+        if (isSecHighlight) {
           ctx.lineWidth = 4;
           ctx.strokeStyle = '#FFFFFF';
           ctx.stroke();
@@ -941,12 +958,25 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
     });
 
     if (metric === 'temp') {
+      const feelsPeakPt = plotPts[maxFIdx];
+      if (feelsPeakPt.secY !== null && feelsPeakPt.secVal !== null) {
+        drawCalloutPill(
+          feelsPeakPt.x,
+          feelsPeakPt.secY,
+          `SENSAÇÃO ${Math.round(feelsPeakPt.secVal)}°`,
+          '#F43F5E',
+          false
+        );
+      }
+      const maxTPt = plotPts[maxTIdx];
+      const tightAbove =
+        maxTPt.secY !== null && maxTPt.y - maxTPt.secY < 320;
       drawCalloutPill(
-        plotPts[maxTIdx].x,
-        plotPts[maxTIdx].y,
-        `MÁX ${plotPts[maxTIdx].val.toFixed(1)}°`,
+        maxTPt.x,
+        maxTPt.y,
+        `MÁX ${maxTPt.val.toFixed(1)}°`,
         '#FF8244',
-        false
+        tightAbove
       );
       drawCalloutPill(
         plotPts[minTIdx].x,
@@ -989,56 +1019,96 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
       );
     }
 
-    const tooCloseToKey = (px: number) => {
-      if (showDailyAxisMode) return false;
-      for (const k of keyIndices) {
-        if (Math.abs(px - plotPts[k].x) < 205) return true;
+    const drawValueChip = (
+      cx: number,
+      anchorY: number,
+      labelVal: string,
+      col: string,
+      preferBelow: boolean
+    ): boolean => {
+      ctx.font = '700 34px "JetBrains Mono", monospace';
+      const tw = ctx.measureText(labelVal).width;
+      const pw = tw + 26;
+      const ph = 46;
+      const minX = plotFrameX + 12;
+      const maxX = plotFrameX + plotFrameW - 12 - pw;
+      const baseLeft = Math.max(minX, Math.min(maxX, cx - pw / 2));
+
+      const yOffsets = preferBelow ? [22, 52, -66, -96] : [-66, -96, 22, 52];
+      const xNudges = [0, -22, 22];
+
+      for (const checkCurve of [true, false]) {
+        for (const yOff of yOffsets) {
+          for (const dx of xNudges) {
+            const candX = Math.max(minX, Math.min(maxX, baseLeft + dx));
+            const cand: Rect = { x: candX, y: anchorY + yOff, w: pw, h: ph };
+            // Nunca cobre o próprio ponto (bola) onde o valor está ancorado
+            const hitsOwnDot =
+              Math.abs(cand.x + pw / 2 - cx) < pw / 2 + 12 &&
+              Math.abs(cand.y + ph / 2 - anchorY) < 32;
+            if (hitsOwnDot) continue;
+            if (canPlace(cand, checkCurve, 12, 8)) {
+              placedBoxes.push(cand);
+              roundRectPath(ctx, cand.x, cand.y, cand.w, cand.h, 12);
+              ctx.fillStyle = darkTheme ? 'rgba(7, 14, 28, 0.92)' : 'rgba(255, 255, 255, 0.94)';
+              ctx.fill();
+              ctx.lineWidth = 1.5;
+              ctx.strokeStyle = darkTheme ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.10)';
+              ctx.stroke();
+
+              ctx.fillStyle = col;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(labelVal, cand.x + cand.w / 2, cand.y + cand.h / 2 + 1);
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'alphabetic';
+              return true;
+            }
+          }
+        }
       }
       return false;
     };
 
-    tickIndices.forEach((i) => {
-      const pt = plotPts[i];
-      if (keyIndices.has(i) || tooCloseToKey(pt.x)) return;
+    if (showValues) {
+      const sameDayOrNear = (aIdx: number, bIdx: number) =>
+        showDailyAxisMode
+          ? plotPts[aIdx].p.dayLabel === plotPts[bIdx].p.dayLabel
+          : aIdx === bIdx;
 
-      const labelVal =
-        metric === 'wind' && pt.secVal !== null
-          ? `${Math.round(pt.secVal)}`
-          : metric === 'temp'
-            ? `${Math.round(pt.val)}°`
-            : metric === 'humidity'
-              ? `${Math.round(pt.val)}%`
-              : `${Math.round(pt.val)}`;
-      const anchorY = metric === 'wind' && pt.secY !== null ? pt.secY : pt.y;
-      const col = metric === 'wind' ? '#F59E0B' : textMain;
-
-      ctx.font = '700 38px "JetBrains Mono", monospace';
-      const tw = ctx.measureText(labelVal).width;
-      const pw = tw + 30;
-      const ph = 52;
-      const clampedX = Math.max(
-        plotFrameX + 14,
-        Math.min(plotFrameX + plotFrameW - 14 - pw, pt.x - pw / 2)
-      );
-
-      for (const yOff of [-74, 24, -106, 56]) {
-        const cand: Rect = { x: clampedX, y: anchorY + yOff, w: pw, h: ph };
-        if (canPlace(cand, true, 36, 20)) {
-          placedBoxes.push(cand);
-          roundRectPath(ctx, cand.x, cand.y, cand.w, cand.h, 13);
-          ctx.fillStyle = darkTheme ? 'rgba(7, 14, 28, 0.86)' : 'rgba(248, 250, 252, 0.92)';
-          ctx.fill();
-
-          ctx.fillStyle = col;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(labelVal, cand.x + cand.w / 2, cand.y + cand.h / 2 + 1);
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'alphabetic';
-          break;
+      tickIndices.forEach((i) => {
+        const pt = plotPts[i];
+        if (metric === 'wind') {
+          if (pt.secY !== null && pt.secVal !== null && !sameDayOrNear(i, maxGIdx)) {
+            drawValueChip(pt.x, pt.secY, `${Math.round(pt.secVal)}`, '#F59E0B', false);
+          }
+          if (!sameDayOrNear(i, maxWIdx)) {
+            const gapPx = pt.y - (pt.secY ?? pt.y);
+            const preferBelowWind = gapPx < 120;
+            drawValueChip(pt.x, pt.y, `${Math.round(pt.val)}`, '#10B981', preferBelowWind);
+          }
+        } else if (metric === 'temp') {
+          const secHigher = pt.secY !== null ? pt.secY <= pt.y : true;
+          if (pt.secY !== null && pt.secVal !== null && !sameDayOrNear(i, maxFIdx)) {
+            drawValueChip(pt.x, pt.secY, `${Math.round(pt.secVal)}°`, '#F43F5E', !secHigher);
+          }
+          if (!sameDayOrNear(i, maxTIdx) && i !== minTIdx) {
+            drawValueChip(
+              pt.x,
+              pt.y,
+              `${Math.round(pt.val)}°`,
+              darkTheme ? '#FDBA74' : '#EA580C',
+              secHigher
+            );
+          }
+        } else {
+          if (i === maxGenIdx || i === minGenIdx) return;
+          const labelVal =
+            metric === 'humidity' ? `${Math.round(pt.val)}%` : `${Math.round(pt.val)}`;
+          drawValueChip(pt.x, pt.y, labelVal, textMain, false);
         }
-      }
-    });
+      });
+    }
   }
 
   // Eixo X limpo e espaçado
@@ -1060,7 +1130,7 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
 
   ctx.textAlign = 'center';
   if (showDailyAxisMode) {
-    const daySlotW = Math.max(110, plotFrameW / Math.max(1, daySegments.length) - 28);
+    const daySlotW = Math.max(92, plotFrameW / Math.max(1, daySegments.length) - 36);
     const drawFittedDayText = (txt: string, x: number, y: number, basePx: number) => {
       let px = basePx;
       ctx.font = `700 ${px}px "JetBrains Mono", monospace`;
@@ -1097,7 +1167,7 @@ export async function exportChartToInstagramPng(opts: ExportChartOptions): Promi
 
       ctx.fillStyle = textMain;
       if (metric === 'temp') {
-        drawFittedDayText(`${Math.round(dayMin)}° / ${Math.round(dayMax)}°`, cx, axisHourY, 36);
+        drawFittedDayText(`${Math.round(dayMin)}–${Math.round(dayMax)}°`, cx, axisHourY, 34);
         ctx.fillStyle = '#F43F5E';
         drawFittedDayText(`${Math.round(daySecMax)}°`, cx, axisSubY, 33);
       } else if (metric === 'wind') {
