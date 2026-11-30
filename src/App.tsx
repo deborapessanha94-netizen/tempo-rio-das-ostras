@@ -4753,7 +4753,7 @@ export default function App() {
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                   <div className="p-4 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
                     <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/65">Cota Atual</div>
                     <div className="font-mono text-2xl font-semibold text-[#14213D] dark:text-white mt-1 tabular-nums">
@@ -4770,6 +4770,15 @@ export default function App() {
                     <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/65">Ocupação Calha</div>
                     <div className="font-mono text-2xl font-semibold text-[#FF8244] mt-1 tabular-nums">
                       {rj ? `${rj.alerta_maximo_pct.toFixed(1)}%` : '--'}
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-[#E5E5E5]/65">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                      Cota Normal
+                    </div>
+                    <div className="font-mono text-xl font-semibold text-[#14213D] dark:text-white mt-1.5 tabular-nums">
+                      {rj?.cota_normal || '1.50 m'}
                     </div>
                   </div>
                   <div className="p-4 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
@@ -4894,6 +4903,7 @@ export default function App() {
 
                 <RiverChart
                   readings={displayedRiverReadings}
+                  cotaNormalNum={parseFloat(rj?.cota_normal || '1.50') || 1.5}
                   cotaAtencaoNum={parseFloat(rj?.cota_atencao || '1.99') || 1.99}
                   cotaAlertaNum={parseFloat(rj?.cota_alerta || '2.27') || 2.27}
                   cotaTransbordoNum={parseFloat(rj?.cota_transbordo || '2.84') || 2.84}

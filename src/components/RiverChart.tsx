@@ -3,6 +3,7 @@ import { RiverHistoryPoint } from '../services/siteData';
 
 interface RiverChartProps {
   readings: RiverHistoryPoint[];
+  cotaNormalNum?: number;
   cotaAtencaoNum: number;
   cotaAlertaNum: number;
   cotaTransbordoNum: number;
@@ -10,6 +11,7 @@ interface RiverChartProps {
 
 export const RiverChart: React.FC<RiverChartProps> = ({
   readings,
+  cotaNormalNum = 1.5,
   cotaAtencaoNum,
   cotaAlertaNum,
   cotaTransbordoNum,
@@ -22,9 +24,10 @@ export const RiverChart: React.FC<RiverChartProps> = ({
     );
   }
 
-  const chartHeight = 220;
-  const colWidth = Math.max(38, Math.min(60, 900 / Math.max(1, readings.length)));
-  const chartWidth = Math.max(readings.length * colWidth, 700);
+  const chartHeight = 228;
+  const rightGutter = 104;
+  const colWidth = Math.max(42, Math.min(62, 860 / Math.max(1, readings.length)));
+  const chartWidth = Math.max(readings.length * colWidth + rightGutter, 740);
   const paddingTop = 30;
   const paddingBottom = 42;
   const innerHeight = chartHeight - paddingTop - paddingBottom;
@@ -55,6 +58,7 @@ export const RiverChart: React.FC<RiverChartProps> = ({
         } Z`
       : '';
 
+  const yNormal = getY(cotaNormalNum);
   const yAtencao = getY(cotaAtencaoNum);
   const yAlerta = getY(cotaAlertaNum);
   const yTransbordo = getY(cotaTransbordoNum);
@@ -63,6 +67,10 @@ export const RiverChart: React.FC<RiverChartProps> = ({
     <div className="space-y-3">
       {/* Legenda das Cotas */}
       <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
+        <div className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span className="text-slate-600 dark:text-[#E5E5E5]/80">Normal ({cotaNormalNum.toFixed(2)}m)</span>
+        </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
           <span className="text-slate-600 dark:text-[#E5E5E5]/80">Atenção ({cotaAtencaoNum.toFixed(2)}m)</span>
@@ -135,6 +143,30 @@ export const RiverChart: React.FC<RiverChartProps> = ({
                   className="text-[9.5px] font-mono font-bold select-none"
                 >
                   Alerta: {cotaAlertaNum.toFixed(2)}m
+                </text>
+              </g>
+            )}
+
+            {/* Linha Cota Normal */}
+            {yNormal >= paddingTop && yNormal <= chartHeight - paddingBottom && (
+              <g>
+                <line
+                  x1="0"
+                  y1={yNormal}
+                  x2={chartWidth}
+                  y2={yNormal}
+                  stroke="#10b981"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
+                />
+                <text
+                  x={chartWidth - 8}
+                  y={yNormal + 11}
+                  textAnchor="end"
+                  fill="#10b981"
+                  className="text-[9.5px] font-mono font-bold select-none"
+                >
+                  Normal: {cotaNormalNum.toFixed(2)}m
                 </text>
               </g>
             )}
@@ -221,7 +253,7 @@ export const RiverChart: React.FC<RiverChartProps> = ({
                     y={pt.y - 7}
                     textAnchor="middle"
                     fill="currentColor"
-                    className="text-[10px] font-mono font-bold select-none text-slate-800 dark:text-slate-100"
+                    className="text-[9px] font-mono font-bold select-none text-slate-800 dark:text-slate-100"
                   >
                     {pt.r.nivel.toFixed(2)}m
                   </text>

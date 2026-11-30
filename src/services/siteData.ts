@@ -57,6 +57,7 @@ export interface EstacaoPluvio {
   chuva_96h: number | null;
   chuva_mes?: number | null;
   nivel_rio?: string | null;
+  cota_normal?: string | null;
   cota_atencao?: string | null;
   cota_alerta?: string | null;
   cota_transbordo?: string | null;
@@ -86,6 +87,7 @@ export interface RioJundiaData {
   rede?: string;
   url: string;
   nivel_rio: string;
+  cota_normal?: string;
   cota_atencao: string;
   cota_alerta: string;
   cota_transbordo: string;
