@@ -13,23 +13,23 @@
     {
       "key": "d0",
       "rotulo": "Hoje",
-      "data_iso": "2026-11-29",
-      "data_br": "29/11",
-      "dia_semana": "Domingo"
-    },
-    {
-      "key": "d1",
-      "rotulo": "Amanhã",
       "data_iso": "2026-11-30",
       "data_br": "30/11",
       "dia_semana": "Segunda"
     },
     {
-      "key": "d2",
-      "rotulo": "Depois de amanhã",
+      "key": "d1",
+      "rotulo": "Amanhã",
       "data_iso": "2026-12-01",
       "data_br": "01/12",
       "dia_semana": "Terça"
+    },
+    {
+      "key": "d2",
+      "rotulo": "Depois de amanhã",
+      "data_iso": "2026-12-02",
+      "data_br": "02/12",
+      "dia_semana": "Quarta"
     }
   ],
   "praias_condicoes": [
@@ -390,37 +390,37 @@
   ],
   "tabua_resumo": {
     "estacao": "Terminal de Imbetiba (Macaé / Rio das Ostras)",
-    "data": "2026-11-29",
+    "data": "2026-11-30",
     "proxima_mare": {
-      "tipo": "BAIXA-MAR",
-      "hora": "01:06",
-      "altura": 0.45,
-      "rotulo": "Baixa-mar (0.5 m)"
+      "tipo": "PREAMAR",
+      "hora": "07:18",
+      "altura": 0.85,
+      "rotulo": "Preia-mar (0.8 m)"
     },
     "mares_do_dia": [
       {
         "tipo": "BAIXA-MAR",
-        "hora": "00:15",
-        "altura": 0.44,
-        "rotulo": "Baixa-mar (0.4 m)"
-      },
-      {
-        "tipo": "PREAMAR",
-        "hora": "06:28",
-        "altura": 0.86,
-        "rotulo": "Preia-mar (0.9 m)"
-      },
-      {
-        "tipo": "BAIXA-MAR",
-        "hora": "12:41",
+        "hora": "01:06",
         "altura": 0.45,
         "rotulo": "Baixa-mar (0.5 m)"
       },
       {
         "tipo": "PREAMAR",
-        "hora": "18:53",
+        "hora": "07:18",
         "altura": 0.85,
         "rotulo": "Preia-mar (0.8 m)"
+      },
+      {
+        "tipo": "BAIXA-MAR",
+        "hora": "13:31",
+        "altura": 0.45,
+        "rotulo": "Baixa-mar (0.5 m)"
+      },
+      {
+        "tipo": "PREAMAR",
+        "hora": "19:44",
+        "altura": 0.87,
+        "rotulo": "Preia-mar (0.9 m)"
       }
     ]
   }
