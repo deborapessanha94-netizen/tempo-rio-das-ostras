@@ -15,10 +15,10 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "30/11/2026 às 09:24h BRT",
-  "atualizacao_utc": "2026-11-30T12:24:29.544417+00:00",
+  "atualizacao_brt": "30/11/2026 às 11:40h BRT",
+  "atualizacao_utc": "2026-11-30T14:40:42.608295+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-  "total_avisos_brasil": 2,
+  "total_avisos_brasil": 5,
   "avisos_ativos": [],
   "todos_avisos": [
     {
@@ -47,6 +47,31 @@
       "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
     },
     {
+      "numero": "825/2026",
+      "tipo": "VENTO FORTE",
+      "area_grupo": "Área Alfa",
+      "areas_abrangidas": [
+        "Área Alfa"
+      ],
+      "area": "Área Alfa (Setor Oceânico)",
+      "eh_area_delta": false,
+      "forca": "NW/SW FORÇA 7 COM RAJADAS FORÇA 9",
+      "rajadas": "75 a 88 km/h (Força 7/9)",
+      "mar_ondas": "2,0 a 2,5 m (Agitado)",
+      "ondas": "2,0 a 2,5 m (Agitado)",
+      "emissao": "1400Z - SEG - 30/NOV/2026",
+      "inicio_utc": "2026-12-02T00:00:00Z",
+      "fim_utc": "2026-12-03T00:00:00Z",
+      "inicio_br": "01/12 às 21:00h",
+      "fim_br": "02/12 às 21:00h",
+      "status_vigencia": "Programado",
+      "periodo": "De 01/12 às 21:00h até 02/12 às 21:00h",
+      "validade": "Aviso nº 825/2026 válido até 02/12 às 21:00h",
+      "restricao": "Atenção a pescadores, navegantes e banhistas: NW/SW FORÇA 7 COM RAJADAS FORÇA 9 (75 a 88 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
+      "texto": "AVISO NR 825/2026 AVISO DE VENTO FORTE/MUITO FORTE EMITIDO ÀS 1400Z - SEG - 30/NOV/2026 ÁREA OCEÂNICA ENTRE 29.1S048.5W, 31S043.2W, 35.8S048W E 33.8S052.5W A PARTIR DE 020000Z. VENTO NW/SW FORÇA 7/8 COM RAJADAS FORÇA 9. VÁLIDO ATÉ 030000Z.",
+      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
+    },
+    {
       "numero": "823/2026",
       "tipo": "MAR GROSSO",
       "area_grupo": "Área Alfa",
@@ -69,6 +94,56 @@
       "validade": "Aviso nº 823/2026 válido até 03/12 às 21:00h",
       "restricao": "Mar agitado com ondas de NE/N PASSANDO SW/S, 3,0 a 4,5 m (Mar Grosso) e força 4-5 beaufort. Evite navegação de pequeno porte.",
       "texto": "AVISO NR 823/2026 AVISO DE MAR GROSSO/MUITO GROSSO EMITIDO ÀS 1300Z - DOM - 29/NOV/2026 ÁREA OCEÂNICA ENTRE 28.7S048.6W, 31S043W, 36S048W E 33.9S053W A PARTIR DE 020300Z. ONDAS DE NE/N PASSANDO SW/S, 3.0/4.5 METROS. VÁLIDO ATÉ 040000Z.",
+      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
+    },
+    {
+      "numero": "826/2026",
+      "tipo": "VENTO MUITO FORTE",
+      "area_grupo": "Área Sul Oceânica",
+      "areas_abrangidas": [
+        "Área Sul Oceânica"
+      ],
+      "area": "Área Sul Oceânica (Setor Oceânico)",
+      "eh_area_delta": false,
+      "forca": "NW/SW FORÇA 8/9 BEAUFORT",
+      "rajadas": "75 a 88 km/h (Força 8 a 9)",
+      "mar_ondas": "2,0 a 2,5 m (Agitado)",
+      "ondas": "2,0 a 2,5 m (Agitado)",
+      "emissao": "1400Z - SEG - 30/NOV/2026",
+      "inicio_utc": "2026-12-02T12:00:00Z",
+      "fim_utc": "2026-12-03T12:00:00Z",
+      "inicio_br": "02/12 às 09:00h",
+      "fim_br": "03/12 às 09:00h",
+      "status_vigencia": "Programado",
+      "periodo": "De 02/12 às 09:00h até 03/12 às 09:00h",
+      "validade": "Aviso nº 826/2026 válido até 03/12 às 09:00h",
+      "restricao": "Atenção a pescadores, navegantes e banhistas: NW/SW FORÇA 8/9 BEAUFORT (75 a 88 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
+      "texto": "AVISO NR 826/2026 AVISO DE VENTO MUITO FORTE/DURO EMITIDO ÀS 1400Z - SEG - 30/NOV/2026 ÁREA OCEÂNICA ENTRE 36S047W, 30S042W, 30S030W E 36S030W A PARTIR DE 021200Z. VENTO NW/SW FORÇA 8/9. VÁLIDO ATÉ 031200Z.",
+      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
+    },
+    {
+      "numero": "827/2026",
+      "tipo": "MAR MUITO GROSSO",
+      "area_grupo": "Área Sul Oceânica",
+      "areas_abrangidas": [
+        "Área Sul Oceânica"
+      ],
+      "area": "Área Sul Oceânica (Setor Oceânico)",
+      "eh_area_delta": false,
+      "forca": "FORÇA 4-5 BEAUFORT",
+      "rajadas": "Até 45 km/h",
+      "mar_ondas": "SW/SE 4,0 a 5,0 m (Mar Muito Grosso)",
+      "ondas": "SW/SE 4,0 a 5,0 m (Mar Muito Grosso)",
+      "emissao": "1400Z - SEG - 30/NOV/2026",
+      "inicio_utc": "2026-12-02T12:00:00Z",
+      "fim_utc": "2026-12-03T18:00:00Z",
+      "inicio_br": "02/12 às 09:00h",
+      "fim_br": "03/12 às 15:00h",
+      "status_vigencia": "Programado",
+      "periodo": "De 02/12 às 09:00h até 03/12 às 15:00h",
+      "validade": "Aviso nº 827/2026 válido até 03/12 às 15:00h",
+      "restricao": "Mar agitado com ondas de SW/SE 4,0 a 5,0 m (Mar Muito Grosso) e força 4-5 beaufort. Evite navegação de pequeno porte.",
+      "texto": "AVISO NR 827/2026 AVISO DE MAR MUITO GROSSO EMITIDO ÀS 1400Z - SEG - 30/NOV/2026 ÁREA OCEÂNICA ENTRE 36S047W, 32S043.5W E 36S030W A PARTIR DE 021200Z. ONDAS DE SW/SE 4.0/5.0 METROS. VÁLIDO ATÉ 031800Z.",
       "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
     }
   ],
