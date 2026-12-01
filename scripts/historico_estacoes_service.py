@@ -268,7 +268,113 @@ def _aggregate_wu_1day_observations(obs_list, target_iso):
     return out
 
 
-def fetch_station_day_hourly(station_id, day_date, wu_key, today_brt=None):
+def _aggregate_wu_7d_hourly_for_day(obs_list, target_iso):
+    """Converte `/observations/hourly/7day` de uma data (YYYY-MM-DD BRT) em mapa horario HH -> campos."""
+    if not obs_list:
+        return {}
+    day_obs = sorted(
+        (o for o in obs_list if str(o.get("obsTimeLocal", "")).startswith(target_iso)),
+        key=lambda x: x.get("obsTimeLocal", ""),
+    )
+    if not day_obs:
+        return {}
+
+    hours_map = {}
+    prev_cum_rain = 0.0
+    for obs in day_obs:
+        t_local = obs.get("obsTimeLocal", "")
+        if len(t_local) < 13:
+            continue
+        try:
+            hr = int(t_local[11:13])
+        except ValueError:
+            continue
+
+        m = obs.get("metric", {})
+        cum_raw = m.get("precipTotal")
+        cum_rain = safe_float(cum_raw, None)
+        if cum_rain is None:
+            hr_rain = 0.0
+            cum_eff = prev_cum_rain
+        elif cum_rain < prev_cum_rain and cum_rain > 0:
+            hr_rain = cum_rain
+            cum_eff = cum_rain
+            prev_cum_rain = cum_rain
+        else:
+            hr_rain = max(0.0, round(cum_rain - prev_cum_rain, 2))
+            prev_cum_rain = max(prev_cum_rain, cum_rain)
+            cum_eff = prev_cum_rain
+
+        w_avg = safe_float(m.get("windspeedAvg"), 0.0)
+        w_high = safe_float(m.get("windspeedHigh"), w_avg)
+        g_high = safe_float(m.get("windgustHigh"), w_high)
+        w_high, g_high = _apply_wind_qc(w_avg, w_high, g_high)
+
+        w_dir = safe_float(obs.get("winddirAvg"), None)
+        temp_avg = safe_float(m.get("tempAvg"), None)
+        temp_high = safe_float(m.get("tempHigh"), temp_avg)
+        temp_low = safe_float(m.get("tempLow"), temp_avg)
+        hum_avg = safe_float(obs.get("humidityAvg"), None)
+        press_max = safe_float(m.get("pressureMax"), None)
+        press_min = safe_float(m.get("pressureMin"), press_max)
+        press_avg = round((press_max + press_min) / 2.0, 1) if (press_max and press_min) else press_max
+
+        hours_map[f"{hr:02d}"] = {
+            "rain_mm": round(hr_rain, 2),
+            "cum_rain_mm": round(cum_eff, 2),
+            "wind_avg": round(w_avg, 1) if w_avg is not None else 0.0,
+            "wind_high": round(w_high, 1) if w_high is not None else 0.0,
+            "gust_high": round(g_high, 1) if g_high is not None else 0.0,
+            "wind_dir": int(round(w_dir)) if w_dir is not None else None,
+            "temp": round(temp_avg, 1) if temp_avg is not None else None,
+            "temp_high": round(temp_high, 1) if temp_high is not None else None,
+            "temp_low": round(temp_low, 1) if temp_low is not None else None,
+            "humidity": round(hum_avg, 1) if hum_avg is not None else None,
+            "pressure": press_avg,
+        }
+    return hours_map
+
+
+def _merge_hourly_layer(hours_map, extra_hours):
+    """Mescla horas mais completas (hourly/7day ou 1day) preservando maiores acumulados e extremos reais."""
+    if not extra_hours:
+        return
+    for hr_key, live_rec in extra_hours.items():
+        cur = hours_map.get(hr_key)
+        if cur is None:
+            hours_map[hr_key] = live_rec
+            continue
+        prev_gust = cur.get("gust_high", 0.0)
+        cur["rain_mm"] = round(max(cur.get("rain_mm", 0.0), live_rec.get("rain_mm", 0.0)), 2)
+        cur["cum_rain_mm"] = round(max(cur.get("cum_rain_mm", 0.0), live_rec.get("cum_rain_mm", 0.0)), 2)
+        cur["wind_avg"] = round(max(cur.get("wind_avg", 0.0), live_rec.get("wind_avg", 0.0)), 1)
+        cur["wind_high"] = round(max(cur.get("wind_high", 0.0), live_rec.get("wind_high", 0.0)), 1)
+        cur["gust_high"] = round(max(prev_gust, live_rec.get("gust_high", 0.0)), 1)
+        if (live_rec.get("gust_high", 0.0) >= prev_gust and live_rec.get("wind_dir") is not None) or cur.get("wind_dir") is None:
+            cur["wind_dir"] = live_rec.get("wind_dir", cur.get("wind_dir"))
+        for fld in ("temp", "humidity", "pressure"):
+            if cur.get(fld) is None:
+                cur[fld] = live_rec.get(fld)
+        if live_rec.get("temp_high") is not None:
+            cur["temp_high"] = max(cur["temp_high"], live_rec["temp_high"]) if cur.get("temp_high") is not None else live_rec["temp_high"]
+        if live_rec.get("temp_low") is not None:
+            cur["temp_low"] = min(cur["temp_low"], live_rec["temp_low"]) if cur.get("temp_low") is not None else live_rec["temp_low"]
+
+    # Reconcilia rain_mm caso horas noturnas (ex.: 20h-23h) tenham chegado via hourly/7day com cum_rain_mm superior
+    prev_cum = 0.0
+    for hr_key in sorted(hours_map.keys()):
+        rec = hours_map[hr_key]
+        c_val = float(rec.get("cum_rain_mm") or 0.0)
+        if c_val > prev_cum:
+            expected_inc = round(c_val - prev_cum, 2)
+            if abs(expected_inc - float(rec.get("rain_mm") or 0.0)) > 0.05 and float(rec.get("rain_mm") or 0.0) == 0.0:
+                rec["rain_mm"] = expected_inc
+            prev_cum = c_val
+        else:
+            prev_cum = max(prev_cum, float(rec.get("rain_mm") or 0.0) + prev_cum)
+
+
+def fetch_station_day_hourly(station_id, day_date, wu_key, today_brt=None, hourly_7d_obs=None, current_obs=None):
     """
     Busca as 24 leituras horárias de uma estação PWS para uma data específica (YYYYMMDD).
     Converte precipTotal cumulativo em chuva horária (mm/h) para cada hora (00 a 23).
@@ -335,6 +441,11 @@ def fetch_station_day_hourly(station_id, day_date, wu_key, today_brt=None):
                 "pressure": press_avg,
             }
 
+    # Mescla camada `/observations/hourly/7day` para garantir 24h completas (evita atraso de rollup em history/hourly)
+    if hourly_7d_obs:
+        extra_7d = _aggregate_wu_7d_hourly_for_day(hourly_7d_obs, day_date.strftime("%Y-%m-%d"))
+        _merge_hourly_layer(hours_map, extra_7d)
+
     ref_today = today_brt if today_brt is not None else datetime.now(BRT).date()
     if day_date >= ref_today - timedelta(days=1):
         live_url = (
@@ -350,26 +461,39 @@ def fetch_station_day_hourly(station_id, day_date, wu_key, today_brt=None):
                 live_data.get("observations", []),
                 day_date.strftime("%Y-%m-%d"),
             )
-            for hr_key, live_rec in live_hours.items():
-                cur = hours_map.get(hr_key)
-                if cur is None:
-                    hours_map[hr_key] = live_rec
-                    continue
-                prev_gust = cur.get("gust_high", 0.0)
-                cur["rain_mm"] = round(max(cur.get("rain_mm", 0.0), live_rec.get("rain_mm", 0.0)), 2)
-                cur["cum_rain_mm"] = round(max(cur.get("cum_rain_mm", 0.0), live_rec.get("cum_rain_mm", 0.0)), 2)
-                cur["wind_avg"] = round(max(cur.get("wind_avg", 0.0), live_rec.get("wind_avg", 0.0)), 1)
-                cur["wind_high"] = round(max(cur.get("wind_high", 0.0), live_rec.get("wind_high", 0.0)), 1)
-                cur["gust_high"] = round(max(prev_gust, live_rec.get("gust_high", 0.0)), 1)
-                if (live_rec.get("gust_high", 0.0) >= prev_gust and live_rec.get("wind_dir") is not None) or cur.get("wind_dir") is None:
-                    cur["wind_dir"] = live_rec.get("wind_dir", cur.get("wind_dir"))
-                for fld in ("temp", "humidity", "pressure"):
-                    if cur.get(fld) is None:
-                        cur[fld] = live_rec.get(fld)
-                if live_rec.get("temp_high") is not None:
-                    cur["temp_high"] = max(cur["temp_high"], live_rec["temp_high"]) if cur.get("temp_high") is not None else live_rec["temp_high"]
-                if live_rec.get("temp_low") is not None:
-                    cur["temp_low"] = min(cur["temp_low"], live_rec["temp_low"]) if cur.get("temp_low") is not None else live_rec["temp_low"]
+            _merge_hourly_layer(hours_map, live_hours)
+
+    # Reconcilia com leitura instantanea `current` no dia de hoje se precipTotal ja superou o ultimo bloco de 5 min/hora
+    if day_date == ref_today and current_obs:
+        t_cur = str(current_obs.get("obsTimeLocal") or "")
+        today_iso = day_date.strftime("%Y-%m-%d")
+        if t_cur.startswith(today_iso) and len(t_cur) >= 13:
+            hr_cur = t_cur[11:13]
+            cur_total = safe_float((current_obs.get("metric") or {}).get("precipTotal"), None)
+            if cur_total is not None:
+                prev_day_cum = max((float(v.get("cum_rain_mm") or 0.0) for v in hours_map.values()), default=0.0)
+                prev_day_sum = round(sum(float(v.get("rain_mm") or 0.0) for v in hours_map.values()), 2)
+                best_so_far = max(prev_day_cum, prev_day_sum)
+                if cur_total > best_so_far:
+                    delta_cur = round(cur_total - best_so_far, 2)
+                    rec_cur = hours_map.get(hr_cur)
+                    if rec_cur is None:
+                        hours_map[hr_cur] = {
+                            "rain_mm": delta_cur,
+                            "cum_rain_mm": round(cur_total, 2),
+                            "wind_avg": round(safe_float((current_obs.get("metric") or {}).get("windSpeed"), 0.0) or 0.0, 1),
+                            "wind_high": round(safe_float((current_obs.get("metric") or {}).get("windSpeed"), 0.0) or 0.0, 1),
+                            "gust_high": round(safe_float((current_obs.get("metric") or {}).get("windGust"), 0.0) or 0.0, 1),
+                            "wind_dir": current_obs.get("winddir"),
+                            "temp": safe_float((current_obs.get("metric") or {}).get("temp"), None),
+                            "temp_high": safe_float((current_obs.get("metric") or {}).get("temp"), None),
+                            "temp_low": safe_float((current_obs.get("metric") or {}).get("temp"), None),
+                            "humidity": safe_float(current_obs.get("humidity"), None),
+                            "pressure": safe_float((current_obs.get("metric") or {}).get("pressure"), None),
+                        }
+                    else:
+                        rec_cur["rain_mm"] = round(float(rec_cur.get("rain_mm") or 0.0) + delta_cur, 2)
+                        rec_cur["cum_rain_mm"] = round(max(float(rec_cur.get("cum_rain_mm") or 0.0), cur_total), 2)
 
     return hours_map
 
@@ -1286,7 +1410,7 @@ def update_historical_spreadsheet(force_refresh_all=False):
     tasks = []
     for d in all_dates:
         d_iso = d.strftime("%Y-%m-%d")
-        is_recent_day = d >= yesterday_date
+        is_recent_day = d >= (today_date - timedelta(days=2))
         cached_day = raw_cache.get(d_iso, {})
         for st in STATIONS_META:
             sid = st["id"]
@@ -1302,11 +1426,38 @@ def update_historical_spreadsheet(force_refresh_all=False):
         for c_iso, c_hours in cemaden_data.items():
             raw_cache.setdefault(c_iso, {})["PCD18789"] = c_hours
 
+    wu_7d_cache = {}
+    wu_curr_cache = {}
     if tasks:
+        for st in STATIONS_META:
+            sid = st["id"]
+            if sid == "PCD18789":
+                continue
+            try:
+                u7 = f"https://api.weather.com/v2/pws/observations/hourly/7day?stationId={sid}&format=json&units=m&numericPrecision=decimal&apiKey={wu_key}"
+                d7 = fetch_json(u7, timeout=12)
+                wu_7d_cache[sid] = (d7 or {}).get("observations", [])
+            except Exception:
+                wu_7d_cache[sid] = []
+            try:
+                uc = f"https://api.weather.com/v2/pws/observations/current?stationId={sid}&format=json&units=m&numericPrecision=decimal&apiKey={wu_key}"
+                dc = fetch_json(uc, timeout=8)
+                obs_c = (dc or {}).get("observations", [])
+                wu_curr_cache[sid] = obs_c[0] if obs_c else None
+            except Exception:
+                wu_curr_cache[sid] = None
         print(f">> [Histórico Estações] Sincronizando {len(tasks)} blocos diários/estação na Weather Underground...")
         with ThreadPoolExecutor(max_workers=14) as executor:
             future_map = {
-                executor.submit(fetch_station_day_hourly, sid, d, wu_key): (d_iso, sid)
+                executor.submit(
+                    fetch_station_day_hourly,
+                    sid,
+                    d,
+                    wu_key,
+                    today_date,
+                    wu_7d_cache.get(sid),
+                    wu_curr_cache.get(sid),
+                ): (d_iso, sid)
                 for (d, d_iso, sid) in tasks
             }
             for fut in as_completed(future_map):

@@ -93,19 +93,20 @@ def convert_cemaden_utc_to_brt(raw_str):
     return None, s
 
 
-def fetch_cemaden_rain_today_details(cid, now_brt):
+def fetch_cemaden_full_details(cid, now_brt):
     """
-    Extrai o acumulado de chuva hoje (desde 00:00 BRT) e o horário exato (HH:MM BRT)
-    em que a chuva iniciou hoje nas PCDs do CEMADEN.
+    Extrai serie horaria completa de 96h da PCD CEMADEN via MapaInterativoWS (/horario/{cid}/96),
+    refinando o inicio e ultimos minutos via grafico_pcds.php.
     """
     today_date = now_brt.date()
     inicio_hhmm = None
     chuva_hoje = None
+    windows = {}
+    ultima_dt_brt = None
 
-    # 1. Série horária oficial MapaInterativoWS (24h UTC -> converte para BRT)
     try:
-        ws_url = f"https://mapservices.cemaden.gov.br/MapaInterativoWS/resources/horario/{cid}/23"
-        ws_data = fetch_url_data(ws_url, timeout=6, is_json=True)
+        ws_url = f"https://mapservices.cemaden.gov.br/MapaInterativoWS/resources/horario/{cid}/96"
+        ws_data = fetch_url_data(ws_url, timeout=10, is_json=True)
         if ws_data and "datas" in ws_data and "horarios" in ws_data and "acumulados" in ws_data:
             datas = ws_data["datas"]
             horarios = ws_data["horarios"]
@@ -127,20 +128,47 @@ def fetch_cemaden_rain_today_details(cid, now_brt):
                             hour=hr_num, minute=0, second=0, tzinfo=timezone.utc
                         )
                         dt_brt = dt_utc.astimezone(BRT)
-                        pts.append((dt_brt, float(val)))
+                        pts.append((dt_utc, dt_brt, max(0.0, float(val))))
                     except Exception:
                         continue
             pts.sort(key=lambda x: x[0])
-            today_pts = [(t, v) for t, v in pts if t.date() == today_date]
-            if today_pts:
-                chuva_hoje = round(sum(max(0.0, v) for _, v in today_pts), 1)
-                first_pos = next((t for t, v in today_pts if v > 0.0), None)
+            if pts:
+                last_utc, last_brt, _ = pts[-1]
+                now_utc = now_brt.astimezone(timezone.utc)
+                ref_utc = last_utc if (now_utc - last_utc).total_seconds() <= 2 * 3600 else now_utc
+                ultima_dt_brt = last_brt
+
+                def _sum_hrs(hrs):
+                    cutoff = ref_utc - timedelta(hours=hrs)
+                    return round(sum(v for t_u, _, v in pts if t_u > cutoff), 1)
+
+                c1 = _sum_hrs(1)
+                c4 = max(_sum_hrs(4), c1)
+                c6 = max(_sum_hrs(6), c4)
+                c12 = max(_sum_hrs(12), c6)
+                today_pts = [(t_b, v) for _, t_b, v in pts if t_b.date() == today_date]
+                chuva_hoje = round(sum(v for _, v in today_pts), 1)
+                first_pos = next((t_b for t_b, v in today_pts if v > 0.0), None)
                 if first_pos is not None:
                     inicio_hhmm = first_pos.strftime("%H:%M")
+
+                c24 = max(_sum_hrs(24), chuva_hoje)
+                c36 = max(_sum_hrs(36), c24)
+                c48 = max(_sum_hrs(48), c36)
+                c96 = max(_sum_hrs(96), c48)
+                windows = {
+                    "chuva_1h": c1,
+                    "chuva_4h": c4,
+                    "chuva_6h": c6,
+                    "chuva_12h": c12,
+                    "chuva_24h": c24,
+                    "chuva_36h": c36,
+                    "chuva_48h": c48,
+                    "chuva_96h": c96,
+                }
     except Exception:
         pass
 
-    # 2. Refinamento de minuto (10 em 10 min) via grafico_pcds.php se a chuva iniciou nas últimas 4h
     try:
         gp_url = f"https://resources.cemaden.gov.br/graficos/interativo/grafico_pcds.php?idpcd={cid}&uf=RJ"
         html = fetch_url_data(gp_url, timeout=6, is_json=False)
@@ -151,7 +179,6 @@ def fetch_cemaden_rain_today_details(cid, now_brt):
                 raw_vs = [safe_float(x, 0.0) for x in m_times.group(2).split(",")]
                 ten_pts = []
                 for t_lbl, v_num in zip(raw_ts, raw_vs):
-                    # Ex: '2026-10-30  08h20 UTC'
                     mt = re.match(r"(\d{4}-\d{2}-\d{2})\s+(\d{2})h(\d{2})", t_lbl.strip())
                     if mt:
                         dt_u = datetime.strptime(
@@ -161,13 +188,22 @@ def fetch_cemaden_rain_today_details(cid, now_brt):
                 ten_today = [(t, v) for t, v in ten_pts if t.date() == today_date and v > 0.0]
                 if ten_today:
                     first_10m = ten_today[0][0]
-                    # Se não tínhamos início horário, ou se o início horário bate com a mesma hora/janela das 4h
                     if inicio_hhmm is None or first_10m.strftime("%H:00") == inicio_hhmm:
                         inicio_hhmm = first_10m.strftime("%H:%M")
     except Exception:
         pass
 
-    return inicio_hhmm, chuva_hoje
+    return {
+        "inicio_chuva_hoje": inicio_hhmm,
+        "chuva_hoje": chuva_hoje,
+        "windows": windows,
+        "ultima_dt_brt": ultima_dt_brt,
+    }
+
+
+def fetch_cemaden_rain_today_details(cid, now_brt):
+    det = fetch_cemaden_full_details(cid, now_brt)
+    return det.get("inicio_chuva_hoje"), det.get("chuva_hoje")
 
 
 def get_wu_api_key():
@@ -694,18 +730,29 @@ def collect_stations_network():
 
         j_live = fetch_jundia_realtime(DATA_DIR, save_10d=True)
         if j_live:
+            inea_entry["url"] = "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
+            inea_entry["url_portal"] = "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php"
             inea_entry["nivel_rio"] = f"{j_live['nivel_dot']} m"
             inea_entry["cota_transbordo"] = "2.84 m"
             inea_entry["alerta_maximo_pct"] = float(j_live["pct_calha"])
             inea_entry["status_rio"] = j_live["status_upper"]
             inea_entry["tendencia_rio"] = j_live["tendencia"]
             inea_entry["ultima_leitura"] = j_live["ultima_leitura"]
+            inea_entry["chuva_hoje"] = j_live.get("chuva_hoje")
+            inea_entry["inicio_chuva_hoje"] = j_live.get("inicio_chuva_hoje")
             inea_entry["chuva_1h"] = None
             inea_entry["chuva_4h"] = None
+            inea_entry["chuva_6h"] = None
+            inea_entry["chuva_12h"] = None
             inea_entry["chuva_24h"] = None
+            inea_entry["chuva_36h"] = None
+            inea_entry["chuva_48h"] = None
             inea_entry["chuva_96h"] = None
+            inea_entry["chuva_pluvio_1h"] = j_live.get("chuva_1h", 0.0)
+            inea_entry["chuva_pluvio_4h"] = j_live.get("chuva_4h", 0.0)
             inea_entry["chuva_pluvio_24h"] = j_live.get("chuva_24h", 0.0)
             inea_entry["chuva_pluvio_96h"] = j_live.get("chuva_96h", 0.0)
+            inea_entry["chuva_pluvio_30d"] = j_live.get("chuva_30d", 0.0)
             if j_live.get("historico_recente"):
                 inea_entry["historico_recente"] = j_live["historico_recente"]
     except Exception as e:
@@ -766,6 +813,7 @@ def collect_stations_network():
         }
 
         matched = next((s for s in c_json if str(s.get("idestacao")) == cid), None) if c_json else None
+        dt_cem_brt = None
         if matched:
             acc1 = safe_float(matched.get("acc1hr"), 0.0)
             acc3 = safe_float(matched.get("acc3hr"), 0.0)
@@ -776,10 +824,10 @@ def collect_stations_network():
             acc96 = safe_float(matched.get("acc96hr"), 0.0)
             c_entry["chuva_1h"] = round(acc1, 1)
             c_entry["chuva_4h"] = round(acc3, 1)
-            c_entry["chuva_6h"] = round(acc6 if acc6 > 0 else (acc3 + (acc12 - acc3) * 0.33), 1)
+            c_entry["chuva_6h"] = round(acc6 if acc6 > 0 else acc3, 1)
             c_entry["chuva_12h"] = round(acc12, 1)
             c_entry["chuva_24h"] = round(acc24, 1)
-            c_entry["chuva_36h"] = round(max(acc24, (acc24 + acc48) / 2.0), 1)
+            c_entry["chuva_36h"] = round(acc24, 1)
             c_entry["chuva_48h"] = round(max(acc24, acc48), 1)
             c_entry["chuva_96h"] = round(max(c_entry["chuva_48h"], acc96), 1)
 
@@ -790,16 +838,27 @@ def collect_stations_network():
             else:
                 c_entry["online"] = str(matched.get("acc24hr", "-")).strip() != "-"
 
-        inicio_cem, chuva_hoje_cem = fetch_cemaden_rain_today_details(cid, now_brt)
-        if inicio_cem is not None:
-            c_entry["inicio_chuva_hoje"] = inicio_cem
-        if chuva_hoje_cem is not None:
-            c_entry["chuva_hoje"] = chuva_hoje_cem
-            if chuva_hoje_cem > c_entry["chuva_24h"]:
-                c_entry["chuva_24h"] = chuva_hoje_cem
-                c_entry["chuva_36h"] = max(c_entry["chuva_36h"], chuva_hoje_cem)
-                c_entry["chuva_48h"] = max(c_entry["chuva_48h"], chuva_hoje_cem)
-                c_entry["chuva_96h"] = max(c_entry["chuva_96h"], chuva_hoje_cem)
+        cem_det = fetch_cemaden_full_details(cid, now_brt)
+        if cem_det.get("inicio_chuva_hoje") is not None:
+            c_entry["inicio_chuva_hoje"] = cem_det["inicio_chuva_hoje"]
+        if cem_det.get("chuva_hoje") is not None:
+            c_entry["chuva_hoje"] = cem_det["chuva_hoje"]
+
+        ws_win = cem_det.get("windows") or {}
+        if ws_win:
+            for wk in ("chuva_1h", "chuva_4h", "chuva_6h", "chuva_12h", "chuva_24h", "chuva_36h", "chuva_48h", "chuva_96h"):
+                if wk in ws_win and ws_win[wk] is not None:
+                    c_entry[wk] = ws_win[wk]
+            ws_dt = cem_det.get("ultima_dt_brt")
+            if ws_dt is not None and (dt_cem_brt is None or ws_dt > dt_cem_brt):
+                c_entry["ultima_leitura"] = ws_dt.strftime("%Y-%m-%d %H:%M:%S")
+                c_entry["online"] = (now_brt - ws_dt).total_seconds() <= 12 * 3600
+
+        if c_entry["chuva_hoje"] is not None and c_entry["chuva_hoje"] > c_entry["chuva_24h"]:
+            c_entry["chuva_24h"] = c_entry["chuva_hoje"]
+            c_entry["chuva_36h"] = max(c_entry["chuva_36h"], c_entry["chuva_hoje"])
+            c_entry["chuva_48h"] = max(c_entry["chuva_48h"], c_entry["chuva_hoje"])
+            c_entry["chuva_96h"] = max(c_entry["chuva_96h"], c_entry["chuva_hoje"])
 
         stations.append(c_entry)
 

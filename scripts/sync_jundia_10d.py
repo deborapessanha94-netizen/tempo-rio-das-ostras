@@ -1,26 +1,20 @@
-import urllib.request
-import ssl
-import json
-import os
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR))
 DATA_DIR = BASE_DIR / "data"
 
-ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
-
-url = "https://alertadecheias.com.br/stations/2241036/10d"
-req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
 try:
-    with urllib.request.urlopen(req, context=ctx, timeout=15) as res:
-        raw = res.read().decode('utf-8')
-        data = json.loads(raw)
-        
-        target_path = DATA_DIR / "inea_jundia_10d.json"
-        with open(target_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-        print(f"Successfully saved {target_path} ({len(raw)} bytes, {len(data.get('dados', []))} records)")
-except Exception as e:
-    print(f"Error: {e}")
+    from scripts.jundia_telemetry import fetch_jundia_realtime
+except ImportError:
+    from jundia_telemetry import fetch_jundia_realtime
+
+res = fetch_jundia_realtime(DATA_DIR, save_10d=True)
+if res:
+    print(
+        f"Synced Jundia ({res.get('fonte')}): {res.get('ultima_leitura')} | "
+        f"Nivel={res.get('nivel_dot')}m | 24h={res.get('chuva_24h')}mm | 96h={res.get('chuva_96h')}mm"
+    )
+else:
+    print("Error: Could not sync Jundia 10d telemetry from INEA/Alerta de Cheias")

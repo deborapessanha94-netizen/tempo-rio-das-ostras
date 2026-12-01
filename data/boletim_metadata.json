@@ -4,7 +4,7 @@
   "emissao": "01/12/2026 às 06:49h",
   "emissao_iso": "2026-12-01T06:49:21-03:00",
   "generation_epoch_ms": 1796118561686,
-  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.83 m. Alerta Amarelo de Tempestade do INMET (nº 56545) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Quarta-feira (02/12), há Alerta Amarelo de Tempestade do INMET (nº 56554) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 26.1 mm (e 49.2 mm nos 8 dias), com máxima alcançando 34°C.",
+  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.83 m (Status: Vigilância). Alerta Amarelo de Tempestade do INMET (nº 56545) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Quarta-feira (02/12), há Alerta Amarelo de Tempestade do INMET (nº 56554) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 26.1 mm (e 49.2 mm nos 8 dias), com máxima alcançando 34°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
@@ -3041,16 +3041,16 @@
     "observado_recente": {
       "cemaden_pcd_18789": {
         "estacao": "CEMADEN Palmital / Rio das Ostras (18789)",
-        "chuva_1h": 0.0,
-        "chuva_24h": 14.4,
-        "chuva_96h": 51.2,
-        "leitura": "2026-12-01 06:10:00"
+        "chuva_1h": 0.2,
+        "chuva_24h": 14.6,
+        "chuva_96h": 51.8,
+        "leitura": "2026-12-01 11:00:00"
       },
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
         "chuva_1h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
+        "chuva_24h": 16.2,
+        "chuva_96h": 59.0,
         "nivel_m": "1.83",
         "status": "Vigilância"
       }
@@ -3922,10 +3922,10 @@
     {
       "tipo": "hidrologico",
       "titulo": "Rio Jundiá (INEA)",
-      "status": "Vigilância",
+      "status": "VIGILÂNCIA",
       "badge": "success",
-      "detalhe": "Cota: 1.83 m (Calha a 2,84 m)",
-      "impacto": "Calha em vazante contínua com escoamento normalizado. Sem risco imediato de transbordamento."
+      "detalhe": "Cota: 1,83 m (64% da calha • Transbordo: 2,84 m)",
+      "impacto": "Calha em regime seguro (estável), com margem de 1,01 m abaixo do transbordo. Escoamento normalizado."
     },
     {
       "tipo": "maritimo",
@@ -4242,7 +4242,7 @@
       "estacoes": [
         {
           "nome": "Rio Jundiá (INEA)",
-          "valor": "1,83 m (0,0 mm 24h)"
+          "valor": "1,83 m (16,2 mm 24h)"
         },
         {
           "nome": "Palmital (CEMADEN)",
@@ -8795,7 +8795,7 @@
       "risco_sab": "NORMAL",
       "risco_dom": "NORMAL",
       "risco_seg": "NORMAL",
-      "impactos": "Monitoramento da calha do Rio Jundiá (1.83 m); calha em regime seguro de vazante contínua com escoamento livre.",
+      "impactos": "Monitoramento da calha do Rio Jundiá (1,83 m); calha em regime seguro de vazante contínua com escoamento livre.",
       "acoes": "Monitoramento contínuo das áreas ribeirinhas e prontidão técnica preventiva."
     },
     {

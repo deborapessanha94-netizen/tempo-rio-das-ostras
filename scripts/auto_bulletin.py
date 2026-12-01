@@ -237,10 +237,10 @@ def fetch_inea_cheias():
             c24_f = j_live.get('chuva_24h', 0.0)
             c96_f = j_live.get('chuva_96h', 0.0)
             c30d_f = j_live.get('chuva_30d', 0.0)
-            c6_f = round(c4_f + (c24_f - c4_f) * 0.15, 1) if c24_f >= c4_f else c4_f
-            c12_f = round(c4_f + (c24_f - c4_f) * 0.45, 1) if c24_f >= c4_f else c4_f
-            c36_f = round(c24_f + (c96_f - c24_f) * 0.30, 1) if c96_f >= c24_f else c24_f
-            c48_f = round(c24_f + (c96_f - c24_f) * 0.55, 1) if c96_f >= c24_f else c24_f
+            c6_f = j_live.get('chuva_6h') if j_live.get('chuva_6h') is not None else (round(c4_f + (c24_f - c4_f) * 0.15, 1) if c24_f >= c4_f else c4_f)
+            c12_f = j_live.get('chuva_12h') if j_live.get('chuva_12h') is not None else (round(c4_f + (c24_f - c4_f) * 0.45, 1) if c24_f >= c4_f else c4_f)
+            c36_f = j_live.get('chuva_36h') if j_live.get('chuva_36h') is not None else (round(c24_f + (c96_f - c24_f) * 0.30, 1) if c96_f >= c24_f else c24_f)
+            c48_f = j_live.get('chuva_48h') if j_live.get('chuva_48h') is not None else (round(c24_f + (c96_f - c24_f) * 0.55, 1) if c96_f >= c24_f else c24_f)
 
             jundia_station = {
                 'municipio': 'Rio das Ostras',
