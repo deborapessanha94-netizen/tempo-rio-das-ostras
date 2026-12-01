@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "01/12 (Terça-feira) a 08/12 (Terça-feira)",
-  "emissao": "01/12/2026 às 11:30h",
-  "emissao_iso": "2026-12-01T11:30:36-03:00",
-  "generation_epoch_ms": 1796135436489,
+  "emissao": "01/12/2026 às 11:55h",
+  "emissao_iso": "2026-12-01T11:55:57-03:00",
+  "generation_epoch_ms": 1796136957236,
   "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.83 m. Alerta Amarelo de Tempestade do INMET (nº 56556) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Quarta-feira (02/12) e Quinta-feira (03/12), há Alerta Amarelo de Tempestade e Chuvas Intensas do INMET (nº 56563 e nº 56565) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 38.1 mm (e 74.3 mm nos 8 dias), com máxima alcançando 34°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
     "tem_alerta_severo": true,
     "tem_alerta_hoje": true,
-    "atualizacao_hora": "01/12/2026 às 11:34h",
+    "atualizacao_hora": "01/12/2026 às 12:00h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -587,9 +587,9 @@
     "sintese_tecnica_precisao": "Atenção para Alerta Amarelo de Tempestade nº 56556 na janela 00:00 às 24:00h: média contínua estimada em 10.0 mm com teto convectivo de até 50 mm e rajadas de 40 a 60 km/h."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "01/12/2026 às 11:30h",
-    "emissao_iso": "2026-12-01T11:30:36-03:00",
-    "generation_epoch_ms": 1796135436489,
+    "emissao": "01/12/2026 às 11:55h",
+    "emissao_iso": "2026-12-01T11:55:57-03:00",
+    "generation_epoch_ms": 1796136957236,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
       "media_mm": 3.3,
@@ -1595,8 +1595,8 @@
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-01T14:34:26Z",
-      "captura_brt": "2026-12-01 11:34",
+      "captura_utc": "2026-12-01T14:59:55Z",
+      "captura_brt": "2026-12-01 11:59",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -1609,7 +1609,7 @@
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-01T11:34:26-03:00",
+      "atualizado_em": "2026-12-01T11:59:55-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -3049,8 +3049,8 @@
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
         "chuva_1h": 0.0,
-        "chuva_24h": 16.2,
-        "chuva_96h": 59.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 0.0,
         "nivel_m": "1.83",
         "status": "Vigilância"
       }
@@ -4089,7 +4089,7 @@
         "badge_tipo": "warning",
         "descricao": "Previsão de chuvas intensas localizadas em forma de pancadas com raios e trovoadas sobre Rio das Ostras (pancadas com trovoadas e rajadas). Temperaturas variando entre mínima de 21°C e máxima de 29°C. Consenso de 15.2 mm no dia (probabilidade de 98%) e ventos fracos com rajadas moderadas de até 40 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta).",
         "informe_populacao": [
-          "Nesta quinta-feira, a atuação do sistema pós-frontal (retaguarda da frente fria associada a um ciclone extratropical em alto-mar) mantém ventos persistentes do quadrante Sul/Sudoeste (de WSW para SSW) transportando umidade do oceano para a costa, com predomínio de céu nublado a encoberto, chuva recorrente e declínio térmico.",
+          "Nesta quinta-feira, a atuação do sistema pós-frontal (retaguarda da frente fria) mantém ventos persistentes do quadrante Sul/Sudoeste (de WSW para SSW) transportando umidade do oceano para a costa, com predomínio de céu nublado a encoberto, chuva recorrente e declínio térmico.",
           "Previsão de chuva pós-frontal, com chuvas intensas localizadas em forma de pancadas com raios e trovoadas entre a tarde e a noite (consenso de 15.2 mm no dia; probabilidade de 98%).",
           "Temperaturas em declínio térmico, variando entre mínima de 21°C ao amanhecer e máxima contida de 29°C à tarde, com sensação térmica variando entre a menor de 25°C e a maior de 35°C no pico do calor. Na região rural, oscilam entre 19°C e 27°C.",
           "A umidade relativa do ar oscila entre 70% nas horas mais quentes da tarde e 100% na madrugada (Ar Muito Úmido).",
@@ -4242,7 +4242,7 @@
       "estacoes": [
         {
           "nome": "Rio Jundiá (INEA)",
-          "valor": "1,83 m (16,2 mm 24h)"
+          "valor": "1,83 m (0,0 mm 24h)"
         },
         {
           "nome": "Palmital (CEMADEN)",
@@ -4639,7 +4639,7 @@
       "sensacao_max": 35,
       "sensacao_faixa": "25° a 35°C",
       "informe_populacao": [
-        "Nesta quinta-feira, a atuação do sistema pós-frontal (retaguarda da frente fria associada a um ciclone extratropical em alto-mar) mantém ventos persistentes do quadrante Sul/Sudoeste (de WSW para SSW) transportando umidade do oceano para a costa, com predomínio de céu nublado a encoberto, chuva recorrente e declínio térmico.",
+        "Nesta quinta-feira, a atuação do sistema pós-frontal (retaguarda da frente fria) mantém ventos persistentes do quadrante Sul/Sudoeste (de WSW para SSW) transportando umidade do oceano para a costa, com predomínio de céu nublado a encoberto, chuva recorrente e declínio térmico.",
         "Previsão de chuva pós-frontal, com chuvas intensas localizadas em forma de pancadas com raios e trovoadas entre a tarde e a noite (consenso de 15.2 mm no dia; probabilidade de 98%).",
         "Temperaturas em declínio térmico, variando entre mínima de 21°C ao amanhecer e máxima contida de 29°C à tarde, com sensação térmica variando entre a menor de 25°C e a maior de 35°C no pico do calor. Na região rural, oscilam entre 19°C e 27°C.",
         "A umidade relativa do ar oscila entre 70% nas horas mais quentes da tarde e 100% na madrugada (Ar Muito Úmido).",
@@ -5601,7 +5601,7 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-01T14:31:24.917190"
+    "atualizado_em": "2026-12-01T14:56:46.173140"
   },
   "vime_inmet": {
     "vime_schema_version": 3,
@@ -6601,8 +6601,8 @@
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-01T14:34:26Z",
-    "captura_brt": "2026-12-01 11:34",
+    "captura_utc": "2026-12-01T14:59:55Z",
+    "captura_brt": "2026-12-01 11:59",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -6614,16 +6614,16 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "01/12/2026 11:34",
-    "atualizacao_iso": "2026-12-01T11:34:50.335225-03:00",
+    "atualizacao_brt": "01/12/2026 12:00",
+    "atualizacao_iso": "2026-12-01T12:00:20.433017-03:00",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
       "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf",
       "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
     },
     "agora": {
-      "ic_rede_c": 29.6,
-      "temp_rede_c": 26.6,
+      "ic_rede_c": 29.7,
+      "temp_rede_c": 26.5,
       "ur_rede_pct": 91,
       "sensacao_rede_c": 31.7,
       "faixa_instantanea": {
@@ -6657,50 +6657,50 @@
           "nome": "Escola Jacinto (Costazul)",
           "temp_c": 27.2,
           "ur_pct": 92,
-          "sensacao_c": 33.3,
+          "sensacao_c": 33.2,
           "ic_c": 32.0,
-          "ic_max_hoje": 32.6,
-          "hora_ic_max_hoje": "11:19",
-          "temp_max_hoje": 27.4,
-          "hora_temp_max_hoje": "10:39",
-          "temp_pico_ic_hoje": 27.4,
-          "ur_pico_ic_hoje": 92,
+          "ic_max_hoje": 33.0,
+          "hora_ic_max_hoje": "11:39",
+          "temp_max_hoje": 27.7,
+          "hora_temp_max_hoje": "11:39",
+          "temp_pico_ic_hoje": 27.6,
+          "ur_pico_ic_hoje": 91,
           "faixa_pico_hoje": "Cuidado Extremo (32–36°C)",
           "cor_pico_hoje": "#F97316",
           "faixa": "Cuidado Extremo (32–36°C)",
           "cor_hex": "#F97316",
-          "ultima_leitura": "2026-12-01 11:27:00",
+          "ultima_leitura": "2026-12-01 11:52:52",
           "lat": -22.527074,
           "lon": -41.957646
         },
         {
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
-          "temp_c": 25.6,
+          "temp_c": 25.8,
           "ur_pct": 92,
-          "sensacao_c": 29.5,
-          "ic_c": 27.1,
-          "ic_max_hoje": 27.3,
-          "hora_ic_max_hoje": "10:39",
-          "temp_max_hoje": 25.7,
-          "hora_temp_max_hoje": "10:34",
-          "temp_pico_ic_hoje": 25.7,
+          "sensacao_c": 29.0,
+          "ic_c": 27.6,
+          "ic_max_hoje": 27.6,
+          "hora_ic_max_hoje": "11:52",
+          "temp_max_hoje": 25.8,
+          "hora_temp_max_hoje": "11:52",
+          "temp_pico_ic_hoje": 25.8,
           "ur_pico_ic_hoje": 92,
           "faixa_pico_hoje": "Cuidado (27–32°C)",
           "cor_pico_hoje": "#CA8A04",
           "faixa": "Cuidado (27–32°C)",
           "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-01 11:27:03",
+          "ultima_leitura": "2026-12-01 11:52:44",
           "lat": -22.531291,
           "lon": -41.957444
         },
         {
           "codigo": "IRIODA16",
           "nome": "Cantagalo / Extensão do Bosque",
-          "temp_c": 26.0,
-          "ur_pct": 94,
-          "sensacao_c": 31.5,
-          "ic_c": 28.2,
+          "temp_c": 26.7,
+          "ur_pct": 92,
+          "sensacao_c": 33.0,
+          "ic_c": 30.6,
           "ic_max_hoje": 31.6,
           "hora_ic_max_hoje": "10:34",
           "temp_max_hoje": 27.4,
@@ -6711,38 +6711,38 @@
           "cor_pico_hoje": "#CA8A04",
           "faixa": "Cuidado (27–32°C)",
           "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-01 11:27:08",
+          "ultima_leitura": "2026-12-01 11:52:48",
           "lat": -22.440357,
           "lon": -41.953913
         },
         {
           "codigo": "ICASIM5",
           "nome": "Barra de São João / Praiamar",
-          "temp_c": 25.6,
-          "ur_pct": 96,
-          "sensacao_c": 29.8,
-          "ic_c": 27.1,
-          "ic_max_hoje": 27.1,
-          "hora_ic_max_hoje": "11:27",
+          "temp_c": 25.7,
+          "ur_pct": 95,
+          "sensacao_c": 30.1,
+          "ic_c": 27.4,
+          "ic_max_hoje": 27.7,
+          "hora_ic_max_hoje": "11:24",
           "temp_max_hoje": 25.8,
           "hora_temp_max_hoje": "11:19",
-          "temp_pico_ic_hoje": 25.6,
-          "ur_pico_ic_hoje": 96,
+          "temp_pico_ic_hoje": 25.8,
+          "ur_pico_ic_hoje": 95,
           "faixa_pico_hoje": "Cuidado (27–32°C)",
           "cor_pico_hoje": "#CA8A04",
           "faixa": "Cuidado (27–32°C)",
           "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-01 11:27:08",
+          "ultima_leitura": "2026-12-01 11:52:38",
           "lat": -22.573707,
           "lon": -41.985545
         },
         {
           "codigo": "IRIODA15",
           "nome": "Rocha Leão / REBIO União",
-          "temp_c": 28.5,
-          "ur_pct": 81,
-          "sensacao_c": 34.4,
-          "ic_c": 33.6,
+          "temp_c": 27.2,
+          "ur_pct": 86,
+          "sensacao_c": 33.0,
+          "ic_c": 30.9,
           "ic_max_hoje": 36.9,
           "hora_ic_max_hoje": "09:49",
           "temp_max_hoje": 30.5,
@@ -6751,9 +6751,9 @@
           "ur_pico_ic_hoje": 74,
           "faixa_pico_hoje": "Alto · COR (36–40°C)",
           "cor_pico_hoje": "#EA580C",
-          "faixa": "Cuidado Extremo (32–36°C)",
-          "cor_hex": "#F97316",
-          "ultima_leitura": "2026-12-01 11:27:06",
+          "faixa": "Cuidado (27–32°C)",
+          "cor_hex": "#CA8A04",
+          "ultima_leitura": "2026-12-01 11:52:46",
           "lat": -22.426845,
           "lon": -42.020862
         }
@@ -7443,7 +7443,7 @@
           "fonte": "ecmwf-forecast"
         }
       ],
-      "captura_brt": "2026-12-01 11:34"
+      "captura_brt": "2026-12-01 12:00"
     },
     "previsao_8dias_calor": [
       {
@@ -7731,7 +7731,7 @@
     "sala_situacao": "Sala de Situação INEA",
     "titulo": "Boletim Hidrometeorológico Oficial",
     "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-    "data_coleta": "2026-12-01 11:32:26 BRT",
+    "data_coleta": "2026-12-01 11:57:47 BRT",
     "publicado_em": "29/11/2026 às 06h30",
     "fonte_pdf_sha256": "a824f6005ef9712a",
     "pdf_bytes": 593113,
@@ -8244,7 +8244,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-01 00z",
-    "atualizacao": "01/12/2026 11:31",
+    "atualizacao": "01/12/2026 11:57",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -8330,7 +8330,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "01/12/2026",
-    "atualizacao": "01/12/2026 11:31",
+    "atualizacao": "01/12/2026 11:57",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/01-12-2026-previsao-de-riscos-geo-hidrologicos-2",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -8508,7 +8508,7 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-01T14:33:57.919822",
+    "atualizado_em": "2026-12-01T14:59:19.704843",
     "proxima_mare": {
       "tipo": "PREAMAR",
       "hora": "20:34",
