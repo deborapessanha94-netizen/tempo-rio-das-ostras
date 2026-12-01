@@ -1,9 +1,15 @@
 {
   "orgao": "Instituto Nacional de Meteorologia - INMET",
   "portal_url": "https://portal.inmet.gov.br/noticias",
-  "coleta_iso": "2026-12-01 15:09:22",
+  "coleta_iso": "2026-12-01 23:50:00",
   "total_noticias": 10,
   "noticias": [
+    {
+      "titulo": "Painel El Niño: Boletim de novembro é divulgado",
+      "data": "01/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/painel-el-niño-boletim-de-novembro-é-divulgado",
+      "relevancia_sudeste": false
+    },
     {
       "titulo": "Dezembro: como será o clima no Brasil?",
       "data": "27/11/2026",
@@ -56,12 +62,6 @@
       "titulo": "Previsão para quarta-feira (18) e quinta-feira (19)",
       "data": "17/11/2026",
       "url": "https://portal.inmet.gov.br/noticias/previsão-para-quarta-feira-18-e-quinta-feira-19",
-      "relevancia_sudeste": false
-    },
-    {
-      "titulo": "Previsão para terça-feira (17) e quarta-feira (18)",
-      "data": "16/11/2026",
-      "url": "https://portal.inmet.gov.br/noticias/previsão-para-terça-feira-17-e-quarta-feira-18",
       "relevancia_sudeste": false
     }
   ]
