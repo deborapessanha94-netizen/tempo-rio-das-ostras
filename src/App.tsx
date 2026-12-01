@@ -91,6 +91,7 @@ import {
   downloadRemoteAsset,
   exportAllPanoramaSlidesPng,
   exportPanoramaCaptionTxt,
+  exportPanoramaRankingCard4kPng,
   exportPanoramaReelsVideo,
   exportPanoramaSlidePng,
 } from './utils/exportPanoramaInstagram';
@@ -443,7 +444,7 @@ export default function App() {
   const [alertaFiltroLocal, setAlertaFiltroLocal] = useState<'todos' | 'ostras' | 'outros'>('todos');
   const [panoramaSlideIdx, setPanoramaSlideIdx] = useState(0);
   const [copiedCaption, setCopiedCaption] = useState(false);
-  const [exportingPanoramaMode, setExportingPanoramaMode] = useState<'video' | 'slide' | 'all' | null>(null);
+  const [exportingPanoramaMode, setExportingPanoramaMode] = useState<'video' | 'slide' | 'all' | 'ranking' | null>(null);
   const [panoramaExportProgress, setPanoramaExportProgress] = useState<string>('');
 
   const subSection = activeSub[activeTab];
@@ -1265,6 +1266,20 @@ export default function App() {
   const handleDownloadPanoramaCaption = () => {
     if (!panoramaData) return;
     exportPanoramaCaptionTxt(panoramaCaption, panoramaData);
+  };
+
+  const handleDownloadPanoramaRanking = async () => {
+    if (!panoramaData || exportingPanoramaMode) return;
+    setExportingPanoramaMode('ranking');
+    try {
+      const isDark =
+        typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+      await exportPanoramaRankingCard4kPng(panoramaData, isDark);
+    } catch (err) {
+      console.error('Erro ao baixar imagem 4K do ranking:', err);
+    } finally {
+      setExportingPanoramaMode(null);
+    }
   };
 
   const rj = acumulados?.estacao_rio_jundia;
@@ -9216,9 +9231,24 @@ export default function App() {
               {/* RANKING PLUVIOMÉTRICO DAS ESTAÇÕES NO PERÍODO */}
               {panoramaData && panoramaData.rankingEstacoes.length > 0 && (
                 <div className="p-5 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-3">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#14213D] dark:text-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#14213D] dark:text-white">
                     <span>Ranking Pluviométrico por Estação ({panoramaData.labelPeriodo})</span>
-                    <span className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/70">6 estações monitoradas</span>
+                    <div className="flex items-center gap-3">
+                      <span className="text-[11px] font-mono font-normal text-slate-500 dark:text-[#E5E5E5]/70">
+                        {panoramaData.rankingEstacoes.length}{' '}
+                        {panoramaData.rankingEstacoes.length === 1 ? 'estação monitorada' : 'estações monitoradas'}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={exportingPanoramaMode !== null}
+                        onClick={handleDownloadPanoramaRanking}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-60"
+                        title="Baixar imagem fiel deste painel em resolução 4K Ultra HD (.PNG)"
+                      >
+                        <ArrowDownToLine className="w-3.5 h-3.5" />
+                        {exportingPanoramaMode === 'ranking' ? 'Gerando 4K...' : 'Baixar Imagem 4K (.PNG)'}
+                      </button>
+                    </div>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     {panoramaData.rankingEstacoes.map((st, idx) => {
@@ -9227,7 +9257,7 @@ export default function App() {
                       return (
                         <div
                           key={st.code}
-                          className="p-3 rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-2"
+                          className="p-3 rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-start gap-2"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-medium text-[#14213D] dark:text-white truncate">

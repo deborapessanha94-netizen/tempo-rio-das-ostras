@@ -765,3 +765,217 @@ export async function exportPanoramaReelsVideo(
   const videoBlob = await stopPromise;
   return triggerBlobDownload(videoBlob, filename);
 }
+
+
+export async function exportPanoramaRankingCard4kPng(
+  data: PanoramaExportData,
+  darkTheme = false
+): Promise<string> {
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    try {
+      await document.fonts.ready;
+    } catch {}
+  }
+
+  const stations = data.rankingEstacoes || [];
+  const cols = stations.length <= 2 ? Math.max(1, stations.length) : 3;
+  const rows = Math.max(1, Math.ceil(stations.length / cols));
+
+  // Resolucao 4K UHD (3840 px de largura; fator 3x sobre base 1280 px fiel ao painel na tela)
+  const W = 3840;
+  const outerMargin = 48;
+  const panelW = W - outerMargin * 2;
+  const panelPadX = 66;
+  const panelPadY = 60;
+  const headerH = 96;
+  const gridGap = 36;
+  const cardH = 386;
+  const panelH = panelPadY * 2 + headerH + rows * cardH + Math.max(0, rows - 1) * gridGap;
+  const H = panelH + outerMargin * 2;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Contexto 2D indisponível.');
+
+  const palette = darkTheme
+    ? {
+        pageBg: '#05080F',
+        panelBg: '#0B1324',
+        panelBorder: '#233354',
+        cardBg: '#14213D',
+        cardBorder: '#233354',
+        titleText: '#FFFFFF',
+        subText: 'rgba(229, 229, 229, 0.72)',
+        labelText: 'rgba(229, 229, 229, 0.78)',
+        mutedText: 'rgba(229, 229, 229, 0.62)',
+        totalText: '#FF8244',
+        daysText: '#FF8244',
+        barTrack: '#1E293B',
+        divider: 'rgba(35, 51, 84, 0.85)',
+      }
+    : {
+        pageBg: '#FFFFFF',
+        panelBg: '#F7F8FA',
+        panelBorder: '#E5E5E5',
+        cardBg: '#FFFFFF',
+        cardBorder: '#E5E5E5',
+        titleText: '#14213D',
+        subText: '#64748B',
+        labelText: '#475569',
+        mutedText: '#64748B',
+        totalText: '#14213D',
+        daysText: '#14213D',
+        barTrack: '#F1F5F9',
+        divider: '#F1F5F9',
+      };
+
+  // Fundo externo limpo
+  ctx.fillStyle = palette.pageBg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Painel principal (#F7F8FA / borda #E5E5E5 arredondado)
+  roundRectPath(ctx, outerMargin, outerMargin, panelW, panelH, 38);
+  ctx.fillStyle = palette.panelBg;
+  ctx.fill();
+  ctx.strokeStyle = palette.panelBorder;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Cabecalho do painel
+  const headerBaselineY = outerMargin + panelPadY + 42;
+  ctx.fillStyle = palette.titleText;
+  ctx.font = '600 42px Inter, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(
+    `Ranking Pluviométrico por Estação (${data.labelPeriodo})`,
+    outerMargin + panelPadX,
+    headerBaselineY
+  );
+
+  ctx.fillStyle = palette.subText;
+  ctx.font = '500 36px "JetBrains Mono", monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText(
+    `${stations.length} ${stations.length === 1 ? 'estação monitorada' : 'estações monitoradas'}`,
+    outerMargin + panelW - panelPadX,
+    headerBaselineY
+  );
+  ctx.textAlign = 'left';
+
+  // Grade 3 colunas com cards fidedignos ao print
+  const gridStartX = outerMargin + panelPadX;
+  const gridStartY = outerMargin + panelPadY + headerH;
+  const innerGridW = panelW - panelPadX * 2;
+  const cardW = (innerGridW - gridGap * (cols - 1)) / cols;
+  const maxRain = Math.max(0.1, data.maiorEstacaoChuva || 1);
+  const diaSuffix = data.totalDias === 1 ? 'dia' : 'dias';
+
+  stations.forEach((st, idx) => {
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    const cx = gridStartX + col * (cardW + gridGap);
+    const cy = gridStartY + row * (cardH + gridGap);
+    const cardPadX = 40;
+    const cardPadTop = 58;
+
+    roundRectPath(ctx, cx, cy, cardW, cardH, 28);
+    ctx.fillStyle = palette.cardBg;
+    ctx.fill();
+    ctx.strokeStyle = palette.cardBorder;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Linha 1: Posicao + Nome da Estacao | Total mm
+    const row1Y = cy + cardPadTop;
+    const totalStr = `${st.chuva_mm.toFixed(1)} mm`;
+    ctx.font = '700 40px "JetBrains Mono", monospace';
+    const totalW = ctx.measureText(totalStr).width;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = palette.totalText;
+    ctx.fillText(totalStr, cx + cardW - cardPadX, row1Y);
+    ctx.textAlign = 'left';
+
+    const rankStr = `${idx + 1}º`;
+    ctx.font = '700 40px Inter, sans-serif';
+    ctx.fillStyle = '#FF8244';
+    ctx.fillText(rankStr, cx + cardPadX, row1Y);
+    const rankW = ctx.measureText(rankStr).width + 20;
+
+    ctx.font = '600 40px Inter, sans-serif';
+    ctx.fillStyle = palette.titleText;
+    const availNameW = cardW - cardPadX * 2 - rankW - totalW - 28;
+    let stName = st.nome;
+    while (ctx.measureText(stName).width > availNameW && stName.length > 6) {
+      stName = `${stName.slice(0, -2)}…`;
+    }
+    ctx.fillText(stName, cx + cardPadX + rankW, row1Y);
+
+    // Barra de progresso laranja (#FF8244) alinhada igualmente em todos os cards
+    const barY = row1Y + 34;
+    const barW = cardW - cardPadX * 2;
+    const barH = 20;
+    roundRectPath(ctx, cx + cardPadX, barY, barW, barH, 10);
+    ctx.fillStyle = palette.barTrack;
+    ctx.fill();
+
+    const pct = Math.min(1, Math.max(0.015, st.chuva_mm / maxRain));
+    if (st.chuva_mm > 0) {
+      roundRectPath(ctx, cx + cardPadX, barY, Math.max(20, barW * pct), barH, 10);
+      ctx.fillStyle = '#FF8244';
+      ctx.fill();
+    }
+
+    // Divisor sutil abaixo da barra
+    const divY = barY + barH + 34;
+    ctx.strokeStyle = palette.divider;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx + cardPadX, divY);
+    ctx.lineTo(cx + cardW - cardPadX, divY);
+    ctx.stroke();
+
+    // Metadados (Dia mais chuvoso, Dias com chuva, Rajada maxima)
+    const line1Y = divY + 52;
+    const lineStep = 58;
+
+    const wettestTxt =
+      st.dia_mais_chuvoso_mm > 0 && st.dia_mais_chuvoso_label
+        ? `${st.dia_mais_chuvoso_label} (${st.dia_mais_chuvoso_mm.toFixed(1)} mm)`
+        : 'Sem chuva';
+
+    ctx.font = '500 34px Inter, sans-serif';
+    ctx.fillStyle = palette.labelText;
+    ctx.fillText('Dia mais chuvoso:', cx + cardPadX, line1Y);
+    ctx.font = '600 34px "JetBrains Mono", monospace';
+    ctx.fillStyle = palette.titleText;
+    ctx.textAlign = 'right';
+    ctx.fillText(wettestTxt, cx + cardW - cardPadX, line1Y);
+    ctx.textAlign = 'left';
+
+    const line2Y = line1Y + lineStep;
+    ctx.font = '500 34px Inter, sans-serif';
+    ctx.fillStyle = palette.labelText;
+    ctx.fillText('Dias com chuva:', cx + cardPadX, line2Y);
+    ctx.font = '600 34px "JetBrains Mono", monospace';
+    ctx.fillStyle = palette.daysText;
+    ctx.textAlign = 'right';
+    ctx.fillText(`${st.dias_chuva} de ${data.totalDias} ${diaSuffix}`, cx + cardW - cardPadX, line2Y);
+    ctx.textAlign = 'left';
+
+    if (st.rajada_max_kmh > 0) {
+      const line3Y = line2Y + lineStep;
+      ctx.font = '500 34px Inter, sans-serif';
+      ctx.fillStyle = palette.mutedText;
+      ctx.fillText('Rajada máxima:', cx + cardPadX, line3Y);
+      ctx.font = '500 34px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${st.rajada_max_kmh.toFixed(1)} km/h`, cx + cardW - cardPadX, line3Y);
+      ctx.textAlign = 'left';
+    }
+  });
+
+  const slug = sanitizePeriodSlug(data);
+  return exportCanvasToPngDownload(canvas, `ranking_estacoes_${slug}_4k.png`);
+}
