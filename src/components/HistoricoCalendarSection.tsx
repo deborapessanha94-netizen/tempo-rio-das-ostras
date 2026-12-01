@@ -164,20 +164,25 @@ export function resolveDayMetricsForScope(
     };
   }
   const resolvedName = st.nome || stationName || stationId;
+  const rainMm = Math.round(Math.max(0, Number(st.chuva_mm ?? 0)) * 10) / 10;
+  const gustKmh = Math.round(Math.max(0, Number(st.rajada_max_kmh ?? 0)) * 10) / 10;
+  const sustKmh = Math.round(Math.max(0, Number(st.vento_max_kmh ?? 0)) * 10) / 10;
+  const isInactiveDay = st.ativa === false && rainMm === 0 && gustKmh === 0 && sustKmh === 0;
   return {
-    rainMm: Math.round(Math.max(0, Number(st.chuva_mm ?? 0)) * 10) / 10,
+    rainMm,
     rainStation: resolvedName,
-    gustKmh: Math.round(Math.max(0, Number(st.rajada_max_kmh ?? 0)) * 10) / 10,
+    gustKmh,
     gustStation: resolvedName,
-    sustKmh: Math.round(Math.max(0, Number(st.vento_max_kmh ?? 0)) * 10) / 10,
+    sustKmh,
     sustStation: resolvedName,
-    hasData: true,
+    hasData: !isInactiveDay,
   };
 }
 
 export interface MonthSummaryStatsResult {
   rainyDays: number;
   totalDays: number;
+  hasDataInMonth: boolean;
   monthMeanTotalMm: number;
   monthMaxStationTotalMm: number;
   monthMaxStationName: string;
@@ -224,8 +229,9 @@ export function computeMonthStatsForScope(
       activePool.find((d) => d.estacoes_totais_dia?.[stationId]?.nome)?.estacoes_totais_dia?.[stationId]?.nome ||
       stationId;
     return {
-      rainyDays,
-      totalDays: activePool.length,
+      rainyDays: daysWithScopeData.length > 0 ? rainyDays : 0,
+      totalDays: daysWithScopeData.length,
+      hasDataInMonth: daysWithScopeData.length > 0,
       monthMeanTotalMm,
       monthMaxStationTotalMm,
       monthMaxStationName,
@@ -263,6 +269,7 @@ export function computeMonthStatsForScope(
   return {
     rainyDays,
     totalDays: monthDays.length,
+    hasDataInMonth: true,
     monthMeanTotalMm,
     monthMaxStationTotalMm,
     monthMaxStationName,
@@ -1121,13 +1128,18 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
           {stationOptions.map((st) => {
             const active = activeStationId === st.id;
             const stMonthMm = monthTotalByStation.get(st.id) ?? 0;
+            const stHasMonthData = monthDays.some((d) => resolveDayMetricsForScope(d, st.id, st.nome).hasData);
             const shortLbl = shortenStationChipName(st.nome, st.id);
             return (
               <button
                 key={st.id}
                 type="button"
                 onClick={() => setSelectedStationId(st.id)}
-                title={`${st.nome} (${st.id}) · Acumulado no mês: ${stMonthMm.toFixed(1)} mm`}
+                title={
+                  stHasMonthData
+                    ? `${st.nome} (${st.id}) · Acumulado no mês: ${stMonthMm.toFixed(1)} mm`
+                    : `${st.nome} (${st.id}) · Sem leituras registradas neste mês`
+                }
                 className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium border transition cursor-pointer inline-flex items-center gap-1.5 ${
                   active
                     ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#0B1324] border-[#14213D] dark:border-[#FF8244] font-semibold shadow-2xs'
@@ -1137,10 +1149,14 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
                 <span>{shortLbl}</span>
                 <span
                   className={`font-mono text-[10px] tabular-nums ${
-                    active ? 'opacity-90' : 'text-[#FF8244] font-semibold'
+                    active
+                      ? 'opacity-90'
+                      : stHasMonthData
+                      ? 'text-[#FF8244] font-semibold'
+                      : 'text-slate-400 dark:text-[#E5E5E5]/45'
                   }`}
                 >
-                  {stMonthMm.toFixed(1)} mm
+                  {stHasMonthData ? `${stMonthMm.toFixed(1)} mm` : 'Sem dados'}
                 </span>
               </button>
             );
@@ -1179,9 +1195,15 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
               </div>
               {monthStats && (
                 <div className="text-[10.5px] font-mono text-slate-500 dark:text-[#E5E5E5]/70 leading-snug">
-                  Acumulado mês: <strong className="text-[#FF8244]">{monthStats.monthMaxStationTotalMm.toFixed(1)} mm</strong> · + chuvoso:{' '}
-                  {formatDateBrFromIso(monthStats.wettestDay.data_iso).slice(0, 5)} ({monthStats.wettestMaxMm.toFixed(1)} mm) ·{' '}
-                  {monthStats.rainyDays} de {monthStats.totalDays} dias com chuva
+                  {monthStats.hasDataInMonth ? (
+                    <>
+                      Acumulado mês: <strong className="text-[#FF8244]">{monthStats.monthMaxStationTotalMm.toFixed(1)} mm</strong> · + chuvoso:{' '}
+                      {formatDateBrFromIso(monthStats.wettestDay.data_iso).slice(0, 5)} ({monthStats.wettestMaxMm.toFixed(1)} mm) ·{' '}
+                      {monthStats.rainyDays} de {monthStats.totalDays} dias com chuva
+                    </>
+                  ) : (
+                    <span>Sem leituras registradas nesta estação durante este mês</span>
+                  )}
                 </div>
               )}
             </div>

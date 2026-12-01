@@ -42,7 +42,7 @@ except ImportError:
         BASE_DIR = Path(__file__).resolve().parent.parent
         DATA_DIR = BASE_DIR / "data"
         BRT = timezone(timedelta(hours=-3))
-        START_DATE = date(2026, 10, 1)
+        START_DATE = date(2026, 8, 1)
         WU_KEYS = [
             "ff90f212a6984a7390f212a698ea73cc",
             "e1f10a1e78da46f5b10a1e78da96f525",

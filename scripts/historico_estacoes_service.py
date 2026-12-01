@@ -25,7 +25,7 @@ DATA_DIR = BASE_DIR / "data"
 DOCS_DIR = BASE_DIR / "docs"
 
 BRT = timezone(timedelta(hours=-3))
-START_DATE = date(2026, 10, 1)
+START_DATE = date(2026, 8, 1)
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
@@ -503,10 +503,18 @@ def fetch_cemaden_station_history(pcd_id="18789"):
     Busca o historico horario oficial da PCD CEMADEN (PCD 18789 Palmital / Casimiro-Ostras)
     convertendo UTC para BRT (UTC-3) e agrupando por data_iso e hora.
     """
-    url = f"https://mapservices.cemaden.gov.br/MapaInterativoWS/resources/horario/{pcd_id}/2000"
-    try:
-        data = fetch_json(url, timeout=15)
-    except Exception:
+    hours_needed = max(3500, ((date.today() - START_DATE).days + 7) * 24)
+    data = None
+    for hrs_try, to_sec in ((hours_needed, 28), (3200, 22), (2400, 18)):
+        url = f"https://mapservices.cemaden.gov.br/MapaInterativoWS/resources/horario/{pcd_id}/{hrs_try}"
+        try:
+            cand = fetch_json(url, timeout=to_sec)
+            if isinstance(cand, dict) and cand.get("datas"):
+                data = cand
+                break
+        except Exception:
+            continue
+    if not data:
         return {}
     if not data or not isinstance(data, dict):
         return {}
@@ -562,42 +570,63 @@ def fetch_cemaden_station_history(pcd_id="18789"):
 
 def fetch_open_meteo_reference(start_dt, end_dt):
     """
-    Busca dados horários do Open-Meteo para Rio das Ostras (-22.5269, -41.9450)
-    para complementar pressão ao nível do mar, código sinótico (weather_code) e cobertura de nuvens.
+    Busca dados horarios do Open-Meteo para Rio das Ostras (-22.5269, -41.9450),
+    combinando Archive API (para meses anteriores > 90d, como Agosto/Setembro)
+    e Forecast past_days (para os ultimos dias/tempo real).
     """
-    days_diff = (date.today() - start_dt).days + 2
-    past_days = min(max(days_diff, 45), 92)
-    url = (
+    ref = {}
+
+    def _merge_hourly_payload(payload):
+        if not payload or "hourly" not in payload:
+            return
+        h = payload["hourly"]
+        times = h.get("time", [])
+        for idx, t_str in enumerate(times):
+            if len(t_str) < 13:
+                continue
+            d_key = t_str[:10]
+            hr_key = t_str[11:13]
+            ref.setdefault(d_key, {})[hr_key] = {
+                "temp": safe_float(h.get("temperature_2m", [None])[idx]),
+                "humidity": safe_float(h.get("relative_humidity_2m", [None])[idx]),
+                "rain_mm": safe_float(h.get("precipitation", [0.0])[idx], 0.0),
+                "weather_code": h.get("weather_code", [0])[idx],
+                "pressure": safe_float(h.get("pressure_msl", [None])[idx]),
+                "cloud_cover": safe_float(h.get("cloud_cover", [None])[idx]),
+                "wind_speed": safe_float(h.get("wind_speed_10m", [0.0])[idx], 0.0),
+                "wind_dir": safe_float(h.get("wind_direction_10m", [None])[idx]),
+                "wind_gust": safe_float(h.get("wind_gusts_10m", [0.0])[idx], 0.0),
+            }
+
+    # 1. Historico completo via Archive API (cobre Agosto, Setembro, Outubro, Novembro...)
+    today_local = date.today()
+    archive_end = min(end_dt, today_local - timedelta(days=2))
+    if start_dt <= archive_end:
+        arch_url = (
+            f"https://archive-api.open-meteo.com/v1/archive?latitude=-22.5269&longitude=-41.9450"
+            f"&start_date={start_dt.strftime('%Y-%m-%d')}&end_date={archive_end.strftime('%Y-%m-%d')}"
+            f"&hourly=temperature_2m,relative_humidity_2m,precipitation,weather_code,pressure_msl,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+            f"&timezone=America%2FSao_Paulo"
+        )
+        try:
+            _merge_hourly_payload(fetch_json(arch_url, timeout=20))
+        except Exception as e:
+            print(f"   [AVISO] Open-Meteo Archive indisponivel: {e}")
+
+    # 2. Ultimos dias / tempo real via Forecast API
+    days_diff = (today_local - start_dt).days + 2
+    past_days = min(max(days_diff, 14), 92)
+    fc_url = (
         f"https://api.open-meteo.com/v1/forecast?latitude=-22.5269&longitude=-41.9450"
         f"&past_days={past_days}&forecast_days=1"
         f"&hourly=temperature_2m,relative_humidity_2m,precipitation,weather_code,pressure_msl,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
         f"&timezone=America%2FSao_Paulo"
     )
-    ref = {}
     try:
-        data = fetch_json(url, timeout=15)
-        if data and "hourly" in data:
-            h = data["hourly"]
-            times = h.get("time", [])
-            for idx, t_str in enumerate(times):
-                # t_str format: '2026-10-01T00:00'
-                if len(t_str) < 13:
-                    continue
-                d_key = t_str[:10]
-                hr_key = t_str[11:13]
-                ref.setdefault(d_key, {})[hr_key] = {
-                    "temp": safe_float(h.get("temperature_2m", [None])[idx]),
-                    "humidity": safe_float(h.get("relative_humidity_2m", [None])[idx]),
-                    "rain_mm": safe_float(h.get("precipitation", [0.0])[idx], 0.0),
-                    "weather_code": h.get("weather_code", [0])[idx],
-                    "pressure": safe_float(h.get("pressure_msl", [None])[idx]),
-                    "cloud_cover": safe_float(h.get("cloud_cover", [None])[idx]),
-                    "wind_speed": safe_float(h.get("wind_speed_10m", [0.0])[idx], 0.0),
-                    "wind_dir": safe_float(h.get("wind_direction_10m", [None])[idx]),
-                    "wind_gust": safe_float(h.get("wind_gusts_10m", [0.0])[idx], 0.0),
-                }
+        _merge_hourly_payload(fetch_json(fc_url, timeout=15))
     except Exception as e:
-        print(f"   [AVISO] Open-Meteo complementar indisponível: {e}")
+        print(f"   [AVISO] Open-Meteo Forecast complementar indisponivel: {e}")
+
     return ref
 
 
@@ -1074,7 +1103,7 @@ def export_excel_and_csv(hourly_rows, daily_summaries, monthly_summaries):
                 f"{min(d['temp_min_c'] for d in daily_summaries if d['temp_min_c'] is not None)}° a {max(d['temp_max_c'] for d in daily_summaries if d['temp_max_c'] is not None)}°C",
                 "-",
                 "-",
-                "Série Histórica Completa Outubro-Novembro/2026",
+                f"Série Histórica Completa ({MESES_PT[START_DATE.month]}-{MESES_PT[daily_summaries[-1]['mes_num']]}/{daily_summaries[-1]['ano']})" if daily_summaries else "Série Histórica Completa",
                 "Todos os Sistemas Sinóticos Registrados no Período",
                 f"Total de {sum(1 for d in daily_summaries if d['chuva_maior_estacao_mm'] >= 0.2)} dias com registro de chuva nas estações",
                 f"Acumulado Geral: {total_rain_all:.1f} mm (Média Rede) | {st_all[best_all_id]:.1f} mm ({best_all_name})",
@@ -1681,6 +1710,7 @@ def update_historical_spreadsheet(force_refresh_all=False):
                 "chuva_mm": round(st_day_rain_totals[s["id"]], 1),
                 "rajada_max_kmh": round(st_day_max_gust[s["id"]], 1),
                 "vento_max_kmh": round(st_day_max_wind[s["id"]], 1),
+                "ativa": len(day_st_data.get(s["id"], {})) > 0,
             }
             for s in STATIONS_META
         }

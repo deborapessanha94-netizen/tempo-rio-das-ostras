@@ -984,11 +984,55 @@ export default function App() {
 
   const mensalOutubro = historico?.resumo_mensal?.find((m) => m.ano_mes === '2026-10') || historico?.resumo_mensal?.[0];
   const mensalNovembro = historico?.resumo_mensal?.find((m) => m.ano_mes === '2026-11');
-  const novMaxIso = useMemo(() => {
-    const nov = (historico?.resumo_diario ?? []).filter((d) => d.data_iso?.startsWith('2026-11'));
-    return nov.length > 0 ? nov[nov.length - 1].data_iso : '2026-11-30';
+  const availablePanoramaMonths = useMemo(() => {
+    const mNames = [
+      '', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+    ];
+    const map = new Map<string, { ym: string; name: string; label: string; minIso: string; maxIso: string; dayCount: number }>();
+    for (const d of historico?.resumo_diario ?? []) {
+      const iso = d?.data_iso;
+      if (!iso || iso.length < 10) continue;
+      const ym = iso.slice(0, 7);
+      const cur = map.get(ym);
+      if (!cur) {
+        const [yy, mm] = ym.split('-').map(Number);
+        const mName = mNames[mm || 1] || ym;
+        map.set(ym, {
+          ym,
+          name: mName,
+          label: `${mName} / ${yy}`,
+          minIso: iso,
+          maxIso: iso,
+          dayCount: Number(iso.slice(8, 10)) || 1,
+        });
+      } else {
+        if (iso < cur.minIso) cur.minIso = iso;
+        if (iso > cur.maxIso) {
+          cur.maxIso = iso;
+          cur.dayCount = Math.max(cur.dayCount, Number(iso.slice(8, 10)) || cur.dayCount);
+        }
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => a.ym.localeCompare(b.ym));
   }, [historico]);
-  const novMaxDayNum = Math.max(14, Number(novMaxIso.slice(8, 10)) || 30);
+
+  const activePanoramaMonth = useMemo(() => {
+    const ym = panoramaStart.slice(0, 7);
+    const found = availablePanoramaMonths.find((m) => m.ym === ym);
+    if (found) return found;
+    return (
+      availablePanoramaMonths[availablePanoramaMonths.length - 1] || {
+        ym: '2026-11',
+        name: 'Novembro',
+        label: 'Novembro / 2026',
+        minIso: '2026-11-01',
+        maxIso: '2026-11-30',
+        dayCount: 30,
+      }
+    );
+  }, [availablePanoramaMonths, panoramaStart]);
+
   const bannerMes = mensalNovembro || mensalOutubro;
 
   const panoramaData = useMemo(() => {
@@ -1014,6 +1058,7 @@ export default function App() {
         chuva_mm: number;
         rajada_max_kmh: number;
         dias_chuva: number;
+        active_days: number;
         dia_mais_chuvoso_mm: number;
         dia_mais_chuvoso_iso: string | null;
         dia_mais_chuvoso_label: string | null;
@@ -1030,12 +1075,18 @@ export default function App() {
             chuva_mm: 0,
             rajada_max_kmh: 0,
             dias_chuva: 0,
+            active_days: 0,
             dia_mais_chuvoso_mm: 0,
             dia_mais_chuvoso_iso: null,
             dia_mais_chuvoso_label: null,
           };
         }
         const dayRain = Number(info.chuva_mm || 0);
+        const dayGust = Number(info.rajada_max_kmh || 0);
+        const dayWind = Number(info.vento_max_kmh || 0);
+        if (info.ativa !== false || dayRain > 0 || dayGust > 0 || dayWind > 0) {
+          stationTotals[code].active_days += 1;
+        }
         stationTotals[code].chuva_mm += dayRain;
         if (dayRain > 0.05) {
           stationTotals[code].dias_chuva += 1;
@@ -1045,8 +1096,8 @@ export default function App() {
           stationTotals[code].dia_mais_chuvoso_iso = d.data_iso;
           stationTotals[code].dia_mais_chuvoso_label = dayLabel;
         }
-        if ((info.rajada_max_kmh || 0) > stationTotals[code].rajada_max_kmh) {
-          stationTotals[code].rajada_max_kmh = info.rajada_max_kmh || 0;
+        if (dayGust > stationTotals[code].rajada_max_kmh) {
+          stationTotals[code].rajada_max_kmh = dayGust;
         }
       });
     });
@@ -1056,8 +1107,9 @@ export default function App() {
       0
     );
 
-    const sortedStations = Object.entries(stationTotals)
-      .map(([code, data]) => ({ code, ...data }))
+    const allStationsArr = Object.entries(stationTotals).map(([code, data]) => ({ code, ...data }));
+    const activeStationsArr = allStationsArr.filter((s) => s.active_days > 0);
+    const sortedStations = (activeStationsArr.length > 0 ? activeStationsArr : allStationsArr)
       .sort((a, b) => b.chuva_mm - a.chuva_mm);
 
     const maiorEstacao = sortedStations[0] || {
@@ -1171,7 +1223,7 @@ export default function App() {
         : '',
       ``,
       `Acompanhe a cobertura oficial completa em tempo real: @tempoemriodasostras`,
-      `#RioDasOstras #Meteorologia #Chuva #PrevisaoDoTempo #DefesaCivil #Clima #Novembro2026`
+      `#RioDasOstras #Meteorologia #Chuva #PrevisaoDoTempo #DefesaCivil #Clima`
     ].filter(Boolean);
     return lines.join('\n');
   }, [panoramaData]);
@@ -9036,37 +9088,28 @@ export default function App() {
                       <Calendar className="w-4 h-4 text-[#FF8244]" />
                       <span>Escolha o Mês:</span>
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPanoramaPreset('custom');
-                          setPanoramaStart('2026-11-01');
-                          setPanoramaEnd(novMaxIso);
-                        }}
-                        className={`py-2 px-3 text-xs font-semibold rounded-lg border transition cursor-pointer text-center ${
-                          panoramaStart.startsWith('2026-11')
-                            ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#0B1324] border-[#14213D] dark:border-[#FF8244] shadow-xs'
-                            : 'bg-white dark:bg-[#14213D] text-slate-700 dark:text-[#E5E5E5] border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244]'
-                        }`}
-                      >
-                        Novembro / 2026
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPanoramaPreset('custom');
-                          setPanoramaStart('2026-10-01');
-                          setPanoramaEnd('2026-10-31');
-                        }}
-                        className={`py-2 px-3 text-xs font-semibold rounded-lg border transition cursor-pointer text-center ${
-                          panoramaStart.startsWith('2026-10')
-                            ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#0B1324] border-[#14213D] dark:border-[#FF8244] shadow-xs'
-                            : 'bg-white dark:bg-[#14213D] text-slate-700 dark:text-[#E5E5E5] border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244]'
-                        }`}
-                      >
-                        Outubro / 2026
-                      </button>
+                    <div className="flex flex-wrap gap-2">
+                      {availablePanoramaMonths.map((mItem) => {
+                        const isActiveM = panoramaStart.startsWith(mItem.ym);
+                        return (
+                          <button
+                            key={mItem.ym}
+                            type="button"
+                            onClick={() => {
+                              setPanoramaPreset('custom');
+                              setPanoramaStart(mItem.minIso);
+                              setPanoramaEnd(mItem.maxIso);
+                            }}
+                            className={`py-2 px-3 text-xs font-semibold rounded-lg border transition cursor-pointer text-center ${
+                              isActiveM
+                                ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#0B1324] border-[#14213D] dark:border-[#FF8244] shadow-xs'
+                                : 'bg-white dark:bg-[#14213D] text-slate-700 dark:text-[#E5E5E5] border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244]'
+                            }`}
+                          >
+                            {mItem.label}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -9081,13 +9124,8 @@ export default function App() {
                         type="button"
                         onClick={() => {
                           setPanoramaPreset('custom');
-                          if (panoramaStart.startsWith('2026-11')) {
-                            setPanoramaStart('2026-11-01');
-                            setPanoramaEnd(novMaxIso);
-                          } else {
-                            setPanoramaStart('2026-10-01');
-                            setPanoramaEnd('2026-10-31');
-                          }
+                          setPanoramaStart(activePanoramaMonth.minIso);
+                          setPanoramaEnd(activePanoramaMonth.maxIso);
                         }}
                         className="text-[11px] font-medium text-[#14213D] dark:text-[#FF8244] hover:underline cursor-pointer"
                       >
@@ -9100,8 +9138,8 @@ export default function App() {
                         <input
                           type="date"
                           value={panoramaStart}
-                          min={panoramaStart.startsWith('2026-11') ? '2026-11-01' : '2026-10-01'}
-                          max={panoramaStart.startsWith('2026-11') ? novMaxIso : '2026-10-31'}
+                          min={activePanoramaMonth.minIso}
+                          max={activePanoramaMonth.maxIso}
                           onChange={(e) => {
                             setPanoramaPreset('custom');
                             setPanoramaStart(e.target.value);
@@ -9114,8 +9152,8 @@ export default function App() {
                         <input
                           type="date"
                           value={panoramaEnd}
-                          min={panoramaStart.startsWith('2026-11') ? '2026-11-01' : '2026-10-01'}
-                          max={panoramaStart.startsWith('2026-11') ? novMaxIso : '2026-10-31'}
+                          min={activePanoramaMonth.minIso}
+                          max={activePanoramaMonth.maxIso}
                           onChange={(e) => {
                             setPanoramaPreset('custom');
                             setPanoramaEnd(e.target.value);
@@ -9130,17 +9168,14 @@ export default function App() {
                 {/* BOTÕES DE CADA DIA DO MÊS ATIVO */}
                 <div className="pt-3 border-t border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-500 dark:text-[#E5E5E5]/70">
-                    <span>Clique em um dia de {panoramaStart.startsWith('2026-11') ? 'Novembro' : 'Outubro'}:</span>
+                    <span>Clique em um dia de {activePanoramaMonth.name}:</span>
                     <span className="font-mono text-slate-600 dark:text-[#E5E5E5]/80">
                       Período ativo: {panoramaStart.slice(8, 10)}/{panoramaStart.slice(5, 7)} a {panoramaEnd.slice(8, 10)}/{panoramaEnd.slice(5, 7)}
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1">
-                    {(panoramaStart.startsWith('2026-11')
-                      ? Array.from({ length: novMaxDayNum }, (_, i) => i + 1)
-                      : Array.from({ length: 31 }, (_, i) => i + 1)
-                    ).map((diaNum) => {
-                      const monthPrefix = panoramaStart.startsWith('2026-11') ? '2026-11' : '2026-10';
+                    {Array.from({ length: activePanoramaMonth.dayCount }, (_, i) => i + 1).map((diaNum) => {
+                      const monthPrefix = activePanoramaMonth.ym;
                       const dStr = `${monthPrefix}-${String(diaNum).padStart(2, '0')}`;
                       const isSingle = panoramaStart === dStr && panoramaEnd === dStr;
                       const isInRange = dStr >= panoramaStart && dStr <= panoramaEnd;
@@ -9153,7 +9188,7 @@ export default function App() {
                             setPanoramaStart(dStr);
                             setPanoramaEnd(dStr);
                           }}
-                          title={`Ver dados do dia ${diaNum}/${monthPrefix.slice(5)}/2026`}
+                          title={`Ver dados do dia ${diaNum}/${monthPrefix.slice(5)}/${monthPrefix.slice(0, 4)}`}
                           className={`w-7 h-7 text-xs font-mono font-semibold rounded-md transition cursor-pointer flex items-center justify-center ${
                             isSingle
                               ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#0B1324] shadow-xs'

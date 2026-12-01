@@ -388,6 +388,7 @@ export interface HistoricoDiaEstacao {
   chuva_mm: number;
   rajada_max_kmh?: number;
   vento_max_kmh?: number;
+  ativa?: boolean;
 }
 
 export interface HistoricoResumoDiario {
