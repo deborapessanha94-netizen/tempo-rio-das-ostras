@@ -997,18 +997,44 @@ export default function App() {
     ).length;
 
     // Station totals
-    const stationTotals: Record<string, { nome: string; chuva_mm: number; rajada_max_kmh: number }> = {};
+    const stationTotals: Record<
+      string,
+      {
+        nome: string;
+        chuva_mm: number;
+        rajada_max_kmh: number;
+        dias_chuva: number;
+        dia_mais_chuvoso_mm: number;
+        dia_mais_chuvoso_iso: string | null;
+        dia_mais_chuvoso_label: string | null;
+      }
+    > = {};
     filtered.forEach((d) => {
       const ests = d.estacoes_totais_dia || {};
+      const dtParts = String(d.data_iso || '').split('-');
+      const dayLabel = dtParts.length === 3 ? `${dtParts[2]}/${dtParts[1]}` : d.data_br || d.data_iso;
       Object.entries(ests).forEach(([code, info]) => {
         if (!stationTotals[code]) {
           stationTotals[code] = {
             nome: info.nome || code,
             chuva_mm: 0,
             rajada_max_kmh: 0,
+            dias_chuva: 0,
+            dia_mais_chuvoso_mm: 0,
+            dia_mais_chuvoso_iso: null,
+            dia_mais_chuvoso_label: null,
           };
         }
-        stationTotals[code].chuva_mm += info.chuva_mm || 0;
+        const dayRain = Number(info.chuva_mm || 0);
+        stationTotals[code].chuva_mm += dayRain;
+        if (dayRain > 0.05) {
+          stationTotals[code].dias_chuva += 1;
+        }
+        if (dayRain > stationTotals[code].dia_mais_chuvoso_mm) {
+          stationTotals[code].dia_mais_chuvoso_mm = dayRain;
+          stationTotals[code].dia_mais_chuvoso_iso = d.data_iso;
+          stationTotals[code].dia_mais_chuvoso_label = dayLabel;
+        }
         if ((info.rajada_max_kmh || 0) > stationTotals[code].rajada_max_kmh) {
           stationTotals[code].rajada_max_kmh = info.rajada_max_kmh || 0;
         }
@@ -1116,7 +1142,12 @@ export default function App() {
       ``,
       `📊 Ranking por Estação Pluviométrica:`,
       ...panoramaData.rankingEstacoes.map(
-        (s, i) => ` ${i + 1}. ${s.nome}: ${s.chuva_mm.toFixed(1)} mm`
+        (s, i) =>
+          ` ${i + 1}. ${s.nome}: ${s.chuva_mm.toFixed(1)} mm (${s.dias_chuva} de ${panoramaData.totalDias} dias com chuva${
+            s.dia_mais_chuvoso_mm > 0 && s.dia_mais_chuvoso_label
+              ? `; +chuvoso ${s.dia_mais_chuvoso_label}: ${s.dia_mais_chuvoso_mm.toFixed(1)} mm`
+              : ''
+          })`
       ),
       ``,
       panoramaData.maxGust > 0
@@ -9122,12 +9153,28 @@ export default function App() {
                               style={{ width: `${pct}%` }}
                             />
                           </div>
-                          {st.rajada_max_kmh > 0 && (
-                            <div className="text-[10px] text-slate-500 dark:text-[#E5E5E5]/60 flex items-center justify-between">
-                              <span>Rajada máxima:</span>
-                              <span className="font-mono font-medium">{st.rajada_max_kmh.toFixed(1)} km/h</span>
+                          <div className="pt-1.5 mt-0.5 border-t border-slate-100 dark:border-[#233354]/70 space-y-1 text-[10.5px]">
+                            <div className="text-slate-600 dark:text-[#E5E5E5]/75 flex items-center justify-between gap-2">
+                              <span>Dia mais chuvoso:</span>
+                              <span className="font-mono font-semibold text-[#14213D] dark:text-white">
+                                {st.dia_mais_chuvoso_mm > 0 && st.dia_mais_chuvoso_label
+                                  ? `${st.dia_mais_chuvoso_label} (${st.dia_mais_chuvoso_mm.toFixed(1)} mm)`
+                                  : 'Sem chuva'}
+                              </span>
                             </div>
-                          )}
+                            <div className="text-slate-600 dark:text-[#E5E5E5]/75 flex items-center justify-between gap-2">
+                              <span>Dias com chuva:</span>
+                              <span className="font-mono font-semibold text-[#14213D] dark:text-[#FF8244]">
+                                {st.dias_chuva} de {panoramaData.totalDias} {panoramaData.totalDias === 1 ? 'dia' : 'dias'}
+                              </span>
+                            </div>
+                            {st.rajada_max_kmh > 0 && (
+                              <div className="text-slate-500 dark:text-[#E5E5E5]/60 flex items-center justify-between gap-2">
+                                <span>Rajada máxima:</span>
+                                <span className="font-mono font-medium">{st.rajada_max_kmh.toFixed(1)} km/h</span>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       );
                     })}
@@ -9409,6 +9456,16 @@ export default function App() {
                                   </div>
                                   <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
                                     <div className="bg-[#FF8244] h-1.5 rounded-full" style={{ width: `${pct}%` }} />
+                                  </div>
+                                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-300">
+                                    <span>
+                                      {st.dia_mais_chuvoso_mm > 0 && st.dia_mais_chuvoso_label
+                                        ? `+Chuvoso: ${st.dia_mais_chuvoso_label} (${st.dia_mais_chuvoso_mm.toFixed(1)} mm)`
+                                        : 'Sem chuva no período'}
+                                    </span>
+                                    <span>
+                                      {st.dias_chuva}/{panoramaData?.totalDias} dias
+                                    </span>
                                   </div>
                                 </div>
                               );
