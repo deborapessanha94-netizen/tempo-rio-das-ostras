@@ -87,6 +87,13 @@ import { ChartMetric, HourlyChart, HourlyPoint } from './components/HourlyChart'
 import { exportChartToInstagramPng, InstagramFormat } from './utils/exportChartInstagram';
 import { exportHeatIndicesToInstagramPng } from './utils/exportHeatInstagram';
 import { exportWindRoseToInstagramPng } from './utils/exportWindRoseInstagram';
+import {
+  downloadRemoteAsset,
+  exportAllPanoramaSlidesPng,
+  exportPanoramaCaptionTxt,
+  exportPanoramaReelsVideo,
+  exportPanoramaSlidePng,
+} from './utils/exportPanoramaInstagram';
 import { RiverChart } from './components/RiverChart';
 import { buildMergedDailyHistoryMap, HistoricoCalendarSection } from './components/HistoricoCalendarSection';
 import {
@@ -436,6 +443,8 @@ export default function App() {
   const [alertaFiltroLocal, setAlertaFiltroLocal] = useState<'todos' | 'ostras' | 'outros'>('todos');
   const [panoramaSlideIdx, setPanoramaSlideIdx] = useState(0);
   const [copiedCaption, setCopiedCaption] = useState(false);
+  const [exportingPanoramaMode, setExportingPanoramaMode] = useState<'video' | 'slide' | 'all' | null>(null);
+  const [panoramaExportProgress, setPanoramaExportProgress] = useState<string>('');
 
   const subSection = activeSub[activeTab];
   const showSub = (id: string) => subSection === 'all' || subSection === id;
@@ -1174,6 +1183,88 @@ export default function App() {
     } catch {
       setCopiedCaption(false);
     }
+  };
+
+  const handleDownloadPanoramaVideo = async () => {
+    if (!panoramaData || exportingPanoramaMode) return;
+    setExportingPanoramaMode('video');
+    setPanoramaExportProgress('');
+    try {
+      if (panoramaData.isOutubroFull) {
+        await downloadRemoteAsset(
+          `${SITE_BASE}/img/panorama/video_reels_outubro_2026.mp4`,
+          'video_reels_outubro_2026.mp4'
+        );
+      } else {
+        await exportPanoramaReelsVideo(panoramaData, SITE_BASE, (pct) =>
+          setPanoramaExportProgress(`${pct}%`)
+        );
+      }
+    } catch (err) {
+      console.error('Erro ao exportar video Reels:', err);
+      try {
+        await exportPanoramaSlidePng(panoramaData, 0, 'stories', SITE_BASE);
+      } catch {}
+    } finally {
+      setExportingPanoramaMode(null);
+      setPanoramaExportProgress('');
+    }
+  };
+
+  const handleDownloadPanoramaSlide = async (fmt: 'feed' | 'stories') => {
+    if (!panoramaData || exportingPanoramaMode) return;
+    setExportingPanoramaMode('slide');
+    setPanoramaExportProgress('');
+    try {
+      if (panoramaData.isOutubroFull) {
+        const slideFile = PANORAMA_SLIDES[panoramaSlideIdx]?.file || 'lamina_01.png';
+        await downloadRemoteAsset(
+          `${SITE_BASE}/img/panorama/${fmt}/${slideFile}`,
+          `panorama_outubro_2026_${fmt}_lamina_${panoramaSlideIdx + 1}.png`
+        );
+      } else {
+        await exportPanoramaSlidePng(panoramaData, panoramaSlideIdx, fmt, SITE_BASE);
+      }
+    } catch (err) {
+      console.error('Erro ao baixar lamina PNG:', err);
+    } finally {
+      setExportingPanoramaMode(null);
+      setPanoramaExportProgress('');
+    }
+  };
+
+  const handleDownloadAllPanoramaSlides = async (fmt: 'feed' | 'stories') => {
+    if (!panoramaData || exportingPanoramaMode) return;
+    setExportingPanoramaMode('all');
+    setPanoramaExportProgress(`1/${PANORAMA_SLIDES.length}`);
+    try {
+      if (panoramaData.isOutubroFull) {
+        for (let i = 0; i < PANORAMA_SLIDES.length; i++) {
+          setPanoramaExportProgress(`${i + 1}/${PANORAMA_SLIDES.length}`);
+          await downloadRemoteAsset(
+            `${SITE_BASE}/img/panorama/${fmt}/${PANORAMA_SLIDES[i].file}`,
+            `panorama_outubro_2026_${fmt}_lamina_${i + 1}.png`
+          );
+          if (i < PANORAMA_SLIDES.length - 1) {
+            await new Promise((r) => window.setTimeout(r, 380));
+          }
+        }
+      } else {
+        await exportAllPanoramaSlidesPng(panoramaData, fmt, SITE_BASE, (cur, tot) =>
+          setPanoramaExportProgress(`${cur}/${tot}`)
+        );
+      }
+    } catch (err) {
+      console.error('Erro ao baixar todas as laminas:', err);
+    } finally {
+      setExportingPanoramaMode(null);
+      setPanoramaExportProgress('');
+    }
+  };
+
+  const handleDownloadPanoramaCaption = () => {
+    if (!panoramaData) return;
+    exportPanoramaCaptionTxt(panoramaCaption, panoramaData);
   };
 
   const rj = acumulados?.estacao_rio_jundia;
@@ -9266,26 +9357,42 @@ export default function App() {
                   </div>
                 )}
 
-                {panoramaData?.isOutubroFull ? (
-                  <a
-                    href={`${SITE_BASE}/img/panorama/video_reels_outubro_2026.mp4`}
-                    download="video_reels_outubro_2026.mp4"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity"
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  <button
+                    type="button"
+                    disabled={!panoramaData || exportingPanoramaMode !== null}
+                    onClick={handleDownloadPanoramaVideo}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-60"
                   >
                     <ArrowDownToLine className="w-4 h-4" />
-                    Baixar Vídeo Master (.MP4)
-                  </a>
-                ) : (
-                  <button
-                    onClick={handleCopyCaption}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity cursor-pointer"
-                  >
-                    {copiedCaption ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                    {copiedCaption ? 'Legenda e Dados Copiados!' : 'Copiar Dados do Período para Post'}
+                    {exportingPanoramaMode === 'video'
+                      ? `Gerando Vídeo Reels${panoramaExportProgress ? ` (${panoramaExportProgress})` : '...'}`
+                      : panoramaData?.isOutubroFull
+                      ? 'Baixar Vídeo Master (.MP4)'
+                      : 'Baixar Vídeo Reels (9:16)'}
                   </button>
-                )}
+
+                  {!panoramaData?.isOutubroFull && (
+                    <button
+                      type="button"
+                      disabled={!panoramaData || exportingPanoramaMode !== null}
+                      onClick={() => handleDownloadPanoramaSlide('stories')}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#0B1324] text-[#14213D] dark:text-white hover:border-[#FF8244] transition-colors cursor-pointer disabled:opacity-60"
+                    >
+                      <ArrowDownToLine className="w-3.5 h-3.5 text-[#FF8244]" />
+                      Baixar Capa (9:16 PNG)
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleCopyCaption}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#0B1324] text-[#14213D] dark:text-white hover:border-[#FF8244] transition-colors cursor-pointer"
+                  >
+                    {copiedCaption ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedCaption ? 'Copiado!' : 'Copiar Dados'}
+                  </button>
+                </div>
               </section>
             )}
 
@@ -9319,25 +9426,36 @@ export default function App() {
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
-                    {panoramaData?.isOutubroFull ? (
-                      <a
-                        href={`${SITE_BASE}/img/panorama/${subSection === 'feed' ? 'feed' : 'stories'}/${PANORAMA_SLIDES[panoramaSlideIdx].file}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity"
-                      >
-                        <ArrowDownToLine className="w-3.5 h-3.5" />
-                        Baixar PNG HD
-                      </a>
-                    ) : (
-                      <button
-                        onClick={handleCopyCaption}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity cursor-pointer"
-                      >
-                        {copiedCaption ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                        {copiedCaption ? 'Copiado!' : 'Copiar Texto da Lâmina'}
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      disabled={!panoramaData || exportingPanoramaMode !== null}
+                      onClick={() => handleDownloadPanoramaSlide(subSection === 'feed' ? 'feed' : 'stories')}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-60"
+                    >
+                      <ArrowDownToLine className="w-3.5 h-3.5" />
+                      {exportingPanoramaMode === 'slide' ? 'Gerando...' : 'Baixar Lâmina PNG'}
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={!panoramaData || exportingPanoramaMode !== null}
+                      onClick={() => handleDownloadAllPanoramaSlides(subSection === 'feed' ? 'feed' : 'stories')}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#0B1324] text-[#14213D] dark:text-white hover:border-[#FF8244] transition-colors cursor-pointer disabled:opacity-60"
+                    >
+                      <ArrowDownToLine className="w-3.5 h-3.5 text-[#FF8244]" />
+                      {exportingPanoramaMode === 'all'
+                        ? `Baixando (${panoramaExportProgress})...`
+                        : 'Baixar Todas (6 PNGs)'}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyCaption}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#0B1324] text-[#14213D] dark:text-white hover:border-[#FF8244] transition-colors cursor-pointer"
+                    >
+                      {copiedCaption ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedCaption ? 'Copiado!' : 'Copiar Texto'}
+                    </button>
                   </div>
                 </div>
 
@@ -9581,13 +9699,25 @@ export default function App() {
                       Texto oficial formatado para o período selecionado ({panoramaData?.labelPeriodo}).
                     </p>
                   </div>
-                  <button
-                    onClick={handleCopyCaption}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity cursor-pointer"
-                  >
-                    {copiedCaption ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    {copiedCaption ? 'Legenda Copiada!' : 'Copiar Legenda'}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={!panoramaData}
+                      onClick={handleDownloadPanoramaCaption}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-60"
+                    >
+                      <ArrowDownToLine className="w-3.5 h-3.5" />
+                      Baixar Legenda (.TXT)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyCaption}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#0B1324] text-[#14213D] dark:text-white hover:border-[#FF8244] transition-colors cursor-pointer"
+                    >
+                      {copiedCaption ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedCaption ? 'Legenda Copiada!' : 'Copiar Legenda'}
+                    </button>
+                  </div>
                 </div>
 
                 <pre className="p-4 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-xs font-mono text-[#14213D] dark:text-[#E5E5E5] whitespace-pre-wrap leading-relaxed">
