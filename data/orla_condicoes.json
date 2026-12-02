@@ -13,23 +13,23 @@
     {
       "key": "d0",
       "rotulo": "Hoje",
-      "data_iso": "2026-12-01",
-      "data_br": "01/12",
-      "dia_semana": "Terça"
-    },
-    {
-      "key": "d1",
-      "rotulo": "Amanhã",
       "data_iso": "2026-12-02",
       "data_br": "02/12",
       "dia_semana": "Quarta"
     },
     {
-      "key": "d2",
-      "rotulo": "Depois de amanhã",
+      "key": "d1",
+      "rotulo": "Amanhã",
       "data_iso": "2026-12-03",
       "data_br": "03/12",
       "dia_semana": "Quinta"
+    },
+    {
+      "key": "d2",
+      "rotulo": "Depois de amanhã",
+      "data_iso": "2026-12-04",
+      "data_br": "04/12",
+      "dia_semana": "Sexta"
     }
   ],
   "praias_condicoes": [
@@ -390,37 +390,37 @@
   ],
   "tabua_resumo": {
     "estacao": "Terminal de Imbetiba (Macaé / Rio das Ostras)",
-    "data": "2026-12-01",
+    "data": "2026-12-02",
     "proxima_mare": {
-      "tipo": "BAIXA-MAR",
-      "hora": "02:47",
-      "altura": 0.39,
-      "rotulo": "Baixa-mar (0.4 m)"
+      "tipo": "PREAMAR",
+      "hora": "08:59",
+      "altura": 1.0,
+      "rotulo": "Preia-mar (1.0 m)"
     },
     "mares_do_dia": [
       {
         "tipo": "BAIXA-MAR",
-        "hora": "01:56",
-        "altura": 0.43,
+        "hora": "02:47",
+        "altura": 0.39,
         "rotulo": "Baixa-mar (0.4 m)"
       },
       {
         "tipo": "PREAMAR",
-        "hora": "08:09",
-        "altura": 0.9,
-        "rotulo": "Preia-mar (0.9 m)"
+        "hora": "08:59",
+        "altura": 1.0,
+        "rotulo": "Preia-mar (1.0 m)"
       },
       {
         "tipo": "BAIXA-MAR",
-        "hora": "14:22",
-        "altura": 0.41,
+        "hora": "15:12",
+        "altura": 0.36,
         "rotulo": "Baixa-mar (0.4 m)"
       },
       {
         "tipo": "PREAMAR",
-        "hora": "20:34",
-        "altura": 0.94,
-        "rotulo": "Preia-mar (0.9 m)"
+        "hora": "21:25",
+        "altura": 1.06,
+        "rotulo": "Preia-mar (1.1 m)"
       }
     ]
   }
