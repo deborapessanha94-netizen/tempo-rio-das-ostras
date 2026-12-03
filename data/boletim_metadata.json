@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "03/12 (Quinta-feira) a 10/12 (Quinta-feira)",
-  "emissao": "03/12/2026 às 11:01h",
-  "emissao_iso": "2026-12-03T11:01:17-03:00",
-  "generation_epoch_ms": 1796306477630,
+  "emissao": "03/12/2026 às 11:34h",
+  "emissao_iso": "2026-12-03T11:34:02-03:00",
+  "generation_epoch_ms": 1796308442044,
   "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.75 m. Alerta Amarelo de Tempestade do INMET (nº 56582 e nº 56584) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Sábado (05/12), há Alerta Amarelo de Tempestade do INMET (nº 56588) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 46.2 mm (e 59.5 mm nos 8 dias), com máxima alcançando 32°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
     "tem_alerta_severo": true,
     "tem_alerta_hoje": true,
-    "atualizacao_hora": "03/12/2026 às 11:03h",
+    "atualizacao_hora": "03/12/2026 às 11:38h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -587,13 +587,13 @@
     "sintese_tecnica_precisao": "Atenção para Alerta Laranja de Tempestade nº 56584 na janela 00:00 às 24:00h: média contínua estimada em 19.9 mm com teto convectivo de até 100 mm e rajadas de 60 a 100 km/h."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "03/12/2026 às 11:01h",
-    "emissao_iso": "2026-12-03T11:01:17-03:00",
-    "generation_epoch_ms": 1796306477630,
+    "emissao": "03/12/2026 às 11:34h",
+    "emissao_iso": "2026-12-03T11:34:02-03:00",
+    "generation_epoch_ms": 1796308442044,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
       "media_mm": 0.2,
-      "max_mm": 0.5,
+      "max_mm": 0.8,
       "estacoes_ativas": 6
     },
     "inea_boletim_publicado_em": "03/12/2026 às 06h30",
@@ -1556,10 +1556,10 @@
       }
     },
     "atividade_raios": {
-      "disponivel": false,
+      "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-03T14:02:57Z",
-      "captura_brt": "2026-12-03 11:02",
+      "captura_utc": "2026-12-03T14:37:51Z",
+      "captura_brt": "2026-12-03 11:37",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -1572,7 +1572,7 @@
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-03T11:02:57-03:00",
+      "atualizado_em": "2026-12-03T11:37:51-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -1650,7 +1650,8 @@
       "estagio": "Atenção",
       "estagio_indice": 1,
       "atualizado_em": "2026-12-03T11:02:57-03:00",
-      "url": "https://radartool.inea.rj.gov.br/radar-tool/"
+      "url": "https://radartool.inea.rj.gov.br/radar-tool/",
+      "cached_fallback": true
     },
     "perfil_horario_oficial_chuva": {
       "2026-12-03T00": 0.15,
@@ -3006,13 +3007,13 @@
         "chuva_1h": 0.0,
         "chuva_24h": 42.4,
         "chuva_96h": 59.2,
-        "leitura": "2026-12-03 11:00:00"
+        "leitura": "2026-12-03 11:10:00"
       },
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
         "chuva_1h": 0.0,
-        "chuva_24h": 15.4,
-        "chuva_96h": 35.6,
+        "chuva_24h": 0.0,
+        "chuva_96h": 0.0,
         "nivel_m": "1.75",
         "status": "Vigilância"
       }
@@ -3137,7 +3138,7 @@
           "icon_mm": 5.6,
           "icon_prob_pct": 60,
           "observado_hoje_media_mm": 0.2,
-          "observado_hoje_max_mm": 0.5
+          "observado_hoje_max_mm": 0.8
         }
       },
       {
@@ -4092,7 +4093,7 @@
         "informe_populacao": [
           "Nesta sexta-feira, o avanço de uma alta pressão costeira na retaguarda do cavado estabelece ventos do quadrante Sul/Sudoeste (de SW-W rondando para SE-S/N-E), promovendo alívio térmico, nebulosidade variável e possibilidade de chuva fraca ou garoa isolada.",
           "Previsão de chuva fraca entre a manhã e a tarde (consenso de 1.7 mm no dia; probabilidade de 36%).",
-          "Temperaturas em declínio térmico, variando entre mínima de 20°C ao amanhecer e máxima contida de 25°C à tarde, com sensação térmica variando entre a menor de 21°C e a maior de 24°C no pico do calor. Na região rural, oscilam entre 18°C e 23°C.",
+          "Temperaturas em declínio térmico, variando entre mínima de 20°C ao amanhecer e máxima contida de 25°C à tarde, com sensação térmica variando entre a menor de 22°C e a maior de 25°C no pico do calor. Na região rural, oscilam entre 18°C e 23°C.",
           "A umidade relativa do ar oscila entre 67% nas horas mais quentes da tarde e 90% na madrugada (Ar Úmido).",
           "Ventos fracos de SW-W rondando para SE-S (5 a 9 km/h), com rajadas fracas a moderadas de até 26 km/h na orla.",
           "Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta)."
@@ -4110,9 +4111,9 @@
           },
           "sensacao": {
             "label": "SENSAÇÃO TÉRMICA",
-            "val": "Menor: 21°C • Maior: 24°C",
-            "sensacao_min": 21,
-            "sensacao_max": 24,
+            "val": "Menor: 22°C • Maior: 25°C",
+            "sensacao_min": 22,
+            "sensacao_max": 25,
             "icon": "flame"
           },
           "umid": {
@@ -4158,7 +4159,7 @@
         "informe_populacao": [
           "Neste sábado, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas entre a tarde e a noite.",
           "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 10.0 mm no dia; probabilidade de 80%).",
-          "Temperaturas estáveis ao longo do dia, oscilando entre mínima de 19°C ao amanhecer e máxima de 25°C à tarde, com sensação térmica variando entre a menor de 19°C e a maior de 24°C no pico do calor. Na região rural, oscilam entre 17°C e 23°C.",
+          "Temperaturas estáveis ao longo do dia, oscilando entre mínima de 19°C ao amanhecer e máxima de 25°C à tarde, com sensação térmica variando entre a menor de 22°C e a maior de 26°C no pico do calor. Na região rural, oscilam entre 17°C e 23°C.",
           "A umidade relativa do ar oscila entre 65% nas horas mais quentes da tarde e 90% na madrugada (Ar Úmido).",
           "Ventos fracos predominantes de ENE (4 a 10 km/h), com rajadas moderadas de até 40 km/h na orla.",
           "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta)."
@@ -4176,9 +4177,9 @@
           },
           "sensacao": {
             "label": "SENSAÇÃO TÉRMICA",
-            "val": "Menor: 19°C • Maior: 24°C",
-            "sensacao_min": 19,
-            "sensacao_max": 24,
+            "val": "Menor: 22°C • Maior: 26°C",
+            "sensacao_min": 22,
+            "sensacao_max": 26,
             "icon": "flame"
           },
           "umid": {
@@ -4224,7 +4225,7 @@
         "informe_populacao": [
           "Neste domingo, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas ao longo do dia (com maior intensidade entre manhã e tarde).",
           "Previsão de chuva moderada (com possibilidade de pancadas pontuais e trovoadas) ao longo do dia (com maior intensidade entre manhã e tarde) (consenso de 14.6 mm no dia; probabilidade de 90%).",
-          "Temperaturas estáveis ao longo do dia, oscilando entre mínima de 20°C ao amanhecer e máxima de 26°C à tarde, com sensação térmica variando entre a menor de 21°C e a maior de 25°C no pico do calor. Na região rural, oscilam entre 18°C e 24°C.",
+          "Temperaturas estáveis ao longo do dia, oscilando entre mínima de 20°C ao amanhecer e máxima de 26°C à tarde, com sensação térmica variando entre a menor de 22°C e a maior de 27°C no pico do calor. Na região rural, oscilam entre 18°C e 24°C.",
           "A umidade relativa do ar oscila entre 70% nas horas mais quentes da tarde e 90% na madrugada (Ar Úmido).",
           "Ventos fracos de NNE rondando para NE (10 a 17 km/h), com rajadas moderadas de até 37 km/h na orla.",
           "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta)."
@@ -4242,9 +4243,9 @@
           },
           "sensacao": {
             "label": "SENSAÇÃO TÉRMICA",
-            "val": "Menor: 21°C • Maior: 25°C",
-            "sensacao_min": 21,
-            "sensacao_max": 25,
+            "val": "Menor: 22°C • Maior: 27°C",
+            "sensacao_min": 22,
+            "sensacao_max": 27,
             "icon": "flame"
           },
           "umid": {
@@ -4309,7 +4310,7 @@
       "estacoes": [
         {
           "nome": "Rio Jundiá (INEA)",
-          "valor": "1,75 m (15,4 mm 24h)"
+          "valor": "1,75 m (0,0 mm 24h)"
         },
         {
           "nome": "Palmital (CEMADEN)",
@@ -4572,13 +4573,13 @@
           "Em caso de emergência ou alagamentos pontuais, acione a Defesa Civil Municipal pelo telefone 199 ou o Corpo de Bombeiros pelo 193."
         ]
       },
-      "sensacao_min": 21,
-      "sensacao_max": 24,
-      "sensacao_faixa": "21° a 24°C",
+      "sensacao_min": 22,
+      "sensacao_max": 25,
+      "sensacao_faixa": "22° a 25°C",
       "informe_populacao": [
         "Nesta sexta-feira, o avanço de uma alta pressão costeira na retaguarda do cavado estabelece ventos do quadrante Sul/Sudoeste (de SW-W rondando para SE-S/N-E), promovendo alívio térmico, nebulosidade variável e possibilidade de chuva fraca ou garoa isolada.",
         "Previsão de chuva fraca entre a manhã e a tarde (consenso de 1.7 mm no dia; probabilidade de 36%).",
-        "Temperaturas em declínio térmico, variando entre mínima de 20°C ao amanhecer e máxima contida de 25°C à tarde, com sensação térmica variando entre a menor de 21°C e a maior de 24°C no pico do calor. Na região rural, oscilam entre 18°C e 23°C.",
+        "Temperaturas em declínio térmico, variando entre mínima de 20°C ao amanhecer e máxima contida de 25°C à tarde, com sensação térmica variando entre a menor de 22°C e a maior de 25°C no pico do calor. Na região rural, oscilam entre 18°C e 23°C.",
         "A umidade relativa do ar oscila entre 67% nas horas mais quentes da tarde e 90% na madrugada (Ar Úmido).",
         "Ventos fracos de SW-W rondando para SE-S (5 a 9 km/h), com rajadas fracas a moderadas de até 26 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta)."
@@ -4596,9 +4597,9 @@
         },
         "sensacao": {
           "label": "SENSAÇÃO TÉRMICA",
-          "val": "Menor: 21°C • Maior: 24°C",
-          "sensacao_min": 21,
-          "sensacao_max": 24,
+          "val": "Menor: 22°C • Maior: 25°C",
+          "sensacao_min": 22,
+          "sensacao_max": 25,
           "icon": "flame"
         },
         "umid": {
@@ -4702,13 +4703,13 @@
           "Em caso de emergência ou alagamentos pontuais, acione a Defesa Civil Municipal pelo telefone 199 ou o Corpo de Bombeiros pelo 193."
         ]
       },
-      "sensacao_min": 19,
-      "sensacao_max": 24,
-      "sensacao_faixa": "19° a 24°C",
+      "sensacao_min": 22,
+      "sensacao_max": 26,
+      "sensacao_faixa": "22° a 26°C",
       "informe_populacao": [
         "Neste sábado, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas entre a tarde e a noite.",
         "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 10.0 mm no dia; probabilidade de 80%).",
-        "Temperaturas estáveis ao longo do dia, oscilando entre mínima de 19°C ao amanhecer e máxima de 25°C à tarde, com sensação térmica variando entre a menor de 19°C e a maior de 24°C no pico do calor. Na região rural, oscilam entre 17°C e 23°C.",
+        "Temperaturas estáveis ao longo do dia, oscilando entre mínima de 19°C ao amanhecer e máxima de 25°C à tarde, com sensação térmica variando entre a menor de 22°C e a maior de 26°C no pico do calor. Na região rural, oscilam entre 17°C e 23°C.",
         "A umidade relativa do ar oscila entre 65% nas horas mais quentes da tarde e 90% na madrugada (Ar Úmido).",
         "Ventos fracos predominantes de ENE (4 a 10 km/h), com rajadas moderadas de até 40 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta)."
@@ -4726,9 +4727,9 @@
         },
         "sensacao": {
           "label": "SENSAÇÃO TÉRMICA",
-          "val": "Menor: 19°C • Maior: 24°C",
-          "sensacao_min": 19,
-          "sensacao_max": 24,
+          "val": "Menor: 22°C • Maior: 26°C",
+          "sensacao_min": 22,
+          "sensacao_max": 26,
           "icon": "flame"
         },
         "umid": {
@@ -4832,13 +4833,13 @@
           "Em caso de emergência ou alagamentos pontuais, acione a Defesa Civil Municipal pelo telefone 199 ou o Corpo de Bombeiros pelo 193."
         ]
       },
-      "sensacao_min": 21,
-      "sensacao_max": 25,
-      "sensacao_faixa": "21° a 25°C",
+      "sensacao_min": 22,
+      "sensacao_max": 27,
+      "sensacao_faixa": "22° a 27°C",
       "informe_populacao": [
         "Neste domingo, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas ao longo do dia (com maior intensidade entre manhã e tarde).",
         "Previsão de chuva moderada (com possibilidade de pancadas pontuais e trovoadas) ao longo do dia (com maior intensidade entre manhã e tarde) (consenso de 14.6 mm no dia; probabilidade de 90%).",
-        "Temperaturas estáveis ao longo do dia, oscilando entre mínima de 20°C ao amanhecer e máxima de 26°C à tarde, com sensação térmica variando entre a menor de 21°C e a maior de 25°C no pico do calor. Na região rural, oscilam entre 18°C e 24°C.",
+        "Temperaturas estáveis ao longo do dia, oscilando entre mínima de 20°C ao amanhecer e máxima de 26°C à tarde, com sensação térmica variando entre a menor de 22°C e a maior de 27°C no pico do calor. Na região rural, oscilam entre 18°C e 24°C.",
         "A umidade relativa do ar oscila entre 70% nas horas mais quentes da tarde e 90% na madrugada (Ar Úmido).",
         "Ventos fracos de NNE rondando para NE (10 a 17 km/h), com rajadas moderadas de até 37 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta)."
@@ -4856,9 +4857,9 @@
         },
         "sensacao": {
           "label": "SENSAÇÃO TÉRMICA",
-          "val": "Menor: 21°C • Maior: 25°C",
-          "sensacao_min": 21,
-          "sensacao_max": 25,
+          "val": "Menor: 22°C • Maior: 27°C",
+          "sensacao_min": 22,
+          "sensacao_max": 27,
           "icon": "flame"
         },
         "umid": {
@@ -4962,13 +4963,13 @@
           "Em caso de emergência ou alagamentos pontuais, acione a Defesa Civil Municipal pelo telefone 199 ou o Corpo de Bombeiros pelo 193."
         ]
       },
-      "sensacao_min": 25,
+      "sensacao_min": 24,
       "sensacao_max": 35,
-      "sensacao_faixa": "25° a 35°C",
+      "sensacao_faixa": "24° a 35°C",
       "informe_populacao": [
         "Nesta segunda-feira, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas entre a madrugada e a tarde.",
         "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) entre a madrugada e a tarde (consenso de 3.2 mm no dia; probabilidade de 70%).",
-        "Temperaturas variam entre mínima de 21°C ao amanhecer e máxima de 31°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 25°C e a maior de 35°C no pico do calor. Na região rural, oscilam entre 19°C e 29°C.",
+        "Temperaturas variam entre mínima de 21°C ao amanhecer e máxima de 31°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 24°C e a maior de 35°C no pico do calor. Na região rural, oscilam entre 19°C e 29°C.",
         "A umidade relativa do ar oscila entre 55% nas horas mais quentes da tarde e 92% na madrugada (Ar Úmido).",
         "Ventos fracos predominantes de NE (8 a 17 km/h), com rajadas moderadas de até 38 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas abrigadas e de 0,9 a 1,3 m em praias de mar aberto sob ondulação de E e mar moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta)."
@@ -4986,8 +4987,8 @@
         },
         "sensacao": {
           "label": "SENSAÇÃO TÉRMICA",
-          "val": "Menor: 25°C • Maior: 35°C",
-          "sensacao_min": 25,
+          "val": "Menor: 24°C • Maior: 35°C",
+          "sensacao_min": 24,
           "sensacao_max": 35,
           "icon": "flame"
         },
@@ -5093,12 +5094,12 @@
         ]
       },
       "sensacao_min": 26,
-      "sensacao_max": 37,
-      "sensacao_faixa": "26° a 37°C",
+      "sensacao_max": 34,
+      "sensacao_faixa": "26° a 34°C",
       "informe_populacao": [
         "Nesta terça-feira, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas entre a tarde e a noite.",
         "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) entre a tarde e a noite (consenso de 3.3 mm no dia; probabilidade de 87%).",
-        "Temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 32°C à tarde em gradual elevação, com sensação térmica variando entre a menor de 26°C e a maior de 37°C no pico do calor. Na região rural, oscilam entre 22°C e 30°C.",
+        "Temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 32°C à tarde em gradual elevação, com sensação térmica variando entre a menor de 26°C e a maior de 34°C no pico do calor. Na região rural, oscilam entre 22°C e 30°C.",
         "A umidade relativa do ar oscila entre 71% nas horas mais quentes da tarde e 91% na madrugada (Ar Úmido).",
         "Ventos fracos de WNW rondando para SSE (4 a 10 km/h), com rajadas moderadas de até 29 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,7 a 1,1 m em mar aberto com mar calmo a moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta)."
@@ -5116,9 +5117,9 @@
         },
         "sensacao": {
           "label": "SENSAÇÃO TÉRMICA",
-          "val": "Menor: 26°C • Maior: 37°C",
+          "val": "Menor: 26°C • Maior: 34°C",
           "sensacao_min": 26,
-          "sensacao_max": 37,
+          "sensacao_max": 34,
           "icon": "flame"
         },
         "umid": {
@@ -5222,13 +5223,13 @@
           "Em caso de emergência ou alagamentos pontuais, acione a Defesa Civil Municipal pelo telefone 199 ou o Corpo de Bombeiros pelo 193."
         ]
       },
-      "sensacao_min": 26,
-      "sensacao_max": 36,
-      "sensacao_faixa": "26° a 36°C",
+      "sensacao_min": 25,
+      "sensacao_max": 34,
+      "sensacao_faixa": "25° a 34°C",
       "informe_populacao": [
         "Nesta quarta-feira, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas entre a tarde e a noite.",
         "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) entre a tarde e a noite (consenso de 4.2 mm no dia; probabilidade de 88%).",
-        "Temperaturas variam entre mínima de 23°C ao amanhecer e máxima de 31°C à tarde em moderada elevação, com sensação térmica variando entre a menor de 26°C e a maior de 36°C no pico do calor. Na região rural, oscilam entre 21°C e 29°C.",
+        "Temperaturas variam entre mínima de 23°C ao amanhecer e máxima de 31°C à tarde em moderada elevação, com sensação térmica variando entre a menor de 25°C e a maior de 34°C no pico do calor. Na região rural, oscilam entre 21°C e 29°C.",
         "A umidade relativa do ar oscila entre 74% nas horas mais quentes da tarde e 93% na madrugada (Ar Úmido).",
         "Ventos fracos de NNE rondando para E (3 a 14 km/h), com rajadas moderadas de até 34 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas e de 0,8 a 1,2 m em praias de mar aberto com mar moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta)."
@@ -5246,9 +5247,9 @@
         },
         "sensacao": {
           "label": "SENSAÇÃO TÉRMICA",
-          "val": "Menor: 26°C • Maior: 36°C",
-          "sensacao_min": 26,
-          "sensacao_max": 36,
+          "val": "Menor: 25°C • Maior: 34°C",
+          "sensacao_min": 25,
+          "sensacao_max": 34,
           "icon": "flame"
         },
         "umid": {
@@ -5668,7 +5669,7 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-03T11:01:34.495925"
+    "atualizado_em": "2026-12-03T14:35:00.754114"
   },
   "vime_inmet": {
     "vime_schema_version": 3,
@@ -6629,10 +6630,10 @@
     }
   },
   "atividade_raios": {
-    "disponivel": false,
+    "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-03T14:02:57Z",
-    "captura_brt": "2026-12-03 11:02",
+    "captura_utc": "2026-12-03T14:37:51Z",
+    "captura_brt": "2026-12-03 11:37",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -6644,18 +6645,18 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "03/12/2026 11:03",
-    "atualizacao_iso": "2026-12-03T11:03:03.627162-03:00",
+    "atualizacao_brt": "03/12/2026 11:38",
+    "atualizacao_iso": "2026-12-03T11:38:10.214394-03:00",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
       "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf",
       "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
     },
     "agora": {
-      "ic_rede_c": 26.5,
-      "temp_rede_c": 25.3,
-      "ur_rede_pct": 87,
-      "sensacao_rede_c": 28.4,
+      "ic_rede_c": 26.0,
+      "temp_rede_c": 25.0,
+      "ur_rede_pct": 89,
+      "sensacao_rede_c": 28.3,
       "faixa_instantanea": {
         "faixa": "Conforto Térmico (< 27°C)",
         "cor": "#10B981"
@@ -6685,10 +6686,10 @@
         {
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
-          "temp_c": 25.6,
-          "ur_pct": 84,
-          "sensacao_c": 23.6,
-          "ic_c": 27.0,
+          "temp_c": 25.5,
+          "ur_pct": 86,
+          "sensacao_c": 25.3,
+          "ic_c": 26.8,
           "ic_max_hoje": 29.6,
           "hora_ic_max_hoje": "07:19",
           "temp_max_hoje": 26.8,
@@ -6697,19 +6698,19 @@
           "ur_pico_ic_hoje": 83,
           "faixa_pico_hoje": "Cuidado (27–32°C)",
           "cor_pico_hoje": "#CA8A04",
-          "faixa": "Cuidado (27–32°C)",
-          "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-03 11:00:52",
+          "faixa": "Conforto Térmico (< 27°C)",
+          "cor_hex": "#10B981",
+          "ultima_leitura": "2026-12-03 11:30:38",
           "lat": -22.531291,
           "lon": -41.957444
         },
         {
           "codigo": "IRIODA6",
           "nome": "Escola Jacinto (Costazul)",
-          "temp_c": 25.6,
-          "ur_pct": 89,
-          "sensacao_c": 30.6,
-          "ic_c": 27.0,
+          "temp_c": 25.5,
+          "ur_pct": 91,
+          "sensacao_c": 30.9,
+          "ic_c": 26.8,
           "ic_max_hoje": 32.1,
           "hora_ic_max_hoje": "07:29",
           "temp_max_hoje": 27.6,
@@ -6718,9 +6719,9 @@
           "ur_pico_ic_hoje": 88,
           "faixa_pico_hoje": "Cuidado Extremo (32–36°C)",
           "cor_pico_hoje": "#F97316",
-          "faixa": "Cuidado (27–32°C)",
-          "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-03 11:00:50",
+          "faixa": "Conforto Térmico (< 27°C)",
+          "cor_hex": "#10B981",
+          "ultima_leitura": "2026-12-03 11:30:42",
           "lat": -22.527074,
           "lon": -41.957646
         },
@@ -6728,7 +6729,7 @@
           "codigo": "IRIODA15",
           "nome": "Rocha Leão / REBIO União",
           "temp_c": 24.8,
-          "ur_pct": 90,
+          "ur_pct": 89,
           "sensacao_c": 29.7,
           "ic_c": 25.7,
           "ic_max_hoje": 33.4,
@@ -6741,17 +6742,17 @@
           "cor_pico_hoje": "#F97316",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-03 11:00:45",
+          "ultima_leitura": "2026-12-03 11:30:50",
           "lat": -22.426845,
           "lon": -42.020862
         },
         {
           "codigo": "IRIODA16",
           "nome": "Cantagalo / Extensão do Bosque",
-          "temp_c": 24.8,
-          "ur_pct": 90,
-          "sensacao_c": 29.6,
-          "ic_c": 25.7,
+          "temp_c": 24.2,
+          "ur_pct": 91,
+          "sensacao_c": 29.1,
+          "ic_c": 25.1,
           "ic_max_hoje": 31.7,
           "hora_ic_max_hoje": "07:24",
           "temp_max_hoje": 27.9,
@@ -6762,17 +6763,17 @@
           "cor_pico_hoje": "#CA8A04",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-03 11:00:42",
+          "ultima_leitura": "2026-12-03 11:30:50",
           "lat": -22.440357,
           "lon": -41.953913
         },
         {
           "codigo": "ICASIM5",
           "nome": "Barra de São João / Praiamar",
-          "temp_c": 25.6,
-          "ur_pct": 83,
-          "sensacao_c": 28.7,
-          "ic_c": 27.0,
+          "temp_c": 25.0,
+          "ur_pct": 86,
+          "sensacao_c": 26.5,
+          "ic_c": 25.8,
           "ic_max_hoje": 30.7,
           "hora_ic_max_hoje": "07:39",
           "temp_max_hoje": 27.0,
@@ -6781,9 +6782,9 @@
           "ur_pico_ic_hoje": 88,
           "faixa_pico_hoje": "Cuidado (27–32°C)",
           "cor_pico_hoje": "#CA8A04",
-          "faixa": "Cuidado (27–32°C)",
-          "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-03 11:00:33",
+          "faixa": "Conforto Térmico (< 27°C)",
+          "cor_hex": "#10B981",
+          "ultima_leitura": "2026-12-03 11:30:32",
           "lat": -22.573707,
           "lon": -41.985545
         }
@@ -7473,7 +7474,7 @@
           "fonte": "ecmwf-forecast"
         }
       ],
-      "captura_brt": "2026-12-03 11:03"
+      "captura_brt": "2026-12-03 11:38"
     },
     "previsao_8dias_calor": [
       {
@@ -7752,7 +7753,8 @@
     "estagio": "Atenção",
     "estagio_indice": 1,
     "atualizado_em": "2026-12-03T11:02:57-03:00",
-    "url": "https://radartool.inea.rj.gov.br/radar-tool/"
+    "url": "https://radartool.inea.rj.gov.br/radar-tool/",
+    "cached_fallback": true
   },
   "inea_boletim_hidrometeorologico": {
     "orgao": "Instituto Estadual do Ambiente - INEA",
@@ -7760,7 +7762,7 @@
     "sala_situacao": "Sala de Situação INEA",
     "titulo": "Boletim Hidrometeorológico Oficial",
     "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-    "data_coleta": "2026-12-03 11:01:39 BRT",
+    "data_coleta": "2026-12-03 11:35:54 BRT",
     "publicado_em": "03/12/2026 às 06h30",
     "fonte_pdf_sha256": "fc216519c4ae1192",
     "pdf_bytes": 601610,
@@ -7786,7 +7788,7 @@
         "chuva_referencia_mm": 3.2,
         "tem_raios_icone": true,
         "tem_chuva_icone": true,
-        "temp_max": null,
+        "temp_max": 27,
         "temp_min": 22,
         "condicao": "Nesta quinta-feira, as condições do tempo no estado do Rio de Janeiro serão influenciadas pela passagem de uma frente fria e o posterior transporte de umidade do oceano em direção ao continente. O céu varia entre nublado a encoberto e há previsão de pancadas de chuva, podendo vir acompanhadas de raios, para todas as regiões hidrográficas do estado. Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados. As temperaturas estarão em declínio acentuado.",
         "comportamento_rios": "Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados.",
@@ -7806,7 +7808,7 @@
         "chuva_referencia_mm": 3.2,
         "tem_raios_icone": false,
         "tem_chuva_icone": true,
-        "temp_max": null,
+        "temp_max": 24,
         "temp_min": 21,
         "condicao": "Na sexta-feira, as condições do tempo no estado do Rio de Janeiro serão influenciadas pelo transporte de umidade do oceano em direção ao continente. Ao longo do dia, o céu irá variar de nublado a encoberto e há previsão de chuva fraca, ocasionalmente moderada, para todas as regiões hidrográficas do estado. Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados. As temperaturas estarão em declínio.",
         "comportamento_rios": "Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados.",
@@ -7817,329 +7819,7 @@
     "contato_sala_situacao": "(21) 2334-9307",
     "url_oficial": "https://alertadecheias.inea.rj.gov.br/analise.php"
   },
-  "inea_macae_ostras": {
-    "fonte": "INEA - Sistema de Alerta de Cheias",
-    "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-    "atualizacao": "03/12/2026 11:01",
-    "bacia": "Rios Macaé e das Ostras",
-    "alerta_macae": {
-      "tem_elevacao_fora_limite": true,
-      "maior_nivel": "ATENÇÃO",
-      "qtd_estacoes_elevadas": 5,
-      "estacoes_afetadas": [
-        {
-          "municipio": "Macaé",
-          "curso_agua": "rio São Pedro",
-          "estacao": "São Pedro",
-          "tendencia": "Descendo",
-          "leitura": "03/12/2026 10:45",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "1.02",
-          "nivel_15min_m": "1.03",
-          "chuva_24h_mm": "26",
-          "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/224103120.html"
-        },
-        {
-          "municipio": "Macaé",
-          "curso_agua": "rio São Pedro",
-          "estacao": "Glicério",
-          "tendencia": "Estavel",
-          "leitura": "13/11/2026 07:15",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "-",
-          "nivel_15min_m": "-",
-          "chuva_24h_mm": "0",
-          "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/22134203020.html"
-        },
-        {
-          "municipio": "Macaé",
-          "curso_agua": "rio Sana",
-          "estacao": "Barra do Sana",
-          "tendencia": "Estavel",
-          "leitura": "03/12/2026 09:00",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "1.53",
-          "nivel_15min_m": "1.53",
-          "chuva_24h_mm": "40.8",
-          "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE70848020.html"
-        },
-        {
-          "municipio": "Macaé",
-          "curso_agua": "Lagoa Imboassica",
-          "estacao": "Lagoa de Imboassica",
-          "tendencia": "Estavel",
-          "leitura": "03/12/2026 09:15",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "1.16",
-          "nivel_15min_m": "1.16",
-          "chuva_24h_mm": "5.2",
-          "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE71131820.html"
-        },
-        {
-          "municipio": "Macaé",
-          "curso_agua": "rio Macaé",
-          "estacao": "Ponte do Baião",
-          "tendencia": "Descendo",
-          "leitura": "03/12/2026 09:00",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "2.55",
-          "nivel_15min_m": "2.57",
-          "chuva_24h_mm": "20.8",
-          "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE71501220.html"
-        }
-      ],
-      "resumo_texto": "5 estação(ões) em Macaé fora da cota de segurança (ATENÇÃO): São Pedro (ATENÇÃO: 1.02 m), Glicério (ATENÇÃO), Barra do Sana (ATENÇÃO: 1.53 m), Lagoa de Imboassica (ATENÇÃO: 1.16 m), Ponte do Baião (ATENÇÃO: 2.55 m)"
-    },
-    "alerta_friburgo_cabeceiras": {
-      "tem_elevacao": true,
-      "estacoes_afetadas": [
-        {
-          "municipio": "Nova Friburgo",
-          "curso_agua": "rio Macaé",
-          "estacao": "Macaé de Cima",
-          "tendencia": "Estavel",
-          "leitura": "03/12/2026 09:15",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "0.54",
-          "nivel_15min_m": "0.54",
-          "chuva_24h_mm": "15.8",
-          "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE70677220.html"
-        },
-        {
-          "municipio": "Nova Friburgo",
-          "curso_agua": "rio Bonito",
-          "estacao": "Piller",
-          "tendencia": "Estavel",
-          "leitura": "03/12/2026 09:15",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "0.79",
-          "nivel_15min_m": "0.79",
-          "chuva_24h_mm": "11",
-          "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE70740420.html"
-        },
-        {
-          "municipio": "Nova Friburgo",
-          "curso_agua": "rio Macaé",
-          "estacao": "São Romão",
-          "tendencia": "Estavel",
-          "leitura": "03/12/2026 09:00",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "0.95",
-          "nivel_15min_m": "0.95",
-          "chuva_24h_mm": "35.2",
-          "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE71268220.html"
-        },
-        {
-          "municipio": "Nova Friburgo",
-          "curso_agua": "rio Macaé",
-          "estacao": "Galdinópolis",
-          "tendencia": "Estavel",
-          "leitura": "03/12/2026 09:00",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "0.78",
-          "nivel_15min_m": "0.78",
-          "chuva_24h_mm": "13.8",
-          "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE7135F420.html"
-        }
-      ]
-    },
-    "estacoes_rio_das_ostras": [
-      {
-        "municipio": "Rio das Ostras",
-        "curso_agua": "rio Jundiá",
-        "estacao": "Jundiá",
-        "tendencia": "Estável",
-        "leitura": "03/12/2026 10:45",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "1.75",
-        "nivel_15min_m": "1.75",
-        "chuva_24h_mm": "15.4",
-        "link": "https://alertadecheias.com.br/#/stations-info?station=2241036"
-      }
-    ],
-    "todas_estacoes": [
-      {
-        "municipio": "Rio das Ostras",
-        "curso_agua": "rio Jundiá",
-        "estacao": "Jundiá",
-        "tendencia": "Estável",
-        "leitura": "03/12/2026 10:45",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "1.75",
-        "nivel_15min_m": "1.75",
-        "chuva_24h_mm": "15.4",
-        "link": "https://alertadecheias.com.br/#/stations-info?station=2241036"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio São Pedro",
-        "estacao": "São Pedro",
-        "tendencia": "Descendo",
-        "leitura": "03/12/2026 10:45",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "1.02",
-        "nivel_15min_m": "1.03",
-        "chuva_24h_mm": "26",
-        "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/224103120.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio São Pedro",
-        "estacao": "Glicério",
-        "tendencia": "Estavel",
-        "leitura": "13/11/2026 07:15",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "-",
-        "nivel_15min_m": "-",
-        "chuva_24h_mm": "0",
-        "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/22134203020.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Macaé",
-        "estacao": "Macaé de Cima",
-        "tendencia": "Estavel",
-        "leitura": "03/12/2026 09:15",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.54",
-        "nivel_15min_m": "0.54",
-        "chuva_24h_mm": "15.8",
-        "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE70677220.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Bonito",
-        "estacao": "Piller",
-        "tendencia": "Estavel",
-        "leitura": "03/12/2026 09:15",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.79",
-        "nivel_15min_m": "0.79",
-        "chuva_24h_mm": "11",
-        "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE70740420.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio Sana",
-        "estacao": "Barra do Sana",
-        "tendencia": "Estavel",
-        "leitura": "03/12/2026 09:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "1.53",
-        "nivel_15min_m": "1.53",
-        "chuva_24h_mm": "40.8",
-        "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE70848020.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "Lagoa Imboassica",
-        "estacao": "Lagoa de Imboassica",
-        "tendencia": "Estavel",
-        "leitura": "03/12/2026 09:15",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "1.16",
-        "nivel_15min_m": "1.16",
-        "chuva_24h_mm": "5.2",
-        "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE71131820.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Macaé",
-        "estacao": "São Romão",
-        "tendencia": "Estavel",
-        "leitura": "03/12/2026 09:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.95",
-        "nivel_15min_m": "0.95",
-        "chuva_24h_mm": "35.2",
-        "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE71268220.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Macaé",
-        "estacao": "Galdinópolis",
-        "tendencia": "Estavel",
-        "leitura": "03/12/2026 09:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.78",
-        "nivel_15min_m": "0.78",
-        "chuva_24h_mm": "13.8",
-        "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE7135F420.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio Macaé",
-        "estacao": "Ponte do Baião",
-        "tendencia": "Descendo",
-        "leitura": "03/12/2026 09:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "2.55",
-        "nivel_15min_m": "2.57",
-        "chuva_24h_mm": "20.8",
-        "link": "https://alertadecheias.inea.rj.gov.br/dados/../alertadecheias/BE71501220.html"
-      }
-    ]
-  },
+  "inea_macae_ostras": null,
   "orla_condicoes": {
     "status_geral": "Sem avisos de mau tempo vigentes na orla",
     "badge": "NORMALIDADE",
@@ -8595,7 +8275,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-03 00z",
-    "atualizacao": "03/12/2026 11:01",
+    "atualizacao": "03/12/2026 11:35",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -8681,7 +8361,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "03/12/2026",
-    "atualizacao": "03/12/2026 11:01",
+    "atualizacao": "03/12/2026 11:35",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/03-12-2026-previsao-de-riscos-geo-hidrologicos-1",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -8859,7 +8539,7 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-03T11:01:43.904568",
+    "atualizado_em": "2026-12-03T14:37:25.934188",
     "proxima_mare": {
       "tipo": "BAIXA-MAR",
       "hora": "16:03",
