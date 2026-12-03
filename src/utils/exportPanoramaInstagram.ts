@@ -1,4 +1,5 @@
 import { exportCanvasToPngDownload, loadImageSafe, roundRectPath } from './instagramCanvasShared';
+import { buildSingleTrackAvcMp4, type Mp4EncodedSample } from './simpleMp4Muxer';
 
 export interface PanoramaExportStationRank {
   code: string;
@@ -113,6 +114,36 @@ function drawWrappedText(
   return curY;
 }
 
+const REELS_FPS = 30;
+const REELS_CROSSFADE_MS = 450;
+const REELS_BITRATE_BPS = 20_000_000;
+export const REELS_SLIDE_DURATIONS_MS = [6000, 6500, 9000, 6500, 7000, 5000] as const;
+
+function renderReelsTopProgressBar(
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  slideIdx: number,
+  slideProgress: number
+) {
+  const padX = 72;
+  const contentW = W - padX * 2;
+  const segGap = 12;
+  const segW = (contentW - segGap * 5) / 6;
+  const barY = 44;
+  for (let s = 0; s < 6; s++) {
+    const sx = padX + s * (segW + segGap);
+    roundRectPath(ctx, sx, barY, segW, 8, 4);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.20)';
+    ctx.fill();
+    const fillFrac = s < slideIdx ? 1 : s === slideIdx ? Math.min(1, Math.max(0.02, slideProgress)) : 0;
+    if (fillFrac > 0) {
+      roundRectPath(ctx, sx, barY, Math.max(4, segW * fillFrac), 8, 4);
+      ctx.fillStyle = '#FF8244';
+      ctx.fill();
+    }
+  }
+}
+
 function renderPanoramaSlideFrame(
   ctx: CanvasRenderingContext2D,
   W: number,
@@ -123,6 +154,7 @@ function renderPanoramaSlideFrame(
   options?: {
     isVideo?: boolean;
     slideProgress01?: number;
+    showTopBar?: boolean;
   }
 ) {
   const isStory = H > 1500;
@@ -154,20 +186,8 @@ function renderPanoramaSlideFrame(
   // Reels segmented progress bar at very top during video mode
   let cursorY = isStory ? 84 : 62;
   if (options?.isVideo) {
-    const segGap = 12;
-    const segW = (contentW - segGap * 5) / 6;
-    const barY = 44;
-    for (let s = 0; s < 6; s++) {
-      const sx = padX + s * (segW + segGap);
-      roundRectPath(ctx, sx, barY, segW, 8, 4);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.20)';
-      ctx.fill();
-      const fillFrac = s < slideIdx ? 1 : s === slideIdx ? Math.min(1, Math.max(0.03, slideProgress)) : 0;
-      if (fillFrac > 0) {
-        roundRectPath(ctx, sx, barY, segW * fillFrac, 8, 4);
-        ctx.fillStyle = '#FF8244';
-        ctx.fill();
-      }
+    if (options.showTopBar !== false) {
+      renderReelsTopProgressBar(ctx, W, slideIdx, slideProgress);
     }
     cursorY = 92;
   }
@@ -319,7 +339,7 @@ function renderPanoramaSlideFrame(
     cursorY += 62;
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `900 ${isStory ? 72 : 62}px "JetBrains Mono", monospace`;
+    ctx.font = `900 ${isStory ? 64 : 56}px "JetBrains Mono", monospace`;
     ctx.fillText(`${data.mediaMunicipal.toFixed(1)} mm Acumulados`, padX, cursorY);
     cursorY += 42;
 
@@ -366,7 +386,7 @@ function renderPanoramaSlideFrame(
     cursorY += 54;
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `900 ${isStory ? 52 : 44}px Inter, sans-serif`;
+    ctx.font = `900 ${isStory ? 41 : 36}px Inter, sans-serif`;
     ctx.fillText('Acumulado, Pico Diário & Dias de Chuva', padX, cursorY);
     cursorY += 44;
 
@@ -676,15 +696,392 @@ export async function exportAllPanoramaSlidesPng(
   }
 }
 
+interface ReelsTimelineSample {
+  activeSlideIdx: number;
+  barSlideIdx: number;
+  slideProgress01: number;
+  contentAlpha: number;
+  offsetY: number;
+}
+
+function getReelsTotalDurationMs(): number {
+  return REELS_SLIDE_DURATIONS_MS.reduce((acc, ms) => acc + ms, 0);
+}
+
+function getReelsSlideStartFrames(fps: number): Set<number> {
+  const frames = new Set<number>([0]);
+  let accMs = 0;
+  for (let i = 0; i < REELS_SLIDE_DURATIONS_MS.length - 1; i++) {
+    accMs += REELS_SLIDE_DURATIONS_MS[i];
+    frames.add(Math.round((accMs / 1000) * fps));
+  }
+  return frames;
+}
+
+function getReelsTimelineSample(elapsedMs: number): ReelsTimelineSample {
+  const totalMs = getReelsTotalDurationMs();
+  const clamped = Math.min(Math.max(0, elapsedMs), totalMs);
+  const halfFadeMs = REELS_CROSSFADE_MS / 2;
+  let cursor = 0;
+  for (let idx = 0; idx < REELS_SLIDE_DURATIONS_MS.length; idx++) {
+    const dur = REELS_SLIDE_DURATIONS_MS[idx];
+    const end = cursor + dur;
+    if (clamped < end || idx === REELS_SLIDE_DURATIONS_MS.length - 1) {
+      const localMs = Math.min(dur, Math.max(0, clamped - cursor));
+      const slideProgress01 = Math.min(1, Math.max(0.01, localMs / dur));
+      const remaining = end - clamped;
+
+      if (idx < REELS_SLIDE_DURATIONS_MS.length - 1 && remaining > 0 && remaining <= halfFadeMs) {
+        // Outgoing half: smooth fade to deep navy backdrop without overlapping next slide text
+        const tOut = 1 - remaining / halfFadeMs;
+        const easeOut = 0.5 - 0.5 * Math.cos(Math.PI * tOut);
+        return {
+          activeSlideIdx: idx,
+          barSlideIdx: idx,
+          slideProgress01,
+          contentAlpha: 1 - easeOut,
+          offsetY: Math.round(-10 * easeOut),
+        };
+      }
+
+      if (idx > 0 && localMs < halfFadeMs) {
+        // Incoming half: crisp reveal from backdrop with subtle upward glide
+        const tIn = localMs / halfFadeMs;
+        const easeIn = 0.5 - 0.5 * Math.cos(Math.PI * tIn);
+        return {
+          activeSlideIdx: idx,
+          barSlideIdx: idx,
+          slideProgress01,
+          contentAlpha: easeIn,
+          offsetY: Math.round(14 * (1 - easeIn)),
+        };
+      }
+
+      return {
+        activeSlideIdx: idx,
+        barSlideIdx: idx,
+        slideProgress01,
+        contentAlpha: 1,
+        offsetY: 0,
+      };
+    }
+    cursor = end;
+  }
+  return {
+    activeSlideIdx: 5,
+    barSlideIdx: 5,
+    slideProgress01: 1,
+    contentAlpha: 1,
+    offsetY: 0,
+  };
+}
+
+function preRenderReelsSlideCanvases(
+  W: number,
+  H: number,
+  data: PanoramaExportData,
+  logoImg: HTMLImageElement | null
+): HTMLCanvasElement[] {
+  const slides: HTMLCanvasElement[] = [];
+  for (let i = 0; i < 6; i++) {
+    const offscreen = document.createElement('canvas');
+    offscreen.width = W;
+    offscreen.height = H;
+    const offCtx = offscreen.getContext('2d');
+    if (!offCtx) {
+      throw new Error('Contexto 2D indisponível ao preparar lâminas.');
+    }
+    offCtx.imageSmoothingEnabled = true;
+    offCtx.imageSmoothingQuality = 'high';
+    renderPanoramaSlideFrame(offCtx, W, H, data, i, logoImg, {
+      isVideo: true,
+      slideProgress01: 1,
+      showTopBar: false,
+    });
+    slides.push(offscreen);
+  }
+  return slides;
+}
+
+function compositeReelsFrame(
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  H: number,
+  slideCanvases: HTMLCanvasElement[],
+  elapsedMs: number
+) {
+  const sample = getReelsTimelineSample(elapsedMs);
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#070D19');
+  bg.addColorStop(0.55, '#0B1324');
+  bg.addColorStop(1, '#111E3A');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  if (sample.contentAlpha > 0.01) {
+    ctx.globalAlpha = sample.contentAlpha;
+    ctx.drawImage(slideCanvases[sample.activeSlideIdx], 0, sample.offsetY, W, H);
+  }
+
+  ctx.globalAlpha = 1;
+  renderReelsTopProgressBar(ctx, W, sample.barSlideIdx, sample.slideProgress01);
+  ctx.restore();
+}
+
+function toUint8Array(source: AllowSharedBufferSource): Uint8Array {
+  if (ArrayBuffer.isView(source)) {
+    return new Uint8Array(
+      source.buffer.slice(source.byteOffset, source.byteOffset + source.byteLength)
+    );
+  }
+  return new Uint8Array(source.slice(0));
+}
+
+async function encodeReelsWithWebCodecs(
+  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  H: number,
+  slideCanvases: HTMLCanvasElement[],
+  onProgress?: (pct: number) => void
+): Promise<Blob> {
+  if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') {
+    throw new Error('WebCodecs VideoEncoder indisponível.');
+  }
+
+  const candidateConfigs: Array<{
+    codec: string;
+    hardwareAcceleration: HardwareAcceleration;
+  }> = [
+    { codec: 'avc1.64002a', hardwareAcceleration: 'no-preference' },
+    { codec: 'avc1.640028', hardwareAcceleration: 'no-preference' },
+    { codec: 'avc1.4d002a', hardwareAcceleration: 'no-preference' },
+    { codec: 'avc1.64002a', hardwareAcceleration: 'prefer-software' },
+    { codec: 'avc1.4d002a', hardwareAcceleration: 'prefer-software' },
+    { codec: 'avc1.42E02a', hardwareAcceleration: 'no-preference' },
+  ];
+
+  let selectedConfig: VideoEncoderConfig | null = null;
+  for (const cand of candidateConfigs) {
+    const cfg: VideoEncoderConfig = {
+      codec: cand.codec,
+      width: W,
+      height: H,
+      bitrate: REELS_BITRATE_BPS,
+      bitrateMode: 'variable',
+      framerate: REELS_FPS,
+      latencyMode: 'realtime',
+      hardwareAcceleration: cand.hardwareAcceleration,
+      avc: { format: 'avc' },
+    };
+    try {
+      const support = await VideoEncoder.isConfigSupported(cfg);
+      if (support.supported && support.config) {
+        selectedConfig = {
+          ...support.config,
+          latencyMode: 'realtime',
+          avc: { format: 'avc' },
+        };
+        break;
+      }
+    } catch {}
+  }
+
+  if (!selectedConfig) {
+    throw new Error('Nenhum perfil H.264 High/Main compatível no VideoEncoder.');
+  }
+
+  const samples: Mp4EncodedSample[] = [];
+  let avcDecoderConfigRecord: Uint8Array | null = null;
+  let encoderError: Error | null = null;
+  let prevChunkTs = -1;
+
+  const encoder = new VideoEncoder({
+    output: (chunk, meta) => {
+      if (meta?.decoderConfig?.description && !avcDecoderConfigRecord) {
+        avcDecoderConfigRecord = toUint8Array(meta.decoderConfig.description);
+      }
+      if (chunk.timestamp < prevChunkTs) {
+        encoderError = new Error('Ordenação temporal fora de sequência no encoder.');
+        return;
+      }
+      prevChunkTs = chunk.timestamp;
+
+      const bytes = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(bytes);
+      samples.push({
+        data: bytes,
+        isKeyFrame: chunk.type === 'key',
+        durationTicks: 3000, // 90000 timescale / 30 fps
+      });
+    },
+    error: (err) => {
+      encoderError = err instanceof Error ? err : new Error(String(err));
+    },
+  });
+
+  try {
+    encoder.configure(selectedConfig);
+
+    const totalDurationMs = getReelsTotalDurationMs();
+    const totalFrames = Math.round((totalDurationMs / 1000) * REELS_FPS);
+    const keyFrames = getReelsSlideStartFrames(REELS_FPS);
+
+    for (let frameIdx = 0; frameIdx < totalFrames; frameIdx++) {
+      if (encoderError) throw encoderError;
+
+      while (encoder.encodeQueueSize > 8) {
+        await new Promise<void>((r) => window.setTimeout(r, 4));
+        if (encoderError) throw encoderError;
+      }
+
+      const elapsedMs = (frameIdx / REELS_FPS) * 1000;
+      compositeReelsFrame(ctx, W, H, slideCanvases, elapsedMs);
+
+      const timestampUs = Math.round((frameIdx * 1_000_000) / REELS_FPS);
+      const durationUs = Math.round(1_000_000 / REELS_FPS);
+      const frame = new VideoFrame(canvas, { timestamp: timestampUs, duration: durationUs });
+      try {
+        const isKey = keyFrames.has(frameIdx) || frameIdx % (REELS_FPS * 2) === 0;
+        encoder.encode(frame, { keyFrame: isKey });
+      } finally {
+        frame.close();
+      }
+
+      if (frameIdx % 6 === 0) {
+        onProgress?.(Math.min(97, Math.round((frameIdx / totalFrames) * 97)));
+        await new Promise<void>((r) => window.setTimeout(r, 0));
+      }
+    }
+
+    await encoder.flush();
+    if (encoderError) throw encoderError;
+  } finally {
+    if (encoder.state !== 'closed') {
+      encoder.close();
+    }
+  }
+
+  if (!avcDecoderConfigRecord || samples.length === 0) {
+    throw new Error('Metadados avcC ausentes ao gerar vídeo MP4.');
+  }
+
+  onProgress?.(99);
+  const mp4Bytes = buildSingleTrackAvcMp4({
+    width: W,
+    height: H,
+    timescale: 90000,
+    avcDecoderConfigRecord,
+    samples,
+  });
+  onProgress?.(100);
+  return new Blob([mp4Bytes.buffer as ArrayBuffer], { type: 'video/mp4' });
+}
+
+async function encodeReelsWithMediaRecorder(
+  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  H: number,
+  slideCanvases: HTMLCanvasElement[],
+  onProgress?: (pct: number) => void
+): Promise<{ blob: Blob; ext: 'mp4' | 'webm' }> {
+  if (typeof MediaRecorder === 'undefined') {
+    throw new Error('Gravação de vídeo não suportada neste navegador.');
+  }
+  if (typeof canvas.captureStream !== 'function') {
+    throw new Error('Captura de stream em canvas indisponível neste navegador.');
+  }
+
+  const mimeCandidates = [
+    'video/mp4;codecs=avc1.64002a',
+    'video/mp4;codecs=avc1.640028',
+    'video/mp4;codecs=avc1.4d002a',
+    'video/webm;codecs=vp9',
+    'video/mp4',
+    'video/webm;codecs=vp8',
+    'video/webm',
+  ];
+  const selectedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+  const ext: 'mp4' | 'webm' = selectedMime.includes('mp4') ? 'mp4' : 'webm';
+
+  compositeReelsFrame(ctx, W, H, slideCanvases, 0);
+
+  const manualStream = canvas.captureStream(0);
+  const videoTrack = manualStream.getVideoTracks()[0] as
+    | (MediaStreamTrack & { requestFrame?: () => void })
+    | undefined;
+  const supportsManualFrame = Boolean(videoTrack && typeof videoTrack.requestFrame === 'function');
+  const stream = supportsManualFrame
+    ? manualStream
+    : (() => {
+        manualStream.getTracks().forEach((t) => t.stop());
+        return canvas.captureStream(REELS_FPS);
+      })();
+
+  const recorder = selectedMime
+    ? new MediaRecorder(stream, { mimeType: selectedMime, videoBitsPerSecond: REELS_BITRATE_BPS })
+    : new MediaRecorder(stream, { videoBitsPerSecond: REELS_BITRATE_BPS });
+
+  const chunks: BlobPart[] = [];
+  recorder.ondataavailable = (ev) => {
+    if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+  };
+
+  const stopPromise = new Promise<Blob>((resolve, reject) => {
+    recorder.onstop = () => {
+      resolve(new Blob(chunks, { type: selectedMime || `video/${ext}` }));
+    };
+    recorder.onerror = () => reject(new Error('Falha ao gravar vídeo Reels.'));
+  });
+
+  const totalDurationMs = getReelsTotalDurationMs();
+  const activeTrack = stream.getVideoTracks()[0] as
+    | (MediaStreamTrack & { requestFrame?: () => void })
+    | undefined;
+
+  recorder.start();
+  if (supportsManualFrame) {
+    activeTrack?.requestFrame?.();
+  }
+
+  const startMs = performance.now();
+  await new Promise<void>((resolve) => {
+    const tick = () => {
+      const elapsed = performance.now() - startMs;
+      if (elapsed >= totalDurationMs) {
+        compositeReelsFrame(ctx, W, H, slideCanvases, totalDurationMs);
+        if (supportsManualFrame) activeTrack?.requestFrame?.();
+        onProgress?.(100);
+        resolve();
+        return;
+      }
+      compositeReelsFrame(ctx, W, H, slideCanvases, elapsed);
+      if (supportsManualFrame) activeTrack?.requestFrame?.();
+      onProgress?.(Math.min(99, Math.round((elapsed / totalDurationMs) * 100)));
+      window.requestAnimationFrame(tick);
+    };
+    window.requestAnimationFrame(tick);
+  });
+
+  if (recorder.state !== 'inactive') {
+    recorder.stop();
+  }
+  stream.getTracks().forEach((t) => t.stop());
+
+  const blob = await stopPromise;
+  return { blob, ext };
+}
+
 export async function exportPanoramaReelsVideo(
   data: PanoramaExportData,
   siteBase: string,
   onProgress?: (pct: number) => void
 ): Promise<string> {
-  if (typeof MediaRecorder === 'undefined') {
-    throw new Error('Gravação de vídeo não suportada neste navegador.');
-  }
-
   if (typeof document !== 'undefined' && document.fonts?.ready) {
     try {
       await document.fonts.ready;
@@ -700,70 +1097,32 @@ export async function exportPanoramaReelsVideo(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Contexto 2D indisponível.');
 
-  if (typeof canvas.captureStream !== 'function') {
-    throw new Error('Captura de stream em canvas indisponível neste navegador.');
+  const slideCanvases = preRenderReelsSlideCanvases(W, H, data, logoImg);
+  const baseSlug = `reels_panorama_${sanitizePeriodSlug(data)}`;
+
+  try {
+    const mp4Blob = await encodeReelsWithWebCodecs(
+      canvas,
+      ctx,
+      W,
+      H,
+      slideCanvases,
+      onProgress
+    );
+    return triggerBlobDownload(mp4Blob, `${baseSlug}.mp4`);
+  } catch (webCodecsErr) {
+    console.warn('[PanoramaReels] Fallback para MediaRecorder High Profile:', webCodecsErr);
+    onProgress?.(0);
+    const { blob, ext } = await encodeReelsWithMediaRecorder(
+      canvas,
+      ctx,
+      W,
+      H,
+      slideCanvases,
+      onProgress
+    );
+    return triggerBlobDownload(blob, `${baseSlug}.${ext}`);
   }
-
-  const mimeCandidates = [
-    'video/mp4;codecs=avc1.42E01E',
-    'video/mp4',
-    'video/webm;codecs=vp9',
-    'video/webm;codecs=vp8',
-    'video/webm',
-  ];
-  const selectedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
-  const ext = selectedMime.includes('mp4') ? 'mp4' : 'webm';
-  const filename = `reels_panorama_${sanitizePeriodSlug(data)}.${ext}`;
-
-  const stream = canvas.captureStream(30);
-  const recorder = selectedMime
-    ? new MediaRecorder(stream, { mimeType: selectedMime, videoBitsPerSecond: 6_000_000 })
-    : new MediaRecorder(stream, { videoBitsPerSecond: 6_000_000 });
-
-  const chunks: BlobPart[] = [];
-  recorder.ondataavailable = (ev) => {
-    if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-  };
-
-  const stopPromise = new Promise<Blob>((resolve, reject) => {
-    recorder.onstop = () => {
-      resolve(new Blob(chunks, { type: selectedMime || `video/${ext}` }));
-    };
-    recorder.onerror = () => reject(new Error('Falha ao gravar vídeo Reels.'));
-  });
-
-  const slideDurationMs = 2000;
-  const totalDurationMs = slideDurationMs * 6;
-  const startMs = performance.now();
-
-  renderPanoramaSlideFrame(ctx, W, H, data, 0, logoImg, { isVideo: true, slideProgress01: 0.02 });
-  recorder.start(250);
-
-  await new Promise<void>((resolve) => {
-    const tick = () => {
-      const elapsed = performance.now() - startMs;
-      if (elapsed >= totalDurationMs) {
-        renderPanoramaSlideFrame(ctx, W, H, data, 5, logoImg, { isVideo: true, slideProgress01: 1 });
-        onProgress?.(100);
-        resolve();
-        return;
-      }
-      const sIdx = Math.min(5, Math.floor(elapsed / slideDurationMs));
-      const sProg = (elapsed % slideDurationMs) / slideDurationMs;
-      renderPanoramaSlideFrame(ctx, W, H, data, sIdx, logoImg, { isVideo: true, slideProgress01: sProg });
-      onProgress?.(Math.min(99, Math.round((elapsed / totalDurationMs) * 100)));
-      window.setTimeout(tick, 33);
-    };
-    tick();
-  });
-
-  if (recorder.state !== 'inactive') {
-    recorder.stop();
-  }
-  stream.getTracks().forEach((t) => t.stop());
-
-  const videoBlob = await stopPromise;
-  return triggerBlobDownload(videoBlob, filename);
 }
 
 

@@ -93,6 +93,7 @@ import {
   exportPanoramaCaptionTxt,
   exportPanoramaRankingCard4kPng,
   exportPanoramaReelsVideo,
+  REELS_SLIDE_DURATIONS_MS,
   exportPanoramaSlidePng,
 } from './utils/exportPanoramaInstagram';
 import { RiverChart } from './components/RiverChart';
@@ -976,11 +977,12 @@ export default function App() {
 
   useEffect(() => {
     if (!panoramaVideoPlaying) return;
-    const interval = setInterval(() => {
+    const stepMs = REELS_SLIDE_DURATIONS_MS[panoramaSlideIdx] ?? 6500;
+    const timer = window.setTimeout(() => {
       setPanoramaSlideIdx((idx) => (idx + 1) % 6);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [panoramaVideoPlaying]);
+    }, stepMs);
+    return () => window.clearTimeout(timer);
+  }, [panoramaVideoPlaying, panoramaSlideIdx]);
 
   const mensalOutubro = historico?.resumo_mensal?.find((m) => m.ano_mes === '2026-10') || historico?.resumo_mensal?.[0];
   const mensalNovembro = historico?.resumo_mensal?.find((m) => m.ano_mes === '2026-11');
@@ -9416,7 +9418,7 @@ export default function App() {
                         >
                           {panoramaVideoPlaying ? 'Pausar Reels' : 'Reproduzir Reels (Auto)'}
                         </button>
-                        <span className="text-[11px] font-mono text-slate-400">9:16 HD</span>
+                        <span className="text-[11px] font-mono text-slate-400">9:16 Full HD · 40s</span>
                       </div>
                     </div>
                   </div>
