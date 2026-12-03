@@ -1,4 +1,4 @@
-import type { AcumuladosDataset, EstacaoPluvio, WindSampleRaw } from './siteData';
+import type { AcumuladosDataset, EstacaoPluvio, RioJundiaData, WindSampleRaw } from './siteData';
 import { computeRothfuszHeatIndexC } from './heatIndex';
 
 const KNOWN_WU_KEYS = [
@@ -237,6 +237,244 @@ interface WuStationCache {
 }
 
 const wuCache: Record<string, WuStationCache> = {};
+
+const RAW_REPO_BASE = 'https://raw.githubusercontent.com/deborapessanha94-netizen/tempo-rio-das-ostras/main';
+let jundiaCache: JundiaCacheEntry = { fetchedAtMs: 0, station: null };
+
+function formatMsToBrClock(ms: number): string {
+  const b = getBrtParts(ms);
+  const [y, m, d] = b.dateIso.split('-');
+  return `${d}/${m}/${y} ${b.hhmm}`;
+}
+
+function normalizeNivelMeters(raw: unknown): number | null {
+  if (raw === null || raw === undefined || raw === '') return null;
+  const cleaned = String(raw).replace(/m/gi, '').replace(',', '.').trim();
+  const num = Number(cleaned);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  const meters = num > 10 ? Math.round((num / 100) * 100) / 100 : Math.round(num * 100) / 100;
+  return meters >= 0.05 && meters <= 6.5 ? meters : null;
+}
+
+function classifyJundiaStatus(nivelM: number, deltaM = 0) {
+  const status_rio =
+    nivelM >= 2.84 ? 'ALERTA MÁXIMO' : nivelM >= 2.27 ? 'ALERTA' : nivelM >= 1.99 ? 'ATENÇÃO' : 'VIGILÂNCIA';
+  const alerta_maximo_pct = Math.min(100, Math.max(1, Math.round((nivelM / 2.84) * 100)));
+  const tendencia_rio = deltaM >= 0.04 ? 'Elevação' : deltaM <= -0.04 ? 'Vazante' : 'Estável';
+  return { status_rio, alerta_maximo_pct, tendencia_rio };
+}
+
+function resolve10dPointMs(pt: any, nowMs: number): number {
+  const dtStr = String(pt?.datetime_brt || '').trim();
+  let ms = parseBrtMs(dtStr);
+  const dataiStr = String(pt?.datai || '').trim();
+  if (/^\d{12}$/.test(dataiStr)) {
+    const isoDatai = `${dataiStr.slice(0, 4)}-${dataiStr.slice(4, 6)}-${dataiStr.slice(6, 8)}T${dataiStr.slice(8, 10)}:${dataiStr.slice(10, 12)}:00-03:00`;
+    const dataiMs = Date.parse(isoDatai);
+    // Corrige bug conhecido de -3h do espelho alertadecheias.com.br usando datai em BRT
+    if (Number.isFinite(dataiMs) && dataiMs <= nowMs + 15 * 60 * 1000 && (!Number.isFinite(ms) || dataiMs - ms >= 2 * 3600 * 1000)) {
+      ms = dataiMs;
+    }
+  }
+  return ms;
+}
+
+async function fetchJundiaLiveSnapshot(
+  baseRioJundia: RioJundiaData | undefined,
+  options: { forceRefresh: boolean }
+): Promise<RioJundiaData | null> {
+  const nowMs = Date.now();
+  if (!options.forceRefresh && jundiaCache.station && nowMs - jundiaCache.fetchedAtMs < 60_000) {
+    return jundiaCache.station;
+  }
+
+  const ts = nowMs;
+  const pickNewestJson = async <T,>(relPath: string): Promise<T | null> => {
+    const [rawRes, localRes] = await Promise.all([
+      fetchJsonSafeTimeout<T>(`${RAW_REPO_BASE}/${relPath}?t=${ts}`, 5500),
+      fetchJsonSafeTimeout<T>(`./${relPath}?t=${ts}`, 4000),
+    ]);
+    if (rawRes.kind === 'ok' && localRes.kind === 'ok') return rawRes.data;
+    if (rawRes.kind === 'ok') return rawRes.data;
+    if (localRes.kind === 'ok') return localRes.data;
+    return null;
+  };
+
+  const [accJson, cheiasJson, macaeJson, tenDJson] = await Promise.all([
+    pickNewestJson<AcumuladosDataset>('data/acumulados_estacoes.json'),
+    pickNewestJson<any[]>('data/inea_cheias.json'),
+    pickNewestJson<any>('data/inea_macae_ostras.json'),
+    pickNewestJson<{ dados?: any[] }>('data/inea_jundia_10d.json'),
+  ]);
+
+  let histRecent = baseRioJundia?.historico_recente || accJson?.estacao_rio_jundia?.historico_recente || [];
+  let hist10dCand: {
+    ms: number;
+    nivelM: number;
+    deltaM: number;
+    leitura: string;
+    c1h?: number;
+    c4h?: number;
+    c24h?: number;
+    c96h?: number;
+    c30d?: number;
+  } | null = null;
+
+  if (Array.isArray(tenDJson?.dados) && tenDJson.dados.length > 0) {
+    const normalizedHist = tenDJson.dados
+      .map((pt) => {
+        const ms = resolve10dPointMs(pt, nowMs);
+        const nv = normalizeNivelMeters(pt?.nivel);
+        if (!Number.isFinite(ms) || nv === null) return null;
+        const b = getBrtParts(ms);
+        return {
+          ...pt,
+          _ms: ms,
+          datetime_brt: `${b.dateIso}T${b.hhmm}:00-03:00`,
+          nivel: nv,
+        };
+      })
+      .filter((x): x is any => x !== null)
+      .sort((a, b) => a._ms - b._ms);
+
+    if (normalizedHist.length > 0) {
+      histRecent = normalizedHist.slice(-24).map(({ _ms, ...rest }) => rest);
+      const lastPt = normalizedHist[normalizedHist.length - 1];
+      const prevPt = normalizedHist[Math.max(0, normalizedHist.length - 4)];
+      hist10dCand = {
+        ms: lastPt._ms,
+        nivelM: lastPt.nivel,
+        deltaM: lastPt.nivel - prevPt.nivel,
+        leitura: formatMsToBrClock(lastPt._ms),
+        c1h: round1(lastPt.chuva_1h) ?? undefined,
+        c4h: round1(lastPt.chuva_4h) ?? undefined,
+        c24h: round1(lastPt.chuva_24h) ?? undefined,
+        c96h: round1(lastPt.chuva_96h) ?? undefined,
+        c30d: round1(lastPt.chuva_30d) ?? undefined,
+      };
+    }
+  }
+
+  interface Cand {
+    ms: number;
+    nivelM: number;
+    deltaM: number;
+    leitura: string;
+    tendencia?: string;
+    c1h?: number | null;
+    c4h?: number | null;
+    c24h?: number | null;
+    c96h?: number | null;
+    c30d?: number | null;
+  }
+  const cands: Cand[] = [];
+
+  const pushRioObj = (obj: any) => {
+    if (!obj) return;
+    const ms = parseBrtMs(obj.ultima_leitura);
+    const nv = normalizeNivelMeters(obj.nivel_rio);
+    if (Number.isFinite(ms) && nv !== null) {
+      cands.push({
+        ms,
+        nivelM: nv,
+        deltaM: 0,
+        leitura: obj.ultima_leitura,
+        tendencia: obj.tendencia_rio,
+        c1h: round1(obj.chuva_pluvio_1h ?? obj.chuva_1h),
+        c4h: round1(obj.chuva_pluvio_4h ?? obj.chuva_4h),
+        c24h: round1(obj.chuva_pluvio_24h ?? obj.chuva_24h),
+        c96h: round1(obj.chuva_pluvio_96h ?? obj.chuva_96h),
+        c30d: round1(obj.chuva_pluvio_30d),
+      });
+    }
+  };
+  pushRioObj(baseRioJundia);
+  pushRioObj(accJson?.estacao_rio_jundia);
+
+  if (Array.isArray(cheiasJson)) {
+    const jr = cheiasJson.find(
+      (s) => s?.eh_rio_das_ostras || /jundi/i.test(String(s?.nome_estacao || s?.curso_dagua || ''))
+    );
+    const ms = parseBrtMs(jr?.ultima_leitura);
+    const nv = normalizeNivelMeters(jr?.nivel_rio);
+    if (jr && Number.isFinite(ms) && nv !== null) {
+      cands.push({
+        ms,
+        nivelM: nv,
+        deltaM: 0,
+        leitura: jr.ultima_leitura,
+        tendencia: jr.tendencia,
+        c1h: round1(jr.chuva_1h),
+        c4h: round1(jr.chuva_4h),
+        c24h: round1(jr.chuva_24h),
+        c96h: round1(jr.chuva_96h),
+        c30d: round1(jr.chuva_30d),
+      });
+    }
+  }
+
+  const moRow = macaeJson?.estacoes_rio_das_ostras?.[0];
+  if (moRow) {
+    const ms = parseBrtMs(moRow.leitura);
+    const nv = normalizeNivelMeters(moRow.nivel_atual_m);
+    if (Number.isFinite(ms) && nv !== null) {
+      cands.push({
+        ms,
+        nivelM: nv,
+        deltaM: 0,
+        leitura: moRow.leitura,
+        tendencia: moRow.tendencia,
+        c24h: round1(moRow.chuva_24h_mm),
+      });
+    }
+  }
+
+  if (hist10dCand) {
+    cands.push(hist10dCand);
+  }
+
+  if (cands.length === 0) return baseRioJundia || null;
+  cands.sort((a, b) => b.ms - a.ms);
+  const best = cands[0];
+  const withRain = cands.find((c) => (c.c24h ?? 0) > 0) || best;
+  const cls = classifyJundiaStatus(best.nivelM, best.deltaM);
+  const tendenciaFinal = best.tendencia || cls.tendencia_rio;
+
+  const updated: RioJundiaData = {
+    ...(baseRioJundia || accJson?.estacao_rio_jundia || ({} as RioJundiaData)),
+    codigo: baseRioJundia?.codigo || accJson?.estacao_rio_jundia?.codigo || 'INEA 2241036',
+    nome: baseRioJundia?.nome || accJson?.estacao_rio_jundia?.nome || 'INEA Rio Jundiá (Cantagalo / Rio das Ostras) - 2241036',
+    nome_curto: baseRioJundia?.nome_curto || accJson?.estacao_rio_jundia?.nome_curto || 'Rio Jundiá (Cantagalo)',
+    rede: 'INEA Alerta de Cheias',
+    categoria: 'inea',
+    url: 'https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html',
+    url_portal: 'https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php',
+    nivel_rio: `${best.nivelM.toFixed(2)} m`,
+    cota_normal: baseRioJundia?.cota_normal || '1.50 m',
+    cota_atencao: baseRioJundia?.cota_atencao || '1.99 m',
+    cota_alerta: baseRioJundia?.cota_alerta || '2.27 m',
+    cota_transbordo: baseRioJundia?.cota_transbordo || '2.84 m',
+    alerta_maximo_pct: cls.alerta_maximo_pct,
+    status_rio: cls.status_rio,
+    tendencia_rio: tendenciaFinal,
+    ultima_leitura: best.leitura,
+    online: nowMs - best.ms <= 12 * 3600 * 1000,
+    chuva_pluvio_1h: best.c1h ?? withRain.c1h ?? baseRioJundia?.chuva_pluvio_1h ?? 0,
+    chuva_pluvio_4h: best.c4h ?? withRain.c4h ?? baseRioJundia?.chuva_pluvio_4h ?? 0,
+    chuva_pluvio_24h: best.c24h ?? withRain.c24h ?? baseRioJundia?.chuva_pluvio_24h ?? 0,
+    chuva_pluvio_96h: best.c96h ?? withRain.c96h ?? baseRioJundia?.chuva_pluvio_96h ?? 0,
+    chuva_pluvio_30d: best.c30d ?? withRain.c30d ?? baseRioJundia?.chuva_pluvio_30d ?? 0,
+    historico_recente: histRecent,
+  };
+
+  jundiaCache = { fetchedAtMs: nowMs, station: updated };
+  return updated;
+}
+
+interface JundiaCacheEntry {
+  fetchedAtMs: number;
+  station: RioJundiaData | null;
+}
 
 interface CemadenCacheEntry {
   fetchedAtMs: number;
@@ -1094,9 +1332,12 @@ export async function enrichAcumuladosWithLiveTelemetry(
       }),
     }));
 
-    const [pwsResults, cemResults] = await Promise.all([
+    const [pwsResults, cemResults, liveRioJundia] = await Promise.all([
       Promise.all(pwsPromises),
       Promise.all(cemadenPromises),
+      fetchJundiaLiveSnapshot(base?.estacao_rio_jundia, {
+        forceRefresh: !quickOnly || forceFullHistory,
+      }),
     ]);
 
     let updatedCount = 0;
@@ -1126,12 +1367,21 @@ export async function enrichAcumuladosWithLiveTelemetry(
       }
     }
 
-    if (updatedCount === 0) {
+    if (updatedCount === 0 && !liveRioJundia) {
       return base;
     }
 
     const mergedAll = Array.from(byCode.values());
+    const finalRioJundia = liveRioJundia || base?.estacao_rio_jundia;
     const ineaStation =
+      (finalRioJundia
+        ? ({
+            ...finalRioJundia,
+            categoria: 'inea',
+            tipo: 'hidrologica',
+            tipo_label: 'Nível do Rio',
+          } as unknown as EstacaoPluvio)
+        : null) ||
       mergedAll.find((s) => s.categoria === 'inea') ||
       (base?.estacao_rio_jundia ? ({ ...base.estacao_rio_jundia, categoria: 'inea' } as unknown as EstacaoPluvio) : null);
 
@@ -1185,7 +1435,7 @@ export async function enrichAcumuladosWithLiveTelemetry(
       total_estacoes: finalStations.length,
       total_pluviometricas: pluviometricas.length,
       total_hidrologicas: ineaStation ? 1 : 0,
-      estacao_rio_jundia: base?.estacao_rio_jundia as AcumuladosDataset['estacao_rio_jundia'],
+      estacao_rio_jundia: finalRioJundia as AcumuladosDataset['estacao_rio_jundia'],
       estacoes_pluviometricas: pluviometricas,
       uv_tempo_real: {
         estacao_referencia: 'IRIODA17',
@@ -1200,6 +1450,10 @@ export async function enrichAcumuladosWithLiveTelemetry(
         total_estacoes: finalStations.length,
         estacoes_online: finalStations.filter((s) => s.online).length,
         media_chuva_24h: media24,
+        rio_jundia_cota: finalRioJundia?.nivel_rio ?? base?.resumo?.rio_jundia_cota,
+        rio_jundia_status: finalRioJundia?.status_rio ?? base?.resumo?.rio_jundia_status,
+        rio_jundia_pct: finalRioJundia?.alerta_maximo_pct ?? base?.resumo?.rio_jundia_pct,
+        rio_jundia_tendencia: finalRioJundia?.tendencia_rio ?? base?.resumo?.rio_jundia_tendencia,
         maior_acumulado_24h: maxVal,
         maior_estacao_nome: topSt ? topSt.nome_curto || topSt.nome : 'Sem registro de chuva',
         uv_atual: uvLive,

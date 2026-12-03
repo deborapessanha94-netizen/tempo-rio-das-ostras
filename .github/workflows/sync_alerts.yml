@@ -1,4 +1,4 @@
-name: Sincronização Rápida de Alertas Oficiais (Marinha CHM & INMET)
+name: Sincronização Rápida em Nuvem (Rio Jundiá, Marinha CHM & INMET)
 
 on:
   schedule:
@@ -10,6 +10,8 @@ on:
     paths:
       - 'scripts/marinha_service.py'
       - 'scripts/sync_data.py'
+      - 'scripts/jundia_telemetry.py'
+      - 'scripts/sync_jundia_fast.py'
       - '.github/workflows/sync_alerts.yml'
 
 concurrency:
@@ -34,18 +36,19 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Coletar Alertas Vigentes & Programados (Marinha CHM + INMET)
+      - name: Coletar Alertas Vigentes & Telemetria Rio Jundiá (INEA + Marinha + INMET)
         run: |
+          python scripts/sync_jundia_fast.py || true
           python scripts/marinha_service.py || true
           python scripts/sync_data.py --alerts-only || true
 
-      - name: Publicar Alertas Atualizados no Repositório
+      - name: Publicar Alertas e Telemetria Atualizados no Repositório
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json
+          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json data/acumulados_estacoes.json data/inea_cheias.json data/inea_macae_ostras.json data/inea_jundia_10d.json data/boletim_metadata.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(alerts): sincronizacao rapida Marinha CHM e INMET [skip ci]"
+            git commit -m "chore(alerts): sincronizacao rapida Rio Jundia, Marinha e INMET [skip ci]"
             for attempt in 1 2 3; do
               if git push origin main; then
                 exit 0

@@ -497,6 +497,16 @@ export default function App() {
               metaLive.inea_boletim_hidrometeorologico || prev.inea_boletim_hidrometeorologico,
             alertas_estruturados: metaLive.alertas_estruturados || prev.alertas_estruturados,
             orla_condicoes: metaLive.orla_condicoes || prev.orla_condicoes,
+            kpis: metaLive.kpis || prev.kpis,
+            sinopse_geral: metaLive.sinopse_geral || prev.sinopse_geral,
+            sinopse_estruturada: metaLive.sinopse_estruturada || prev.sinopse_estruturada,
+            dias_resumo: metaLive.dias_resumo || prev.dias_resumo,
+            impactos_bairros: metaLive.impactos_bairros || prev.impactos_bairros,
+            analise_precipitacao_multifonte: metaLive.analise_precipitacao_multifonte
+              ? {
+                  ...metaLive.analise_precipitacao_multifonte,
+                }
+              : prev.analise_precipitacao_multifonte,
           };
         });
       }
@@ -618,7 +628,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (activeTab === 'alertas' || activeTab === 'orla') {
+    if (activeTab === 'rio') {
+      runLiveStationsRefresh(false, true);
+    }
+    if (activeTab === 'alertas' || activeTab === 'orla' || activeTab === 'rio') {
       refreshAlertasLive();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

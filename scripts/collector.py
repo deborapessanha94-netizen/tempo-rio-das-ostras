@@ -309,7 +309,7 @@ def collect_all_stations():
     stations_data.append(inea_entry)
 
     # Salva JSON completo das estações
-    with open(DATA_DIR / "acumulados_estacoes.json", 'w', encoding='utf-8') as f:
+    with open(DATA_DIR / ("acumulados_estacoes_legacy.json" if (DATA_DIR / "acumulados_estacoes.json").exists() else "acumulados_estacoes.json"), 'w', encoding='utf-8') as f:
         json.dump(stations_data, f, ensure_ascii=False, indent=2)
     print(f"   [SUCESSO] {len(stations_data)} estações consolidadas em data/acumulados_estacoes.json")
     return stations_data

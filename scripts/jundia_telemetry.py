@@ -9,6 +9,7 @@ Cotas Oficiais de Referência INEA (Estação Jundiá - Rio das Ostras):
   - Alerta Máximo:       >= 2,84 m (Cota de Transbordo = 2,84 m)
 """
 
+import html as html_lib
 import json
 import re
 import ssl
@@ -157,9 +158,18 @@ def classify_jundia_level(nivel_raw, delta_m=0.0):
 
 
 def _fetch_text(url, timeout=12):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, context=SSL_CTX, timeout=timeout) as res:
-        return res.read().decode("utf-8", errors="replace")
+    urls = [url]
+    if url.startswith("https://alertadecheias.inea.rj.gov.br/"):
+        urls.append("http://" + url[len("https://"):])
+    last_err = None
+    for u in urls:
+        try:
+            req = urllib.request.Request(u, headers=HEADERS)
+            with urllib.request.urlopen(req, context=SSL_CTX, timeout=timeout) as res:
+                return res.read().decode("utf-8", errors="replace")
+        except Exception as e:
+            last_err = e
+    raise last_err if last_err else RuntimeError(f"Falha ao baixar {url}")
 
 
 def _fetch_json(url, timeout=10):
@@ -246,12 +256,125 @@ def _compute_rain_windows_from_15m(series_asc, ref_dt, official_vals):
     }
 
 
+def _persist_jundia_10d(d_dir, parsed_asc, official_vals):
+    """Constrói e grava data/inea_jundia_10d.json preservando chuva_diaria histórica."""
+    valid_levels = [p for p in parsed_asc if p.get("nivel") is not None]
+    if not valid_levels:
+        return []
+    daily_totals = {}
+    dados_payload = []
+    last_nv = valid_levels[0]["nivel"]
+    for p in parsed_asc:
+        if p.get("nivel") is not None:
+            last_nv = p["nivel"]
+        dt_b = p["dt_brt"]
+        dt_utc = dt_b + timedelta(hours=3)
+        c15_v = round(p.get("chuva_15min") or 0.0, 1)
+        d_iso = dt_b.strftime("%Y-%m-%d")
+        daily_totals[d_iso] = round(daily_totals.get(d_iso, 0.0) + c15_v, 1)
+        dados_payload.append({
+            "chuva": c15_v,
+            "chuva_15min": c15_v,
+            "chuva_1h": p.get("chuva_1h") if p.get("chuva_1h") is not None else 0.0,
+            "chuva_4h": p.get("chuva_4h") if p.get("chuva_4h") is not None else 0.0,
+            "chuva_24h": p.get("chuva_24h") if p.get("chuva_24h") is not None else 0.0,
+            "chuva_96h": p.get("chuva_96h") if p.get("chuva_96h") is not None else 0.0,
+            "chuva_30d": p.get("chuva_30d") if p.get("chuva_30d") is not None else official_vals["chuva_30d"],
+            "datai": int(dt_utc.strftime("%Y%m%d%H%M")),
+            "datetime_brt": dt_b.strftime("%Y-%m-%dT%H:%M:00-03:00"),
+            "nivel": last_nv,
+        })
+
+    existing_daily = {}
+    p_10d = d_dir / "inea_jundia_10d.json"
+    if p_10d.exists():
+        try:
+            with open(p_10d, "r", encoding="utf-8") as f:
+                old_10d = json.load(f)
+            if isinstance(old_10d.get("chuva_diaria"), dict):
+                existing_daily = dict(old_10d["chuva_diaria"])
+        except Exception:
+            pass
+    existing_daily.update(daily_totals)
+    sorted_days = dict(sorted(existing_daily.items())[-45:])
+
+    ten_d_obj = {
+        "estacao": "2241036",
+        "total_30d": official_vals["chuva_30d"],
+        "chuva_diaria": sorted_days,
+        "dados": dados_payload,
+    }
+    d_dir.mkdir(parents=True, exist_ok=True)
+    with open(p_10d, "w", encoding="utf-8") as f:
+        json.dump(ten_d_obj, f, ensure_ascii=False, indent=2)
+    return dados_payload
+
+
+def _build_result_from_parsed(parsed, d_dir, save_10d, fonte):
+    parsed.sort(key=lambda x: x["dt_brt"])
+    valid_levels = [p for p in parsed if p.get("nivel") is not None]
+    if not valid_levels:
+        return None, None
+    last_lvl_pt = valid_levels[-1]
+    prev_lvl_pt = valid_levels[max(0, len(valid_levels) - 4)]
+    delta = last_lvl_pt["nivel"] - prev_lvl_pt["nivel"]
+    cls = classify_jundia_level(last_lvl_pt["nivel"], delta)
+    if not cls:
+        return None, None
+
+    def _latest_valid(field, default=0.0):
+        for p in reversed(parsed):
+            if p.get(field) is not None:
+                return p[field]
+        return default
+
+    ref_pt = parsed[-1]
+    ref_dt = last_lvl_pt["dt_brt"] if last_lvl_pt["dt_brt"] >= ref_pt["dt_brt"] else ref_pt["dt_brt"]
+    official_vals = {
+        "chuva_1h": _latest_valid("chuva_1h", 0.0),
+        "chuva_4h": _latest_valid("chuva_4h", 0.0),
+        "chuva_24h": _latest_valid("chuva_24h", 0.0),
+        "chuva_96h": _latest_valid("chuva_96h", 0.0),
+        "chuva_30d": _latest_valid("chuva_30d", 0.0),
+    }
+    rain_windows = _compute_rain_windows_from_15m(parsed, ref_dt, official_vals)
+    if save_10d:
+        dados_payload = _persist_jundia_10d(d_dir, parsed, official_vals)
+    else:
+        last_nv = valid_levels[0]["nivel"]
+        dados_payload = []
+        for p in parsed[-24:]:
+            if p.get("nivel") is not None:
+                last_nv = p["nivel"]
+            dt_b = p["dt_brt"]
+            dados_payload.append({
+                "chuva": round(p.get("chuva_15min") or 0.0, 1),
+                "chuva_15min": round(p.get("chuva_15min") or 0.0, 1),
+                "chuva_1h": p.get("chuva_1h") or 0.0,
+                "chuva_4h": p.get("chuva_4h") or 0.0,
+                "chuva_24h": p.get("chuva_24h") or 0.0,
+                "chuva_96h": p.get("chuva_96h") or 0.0,
+                "chuva_30d": p.get("chuva_30d") or official_vals["chuva_30d"],
+                "datetime_brt": dt_b.strftime("%Y-%m-%dT%H:%M:00-03:00"),
+                "nivel": last_nv,
+            })
+
+    result = {
+        **cls,
+        "ultima_leitura": last_lvl_pt["data_hora"],
+        **rain_windows,
+        "historico_recente": dados_payload[-24:],
+        "fonte": fonte,
+    }
+    return result, last_lvl_pt["dt_brt"]
+
+
 def _fetch_jundia_official_xml(d_dir, save_10d=False):
     """
     Consulta o feed oficial XML em tempo real do INEA RJ (alertadecheias.inea.rj.gov.br):
     contém séries completas de 10 dias a cada 15 minutos com cota e acumulados oficiais (15m/1h/4h/24h/96h/30d).
     """
-    xml_txt = _fetch_text("https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.xml", timeout=15)
+    xml_txt = _fetch_text("https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.xml", timeout=18)
     root = ET.fromstring(xml_txt.encode("utf-8"))
     regs = root.findall(".//registro")
     if not regs:
@@ -284,120 +407,192 @@ def _fetch_jundia_official_xml(d_dir, save_10d=False):
             "chuva_30d": round(max(0.0, c30d), 1) if c30d is not None else None,
         })
 
+    return _build_result_from_parsed(
+        parsed,
+        d_dir,
+        save_10d=save_10d,
+        fonte="alertadecheias.inea.rj.gov.br/alertadecheias/224103620.xml",
+    )
+
+
+def _fetch_jundia_official_html(d_dir, save_10d=False):
+    """Consulta a página oficial HTML da estação Jundiá (224103620.html) com série de 10 dias."""
+    html_txt = _fetch_text("https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html", timeout=18)
+    parsed = []
+    for tr in re.findall(r"<tr[^>]*>.*?</tr>", html_txt, re.DOTALL):
+        cells = [
+            re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", "", c))).strip()
+            for c in re.findall(r"<t[dh][^>]*>.*?</t[dh]>", tr, re.DOTALL)
+        ]
+        if len(cells) >= 8 and re.match(r"^\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}", cells[0]):
+            dt_brt = _parse_br_datetime(cells[0])
+            if dt_brt is None:
+                continue
+            nv = _safe_float(cells[7])
+            if nv is not None and nv > 10.0:
+                nv = round(nv / 100.0, 2)
+            c15 = _safe_float(cells[1])
+            c1 = _safe_float(cells[2])
+            c4 = _safe_float(cells[3])
+            c24 = _safe_float(cells[4])
+            c96 = _safe_float(cells[5])
+            c30d = _safe_float(cells[6])
+            parsed.append({
+                "dt_brt": dt_brt,
+                "data_hora": dt_brt.strftime("%d/%m/%Y %H:%M"),
+                "nivel": round(nv, 2) if nv is not None else None,
+                "chuva_15min": round(max(0.0, c15), 1) if c15 is not None else None,
+                "chuva_1h": round(max(0.0, c1), 1) if c1 is not None else None,
+                "chuva_4h": round(max(0.0, c4), 1) if c4 is not None else None,
+                "chuva_24h": round(max(0.0, c24), 1) if c24 is not None else None,
+                "chuva_96h": round(max(0.0, c96), 1) if c96 is not None else None,
+                "chuva_30d": round(max(0.0, c30d), 1) if c30d is not None else None,
+            })
+
     if not parsed:
         return None, None
+    return _build_result_from_parsed(
+        parsed,
+        d_dir,
+        save_10d=save_10d,
+        fonte="alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html",
+    )
 
-    parsed.sort(key=lambda x: x["dt_brt"])
-    valid_levels = [p for p in parsed if p["nivel"] is not None]
-    if not valid_levels:
+
+def _fetch_jundia_macae_php():
+    """Consulta a tabela leve (24 KB) macae_e_das_ostras.php do INEA RJ para Rio Jundiá."""
+    doc = _fetch_text("https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php", timeout=14)
+    for tr in re.findall(r"<tr[^>]*>.*?</tr>", doc, re.DOTALL):
+        cells = [
+            re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", "", c))).strip()
+            for c in re.findall(r"<t[dh][^>]*>.*?</t[dh]>", tr, re.DOTALL)
+        ]
+        if len(cells) >= 13 and ("Ostras" in cells[0] or "Jundi" in cells[1] or "Jundi" in cells[2]):
+            leitura_str = _normalize_leitura_br(cells[4])
+            dt_brt = _parse_br_datetime(leitura_str)
+            nv_now = _safe_float(cells[12])
+            nv_45 = _safe_float(cells[15] if len(cells) > 15 else None, nv_now)
+            if nv_now is not None and nv_now > 10.0:
+                nv_now = round(nv_now / 100.0, 2)
+            if nv_45 is not None and nv_45 > 10.0:
+                nv_45 = round(nv_45 / 100.0, 2)
+            delta = (nv_now - nv_45) if (nv_now is not None and nv_45 is not None) else 0.0
+            cls = classify_jundia_level(nv_now, delta)
+            if not cls or dt_brt is None:
+                continue
+            c15 = _safe_float(cells[6], 0.0) or 0.0
+            c1 = _safe_float(cells[7], 0.0) or 0.0
+            c4 = max(c1, _safe_float(cells[8], 0.0) or 0.0)
+            c24 = max(c4, _safe_float(cells[9], 0.0) or 0.0)
+            c96 = max(c24, _safe_float(cells[10], 0.0) or 0.0)
+            c30d = max(c96, _safe_float(cells[11], 0.0) or 0.0)
+            return {
+                **cls,
+                "ultima_leitura": dt_brt.strftime("%d/%m/%Y %H:%M"),
+                "chuva_1h": round(c15 if c1 == c4 else c1, 1),
+                "chuva_4h": round(c4, 1),
+                "chuva_6h": round(max(c4, c1), 1),
+                "chuva_12h": round(max(c4, c1), 1),
+                "chuva_24h": round(c24, 1),
+                "chuva_36h": round(c24, 1),
+                "chuva_48h": round(c24, 1),
+                "chuva_96h": round(c96, 1),
+                "chuva_30d": round(c30d, 1),
+                "chuva_hoje": 0.0,
+                "inicio_chuva_hoje": None,
+                "fonte": "alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
+            }, dt_brt
+    return None, None
+
+
+def _parse_combr_10d(ten_json, d_dir, save_10d=False):
+    """Decodifica /10d de alertadecheias.com.br corrigindo o deslocamento de -3h em datai -> BRT."""
+    if not isinstance(ten_json, dict) or not isinstance(ten_json.get("dados"), list) or not ten_json["dados"]:
         return None, None
-
-    last_lvl_pt = valid_levels[-1]
-    prev_idx = max(0, len(valid_levels) - 4)
-    prev_lvl_pt = valid_levels[prev_idx]
-    delta = last_lvl_pt["nivel"] - prev_lvl_pt["nivel"]
-    cls = classify_jundia_level(last_lvl_pt["nivel"], delta)
-    if not cls:
-        return None, None
-
-    def _latest_valid(field, default=0.0):
-        for p in reversed(parsed):
-            if p.get(field) is not None:
-                return p[field]
-        return default
-
-    ref_pt = parsed[-1]
-    ref_dt = last_lvl_pt["dt_brt"] if last_lvl_pt["dt_brt"] >= ref_pt["dt_brt"] else ref_pt["dt_brt"]
-    official_vals = {
-        "chuva_1h": _latest_valid("chuva_1h", 0.0),
-        "chuva_4h": _latest_valid("chuva_4h", 0.0),
-        "chuva_24h": _latest_valid("chuva_24h", 0.0),
-        "chuva_96h": _latest_valid("chuva_96h", 0.0),
-        "chuva_30d": _latest_valid("chuva_30d", 0.0),
-    }
-    rain_windows = _compute_rain_windows_from_15m(parsed, ref_dt, official_vals)
-
-    # Constroi payload compativel com data/inea_jundia_10d.json
-    daily_totals = {}
-    dados_payload = []
-    last_nv = valid_levels[0]["nivel"]
-    for p in parsed:
-        if p["nivel"] is not None:
-            last_nv = p["nivel"]
-        dt_b = p["dt_brt"]
-        dt_utc = dt_b + timedelta(hours=3)
-        c15_v = round(p["chuva_15min"] or 0.0, 1)
-        d_iso = dt_b.strftime("%Y-%m-%d")
-        daily_totals[d_iso] = round(daily_totals.get(d_iso, 0.0) + c15_v, 1)
-        dados_payload.append({
-            "chuva": c15_v,
-            "chuva_15min": c15_v,
-            "chuva_1h": p["chuva_1h"] if p["chuva_1h"] is not None else 0.0,
-            "chuva_4h": p["chuva_4h"] if p["chuva_4h"] is not None else 0.0,
-            "chuva_24h": p["chuva_24h"] if p["chuva_24h"] is not None else 0.0,
-            "chuva_96h": p["chuva_96h"] if p["chuva_96h"] is not None else 0.0,
-            "chuva_30d": p["chuva_30d"] if p["chuva_30d"] is not None else official_vals["chuva_30d"],
-            "datai": int(dt_utc.strftime("%Y%m%d%H%M")),
-            "datetime_brt": dt_b.strftime("%Y-%m-%dT%H:%M:00-03:00"),
-            "nivel": last_nv,
+    now_brt = datetime.now(BRT)
+    parsed = []
+    for item in ten_json["dados"]:
+        dt_brt = None
+        datai_str = str(item.get("datai") or "").strip()
+        if re.match(r"^\d{12}$", datai_str):
+            try:
+                cand_dt = datetime.strptime(datai_str, "%Y%m%d%H%M").replace(tzinfo=BRT)
+                # datai já está em BRT no banco do INEA/Cetrel; só aceita se não estiver no futuro (> +15m)
+                if cand_dt <= now_brt + timedelta(minutes=15):
+                    dt_brt = cand_dt
+            except Exception:
+                dt_brt = None
+        if dt_brt is None:
+            dt_brt = _parse_br_datetime(_normalize_leitura_br(item.get("datetime_brt")))
+        if dt_brt is None:
+            continue
+        nv = _safe_float(item.get("nivel"))
+        if nv is not None and nv > 10.0:
+            nv = round(nv / 100.0, 2)
+        c15 = _safe_float(item.get("chuva_15min"), _safe_float(item.get("chuva")))
+        parsed.append({
+            "dt_brt": dt_brt,
+            "data_hora": dt_brt.strftime("%d/%m/%Y %H:%M"),
+            "nivel": round(nv, 2) if nv is not None else None,
+            "chuva_15min": round(max(0.0, c15), 1) if c15 is not None else None,
+            "chuva_1h": _safe_float(item.get("chuva_1h")),
+            "chuva_4h": _safe_float(item.get("chuva_4h")),
+            "chuva_24h": _safe_float(item.get("chuva_24h")),
+            "chuva_96h": _safe_float(item.get("chuva_96h")),
+            "chuva_30d": _safe_float(item.get("chuva_30d")),
         })
-
-    # Preserva dias anteriores em chuva_diaria se inea_jundia_10d.json ja existia
-    existing_daily = {}
-    p_10d = d_dir / "inea_jundia_10d.json"
-    if p_10d.exists():
-        try:
-            with open(p_10d, "r", encoding="utf-8") as f:
-                old_10d = json.load(f)
-            if isinstance(old_10d.get("chuva_diaria"), dict):
-                existing_daily = dict(old_10d["chuva_diaria"])
-        except Exception:
-            pass
-    existing_daily.update(daily_totals)
-    # Mantem janela recente de ~40 dias
-    sorted_days = dict(sorted(existing_daily.items())[-45:])
-
-    ten_d_obj = {
-        "estacao": "2241036",
-        "total_30d": official_vals["chuva_30d"],
-        "chuva_diaria": sorted_days,
-        "dados": dados_payload,
-    }
-    if save_10d:
-        d_dir.mkdir(parents=True, exist_ok=True)
-        with open(p_10d, "w", encoding="utf-8") as f:
-            json.dump(ten_d_obj, f, ensure_ascii=False, indent=2)
-
-    result = {
-        **cls,
-        "ultima_leitura": last_lvl_pt["data_hora"],
-        **rain_windows,
-        "historico_recente": dados_payload[-24:],
-        "fonte": "alertadecheias.inea.rj.gov.br/alertadecheias/224103620.xml",
-    }
-    return result, last_lvl_pt["dt_brt"]
+    if not parsed:
+        return None, None
+    return _build_result_from_parsed(
+        parsed,
+        d_dir,
+        save_10d=save_10d,
+        fonte="alertadecheias.com.br/stations/2241036/10d",
+    )
 
 
 def fetch_jundia_realtime(data_dir=None, save_10d=False):
     """
     Obtém a telemetria real verificada do Rio Jundiá (INEA 2241036 / 224103620) com redundância:
       1) https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.xml (feed oficial 15 min INEA RJ)
-      2) https://alertadecheias.com.br/stations/2241036/full
-      3) https://alertadecheias.com.br/stations/2241036/10d
-      4) Snapshot local recente (inea_jundia_10d.json / acumulados_estacoes.json)
+      2) https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html (estação oficial INEA RJ)
+      3) https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php (tabela regional leve INEA RJ)
+      4) https://alertadecheias.com.br/stations/2241036/10d & /full (com correção de fuso BRT em datai)
+      5) Snapshot local recente (inea_jundia_10d.json / acumulados_estacoes.json)
     """
     d_dir = Path(data_dir) if data_dir else DEFAULT_DATA_DIR
-    xml_result = None
-    xml_dt = None
+    candidates = []
+
     try:
-        xml_result, xml_dt = _fetch_jundia_official_xml(d_dir, save_10d=False)
+        xml_res, xml_dt = _fetch_jundia_official_xml(d_dir, save_10d=False)
+        if xml_res and xml_dt:
+            candidates.append(("xml", 4, xml_dt, xml_res))
     except Exception as e:
         print(f"[Jundiá Realtime] Aviso XML INEA 224103620: {e}")
 
-    combr_result = None
-    combr_dt = None
+    try:
+        html_res, html_dt = _fetch_jundia_official_html(d_dir, save_10d=False)
+        if html_res and html_dt:
+            candidates.append(("html", 3, html_dt, html_res))
+    except Exception as e:
+        print(f"[Jundiá Realtime] Aviso HTML INEA 224103620: {e}")
 
-    # Endpoint /full (se responder dentro do timeout)
+    try:
+        php_res, php_dt = _fetch_jundia_macae_php()
+        if php_res and php_dt:
+            candidates.append(("php", 2, php_dt, php_res))
+    except Exception as e:
+        print(f"[Jundiá Realtime] Aviso PHP INEA Macaé/Ostras: {e}")
+
+    combr_10d_raw = None
+    try:
+        combr_10d_raw = _fetch_json("https://alertadecheias.com.br/stations/2241036/10d", timeout=10)
+        c10_res, c10_dt = _parse_combr_10d(combr_10d_raw, d_dir, save_10d=False)
+        if c10_res and c10_dt:
+            candidates.append(("combr_10d", 1, c10_dt, c10_res))
+    except Exception as e:
+        print(f"[Jundiá Realtime] Aviso /10d: {e}")
+
     try:
         full_json = _fetch_json("https://alertadecheias.com.br/stations/2241036/full", timeout=8)
         if isinstance(full_json, dict) and full_json.get("NIVEL_UTIMO") is not None:
@@ -411,12 +606,18 @@ def fetch_jundia_realtime(data_dir=None, save_10d=False):
             cls = classify_jundia_level(nv_now, delta)
             if cls:
                 leitura_br = _normalize_leitura_br(full_json.get("DATA"))
+                dt_full = _parse_br_datetime(leitura_br)
+                # Corrige eventual deslocamento -3h conhecido no espelho alertadecheias.com.br
+                delay_m = _safe_float(full_json.get("delay_min"), 0.0) or 0.0
+                if dt_full is not None and delay_m >= 170 and dt_full + timedelta(hours=3) <= datetime.now(BRT) + timedelta(minutes=15):
+                    dt_full = dt_full + timedelta(hours=3)
+                    leitura_br = dt_full.strftime("%d/%m/%Y %H:%M")
                 c1 = _safe_float(full_json.get("CHUVA_1H"), 0.0) or 0.0
                 c4 = _safe_float(full_json.get("CHUVA_4H"), 0.0) or 0.0
                 c24 = _safe_float(full_json.get("CHUVA_24H"), 0.0) or 0.0
                 c96 = _safe_float(full_json.get("CHUVA_96H"), 0.0) or 0.0
                 c30d = _safe_float(full_json.get("CHUVA_30D"), 0.0) or 0.0
-                combr_result = {
+                full_res = {
                     **cls,
                     "ultima_leitura": leitura_br,
                     "chuva_1h": round(c1, 1),
@@ -432,65 +633,44 @@ def fetch_jundia_realtime(data_dir=None, save_10d=False):
                     "inicio_chuva_hoje": None,
                     "fonte": "alertadecheias.com.br/stations/2241036/full",
                 }
-                combr_dt = _parse_br_datetime(leitura_br)
+                if dt_full is not None:
+                    candidates.append(("combr_full", 0, dt_full, full_res))
     except Exception as e:
         print(f"[Jundiá Realtime] Aviso /full: {e}")
 
-    # Prefere a fonte MAIS RECENTE e com chuva nao zerada quando a outra zerou
     result = None
-    if xml_result and combr_result:
-        combr_zero_rain = (combr_result.get("chuva_24h", 0.0) == 0.0 and combr_result.get("chuva_96h", 0.0) == 0.0)
-        xml_has_rain = (xml_result.get("chuva_24h", 0.0) > 0.0 or xml_result.get("chuva_96h", 0.0) > 0.0)
-        xml_newer_or_equal = (xml_dt is not None and (combr_dt is None or xml_dt >= combr_dt))
-        if xml_newer_or_equal or (combr_zero_rain and xml_has_rain):
-            result = xml_result
-        else:
-            result = combr_result
-    elif xml_result:
-        result = xml_result
-    elif combr_result:
-        result = combr_result
-
-    # Se XML foi escolhido e save_10d=True, grava o 10d direto do XML oficial (sem zeros/atrasos do espelho /10d)
-    if result is xml_result and xml_result is not None and save_10d:
-        try:
-            _fetch_jundia_official_xml(d_dir, save_10d=True)
-        except Exception:
-            pass
-    elif save_10d or result is None:
-        # Fallback /10d quando XML nao respondeu
-        try:
-            ten_json = _fetch_json("https://alertadecheias.com.br/stations/2241036/10d", timeout=10)
-            if isinstance(ten_json, dict) and isinstance(ten_json.get("dados"), list) and ten_json["dados"]:
-                dados = ten_json["dados"]
-                last_item = dados[-1]
-                prev_item = dados[-4] if len(dados) >= 4 else dados[0]
-                nv_last = _safe_float(last_item.get("nivel"))
-                nv_prev = _safe_float(prev_item.get("nivel"), nv_last)
-                if nv_last is not None and nv_last > 10.0:
-                    nv_last = round(nv_last / 100.0, 2)
-                if nv_prev is not None and nv_prev > 10.0:
-                    nv_prev = round(nv_prev / 100.0, 2)
-                delta = (nv_last - nv_prev) if (nv_last is not None and nv_prev is not None) else 0.0
-                cls = classify_jundia_level(nv_last, delta)
-                if result is None and cls:
-                    if save_10d:
-                        d_dir.mkdir(parents=True, exist_ok=True)
-                        with open(d_dir / "inea_jundia_10d.json", "w", encoding="utf-8") as f:
-                            json.dump(ten_json, f, ensure_ascii=False, indent=2)
-                    result = {
-                        **cls,
-                        "ultima_leitura": _normalize_leitura_br(last_item.get("datetime_brt")),
-                        "chuva_1h": round(_safe_float(last_item.get("chuva_1h"), 0.0) or 0.0, 1),
-                        "chuva_4h": round(_safe_float(last_item.get("chuva_4h"), 0.0) or 0.0, 1),
-                        "chuva_24h": round(_safe_float(last_item.get("chuva_24h"), 0.0) or 0.0, 1),
-                        "chuva_96h": round(_safe_float(last_item.get("chuva_96h"), 0.0) or 0.0, 1),
-                        "chuva_30d": round(_safe_float(last_item.get("chuva_30d"), 0.0) or 0.0, 1),
-                        "historico_recente": dados[-24:],
-                        "fonte": "alertadecheias.com.br/stations/2241036/10d",
-                    }
-        except Exception as e:
-            print(f"[Jundiá Realtime] Aviso /10d: {e}")
+    if candidates:
+        # Escolhe leitura mais recente; em empate, prioriza XML/HTML (séries de chuva e cota completas)
+        candidates.sort(key=lambda item: (item[2], item[1]), reverse=True)
+        win_tag, _, _win_dt, result = candidates[0]
+        # Enriquece historico_recente se o vencedor foi php/full
+        if not result.get("historico_recente"):
+            for _t, _p, _d, cand in candidates:
+                if cand.get("historico_recente"):
+                    result["historico_recente"] = cand["historico_recente"]
+                    break
+        if save_10d:
+            try:
+                if win_tag == "xml":
+                    _fetch_jundia_official_xml(d_dir, save_10d=True)
+                elif win_tag == "html":
+                    _fetch_jundia_official_html(d_dir, save_10d=True)
+                else:
+                    # Persiste o melhor 10d disponível sem sobrescrever com zeros se XML/HTML responderam
+                    saved = False
+                    for _t, _p, _d, _c in candidates:
+                        if _t == "xml":
+                            _fetch_jundia_official_xml(d_dir, save_10d=True)
+                            saved = True
+                            break
+                        if _t == "html":
+                            _fetch_jundia_official_html(d_dir, save_10d=True)
+                            saved = True
+                            break
+                    if not saved and combr_10d_raw:
+                        _parse_combr_10d(combr_10d_raw, d_dir, save_10d=True)
+            except Exception as e:
+                print(f"[Jundiá Realtime] Aviso ao salvar 10d: {e}")
 
     # 3. Fallback local: inea_jundia_10d.json ou acumulados_estacoes.json
     if result is None:

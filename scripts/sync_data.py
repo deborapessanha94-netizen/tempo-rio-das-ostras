@@ -194,6 +194,24 @@ def sync_inmet_alerts():
     except Exception as e:
         print(f"Aviso ao sincronizar avisos INMET: {e}")
 
+def _open_url_resilient(url, headers=None, timeout=14):
+    """Abre URL oficial do INEA com SSL fallback e tentativa HTTP se HTTPS falhar."""
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    candidates = [url]
+    if url.startswith("https://alertadecheias.inea.rj.gov.br/"):
+        candidates.append("http://" + url[len("https://"):])
+    last_err = None
+    for cand in candidates:
+        try:
+            req = urllib.request.Request(cand, headers=headers or {})
+            return urllib.request.urlopen(req, context=ctx, timeout=timeout)
+        except Exception as exc:
+            last_err = exc
+    raise last_err if last_err else RuntimeError(f"Falha ao abrir {url}")
+
+
 def sync_inea_cheias():
     try:
         from scripts.jundia_telemetry import fetch_jundia_realtime
@@ -239,7 +257,7 @@ def sync_inea_cheias():
     url = "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php"
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
-        with urllib.request.urlopen(req, timeout=12) as res:
+        with _open_url_resilient(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=14) as res:
             raw_bytes = res.read()
             try:
                 html_doc = raw_bytes.decode('utf-8')
@@ -392,7 +410,7 @@ def sync_inmet_meteograma():
         url = f"https://apiprevmet3.inmet.gov.br/meteograma/3304524/{today}/{rodada}"
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req, timeout=12) as res:
+            with _open_url_resilient(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=14) as res:
                 payload = json.loads(res.read().decode('utf-8'))
                 if isinstance(payload, dict) and 'base64' in payload and payload['base64'].startswith('data:image/png;base64,'):
                     raw_b64 = payload['base64'].split(',', 1)[1]

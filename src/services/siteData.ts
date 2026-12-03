@@ -94,7 +94,13 @@ export interface RioJundiaData {
   alerta_maximo_pct: number;
   status_rio: string;
   tendencia_rio: string;
+  categoria?: string;
+  url_portal?: string;
+  online?: boolean;
+  chuva_pluvio_1h?: number;
+  chuva_pluvio_4h?: number;
   chuva_pluvio_24h: number;
+  chuva_pluvio_30d?: number;
   chuva_pluvio_96h: number;
   ultima_leitura: string;
   historico_recente: RiverHistoryPoint[];
@@ -646,9 +652,24 @@ export async function fetchBoletimMetaLive(): Promise<BoletimMetadata | null> {
 
 export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean } = {}) {
   const ts = Date.now();
+  const parseBrOrIsoMs = (val?: string | null): number => {
+    if (!val) return 0;
+    const s = String(val).trim();
+    const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
+    if (m) return Date.parse(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}:00-03:00`) || 0;
+    const mIso = s.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2})$/);
+    if (mIso) return Date.parse(`${mIso[1]}T${mIso[2]}-03:00`) || 0;
+    return parseIsoMs(s);
+  };
+  const getAccFreshnessMs = (item: AcumuladosDataset) =>
+    Math.max(
+      parseIsoMs(item.atualizacao),
+      parseBrOrIsoMs(item.atualizacao),
+      parseBrOrIsoMs(item.estacao_rio_jundia?.ultima_leitura)
+    );
   const acumuladosLivePromise = fetchLatestRepoJson<AcumuladosDataset>(
     'data/acumulados_estacoes.json',
-    (item) => parseIsoMs(item.atualizacao)
+    getAccFreshnessMs
   ).then(async (base) => {
     try {
       const live = await enrichAcumuladosWithLiveTelemetry(base, {
