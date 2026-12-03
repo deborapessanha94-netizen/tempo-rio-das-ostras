@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2026-12-03 16:21:30",
+  "atualizacao": "2026-12-03 16:58:59",
   "total_estacoes": 8,
   "total_pluviometricas": 7,
   "total_hidrologicas": 1,
@@ -38,7 +38,7 @@
     "alerta_maximo_pct": 64.0,
     "status_rio": "VIGILÂNCIA",
     "tendencia_rio": "Estável",
-    "ultima_leitura": "03/12/2026 16:00",
+    "ultima_leitura": "03/12/2026 16:30",
     "online": true,
     "chuva_hoje": 8.0,
     "inicio_chuva_hoje": "07:00",
@@ -49,17 +49,6 @@
     "chuva_pluvio_30d": 79.0,
     "ranking": null,
     "historico_recente": [
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 77.2,
-        "datetime_brt": "2026-12-03T04:00:00-03:00",
-        "nivel": 1.77
-      },
       {
         "chuva": 0.0,
         "chuva_15min": 0.0,
@@ -312,9 +301,19 @@
         "chuva_30d": 79.0,
         "datetime_brt": "2026-12-03T16:00:00-03:00",
         "nivel": 1.81
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 0.0,
+        "chuva_30d": 79.0,
+        "datetime_brt": "2026-12-03T16:30:00-03:00",
+        "nivel": 1.81
       }
-    ],
-    "ranking": null
+    ]
   },
   "estacoes_pluviometricas": [
     {
@@ -1032,7 +1031,7 @@
       "alerta_maximo_pct": 64.0,
       "status_rio": "VIGILÂNCIA",
       "tendencia_rio": "Estável",
-      "ultima_leitura": "03/12/2026 16:00",
+      "ultima_leitura": "03/12/2026 16:30",
       "online": true,
       "chuva_hoje": 8.0,
       "inicio_chuva_hoje": "07:00",
@@ -1043,17 +1042,6 @@
       "chuva_pluvio_30d": 79.0,
       "ranking": null,
       "historico_recente": [
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 77.2,
-          "datetime_brt": "2026-12-03T04:00:00-03:00",
-          "nivel": 1.77
-        },
         {
           "chuva": 0.0,
           "chuva_15min": 0.0,
@@ -1306,9 +1294,19 @@
           "chuva_30d": 79.0,
           "datetime_brt": "2026-12-03T16:00:00-03:00",
           "nivel": 1.81
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 0.0,
+          "chuva_30d": 79.0,
+          "datetime_brt": "2026-12-03T16:30:00-03:00",
+          "nivel": 1.81
         }
-      ],
-      "ranking": null
+      ]
     }
   ]
 }

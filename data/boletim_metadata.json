@@ -3,7 +3,7 @@
   "periodo": "03/12 (Quinta-feira) a 10/12 (Quinta-feira)",
   "emissao": "03/12/2026 às 15:41h",
   "emissao_iso": "2026-12-03T15:41:33-03:00",
-  "generation_epoch_ms": 1796325824503,
+  "generation_epoch_ms": 1796328073294,
   "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.81 m (Status: Vigilância). Alerta Amarelo de Tempestade do INMET (nº 56582 e nº 56589) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Sábado (05/12), há Alerta Amarelo de Tempestade do INMET (nº 56588) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 47.0 mm (e 58.7 mm nos 8 dias), com máxima alcançando 31°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
@@ -4447,10 +4447,10 @@
     {
       "tipo": "hidrologico",
       "titulo": "Rio Jundiá (INEA)",
-      "status": "Vigilância",
+      "status": "VIGILÂNCIA",
       "badge": "success",
-      "detalhe": "Cota: 1.81 m (Calha a 2,84 m)",
-      "impacto": "Calha em vazante contínua com escoamento normalizado. Sem risco imediato de transbordamento."
+      "detalhe": "Cota: 1,81 m (64% da calha • Transbordo: 2,84 m)",
+      "impacto": "Calha em regime seguro (estável), com margem de 1,03 m abaixo do transbordo. Escoamento normalizado."
     },
     {
       "tipo": "maritimo",
@@ -9804,7 +9804,7 @@
       "risco_sab": "NORMAL",
       "risco_dom": "NORMAL",
       "risco_seg": "NORMAL",
-      "impactos": "Monitoramento da calha do Rio Jundiá (1.81 m); calha em regime seguro de vazante contínua com escoamento livre.",
+      "impactos": "Monitoramento da calha do Rio Jundiá (1,81 m); calha em regime seguro de vazante contínua com escoamento livre.",
       "acoes": "Monitoramento contínuo das áreas ribeirinhas e prontidão técnica preventiva."
     },
     {
