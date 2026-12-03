@@ -389,7 +389,7 @@ export const SocialExportModal: React.FC<SocialExportModalProps> = ({
             </div>
             <p className="text-[11px] font-black text-black mt-2 flex items-center gap-1.5 shrink-0">
               <Eye className="w-3.5 h-3.5 text-[#f07a53]" />
-              <span>Resolução oficial 1080px • Sincronizado com a rede municipal</span>
+              <span>Exportação Ultra HD (até 3240 × 5760 px sem perda PNG) • Rede municipal</span>
             </p>
           </div>
 
@@ -414,7 +414,7 @@ export const SocialExportModal: React.FC<SocialExportModalProps> = ({
                 className="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl font-black bg-[#ffebe4] border-2 border-[#f07a53] text-black shadow-xs hover:bg-[#ffd9cb] active:scale-95 flex items-center justify-center gap-2 cursor-pointer text-xs sm:text-sm transition"
               >
                 <Download className="w-4 h-4 text-black" />
-                <span>Baixar Post Feed (1080x1350)</span>
+                <span>Baixar Post Feed Ultra HD (3240x4050)</span>
               </button>
             </div>
           </div>

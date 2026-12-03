@@ -920,7 +920,7 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
                     Gerar Imagem do Calendário em Ultra HD
                   </div>
                   <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
-                    PNG vetorial sem perda · até 4K (3840 × 2160 px)
+                    PNG vetorial sem perda · Ultra HD até 5760 × 3240 px
                   </div>
                   <div className="text-[10px] font-mono text-[#FF8244] font-semibold mt-0.5 truncate">
                     Escopo: {activeStation ? shortenStationChipName(activeStation.nome, activeStation.id) : 'Toda a Rede Municipal'}
@@ -1010,10 +1010,10 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
                       });
 
                       const msgMap: Record<CalendarExportFormat, string> = {
-                        '4k': 'Painel 4K salvo em 3840×2160!',
-                        story: 'Stories 9:16 salvo em 2160×3840!',
-                        post: 'Post 4:5 salvo em 2160×2700!',
-                        calendar_only: 'Calendário Mensal salvo em 2160×2700!',
+                        '4k': 'Painel 4K salvo em Ultra HD!',
+                        story: 'Stories 9:16 salvo em Ultra HD!',
+                        post: 'Post 4:5 salvo em 3240×4050!',
+                        calendar_only: 'Calendário Mensal salvo em 3240×4050!',
                       };
                       setExportDone(msgMap[fmt]);
                       window.setTimeout(() => setExportDone(null), 3500);
@@ -1036,7 +1036,7 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
                       fmt: '4k',
                       title: 'Painel Completo 4K (16:9)',
                       loading: 'Gerando Painel 4K...',
-                      sub: '3840 × 2160 px · Calendário + Dia + Estações',
+                      sub: 'Até 5760 × 3240 px · Painel 4K/Ultra HD Completo',
                       icon: <Monitor className="w-4 h-4 text-[#FF8244] shrink-0" />,
                       badge: 'MAX HD',
                     },
@@ -1044,14 +1044,14 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
                       fmt: 'story',
                       title: 'Stories Instagram (9:16)',
                       loading: 'Gerando Stories...',
-                      sub: '2160 × 3840 px · Alta Resolução PNG',
+                      sub: 'Até 3240 × 5760 px · Ultra HD PNG',
                       icon: <Smartphone className="w-4 h-4 text-[#FF8244] shrink-0" />,
                     },
                     {
                       fmt: 'post',
                       title: 'Post Feed Instagram (4:5)',
                       loading: 'Gerando Post...',
-                      sub: '2160 × 2700 px · Alta Resolução PNG',
+                      sub: '3240 × 4050 px · Ultra HD PNG',
                       icon: <Square className="w-4 h-4 text-[#FF8244] shrink-0" />,
                     },
                     {

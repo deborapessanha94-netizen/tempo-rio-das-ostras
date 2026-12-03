@@ -328,11 +328,52 @@ export function setSocialTab(tab) {
   renderSocialCanvas();
 }
 
+function getSocialSafeScale(logicalW, logicalH, desiredScale = 3) {
+  const isIos = typeof navigator !== 'undefined' && /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const maxDim = isIos ? 4096 : 8192;
+  const maxPixels = isIos ? 15500000 : 24000000;
+  const candidates = [desiredScale, 3, 2.5, 2, 1.5, 1.25, 1]
+    .filter((s, i, arr) => s > 0 && s <= desiredScale && arr.indexOf(s) === i)
+    .sort((a, b) => b - a);
+  for (const factor of candidates) {
+    const w = Math.round(logicalW * factor);
+    const h = Math.round(logicalH * factor);
+    if (w <= maxDim && h <= maxDim && w * h <= maxPixels) {
+      return factor;
+    }
+  }
+  return 1;
+}
+
+async function waitSocialAssetsReady() {
+  if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+    try {
+      await document.fonts.ready;
+    } catch {}
+  }
+  const imgs = [preloadedMapLight, preloadedMapDark];
+  await Promise.all(
+    imgs.map((img) => {
+      if (!img || img.complete) return Promise.resolve();
+      return new Promise((resolve) => {
+        const done = () => resolve();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        setTimeout(done, 1500);
+      });
+    })
+  );
+}
+
 function updateDownloadButtonLabel() {
   const btn = document.getElementById('social-download-main-btn');
   if (!btn) return;
   const isStory = socialState.format === 'story';
-  const fmtText = isStory ? 'Stories (1080x1920)' : 'Post Feed (1080x1350)';
+  const h = isStory ? 1920 : 1350;
+  const sc = getSocialSafeScale(1080, h, 3);
+  const fmtText = isStory
+    ? `Stories Ultra HD (${Math.round(1080 * sc)}x${Math.round(1920 * sc)})`
+    : `Post Feed Ultra HD (${Math.round(1080 * sc)}x${Math.round(1350 * sc)})`;
   
   if (socialState.activeTab === 'tempo') {
     btn.innerHTML = `<i data-lucide="download" class="w-4 h-4 text-black"></i><span>Baixar Card do Tempo Agora (${fmtText})</span>`;
@@ -569,24 +610,32 @@ export function toggleOnlyActive() {
   setSocialStationsFilter(newMode);
 }
 
-export function renderSocialCanvas() {
+export function renderSocialCanvas(requestedScale = 2) {
   const canvas = document.getElementById('social-export-canvas');
-  if (!canvas) return;
+  if (!canvas) return 1;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return 1;
 
   const isStory = socialState.format === 'story';
   const isDark = socialState.cardTheme === 'dark';
 
   const width = 1080;
   const height = isStory ? 1920 : 1350;
+  const scale = getSocialSafeScale(width, height, requestedScale);
+  const pxW = Math.round(width * scale);
+  const pxH = Math.round(height * scale);
 
-  if (canvas.width !== width || canvas.height !== height) {
-    canvas.width = width;
-    canvas.height = height;
+  if (canvas.width !== pxW || canvas.height !== pxH) {
+    canvas.width = pxW;
+    canvas.height = pxH;
   }
 
-  ctx.clearRect(0, 0, width, height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, pxW, pxH);
+  ctx.save();
+  ctx.scale(scale, scale);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   if (socialState.activeTab === 'tempo') {
     renderSocialCanvasTempoAgora(canvas, ctx, width, height, isStory, isDark);
@@ -597,6 +646,9 @@ export function renderSocialCanvas() {
   } else {
     renderSocialCanvasChuva(canvas, ctx, width, height, isStory, isDark);
   }
+
+  ctx.restore();
+  return scale;
 }
 
 function fillFittedText(ctx, text, x, y, maxWidth, weight = 'bold', maxPx = 20, minPx = 11, family = 'sans-serif') {
@@ -1613,8 +1665,9 @@ export async function downloadSocialFormat(format) {
     updateFormatButtons(format);
   }
 
-  renderSocialCanvas();
-  await new Promise(resolve => setTimeout(resolve, 80));
+  await waitSocialAssetsReady();
+  renderSocialCanvas(3);
+  await new Promise(resolve => setTimeout(resolve, 60));
 
   const canvas = document.getElementById('social-export-canvas');
   if (!canvas) return;
@@ -1647,9 +1700,18 @@ export async function downloadSocialFormat(format) {
 
   const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (window.innerWidth < 1024 && navigator.maxTouchPoints > 0);
 
+  const exportPngBlob = async () => {
+    let blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png', 1.0));
+    if (!blob) {
+      renderSocialCanvas(2);
+      blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png', 1.0));
+    }
+    return blob;
+  };
+
   if (isMobile && navigator.share && navigator.canShare) {
     try {
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      const blob = await exportPngBlob();
       if (blob) {
         const file = new File([blob], fileName, { type: 'image/png' });
         if (navigator.canShare({ files: [file] })) {
@@ -1667,8 +1729,8 @@ export async function downloadSocialFormat(format) {
     }
   }
 
-  canvas.toBlob(blob => {
-    if (!blob) return;
+  const blob = await exportPngBlob();
+  if (blob) {
     const blobUrl = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.download = fileName;
@@ -1676,8 +1738,8 @@ export async function downloadSocialFormat(format) {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-  }, 'image/png');
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+  }
 
   if (isMobile && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
     showMobileSaveHelper(canvas.toDataURL('image/png'), fileName);

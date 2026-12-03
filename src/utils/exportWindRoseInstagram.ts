@@ -1,6 +1,7 @@
 import type { WindRoseDistribution, WindRoseSpeedBin, WindRoseStationSnapshot } from '../services/windRose';
 import { SPEED_BINS_WIND_ROSE } from '../services/windRose';
 import {
+  createHiResExportCanvas,
   exportCanvasToPngDownload,
   formatNowBrt,
   loadImageSafe,
@@ -35,11 +36,7 @@ export async function exportWindRoseToInstagramPng(opts: ExportWindRoseOptions):
   const H = format === 'story' ? 3840 : 2700;
   const isStory = format === 'story';
 
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Contexto Canvas 2D indisponível.');
+  const { canvas, ctx } = createHiResExportCanvas(W, H, 1.5);
 
   if (typeof document !== 'undefined' && (document as any).fonts?.ready) {
     try {

@@ -1,4 +1,4 @@
-import { exportCanvasToPngDownload, loadImageSafe, roundRectPath } from './instagramCanvasShared';
+import { createHiResExportCanvas, exportCanvasToPngDownload, loadImageSafe, roundRectPath } from './instagramCanvasShared';
 import { buildSingleTrackAvcMp4, type Mp4EncodedSample } from './simpleMp4Muxer';
 
 export interface PanoramaExportStationRank {
@@ -652,13 +652,11 @@ export async function exportPanoramaSlidePng(
 
   const W = 1080;
   const H = format === 'stories' ? 1920 : 1350;
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Contexto 2D indisponível.');
+  const { canvas, ctx } = createHiResExportCanvas(W, H, 3);
 
+  ctx.save();
   renderPanoramaSlideFrame(ctx, W, H, data, slideIdx, logoImg, { isVideo: false });
+  ctx.restore();
 
   const slug = sanitizePeriodSlug(data);
   const filename = `panorama_${slug}_${format}_lamina_${slideIdx + 1}.png`;
@@ -679,16 +677,15 @@ export async function exportAllPanoramaSlidesPng(
   const logoImg = await loadImageSafe(`${siteBase}/img/logo-transparent.png`);
   const W = 1080;
   const H = format === 'stories' ? 1920 : 1350;
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Contexto 2D indisponível.');
+  const { canvas, ctx } = createHiResExportCanvas(W, H, 3);
   const slug = sanitizePeriodSlug(data);
 
   for (let i = 0; i < 6; i++) {
     onProgress?.(i + 1, 6);
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
     renderPanoramaSlideFrame(ctx, W, H, data, i, logoImg, { isVideo: false });
+    ctx.restore();
     await exportCanvasToPngDownload(canvas, `panorama_${slug}_${format}_lamina_${i + 1}.png`);
     if (i < 5) {
       await new Promise((r) => window.setTimeout(r, 380));
@@ -1152,11 +1149,7 @@ export async function exportPanoramaRankingCard4kPng(
   const panelH = panelPadY * 2 + headerH + rows * cardH + Math.max(0, rows - 1) * gridGap;
   const H = panelH + outerMargin * 2;
 
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Contexto 2D indisponível.');
+  const { canvas, ctx } = createHiResExportCanvas(W, H, 1.5);
 
   const palette = darkTheme
     ? {

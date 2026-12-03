@@ -1,5 +1,6 @@
 import type { HeatIndicesDataset } from '../services/heatIndex';
 import {
+  createHiResExportCanvas,
   exportCanvasToPngDownload,
   formatNowBrt,
   loadImageSafe,
@@ -34,11 +35,7 @@ export async function exportHeatIndicesToInstagramPng(opts: ExportHeatOptions): 
   const H = format === 'story' ? 3840 : 2700;
   const isStory = format === 'story';
 
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Contexto Canvas 2D indisponível.');
+  const { canvas, ctx } = createHiResExportCanvas(W, H, 1.5);
 
   if (typeof document !== 'undefined' && (document as any).fonts?.ready) {
     try {

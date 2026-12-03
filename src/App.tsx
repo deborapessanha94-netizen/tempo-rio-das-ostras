@@ -88,7 +88,6 @@ import { exportChartToInstagramPng, InstagramFormat } from './utils/exportChartI
 import { exportHeatIndicesToInstagramPng } from './utils/exportHeatInstagram';
 import { exportWindRoseToInstagramPng } from './utils/exportWindRoseInstagram';
 import {
-  downloadRemoteAsset,
   exportAllPanoramaSlidesPng,
   exportPanoramaCaptionTxt,
   exportPanoramaRankingCard4kPng,
@@ -1245,16 +1244,9 @@ export default function App() {
     setExportingPanoramaMode('video');
     setPanoramaExportProgress('');
     try {
-      if (panoramaData.isOutubroFull) {
-        await downloadRemoteAsset(
-          `${SITE_BASE}/img/panorama/video_reels_outubro_2026.mp4`,
-          'video_reels_outubro_2026.mp4'
-        );
-      } else {
-        await exportPanoramaReelsVideo(panoramaData, SITE_BASE, (pct) =>
-          setPanoramaExportProgress(`${pct}%`)
-        );
-      }
+      await exportPanoramaReelsVideo(panoramaData, SITE_BASE, (pct) =>
+        setPanoramaExportProgress(`${pct}%`)
+      );
     } catch (err) {
       console.error('Erro ao exportar video Reels:', err);
       try {
@@ -1271,15 +1263,7 @@ export default function App() {
     setExportingPanoramaMode('slide');
     setPanoramaExportProgress('');
     try {
-      if (panoramaData.isOutubroFull) {
-        const slideFile = PANORAMA_SLIDES[panoramaSlideIdx]?.file || 'lamina_01.png';
-        await downloadRemoteAsset(
-          `${SITE_BASE}/img/panorama/${fmt}/${slideFile}`,
-          `panorama_outubro_2026_${fmt}_lamina_${panoramaSlideIdx + 1}.png`
-        );
-      } else {
-        await exportPanoramaSlidePng(panoramaData, panoramaSlideIdx, fmt, SITE_BASE);
-      }
+      await exportPanoramaSlidePng(panoramaData, panoramaSlideIdx, fmt, SITE_BASE);
     } catch (err) {
       console.error('Erro ao baixar lamina PNG:', err);
     } finally {
@@ -1293,22 +1277,9 @@ export default function App() {
     setExportingPanoramaMode('all');
     setPanoramaExportProgress(`1/${PANORAMA_SLIDES.length}`);
     try {
-      if (panoramaData.isOutubroFull) {
-        for (let i = 0; i < PANORAMA_SLIDES.length; i++) {
-          setPanoramaExportProgress(`${i + 1}/${PANORAMA_SLIDES.length}`);
-          await downloadRemoteAsset(
-            `${SITE_BASE}/img/panorama/${fmt}/${PANORAMA_SLIDES[i].file}`,
-            `panorama_outubro_2026_${fmt}_lamina_${i + 1}.png`
-          );
-          if (i < PANORAMA_SLIDES.length - 1) {
-            await new Promise((r) => window.setTimeout(r, 380));
-          }
-        }
-      } else {
-        await exportAllPanoramaSlidesPng(panoramaData, fmt, SITE_BASE, (cur, tot) =>
-          setPanoramaExportProgress(`${cur}/${tot}`)
-        );
-      }
+      await exportAllPanoramaSlidesPng(panoramaData, fmt, SITE_BASE, (cur, tot) =>
+        setPanoramaExportProgress(`${cur}/${tot}`)
+      );
     } catch (err) {
       console.error('Erro ao baixar todas as laminas:', err);
     } finally {
@@ -2419,7 +2390,7 @@ export default function App() {
                         showValues: showChartValues,
                         siteBase: SITE_BASE,
                       });
-                      setChartExportDone(fmt === 'story' ? 'Stories 9:16 salvo em 2160×3840!' : 'Post 4:5 salvo em 2160×2700!');
+                      setChartExportDone(fmt === 'story' ? 'Stories 9:16 salvo em Ultra HD!' : 'Post 4:5 salvo em 3240×4050!');
                       window.setTimeout(() => setChartExportDone(null), 3500);
                     } catch (err) {
                       console.error('Erro ao exportar gráfico para Instagram:', err);
@@ -2652,7 +2623,7 @@ export default function App() {
                                         {chartExportingFmt === 'story' ? 'Gerando Stories...' : 'Stories Instagram (9:16)'}
                                       </div>
                                       <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
-                                        2160 × 3840 px · Alta Resolução PNG
+                                        Até 3240 × 5760 px · Ultra HD PNG
                                       </div>
                                     </div>
                                   </div>
@@ -2672,7 +2643,7 @@ export default function App() {
                                         {chartExportingFmt === 'post' ? 'Gerando Post...' : 'Post Feed Instagram (4:5)'}
                                       </div>
                                       <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
-                                        2160 × 2700 px · Alta Resolução PNG
+                                        3240 × 4050 px · Ultra HD PNG
                                       </div>
                                     </div>
                                   </div>
@@ -6864,8 +6835,8 @@ export default function App() {
                                 });
                                 setHeatExportDone(
                                   fmt === 'story'
-                                    ? 'Stories 9:16 salvo em 2160×3840!'
-                                    : 'Post 4:5 salvo em 2160×2700!'
+                                    ? 'Stories 9:16 salvo em Ultra HD!'
+                                    : 'Post 4:5 salvo em 3240×4050!'
                                 );
                                 window.setTimeout(() => setHeatExportDone(null), 3500);
                               } catch (err) {
@@ -6889,7 +6860,7 @@ export default function App() {
                                         {heatExportingFmt === 'story' ? 'Gerando Stories...' : 'Stories Instagram (9:16)'}
                                       </div>
                                       <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
-                                        2160 × 3840 px · Alta Resolução PNG
+                                        Até 3240 × 5760 px · Ultra HD PNG
                                       </div>
                                     </div>
                                   </div>
@@ -6909,7 +6880,7 @@ export default function App() {
                                         {heatExportingFmt === 'post' ? 'Gerando Post...' : 'Post Feed Instagram (4:5)'}
                                       </div>
                                       <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
-                                        2160 × 2700 px · Alta Resolução PNG
+                                        3240 × 4050 px · Ultra HD PNG
                                       </div>
                                     </div>
                                   </div>
@@ -7688,7 +7659,7 @@ export default function App() {
                                     siteBase: SITE_BASE,
                                   });
                                   setWindExportDone(
-                                    fmt === 'story' ? 'Stories 9:16 salvo em 2160×3840!' : 'Post 4:5 salvo em 2160×2700!'
+                                    fmt === 'story' ? 'Stories 9:16 salvo em Ultra HD!' : 'Post 4:5 salvo em 3240×4050!'
                                   );
                                   window.setTimeout(() => setWindExportDone(null), 3500);
                                 } catch (err) {
@@ -7712,7 +7683,7 @@ export default function App() {
                                           {windExportingFmt === 'story' ? 'Gerando Stories...' : 'Stories Instagram (9:16)'}
                                         </div>
                                         <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
-                                          2160 × 3840 px · Alta Resolução PNG
+                                          Até 3240 × 5760 px · Ultra HD PNG
                                         </div>
                                       </div>
                                     </div>
@@ -7732,7 +7703,7 @@ export default function App() {
                                           {windExportingFmt === 'post' ? 'Gerando Post...' : 'Post Feed Instagram (4:5)'}
                                         </div>
                                         <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
-                                          2160 × 2700 px · Alta Resolução PNG
+                                          3240 × 4050 px · Ultra HD PNG
                                         </div>
                                       </div>
                                     </div>
@@ -9349,24 +9320,11 @@ export default function App() {
                     Vídeo Reels Master (9:16) • {panoramaData?.labelPeriodo}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-1">
-                    {panoramaData?.isOutubroFull
-                      ? 'Renderização em alta definição com narração e dados consolidados oficiais de Outubro/2026.'
-                      : `Simulador interativo em tempo real para Reels/Stories gerado com os dados de ${panoramaData?.labelPeriodo}.`}
+                    {`Renderização Full HD (H.264 High · 40s) para Reels/Stories gerado com os dados de ${panoramaData?.labelPeriodo}.`}
                   </p>
                 </div>
 
-                {panoramaData?.isOutubroFull ? (
-                  <div className="w-full max-w-[340px] rounded-2xl overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-[#05080F] aspect-[9/16] shadow-xl">
-                    <video
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="w-full h-full object-cover"
-                      src={`${SITE_BASE}/img/panorama/video_reels_outubro_2026.mp4`}
-                    />
-                  </div>
-                ) : (
-                  <div className="w-full max-w-[340px] rounded-2xl overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-[#0B1324] aspect-[9/16] shadow-xl relative flex flex-col justify-between p-6 text-white select-none">
+                <div className="w-full max-w-[340px] rounded-2xl overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-[#0B1324] aspect-[9/16] shadow-xl relative flex flex-col justify-between p-6 text-white select-none">
                     {/* Header */}
                     <div className="flex items-center justify-between">
                       <span className="px-2.5 py-1 rounded-full bg-[#FF8244]/20 text-[#FF8244] border border-[#FF8244]/40 font-mono text-[10px] font-bold uppercase tracking-wider">
@@ -9422,7 +9380,6 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                )}
 
                 <div className="flex flex-wrap items-center justify-center gap-2.5">
                   <button
@@ -9434,22 +9391,18 @@ export default function App() {
                     <ArrowDownToLine className="w-4 h-4" />
                     {exportingPanoramaMode === 'video'
                       ? `Gerando Vídeo Reels${panoramaExportProgress ? ` (${panoramaExportProgress})` : '...'}`
-                      : panoramaData?.isOutubroFull
-                      ? 'Baixar Vídeo Master (.MP4)'
                       : 'Baixar Vídeo Reels (9:16)'}
                   </button>
 
-                  {!panoramaData?.isOutubroFull && (
-                    <button
-                      type="button"
-                      disabled={!panoramaData || exportingPanoramaMode !== null}
-                      onClick={() => handleDownloadPanoramaSlide('stories')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#0B1324] text-[#14213D] dark:text-white hover:border-[#FF8244] transition-colors cursor-pointer disabled:opacity-60"
-                    >
-                      <ArrowDownToLine className="w-3.5 h-3.5 text-[#FF8244]" />
-                      Baixar Capa (9:16 PNG)
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    disabled={!panoramaData || exportingPanoramaMode !== null}
+                    onClick={() => handleDownloadPanoramaSlide('stories')}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#0B1324] text-[#14213D] dark:text-white hover:border-[#FF8244] transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    <ArrowDownToLine className="w-3.5 h-3.5 text-[#FF8244]" />
+                    Baixar Capa (9:16 Ultra HD)
+                  </button>
 
                   <button
                     type="button"
@@ -9526,16 +9479,8 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* VISUALIZAÇÃO: Se for Outubro Completo mostra as imagens PNG gravadas; para qualquer outro período renderiza as Lâminas Dinâmicas */}
-                {panoramaData?.isOutubroFull ? (
-                  <img
-                    src={`${SITE_BASE}/img/panorama/${subSection === 'feed' ? 'feed' : 'stories'}/${PANORAMA_SLIDES[panoramaSlideIdx].file}`}
-                    alt={PANORAMA_SLIDES[panoramaSlideIdx].title}
-                    referrerPolicy="no-referrer"
-                    className="w-full max-h-[540px] object-contain rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-[#05080F]"
-                  />
-                ) : (
-                  <div className="w-full flex justify-center">
+                {/* VISUALIZAÇÃO UNIFICADA DAS LÂMINAS DINÂMICAS */}
+                <div className="w-full flex justify-center">
                     <div
                       className={`w-full ${
                         subSection === 'feed' ? 'max-w-[480px] aspect-[4/5]' : 'max-w-[360px] aspect-[9/16]'
@@ -9750,7 +9695,6 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                )}
               </section>
             )}
 
