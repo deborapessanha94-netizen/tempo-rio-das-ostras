@@ -108,17 +108,20 @@ def compute_daily_rain_consensus(
     day_alerts,
     inea_prev_dia,
     obs_today_info,
+    marinha_cartas_resumo=None,
 ):
     """
     Executa o cálculo probabilístico (P25, P50 consensual, P75, P90 teto e Probabilidade %)
-    integrando fontes oficiais brasileiras (peso principal) e modelos globais (ECMWF IFS 9km, NOAA GFS, DWD ICON),
-    distribuindo os volumes nos 4 turnos e gerando a curva horária oficial unificada.
+    integrando fontes oficiais brasileiras (INMET COSMO/VIME 24h-174h, CPTEC WRF/Multimodel/Probabilístico/Extremos,
+    Marinha Cartas Sinóticas, INEA) e modelos globais (ECMWF IFS 9km, NOAA GFS, DWD ICON).
     """
     ext = official_extractions or {}
     inmet_cosmo_met = ext.get("inmet_cosmo_meteograma", {})
     inmet_vime = ext.get("inmet_vime", {})
     cptec_wrf = ext.get("cptec_wrf", {})
     cptec_prob_p05 = ext.get("cptec_prob_p05", {})
+    cptec_prob_now = ext.get("cptec_probabilistico_nowcast", {})
+    cptec_extremos = ext.get("cptec_extremos_multimodel", {})
     inea_radartool = ext.get("inea_radartool", {})
     global_models = (ext.get("global_nwp") or {}).get("models", {})
     ecmwf_mod = global_models.get("ecmwf_ifs", {})
@@ -162,6 +165,10 @@ def compute_daily_rain_consensus(
 
     vime_showalter = vime_day.get("showalter_min")
     vime_omega = vime_day.get("omega850_min_pas")
+    vime_k_index = vime_day.get("k_index_max")
+    vime_vort500 = vime_day.get("vort500_min")
+    vime_press_sys = str(vime_day.get("pressao_sistema_se") or "")
+    vime7_peak_mm = inmet_vime.get("daily_cosmo7_prec24h_peak_mm", {}).get(day_date_iso)
 
     # 3. CPTEC/INPE WRF (3866.png)
     wrf_daily = cptec_wrf.get("daily_mm", {})
@@ -275,9 +282,13 @@ def compute_daily_rain_consensus(
             inea_weight = 0.30
 
     # 8. Montagem do Ensemble Probabilístico (Fontes Oficiais BR + Globais ECMWF/GFS/ICON)
+    wet_refs = [float(x) for x in (ecmwf_mm, wrf_mm, mm_sum, icon_mm, gfs_mm) if x is not None and float(x) >= 10.0]
+    strong_wet_consensus = (day_idx >= 2 and len(wet_refs) >= 2 and (sum(wet_refs) / len(wet_refs)) >= 12.0)
+
     model_pairs = []
     if cosmo_met_mm is not None:
-        model_pairs.append((float(cosmo_met_mm), 0.25))
+        w_cm = 0.11 if (strong_wet_consensus and float(cosmo_met_mm) < 1.0) else 0.25
+        model_pairs.append((float(cosmo_met_mm), w_cm))
     vime28_eff = None
     if vime28_mm is not None and vime28_1h_mm is not None:
         vime28_eff = round(0.5 * float(vime28_mm) + 0.5 * float(vime28_1h_mm), 1)
@@ -295,22 +306,25 @@ def compute_daily_rain_consensus(
         vime7_eff = float(vime7_mm)
     elif vime7_6h_mm is not None:
         vime7_eff = float(vime7_6h_mm)
+    if vime7_peak_mm is not None and float(vime7_peak_mm) >= 5.0 and (vime7_eff is None or vime7_eff < 2.0):
+        vime7_eff = round(max(vime7_eff or 0.0, 0.40 * float(vime7_peak_mm)), 1)
     if vime7_eff is not None:
-        model_pairs.append((vime7_eff, 0.14))
+        w_v7 = 0.06 if (strong_wet_consensus and vime7_eff < 1.0) else 0.14
+        model_pairs.append((vime7_eff, w_v7))
     if wrf_mm is not None:
-        model_pairs.append((float(wrf_mm), 0.19))
+        model_pairs.append((float(wrf_mm), 0.20))
     if mm_sum is not None:
-        model_pairs.append((float(mm_sum), 0.20))
+        model_pairs.append((float(mm_sum), 0.21))
     if cptec_hoje_valido and cptec_mun_mm is not None and cptec_mun_mm > 0:
         model_pairs.append((float(cptec_mun_mm), 0.12))
     if inea_target is not None and inea_weight > 0:
         model_pairs.append((float(inea_target), inea_weight))
     if ecmwf_mm is not None:
-        model_pairs.append((float(ecmwf_mm), 0.18))
+        model_pairs.append((float(ecmwf_mm), 0.20 if day_idx >= 2 else 0.18))
     if gfs_mm is not None:
         model_pairs.append((float(gfs_mm), 0.12))
     if icon_mm is not None:
-        model_pairs.append((float(icon_mm), 0.14))
+        model_pairs.append((float(icon_mm), 0.15 if day_idx >= 2 else 0.14))
 
     # Caso limite: herda último COSMO7 / persistência leve se nenhuma grade respondeu
     if not model_pairs:
@@ -320,6 +334,15 @@ def compute_daily_rain_consensus(
 
     total_w = sum(w for _v, w in model_pairs)
     esperanca_modelos = sum(v * w for v, w in model_pairs) / total_w
+
+    # Extrai sinais probabilísticos CPTEC Home (Chuva Intensa, Tempo Severo, Acum 50mm 7d) & Cartas Sinóticas da Marinha
+    nc_hz = "24h" if day_idx == 0 else ("48h" if day_idx == 1 else None)
+    nc_ci = ((cptec_prob_now.get("chuva_intensa") or {}).get(nc_hz) or {}) if nc_hz else {}
+    nc_ts = ((cptec_prob_now.get("tempo_severo") or {}).get(nc_hz) or {}) if nc_hz else {}
+    nc_ci_lvl = float(nc_ci.get("nivel") or 0.0)
+    nc_ts_lvl = float(nc_ts.get("nivel") or 0.0)
+    mar_frente_rj = bool((marinha_cartas_resumo or {}).get("frente_fria_ativa_rj_delta"))
+    ext_50mm_7d = (cptec_extremos or {}).get("prob_acum_50mm_7d_pct")
 
     # 9. Cálculo Probabilístico da Probabilidade de Chuva (%)
     prob_signals = []
@@ -349,7 +372,7 @@ def compute_daily_rain_consensus(
     else:
         prob_day = 25.0 if esperanca_modelos >= 0.5 else 10.0
 
-    # Modulação termodinâmica e dinâmica real via VIME em TODOS os dias (CAPE, Showalter, PWAT, Ômega 850)
+    # Modulação termodinâmica e dinâmica real via VIME em TODOS os dias (CAPE, Índice K, Showalter, PWAT, Ômega, Vort500, Pressão SE)
     if vime_cape is not None and vime_pwat is not None:
         if (vime_cape >= 1500 or (vime_cape >= 750 and vime_showalter is not None and vime_showalter <= -2.5)) and vime_pwat >= 45:
             prob_day += 14.0 if (esperanca_modelos >= 0.4 or (vime_omega is not None and vime_omega <= -0.5)) else 8.0
@@ -357,8 +380,20 @@ def compute_daily_rain_consensus(
             prob_day += 10.0
         elif vime_cape < 250 and vime_pwat < 35 and (vime_showalter is None or vime_showalter >= 0) and inmet_day_level <= 1:
             prob_day -= 5.0
+    if vime_k_index is not None and float(vime_k_index) >= 35 and (vime_pwat or 0) >= 45:
+        prob_day += 6.0
+    if vime_vort500 is not None and float(vime_vort500) <= -6.0 and (esperanca_modelos >= 1.0 or "Baixa" in vime_press_sys):
+        prob_day += 6.0
     if vime_omega is not None and vime_omega <= -0.6 and (vime_pwat or 0) >= 45:
         prob_day += 5.0
+    if max(nc_ci_lvl, nc_ts_lvl) >= 2.0:
+        prob_day = max(prob_day, 76.0)
+    elif max(nc_ci_lvl, nc_ts_lvl) >= 1.0:
+        prob_day = max(prob_day, 62.0)
+    elif max(nc_ci_lvl, nc_ts_lvl) >= 0.5:
+        prob_day += 4.0
+    if mar_frente_rj and day_idx <= 1:
+        prob_day = max(prob_day, 55.0) if esperanca_modelos >= 1.0 else prob_day + 4.0
 
     if inmet_day_level >= 3:
         prob_day = max(prob_day, 65.0)
@@ -389,6 +424,8 @@ def compute_daily_rain_consensus(
     # Alertas oficiais INMET ativos para 3304524 (Rio das Ostras)
     alert_ceil_mm = None
     alert_p75_floor = 0.0
+    if nc_ci_lvl >= 2.0:
+        alert_p75_floor = max(alert_p75_floor, 18.0)
     if day_alerts:
         sev = day_alerts[0].get("cor_nome", "Amarelo")
         strong_conv = (
@@ -422,6 +459,8 @@ def compute_daily_rain_consensus(
     p75_val = round(max(consensus_day_mm, alert_p75_floor, _weighted_quantile(model_pairs, 0.75)), 1)
 
     upper_cands = [v for v, _w in model_pairs] + [consensus_day_mm]
+    if nc_ci_lvl >= 2.0:
+        upper_cands.append(35.0)
     if inea_valid and inea_ro_max is not None:
         upper_cands.append(float(inea_ro_max))
     if vime7_faixa and "a" in str(vime7_faixa):
@@ -571,10 +610,17 @@ def compute_daily_rain_consensus(
             "cptec_municipal_prob_pct": int(round(cptec_prob)) if cptec_prob is not None else None,
             "cptec_municipal_valido_hoje": cptec_hoje_valido if day_idx == 0 else None,
             "cptec_prob_p05_pct": cptec_p05_map,
+            "cptec_chuva_intensa": nc_ci.get("rotulo") if nc_ci else None,
+            "cptec_chuva_intensa_nivel": nc_ci.get("nivel") if nc_ci else None,
+            "cptec_tempo_severo": nc_ts.get("rotulo") if nc_ts else None,
+            "cptec_tempo_severo_nivel": nc_ts.get("nivel") if nc_ts else None,
+            "cptec_prob_50mm_7d_pct": ext_50mm_7d,
+            "cptec_tmax_ext_c": ((cptec_extremos.get("tmax_diario_c") or {}).get(day_date_iso)),
+            "cptec_tmin_ext_c": ((cptec_extremos.get("tmin_diario_c") or {}).get(day_date_iso)),
+            "cptec_ur_min_ext_pct": ((cptec_extremos.get("ur_min_diario_pct") or {}).get(day_date_iso)),
             "inmet_resumo": inmet_resumo_dia,
             "inmet_aviso_id": day_alerts[0].get("id") if day_alerts else None,
             "inmet_aviso_cor": day_alerts[0].get("cor_nome") if day_alerts else None,
-            "inmet_aviso_desc": day_alerts[0].get("descricao") if day_alerts else None,
             "inmet_aviso_desc": day_alerts[0].get("descricao") if day_alerts else None,
             "inea_faixa_municipio_mm": inea_prev_dia.get("faixa_municipio_mm") if inea_valid else None,
             "inea_faixa_bacia_mm": inea_prev_dia.get("faixa_chuva_mm") if inea_valid else None,

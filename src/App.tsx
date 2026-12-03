@@ -5757,7 +5757,7 @@ export default function App() {
                         {marinhaAvisos.cartas_sinoticas.map((c) => (
                           <a
                             key={c.horario}
-                            href={c.url}
+                            href={c.imagem_local ? `${SITE_BASE}/${c.imagem_local}` : c.url}
                             target="_blank"
                             rel="noreferrer"
                             className="px-2.5 py-1 rounded border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] hover:border-[#FF8244] text-[#14213D] dark:text-[#E5E5E5] transition-colors"
@@ -6281,7 +6281,7 @@ export default function App() {
                               {marinhaAvisos.cartas_sinoticas.map((c) => (
                                 <a
                                   key={c.horario}
-                                  href={c.url}
+                                  href={c.imagem_local ? `${SITE_BASE}/${c.imagem_local}` : c.url}
                                   target="_blank"
                                   rel="noreferrer"
                                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] hover:border-[#FF8244] text-[#14213D] dark:text-[#E5E5E5] transition-colors"
@@ -6293,6 +6293,65 @@ export default function App() {
                           )}
                         </div>
 
+                        {marinhaAvisos?.cartas_sinoticas && marinhaAvisos.cartas_sinoticas.length > 0 && (
+                          <details className="group rounded-xl border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#0B1324] p-3 text-xs">
+                            <summary className="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 font-semibold text-[#14213D] dark:text-white list-none [&::-webkit-details-marker]:hidden">
+                              <span className="flex items-center gap-2">
+                                Cartas Sinóticas da Marinha ({marinhaAvisos.cartas_sinoticas.length} últimas postadas)
+                                {marinhaAvisos.cartas_sinoticas_resumo?.frente_fria_ativa_rj_delta && (
+                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
+                                    Frente Fria RJ/Delta ({marinhaAvisos.cartas_sinoticas_resumo.frente_fria_dist_atual_km ?? '--'} km)
+                                  </span>
+                                )}
+                              </span>
+                              <span className="font-mono text-[10px] text-[#FF8244] group-open:hidden">+ Ver cartas &amp; análise sinótica</span>
+                              <span className="font-mono text-[10px] text-slate-400 hidden group-open:inline">− Ocultar cartas</span>
+                            </summary>
+                            <div className="mt-3 pt-3 border-t border-[#E5E5E5] dark:border-[#233354] space-y-3">
+                              {marinhaAvisos.cartas_sinoticas_resumo?.evolucao_sinotica && (
+                                <p className="text-[11px] leading-relaxed text-slate-600 dark:text-[#E5E5E5]/85">
+                                  {marinhaAvisos.cartas_sinoticas_resumo.evolucao_sinotica}
+                                </p>
+                              )}
+                              {marinhaAvisos.cartas_sinoticas_resumo?.portal_bloqueado_cloudflare && (
+                                <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                                  Obs.: portal CHM protegido por desafio anti-bot; exibição sincronizada localmente a partir das duas últimas cartas postadas.
+                                </p>
+                              )}
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                {marinhaAvisos.cartas_sinoticas.slice(0, 2).map((c, idx) => (
+                                  <div key={c.arquivo || `${c.horario}-${idx}`} className="rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] p-2.5 space-y-2">
+                                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                                      <span className="font-semibold text-[#14213D] dark:text-white">
+                                        Carta {idx === 0 ? 'Mais Recente' : 'Anterior'}: {c.horario}
+                                      </span>
+                                      {c.analise?.frente_fria_dist_rj_km !== undefined && c.analise?.frente_fria_dist_rj_km !== null && (
+                                        <span className="text-slate-500 dark:text-slate-300">
+                                          Frente a ~{Math.round(Number(c.analise.frente_fria_dist_rj_km))} km
+                                        </span>
+                                      )}
+                                    </div>
+                                    {c.imagem_local && (
+                                      <a href={`${SITE_BASE}/${c.imagem_local}`} target="_blank" rel="noreferrer" className="block overflow-hidden rounded border border-[#E5E5E5] dark:border-[#233354] cursor-zoom-in">
+                                        <img
+                                          src={`${SITE_BASE}/${c.imagem_local}`}
+                                          alt={`Carta Sinótica Marinha ${c.data_carta || ''} ${c.horario}`}
+                                          loading="lazy"
+                                          className="w-full h-56 object-contain bg-white"
+                                        />
+                                      </a>
+                                    )}
+                                    {c.analise?.resumo_tecnico && (
+                                      <p className="text-[10.5px] leading-snug text-slate-600 dark:text-[#E5E5E5]/80">
+                                        {c.analise.resumo_tecnico}
+                                      </p>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </details>
+                        )}
                         {filteredMarinha.length > 0 ? (
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                             {filteredMarinha.map((av, idx) => renderMarinhaCard(av, idx, false))}
@@ -8584,6 +8643,8 @@ export default function App() {
                                 <div className="text-[9px] uppercase text-slate-400">CPTEC Mapa P≥5mm</div>
                                 <div className="font-semibold text-[#14213D] dark:text-white">
                                   {fn.cptec_prob_p05_pct !== null && fn.cptec_prob_p05_pct !== undefined ? `${fn.cptec_prob_p05_pct}%` : 'D+0..D+2'}
+                                  {fn.cptec_chuva_intensa ? ` · ${fn.cptec_chuva_intensa}` : ''}
+                                  {fn.cptec_tempo_severo && fn.cptec_tempo_severo_nivel && fn.cptec_tempo_severo_nivel > 0 ? ` · Sev. ${fn.cptec_tempo_severo}` : ''}
                                 </div>
                               </div>
                               <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
@@ -8640,9 +8701,34 @@ export default function App() {
                               return (
                                 <div className="mt-2 pt-2 border-t border-[#E5E5E5] dark:border-[#233354]">
                                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                                    Variáveis Atmosféricas Extraídas do INMET VIME ({vd.fonte_termica || 'COSMO'})
+                                    Variáveis Atmosféricas Extraídas do INMET VIME ({vd.fonte_termica || 'COSMO'} · 0h–174h · {vd.parametros_lidos || '--'} vars)
                                   </div>
                                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">
+                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
+                                      <span className="text-slate-400 block text-[9px]">Índice K / Cisalhamento</span>
+                                      <span className="font-semibold text-[#14213D] dark:text-white">
+                                        K {vd.k_index_max ?? '--'} · Cisal {vd.cisal_250_500_max_ms ?? '--'} m/s{vd.jato200_max_ms ? ` · Jato ${vd.jato200_max_ms}` : ''}
+                                      </span>
+                                    </div>
+                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
+                                      <span className="text-slate-400 block text-[9px]">Vento 10m / Corr. &amp; Vort. 500</span>
+                                      <span className="font-semibold text-[#14213D] dark:text-white">
+                                        V10m {vd.vento10m_media_kmh ?? '--'}–{vd.vento10m_max_kmh ?? '--'} km/h · Vort {vd.vort500_min ?? '--'}
+                                      </span>
+                                    </div>
+                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
+                                      <span className="text-slate-400 block text-[9px]">PNMM / Geopotencial (SE)</span>
+                                      <span className="font-semibold text-[#14213D] dark:text-white">
+                                        {vd.pressao_sistema_se || 'Monitoramento sinótico'}
+                                      </span>
+                                    </div>
+                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
+                                      <span className="text-slate-400 block text-[9px]">Acum. 24h / 7d &amp; Ext. CPTEC</span>
+                                      <span className="font-semibold text-[#14213D] dark:text-white">
+                                        24h {vd.prec24h_cosmo7_peak_mm ?? vd.prec24h_cosmo7_mm ?? '--'}mm{vd.prec7d_acum_mm ? ` · 7d ${vd.prec7d_acum_mm}mm` : ''}
+                                        {fn.cptec_tmin_ext_c !== undefined && fn.cptec_tmax_ext_c !== undefined ? ` · ${fn.cptec_tmin_ext_c}–${fn.cptec_tmax_ext_c}°C` : ''}
+                                      </span>
+                                    </div>
                                     <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
                                       <span className="text-slate-400 block text-[9px]">Temp. 2m / UR 2m (VIME)</span>
                                       <span className="font-semibold text-[#14213D] dark:text-white">
@@ -8846,6 +8932,52 @@ export default function App() {
                     </div>
                   </div>
                 )}
+
+                {meteoView === 'cptec' && (() => {
+                  const cptecInfo = (boletimMeta as any)?.analise_precipitacao_multifonte?.cptec_wrf_prob_info;
+                  const nowc = cptecInfo?.probabilistico_nowcast;
+                  const ext = cptecInfo?.extremos_multimodel;
+                  if (!nowc && !ext) return null;
+                  const extCards = [
+                    { titulo: 'Chuva Intensa 24h (Nowcast)', img: nowc?.chuva_intensa?.['24h']?.imagem_local || 'img/cptec/mapa_prev_prob_24h_chuvaintensa.png', val: nowc?.chuva_intensa?.['24h']?.rotulo || '--' },
+                    { titulo: 'Chuva Intensa 48h (Nowcast)', img: nowc?.chuva_intensa?.['48h']?.imagem_local || 'img/cptec/mapa_prev_prob_48h_chuvaintensa.png', val: nowc?.chuva_intensa?.['48h']?.rotulo || '--' },
+                    { titulo: 'Tempo Severo 24h (Nowcast)', img: nowc?.tempo_severo?.['24h']?.imagem_local || 'img/cptec/mapa_prev_prob_24h_temposevero.png', val: nowc?.tempo_severo?.['24h']?.rotulo || '--' },
+                    { titulo: 'Acumulado >= 50mm (7 dias)', img: ext?.mapas_locais?.prob_acum_50mm_7d_pct || 'img/cptec/mapa_prob_acum_p50.png', val: ext?.prob_acum_50mm_7d_pct !== undefined && ext?.prob_acum_50mm_7d_pct !== null ? `${ext.prob_acum_50mm_7d_pct}% em R. Ostras` : '--' },
+                  ];
+                  return (
+                    <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <div className="text-xs font-semibold text-[#14213D] dark:text-white">
+                            CPTEC/INPE — Previsão Probabilística (Nowcasting) &amp; Extremos Multimodel
+                          </div>
+                          <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                            7d ≥50mm: {ext?.prob_acum_50mm_7d_pct ?? '--'}% · Onda de Calor: {ext?.prob_onda_calor_pct ?? '--'}% · Frio Exc. 24h: {ext?.prob_frio_excessivo_24h_pct ?? '--'}% · UR ≤15%: {ext?.prob_ur_menor_15_5d_pct ?? '--'}%
+                          </div>
+                        </div>
+                        <a
+                          href="https://www.cptec.inpe.br/"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[11px] font-mono text-[#14213D] dark:text-[#FF8244] hover:underline inline-flex items-center gap-1"
+                        >
+                          CPTEC Probabilística <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        {extCards.map((card) => (
+                          <div key={card.titulo} className="rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] p-2 space-y-1.5">
+                            <div className="text-[10px] font-semibold text-[#14213D] dark:text-white truncate">{card.titulo}</div>
+                            <div className="text-[10px] font-mono text-[#FF8244] font-semibold">{card.val}</div>
+                            <a href={`${SITE_BASE}/${card.img}`} target="_blank" rel="noreferrer" className="block overflow-hidden rounded border border-[#E5E5E5] dark:border-[#233354] cursor-zoom-in">
+                              <img src={`${SITE_BASE}/${card.img}`} alt={card.titulo} loading="lazy" className="w-full h-36 object-contain bg-white" />
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {meteoView === 'inmet' && (
                   <div className="space-y-4">

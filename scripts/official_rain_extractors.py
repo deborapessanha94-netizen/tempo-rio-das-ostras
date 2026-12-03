@@ -37,24 +37,33 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 # Coordenadas pixel de Rio das Ostras (-22.5269, -41.9450) calibradas por imagem:
 # VIME COSMO2P8 SE-RJ (683x680): 44W=166, 42W=498, 22S=312, Búzios=(518,442), Macaé=(532,376)
+# VIME COSMO2P8 SE-RJ (base 683x680): pixels terrestres limpos de Rio das Ostras (entre Macaé e Búzios, escalados dinamicamente)
 VIME_SE_RJ_POINTS = [
-    (507, 404), (504, 404), (506, 401), (502, 406),
-    (505, 403), (503, 402), (508, 402), (501, 404), (504, 406),
+    (518, 405), (517, 404), (519, 404), (516, 405),
+    (519, 405), (517, 406), (518, 403), (515, 406), (516, 403),
 ]
-# VIME COSMO7 SE (700x700): pixels continentais limpos de Rio das Ostras (entre a costa e a divisa interna)
+# VIME COSMO7 SE (700x700): pixels continentais limpos de Rio das Ostras (-22.5269S, -41.9450W, calibrado na grade 40W/50W/20S)
 VIME_SE_COSMO7_POINTS = [
-    (517, 443), (519, 442), (518, 441), (520, 441),
-    (516, 442), (515, 443), (516, 440), (518, 443), (514, 442),
+    (486, 473), (487, 473), (488, 473), (485, 474),
+    (486, 474), (487, 474), (488, 472), (489, 472), (485, 473), (484, 474),
 ]
-# CPTEC Mapa P>=5mm Brasil (1238x1602): costa leste RJ (Rio das Ostras, entre Búzios e Macaé, sem borda)
-CPTEC_P05_POINTS = [(969, 1045), (968, 1046), (970, 1043), (967, 1047)]
+# CPTEC Mapas Multimodel Brasil (1238x1602): costa leste RJ (Rio das Ostras e interior adjacente livres de antialiasing de borda)
+CPTEC_P05_POINTS = [
+    (877, 1077), (878, 1077), (875, 1078),
+    (866, 1076), (867, 1076), (866, 1077), (867, 1077),
+]
+# CPTEC Mapas Previsão Probabilística Nowcasting (1150x1025): Rio das Ostras / Litoral Leste RJ
+CPTEC_NOWCAST_POINTS = [
+    (819, 735), (820, 735), (821, 735),
+    (820, 734), (821, 734), (818, 736),
+]
 
 VIME_PREC_BINS = [
     (0, 1), (1, 3), (3, 5), (5, 7), (7, 9), (9, 12), (12, 16), (16, 20),
     (20, 30), (30, 40), (40, 50), (50, 60), (60, 70), (70, 90), (90, 125), (125, 200), (200, 300),
 ]
 VIME_PWAT_BINS = [
-    (0, 4), (4, 6), (6, 8), (8, 10), (10, 12), (12, 14), (14, 16), (16, 18), (18, 20),
+    (4, 6), (6, 8), (8, 10), (10, 12), (12, 14), (14, 16), (16, 18), (18, 20),
     (20, 25), (25, 30), (30, 35), (35, 40), (40, 45), (45, 50), (50, 55), (55, 60), (60, 80),
 ]
 VIME_CAPE_BINS = [
@@ -152,6 +161,129 @@ def _sample_vime_colorbar(pil_img, bins, sample_points, max_dist=55.0):
     else:
         rep = round((b0 + b1) / 2.0, 1)
     return {"min": b0, "max": b1, "rep": rep, "faixa": f"{b0} a {b1}"}
+
+
+_INMET_GLYPHS_GRAY = {
+    "0": np.array([[0.18,0.74,0.73,0.58,0.01],[0.76,0.15,0.00,0.58,0.33],[0.85,0.00,0.00,0.30,0.57],[0.80,0.00,0.00,0.24,0.65],[0.85,0.00,0.00,0.29,0.58],[0.79,0.11,0.00,0.55,0.34],[0.23,0.79,0.69,0.65,0.02]]),
+    "1": np.array([[0.01,0.47,0.79,0.05,0.00],[0.35,0.40,0.85,0.05,0.00],[0.00,0.00,0.85,0.05,0.00],[0.00,0.00,0.85,0.05,0.00],[0.00,0.00,0.85,0.05,0.00],[0.00,0.00,0.85,0.05,0.00],[0.45,0.75,0.96,0.77,0.50]]),
+    "2": np.array([[0.02,0.61,0.74,0.77,0.31],[0.28,0.55,0.00,0.08,0.87],[0.00,0.00,0.00,0.13,0.79],[0.00,0.00,0.08,0.75,0.22],[0.00,0.15,0.78,0.20,0.00],[0.06,0.78,0.13,0.00,0.00],[0.46,0.89,0.75,0.75,0.75]]),
+    "3": np.array([[0.29,0.76,0.73,0.67,0.04],[0.73,0.06,0.00,0.59,0.36],[0.00,0.00,0.02,0.69,0.26],[0.00,0.35,0.87,0.62,0.01],[0.00,0.00,0.00,0.55,0.45],[0.73,0.02,0.00,0.40,0.55],[0.44,0.78,0.67,0.79,0.13]]),
+    "4": np.array([[0.00,0.00,0.37,0.70,0.00],[0.00,0.11,0.71,0.80,0.00],[0.00,0.68,0.16,0.80,0.00],[0.41,0.41,0.03,0.80,0.00],[0.82,0.25,0.27,0.85,0.19],[0.44,0.44,0.45,0.89,0.33],[0.00,0.00,0.03,0.80,0.00]]),
+    "5": np.array([[0.62,0.75,0.74,0.74,0.17],[0.76,0.09,0.00,0.00,0.00],[0.83,0.22,0.35,0.13,0.00],[0.73,0.53,0.39,0.83,0.23],[0.00,0.00,0.00,0.33,0.58],[0.54,0.01,0.00,0.44,0.49],[0.47,0.78,0.68,0.73,0.06]]),
+    "6": np.array([[0.06,0.67,0.75,0.71,0.05],[0.57,0.31,0.00,0.32,0.16],[0.82,0.15,0.40,0.20,0.00],[0.92,0.51,0.28,0.78,0.26],[0.90,0.01,0.00,0.32,0.58],[0.69,0.18,0.00,0.43,0.49],[0.16,0.76,0.66,0.76,0.08]]),
+    "7": np.array([[0.73,0.74,0.74,0.78,0.48],[0.00,0.00,0.00,0.67,0.16],[0.00,0.00,0.31,0.53,0.00],[0.00,0.00,0.77,0.06,0.00],[0.00,0.23,0.65,0.00,0.00],[0.00,0.52,0.38,0.00,0.00],[0.00,0.67,0.26,0.00,0.00]]),
+    "8": np.array([[0.28,0.72,0.66,0.65,0.04],[0.84,0.08,0.00,0.54,0.38],[0.71,0.25,0.01,0.66,0.26],[0.26,0.84,0.73,0.73,0.04],[0.86,0.05,0.00,0.42,0.49],[0.89,0.02,0.00,0.38,0.55],[0.43,0.73,0.60,0.75,0.12]]),
+    "9": np.array([[0.25,0.76,0.74,0.54,0.00],[0.84,0.10,0.00,0.65,0.26],[0.88,0.00,0.00,0.42,0.50],[0.75,0.33,0.13,0.74,0.57],[0.09,0.55,0.57,0.49,0.48],[0.34,0.05,0.00,0.68,0.21],[0.40,0.80,0.71,0.53,0.00]]),
+}
+
+
+def _match_inmet_digit_gray(patch):
+    """Compara recorte 7x5 em tons de cinza com a fonte determinística do meteograma INMET."""
+    if patch.shape != (7, 5):
+        return None, 9.0
+    best_d, best_err = None, 9.0
+    for d, tmpl in _INMET_GLYPHS_GRAY.items():
+        err = float(np.abs(patch - tmpl).mean())
+        if err < best_err:
+            best_err, best_d = err, d
+    return best_d, best_err
+
+
+def _decode_inmet_tick_gray(sub):
+    """Decodifica um rótulo numérico do eixo Y (ex: 20.0, 17.5, 15.0, 100.0) preservando ponto decimal."""
+    if sub.shape[0] < 7:
+        padded = np.zeros((7, sub.shape[1]), dtype=float)
+        padded[: sub.shape[0], :] = sub
+        sub = padded
+    else:
+        sub = sub[:7]
+    w = sub.shape[1]
+    if w < 4:
+        return None
+    dec = None
+    int_w = w
+    if w >= 12:
+        dot_slice = sub[:, max(0, w - 8) : w - 5]
+        if dot_slice.shape[1] >= 2 and dot_slice[:5, :].max() < 0.20 and dot_slice[6, :].max() > 0.20:
+            d_dec, err_dec = _match_inmet_digit_gray(sub[:, w - 5 : w])
+            if err_dec < 0.25:
+                dec = d_dec
+                int_w = w - 8
+                while int_w > 0 and sub[:, int_w - 1].max() < 0.12:
+                    int_w -= 1
+    if int_w < 3:
+        return None
+    if int_w <= 6:
+        p = sub[:, :5] if int_w >= 5 else np.pad(sub[:, :int_w], ((0, 0), (0, 5 - int_w)))
+        d, e = _match_inmet_digit_gray(p)
+        s = d if e < 0.25 else None
+    elif int_w <= 12:
+        best_s, best_e = None, 9.0
+        for sx1 in (0, 1):
+            for sx2 in (max(4, int_w - 5), max(4, int_w - 6), 5, 6):
+                if sx1 + 5 > w or sx2 + 5 > w or sx2 < sx1 + 4:
+                    continue
+                d1, e1 = _match_inmet_digit_gray(sub[:, sx1 : sx1 + 5])
+                d2, e2 = _match_inmet_digit_gray(sub[:, sx2 : sx2 + 5])
+                e = (e1 + e2) * 0.5
+                if e < best_e:
+                    best_e, best_s = e, d1 + d2
+        s = best_s if best_e < 0.25 else None
+    else:
+        best_s, best_e = None, 9.0
+        for sx2 in (5, 6):
+            for sx3 in (max(9, int_w - 5), max(9, int_w - 6)):
+                if sx3 + 5 > w or sx3 < sx2 + 4:
+                    continue
+                d1, e1 = _match_inmet_digit_gray(sub[:, 0:5])
+                d2, e2 = _match_inmet_digit_gray(sub[:, sx2 : sx2 + 5])
+                d3, e3 = _match_inmet_digit_gray(sub[:, sx3 : sx3 + 5])
+                e = (e1 + e2 + e3) / 3.0
+                if e < best_e:
+                    best_e, best_s = e, d1 + d2 + d3
+        s = best_s if best_e < 0.25 else None
+    if s is None:
+        return None
+    return float(f"{s}.{dec}" if dec is not None else s)
+
+
+def _read_inmet_y_max_accurate(arr_rgb, y_top, x_left):
+    """Lê todos os ticks do eixo Y de precipitação e valida a progressão linear até o topo do gráfico."""
+    gray = arr_rgb.astype(float).mean(axis=2)
+    dark = np.clip((255.0 - gray) / 255.0, 0.0, 1.0)
+    x_a = max(0, x_left - 34)
+    x_b = max(4, x_left - 3)
+    y_start = max(0, y_top - 8)
+    y_end = min(arr_rgb.shape[0], y_top + 125)
+    row_has = dark[:, x_a:x_b].max(axis=1) > 0.35
+    ticks = []
+    y = y_start
+    while y < y_end:
+        if row_has[y]:
+            y0 = y
+            while y < y_end and row_has[y]:
+                y += 1
+            if 5 <= (y - y0) <= 8:
+                cols = np.where(dark[y0:y, x_a:x_b].max(axis=0) > 0.25)[0]
+                if len(cols) >= 4:
+                    val = _decode_inmet_tick_gray(dark[y0:y, x_a + int(cols[0]) : x_a + int(cols[-1]) + 1])
+                    if val is not None:
+                        ticks.append(((y0 + y) * 0.5, val))
+        else:
+            y += 1
+    if not ticks:
+        return None
+    if len(ticks) >= 3:
+        top_yc, top_val = ticks[0]
+        diffs = [round(ticks[i][1] - ticks[i + 1][1], 2) for i in range(len(ticks) - 1)]
+        pos_diffs = [d for d in diffs if d > 0]
+        if pos_diffs:
+            step = max(set(pos_diffs), key=pos_diffs.count)
+            if abs((top_val - ticks[1][1]) - step) < 0.2 and top_yc <= y_top + 10:
+                return round(float(top_val), 1)
+            if abs((ticks[1][1] - ticks[2][1]) - step) < 0.2:
+                return round(float(ticks[1][1] + step), 1)
+    return round(float(ticks[0][1]), 1)
 
 
 _INMET_GLYPHS_7X5 = {
@@ -264,14 +396,16 @@ def _parse_cosmo_meteograma_img(pil_img, data_rodada_utc, rodada_utc):
     # Lê y_max real (priorizando leitor bitmap 5x7 determinístico + fallback OCR) e validade do cabeçalho
     ymin_crop = pil_img.crop((max(0, x_left - 24), max(0, y_top - 8), max(20, x_left - 1), min(arr.shape[0], y_top + 10)))
     hdr_crop = pil_img.crop((180, 34, 580, 62))
-    y_bmp = _read_inmet_y_max_bitmap(pil_img, y_top, x_left)
+    y_bmp = _read_inmet_y_max_accurate(arr, y_top, x_left)
+    if y_bmp is None:
+        y_bmp = _read_inmet_y_max_bitmap(pil_img, y_top, x_left)
     hdr_txt = _ocr_stitched([hdr_crop])
     if y_bmp is not None:
         y_max = y_bmp
     else:
         ymax_txt = _ocr_stitched([ymin_crop])
-        m_ymax = re.search(r"\b(\d{1,3})\b", ymax_txt)
-        y_max = float(int(m_ymax.group(1))) if m_ymax else 7.0
+        m_ymax = re.search(r"\b(\d{1,3}(?:[.,]\d+)?)\b", ymax_txt)
+        y_max = float(m_ymax.group(1).replace(",", ".")) if m_ymax else 7.0
     if y_max <= 0 or y_max > 500:
         y_max = 7.0
 
@@ -411,25 +545,25 @@ _VIME_BINS = {
     "prec3h6h":    [(0,1),(1,3),(3,5),(5,7),(7,9),(9,12),(12,16),(16,20),(20,30),(30,40),(40,50),(50,60),(60,70),(70,80),(80,100),(100,150),(150,250)],
     "prec7dias":   [(0,1),(1,3),(3,7),(7,10),(10,20),(20,30),(30,40),(40,50),(50,60),(60,70),(70,80),(80,100),(100,150),(150,200),(200,300),(300,400),(400,600)],
     "rajada":      [(14,17),(17,20),(20,24),(24,28),(28,32),(32,36),(36,40),(40,44),(44,50)],
-    "tmax_c28":    [(4,6)] + [(x,x+2) for x in range(6,42,2)] + [(42,46)],
-    "tmin_c28":    [(-4,-2)] + [(x,x+2) for x in range(-2,36,2)] + [(36,40)],
-    "t2m_c28":     [(-8,-6)] + [(x,x+2) for x in range(-6,40,2)] + [(40,44)],
-    "tmax_c7":     [(-10,-6),(-6,-2),(-2,2),(2,6),(6,10)] + [(x,x+2) for x in range(10,44,2)] + [(44,48)],
-    "tmin_c7":     [(-10,-6)] + [(x,x+2) for x in range(-6,42,2)] + [(42,46)],
-    "ur":          [(0,10)] + [(x,x+5) for x in range(10,95,5)] + [(95,100)],
+    "tmax_c28":    [(x,x+2) for x in range(6,44,2)],
+    "tmin_c28":    [(x,x+2) for x in range(-2,38,2)],
+    "t2m_c28":     [(x,x+2) for x in range(-8,40,2)],
+    "tmax_c7":     [(-6,-2),(-2,2),(2,6),(6,10)] + [(x,x+2) for x in range(10,44,2)] + [(44,48)],
+    "tmin_c7":     [(x,x+2) for x in range(-6,44,2)],
+    "ur":          [(x,x+5) for x in range(10,100,5)],
     "kcape":       [(0,100),(100,250),(250,500),(500,750),(750,1000),(1000,1500),(1500,2000),(2000,3500)],
     "kshow":       [(-6,-5),(-5,-4),(-4,-3),(-3,-2),(-2,-1),(-1,0),(0,5)],
     "totals":      [(30,44),(44,50),(50,53),(53,56),(56,60),(60,68)],
-    "pwat":        [(0,4),(4,6),(6,8),(8,10),(10,12),(12,14),(14,16),(16,18),(18,20),(20,25),(25,30),(30,35),(35,40),(40,45),(45,50),(50,55),(55,60),(60,80)],
+    "pwat":        [(4,6),(6,8),(8,10),(10,12),(12,14),(14,16),(16,18),(18,20),(20,25),(25,30),(30,35),(35,40),(40,45),(45,50),(50,55),(55,60),(60,80)],
     "nuvem_tot":   [(0,55),(55,60),(60,70),(70,80),(80,90),(90,100)],
     "nuvem_lvl":   [(-1,0),(0,55),(55,60),(60,70),(70,80),(80,90),(90,100)],
-    "cisal_lo":    [(-5,0),(0,5),(5,10),(10,15),(15,20),(20,25),(25,30),(30,40)],
+    "cisal_lo":    [(-5,5),(5,10),(10,15),(15,20),(20,25),(25,30),(30,40)],
     "cisal_hi":    [(0,20),(20,25),(25,30),(30,35),(35,40),(40,45),(45,50),(50,55),(55,60),(60,75)],
     "jato200":     [(-1,0),(0,30),(30,40),(40,50),(50,60),(60,70),(70,80),(80,90),(90,120)],
     "omega":       [(-3.0,-2.0),(-2.0,-1.2),(-1.2,-1.0),(-1.0,-0.8),(-0.8,-0.6),(-0.6,-0.4),(-0.4,0.3),(0.3,0.5),(0.5,0.7),(0.7,1.0),(1.0,2.0)],
     "ur_lvl_c28":  [(0,70),(70,80),(80,90),(90,95),(95,100)],
     "ur_lvl_c7":   [(-1,0),(0,50),(50,70),(70,80),(80,90),(90,100)],
-    "tend_press":  [(-45,-35),(-35,-25),(-25,-16),(-16,-10),(-10,-6),(-6,-2),(-2,2),(2,4),(4,6),(6,8),(8,12),(12,16),(16,24)],
+    "tend_press":  [(-35,-25),(-25,-16),(-16,-10),(-10,-6),(-6,-2),(-2,4),(4,6),(6,8),(8,12),(12,16),(16,24)],
     "tend_tsup":   [(-20,-16),(-16,-14),(-14,-12),(-12,-10),(-10,-8),(-8,-6),(-6,-4),(-4,-2),(-2,2),(2,4),(4,6),(6,8),(8,10),(10,12),(12,14),(14,16),(16,20)],
     "tend_t850":   [(-16,-12),(-12,-10),(-10,-8),(-8,-6),(-6,-4),(-4,-2),(-2,2),(2,4),(4,6),(6,8),(8,10),(10,12),(12,16),(16,20)],
     "tend_geop":   [(-330,-240),(-240,-210),(-210,-180),(-180,-150),(-150,-120),(-120,-90),(-90,-60),(-60,-30),(-30,30),(30,60),(60,90),(90,120),(120,150),(150,180),(180,210),(210,240),(240,330)],
@@ -450,27 +584,51 @@ def _fetch_vime_json_retry(url, timeout=16, retries=3):
     raise last_err
 
 
+def _detect_vime_bar_geometry(arr, w, h):
+    """Encontra dinamicamente o centro vertical (ymid) e limites [bx0..bx1] da barra inferior."""
+    y_top_scan = max(20, h - 46)
+    border_rows = []
+    for y in range(y_top_scan, h - 4):
+        dark_cnt = int((arr[y, 12:max(20, w - 12)].max(axis=1) < 55).sum())
+        if dark_cnt > int((w - 24) * 0.72):
+            border_rows.append(y)
+    for i in range(len(border_rows)):
+        for j in range(i + 1, len(border_rows)):
+            dy = border_rows[j] - border_rows[i]
+            if 8 <= dy <= 20:
+                ym = (border_rows[i] + border_rows[j]) // 2
+                row_cols = arr[ym, :]
+                dark_cols = np.where((row_cols[:, 0] < 60) & (row_cols[:, 1] < 60) & (row_cols[:, 2] < 60))[0]
+                bx0 = int(dark_cols[0]) + 1 if len(dark_cols) >= 2 and dark_cols[0] < 30 else 10
+                bx1 = int(dark_cols[-1]) if len(dark_cols) >= 2 and dark_cols[-1] > w - 30 else (w - 10)
+                if bx1 - bx0 > int(w * 0.65):
+                    return ym, bx0, bx1
+    ym_fb = 514 if h == 530 else max(4, h - 16)
+    return ym_fb, 10, max(20, w - 10)
+
+
 def _sample_vime_var_bar(
     img_rgb,
     bins,
     base_points,
     white_min_bin=False,
     allow_white_bin=False,
-    max_dist=44.0,
+    max_dist=46.0,
     bar_x1_override=None,
     base_size=(700, 700),
     skip_neutral_grey=True,
     grey_patch_check=False,
 ):
-    """Lê a barra de cores inferior dos mapas VIME com filtragem de barbelas cinzas/linhas costeiras."""
+    """Lê a barra de cores inferior dos mapas VIME com auto-detecção da geometria da barra e filtragem de barbelas."""
     arr = np.array(img_rgb.convert("RGB"))
     h, w, _ = arr.shape
-    ymid = 514 if h == 530 else max(4, h - 16)
-    bx1 = bar_x1_override if bar_x1_override else w
-    step = float(bx1) / float(len(bins))
+    ymid, bx0, bx1_auto = _detect_vime_bar_geometry(arr, w, h)
+    bx1 = bar_x1_override if bar_x1_override else bx1_auto
+    span = max(20.0, float(bx1 - bx0))
+    step = span / float(len(bins))
     palette = []
     for i, (b0, b1) in enumerate(bins):
-        cx = min(w - 3, max(2, int(round((i + 0.5) * step))))
+        cx = min(w - 3, max(2, int(round(bx0 + (i + 0.5) * step))))
         patch = np.median(arr[max(0, ymid - 2):min(h, ymid + 3), max(0, cx - 2):min(w, cx + 3)], axis=(0, 1))
         palette.append((b0, b1, patch.astype(float)))
 
@@ -483,7 +641,6 @@ def _sample_vime_var_bar(
         if not (0 <= px < w and 0 <= py < h):
             continue
         if grey_patch_check:
-            # Em escalas de cinza (Nebulosidade), usa mediana 3x3 filtrando traços escuros de contorno/barbelas
             block = arr[max(0, py - 1):min(h, py + 2), max(0, px - 1):min(w, px + 2)].reshape(-1, 3)
             clean_px = [p for p in block if int(p.max()) >= 55]
             if len(clean_px) < 4:
@@ -524,6 +681,84 @@ def _sample_vime_var_bar(
     else:
         rep = round((b0 + b1) / 2.0, 2)
     return {"min": b0, "max": b1, "rep": rep, "faixa": f"{b0} a {b1}"}
+
+
+def _detect_k_index_in_kcape(img_rgb, center_xy=(488, 473), base_size=(700, 700), radius=24):
+    """Detecta isolinhas azuis do Índice K (30, 35, 40) nos mapas VIME Kcape/Kshow perto de Rio das Ostras."""
+    arr = np.array(img_rgb.convert("RGB"))
+    h, w, _ = arr.shape
+    cx = int(round(center_xy[0] * w / float(base_size[0])))
+    cy = int(round(center_xy[1] * h / float(base_size[1])))
+    y0, y1 = max(50, cy - radius), min(h - 45, cy + radius + 1)
+    x0, x1 = max(10, cx - radius), min(w - 10, cx + radius + 1)
+    sub = arr[y0:y1, x0:x1]
+    if sub.size == 0:
+        return 24
+    r, g, b = sub[:, :, 0].astype(int), sub[:, :, 1].astype(int), sub[:, :, 2].astype(int)
+    k40 = int(((b > 110) & (b < 205) & (r < 40) & (g < 75)).sum())
+    k35 = int(((b >= 205) & (r < 65) & (g >= 65) & (g < 145)).sum())
+    k30 = int(((b >= 220) & (r >= 65) & (r < 155) & (g >= 145) & (g < 225)).sum())
+    if k40 >= 4:
+        return 40
+    if k35 >= 4:
+        return 35
+    if k30 >= 4:
+        return 30
+    return 24
+
+
+def _analyze_vime_pressure_chart(img_rgb):
+    """Identifica centros H (Alta) e L (Baixa) de PNMM no Sudeste/RJ no mapa COSMO pressaoAnalise."""
+    arr = np.array(img_rgb.convert("RGB"))
+    h, w, _ = arr.shape
+    x0, x1 = int(350 * w / 700.0), int(620 * w / 700.0)
+    y0, y1 = int(350 * h / 700.0), int(565 * h / 700.0)
+    sub = arr[y0:y1, x0:x1]
+    r, g, b = sub[:, :, 0].astype(int), sub[:, :, 1].astype(int), sub[:, :, 2].astype(int)
+    has_l = int(((r > 190) & (g < 65) & (b < 65)).sum()) >= 16
+    has_h = int(((b > 190) & (r < 65) & (g < 95)).sum()) >= 16
+    if has_l and has_h:
+        sys_txt = "Gradiente Alta/Baixa no SE"
+    elif has_l:
+        sys_txt = "Baixa Pressão / Cavado no SE"
+    elif has_h:
+        sys_txt = "Alta Pressão sobre o SE"
+    else:
+        sys_txt = "Gradiente Barométrico Regular"
+    return {
+        "min": 1 if has_l else 0,
+        "max": 1 if has_h else 0,
+        "rep": 1.0 if has_l else (0.5 if has_h else 0.0),
+        "faixa": sys_txt,
+        "sistema": sys_txt,
+        "tem_baixa_se": has_l,
+        "tem_alta_se": has_h,
+    }
+
+
+def _estimate_vime_wind10m_barb(img_rgb, center_xy=(488, 473), base_size=(700, 700), radius=22):
+    """Estima intensidade do vento em 10m a partir das barbelas azuis em VIME Vento10m (m/s e km/h)."""
+    arr = np.array(img_rgb.convert("RGB"))
+    h, w, _ = arr.shape
+    cx = int(round(center_xy[0] * w / float(base_size[0])))
+    cy = int(round(center_xy[1] * h / float(base_size[1])))
+    sub = arr[max(55, cy - radius):min(h - 50, cy + radius + 1), max(10, cx - radius):min(w - 10, cx + radius + 1)]
+    if sub.size == 0:
+        return {"min": 3.0, "max": 4.0, "rep": 3.5, "faixa": "3.5 m/s (~13 km/h)"}
+    r, g, b = sub[:, :, 0].astype(int), sub[:, :, 1].astype(int), sub[:, :, 2].astype(int)
+    cnt = int(((b > r + 25) & (b > 85) & (r < 170)).sum())
+    if cnt < 10:
+        ms = 2.0
+    elif cnt < 22:
+        ms = 3.5
+    elif cnt < 35:
+        ms = 5.5
+    elif cnt < 52:
+        ms = 8.0
+    else:
+        ms = 10.5
+    kmh = round(ms * 3.6, 1)
+    return {"min": ms, "max": ms, "rep": ms, "faixa": f"{ms:.1f} m/s (~{kmh:.0f} km/h)"}
 
 
 def _assign_vime_day_brt(base_utc, off_h, is_interval_h=0):
@@ -574,8 +809,9 @@ def extract_inmet_vime_data(data_dir):
     if (
         isinstance(cached, dict)
         and cached.get("disponivel")
-        and cached.get("vime_schema_version") == 3
+        and cached.get("vime_schema_version") == 4
         and isinstance(cached.get("daily_vime_vars"), dict)
+        and isinstance(cached.get("hourly_vime_vars"), dict)
         and len(cached["daily_vime_vars"]) >= 5
         and (not init_c28 or cached.get("rodada_cosmo28") == init_c28)
         and (not init_c7 or cached.get("rodada_cosmo7") == init_c7)
@@ -583,7 +819,7 @@ def extract_inmet_vime_data(data_dir):
         return cached
 
     result = {
-        "vime_schema_version": 3,
+        "vime_schema_version": 4,
         "disponivel": False,
         "url": "https://vime.inmet.gov.br/SE",
         "atualizado_em_brt": datetime.now(BRT).strftime("%Y-%m-%d %H:%M"),
@@ -596,16 +832,18 @@ def extract_inmet_vime_data(data_dir):
         "hourly_cosmo28_vars": {},
         "daily_cosmo7_mm": {},
         "daily_cosmo7_faixa": {},
+        "daily_cosmo7_prec24h_peak_mm": {},
         "daily_cosmo7_prec6h_mm": {},
         "daily_cosmo7_prec3h_mm": {},
         "turn_cosmo7_prec_mm": {},
         "agua_precipitavel": None,
         "cape": None,
+        "hourly_vime_vars": {},
         "daily_vime_vars": {},
         "resumo_variaveis_extraidas": {},
     }
 
-    # Especificações completas de todos os parâmetros escalares sombreados do VIME:
+    # Especificações completas de todos os parâmetros escalares sombreados e gráficos do VIME (0h a 174h):
     # (model, area, param, bins_key, wmin, allow_white, interval_h, skip_grey, grey_patch)
     specs = []
     if init_c28:
@@ -623,6 +861,8 @@ def extract_inmet_vime_data(data_dir):
             ("COSMO2P8", "SE-RJ", "Kshow",            "kshow",       False,    True,  0,  True,  False),
             ("COSMO2P8", "SE-RJ", "TotalsLifted",     "totals",      True,     False, 0,  True,  False),
             ("COSMO2P8", "SE-RJ", "aguaprecT850V850", "pwat",        False,    True,  0,  True,  False),
+            ("COSMO2P8", "SE-RJ", "pressaoAnalise",   None,          False,    False, 0,  False, False),
+            ("COSMO2P8", "SE-RJ", "Vento10m",         None,          False,    False, 0,  False, False),
             ("COSMO2P8", "SE-RJ", "VTUR850",          "ur_lvl_c28",  (0, 70),  False, 0,  True,  False),
             ("COSMO2P8", "SE-RJ", "VTUR700",          "ur_lvl_c28",  (0, 70),  False, 0,  True,  False),
             ("COSMO2P8", "SE-RJ", "VTUR500",          "ur_lvl_c28",  (0, 70),  False, 0,  True,  False),
@@ -635,7 +875,9 @@ def extract_inmet_vime_data(data_dir):
             ("COSMO7", "SE", "prec7dias",             "prec7dias",  "zero",   False, 0,  False, False),
             ("COSMO7", "SE", "Prec6hPressV10m",       "prec3h6h",   "zero",   False, 6,  True,  False),
             ("COSMO7", "SE", "Prec3hPressV10m",       "prec3h6h",   "zero",   False, 3,  True,  False),
+            ("COSMO7", "SE", "pressaoAnalise",        None,         False,    False, 0,  False, False),
             ("COSMO7", "SE", "Rajada10m",             "rajada",     (0, 14),  False, 0,  True,  False),
+            ("COSMO7", "SE", "Vento10m",              None,         False,    False, 0,  False, False),
             ("COSMO7", "SE", "T2mPress",              "tmax_c7",    False,    True,  0,  True,  False),
             ("COSMO7", "SE", "TempMaximaV10m",        "tmax_c7",    False,    True,  3,  True,  False),
             ("COSMO7", "SE", "TempMinimaV10m",        "tmin_c7",    False,    True,  3,  True,  False),
@@ -670,8 +912,7 @@ def extract_inmet_vime_data(data_dir):
         base_u = datetime.strptime(sig, "%Y-%m-%dH%H:%M").replace(tzinfo=timezone.utc)
         pts = VIME_SE_RJ_POINTS if mod == "COSMO2P8" else VIME_SE_COSMO7_POINTS
         b_sz = (683, 680) if mod == "COSMO2P8" else (700, 700)
-        x1_ovr = 621 if (mod == "COSMO7" and par == "Rajada10m") else None
-        bins = _VIME_BINS[bkey]
+        bins = _VIME_BINS[bkey] if bkey else None
         frames = _fetch_vime_json_retry(f"https://apivime.inmet.gov.br/{mod}/{area}/{par}/{sig}", timeout=16, retries=3)
         rows = []
         for f in (frames or []):
@@ -680,23 +921,30 @@ def extract_inmet_vime_data(data_dir):
             if not m or not f.get("base64"):
                 continue
             off_h = int(m.group(1))
-            if par == "prec24h" and mod == "COSMO7" and off_h % 24 != 0:
-                continue
             if par == "prec2dias" and mod == "COSMO2P8" and off_h not in (24, 48):
                 continue
-            sample = _sample_vime_var_bar(
-                _b64_to_pil(f["base64"]),
-                bins,
-                pts,
-                white_min_bin=wmin,
-                allow_white_bin=awhite,
-                bar_x1_override=x1_ovr,
-                base_size=b_sz,
-                skip_neutral_grey=skip_g,
-                grey_patch_check=g_patch,
-            )
+            im_f = _b64_to_pil(f["base64"])
+            if par == "pressaoAnalise":
+                sample = _analyze_vime_pressure_chart(im_f)
+            elif par == "Vento10m":
+                c_xy = (518, 405) if mod == "COSMO2P8" else (488, 473)
+                sample = _estimate_vime_wind10m_barb(im_f, center_xy=c_xy, base_size=b_sz)
+            else:
+                sample = _sample_vime_var_bar(
+                    im_f,
+                    bins,
+                    pts,
+                    white_min_bin=wmin,
+                    allow_white_bin=awhite,
+                    base_size=b_sz,
+                    skip_neutral_grey=skip_g,
+                    grey_patch_check=g_patch,
+                )
             if not sample:
                 continue
+            if par in ("Kcape", "Kshow"):
+                c_xy = (518, 405) if mod == "COSMO2P8" else (488, 473)
+                sample["k_index"] = _detect_k_index_in_kcape(im_f, center_xy=c_xy, base_size=b_sz)
             day_iso, hr_brt, iso_hr = _assign_vime_day_brt(base_u, off_h, is_interval_h=int_h)
             rows.append({
                 "off_h": off_h,
@@ -760,10 +1008,65 @@ def extract_inmet_vime_data(data_dir):
         for r in raw_by_mod_par.get(("COSMO2P8", par_name), []):
             result["hourly_cosmo28_vars"].setdefault(r["iso_hr"], {})[fld] = r["rep"]
 
-    # Consolida COSMO7 prec24h / prec6h (turnos e dia civil BRT) / prec3h
+    # Registra série horária completa de todas as variáveis VIME COSMO7 (0h até 174h!)
+    c7_hourly_field_map = [
+        ("aguaprecT850V850", "pwat_mm"),
+        ("Kcape", "cape_jkg"),
+        ("Kshow", "showalter"),
+        ("TotalsLifted", "totals"),
+        ("prec24h", "prec24h_mm"),
+        ("Prec6hPressV10m", "prec6h_mm"),
+        ("Prec3hPressV10m", "prec3h_mm"),
+        ("T2mPress", "t2m_c"),
+        ("TempMaximaV10m", "tmax_c"),
+        ("TempMinimaV10m", "tmin_c"),
+        ("UR2mV10m", "ur_pct"),
+        ("Rajada10m", "rajada_ms"),
+        ("Vento10m", "vento10m_ms"),
+        ("V200Cisal250500", "cisal_250_500_ms"),
+        ("V500Cisal700950", "cisal_700_950_ms"),
+        ("VortGeo500", "vort500"),
+        ("VortGeo850", "vort850"),
+        ("O850Geo500", "omega850"),
+        ("tendpress", "tend_press_hpa"),
+        ("NuvemTotalOmegaGeo700", "nuvem_total_pct"),
+    ]
+    for par_name, fld in c7_hourly_field_map:
+        for r in raw_by_mod_par.get(("COSMO7", par_name), []):
+            slot = result["hourly_vime_vars"].setdefault(r["iso_hr"], {
+                "off_h": r["off_h"],
+                "day_iso": r["day_iso"],
+                "hr_brt": r["hr_brt"],
+                "validade": r.get("validade"),
+            })
+            slot[fld] = r["rep"]
+            if "k_index" in r:
+                slot["k_index"] = max(slot.get("k_index", 0), int(r["k_index"]))
+            if par_name == "Vento10m":
+                slot["vento10m_kmh"] = round(float(r["rep"]) * 3.6, 1)
+            if par_name == "Rajada10m" and float(r["rep"]) >= 14.0:
+                slot["rajada_kmh"] = round(float(r["rep"]) * 3.6, 1)
+    for r in raw_by_mod_par.get(("COSMO7", "pressaoAnalise"), []):
+        slot = result["hourly_vime_vars"].setdefault(r["iso_hr"], {
+            "off_h": r["off_h"],
+            "day_iso": r["day_iso"],
+            "hr_brt": r["hr_brt"],
+            "validade": r.get("validade"),
+        })
+        slot["pressao_sistema_se"] = r.get("sistema")
+
+    # Consolida COSMO7 prec24h (múltiplos sinóticos 24h e picos móveis 24h..174h), prec6h e prec3h
     for r in raw_by_mod_par.get(("COSMO7", "prec24h"), []):
-        result["daily_cosmo7_mm"][r["day_iso"]] = r["rep"]
-        result["daily_cosmo7_faixa"][r["day_iso"]] = f"{r['faixa']} mm"
+        d_iso = r["day_iso"]
+        prev_pk = result["daily_cosmo7_prec24h_peak_mm"].get(d_iso, 0.0)
+        if r["rep"] >= prev_pk:
+            result["daily_cosmo7_prec24h_peak_mm"][d_iso] = r["rep"]
+        if r["off_h"] % 24 == 0:
+            result["daily_cosmo7_mm"][d_iso] = r["rep"]
+            result["daily_cosmo7_faixa"][d_iso] = f"{r['faixa']} mm"
+        elif d_iso not in result["daily_cosmo7_mm"] and r["hr_brt"] in (21, 0):
+            result["daily_cosmo7_mm"][d_iso] = r["rep"]
+            result["daily_cosmo7_faixa"][d_iso] = f"{r['faixa']} mm"
 
     for r in raw_by_mod_par.get(("COSMO7", "Prec6hPressV10m"), []):
         d_iso = r["day_iso"]
@@ -859,14 +1162,41 @@ def extract_inmet_vime_data(data_dir):
             if v is not None:
                 dv[k] = int(round(v))
 
-        # 3. Rajada máxima em 10m (0..13 m/s = sem rajada severa >=50.4 km/h; >=14 m/s = valor real da barra)
+        # 3. Vento em 10m (Vento10m) & Rajada máxima em 10m (Rajada10m >=14 m/s = 50.4 km/h)
+        w10_c28 = b.get(("COSMO2P8", "Vento10m"), [])
+        w10_c7 = b.get(("COSMO7", "Vento10m"), [])
+        w10_rows = w10_c28 if len(w10_c28) >= 10 else w10_c7
+        if w10_rows:
+            w10_vals = [float(x["rep"]) for x in w10_rows]
+            dv["vento10m_media_kmh"] = round((sum(w10_vals) / len(w10_vals)) * 3.6, 1)
+            dv["vento10m_max_kmh"] = round(max(w10_vals) * 3.6, 1)
+
         rj28 = _agg(b, "COSMO2P8", "Rajada10m", "max")
         rj7 = _agg(b, "COSMO7", "Rajada10m", "max")
         rj_vals = [v for v in (rj28, rj7) if v is not None]
         if rj_vals:
             rj_ms = round(max(rj_vals), 1)
             dv["rajada_max_ms"] = rj_ms
-            dv["rajada_max_kmh"] = round(rj_ms * 3.6, 1) if rj_ms >= 14.0 else 0.0
+            if rj_ms >= 14.0:
+                dv["rajada_max_kmh"] = round(rj_ms * 3.6, 1)
+                dv["rajada_abaixo_50kmh"] = False
+                dv["rajada_limiar_txt"] = f"{dv['rajada_max_kmh']:.0f} km/h ({rj_ms:.0f} m/s)"
+            else:
+                dv["rajada_max_kmh"] = None
+                dv["rajada_abaixo_50kmh"] = True
+                dv["rajada_limiar_txt"] = "< 50 km/h (< 14 m/s)"
+
+        # 3B. Pressão ao Nível Médio do Mar (pressaoAnalise)
+        pa_rows = b.get(("COSMO2P8", "pressaoAnalise"), []) or b.get(("COSMO7", "pressaoAnalise"), [])
+        if pa_rows:
+            lows = sum(1 for x in pa_rows if x.get("tem_baixa_se"))
+            highs = sum(1 for x in pa_rows if x.get("tem_alta_se"))
+            if lows >= max(2, len(pa_rows) // 3):
+                dv["pressao_sistema_se"] = "Baixa Pressão / Cavado no SE"
+            elif highs >= max(2, len(pa_rows) // 3):
+                dv["pressao_sistema_se"] = "Alta Pressão sobre o SE"
+            else:
+                dv["pressao_sistema_se"] = pa_rows[len(pa_rows) // 2].get("sistema", "Gradiente Barométrico Regular")
 
         # 4. Precipitações (1h, 3h, 6h, 24h) + turnos COSMO7
         if d_iso in result["daily_cosmo28_prec1h_mm"]:
@@ -882,10 +1212,15 @@ def extract_inmet_vime_data(data_dir):
             dv["prec24h_cosmo28_mm"] = result["daily_cosmo28_mm"][d_iso]
         if d_iso in result["daily_cosmo7_mm"]:
             dv["prec24h_cosmo7_mm"] = result["daily_cosmo7_mm"][d_iso]
+        if d_iso in result["daily_cosmo7_prec24h_peak_mm"]:
+            dv["prec24h_cosmo7_peak_mm"] = result["daily_cosmo7_prec24h_peak_mm"][d_iso]
+        p7d_max = _agg(b, "COSMO7", "prec7dias", "max")
+        if p7d_max is not None:
+            dv["prec7d_acum_mm"] = round(p7d_max, 1)
         if d_iso in result["turn_cosmo7_prec_mm"]:
             dv["turnos_prec_mm"] = result["turn_cosmo7_prec_mm"][d_iso]
 
-        # 5. Instabilidade e Água Precipitável
+        # 5. Instabilidade (CAPE + Índice K + Showalter + Total Totals) e Água Precipitável
         pw_rows = b.get(("COSMO2P8", "aguaprecT850V850"), []) or b.get(("COSMO7", "aguaprecT850V850"), [])
         if pw_rows:
             pk_pw = max(pw_rows, key=lambda x: x["rep"])
@@ -895,10 +1230,15 @@ def extract_inmet_vime_data(data_dir):
             dv["pwat_faixa"] = f"{pk_pw['min']} a {pk_pw['max']} mm"
 
         kc_rows = b.get(("COSMO2P8", "Kcape"), []) or b.get(("COSMO7", "Kcape"), [])
+        kshow_rows = b.get(("COSMO2P8", "Kshow"), []) or b.get(("COSMO7", "Kshow"), [])
         if kc_rows:
             pk_kc = max(kc_rows, key=lambda x: x["rep"])
             dv["cape_max_jkg"] = int(round(pk_kc["rep"]))
             dv["cape_faixa"] = f"{pk_kc['min']} a {pk_kc['max']} J/kg"
+        k_vals = [int(x["k_index"]) for x in (kc_rows + kshow_rows) if "k_index" in x]
+        if k_vals:
+            dv["k_index_max"] = max(k_vals)
+            dv["k_index_min"] = min(k_vals)
 
         ks = _agg(b, "COSMO2P8", "Kshow", "min")
         if ks is None:
@@ -975,10 +1315,14 @@ def extract_inmet_vime_data(data_dir):
         dv["parametros_lidos"] = len(b)
         result["daily_vime_vars"][d_iso] = dv
 
+    offs = [int(v.get("off_h", 0)) for v in result["hourly_vime_vars"].values()]
     result["resumo_variaveis_extraidas"] = {
         "cosmo2p8_parametros": sorted([p for (m, p) in raw_by_mod_par.keys() if m == "COSMO2P8"]),
         "cosmo7_parametros": sorted([p for (m, p) in raw_by_mod_par.keys() if m == "COSMO7"]),
         "total_endpoints_lidos": len(raw_by_mod_par),
+        "horas_mapeadas": len(result["hourly_vime_vars"]),
+        "horizonte_min_h": min(offs) if offs else 0,
+        "horizonte_max_h": max(offs) if offs else 0,
         "dias_cobertos": sorted(result["daily_vime_vars"].keys()),
     }
 
@@ -1118,6 +1462,95 @@ def _read_wrf_header_text(im_rgb):
 # ==============================================================================
 # 3. CPTEC/INPE WRF (3866.png) + PROBABILÍSTICA (P >= 5 mm)
 # ==============================================================================
+def _find_cptec_bar_row(arr, x0, x1):
+    """Detecta a linha exata (y) da barra de cores inferior em mapas 1238x1602 do CPTEC Multimodel."""
+    best_y, best_w = 1515, -1
+    for y in range(1485, min(arr.shape[0] - 5, 1535)):
+        sl = arr[y, x0:x1 + 1]
+        colored = int(((sl[:, 0] < 252) | (sl[:, 1] < 252) | (sl[:, 2] < 252)).sum())
+        if colored > best_w:
+            best_w, best_y = colored, y
+    return best_y
+
+
+def _decode_cptec_multimodel_map(im_rgb, pts, vmin, vmax, bar_x0=56, bar_x1=989, white_below_val=None, skip_white=False):
+    """Decodifica valor mediano em `pts` comparando RGB à colorbar própria da imagem CPTEC 1238x1602."""
+    arr = np.array(im_rgb.convert("RGB"))
+    bar_y = _find_cptec_bar_row(arr, bar_x0, bar_x1)
+    bar_cols = arr[bar_y, bar_x0:bar_x1 + 1].astype(float)
+    samples = []
+    for px, py in pts:
+        if not (0 <= px < arr.shape[1] and 0 <= py < arr.shape[0]):
+            continue
+        rgb = arr[py, px]
+        if int(rgb.max()) < 70:
+            continue  # ignora borda preta
+        # Ignora pixels de antialiasing cinza da borda preta de divisas/costa (R≈G≈B < 245)
+        if int(rgb.max()) - int(rgb.min()) <= 14 and float(rgb.mean()) < 244.0:
+            continue
+        if int(rgb.min()) >= 246:
+            if skip_white:
+                continue
+            if white_below_val is not None:
+                samples.append(float(white_below_val))
+            continue
+        dists = np.linalg.norm(bar_cols - rgb.astype(float), axis=1)
+        idx_min = int(np.argmin(dists))
+        if dists[idx_min] < 46.0:
+            val = vmin + (idx_min / max(1, len(bar_cols) - 1)) * (vmax - vmin)
+            samples.append(val)
+    if not samples:
+        return None
+    samples.sort()
+    return round(samples[len(samples) // 2], 1)
+
+
+def _decode_cptec_nowcasting_prob(im_rgb, pts):
+    """Decodifica nível de severidade (Tempestades, Nível 1..4) nos mapas probabilísticos CPTEC 1150x1025."""
+    arr = np.array(im_rgb.convert("RGB"))
+    levels = [
+        (0.5, "Tempestades", np.array([174.0, 252.0, 164.0])),
+        (1.0, "Nível 1",     np.array([254.0, 254.0,  20.0])),
+        (1.0, "Nível 1",     np.array([255.0, 254.0,  96.0])),
+        (2.0, "Nível 2",     np.array([253.0, 174.0,   1.0])),
+        (2.0, "Nível 2",     np.array([255.0, 170.0,  67.0])),
+        (3.0, "Nível 3",     np.array([255.0,  82.0,  82.0])),
+        (4.0, "Nível 4",     np.array([214.0,  37.0, 152.0])),
+    ]
+    matched = []
+    for px, py in pts:
+        if not (0 <= px < arr.shape[1] and 0 <= py < arr.shape[0]):
+            continue
+        rgb = arr[py, px].astype(float)
+        if rgb.min() >= 238 or (rgb[2] > 235 and rgb[0] > 180 and rgb[1] > 215):
+            continue
+        if abs(rgb[0] - rgb[1]) < 12 and abs(rgb[1] - rgb[2]) < 12 and 175 <= rgb[0] <= 215:
+            matched.append((0.0, "Sem destaque"))
+            continue
+        best = min(levels, key=lambda it: float(np.linalg.norm(rgb - it[2])))
+        if float(np.linalg.norm(rgb - best[2])) <= 60.0:
+            matched.append((best[0], best[1]))
+    if not matched:
+        return {"nivel": 0.0, "rotulo": "Sem destaque"}
+    top = max(matched, key=lambda t: t[0])
+    return {"nivel": top[0], "rotulo": top[1]}
+
+
+def _parse_cptec_multimodel_date(im_rgb, fallback_iso):
+    try:
+        hdr = _ocr_stitched([im_rgb.crop((0, 0, min(im_rgb.width, 820), 76))])
+        m_prev = re.search(r"previs\w*\s+para\s+(\d{2})[/.-](\d{2})[/.-](20\d{2})", hdr, re.I)
+        if m_prev:
+            return f"{m_prev.group(3)}-{m_prev.group(2)}-{m_prev.group(1)}"
+        dates = re.findall(r"(\d{2})[/.-](\d{2})[/.-](20\d{2})", hdr)
+        if len(dates) >= 2:
+            d_last = dates[-1]
+            return f"{d_last[2]}-{d_last[1]}-{d_last[0]}"
+    except Exception:
+        pass
+    return fallback_iso
+
+
 def extract_cptec_wrf_and_prob(img_dir):
     """Digitaliza barras horárias do Meteograma WRF (3866.png) e amostras P>=5mm dos mapas probabilísticos."""
     wrf_res = {"disponivel": False, "daily_mm": {}, "hourly_brt": {}}
@@ -1222,50 +1655,125 @@ def extract_cptec_wrf_and_prob(img_dir):
         except Exception as e:
             print(f"[CPTEC WRF Parser] Aviso: {e}")
 
-    # Previsão Probabilística P >= 5 mm (024h = D+1, 048h = D+2, 072h = D+3; validado pela data impressa no mapa)
+    # 1. Previsão Probabilística P >= 5 mm (024h, 048h, 072h)
     prob_p05_by_day = {}
+    tmax_ext_by_day = {}
+    tmin_ext_by_day = {}
+    urmin_ext_by_day = {}
     today_brt = datetime.now(BRT).date()
+    cptec_dir = Path(img_dir) / "cptec"
+    cptec_dir.mkdir(parents=True, exist_ok=True)
+
     for d_off, fcode in [(0, "024"), (1, "048"), (2, "072")]:
+        fb_iso = (today_brt + timedelta(days=d_off)).strftime("%Y-%m-%d")
+        fb_p5_iso = (today_brt + timedelta(days=d_off + 1)).strftime("%Y-%m-%d")
+        # Prob P>=5mm
         try:
             u = f"https://s1.cptec.inpe.br/grafico/Modelos/Multimodel/prob_diaria/figuras/prec/pro_bra_p05_{fcode}.png"
-            out_m = Path(img_dir) / "cptec" / f"mapa_prob_p05_{fcode}.png"
+            out_m = cptec_dir / f"mapa_prob_p05_{fcode}.png"
             out_m.write_bytes(_fetch_bytes(u, headers=CPTEC_HEADERS, timeout=14))
             im_p5 = Image.open(out_m).convert("RGB")
-            d_iso = (today_brt + timedelta(days=d_off + 1)).strftime("%Y-%m-%d")
-            try:
-                hdr_p5 = _ocr_stitched([im_p5.crop((0, 0, min(im_p5.width, 760), 72))])
-                m_prev = re.search(r"previs\w*\s+para\s+(\d{2})[/.-](\d{2})[/.-](20\d{2})", hdr_p5, re.I)
-                if m_prev:
-                    d_iso = f"{m_prev.group(3)}-{m_prev.group(2)}-{m_prev.group(1)}"
-                else:
-                    dates_p5 = re.findall(r"(\d{2})[/.-](\d{2})[/.-](20\d{2})", hdr_p5)
-                    if len(dates_p5) >= 2:
-                        d_last = dates_p5[-1]
-                        d_iso = f"{d_last[2]}-{d_last[1]}-{d_last[0]}"
-            except Exception:
-                pass
-            p5 = np.array(im_p5)
-            # Colorbar x span: 56..989 at row 1515 -> 10% a 90%
-            bar_cols = p5[1515, 56:990].astype(float)
-            samples = []
-            for px, py in CPTEC_P05_POINTS:
-                rgb = p5[py, px]
-                if rgb.max() < 45:
-                    continue  # Ignora contorno preto de divisa/costa
-                if rgb.min() >= 246:
-                    samples.append(5)  # Região branca (< 10%)
-                else:
-                    dists = np.linalg.norm(bar_cols - rgb.astype(float), axis=1)
-                    idx_min = int(np.argmin(dists))
-                    if dists[idx_min] < 45:
-                        pct = int(round(10.0 + (idx_min / max(1, len(bar_cols) - 1)) * 80.0))
-                        samples.append(pct)
-            if samples:
-                prob_p05_by_day[d_iso] = int(round(sum(samples) / len(samples)))
+            d_iso = _parse_cptec_multimodel_date(im_p5, fb_p5_iso)
+            pct = _decode_cptec_multimodel_map(im_p5, CPTEC_P05_POINTS, 10.0, 90.0, bar_x0=56, bar_x1=989, white_below_val=5.0)
+            if pct is not None:
+                prob_p05_by_day[d_iso] = int(round(pct))
         except Exception as e:
             print(f"[CPTEC Prob P05 {fcode}] Aviso: {e}")
 
-    return {"wrf": wrf_res, "prob_p05_by_day": prob_p05_by_day}
+        # Temp Máxima Multimodel
+        try:
+            u_tx = f"https://s1.cptec.inpe.br/grafico/Modelos/Multimodel/prob_diaria/figuras/temperatura/tmax_bra_{fcode}.png"
+            out_tx = cptec_dir / f"mapa_tmax_{fcode}.png"
+            out_tx.write_bytes(_fetch_bytes(u_tx, headers=CPTEC_HEADERS, timeout=14))
+            im_tx = Image.open(out_tx).convert("RGB")
+            d_tx = _parse_cptec_multimodel_date(im_tx, fb_iso)
+            v_tx = _decode_cptec_multimodel_map(im_tx, CPTEC_P05_POINTS, -5.0, 40.0, bar_x0=45, bar_x1=989, skip_white=True)
+            if v_tx is not None:
+                tmax_ext_by_day[d_tx] = round(v_tx, 1)
+        except Exception as e:
+            print(f"[CPTEC Tmax {fcode}] Aviso: {e}")
+
+        # Temp Mínima Multimodel
+        try:
+            u_tn = f"https://s1.cptec.inpe.br/grafico/Modelos/Multimodel/prob_diaria/figuras/temperatura/tmin_bra_{fcode}.png"
+            out_tn = cptec_dir / f"mapa_tmin_{fcode}.png"
+            out_tn.write_bytes(_fetch_bytes(u_tn, headers=CPTEC_HEADERS, timeout=14))
+            im_tn = Image.open(out_tn).convert("RGB")
+            d_tn = _parse_cptec_multimodel_date(im_tn, fb_iso)
+            v_tn = _decode_cptec_multimodel_map(im_tn, CPTEC_P05_POINTS, -15.0, 35.0, bar_x0=45, bar_x1=989, skip_white=True)
+            if v_tn is not None:
+                tmin_ext_by_day[d_tn] = round(v_tn, 1)
+        except Exception as e:
+            print(f"[CPTEC Tmin {fcode}] Aviso: {e}")
+
+        # Umidade Relativa Mínima Multimodel
+        try:
+            u_ur = f"https://s1.cptec.inpe.br/grafico/Modelos/Multimodel/prob_diaria/figuras/ur/ur_min_bra_{fcode}.png"
+            out_ur = cptec_dir / f"mapa_ur_min_{fcode}.png"
+            out_ur.write_bytes(_fetch_bytes(u_ur, headers=CPTEC_HEADERS, timeout=14))
+            im_ur = Image.open(out_ur).convert("RGB")
+            d_ur = _parse_cptec_multimodel_date(im_ur, fb_iso)
+            v_ur = _decode_cptec_multimodel_map(im_ur, CPTEC_P05_POINTS, 10.0, 90.0, bar_x0=45, bar_x1=989, skip_white=True)
+            if v_ur is not None:
+                urmin_ext_by_day[d_ur] = int(round(v_ur))
+        except Exception as e:
+            print(f"[CPTEC UR Min {fcode}] Aviso: {e}")
+
+    # 2. Previsão Probabilística Nowcasting CPTEC (Chuva Intensa & Tempo Severo — 24h e 48h)
+    nowcasting_prob = {"chuva_intensa": {}, "tempo_severo": {}, "disponivel": False}
+    for tipo_key, slug in [("chuva_intensa", "chuvaintensa"), ("tempo_severo", "temposevero")]:
+        for hz in ("24h", "48h"):
+            try:
+                u_nc = f"https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_{hz}_{slug}.png"
+                out_nc = cptec_dir / f"mapa_prev_prob_{hz}_{slug}.png"
+                out_nc.write_bytes(_fetch_bytes(u_nc, headers=CPTEC_HEADERS, timeout=14))
+                im_nc = Image.open(out_nc).convert("RGB")
+                dec = _decode_cptec_nowcasting_prob(im_nc, CPTEC_NOWCAST_POINTS)
+                hdr_nc = _ocr_stitched([im_nc.crop((0, 0, min(im_nc.width, 650), 68))])
+                nowcasting_prob[tipo_key][hz] = {
+                    **dec,
+                    "imagem_local": f"img/cptec/mapa_prev_prob_{hz}_{slug}.png",
+                    "url": u_nc,
+                    "cabecalho_ocr": hdr_nc,
+                }
+                nowcasting_prob["disponivel"] = True
+            except Exception as e:
+                print(f"[CPTEC Nowcasting {slug} {hz}] Aviso: {e}")
+
+    # 3. Mapas Multimodel Extremos & Acumulado >=50mm (7 dias, UR <=15% 5d, Frio Excessivo 24h, Onda de Calor)
+    cptec_extremos = {
+        "tmax_diario_c": tmax_ext_by_day,
+        "tmin_diario_c": tmin_ext_by_day,
+        "ur_min_diario_pct": urmin_ext_by_day,
+        "prob_acum_50mm_7d_pct": None,
+        "prob_ur_menor_15_5d_pct": None,
+        "prob_frio_excessivo_24h_pct": None,
+        "prob_onda_calor_pct": None,
+        "mapas_locais": {},
+    }
+    ext_specs = [
+        ("prob_acum_50mm_7d_pct",      "https://s3.cptec.inpe.br/grafico/Modelos/Multimodel/prob_diaria/figuras/prec/pro_acum_bra_p50.png",      "mapa_prob_acum_p50.png",         10.0, 90.0,  56,  5.0),
+        ("prob_ur_menor_15_5d_pct",    "https://s1.cptec.inpe.br/grafico/Modelos/Multimodel/prob_diaria/figuras/ur/pro_urp_bra_p15_5d.png",        "mapa_prob_ur15_5d.png",          50.0, 100.0, 202, 0.0),
+        ("prob_frio_excessivo_24h_pct","https://s1.cptec.inpe.br/grafico/Modelos/Multimodel/prob_diaria/figuras/onda_frio/prob_frio_excessivo_bra_024.png", "mapa_prob_frio_excessivo_24h.png", 50.0, 100.0, 131, 0.0),
+        ("prob_onda_calor_pct",        "https://s1.cptec.inpe.br/grafico/Modelos/Multimodel/prob_diaria/onda_calor/prob_onda_calor_bra.png",        "mapa_prob_onda_calor.png",       30.0, 100.0, 163, 0.0),
+    ]
+    for e_key, e_url, e_fname, vmin, vmax, bx0, w_val in ext_specs:
+        try:
+            out_e = cptec_dir / e_fname
+            out_e.write_bytes(_fetch_bytes(e_url, headers=CPTEC_HEADERS, timeout=14))
+            im_e = Image.open(out_e).convert("RGB")
+            val_e = _decode_cptec_multimodel_map(im_e, CPTEC_P05_POINTS, vmin, vmax, bar_x0=bx0, bar_x1=989, white_below_val=w_val)
+            cptec_extremos[e_key] = int(round(val_e)) if val_e is not None else 0
+            cptec_extremos["mapas_locais"][e_key] = f"img/cptec/{e_fname}"
+        except Exception as e:
+            print(f"[CPTEC Extremo {e_key}] Aviso: {e}")
+
+    return {
+        "wrf": wrf_res,
+        "prob_p05_by_day": prob_p05_by_day,
+        "probabilistico_nowcast": nowcasting_prob,
+        "extremos_multimodel": cptec_extremos,
+    }
 
 
 # ==============================================================================
@@ -1313,7 +1821,7 @@ def extract_global_nwp_models(data_dir=None):
     url = (
         "https://api.open-meteo.com/v1/forecast?"
         "latitude=-22.5269&longitude=-41.9450"
-        "&hourly=precipitation,precipitation_probability,wind_speed_10m,wind_gusts_10m,wind_direction_10m"
+        "&hourly=precipitation,precipitation_probability,temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,wind_direction_10m"
         "&daily=precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max"
         "&forecast_days=8&timezone=America%2FSao_Paulo"
         "&models=ecmwf_ifs,gfs_seamless,icon_global"
@@ -1351,10 +1859,14 @@ def extract_global_nwp_models(data_dir=None):
                     d_gust_max[d_iso] = round(float(dg_arr[idx]), 1)
 
             h_brt = {}
+            h_temp_brt = {}
+            h_app_brt = {}
             h_wind_brt = {}
             h_gust_brt = {}
             h_dir_brt = {}
             hp_arr = hourly.get(f"precipitation_{m_key}", [])
+            ht_arr = hourly.get(f"temperature_2m_{m_key}", [])
+            ha_arr = hourly.get(f"apparent_temperature_{m_key}", [])
             hw_arr = hourly.get(f"wind_speed_10m_{m_key}", [])
             hg_arr = hourly.get(f"wind_gusts_10m_{m_key}", [])
             hd_arr = hourly.get(f"wind_direction_10m_{m_key}", [])
@@ -1364,6 +1876,10 @@ def extract_global_nwp_models(data_dir=None):
                 tk = t_str[:13]
                 if idx < len(hp_arr) and hp_arr[idx] is not None:
                     h_brt[tk] = round(float(hp_arr[idx]), 3)
+                if idx < len(ht_arr) and ht_arr[idx] is not None:
+                    h_temp_brt[tk] = round(float(ht_arr[idx]), 1)
+                if idx < len(ha_arr) and ha_arr[idx] is not None:
+                    h_app_brt[tk] = round(float(ha_arr[idx]), 1)
                 if idx < len(hw_arr) and hw_arr[idx] is not None:
                     h_wind_brt[tk] = round(float(hw_arr[idx]), 1)
                 if idx < len(hg_arr) and hg_arr[idx] is not None:
@@ -1378,6 +1894,8 @@ def extract_global_nwp_models(data_dir=None):
                 "daily_wind_max_kmh": d_wind_max,
                 "daily_gust_max_kmh": d_gust_max,
                 "hourly_brt": h_brt,
+                "hourly_temp_brt": h_temp_brt,
+                "hourly_apparent_brt": h_app_brt,
                 "hourly_wind_brt": h_wind_brt,
                 "hourly_gust_brt": h_gust_brt,
                 "hourly_dir_brt": h_dir_brt,
@@ -1567,6 +2085,8 @@ def extract_all_official_rain_sources(img_dir, data_dir):
         "inmet_vime": inmet_vime,
         "cptec_wrf": cptec_extra["wrf"],
         "cptec_prob_p05": cptec_extra["prob_p05_by_day"],
+        "cptec_probabilistico_nowcast": cptec_extra.get("probabilistico_nowcast", {}),
+        "cptec_extremos_multimodel": cptec_extra.get("extremos_multimodel", {}),
         "inea_radartool": inea_radartool,
         "global_nwp": global_nwp,
         "atividade_raios": goes_glm_raios,

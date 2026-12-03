@@ -127,22 +127,24 @@ def deg_to_compass_circular(degs_or_pairs):
     return deg_to_compass(ang)
 
 def build_ensemble_wind_hourly(om_hourly, global_nwp_models, mm_slots):
-    """Consolida série horária de vento, rajadas e direção circular integrando ECMWF, ICON, GFS e CPTEC Multimodel.""" 
+    """Consolida série horária de vento, rajadas (preservando picos convectivos/frontais), direção e temperatura (ECMWF + ICON + GFS + CPTEC Multimodel)."""
     import math
     times = list(om_hourly.get('time', []) or [])
     om_w = list(om_hourly.get('wind_speed_10m', []) or [])
     om_g = list(om_hourly.get('wind_gusts_10m', []) or [])
     om_d = list(om_hourly.get('wind_direction_10m', []) or [])
+    om_t = list(om_hourly.get('temperature_2m', []) or [])
+    om_a = list(om_hourly.get('apparent_temperature', []) or [])
     ec_mod = (global_nwp_models or {}).get('ecmwf_ifs', {})
     ic_mod = (global_nwp_models or {}).get('icon_global', {})
     gf_mod = (global_nwp_models or {}).get('gfs_seamless', {})
-    w_out, g_out, d_out = [], [], []
+    w_out, g_out, d_out, t_out, a_out = [], [], [], [], []
     perfil_vento = {}
     for i, t_str in enumerate(times):
         hk = t_str[:13]
         d_iso = t_str[:10]
         hr = int(t_str[11:13]) if len(t_str) >= 13 else 0
-        w_parts, g_parts, d_parts = [], [], []
+        w_parts, g_parts, d_parts, t_parts, a_parts = [], [], [], [], []
         ec_w = ec_mod.get('hourly_wind_brt', {}).get(hk)
         ic_w = ic_mod.get('hourly_wind_brt', {}).get(hk)
         gf_w = gf_mod.get('hourly_wind_brt', {}).get(hk)
@@ -162,8 +164,13 @@ def build_ensemble_wind_hourly(om_hourly, global_nwp_models, mm_slots):
         elif i < len(om_g) and om_g[i] is not None: g_parts.append((float(om_g[i]), 0.45))
         if ic_g is not None: g_parts.append((float(ic_g), 0.35))
         if gf_g is not None: g_parts.append((float(gf_g), 0.20))
-        g_raw = sum(v * wt for v, wt in g_parts) / sum(wt for _, wt in g_parts) if g_parts else (w_val * 1.45)
-        g_val = max(g_raw, w_val * 1.2)
+        if g_parts:
+            g_raw = sum(v * wt for v, wt in g_parts) / sum(wt for _, wt in g_parts)
+            g_peak = max(v for v, _ in g_parts)
+            g_syn = max(g_raw, 0.45 * g_raw + 0.55 * g_peak) if g_peak >= 36.0 else g_raw
+        else:
+            g_syn = w_val * 1.45
+        g_val = max(g_syn, w_val * 1.2)
 
         ec_d = ec_mod.get('hourly_dir_brt', {}).get(hk)
         ic_d = ic_mod.get('hourly_dir_brt', {}).get(hk)
@@ -178,9 +185,32 @@ def build_ensemble_wind_hourly(om_hourly, global_nwp_models, mm_slots):
             d_val = round(math.degrees(math.atan2(sx, cx)) % 360.0, 1)
         else:
             d_val = 45.0
+
+        # Curva térmica horária (preserva inversões de frente fria de ECMWF/ICON/GFS/Multimodel)
+        if i < len(om_t) and om_t[i] is not None: t_parts.append((float(om_t[i]), 0.25))
+        ec_t = ec_mod.get('hourly_temp_brt', {}).get(hk)
+        ic_t = ic_mod.get('hourly_temp_brt', {}).get(hk)
+        gf_t = gf_mod.get('hourly_temp_brt', {}).get(hk)
+        if ec_t is not None: t_parts.append((float(ec_t), 0.35))
+        if ic_t is not None: t_parts.append((float(ic_t), 0.20))
+        if gf_t is not None: t_parts.append((float(gf_t), 0.15))
+        if mm_row and mm_row.get('temp') is not None: t_parts.append((float(mm_row['temp']), 0.25))
+        t_val = sum(v * wt for v, wt in t_parts) / sum(wt for _, wt in t_parts) if t_parts else 24.0
+
+        if i < len(om_a) and om_a[i] is not None: a_parts.append((float(om_a[i]), 0.30))
+        ec_a = ec_mod.get('hourly_apparent_brt', {}).get(hk)
+        ic_a = ic_mod.get('hourly_apparent_brt', {}).get(hk)
+        gf_a = gf_mod.get('hourly_apparent_brt', {}).get(hk)
+        if ec_a is not None: a_parts.append((float(ec_a), 0.35))
+        if ic_a is not None: a_parts.append((float(ic_a), 0.20))
+        if gf_a is not None: a_parts.append((float(gf_a), 0.15))
+        a_val = sum(v * wt for v, wt in a_parts) / sum(wt for _, wt in a_parts) if a_parts else t_val
+
         w_out.append(round(w_val, 1))
         g_out.append(round(g_val, 1))
         d_out.append(d_val)
+        t_out.append(round(t_val, 1))
+        a_out.append(round(a_val, 1))
         perfil_vento[hk] = {
             'vel_kmh': round(w_val, 1),
             'rajada_kmh': round(g_val, 1),
@@ -191,6 +221,10 @@ def build_ensemble_wind_hourly(om_hourly, global_nwp_models, mm_slots):
     ens_hourly['wind_speed_10m'] = w_out
     ens_hourly['wind_gusts_10m'] = g_out
     ens_hourly['wind_direction_10m'] = d_out
+    if t_out:
+        ens_hourly['temperature_2m'] = t_out
+    if a_out:
+        ens_hourly['apparent_temperature'] = a_out
     return ens_hourly, perfil_vento
 
 def fetch_json(url, timeout=12, retries=3):
@@ -1728,21 +1762,26 @@ def run_auto_bulletin_pipeline():
                 try: uv_cptec = float(c_item.get('indice_uv'))
                 except: pass
 
-        # Variáveis completas do dia extraídas dos mapas VIME/INMET (COSMO 2.8km & 7km)
+        # Variáveis completas do dia extraídas dos mapas VIME/INMET (COSMO 2.8km & 7km) e Extremos CPTEC
         vime_day = ((official_extractions.get('inmet_vime') or {}).get('daily_vime_vars') or {}).get(day_date_iso) or {}
+        cptec_ext_block = official_extractions.get('cptec_extremos_multimodel') or {}
+        cptec_tx_ext = (cptec_ext_block.get('tmax_diario_c') or {}).get(day_date_iso)
+        cptec_tn_ext = (cptec_ext_block.get('tmin_diario_c') or {}).get(day_date_iso)
+        cptec_ur_ext = (cptec_ext_block.get('ur_min_diario_pct') or {}).get(day_date_iso)
         vt_min = vime_day.get('temp_min_c')
         vt_max = vime_day.get('temp_max_c')
         v_umin = vime_day.get('ur_min_pct')
         v_umax = vime_day.get('ur_max_pct')
         v_rj_kmh = vime_day.get('rajada_max_kmh')
+        v_w10_kmh = vime_day.get('vento10m_max_kmh')
 
-        # 3. Consenso Térmico Oficial (INMET + CPTEC/INPE + VIME COSMO 2.8km/7km)
+        # 3. Consenso Térmico Oficial (INMET + CPTEC Municipal/Extremos + VIME COSMO 2.8km/7km)
         t_mins = []
         if t_min_inmet is not None: t_mins.append(float(t_min_inmet))
         if t_min_cptec is not None: t_mins.append(float(t_min_cptec))
+        if cptec_tn_ext is not None: t_mins.append(float(cptec_tn_ext))
         if not t_mins:
             t_mins.append(float(om['daily']['temperature_2m_min'][day_idx]))
-        # Célula costeira VIME tende a ser ligeiramente mais quente à noite; integra se alinhada ou em dias estendidos
         if vt_min is not None:
             if len(t_mins) == 1 and t_min_inmet is None and t_min_cptec is None:
                 day_t_min = round(0.70 * t_mins[0] + 0.30 * float(vt_min))
@@ -1756,9 +1795,10 @@ def run_auto_bulletin_pipeline():
         t_maxs = []
         if t_max_inmet is not None: t_maxs.append(float(t_max_inmet))
         if t_max_cptec is not None: t_maxs.append(float(t_max_cptec))
+        if cptec_tx_ext is not None: t_maxs.append(float(cptec_tx_ext))
         if not t_maxs: t_maxs.append(float(om['daily']['temperature_2m_max'][day_idx]))
         
-        # Média consensual das máximas entre INMET, CPTEC e VIME COSMO
+        # Média consensual das máximas entre INMET, CPTEC (Municipal + Mapas Extremos) e VIME COSMO
         if len(t_maxs) >= 2:
             base_max = sum(t_maxs) / len(t_maxs)
             day_t_max = round(0.78 * base_max + 0.22 * float(vt_max)) if vt_max is not None else round(base_max)
@@ -1783,6 +1823,7 @@ def run_auto_bulletin_pipeline():
             day_alerts=day_alerts,
             inea_prev_dia=inea_prev_dia,
             obs_today_info=obs_today_info,
+            marinha_cartas_resumo=(m_data or {}).get('cartas_sinoticas_resumo') if isinstance(m_data, dict) else None,
         )
         day_rain_sources[day_date_iso] = consensus_day['fontes_dia']
         day_chuva_model = consensus_day['consensus_day_mm']
@@ -1790,12 +1831,20 @@ def run_auto_bulletin_pipeline():
         day_turn_probs = consensus_day['turn_probs']
         day_probabilistico = consensus_day['probabilistico']
         perfil_horario_oficial_chuva.update(consensus_day.get('hourly_official_day') or {})
-        day_rajada_model = om['daily']['wind_gusts_10m_max'][day_idx]
+        day_gust_ens = [g for g in ens_hourly['wind_gusts_10m'][day_idx * 24:(day_idx + 1) * 24] if g is not None]
+        day_rajada_model = round(max(day_gust_ens)) if day_gust_ens else om['daily']['wind_gusts_10m_max'][day_idx]
+        if v_rj_kmh is not None and float(v_rj_kmh) >= 50.4:
+            day_rajada_model = max(day_rajada_model, round(float(v_rj_kmh)))
         raw_wmo = om['daily']['weather_code'][day_idx]
         if day_chuva_model < 0.3 and raw_wmo >= 50:
             raw_wmo = 2
         elif day_chuva_model >= 5.0 and raw_wmo < 50:
             raw_wmo = 80
+
+        day_temps_curve_24h = [float(t) for t in ens_hourly['temperature_2m'][day_idx * 24:(day_idx + 1) * 24] if t is not None]
+        day_curve_min = min(day_temps_curve_24h) if day_temps_curve_24h else float(day_t_min)
+        day_curve_max = max(day_temps_curve_24h) if day_temps_curve_24h else float(day_t_max)
+        day_curve_span = max(0.8, day_curve_max - day_curve_min)
 
         dias_3.append({
             'date_iso': day_date_iso,
@@ -1878,14 +1927,16 @@ def run_auto_bulletin_pipeline():
             else:
                 vento_dir_sigla = dir_ensemble
 
-            # Velocidade e rajadas de vento por consenso multi-modelo (ECMWF + ICON + GFS + CPTEC Multimodel)
+            # Velocidade e rajadas de vento por consenso multi-modelo (ECMWF + ICON + GFS + CPTEC Multimodel + VIME 10m)
             vento_vel_min = round(min(winds)) if winds else 5
             vento_vel_max = round(max(winds)) if winds else 12
             vento_vel_media = round(sum(winds) / len(winds)) if winds else 8
+            if v_w10_kmh is not None and float(v_w10_kmh) >= 12.0 and turno_nome in ('Tarde', 'Noite'):
+                vento_vel_max = max(vento_vel_max, round(0.55 * vento_vel_max + 0.45 * float(v_w10_kmh)))
             rajada_max = round(max(gusts)) if gusts else 20
             if v_rj_kmh is not None and float(v_rj_kmh) >= 50.4:
                 turn_chk = day_turn_rain.get(turno_nome, 0.0)
-                if turno_nome in ('Tarde', 'Noite') and (turn_chk >= 0.5 or (vime_day.get('cape_max_jkg') or 0) >= 750):
+                if turno_nome in ('Tarde', 'Noite') or turn_chk >= 1.5 or (vime_day.get('cape_max_jkg') or 0) >= 750:
                     rajada_max = max(rajada_max, round(float(v_rj_kmh)))
 
             # Código do tempo predominante coerente com os modelos brasileiros
@@ -1899,21 +1950,30 @@ def run_auto_bulletin_pipeline():
                 wmo_code = 51
             tempo_desc_wmo, icon_name, resumo_txt = WMO_MAP.get(wmo_code, ("Instável", "cloud", "Tempo instável"))
 
-            # Curva de temperatura por turno calibrada entre INMET e CPTEC
-            if turno_nome == 'Tarde':
-                t_max = day_t_max
-                t_min = max(day_t_min, day_t_max - 3)
-            elif turno_nome == 'Madrugada':
-                t_min = day_t_min
-                t_max = min(day_t_max, day_t_min + 3)
-            elif turno_nome == 'Manhã':
-                t_min = day_t_min + 1
-                t_max = min(day_t_max, day_t_max - 2)
-            else: # Noite
-                t_min = day_t_min + 2
-                t_max = max(day_t_min + 3, day_t_max - 3)
+            # Curva real horária de temperatura por turno (preserva inversões de frente fria escalada ao consenso diário)
+            t_slice_ens = [float(t) for t in ens_hourly['temperature_2m'][idx_s:idx_e] if t is not None]
+            if t_slice_ens:
+                norm_lo = (min(t_slice_ens) - day_curve_min) / day_curve_span
+                norm_hi = (max(t_slice_ens) - day_curve_min) / day_curve_span
+                t_min = round(day_t_min + norm_lo * (day_t_max - day_t_min))
+                t_max = round(day_t_min + norm_hi * (day_t_max - day_t_min))
+                t_min = max(day_t_min, min(day_t_max, t_min))
+                t_max = max(min(day_t_max, max(t_max, t_min + 1)), t_min)
+            else:
+                if turno_nome == 'Tarde':
+                    t_max = day_t_max
+                    t_min = max(day_t_min, day_t_max - 3)
+                elif turno_nome == 'Madrugada':
+                    t_min = day_t_min
+                    t_max = min(day_t_max, day_t_min + 3)
+                elif turno_nome == 'Manhã':
+                    t_min = day_t_min + 1
+                    t_max = min(day_t_max, day_t_max - 2)
+                else:
+                    t_min = day_t_min + 2
+                    t_max = max(day_t_min + 3, day_t_max - 3)
 
-            # Umidade consensual oficial
+            # Umidade consensual oficial (INMET + CPTEC Municipal/Extremos + VIME COSMO)
             if inmet_sub.get('umidade_min') and inmet_sub.get('umidade_max'):
                 try:
                     u_min = int(inmet_sub.get('umidade_min'))
@@ -1930,18 +1990,20 @@ def run_auto_bulletin_pipeline():
 
             if umid_cptec is not None and turno_nome == 'Tarde':
                 u_min = min(u_min, round(umid_cptec))
+            if cptec_ur_ext is not None and turno_nome == 'Tarde':
+                u_min = round(0.75 * u_min + 0.25 * float(cptec_ur_ext))
             if v_umin is not None and turno_nome == 'Tarde':
                 u_min = round(0.75 * u_min + 0.25 * float(v_umin))
             if v_umax is not None and turno_nome in ('Madrugada', 'Manhã', 'Noite'):
                 u_max = min(99, max(u_min + 2, round(0.75 * u_max + 0.25 * float(v_umax))))
 
-            # Pressão atmosférica (PNM calibrada para faixa sinótica costeira de Rio das Ostras)
+            # Pressão atmosférica (PNM calibrada com VIME tend_press & sistema bárico SE)
             if multi_press:
                 raw_p_media = (sum(press) / len(press) + sum(multi_press) / len(multi_press)) / 2.0
             else:
                 raw_p_media = sum(press) / len(press)
             tide_adj = 0.6 if turno_nome in ['Manhã', 'Noite'] else -0.5
-            p_media = int(round(max(1012.0, min(1022.0, 1016.5 + (raw_p_media - 1016.5) * 0.45 + tide_adj))))
+            p_media = int(round(max(1008.0, min(1024.0, 1016.5 + (raw_p_media - 1016.5) * 0.55 + tide_adj))))
 
             # Precipitação e Probabilidade distribuídas pelo consenso multifonte unificado
             chuva_sum = day_turn_rain.get(turno_nome, 0.0)
@@ -2502,15 +2564,38 @@ def run_auto_bulletin_pipeline():
         inmet_tende = inmet_d['tende'].lower()
         chuva_tot = d['chuva_tot']
         vime_d = (d.get('fontes_chuva') or {}).get('vime_dia') or {}
+        fontes_c = d.get('fontes_chuva') or {}
+        vime_k = vime_d.get('k_index_max') or 0
+        vime_vort = vime_d.get('vort500_min')
+        vime_press_sys = str(vime_d.get('pressao_sistema_se') or '')
+        cptec_ci_lvl = float(fontes_c.get('cptec_chuva_intensa_nivel') or 0.0)
+        cptec_ts_lvl = float(fontes_c.get('cptec_tempo_severo_nivel') or 0.0)
         vime_conv_thunder = (
-            (vime_d.get('cape_max_jkg') or 0) >= 1200
-            and vime_d.get('showalter_min') is not None and float(vime_d['showalter_min']) <= -2.0
+            (
+                (vime_d.get('cape_max_jkg') or 0) >= 1200
+                or ((vime_d.get('cape_max_jkg') or 0) >= 600 and float(vime_k) >= 35)
+            )
+            and (
+                (vime_d.get('showalter_min') is not None and float(vime_d['showalter_min']) <= -2.0)
+                or float(vime_k) >= 35
+            )
             and (vime_d.get('pwat_max_mm') or 0) >= 45
             and chuva_tot >= 2.0
         )
-        has_thunder = (len(alerts_d) > 0 or d.get('wmo') in (95, 96, 99) or 'trovoad' in inmet_d['resumo_str'] or 'raios' in inea_cond or vime_conv_thunder)
+        has_thunder = (
+            len(alerts_d) > 0
+            or d.get('wmo') in (95, 96, 99)
+            or 'trovoad' in inmet_d['resumo_str']
+            or 'raios' in inea_cond
+            or vime_conv_thunder
+            or cptec_ts_lvl >= 1.0
+            or cptec_ci_lvl >= 2.0
+        )
 
         mar_parts = [str(m_data.get('texto', '')), str(m_data.get('tipo', '')), str(m_data.get('forca', ''))] if m_data else []
+        mar_cartas_res = (m_data.get('cartas_sinoticas_resumo') or {}) if isinstance(m_data, dict) else {}
+        if mar_cartas_res.get('evolucao_sinotica'):
+            mar_parts.append(str(mar_cartas_res['evolucao_sinotica']))
         if m_data:
             for av in m_data.get('avisos_ativos', []):
                 mar_parts.extend([str(av.get('texto', '')), str(av.get('forca', ''))])
@@ -2519,15 +2604,17 @@ def run_auto_bulletin_pipeline():
             ('ciclôn' in mar_text or 'ciclon' in mar_text) and (marinha_d or tem_aviso_marinha)
             or any('ciclone' in n.get('titulo', '').lower() for n in inmet_noticias_data.get('noticias', []))
         )
+        mar_carta_frontal_hoje = (dia_idx == 0 and bool(mar_cartas_res.get('frente_fria_ativa_rj_delta')))
+        vime_cavado_ativo = (vime_vort is not None and float(vime_vort) <= -6.5) or ('baixa pressão' in vime_press_sys.lower())
 
-        # Classificação sinótica hierárquica baseada nos campos dinâmicos e boletins oficiais
+        # Classificação sinótica hierárquica baseada nos campos dinâmicos, Cartas Sinóticas da Marinha e boletins oficiais
         if ('pós-frontal' in inea_cond or 'pos-frontal' in inea_cond) or (
             ('declínio' in inmet_tende or delta_tmax <= -3) and sw_count >= 2 and (chuva_tot >= 3.0 or marinha_d)
         ):
             codigo = 'pos_frontal'
             rotulo = 'Sistema Pós-Frontal / Transporte de Umidade Oceânica'
-        elif 'frente fria' in inea_cond or (
-            giro_frontal and (chuva_tot >= 3.0 or len(alerts_d) > 0 or next_delta_tmax <= -3)
+        elif 'frente fria' in inea_cond or mar_carta_frontal_hoje or (
+            giro_frontal and (chuva_tot >= 3.0 or len(alerts_d) > 0 or next_delta_tmax <= -3 or vime_cavado_ativo)
         ):
             codigo = 'frente_fria'
             rotulo = 'Aproximação / Passagem de Frente Fria'
@@ -2537,7 +2624,7 @@ def run_auto_bulletin_pipeline():
         elif (next_codigo == 'frente_fria' or next_delta_tmax <= -3) and (inmet_has_n or d['t_max'] >= 31) and chuva_tot < 4.0 and len(alerts_d) == 0:
             codigo = 'pre_frontal_asas'
             rotulo = 'Escoamento Pré-Frontal Quente (Borda da ASAS)'
-        elif len(alerts_d) > 0 or chuva_tot >= 5.0 or (has_thunder and chuva_tot >= 2.0):
+        elif len(alerts_d) > 0 or chuva_tot >= 5.0 or (has_thunder and chuva_tot >= 2.0) or (vime_cavado_ativo and chuva_tot >= 2.0):
             codigo = 'conveccao_cavado'
             rotulo = 'Cavado em Médios Níveis / Convecção Úmida'
         elif sw_count <= 1 and ne_e_count >= 3 and chuva_tot < 4.0 and ('elevação' in inmet_tende or delta_tmax >= 1 or d['t_max'] >= 29):
@@ -2802,9 +2889,25 @@ def run_auto_bulletin_pipeline():
     sys1 = sistemas_8dias.get(1, {})
     sys2 = sistemas_8dias.get(2, {})
     sys3 = sistemas_8dias.get(3, sys2)
+    mar_cartas_syn = (m_data.get('cartas_sinoticas_resumo') or {}) if isinstance(m_data, dict) else {}
+    mar_evol_txt = str(mar_cartas_syn.get('evolucao_sinotica') or '').strip()
+    mar_carta_clause = f" {mar_evol_txt}" if mar_evol_txt else ""
+    nc_prob_syn = official_extractions.get('cptec_probabilistico_nowcast') or {}
+    nc_ci_24 = ((nc_prob_syn.get('chuva_intensa') or {}).get('24h') or {}).get('rotulo')
+    nc_ts_24 = ((nc_prob_syn.get('tempo_severo') or {}).get('24h') or {}).get('rotulo')
+    v0_diag = ((d0.get('fontes_chuva') or {}).get('vime_dia') or {})
+    k_txt0 = f", Índice K {v0_diag.get('k_index_max')}" if v0_diag.get('k_index_max') is not None else ""
+    cptec_nc_clause = ""
+    if nc_ci_24 and nc_ci_24 != "Sem destaque":
+        cptec_nc_clause += f" Os mapas probabilísticos do CPTEC/INPE apontam {nc_ci_24} para Chuva Intensa"
+        if nc_ts_24 and nc_ts_24 != "Sem destaque":
+            cptec_nc_clause += f" e {nc_ts_24} para Tempo Severo nas próximas 24h"
+        cptec_nc_clause += "."
+
     tem_frente_fria = (
         'frente fria' in inea_cond_all
         or 'pós-frontal' in inea_cond_all
+        or bool(mar_cartas_syn.get('frente_fria_ativa_rj_delta'))
         or sys0.get('codigo') in ('frente_fria', 'pos_frontal')
         or sys1.get('codigo') in ('frente_fria', 'pos_frontal')
         or any('frente fria' in n.get('titulo', '').lower() or 'ciclone' in n.get('titulo', '').lower() for n in inmet_noticias_data.get('noticias', []))
@@ -2815,7 +2918,7 @@ def run_auto_bulletin_pipeline():
         p1 = (
             f"A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de {periodo_str} "
             f"é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, "
-            f"que organiza um canal de umidade sobre o Sudeste brasileiro. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência "
+            f"que organiza um canal de umidade sobre o Sudeste brasileiro.{mar_carta_clause} Esse avanço frontal quebra o bloqueio anterior e estabelece convergência "
             f"de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas "
             f"diurnas a até {d0['t_max']:.0f}°C {prep0} {d0['dia_semana'].lower()} ({d0['date_short']}). Em médios (500 hPa) e altos níveis (250 hPa), "
             f"a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, "
@@ -2823,9 +2926,9 @@ def run_auto_bulletin_pipeline():
         )
         p2 = (
             f"O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível "
-            f"(índices CAPE elevados com rápida erosão de CINE à tarde) sustenta o desenvolvimento de nuvens de grande desenvolvimento vertical "
-            f"(Cumulonimbus - Cb), resultando em temporais com descargas elétricas atmosféricas (raios nuvem-solo), potencial de granizo localizado e "
-            f"rajadas de vento descendentes convectivas (downbursts de até {max_rajada_geral:.0f} km/h na orla marítima). O Boletim Hidrometeorológico "
+            f"(PWAT VIME {(d0.get('fontes_chuva') or {}).get('inmet_vime_pwat_faixa') or '--'}, CAPE {(d0.get('fontes_chuva') or {}).get('inmet_vime_cape_faixa') or '--'}{k_txt0} — analisados de 24h a 174h) "
+            f"sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e "
+            f"rajadas de vento convectivas (até {max_rajada_geral:.0f} km/h na orla marítima).{cptec_nc_clause} O Boletim Hidrometeorológico "
             f"Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais "
             f"de {' e '.join(dict.fromkeys(str(a.get('descricao', 'Chuvas Intensas')) for a in direct_alerts_sorted)) or 'Tempestade'} do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. {jundia_frase_sinopse}"
         )
@@ -2867,7 +2970,7 @@ def run_auto_bulletin_pipeline():
         sinopse_geral = (
             f"A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de {periodo_str} "
             f"é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), "
-            f"mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). "
+            f"mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa).{mar_carta_clause} "
             f"Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. "
             f"Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de "
             f"vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis "
@@ -2876,12 +2979,12 @@ def run_auto_bulletin_pipeline():
             f"{prep0} {d0['dia_semana'].lower()} ({d0['date_short']}), com precipitação diária prevista em {d0_faixa} ({d0_aviso_str}).\n\n"
             f"O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, "
             f"promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável "
-            f"na coluna troposférica (PW de {(d0.get('fontes_chuva') or {}).get('inmet_vime_pwat_faixa') or '35 a 40 mm'} aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de "
-            f"Energia Potencial Convectiva Disponível (CAPE de {(d0.get('fontes_chuva') or {}).get('inmet_vime_cape_faixa') or '100 a 500 J/kg'}"
+            f"na coluna troposférica (PWAT de {(d0.get('fontes_chuva') or {}).get('inmet_vime_pwat_faixa') or '--'} aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de "
+            f"Energia Potencial Convectiva Disponível (CAPE de {(d0.get('fontes_chuva') or {}).get('inmet_vime_cape_faixa') or '100 a 500 J/kg'}{k_txt0}"
             + (f", Showalter mínimo de {((d0.get('fontes_chuva') or {}).get('vime_dia') or {}).get('showalter_min'):+.1f}°C" if ((d0.get('fontes_chuva') or {}).get('vime_dia') or {}).get('showalter_min') is not None else "")
             + (f" e nebulosidade média de {((d0.get('fontes_chuva') or {}).get('vime_dia') or {}).get('nuvem_total_media_pct')}%" if ((d0.get('fontes_chuva') or {}).get('vime_dia') or {}).get('nuvem_total_media_pct') is not None else "")
-            + f", com erosão da inibição convectiva - CINE ao longo do aquecimento diurno) "
-            f"sustenta o desenvolvimento de nuvens cumuliformes de grande desenvolvimento vertical (Cumulus congestus e núcleos convectivos de Cumulonimbus - Cb). "
+            + f" — monitorados de 24h a 174h no VIME/INMET) "
+            f"sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb).{cptec_nc_clause} "
             f"Esse padrão determina ocorrência de {d0_r_info['frase']} sobre a região, sob ventos {d0_w_info['wind_adj']} em superfície e {d0_w_info['raj_adj']} de até {max_rajada_geral:.0f} km/h "
             f"na orla marítima. {jundia_frase_sinopse}\n\n"
             f"Na evolução do prognóstico numérico de mesoescala para o horizonte de 72 horas (rodadas COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC e modelos globais ECMWF/GFS/ICON), projeta-se a passagem "
@@ -3271,6 +3374,12 @@ def run_auto_bulletin_pipeline():
             "wrf_y_max": (official_extractions.get('cptec_wrf') or {}).get('y_max_mmh'),
             "wrf_daily_mm": (official_extractions.get('cptec_wrf') or {}).get('daily_mm', {}),
             "prob_p05_pct": official_extractions.get('cptec_prob_p05') or {},
+            "probabilistico_nowcast": official_extractions.get('cptec_probabilistico_nowcast') or {},
+            "extremos_multimodel": official_extractions.get('cptec_extremos_multimodel') or {},
+        },
+        "cartas_sinoticas_marinha": {
+            "resumo": (m_data.get('cartas_sinoticas_resumo') if isinstance(m_data, dict) else None) or {},
+            "cartas": (m_data.get('cartas_sinoticas') if isinstance(m_data, dict) else None) or [],
         },
         "inea_radartool": official_extractions.get('inea_radartool', {}),
         "perfil_horario_oficial_chuva": perfil_horario_oficial_chuva,
@@ -3429,7 +3538,9 @@ def run_auto_bulletin_pipeline():
             "url_portal": "https://www.cptec.inpe.br/",
             "hoje": cptec_data.get('hoje', {}),
             "proximos_dias": cptec_data.get('proximos_dias', []),
-            "tem_meteograma_multimodel": bool(cptec_data.get('meteograma_multimodel'))
+            "tem_meteograma_multimodel": bool(cptec_data.get('meteograma_multimodel')),
+            "probabilistico_nowcast": official_extractions.get('cptec_probabilistico_nowcast') or {},
+            "extremos_multimodel": official_extractions.get('cptec_extremos_multimodel') or {},
         },
         "impactos_bairros": impactos_bairros,
         "astronomia": {
@@ -3471,16 +3582,16 @@ def run_auto_bulletin_pipeline():
             {"nome": "INMET - Previsão por Turnos (3304524)", "url": "https://previsao.inmet.gov.br/3304524", "tipo": "Previsão Oficial"},
             {"nome": "INMET - Meteograma Dinâmico COSMO (3304524)", "url": "https://meteograma.inmet.gov.br/3304524/dinamico", "tipo": "Meteograma Numérico"},
             {"nome": "INMET - Avisos Meteorológicos Ativos", "url": "https://avisos.inmet.gov.br/", "tipo": "Alertas Meteorológicos"},
-            {"nome": "INMET - VIME Sudeste (Água Precipitável)", "url": "https://vime.inmet.gov.br/SE", "tipo": "Modelagem Numérica"},
+            {"nome": "INMET - VIME Sudeste Completo (24h a 174h: PWAT, CAPE/K, PNMM, Vento/Rajada, T2m/Extremos, Vorticidade)", "url": "https://vime.inmet.gov.br/SE", "tipo": "Modelagem Numérica"},
             {"nome": "INMET - Condições Registradas (Macaé A608)", "url": "https://tempo.inmet.gov.br/CondicoesRegistradas", "tipo": "Estações Automáticas"},
             {"nome": "CPTEC/INPE - Previsão Municipal Oficial", "url": "https://www.cptec.inpe.br/api/forecast-input?city=Rio%20das%20Ostras,%20RJ", "tipo": "Previsão Oficial"},
             {"nome": "CPTEC/INPE - Previsão 6 Dias e Índice UV", "url": "https://www.cptec.inpe.br/api/forecast-input-next-days?city=Rio%20das%20Ostras,%20RJ", "tipo": "Índice UV & Estendida"},
             {"nome": "CPTEC/INPE - Meteograma WRF & Multimodel Horário (ID 3866)", "url": "https://s1.cptec.inpe.br/grafico/Modelos/Multimodel/pag_web/horario/3866.json", "tipo": "WRF & Multimodel Horário"},
-            {"nome": "CPTEC/INPE - Mapas Probabilísticos de Chuva (>= 5 mm)", "url": "https://www.cptec.inpe.br/", "tipo": "Probabilidade Ensemble"},
+            {"nome": "CPTEC/INPE - Previsão Probabilística (Chuva Intensa / Tempo Severo) & Extremos Numéricos", "url": "https://www.cptec.inpe.br/", "tipo": "Probabilidade & Extremos"},
             {"nome": "CPTEC/INPE - Satélite GOES-16 DSAT", "url": "https://www.cptec.inpe.br/dsat/", "tipo": "Sensoriamento Remoto"},
             {"nome": "Marinha do Brasil - Avisos de Mau Tempo (Área Delta)", "url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo", "tipo": "Meteorologia Marinha"},
             {"nome": "Marinha do Brasil - Tábuas de Maré (Estação Imbetiba nº 39)", "url": "https://www.marinha.mil.br/chm/tabuas-de-mare", "tipo": "Maregrafia Oficial"},
-            {"nome": "Marinha do Brasil - Cartas Sinóticas (00Z e 12Z)", "url": "https://www.marinha.mil.br/chm/cartassinoticas", "tipo": "Sinótica de Superfície"},
+            {"nome": "Marinha do Brasil - 2 Últimas Cartas Sinóticas de Superfície", "url": "https://www.marinha.mil.br/chm/cartassinoticas", "tipo": "Sinótica de Superfície"},
             {"nome": "INEA - Sala de Situação (Boletim Hidrometeorológico Oficial RH-VIII)", "url": "http://alertadecheias.inea.rj.gov.br/analise.php", "tipo": "Previsão Hidrometeorológica"},
             {"nome": "INEA - Alerta de Cheias e Rio Jundiá (2241036)", "url": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php", "tipo": "Telemetria Hidrológica"},
             {"nome": "INEA - Radar Tool RJ", "url": "https://radartool.inea.rj.gov.br/radar-tool/", "tipo": "Radar Meteorológico"},

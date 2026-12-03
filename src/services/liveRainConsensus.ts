@@ -27,6 +27,14 @@ export interface RainSourceDayBreakdown {
   inmet_vime_cape_jkg?: number | null;
   inmet_vime_cape_faixa?: string | null;
   vime_dia?: Record<string, any> | null;
+  cptec_chuva_intensa?: string | null;
+  cptec_chuva_intensa_nivel?: number | null;
+  cptec_tempo_severo?: string | null;
+  cptec_tempo_severo_nivel?: number | null;
+  cptec_prob_50mm_7d_pct?: number | null;
+  cptec_tmax_ext_c?: number | null;
+  cptec_tmin_ext_c?: number | null;
+  cptec_ur_min_ext_pct?: number | null;
   cptec_wrf_mm?: number | null;
   cptec_multimodel_mm?: number | null;
   cptec_multimodel_prob_pct?: number | null;
@@ -714,9 +722,11 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
 
     // 7. Amostragem Ponderada Probabilística (Fontes BR + ECMWF/GFS/ICON, pesos idênticos ao Python)
     const samples: Array<[number, number]> = [];
-    if (cosmoMm !== null) samples.push([cosmoMm, 0.25]);
+    const highIndependentCount = [wrfMm, mmSum, ecmwfMm, gfsMm, iconMm].filter((v) => v !== null && v >= 10).length;
+    const cosmoDryOutlier = dIdx >= 2 && highIndependentCount >= 2;
+    if (cosmoMm !== null) samples.push([cosmoMm, cosmoDryOutlier && cosmoMm <= 1.5 ? 0.06 : 0.25]);
     if (vime28Mm !== null) samples.push([vime28Mm, 0.22]);
-    if (vime7Mm !== null) samples.push([vime7Mm, 0.14]);
+    if (vime7Mm !== null) samples.push([vime7Mm, cosmoDryOutlier && vime7Mm <= 4.0 ? 0.07 : 0.14]);
     if (wrfMm !== null) samples.push([wrfMm, 0.19]);
     if (hasMmDay && mmSum !== null) samples.push([mmSum, 0.2]);
     if (dIdx === 0 && cptecValidoHoje && cptecMunMm !== null && cptecMunMm > 0) {
@@ -858,6 +868,18 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     if (inmetDayLevel >= 3) probPct = Math.max(probPct, 65);
     else if (inmetDayLevel === 2) probPct = Math.max(probPct, 50);
     if (dayAlerts.length > 0) probPct = Math.max(probPct, 80);
+    const vimeK = vimeDia?.k_index_max !== undefined && vimeDia?.k_index_max !== null ? Number(vimeDia.k_index_max) : null;
+    const vimeVort500 = vimeDia?.vort500_min !== undefined && vimeDia?.vort500_min !== null ? Number(vimeDia.vort500_min) : null;
+    const cptecIntNivel = prevFontes.cptec_chuva_intensa_nivel !== undefined && prevFontes.cptec_chuva_intensa_nivel !== null ? Number(prevFontes.cptec_chuva_intensa_nivel) : 0;
+    const cptecSevNivel = prevFontes.cptec_tempo_severo_nivel !== undefined && prevFontes.cptec_tempo_severo_nivel !== null ? Number(prevFontes.cptec_tempo_severo_nivel) : 0;
+    const marinhaFrenteRj = Boolean((meta as any).cartas_sinoticas_marinha?.frente_fria_ativa_rj_delta || (multi as any)?.cartas_sinoticas_marinha?.frente_fria_ativa_rj_delta);
+    if (vimeK !== null && vimeK >= 35) probPct += 6;
+    else if (vimeK !== null && vimeK >= 30) probPct += 3;
+    if (vimeVort500 !== null && vimeVort500 <= -1.5) probPct += 4;
+    if (cptecIntNivel >= 2) probPct = Math.max(probPct, 80);
+    else if (cptecIntNivel >= 1) probPct += 5;
+    if (cptecSevNivel >= 1) probPct += 4;
+    if (dIdx === 0 && marinhaFrenteRj) probPct = Math.max(probPct, 65);
     if (dIdx === 0 && obsHoje.mediaMm > 0) probPct = Math.max(probPct, 85);
     probPct = Math.max(5, Math.min(100, Math.round(probPct)));
 

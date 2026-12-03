@@ -264,6 +264,354 @@ def _build_area_description(clean_text, group_area):
     return group_area or "Área DELTA"
 
 
+IMG_MARINHA_DIR = BASE_DIR / "img" / "marinha"
+CARTAS_RAW_DIR = IMG_MARINHA_DIR / "cartas_raw"
+
+
+def _parse_carta_filename(fname):
+    """Extrai (datetime_utc, label_pt, hora_utc_str) de nomes como C26120300.png."""
+    m = re.search(r'[Cc](\d{2})(\d{2})(\d{2})(\d{2})', str(fname))
+    if not m:
+        return None, None, None
+    yy, mm, dd, hh = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))
+    year = 2000 + yy
+    try:
+        dt_u = datetime(year, mm, dd, hh, 0, tzinfo=timezone.utc)
+        meses = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
+        lbl = f"{dd:02d}/{meses[mm - 1]}/{year} - {hh:02d}Z"
+        return dt_u, lbl, f"{hh:02d} UTC"
+    except Exception:
+        return None, None, None
+
+
+def _analyze_carta_sinotica_png(img_path):
+    """Analisa geometricamente uma Carta Sinótica PNG (1500x2219) da Marinha para detectar frentes e sistemas no SE/Área Delta."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return {"erro": "Pillow indisponível"}
+
+    res = {
+        "dimensoes": None,
+        "frente_fria_pixels_se": 0,
+        "frente_fria_pixels_rj_delta": 0,
+        "frente_fria_dist_rj_km": None,
+        "frente_fria_na_area_delta": False,
+        "frente_fria_no_sudeste": False,
+        "frente_fria_alcance_lat": None,
+        "baixas_ou_frente_quente_se_px": 0,
+        "zcit_ativa": False,
+        "classificacao_sinotica": "Indeterminada",
+        "resumo_tecnico": "",
+    }
+    try:
+        with Image.open(img_path) as raw_im:
+            im = raw_im.convert("RGB")
+        w, h = im.size
+        res["dimensoes"] = f"{w}x{h}"
+        px = im.load()
+
+        lon_xs = []
+        for x in range(int(w * 0.05), int(w * 0.96)):
+            dots = sum(1 for y in range(int(h * 0.12), int(h * 0.94), 6) if max(px[x, y]) < 100)
+            if dots > 75:
+                if not lon_xs or x - lon_xs[-1][-1] > 10:
+                    lon_xs.append([x])
+                else:
+                    lon_xs[-1].append(x)
+        lon_cols = [sum(g) / len(g) for g in lon_xs]
+
+        lat_ys = []
+        for y in range(int(h * 0.10), int(h * 0.96)):
+            dots = sum(1 for x in range(int(w * 0.03), int(w * 0.96), 6) if max(px[x, y]) < 100)
+            if dots > 55:
+                if not lat_ys or y - lat_ys[-1][-1] > 10:
+                    lat_ys.append([y])
+                else:
+                    lat_ys[-1].append(y)
+        lat_rows = [sum(g) / len(g) for g in lat_ys]
+
+        def _merc(lat_d):
+            return math.log(math.tan(math.pi / 4.0 + math.radians(lat_d) / 2.0))
+
+        if len(lon_cols) == 17 and len(lat_rows) == 17:
+            x_45, x_40 = lon_cols[8], lon_cols[9]
+            y_20, y_25 = lat_rows[7], lat_rows[8]
+        else:
+            sx, sy = w / 1500.0, h / 2219.0
+            x_45, x_40 = 750.0 * sx, 830.0 * sx
+            y_20, y_25 = 879.0 * sy, 967.0 * sy
+
+        px_per_deg = max(8.0, (x_40 - x_45) / 5.0)
+        ro_x = x_45 + (-41.945 - (-45.0)) / 5.0 * (x_40 - x_45)
+        ro_y = y_20 + (_merc(-22.5269) - _merc(-20.0)) / (_merc(-25.0) - _merc(-20.0)) * (y_25 - y_20)
+
+        def _y_to_lat(yy):
+            m20, m25 = _merc(-20.0), _merc(-25.0)
+            m_y = m20 + ((yy - y_20) / max(1.0, (y_25 - y_20))) * (m25 - m20)
+            return math.degrees(2.0 * math.atan(math.exp(m_y)) - math.pi / 2.0)
+
+        def _x_to_lon(xx):
+            return -45.0 + (xx - x_45) / px_per_deg
+
+        y_min_scan = int(h * 0.25)
+        y_max_scan = int(h * 0.78)
+        x_min_scan = int(w * 0.22)
+        x_max_scan = int(w * 0.88)
+
+        raw_blue = []
+        raw_red_se = 0
+        zcit_orange = 0
+
+        for y in range(int(h * 0.14), int(h * 0.28), 3):
+            for x in range(int(w * 0.15), int(w * 0.88), 3):
+                r, g, b = px[x, y]
+                if r > 210 and 110 <= g <= 185 and b < 50:
+                    zcit_orange += 1
+
+        x_55w = int(x_45 - 10.0 * px_per_deg)
+        x_32w = int(x_40 + 8.0 * px_per_deg)
+        y_16s = int(y_20 - (y_25 - y_20) * 0.8)
+        y_36s = int(y_25 + (y_25 - y_20) * 2.4)
+
+        for y in range(y_min_scan, y_max_scan, 2):
+            for x in range(x_min_scan, x_max_scan, 2):
+                r, g, b = px[x, y]
+                if b > 190 and r < 45 and g < 65:
+                    # Exige densidade em raio amplo para ignorar textos azuis "A 1022" e isolar a frente fria
+                    nbr = 0
+                    spread = 0
+                    for dy in range(-8, 9, 2):
+                        for dx in range(-8, 9, 2):
+                            if dx == 0 and dy == 0:
+                                continue
+                            nx, ny = x + dx, y + dy
+                            if 0 <= nx < w and 0 <= ny < h:
+                                nr, ng, nb = px[nx, ny]
+                                if nb > 180 and nr < 55 and ng < 75:
+                                    nbr += 1
+                                    if abs(dx) >= 6 or abs(dy) >= 6:
+                                        spread += 1
+                    if nbr >= 10 and spread >= 3:
+                        raw_blue.append((x, y))
+                elif x_55w <= x <= x_32w and y_16s <= y <= y_36s and r > 180 and g < 60 and b < 60:
+                    raw_red_se += 1
+
+        min_dist_km = None
+        north_pt = None
+        se_count = 0
+        rj_delta_count = 0
+        for x, y in raw_blue:
+            if _x_to_lon(x) > -20.0:
+                continue
+            d_deg = math.hypot(x - ro_x, y - ro_y) / px_per_deg
+            d_km = d_deg * 106.0
+            if min_dist_km is None or d_km < min_dist_km:
+                min_dist_km = d_km
+            if north_pt is None or y < north_pt[1]:
+                north_pt = (x, y)
+            if x_55w <= x <= x_32w and y_16s <= y <= y_36s:
+                se_count += 1
+            if d_km <= 480.0:
+                rj_delta_count += 1
+
+        res["frente_fria_pixels_se"] = se_count
+        res["frente_fria_pixels_rj_delta"] = rj_delta_count
+        res["frente_fria_dist_rj_km"] = round(min_dist_km, 0) if min_dist_km is not None else None
+        res["frente_fria_na_area_delta"] = bool((min_dist_km is not None and min_dist_km <= 460.0) or rj_delta_count >= 12)
+        res["frente_fria_no_sudeste"] = bool(se_count >= 25 or (min_dist_km is not None and min_dist_km <= 750.0))
+        if north_pt is not None:
+            res["frente_fria_alcance_lat"] = round(_y_to_lat(north_pt[1]), 1)
+            res["frente_fria_alcance_lon"] = round(_x_to_lon(north_pt[0]), 1)
+        res["baixas_ou_frente_quente_se_px"] = raw_red_se
+        res["zcit_ativa"] = bool(zcit_orange >= 20)
+
+        if res["frente_fria_na_area_delta"]:
+            res["classificacao_sinotica"] = "Frente Fria na Área Delta / Litoral RJ"
+            res["resumo_tecnico"] = (
+                f"Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~{int(round(min_dist_km or 0))} km de Rio das Ostras, "
+                f"alcance norte em {abs(res['frente_fria_alcance_lat'] or 22):.1f}°S/{abs(res['frente_fria_alcance_lon'] or 42):.1f}°W)."
+            )
+        elif res["frente_fria_no_sudeste"]:
+            res["classificacao_sinotica"] = "Frente Fria em Aproximação pelo Sudeste/Sul"
+            res["resumo_tecnico"] = f"Sistema frontal avançando pelo Sudeste/Sul a ~{int(round(min_dist_km or 600))} km de Rio das Ostras."
+        else:
+            d_txt = f"~{int(round(min_dist_km))} km ao sul/oceano" if min_dist_km is not None else "afastada no oceano"
+            res["classificacao_sinotica"] = "Influência Oceânica / Alta Subtropical (ASAS)"
+            res["resumo_tecnico"] = (
+                f"Sem frente fria ativa sobre a Área Delta (ramo frontal mais próximo a {d_txt}); predomínio de circulação marítima/cavado costeiro."
+            )
+    except Exception as exc:
+        res["erro"] = str(exc)
+    return res
+
+
+def fetch_and_analyze_cartas_sinoticas(now_utc=None):
+    """Coleta e analisa sempre as 2 últimas Cartas Sinóticas da Marinha (CHM)."""
+    import shutil
+    import urllib.error
+
+    now_u = now_utc or datetime.now(timezone.utc)
+    IMG_MARINHA_DIR.mkdir(parents=True, exist_ok=True)
+    CARTAS_RAW_DIR.mkdir(parents=True, exist_ok=True)
+
+    portal_blocked_cf = False
+    portal_url = "https://www.marinha.mil.br/chm/cartassinoticas"
+    portal_alt = "https://www.marinha.mil.br/chm/servico-meteorologico-marinho/cartas-sinoticas"
+    found_urls = {}
+
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    req_hdrs = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Cache-Control": "no-cache",
+    }
+
+    for p_url in (portal_alt, portal_url):
+        try:
+            req = urllib.request.Request(p_url, headers=req_hdrs)
+            with urllib.request.urlopen(req, context=ctx, timeout=10) as r:
+                html = r.read().decode("utf-8", errors="replace")
+            for u_match in re.findall(r'https?://[^\s"\'<>]*?[Cc]\d{8}\.(?:png|jpg)', html):
+                fn = u_match.split("/")[-1]
+                found_urls["C" + fn[1:]] = u_match
+            for rel_m in re.findall(r'["\']([^"\']*?[Cc]\d{8}\.(?:png|jpg))["\']', html):
+                full_u = rel_m if rel_m.startswith("http") else "https://www.marinha.mil.br" + (rel_m if rel_m.startswith("/") else "/" + rel_m)
+                fn = full_u.split("/")[-1]
+                found_urls.setdefault("C" + fn[1:], full_u)
+            if found_urls:
+                break
+        except urllib.error.HTTPError as he:
+            hdr_vals = " ".join(f"{k}:{v}" for k, v in (he.headers or {}).items()).lower()
+            if he.code == 403 or "cf-mitigated" in hdr_vals or "challenge" in hdr_vals:
+                portal_blocked_cf = True
+        except Exception:
+            pass
+
+    if found_urls:
+        for fn, u in sorted(found_urls.items())[-4:]:
+            dest_raw = CARTAS_RAW_DIR / fn
+            if not dest_raw.exists() or dest_raw.stat().st_size < 50000:
+                try:
+                    req_i = urllib.request.Request(u, headers=req_hdrs)
+                    with urllib.request.urlopen(req_i, context=ctx, timeout=15) as ri:
+                        data = ri.read()
+                    if data[:4] == b"\x89PNG" or data[:2] == b"\xff\xd8":
+                        dest_raw.write_bytes(data)
+                except urllib.error.HTTPError as he:
+                    if he.code == 403:
+                        portal_blocked_cf = True
+                except Exception:
+                    pass
+
+    search_dirs = [
+        Path(r"C:\Users\debor\Downloads\previsao"),
+        Path.home() / "Downloads" / "previsao",
+        CARTAS_RAW_DIR,
+    ]
+    candidates = {}
+    for d_path in search_dirs:
+        if not d_path.exists():
+            continue
+        for fp in d_path.iterdir():
+            if not fp.is_file() or fp.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+                continue
+            dt_u, lbl, hh_str = _parse_carta_filename(fp.name)
+            if dt_u is None or fp.stat().st_size < 50000:
+                continue
+            canonical = f"C{dt_u.strftime('%y%m%d%H')}.png"
+            dest_raw = CARTAS_RAW_DIR / canonical
+            if fp.resolve() != dest_raw.resolve() and (not dest_raw.exists() or fp.stat().st_size != dest_raw.stat().st_size):
+                try:
+                    shutil.copy2(fp, dest_raw)
+                except Exception:
+                    pass
+            candidates[dt_u] = (dt_u, lbl, hh_str, canonical, dest_raw if dest_raw.exists() else fp)
+
+    sorted_runs = [candidates[k] for k in sorted(candidates.keys(), reverse=True)]
+    latest_two = sorted_runs[:2]
+
+    if len(sorted_runs) > 6:
+        keep_names = {r[3] for r in sorted_runs[:6]}
+        for fp in CARTAS_RAW_DIR.iterdir():
+            if fp.is_file() and fp.name not in keep_names:
+                try:
+                    fp.unlink()
+                except Exception:
+                    pass
+
+    cartas_out = []
+    for idx, (dt_u, lbl, hh_str, canonical, src_p) in enumerate(latest_two, start=1):
+        out_name = f"carta_sinotica_{idx}.png"
+        out_path = IMG_MARINHA_DIR / out_name
+        try:
+            if src_p.resolve() != out_path.resolve():
+                shutil.copy2(src_p, out_path)
+        except Exception:
+            pass
+        analise = _analyze_carta_sinotica_png(out_path if out_path.exists() else src_p)
+        ym_folder = dt_u.strftime("%Y-%m")
+        direct_url = found_urls.get(canonical) or f"https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/{ym_folder}/{canonical}"
+        cartas_out.append({
+            "ordem": idx,
+            "mais_recente": (idx == 1),
+            "arquivo": canonical,
+            "data_carta": dt_u.strftime("%d/%m/%Y"),
+            "horario": f"{dt_u.strftime('%d/%m')} {hh_str}",
+            "hora_utc": hh_str,
+            "emitida_em_utc": dt_u.isoformat(),
+            "url": direct_url,
+            "portal_url": portal_url,
+            "imagem_local": f"img/marinha/{out_name}",
+            "analise": analise,
+        })
+
+    if not cartas_out:
+        cartas_out = [
+            {"ordem": 1, "mais_recente": True, "horario": "00 UTC", "url": portal_url, "portal_url": portal_url, "imagem_local": None, "analise": None},
+            {"ordem": 2, "mais_recente": False, "horario": "12 UTC", "url": portal_url, "portal_url": portal_url, "imagem_local": None, "analise": None},
+        ]
+
+    resumo = {
+        "disponivel": any(bool(c.get("imagem_local")) for c in cartas_out),
+        "total_cartas": sum(1 for c in cartas_out if c.get("imagem_local")),
+        "portal_url": portal_url,
+        "portal_status": "cloudflare_challenge_block" if portal_blocked_cf else ("ok" if found_urls else "local_sync"),
+        "portal_bloqueado_cloudflare": portal_blocked_cf,
+        "frente_fria_ativa_rj_delta": bool((cartas_out[0].get("analise") or {}).get("frente_fria_na_area_delta")),
+        "frente_fria_no_sudeste": bool((cartas_out[0].get("analise") or {}).get("frente_fria_no_sudeste")),
+        "frente_fria_dist_atual_km": (cartas_out[0].get("analise") or {}).get("frente_fria_dist_rj_km"),
+        "frente_fria_dist_anterior_km": (cartas_out[1].get("analise") or {}).get("frente_fria_dist_rj_km") if len(cartas_out) > 1 else None,
+        "evolucao_sinotica": "",
+    }
+    if len(cartas_out) >= 2 and cartas_out[0].get("analise") and cartas_out[1].get("analise"):
+        a1 = cartas_out[0]["analise"]
+        a2 = cartas_out[1]["analise"]
+        d1 = a1.get("frente_fria_dist_rj_km")
+        d2 = a2.get("frente_fria_dist_rj_km")
+        c1 = cartas_out[0].get("horario", "")
+        c2 = cartas_out[1].get("horario", "")
+        if d1 is not None and d2 is not None and d2 - d1 >= 150:
+            resumo["evolucao_sinotica"] = (
+                f"Comparativo das 2 últimas Cartas Sinóticas da Marinha ({c2} → {c1}): "
+                f"avanço frontal significativo de ~{int(d2 - d1)} km em direção ao RJ (frente fria passou de ~{int(d2)} km para ~{int(d1)} km de Rio das Ostras). "
+                f"{a1.get('resumo_tecnico', '')}"
+            ).strip()
+        elif d1 is not None and d2 is not None and d1 - d2 >= 150:
+            resumo["evolucao_sinotica"] = (
+                f"Comparativo das 2 últimas Cartas Sinóticas da Marinha ({c2} → {c1}): "
+                f"sistema frontal se afastando para o oceano (~{int(d2)} km → ~{int(d1)} km). "
+                f"{a1.get('resumo_tecnico', '')}"
+            ).strip()
+        else:
+            resumo["evolucao_sinotica"] = f"Cartas Sinóticas da Marinha ({c2} e {c1}): {a1.get('resumo_tecnico', a1.get('classificacao_sinotica', ''))}".strip()
+    elif cartas_out[0].get("analise"):
+        resumo["evolucao_sinotica"] = f"Carta Sinótica da Marinha ({cartas_out[0].get('horario', '')}): {cartas_out[0]['analise'].get('resumo_tecnico', '')}".strip()
+
+    return cartas_out, resumo
+
+
 def fetch_marinha_avisos():
     """Busca em tempo real todos os avisos oficiais de mau tempo da Marinha (CHM / METAREA V) e filtra os de impacto na Área Delta / Rio das Ostras."""
     url_portal = "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
@@ -517,6 +865,10 @@ def fetch_marinha_avisos():
             print(f"[MARINHA CHM] Nenhum aviso ativo para a Área Delta (Total Brasil/CHM: {len(todos_avisos_raw)}).")
     except Exception as e:
         print(f"[MARINHA CHM] Consulta de avisos: {e}")
+
+    cartas_list, cartas_resumo = fetch_and_analyze_cartas_sinoticas(now_utc)
+    marinha_info["cartas_sinoticas"] = cartas_list
+    marinha_info["cartas_sinoticas_resumo"] = cartas_resumo
 
     with open(DATA_DIR / "marinha_avisos.json", 'w', encoding='utf-8') as f:
         json.dump(marinha_info, f, ensure_ascii=False, indent=2)
