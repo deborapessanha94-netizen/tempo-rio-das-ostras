@@ -1,9 +1,15 @@
 {
   "orgao": "Instituto Nacional de Meteorologia - INMET",
   "portal_url": "https://portal.inmet.gov.br/noticias",
-  "coleta_iso": "2026-12-04 19:21:38",
+  "coleta_iso": "2026-12-04 23:07:04",
   "total_noticias": 10,
   "noticias": [
+    {
+      "titulo": "Nova rodada de chuvas e tempestades atinge Sudeste, Centro-Oeste e Sul neste fim de semana",
+      "data": "04/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/nova-rodada-de-chuvas-e-tempestades-atinge-sudeste-centro-oeste-e-sul-neste-fim-de-semana",
+      "relevancia_sudeste": true
+    },
     {
       "titulo": "SISDAGRO apresenta novos mapas de previsão da favorabilidade meteorológica à ferrugem asiática da soja",
       "data": "04/12/2026",
@@ -57,12 +63,6 @@
       "data": "27/11/2026",
       "url": "https://portal.inmet.gov.br/noticias/dezembro-como-será-o-clima-no-brasil-5",
       "relevancia_sudeste": false
-    },
-    {
-      "titulo": "Sob influência do El Niño safra gaúcha enfrenta excesso de chuva no Norte e estiagem no Sul",
-      "data": "27/11/2026",
-      "url": "https://portal.inmet.gov.br/noticias/sob-influência-do-el-niño-safra-gaúcha-enfrenta-excesso-de-chuva-no-norte-e-estiagem-no-sul",
-      "relevancia_sudeste": true
     }
   ]
 }
