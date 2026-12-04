@@ -492,6 +492,12 @@ export default function App() {
   const customPeriodLabel = formatShortBrtPeriod(customStartLocal, customEndLocal);
   const activeRainPeriodLabel = rainRangeMode === 'custom' ? customPeriodLabel : `${rainHorizonHours}h`;
   const isHorizonActive = (h: number) => rainRangeMode === 'horizon' && rainHorizonHours === h;
+  const openChuvaCardModal = () =>
+    (window as any).openSocialModalChuva?.(
+      rainRangeMode === 'custom'
+        ? { mode: 'custom', startLocal: customStartLocal, endLocal: customEndLocal }
+        : `${rainHorizonHours}h`
+    );
   const renderCustomPeriodPicker = () => {
     const b = getBrtDateTimeLocalBounds();
     const presets: Array<{ id: '18_18' | 'hoje' | 'ontem'; label: string; start: string; end: string }> = [
@@ -3922,7 +3928,7 @@ export default function App() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <button
                       type="button"
-                      onClick={() => (window as any).openSocialModalChuva?.(`${rainHorizonHours}h`)}
+                      onClick={openChuvaCardModal}
                       className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-medium transition cursor-pointer bg-[#F7F8FA] hover:bg-slate-200 dark:bg-[#0B1324] dark:hover:bg-[#14213D] text-[#14213D] dark:text-[#E5E5E5] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] shadow-2xs active:scale-95"
                       title="Exportar imagem oficial de Acumulados de Chuva para Instagram / WhatsApp"
                     >
@@ -4090,7 +4096,7 @@ export default function App() {
                     <div className="flex items-center gap-2 pt-2 border-t border-[#E5E5E5] dark:border-[#233354]">
                       <button
                         type="button"
-                        onClick={() => (window as any).openSocialModalChuva?.('24h')}
+                        onClick={openChuvaCardModal}
                         className="flex-1 py-2 px-3 rounded-lg text-xs font-bold bg-[#14213D] hover:bg-[#1c2e54] text-white dark:bg-[#FF8244] dark:hover:bg-[#E66E30] dark:text-[#0B1324] border border-[#14213D] dark:border-[#FF8244] shadow-2xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                       >
                         <Camera className="w-3.5 h-3.5" />
@@ -10147,7 +10153,7 @@ export default function App() {
         deferredPrompt={deferredPrompt}
         onInstallSuccess={() => setIsAppInstalled(true)}
       />
-      <SocialExportModal openMeteo={openMeteo} acumulados={acumulados} boletimMeta={boletimMeta} />
+      <SocialExportModal openMeteo={openMeteo} acumulados={acumulados} boletimMeta={boletimMeta} historico={historico} />
     </div>
   );
 }

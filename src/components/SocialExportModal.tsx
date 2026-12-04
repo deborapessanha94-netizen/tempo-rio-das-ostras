@@ -19,19 +19,21 @@ import {
   Eye,
   Download,
 } from 'lucide-react';
-import { selectLiveWindStation } from '../services/siteData';
-import type { OpenMeteoData, AcumuladosDataset, BoletimMetadata } from '../services/siteData';
+import { computeStationRainInRange, hasStationRainBuckets, selectLiveWindStation } from '../services/siteData';
+import type { OpenMeteoData, AcumuladosDataset, BoletimMetadata, HistoricoEstacoesDataset } from '../services/siteData';
 
 interface SocialExportModalProps {
   openMeteo?: OpenMeteoData | null;
   acumulados?: AcumuladosDataset | null;
   boletimMeta?: BoletimMetadata | null;
+  historico?: HistoricoEstacoesDataset | null;
 }
 
 export const SocialExportModal: React.FC<SocialExportModalProps> = ({
   openMeteo,
   acumulados,
   boletimMeta,
+  historico,
 }) => {
   // Sync live state to window so canvas drawing always has the freshest values
   useEffect(() => {
@@ -50,8 +52,17 @@ export const SocialExportModal: React.FC<SocialExportModalProps> = ({
     if (boletimMeta) {
       win.state.boletimMetadata = boletimMeta;
     }
+    if (historico) {
+      win.state.historicoDataset = historico;
+    }
+    win.computeStationRainInRange = computeStationRainInRange;
+    win.hasStationRainBuckets = hasStationRainBuckets;
     win.getLiveStationsForSocial = () => acumulados?.estacoes || [];
-  }, [openMeteo, acumulados, boletimMeta]);
+    const modal = document.getElementById('modal-social-chuva');
+    if (modal && !modal.classList.contains('hidden')) {
+      win.renderSocialCanvas?.();
+    }
+  }, [openMeteo, acumulados, boletimMeta, historico]);
 
   // Handle ESC key to close
   useEffect(() => {
@@ -311,6 +322,16 @@ export const SocialExportModal: React.FC<SocialExportModalProps> = ({
                     <Calendar className="w-3.5 h-3.5 text-[#ea580c]" />
                     <span>Hoje (desde 00h)</span>
                   </button>
+                  <button
+                    type="button"
+                    id="social-btn-toggle-periodo"
+                    onClick={() => (window as any).toggleSocialCustomPeriod?.()}
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-[#ffebe4] border border-[#cbd5e1] text-black cursor-pointer transition shadow-2xs flex items-center gap-1.5"
+                    title="Escolher data e hora inicial e final específicas (horário de Brasília)"
+                  >
+                    <CalendarDays className="w-3.5 h-3.5 text-[#ea580c]" />
+                    <span>Período específico</span>
+                  </button>
                 </div>
 
                 {/* Drawer Recolhível de Seleção de Estações */}
@@ -322,6 +343,66 @@ export const SocialExportModal: React.FC<SocialExportModalProps> = ({
                   <span id="social-selected-count">{acumulados?.estacoes?.length || 8} de {acumulados?.estacoes?.length || 8} selecionadas</span>
                   <ChevronDown id="social-chips-chevron" className="w-3.5 h-3.5 text-[#ea580c] transition-transform duration-200" />
                 </button>
+              </div>
+
+              {/* Barra Compacta de Período Específico (BRT) */}
+              <div
+                id="social-custom-period-box"
+                className="hidden pt-2 border-t border-[#cbd5e1] space-y-2"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      id="social-preset-18-18"
+                      onClick={() => (window as any).applySocialCustomPreset?.('18_18')}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[#ffebe4] border border-[#f07a53] text-black cursor-pointer transition"
+                    >
+                      Ontem 18h → Hoje 18h
+                    </button>
+                    <button
+                      type="button"
+                      id="social-preset-hoje"
+                      onClick={() => (window as any).applySocialCustomPreset?.('hoje')}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-white hover:bg-[#ffebe4] border border-[#cbd5e1] text-black cursor-pointer transition"
+                    >
+                      Hoje 00h → Agora
+                    </button>
+                    <button
+                      type="button"
+                      id="social-preset-ontem"
+                      onClick={() => (window as any).applySocialCustomPreset?.('ontem')}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-white hover:bg-[#ffebe4] border border-[#cbd5e1] text-black cursor-pointer transition"
+                    >
+                      Ontem 00h → 23:59
+                    </button>
+                  </div>
+                  <span id="social-custom-period-status" className="text-[11px] font-mono font-bold text-slate-600">
+                    Horário de Brasília (BRT)
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-black">
+                    <span>De:</span>
+                    <input
+                      type="datetime-local"
+                      id="social-custom-start-input"
+                      onChange={(e) => (window as any).setSocialCustomDates?.(e.target.value, undefined)}
+                      aria-label="Data e hora inicial do card de chuva em Brasília"
+                      className="px-2.5 py-1 rounded-lg border border-[#cbd5e1] bg-white font-mono text-xs font-bold text-black focus:outline-none focus:border-[#f07a53]"
+                    />
+                  </label>
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-black">
+                    <span>Até:</span>
+                    <input
+                      type="datetime-local"
+                      id="social-custom-end-input"
+                      onChange={(e) => (window as any).setSocialCustomDates?.(undefined, e.target.value)}
+                      aria-label="Data e hora final do card de chuva em Brasília"
+                      className="px-2.5 py-1 rounded-lg border border-[#cbd5e1] bg-white font-mono text-xs font-bold text-black focus:outline-none focus:border-[#f07a53]"
+                    />
+                  </label>
+                </div>
               </div>
             </div>
 
@@ -377,7 +458,7 @@ export const SocialExportModal: React.FC<SocialExportModalProps> = ({
           {/* Pré-visualização do Card em Alta Resolução */}
           <div
             id="social-preview-container"
-            className="flex-1 overflow-y-auto p-2 sm:p-4 bg-[#f4f6f8] flex flex-col items-center justify-center min-h-[220px] max-h-[50vh] sm:max-h-[56vh] border-y border-[#cbd5e1]"
+            className="flex-1 overflow-y-auto p-2 sm:p-4 bg-[#f4f6f8] flex flex-col items-center justify-start min-h-[220px] border-y border-[#cbd5e1]"
           >
             <div className="relative max-w-full max-h-full my-auto flex items-center justify-center p-1.5 sm:p-2 bg-white rounded-2xl shadow-md border border-[#cbd5e1]">
               <img
