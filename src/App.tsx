@@ -61,7 +61,9 @@ import {
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
+  computeStationRainInRange,
   degToCompass,
+  hasStationRainBuckets,
   enrichAcumuladosWithLiveTelemetry,
   fetchBoletimMetaLive,
   fetchInmetAvisosLive,
@@ -243,6 +245,53 @@ function getStationRainByHours(st: EstacaoPluvio, hours: number): number | null 
   return Number(anchors[anchors.length - 1].v ?? 0);
 }
 
+function getBrtDateTimeLocalBounds() {
+  const fmt = (ms: number) => {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Sao_Paulo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date(ms));
+    const g = (t: string) => parts.find((p) => p.type === t)?.value || '00';
+    const hh = g('hour') === '24' ? '00' : g('hour');
+    return {
+      date: `${g('year')}-${g('month')}-${g('day')}`,
+      hhmm: `${hh}:${g('minute')}`,
+    };
+  };
+  const nowMs = Date.now();
+  const today = fmt(nowMs);
+  const yesterday = fmt(nowMs - 24 * 3600 * 1000);
+  return {
+    todayDate: today.date,
+    yesterdayDate: yesterday.date,
+    yesterday18: `${yesterday.date}T18:00`,
+    today18: `${today.date}T18:00`,
+    today00: `${today.date}T00:00`,
+    yesterday00: `${yesterday.date}T00:00`,
+    yesterday2359: `${yesterday.date}T23:59`,
+    nowLocal: `${today.date}T${today.hhmm}`,
+  };
+}
+
+function parseBrtInputMs(dtLocal: string): number {
+  const s = String(dtLocal || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return NaN;
+  return Date.parse(`${s.slice(0, 16)}:00-03:00`);
+}
+
+function formatShortBrtPeriod(startLocal: string, endLocal: string): string {
+  const fmtOne = (s: string) => {
+    const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/);
+    return m ? `${m[3]}/${m[2]} ${m[4]}` : s || '--';
+  };
+  return `${fmtOne(startLocal)} → ${fmtOne(endLocal)}`;
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<SectionTab>(() => {
     try {
@@ -409,12 +458,118 @@ export default function App() {
   const [planconTab, setPlanconTab] = useState<PlanconSubTab>('limiares');
 
   const [networkFilter, setNetworkFilter] = useState<'all' | 'pws' | 'cemaden' | 'inea'>('all');
+  const [rainRangeMode, setRainRangeMode] = useState<'horizon' | 'custom'>('horizon');
+  const [customStartLocal, setCustomStartLocal] = useState<string>(() => getBrtDateTimeLocalBounds().yesterday18);
+  const [customEndLocal, setCustomEndLocal] = useState<string>(() => getBrtDateTimeLocalBounds().today18);
   const [rainHorizonHours, setRainHorizonHours] = useState<number>(24);
   const [rainHorizonInput, setRainHorizonInput] = useState<string>('24');
   const selectRainHorizon = (hours: number) => {
     const clamped = Math.max(1, Math.min(96, Math.round(hours)));
+    setRainRangeMode('horizon');
     setRainHorizonHours(clamped);
     setRainHorizonInput(String(clamped));
+  };
+  const applyCustomPeriodPreset = (preset?: '18_18' | 'hoje' | 'ontem') => {
+    const b = getBrtDateTimeLocalBounds();
+    if (preset === '18_18') {
+      setCustomStartLocal(b.yesterday18);
+      setCustomEndLocal(b.today18);
+    } else if (preset === 'hoje') {
+      setCustomStartLocal(b.today00);
+      setCustomEndLocal(b.nowLocal);
+    } else if (preset === 'ontem') {
+      setCustomStartLocal(b.yesterday00);
+      setCustomEndLocal(b.yesterday2359);
+    }
+    setRainRangeMode('custom');
+    if (!hasStationRainBuckets()) {
+      runLiveStationsRefresh(false, false);
+    }
+  };
+  const customStartMs = parseBrtInputMs(customStartLocal);
+  const customEndMs = parseBrtInputMs(customEndLocal);
+  const isCustomPeriodValid = Number.isFinite(customStartMs) && Number.isFinite(customEndMs) && customEndMs > customStartMs;
+  const customPeriodLabel = formatShortBrtPeriod(customStartLocal, customEndLocal);
+  const activeRainPeriodLabel = rainRangeMode === 'custom' ? customPeriodLabel : `${rainHorizonHours}h`;
+  const isHorizonActive = (h: number) => rainRangeMode === 'horizon' && rainHorizonHours === h;
+  const renderCustomPeriodPicker = () => {
+    const b = getBrtDateTimeLocalBounds();
+    const presets: Array<{ id: '18_18' | 'hoje' | 'ontem'; label: string; start: string; end: string }> = [
+      { id: '18_18', label: 'Ontem 18h → Hoje 18h', start: b.yesterday18, end: b.today18 },
+      { id: 'hoje', label: 'Hoje 00h → Agora', start: b.today00, end: b.nowLocal },
+      { id: 'ontem', label: 'Ontem 00h → 23:59', start: b.yesterday00, end: b.yesterday2359 },
+    ];
+    return (
+      <div className="p-3 sm:p-3.5 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#14213D] dark:text-white">
+            <Calendar className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+            <span>Período específico (horário de Brasília · BRT)</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {presets.map((preset) => {
+              const isMatch = customStartLocal === preset.start && customEndLocal === preset.end;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => applyCustomPeriodPreset(preset.id)}
+                  className={`px-2 py-1 text-[11px] font-mono rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                    isMatch
+                      ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] border-[#14213D] dark:border-[#FF8244] font-semibold'
+                      : 'bg-white dark:bg-[#14213D] text-slate-600 dark:text-[#E5E5E5]/80 border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244]'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-2.5">
+          <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-[#E5E5E5]/80">
+            <span className="font-medium shrink-0 w-7">De:</span>
+            <input
+              type="datetime-local"
+              value={customStartLocal}
+              max={customEndLocal || undefined}
+              onChange={(e) => {
+                setCustomStartLocal(e.target.value);
+                setRainRangeMode('custom');
+              }}
+              aria-label="Data e hora inicial do acumulado em Brasília"
+              className="flex-1 sm:w-auto px-2.5 py-1.5 rounded-md border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] font-mono text-xs text-[#14213D] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#FF8244]"
+            />
+          </label>
+          <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-[#E5E5E5]/80">
+            <span className="font-medium shrink-0 w-7">Até:</span>
+            <input
+              type="datetime-local"
+              value={customEndLocal}
+              min={customStartLocal || undefined}
+              onChange={(e) => {
+                setCustomEndLocal(e.target.value);
+                setRainRangeMode('custom');
+              }}
+              aria-label="Data e hora final do acumulado em Brasília"
+              className="flex-1 sm:w-auto px-2.5 py-1.5 rounded-md border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] font-mono text-xs text-[#14213D] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#FF8244]"
+            />
+          </label>
+          <div className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 lg:ml-auto">
+            {isCustomPeriodValid ? (
+              <span>
+                Janela: <strong className="text-[#14213D] dark:text-white">{customPeriodLabel}</strong>
+              </span>
+            ) : (
+              <span className="text-rose-600 dark:text-rose-400 font-medium">
+                A data/hora final deve ser posterior à inicial.
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    );
   };
   const [stationQuery, setStationQuery] = useState('');
   const [historyMode, setHistoryMode] = useState<'horario' | 'diario' | 'mensal'>('diario');
@@ -766,6 +921,15 @@ export default function App() {
     return allHourlyPoints.filter((p) => p.dayLabel === chartDayFilter);
   }, [chartDayFilter, hourlyPoints, allHourlyPoints]);
 
+  const getEffectiveStationRain = (st: EstacaoPluvio): number | null => {
+    if (rainRangeMode === 'custom') {
+      return isCustomPeriodValid
+        ? computeStationRainInRange(st.codigo, customStartMs, customEndMs, historico)
+        : null;
+    }
+    return getStationRainByHours(st, rainHorizonHours);
+  };
+
   const filteredStations = useMemo(() => {
     const list = acumulados?.estacoes ?? [];
     const filtered = list.filter((st) => {
@@ -781,19 +945,26 @@ export default function App() {
     return filtered.slice().sort((a, b) => {
       if (a.categoria === 'inea' && b.categoria !== 'inea') return 1;
       if (b.categoria === 'inea' && a.categoria !== 'inea') return -1;
-      const valA = getStationRainByHours(a, rainHorizonHours) ?? -1;
-      const valB = getStationRainByHours(b, rainHorizonHours) ?? -1;
+      const valA = getEffectiveStationRain(a) ?? -1;
+      const valB = getEffectiveStationRain(b) ?? -1;
       if (valB !== valA) return valB - valA;
       return (a.nome_curto || a.nome).localeCompare(b.nome_curto || b.nome);
     });
-  }, [acumulados, networkFilter, stationQuery, rainHorizonHours]);
+  }, [acumulados, networkFilter, stationQuery, rainHorizonHours, rainRangeMode, customStartMs, customEndMs, historico]);
 
   const rainHorizonStats = useMemo(() => {
     const pluviometricas = (acumulados?.estacoes ?? []).filter((s) => s.categoria !== 'inea');
     const vals = pluviometricas
-      .map((st) => ({ st, val: getStationRainByHours(st, rainHorizonHours) }))
+      .map((st) => ({ st, val: getEffectiveStationRain(st) }))
       .filter((item): item is { st: EstacaoPluvio; val: number } => item.val !== null);
     if (vals.length === 0) {
+      if (rainRangeMode === 'custom') {
+        return {
+          avg: null,
+          maxVal: null,
+          maxName: isCustomPeriodValid ? 'Sem registros no período' : 'Defina início < fim',
+        };
+      }
       return {
         avg: acumulados?.resumo.media_chuva_24h ?? null,
         maxVal: acumulados?.resumo.maior_acumulado_24h ?? null,
@@ -807,7 +978,7 @@ export default function App() {
       maxVal: top.val,
       maxName: top.val > 0 ? top.st.nome_curto || top.st.nome : 'Sem chuva registrada no período',
     };
-  }, [acumulados, rainHorizonHours]);
+  }, [acumulados, rainHorizonHours, rainRangeMode, customStartMs, customEndMs, isCustomPeriodValid, historico]);
 
   const riverDates = useMemo(() => {
     const raw = acumulados?.estacao_rio_jundia?.historico_recente ?? [];
@@ -904,7 +1075,19 @@ export default function App() {
   }, [boletimOficial, selectedBoletimDate, boletimDates]);
 
   const handleDownloadStationsCsv = () => {
-    const headers = ['Codigo', 'Estacao', 'Bairro', 'Rede', '1h', '4h', '12h', '24h', '48h', '96h'];
+    const headers = [
+      'Codigo',
+      'Estacao',
+      'Bairro',
+      'Rede',
+      '1h',
+      '4h',
+      '12h',
+      '24h',
+      '48h',
+      '96h',
+      ...(rainRangeMode === 'custom' ? [`"Periodo_${customPeriodLabel}"`] : []),
+    ];
     const rows = filteredStations.map((s) => [
       s.codigo,
       `"${s.nome}"`,
@@ -916,6 +1099,7 @@ export default function App() {
       s.chuva_24h ?? '',
       s.chuva_48h ?? '',
       s.chuva_96h ?? '',
+      ...(rainRangeMode === 'custom' ? [getEffectiveStationRain(s) ?? ''] : []),
     ]);
     const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -3730,7 +3914,7 @@ export default function App() {
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-1">
                       <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1.5 align-middle" aria-hidden="true" />
-                      Síntese da rede oficial no horizonte de {rainHorizonHours}h · Tempo Real: {acumulados?.atualizacao || '--'}
+                      Síntese da rede oficial {rainRangeMode === 'custom' ? `no período ${customPeriodLabel}` : `no horizonte de ${rainHorizonHours}h`} · Tempo Real: {acumulados?.atualizacao || '--'}
                     </p>
                   </div>
 
@@ -3770,7 +3954,7 @@ export default function App() {
                         key={h}
                         onClick={() => selectRainHorizon(h)}
                         className={`px-2.5 py-1 text-xs font-mono rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                          rainHorizonHours === h
+                          isHorizonActive(h)
                             ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
                             : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
                         }`}
@@ -3778,13 +3962,28 @@ export default function App() {
                         {h}h
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      onClick={() => applyCustomPeriodPreset()}
+                      className={`px-2.5 py-1 text-xs font-mono rounded-md transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
+                        rainRangeMode === 'custom'
+                          ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
+                          : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
+                      }`}
+                      title="Selecionar data e hora inicial e final específicas (BRT)"
+                    >
+                      <Calendar className="w-3 h-3" />
+                      <span>Período</span>
+                    </button>
                   </div>
                 </div>
+
+                {rainRangeMode === 'custom' && renderCustomPeriodPicker()}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="p-4 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
                     <div className="text-xs text-slate-500 dark:text-[#E5E5E5]/70">
-                      Média Municipal ({rainHorizonHours}h)
+                      Média Municipal ({activeRainPeriodLabel})
                     </div>
                     <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#14213D] dark:text-white mt-1.5 tabular-nums">
                       {rainHorizonStats.avg !== null ? `${rainHorizonStats.avg.toFixed(1)} mm` : '--'}
@@ -3796,7 +3995,7 @@ export default function App() {
 
                   <div className="p-4 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
                     <div className="text-xs text-slate-500 dark:text-[#E5E5E5]/70">
-                      Maior Acumulado ({rainHorizonHours}h)
+                      Maior Acumulado ({activeRainPeriodLabel})
                     </div>
                     <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#FF8244] mt-1.5 tabular-nums">
                       {rainHorizonStats.maxVal !== null ? `${rainHorizonStats.maxVal.toFixed(1)} mm` : '--'}
@@ -4020,7 +4219,7 @@ export default function App() {
                           key={h}
                           onClick={() => selectRainHorizon(h)}
                           className={`px-2.5 py-1 text-xs font-mono rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                            rainHorizonHours === h
+                            isHorizonActive(h)
                               ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
                               : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
                           }`}
@@ -4028,6 +4227,19 @@ export default function App() {
                           {h}h
                         </button>
                       ))}
+                      <button
+                        type="button"
+                        onClick={() => applyCustomPeriodPreset()}
+                        className={`px-2.5 py-1 text-xs font-mono rounded-md transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
+                          rainRangeMode === 'custom'
+                            ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
+                            : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
+                        }`}
+                        title="Selecionar data e hora inicial e final específicas (BRT)"
+                      >
+                        <Calendar className="w-3 h-3" />
+                        <span>Período</span>
+                      </button>
                     </div>
 
                     <label className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-[#E5E5E5]/70">
@@ -4042,10 +4254,11 @@ export default function App() {
                           setRainHorizonInput(raw);
                           const v = parseInt(raw, 10);
                           if (!isNaN(v) && v >= 1) {
+                            setRainRangeMode('horizon');
                             setRainHorizonHours(Math.min(96, v));
                           }
                         }}
-                        onBlur={() => selectRainHorizon(parseInt(rainHorizonInput, 10) || 24)}
+                        onBlur={() => { if (rainRangeMode === 'horizon') selectRainHorizon(parseInt(rainHorizonInput, 10) || 24); }}
                         aria-label="Horizonte de tempo personalizado em horas"
                         className="w-14 px-2 py-1 rounded-md border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#0B1324] font-mono font-semibold text-center text-[#14213D] dark:text-white focus:outline-none focus:ring-1 focus:ring-[#FF8244]"
                       />
@@ -4054,9 +4267,11 @@ export default function App() {
                   </div>
 
                   <div className="text-xs font-mono text-slate-500 dark:text-[#E5E5E5]/70">
-                    Ordenado por <span className="font-semibold text-[#14213D] dark:text-white">{rainHorizonHours}h</span>
+                    Ordenado por <span className="font-semibold text-[#14213D] dark:text-white">{activeRainPeriodLabel}</span>
                   </div>
                 </div>
+
+                {rainRangeMode === 'custom' && renderCustomPeriodPicker()}
               </div>
             )}
 
@@ -4069,7 +4284,7 @@ export default function App() {
                       Estações da Rede Municipal & Entorno
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
-                      Acumulados ordenados pelo horizonte de {rainHorizonHours}h · {filteredStations.length} estações exibidas
+                      Acumulados ordenados {rainRangeMode === 'custom' ? `pelo período ${customPeriodLabel}` : `pelo horizonte de ${rainHorizonHours}h`} · {filteredStations.length} estações exibidas
                     </p>
                   </div>
                 </div>
@@ -4078,8 +4293,8 @@ export default function App() {
                   {filteredStations.map((st, idx) => {
                     const isOnline = st.online !== false;
                     const isInea = st.categoria === 'inea';
-                    const rankNum = st.ranking ?? (isInea ? null : idx + 1);
-                    const selectedRain = getStationRainByHours(st, rainHorizonHours);
+                    const rankNum = rainRangeMode === 'custom' ? (isInea ? null : idx + 1) : (st.ranking ?? (isInea ? null : idx + 1));
+                    const selectedRain = getEffectiveStationRain(st);
                     const isStandardHorizon = [1, 4, 12, 24, 36, 48, 96].includes(rainHorizonHours);
                     const formatMm = (v: number | null | undefined) =>
                       v !== null && v !== undefined ? `${Number(v).toFixed(1).replace('.', ',')} mm` : '--';
@@ -4109,7 +4324,7 @@ export default function App() {
 
                     const chHoje = st.chuva_hoje ?? 0;
                     const chuvaTaxa = st.chuva_taxa_atual ?? 0;
-                    const rainValForRank = getStationRainByHours(st, rainHorizonHours) ?? 0;
+                    const rainValForRank = getEffectiveStationRain(st) ?? 0;
                     const showTopBadge = !isInea && isOnline && rankNum === 1 && rainValForRank > 0;
 
                     const nivelRioStr = st.nivel_rio || rj?.nivel_rio || '--';
@@ -4199,9 +4414,13 @@ export default function App() {
                                   </span>
                                 </div>
 
-                                {((pluvio24 !== undefined && pluvio24 !== null) ||
+                                {(rainRangeMode === 'custom' ||
+                                  (pluvio24 !== undefined && pluvio24 !== null) ||
                                   (pluvio96 !== undefined && pluvio96 !== null)) && (
-                                  <div className="pt-2 border-t border-[#E5E5E5] dark:border-[#233354] flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/75">
+                                  <div className="pt-2 border-t border-[#E5E5E5] dark:border-[#233354] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/75">
+                                    {rainRangeMode === 'custom' && (
+                                      <span>Período: <strong className="text-[#FF8244]">{formatMm(selectedRain)}</strong></span>
+                                    )}
                                     <span>Pluviômetro 24h: <strong className="text-[#14213D] dark:text-white">{formatMm(pluvio24)}</strong></span>
                                     <span>96h: <strong className="text-[#14213D] dark:text-white">{formatMm(pluvio96)}</strong></span>
                                   </div>
@@ -4215,36 +4434,38 @@ export default function App() {
                           ) : (
                             /* Corpo Pluviométrico Minimalista */
                             <div className="space-y-3 pt-3 border-t border-[#E5E5E5] dark:border-[#233354]">
-                              {!isStandardHorizon && (
-                                <div className="flex items-center justify-between font-mono text-xs pb-2 border-b border-[#E5E5E5] dark:border-[#233354]">
-                                  <span className="text-slate-500 dark:text-[#E5E5E5]/70">Horizonte ({rainHorizonHours}h)</span>
-                                  <strong className="text-[#FF8244] tabular-nums">{formatMm(selectedRain)}</strong>
+                              {(rainRangeMode === 'custom' || !isStandardHorizon) && (
+                                <div className="flex items-center justify-between gap-2 font-mono text-xs pb-2 border-b border-[#E5E5E5] dark:border-[#233354]">
+                                  <span className="text-slate-500 dark:text-[#E5E5E5]/70">
+                                    {rainRangeMode === 'custom' ? `Período (${customPeriodLabel})` : `Horizonte (${rainHorizonHours}h)`}
+                                  </span>
+                                  <strong className="text-[#FF8244] tabular-nums whitespace-nowrap shrink-0">{formatMm(selectedRain)}</strong>
                                 </div>
                               )}
 
                               {/* Janelas Principais: 24h · 36h · 48h */}
                               <div className="grid grid-cols-3 divide-x divide-[#E5E5E5] dark:divide-[#233354] text-center font-mono text-xs">
                                 <div className="px-1">
-                                  <span className={`text-[10px] uppercase block ${rainHorizonHours === 24 ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/65'}`}>
+                                  <span className={`text-[10px] uppercase block ${isHorizonActive(24) ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/65'}`}>
                                     24 Horas
                                   </span>
-                                  <strong className={`tabular-nums mt-0.5 block ${rainHorizonHours === 24 ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'}`}>
+                                  <strong className={`tabular-nums mt-0.5 block ${isHorizonActive(24) ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'}`}>
                                     {formatMm(st.chuva_24h)}
                                   </strong>
                                 </div>
                                 <div className="px-1">
-                                  <span className={`text-[10px] uppercase block ${rainHorizonHours === 36 ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/65'}`}>
+                                  <span className={`text-[10px] uppercase block ${isHorizonActive(36) ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/65'}`}>
                                     36 Horas
                                   </span>
-                                  <strong className={`tabular-nums mt-0.5 block ${rainHorizonHours === 36 ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'}`}>
+                                  <strong className={`tabular-nums mt-0.5 block ${isHorizonActive(36) ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'}`}>
                                     {formatMm(st.chuva_36h ?? st.chuva_24h)}
                                   </strong>
                                 </div>
                                 <div className="px-1">
-                                  <span className={`text-[10px] uppercase block ${rainHorizonHours === 48 ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/65'}`}>
+                                  <span className={`text-[10px] uppercase block ${isHorizonActive(48) ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/65'}`}>
                                     48 Horas
                                   </span>
-                                  <strong className={`tabular-nums mt-0.5 block ${rainHorizonHours === 48 ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'}`}>
+                                  <strong className={`tabular-nums mt-0.5 block ${isHorizonActive(48) ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'}`}>
                                     {formatMm(st.chuva_48h)}
                                   </strong>
                                 </div>
@@ -4253,20 +4474,20 @@ export default function App() {
                               {/* Janelas Complementares: 1h · 4h · 12h · 96h */}
                               <div className="grid grid-cols-4 gap-1 pt-2.5 border-t border-[#E5E5E5] dark:border-[#233354] text-center font-mono text-[11px]">
                                 <div>
-                                  <span className={`text-[10px] block ${rainHorizonHours === 1 ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/60'}`}>1h</span>
-                                  <span className={`tabular-nums ${rainHorizonHours === 1 ? 'text-[#FF8244] font-semibold' : 'text-[#14213D] dark:text-white'}`}>{formatMm(st.chuva_1h)}</span>
+                                  <span className={`text-[10px] block ${isHorizonActive(1) ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/60'}`}>1h</span>
+                                  <span className={`tabular-nums ${isHorizonActive(1) ? 'text-[#FF8244] font-semibold' : 'text-[#14213D] dark:text-white'}`}>{formatMm(st.chuva_1h)}</span>
                                 </div>
                                 <div>
-                                  <span className={`text-[10px] block ${rainHorizonHours === 4 ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/60'}`}>4h</span>
-                                  <span className={`tabular-nums ${rainHorizonHours === 4 ? 'text-[#FF8244] font-semibold' : 'text-[#14213D] dark:text-white'}`}>{formatMm(st.chuva_4h)}</span>
+                                  <span className={`text-[10px] block ${isHorizonActive(4) ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/60'}`}>4h</span>
+                                  <span className={`tabular-nums ${isHorizonActive(4) ? 'text-[#FF8244] font-semibold' : 'text-[#14213D] dark:text-white'}`}>{formatMm(st.chuva_4h)}</span>
                                 </div>
                                 <div>
-                                  <span className={`text-[10px] block ${rainHorizonHours === 12 ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/60'}`}>12h</span>
-                                  <span className={`tabular-nums ${rainHorizonHours === 12 ? 'text-[#FF8244] font-semibold' : 'text-[#14213D] dark:text-white'}`}>{formatMm(st.chuva_12h)}</span>
+                                  <span className={`text-[10px] block ${isHorizonActive(12) ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/60'}`}>12h</span>
+                                  <span className={`tabular-nums ${isHorizonActive(12) ? 'text-[#FF8244] font-semibold' : 'text-[#14213D] dark:text-white'}`}>{formatMm(st.chuva_12h)}</span>
                                 </div>
                                 <div>
-                                  <span className={`text-[10px] block ${rainHorizonHours === 96 ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/60'}`}>96h</span>
-                                  <span className={`tabular-nums ${rainHorizonHours === 96 ? 'text-[#FF8244] font-semibold' : 'text-[#14213D] dark:text-white'}`}>{formatMm(st.chuva_96h)}</span>
+                                  <span className={`text-[10px] block ${isHorizonActive(96) ? 'text-[#FF8244] font-semibold' : 'text-slate-500 dark:text-[#E5E5E5]/60'}`}>96h</span>
+                                  <span className={`tabular-nums ${isHorizonActive(96) ? 'text-[#FF8244] font-semibold' : 'text-[#14213D] dark:text-white'}`}>{formatMm(st.chuva_96h)}</span>
                                 </div>
                               </div>
 
@@ -4436,7 +4657,7 @@ export default function App() {
                     Tabela Comparativa da Rede Pluviométrica
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-1">
-                    Comparativo ordenado pelo acumulado de {rainHorizonHours}h · Atualização: {acumulados?.atualizacao || '--'}
+                    Comparativo ordenado {rainRangeMode === 'custom' ? `pelo período ${customPeriodLabel}` : `pelo acumulado de ${rainHorizonHours}h`} · Atualização: {acumulados?.atualizacao || '--'}
                   </p>
                 </div>
 
@@ -4445,13 +4666,13 @@ export default function App() {
                   {/* Seletor de Horizonte Rápido no Celular */}
                   <div className="md:hidden pb-3">
                     <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 mb-1.5 font-medium">Acumulado em destaque:</div>
-                    <div className="grid grid-cols-7 gap-1 p-1 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg text-center text-xs">
+                    <div className="grid grid-cols-4 sm:grid-cols-8 gap-1 p-1 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg text-center text-xs">
                       {[1, 4, 12, 24, 36, 48, 96].map((h) => (
                         <button
                           key={h}
                           onClick={() => selectRainHorizon(h)}
                           className={`py-1 rounded font-mono font-medium transition-colors cursor-pointer ${
-                            rainHorizonHours === h
+                            isHorizonActive(h)
                               ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-bold shadow-2xs'
                               : 'text-slate-600 dark:text-[#E5E5E5]/70'
                           }`}
@@ -4459,19 +4680,24 @@ export default function App() {
                           {h}h
                         </button>
                       ))}
+                      <button
+                        type="button"
+                        onClick={() => applyCustomPeriodPreset()}
+                        className={`py-1 rounded font-mono font-medium transition-colors cursor-pointer ${
+                          rainRangeMode === 'custom'
+                            ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-bold shadow-2xs'
+                            : 'text-slate-600 dark:text-[#E5E5E5]/70'
+                        }`}
+                      >
+                        Período
+                      </button>
                     </div>
                   </div>
 
                   {/* Cards no Celular (md:hidden) */}
                   <div className="md:hidden space-y-2.5">
                     {filteredStations.map((st) => {
-                      const rainVal =
-                        rainHorizonHours === 1 ? st.chuva_1h :
-                        rainHorizonHours === 4 ? st.chuva_4h :
-                        rainHorizonHours === 12 ? st.chuva_12h :
-                        rainHorizonHours === 24 ? st.chuva_24h :
-                        rainHorizonHours === 36 ? st.chuva_36h :
-                        rainHorizonHours === 48 ? st.chuva_48h : st.chuva_96h;
+                      const rainVal = getEffectiveStationRain(st);
 
                       return (
                         <div
@@ -4488,7 +4714,7 @@ export default function App() {
                               </div>
                             </div>
                             <div className="text-right shrink-0">
-                              <span className="text-[10px] text-slate-400 dark:text-[#E5E5E5]/50 block">{rainHorizonHours}h acumulado</span>
+                              <span className="text-[10px] text-slate-400 dark:text-[#E5E5E5]/50 block">{rainRangeMode === 'custom' ? customPeriodLabel : `${rainHorizonHours}h acumulado`}</span>
                               <span className={`text-base font-mono font-bold ${
                                 rainVal && rainVal > 0 ? 'text-[#FF8244]' : 'text-slate-600 dark:text-[#E5E5E5]/80'
                               }`}>
@@ -4520,13 +4746,18 @@ export default function App() {
                               <button
                                 onClick={() => selectRainHorizon(h)}
                                 className={`cursor-pointer hover:text-[#14213D] dark:hover:text-white ${
-                                  rainHorizonHours === h ? 'text-[#FF8244] font-semibold underline underline-offset-4' : ''
+                                  isHorizonActive(h) ? 'text-[#FF8244] font-semibold underline underline-offset-4' : ''
                                 }`}
                               >
                                 {h}h
                               </button>
                             </th>
                           ))}
+                          {rainRangeMode === 'custom' && (
+                            <th className="py-3 px-2.5 font-semibold text-right whitespace-nowrap text-[#FF8244]" title={customPeriodLabel}>
+                              Período
+                            </th>
+                          )}
                           <th className="py-3 pl-4 font-medium whitespace-nowrap">Leitura</th>
                         </tr>
                       </thead>
@@ -4547,27 +4778,35 @@ export default function App() {
                             <td className="py-4 px-3 text-xs text-slate-600 dark:text-[#E5E5E5]/80 whitespace-nowrap align-top">
                               {st.rede}
                             </td>
-                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${rainHorizonHours === 1 ? 'font-semibold text-[#FF8244]' : ''}`}>
+                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${isHorizonActive(1) ? 'font-semibold text-[#FF8244]' : ''}`}>
                               {st.chuva_1h !== null ? st.chuva_1h.toFixed(1) : '--'}
                             </td>
-                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${rainHorizonHours === 4 ? 'font-semibold text-[#FF8244]' : ''}`}>
+                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${isHorizonActive(4) ? 'font-semibold text-[#FF8244]' : ''}`}>
                               {st.chuva_4h !== null ? st.chuva_4h.toFixed(1) : '--'}
                             </td>
-                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${rainHorizonHours === 12 ? 'font-semibold text-[#FF8244]' : ''}`}>
+                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${isHorizonActive(12) ? 'font-semibold text-[#FF8244]' : ''}`}>
                               {st.chuva_12h !== null ? st.chuva_12h.toFixed(1) : '--'}
                             </td>
-                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${rainHorizonHours === 24 ? 'font-semibold text-[#FF8244]' : ''}`}>
+                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${isHorizonActive(24) ? 'font-semibold text-[#FF8244]' : ''}`}>
                               {st.chuva_24h !== null ? st.chuva_24h.toFixed(1) : '--'}
                             </td>
-                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${rainHorizonHours === 36 ? 'font-semibold text-[#FF8244]' : ''}`}>
+                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${isHorizonActive(36) ? 'font-semibold text-[#FF8244]' : ''}`}>
                               {st.chuva_36h !== null && st.chuva_36h !== undefined ? st.chuva_36h.toFixed(1) : '--'}
                             </td>
-                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${rainHorizonHours === 48 ? 'font-semibold text-[#FF8244]' : ''}`}>
+                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${isHorizonActive(48) ? 'font-semibold text-[#FF8244]' : ''}`}>
                               {st.chuva_48h !== null ? st.chuva_48h.toFixed(1) : '--'}
                             </td>
-                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${rainHorizonHours === 96 ? 'font-semibold text-[#FF8244]' : ''}`}>
+                            <td className={`py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top ${isHorizonActive(96) ? 'font-semibold text-[#FF8244]' : ''}`}>
                               {st.chuva_96h !== null ? st.chuva_96h.toFixed(1) : '--'}
                             </td>
+                            {rainRangeMode === 'custom' && (() => {
+                              const customVal = getEffectiveStationRain(st);
+                              return (
+                                <td className="py-4 px-2.5 text-right font-mono text-xs tabular-nums whitespace-nowrap align-top font-semibold text-[#FF8244]">
+                                  {customVal !== null ? customVal.toFixed(1) : '--'}
+                                </td>
+                              );
+                            })()}
                             <td className="py-4 pl-4 text-xs font-mono text-slate-500 dark:text-[#E5E5E5]/70 whitespace-nowrap align-top">
                               {st.ultima_leitura || '--'}
                             </td>

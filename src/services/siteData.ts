@@ -1,9 +1,19 @@
-import { enrichAcumuladosWithLiveTelemetry, selectLiveWindStation } from './liveTelemetry';
+import {
+  computeStationRainInRange,
+  enrichAcumuladosWithLiveTelemetry,
+  hasStationRainBuckets,
+  selectLiveWindStation,
+} from './liveTelemetry';
 import { normalizeLiveInmetAlerts, reconcileLiveRainConsensus } from './liveRainConsensus';
 import type { HeatIndicesDataset } from './heatIndex';
 import type { WindRoseDataset, WindSampleRaw } from './windRose';
 
-export { enrichAcumuladosWithLiveTelemetry, selectLiveWindStation };
+export {
+  computeStationRainInRange,
+  enrichAcumuladosWithLiveTelemetry,
+  hasStationRainBuckets,
+  selectLiveWindStation,
+};
 export type { HeatIndicesDataset, WindRoseDataset, WindSampleRaw };
 
 export const SITE_BASE = '.';

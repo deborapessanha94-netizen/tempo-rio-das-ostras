@@ -1,4 +1,4 @@
-import type { AcumuladosDataset, EstacaoPluvio, RioJundiaData, WindSampleRaw } from './siteData';
+import type { AcumuladosDataset, EstacaoPluvio, HistoricoEstacoesDataset, RioJundiaData, WindSampleRaw } from './siteData';
 import { computeRothfuszHeatIndexC } from './heatIndex';
 
 const KNOWN_WU_KEYS = [
@@ -197,7 +197,73 @@ function degToCardinalPt(deg: number | null): string | null {
   return dirs[Math.round(norm / 22.5) % 16];
 }
 
+export interface RainBucket {
+  ms: number;
+  val: number;
+}
+
+const stationRainBuckets: Record<string, RainBucket[]> = {};
+
+export function hasStationRainBuckets(codigo?: string): boolean {
+  if (codigo) return Array.isArray(stationRainBuckets[codigo]) && stationRainBuckets[codigo].length > 0;
+  return Object.keys(stationRainBuckets).length > 0;
+}
+
+export function computeStationRainInRange(
+  codigo: string,
+  startMs: number,
+  endMs: number,
+  historico?: HistoricoEstacoesDataset | null
+): number | null {
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs <= startMs) {
+    return null;
+  }
+
+  const buckets = stationRainBuckets[codigo];
+  const hasBuckets = Array.isArray(buckets) && buckets.length > 0;
+  const minBucketMs = hasBuckets ? buckets[0].ms : Infinity;
+  const histKey = codigo === 'PCD 18789' ? 'PCD18789' : codigo;
+  const histRows = Array.isArray(historico?.registros_horarios) ? historico!.registros_horarios : [];
+
+  let total = 0;
+  let countPoints = 0;
+
+  if (!hasBuckets || startMs < minBucketMs - 3600 * 1000) {
+    const histUpperMs = hasBuckets ? Math.min(endMs, minBucketMs - 60 * 1000) : endMs;
+    for (const row of histRows) {
+      const hVal = row?.chuva_por_estacao?.[histKey];
+      if (hVal === undefined || hVal === null) continue;
+      const hm = String(row.horario || '').slice(0, 5);
+      if (!row.data_iso || hm.length < 5) continue;
+      const rowMs = Date.parse(`${row.data_iso}T${hm}:00-03:00`);
+      if (!Number.isFinite(rowMs)) continue;
+      if (rowMs > startMs && rowMs <= histUpperMs) {
+        total += Math.max(0, Number(hVal) || 0);
+        countPoints++;
+      }
+    }
+  }
+
+  if (hasBuckets) {
+    for (const b of buckets) {
+      if (b.ms > startMs && b.ms <= endMs) {
+        total += Math.max(0, b.val || 0);
+        countPoints++;
+      }
+    }
+  }
+
+  if (countPoints === 0) {
+    const maxBucketMs = hasBuckets ? buckets[buckets.length - 1].ms : -Infinity;
+    const coveredByLive = hasBuckets && endMs >= minBucketMs && startMs <= maxBucketMs;
+    if (!coveredByLive) return null;
+  }
+
+  return Math.round(total * 10) / 10;
+}
+
 interface WuStationCache {
+  baseBuckets?: RainBucket[];
   todayIso: string;
   fullFetchMs: number;
   hourlyFetchMs: number;
@@ -338,6 +404,10 @@ async function fetchJundiaLiveSnapshot(
       .sort((a, b) => a._ms - b._ms);
 
     if (normalizedHist.length > 0) {
+      stationRainBuckets['INEA 2241036'] = normalizedHist.map((pt) => ({
+        ms: pt._ms,
+        val: Math.max(0, Number(pt.chuva_15min ?? pt.chuva ?? 0) || 0),
+      }));
       histRecent = normalizedHist.slice(-24).map(({ _ms, ...rest }) => rest);
       const lastPt = normalizedHist[normalizedHist.length - 1];
       const prevPt = normalizedHist[Math.max(0, normalizedHist.length - 4)];
@@ -617,6 +687,8 @@ async function fetchWuStationLive(
           if (gHi !== null && (rajadaMax24h === null || gHi > rajadaMax24h)) rajadaMax24h = gHi;
         }
       }
+      buckets.sort((a, b) => a.ms - b.ms);
+      stationRainBuckets[pid] = buckets;
       const sumHrs = (hrs: number) => {
         const cutoff = nowMs - hrs * 3600 * 1000;
         return round1(buckets.reduce((s, b) => (b.ms > cutoff ? s + b.val : s), 0), 0);
@@ -780,6 +852,10 @@ async function fetchWuStationLive(
     chuva36h = Math.max(round1(prev.baseAcc.h36 + deltaRain, 0), chuva24h);
     chuva48h = Math.max(round1(prev.baseAcc.h48 + deltaRain, 0), chuva36h);
     chuva96h = Math.max(round1(prev.baseAcc.h96 + deltaRain, 0), chuva48h);
+    if (Array.isArray(prev.baseBuckets) && prev.baseBuckets.length > 0) {
+      const tailMs = Number.isFinite(obsMs) ? obsMs : nowMs;
+      stationRainBuckets[pid] = deltaRain > 0 ? [...prev.baseBuckets, { ms: tailMs, val: deltaRain }] : prev.baseBuckets;
+    }
     ventoMax24h = prev.ventoMax24h ?? ventoMaxHoje;
     rajadaMax24h = prev.rajadaMax24h ?? rajadaMaxHoje;
   } else {
@@ -924,7 +1000,8 @@ async function fetchWuStationLive(
       }
     }
 
-    const combined = priorBuckets.concat(today5mBuckets.length > 0 ? today5mBuckets : todayHourlyBuckets);
+    const combined = priorBuckets.concat(today5mBuckets.length > 0 ? today5mBuckets : todayHourlyBuckets).sort((a, b) => a.ms - b.ms);
+    stationRainBuckets[pid] = combined;
     if (combined.length > 0) {
       const sumHours = (hrs: number) => {
         const cutoff = refMs - hrs * 3600 * 1000;
@@ -1033,6 +1110,7 @@ async function fetchWuStationLive(
     histObs,
     baseChuvaHoje,
     baseAcc,
+    baseBuckets: stationRainBuckets[pid] ? [...stationRainBuckets[pid]] : prev?.baseBuckets,
     inicioChuvaHoje,
     ventoMaxHoje,
     horaVentoMaxHoje,
@@ -1163,6 +1241,7 @@ async function fetchCemadenStationLive(
 
   if (pts.length === 0) return cached?.patch ?? null;
   pts.sort((a, b) => a.utcMs - b.utcMs);
+  stationRainBuckets[`PCD ${cid}`] = pts.map((p) => ({ ms: p.utcMs, val: p.val }));
 
   const todayIso = getBrtParts(nowMs).dateIso;
   const lastPt = pts[pts.length - 1];
