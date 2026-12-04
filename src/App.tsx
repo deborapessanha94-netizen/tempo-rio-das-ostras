@@ -3229,7 +3229,7 @@ export default function App() {
                                   </span>
                                 )}
                               </div>
-                              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-1">
+                              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mt-1">
                                 <span className="font-bold text-[#14213D] dark:text-white text-xs leading-tight">
                                   {prevDiaObj
                                     ? `${Number(prevDiaObj.chuva_media_modelos_mm ?? 0).toFixed(1)} mm (${probObj?.probabilidade_pct ?? prevDiaObj.chuva_prob_pct ?? '--'}%)`
@@ -3244,7 +3244,7 @@ export default function App() {
                                 )}
                               </div>
                               {srcBits.length > 0 && (
-                                <span className="text-[9px] text-slate-500 dark:text-[#E5E5E5]/60 block mt-0.5 leading-tight">
+                                <span className="text-[9.5px] text-slate-500 dark:text-[#E5E5E5]/60 block mt-1 leading-[1.35]">
                                   {srcBits.join(' · ')}
                                 </span>
                               )}
@@ -3271,15 +3271,15 @@ export default function App() {
                       const col1 = isCarousel ? d.informe_populacao.slice(0, mid) : d.informe_populacao;
                       const col2 = isCarousel ? d.informe_populacao.slice(mid) : [];
                       return (
-                        <div className="p-2.5 sm:p-3 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/65 border-[#E5E5E5] dark:border-[#233354]">
-                          <div className={col2.length > 0 ? 'grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1' : ''}>
-                            <div className="space-y-1 text-[11.5px] sm:text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.34] text-left">
+                        <div className="p-3 sm:p-4 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/65 border-[#E5E5E5] dark:border-[#233354]">
+                          <div className={col2.length > 0 ? 'grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-2' : ''}>
+                            <div className="space-y-2 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.52] text-left">
                               {col1.map((paragrafo, pIdx) => (
                                 <p key={pIdx}>{paragrafo}</p>
                               ))}
                             </div>
                             {col2.length > 0 && (
-                              <div className="space-y-1 text-[11.5px] sm:text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.34] text-left md:border-l md:border-[#E5E5E5] dark:md:border-[#233354] md:pl-4">
+                              <div className="space-y-2 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.52] text-left md:border-l md:border-[#E5E5E5] dark:md:border-[#233354] md:pl-5">
                                 {col2.map((paragrafo, pIdx) => (
                                   <p key={mid + pIdx}>{paragrafo}</p>
                                 ))}
@@ -3289,8 +3289,8 @@ export default function App() {
                         </div>
                       );
                     })() : textoOficial ? (
-                      <div className="p-2.5 sm:p-3 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/65 border-[#E5E5E5] dark:border-[#233354]">
-                        <p className="text-[11.5px] sm:text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.34] text-left">
+                      <div className="p-3 sm:p-4 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/65 border-[#E5E5E5] dark:border-[#233354]">
+                        <p className="text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.52] text-left">
                           {textoOficial}
                         </p>
                       </div>
