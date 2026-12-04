@@ -292,6 +292,55 @@ function formatShortBrtPeriod(startLocal: string, endLocal: string): string {
   return `${fmtOne(startLocal)} → ${fmtOne(endLocal)}`;
 }
 
+function formatForecastDayChipMeta(diaStr: string) {
+  const raw = String(diaStr || '').trim();
+  const bounds = getBrtDateTimeLocalBounds();
+  const toBrDate = (isoDate: string) => {
+    const [y, m, d] = isoDate.split('-');
+    return `${d}/${m}/${y}`;
+  };
+  const todayBr = toBrDate(bounds.todayDate);
+  const todayMidMs = Date.parse(`${bounds.todayDate}T12:00:00-03:00`);
+  const tmrIso = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date(todayMidMs + 24 * 3600 * 1000));
+  const tomorrowBr = toBrDate(tmrIso);
+
+  const fullMatch = raw.match(/(\d{2}\/\d{2}\/\d{4})/);
+  const shortMatch = raw.match(/(\d{2}\/\d{2})/);
+  const fullDate = fullMatch ? fullMatch[1] : '';
+  const shortDate = shortMatch ? shortMatch[1] : '';
+
+  const isToday = Boolean(fullDate && fullDate === todayBr);
+  const isTomorrow = Boolean(fullDate && fullDate === tomorrowBr);
+
+  const firstWord = raw.split(/[\s–—-]+/)[0] || '';
+  const dayMap: Record<string, string> = {
+    DOMINGO: 'Dom',
+    SEGUNDA: 'Seg',
+    TERÇA: 'Ter',
+    TERCA: 'Ter',
+    QUARTA: 'Qua',
+    QUINTA: 'Qui',
+    SEXTA: 'Sex',
+    SÁBADO: 'Sáb',
+    SABADO: 'Sáb',
+  };
+  const keyWord = firstWord.replace(/-FEIRA$/i, '').toUpperCase();
+  const shortWeek = dayMap[keyWord] || (firstWord ? firstWord.slice(0, 3) : raw.slice(0, 6));
+
+  const chipLabel = isToday
+    ? `Hoje${shortDate ? ` · ${shortDate}` : ''}`
+    : isTomorrow
+      ? `Amanhã${shortDate ? ` · ${shortDate}` : ''}`
+      : `${shortWeek}${shortDate ? ` · ${shortDate}` : ''}`;
+
+  return { chipLabel, shortWeek, shortDate, isToday, isTomorrow };
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<SectionTab>(() => {
     try {
@@ -589,6 +638,18 @@ export default function App() {
   const [riverDateFilter, setRiverDateFilter] = useState<string>('all');
 
   const [orlaDay, setOrlaDay] = useState<'d0' | 'd1' | 'd2'>('d0');
+  const [forecastDayIdx, setForecastDayIdx] = useState<number>(0);
+  const [forecastDayAutoSynced, setForecastDayAutoSynced] = useState<boolean>(false);
+  const [forecastViewMode, setForecastViewMode] = useState<'carousel' | 'all'>('carousel');
+  const forecastTouchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const days = boletimMeta?.dias_resumo;
+    if (!Array.isArray(days) || days.length === 0 || forecastDayAutoSynced) return;
+    const todayIdx = days.findIndex((d) => formatForecastDayChipMeta(d.dia).isToday);
+    setForecastDayIdx(todayIdx >= 0 ? todayIdx : 0);
+    setForecastDayAutoSynced(true);
+  }, [boletimMeta?.dias_resumo, forecastDayAutoSynced]);
 
   const [selectedBoletimDate, setSelectedBoletimDate] = useState<string>('');
   const [showFullBoletimTable, setShowFullBoletimTable] = useState<boolean>(false);
@@ -3019,12 +3080,285 @@ export default function App() {
               </section>
             )}
 
-            {showSub('proximos-dias') && (
-              <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#E5E5E5] dark:border-[#233354] pb-4">
+            {showSub('proximos-dias') && (() => {
+              const diasResumo = boletimMeta?.dias_resumo ?? [];
+              const safeForecastIdx = diasResumo.length > 0 ? Math.max(0, Math.min(forecastDayIdx, diasResumo.length - 1)) : 0;
+              const isCarousel = forecastViewMode === 'carousel';
+
+              const renderDayCard = (d: (typeof diasResumo)[number], idx: number) => {
+                const omMin = openMeteo?.daily?.temperature_2m_min?.[idx];
+                const omMax = openMeteo?.daily?.temperature_2m_max?.[idx];
+                const textoOficial =
+                  Array.isArray(d.informe_populacao) && d.informe_populacao.length > 0
+                    ? d.informe_populacao.join(' ')
+                    : d.descricao;
+                const chipMeta = formatForecastDayChipMeta(d.dia);
+                const hasAlert =
+                  d.badge?.toUpperCase().includes('AVISO') ||
+                  d.badge?.toUpperCase().includes('ATENÇÃO') ||
+                  d.badge?.toUpperCase().includes('ALERTA') ||
+                  d.badge?.toUpperCase().includes('MÁXIMO') ||
+                  d.badge_tipo === 'warning' ||
+                  d.badge_tipo === 'danger';
+
+                const leftBorderClass = hasAlert
+                  ? 'border-l-4 border-l-[#FF8244]'
+                  : 'border-l-4 border-l-[#14213D] dark:border-l-[#FF8244]';
+
+                const prevMeta = idx > 0 ? formatForecastDayChipMeta(diasResumo[idx - 1].dia) : null;
+                const nextMeta = idx < diasResumo.length - 1 ? formatForecastDayChipMeta(diasResumo[idx + 1].dia) : null;
+
+                return (
+                  <div
+                    key={d.dia}
+                    className={`p-3.5 sm:p-4 rounded-xl transition-all space-y-2.5 border bg-white dark:bg-[#0B1324] border-[#E5E5E5] dark:border-[#233354] shadow-2xs ${leftBorderClass}`}
+                  >
+                    {/* Cabeçalho compacto do dia */}
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <Calendar className={`w-3.5 h-3.5 ${hasAlert || isDark ? 'text-[#FF8244]' : 'text-[#14213D]'} shrink-0`} />
+                          <span className="font-display text-sm font-bold text-[#14213D] dark:text-white leading-tight">
+                            {d.dia}
+                          </span>
+                          {(chipMeta.isToday || chipMeta.isTomorrow) && (
+                            <span className="px-1.5 py-0.5 rounded bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] text-[10px] font-mono font-bold uppercase leading-none">
+                              {chipMeta.isToday ? 'Hoje' : 'Amanhã'}
+                            </span>
+                          )}
+                        </div>
+                        {d.subtitulo && (
+                          <div className="text-xs font-semibold text-slate-600 dark:text-[#E5E5E5]/85 leading-snug">
+                            {d.subtitulo}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {d.badge && (
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold tracking-tight border whitespace-nowrap ${
+                              hasAlert
+                                ? 'bg-[#FF8244]/15 text-[#14213D] dark:text-[#FF8244] border-[#FF8244]/50'
+                                : 'bg-[#F7F8FA] dark:bg-[#14213D] text-slate-700 dark:text-[#E5E5E5]/90 border-[#E5E5E5] dark:border-[#233354]'
+                            }`}
+                          >
+                            {hasAlert && <AlertTriangle className="w-3 h-3 text-[#FF8244]" />}
+                            {d.badge}
+                          </span>
+                        )}
+                        {isCarousel && diasResumo.length > 1 && (
+                          <div className="inline-flex items-center gap-1 pl-1">
+                            <button
+                              type="button"
+                              onClick={() => setForecastDayIdx((cur) => Math.max(0, cur - 1))}
+                              disabled={idx === 0}
+                              aria-label="Dia anterior da previsão"
+                              className="p-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                            >
+                              <ChevronLeft className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setForecastDayIdx((cur) => Math.min(diasResumo.length - 1, cur + 1))}
+                              disabled={idx === diasResumo.length - 1}
+                              aria-label="Próximo dia da previsão"
+                              className="p-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                            >
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* 4 Pilares Meteorológicos em faixa compacta sem espaços mortos */}
+                    {d.pilares && (
+                      <div
+                        className={`grid grid-cols-2 ${
+                          isCarousel
+                            ? 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.75fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]'
+                            : ''
+                        } gap-2 text-[11px] font-mono`}
+                      >
+                        {d.pilares.temp?.val && (
+                          <div className="order-1 px-2.5 py-2 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
+                            <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1 leading-none">
+                              <Thermometer className="w-3 h-3 text-[#FF8244] shrink-0" /> Temperatura
+                            </span>
+                            <span className="font-bold text-[#14213D] dark:text-white text-xs leading-tight block mt-1">
+                              {d.pilares.temp.val}
+                            </span>
+                          </div>
+                        )}
+
+                        {d.pilares.vento?.val && (
+                          <div className={`order-2 ${isCarousel ? 'lg:order-3' : ''} px-2.5 py-2 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]`}>
+                            <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1 leading-none">
+                              <Wind className="w-3 h-3 text-[#FF8244] shrink-0" /> Vento
+                            </span>
+                            <span className="font-bold text-[#14213D] dark:text-white text-xs leading-tight block mt-1">
+                              {d.pilares.vento.val}
+                            </span>
+                          </div>
+                        )}
+
+                        {d.pilares.chuva?.val && (() => {
+                          const prevDiaObj = (boletimMeta as any)?.analise_precipitacao_multifonte?.previsto_por_dia?.[idx];
+                          const fontesDia = prevDiaObj?.fontes;
+                          const probObj = prevDiaObj?.probabilistico;
+                          const srcBits: string[] = [];
+                          if (fontesDia?.inmet_cosmo_meteograma_mm !== undefined && fontesDia?.inmet_cosmo_meteograma_mm !== null) srcBits.push(`COSMO ${Number(fontesDia.inmet_cosmo_meteograma_mm).toFixed(1)}`);
+                          if (fontesDia?.inmet_vime_cosmo28_mm !== undefined && fontesDia?.inmet_vime_cosmo28_mm !== null) srcBits.push(`VIME2.8 ${Number(fontesDia.inmet_vime_cosmo28_mm).toFixed(1)}`);
+                          if (fontesDia?.inmet_vime_cosmo7_mm !== undefined && fontesDia?.inmet_vime_cosmo7_mm !== null) srcBits.push(`VIME7 ${Number(fontesDia.inmet_vime_cosmo7_mm).toFixed(1)}`);
+                          if (fontesDia?.cptec_wrf_mm !== undefined && fontesDia?.cptec_wrf_mm !== null) srcBits.push(`WRF ${Number(fontesDia.cptec_wrf_mm).toFixed(1)}`);
+                          if (fontesDia?.cptec_multimodel_mm !== undefined && fontesDia?.cptec_multimodel_mm !== null) srcBits.push(`Multi ${Number(fontesDia.cptec_multimodel_mm).toFixed(1)}`);
+                          if (fontesDia?.ecmwf_ifs_mm !== undefined && fontesDia?.ecmwf_ifs_mm !== null) srcBits.push(`ECMWF ${Number(fontesDia.ecmwf_ifs_mm).toFixed(1)}`);
+                          if (fontesDia?.gfs_mm !== undefined && fontesDia?.gfs_mm !== null) srcBits.push(`GFS ${Number(fontesDia.gfs_mm).toFixed(1)}`);
+                          if (fontesDia?.icon_mm !== undefined && fontesDia?.icon_mm !== null) srcBits.push(`ICON ${Number(fontesDia.icon_mm).toFixed(1)}`);
+                          if (fontesDia?.inea_faixa_municipio_mm) srcBits.push(`INEA ${fontesDia.inea_faixa_municipio_mm}`);
+                          return (
+                            <div className={`order-3 col-span-2 ${isCarousel ? 'lg:order-2 lg:col-span-1' : ''} px-2.5 py-2 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]`}>
+                              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                                <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1 leading-none">
+                                  <CloudRain className="w-3 h-3 text-[#FF8244] shrink-0" /> Chuva Probabilística
+                                </span>
+                                {(prevDiaObj?.intensidade_chuva || (d as any)?.intensidade_chuva) && (
+                                  <span className={`text-[9.5px] font-semibold leading-none ${prevDiaObj?.tem_alerta_inmet ? 'text-[#FF8244]' : 'text-[#14213D]/80 dark:text-[#E5E5E5]/85'}`}>
+                                    {prevDiaObj?.intensidade_chuva || (d as any)?.intensidade_chuva}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-1">
+                                <span className="font-bold text-[#14213D] dark:text-white text-xs leading-tight">
+                                  {prevDiaObj
+                                    ? `${Number(prevDiaObj.chuva_media_modelos_mm ?? 0).toFixed(1)} mm (${probObj?.probabilidade_pct ?? prevDiaObj.chuva_prob_pct ?? '--'}%)`
+                                    : d.pilares.chuva.val}
+                                </span>
+                                {(prevDiaObj?.tem_alerta_inmet || probObj) && (
+                                  <span className="text-[9.5px] font-medium text-slate-600 dark:text-[#E5E5E5]/80 leading-tight">
+                                    {prevDiaObj?.tem_alerta_inmet
+                                      ? `Alerta ${prevDiaObj?.fontes?.inmet_aviso_desc || (d as any)?.alerta_inmet_desc || 'INMET'} nº ${prevDiaObj?.alerta_inmet_id || '--'} · Teto ${Number(prevDiaObj?.chuva_pico_convectivo_mm ?? 50).toFixed(0)} mm (${prevDiaObj?.taxa_horaria_pico || '20 a 30 mm/h'})`
+                                      : `P25–P90: ${Number(probObj?.p25_mm ?? 0).toFixed(1)}–${Number(probObj?.p90_teto_mm ?? 0).toFixed(1)} mm`}
+                                  </span>
+                                )}
+                              </div>
+                              {srcBits.length > 0 && (
+                                <span className="text-[9px] text-slate-500 dark:text-[#E5E5E5]/60 block mt-0.5 leading-tight">
+                                  {srcBits.join(' · ')}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })()}
+
+                        {d.pilares.mar?.val && (
+                          <div className={`order-4 col-span-2 ${isCarousel ? 'lg:col-span-1' : ''} px-2.5 py-2 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]`}>
+                            <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1 leading-none">
+                              <Waves className="w-3 h-3 text-[#FF8244] shrink-0" /> Mar na Orla
+                            </span>
+                            <span className="font-bold text-[#14213D] dark:text-white text-xs leading-tight block mt-1">
+                              {d.pilares.mar.val}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Informe detalhado com entrelinhamento compacto e 100% do conteúdo preservado */}
+                    {Array.isArray(d.informe_populacao) && d.informe_populacao.length > 0 ? (() => {
+                      const mid = Math.ceil(d.informe_populacao.length / 2);
+                      const col1 = isCarousel ? d.informe_populacao.slice(0, mid) : d.informe_populacao;
+                      const col2 = isCarousel ? d.informe_populacao.slice(mid) : [];
+                      return (
+                        <div className="p-2.5 sm:p-3 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/65 border-[#E5E5E5] dark:border-[#233354]">
+                          <div className={col2.length > 0 ? 'grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1' : ''}>
+                            <div className="space-y-1 text-[11.5px] sm:text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.34] text-left">
+                              {col1.map((paragrafo, pIdx) => (
+                                <p key={pIdx}>{paragrafo}</p>
+                              ))}
+                            </div>
+                            {col2.length > 0 && (
+                              <div className="space-y-1 text-[11.5px] sm:text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.34] text-left md:border-l md:border-[#E5E5E5] dark:md:border-[#233354] md:pl-4">
+                                {col2.map((paragrafo, pIdx) => (
+                                  <p key={mid + pIdx}>{paragrafo}</p>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })() : textoOficial ? (
+                      <div className="p-2.5 sm:p-3 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/65 border-[#E5E5E5] dark:border-[#233354]">
+                        <p className="text-[11.5px] sm:text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.34] text-left">
+                          {textoOficial}
+                        </p>
+                      </div>
+                    ) : null}
+
+                    {!d.pilares && omMin !== undefined && omMax !== undefined && (
+                      <div className={`pt-1.5 border-t ${isDark ? 'border-[#233354] text-[#E5E5E5]/75' : 'border-[#E5E5E5] text-slate-500'} flex items-center gap-4 font-mono text-xs`}>
+                        <span>Mín {Math.round(omMin)}°C / Máx {Math.round(omMax)}°C</span>
+                      </div>
+                    )}
+
+                    {/* Barra inferior rápida de paginação entre os dias no modo carrossel */}
+                    {isCarousel && diasResumo.length > 1 && (
+                      <div className="pt-2 border-t border-[#E5E5E5] dark:border-[#233354] flex items-center justify-between gap-2 text-[11px] font-mono">
+                        <button
+                          type="button"
+                          onClick={() => setForecastDayIdx((cur) => Math.max(0, cur - 1))}
+                          disabled={!prevMeta}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                        >
+                          <ChevronLeft className="w-3.5 h-3.5" />
+                          <span>{prevMeta ? prevMeta.chipLabel : 'Início'}</span>
+                        </button>
+
+                        <div className="flex items-center gap-1.5">
+                          {diasResumo.map((item, dotIdx) => (
+                            <button
+                              key={item.dia}
+                              type="button"
+                              onClick={() => setForecastDayIdx(dotIdx)}
+                              aria-label={`Ir para ${item.dia}`}
+                              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                dotIdx === idx
+                                  ? 'w-5 bg-[#FF8244]'
+                                  : 'w-1.5 bg-slate-300 dark:bg-[#233354] hover:bg-slate-400'
+                              }`}
+                            />
+                          ))}
+                          <span className="ml-1 text-[10px] text-slate-500 dark:text-[#E5E5E5]/65 hidden sm:inline">
+                            {idx + 1}/{diasResumo.length}
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setForecastDayIdx((cur) => Math.min(diasResumo.length - 1, cur + 1))}
+                          disabled={!nextMeta}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${
+                            nextMeta
+                              ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] border-[#14213D] dark:border-[#FF8244] font-semibold'
+                              : 'bg-[#F7F8FA] dark:bg-[#14213D] text-slate-400 border-[#E5E5E5] dark:border-[#233354]'
+                          }`}
+                        >
+                          <span>{nextMeta ? nextMeta.chipLabel : 'Fim'}</span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              };
+
+              return (
+              <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-4 sm:p-6 space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] dark:border-[#233354] pb-3">
                   <div>
-                    <h2 className="font-display text-xl font-semibold text-[#14213D] dark:text-white">
-                      Previsão dos Próximos Dias (1 Semana à Frente)
+                    <h2 className="font-display text-lg sm:text-xl font-semibold text-[#14213D] dark:text-white">
+                      Previsão dos Próximos Dias ({diasResumo.length || 7} Dias à Frente)
                     </h2>
                     {boletimMeta?.periodo && (
                       <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
@@ -3032,164 +3366,111 @@ export default function App() {
                       </p>
                     )}
                   </div>
+
+                  {diasResumo.length > 1 && (
+                    <div className="flex items-center gap-1 p-1 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg">
+                      <button
+                        type="button"
+                        onClick={() => setForecastViewMode('carousel')}
+                        className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                          isCarousel
+                            ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
+                            : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
+                        }`}
+                      >
+                        Dia a dia
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setForecastViewMode('all')}
+                        className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                          !isCarousel
+                            ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
+                            : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
+                        }`}
+                      >
+                        Ver todos ({diasResumo.length})
+                      </button>
+                    </div>
+                  )}
                 </div>
 
-                {boletimMeta?.dias_resumo && boletimMeta.dias_resumo.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {boletimMeta.dias_resumo.map((d, idx) => {
-                      const omMin = openMeteo?.daily?.temperature_2m_min?.[idx];
-                      const omMax = openMeteo?.daily?.temperature_2m_max?.[idx];
-                      const textoOficial =
-                        Array.isArray(d.informe_populacao) && d.informe_populacao.length > 0
-                          ? d.informe_populacao.join(' ')
-                          : d.descricao;
-                      const hasAlert =
-                        d.badge?.toUpperCase().includes('AVISO') ||
-                        d.badge?.toUpperCase().includes('ATENÇÃO') ||
-                        d.badge?.toUpperCase().includes('ALERTA') ||
-                        d.badge?.toUpperCase().includes('MÁXIMO') ||
-                        d.badge_tipo === 'warning' ||
-                        d.badge_tipo === 'danger';
-
-                      const cardBgClass = 'bg-white dark:bg-[#0B1324] border-[#E5E5E5] dark:border-[#233354] shadow-xs';
-                      const leftBorderClass = hasAlert
-                        ? 'border-l-4 border-l-[#FF8244]'
-                        : 'border-l-4 border-l-[#14213D] dark:border-l-[#233354]';
-
-                      return (
-                        <div
-                          key={d.dia}
-                          className={`p-5 rounded-xl transition-all space-y-3.5 border ${leftBorderClass} ${cardBgClass}`}
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
-                              <Calendar className={`w-4 h-4 ${hasAlert ? 'text-[#FF8244]' : isDark ? 'text-[#FF8244]' : 'text-[#14213D]'} shrink-0`} />
-                              <span className="font-display text-sm font-bold text-[#14213D] dark:text-white">
-                                {d.dia}
-                              </span>
-                            </div>
-                            {d.badge && (
-                              <span
-                                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight border ${
-                                  hasAlert
-                                    ? 'bg-[#FF8244]/15 text-[#14213D] dark:text-[#FF8244] border-[#FF8244]/50'
-                                    : 'bg-[#F7F8FA] dark:bg-[#14213D] text-slate-700 dark:text-[#E5E5E5]/90 border-[#E5E5E5] dark:border-[#233354]'
-                                }`}
-                              >
-                                {hasAlert && <AlertTriangle className="w-3 h-3 text-[#FF8244]" />}
-                                {d.badge}
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="text-xs font-semibold text-slate-600 dark:text-[#E5E5E5]/80">
-                            {d.subtitulo}
-                          </div>
-
-                          {d.pilares && (
-                            <div className="grid grid-cols-2 gap-2.5 text-[11px] font-mono">
-                              {d.pilares.temp?.val && (
-                                <div className="p-2.5 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
-                                  <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1">
-                                    <Thermometer className="w-3.5 h-3.5 text-[#FF8244]" /> Temperatura
-                                  </span>
-                                  <span className="font-bold text-[#14213D] dark:text-white text-xs leading-snug block mt-0.5">
-                                    {d.pilares.temp.val}
-                                  </span>
-                                </div>
+                {diasResumo.length > 0 ? (
+                  isCarousel ? (
+                    <div
+                      className="space-y-2.5 outline-hidden"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowRight') {
+                          e.preventDefault();
+                          setForecastDayIdx((cur) => Math.min(diasResumo.length - 1, cur + 1));
+                        } else if (e.key === 'ArrowLeft') {
+                          e.preventDefault();
+                          setForecastDayIdx((cur) => Math.max(0, cur - 1));
+                        }
+                      }}
+                      onTouchStart={(e) => {
+                        const t = e.touches[0];
+                        if (t) forecastTouchStartRef.current = { x: t.clientX, y: t.clientY };
+                      }}
+                      onTouchEnd={(e) => {
+                        const start = forecastTouchStartRef.current;
+                        forecastTouchStartRef.current = null;
+                        const t = e.changedTouches[0];
+                        if (!start || !t) return;
+                        const dx = t.clientX - start.x;
+                        const dy = t.clientY - start.y;
+                        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                          if (dx < 0) setForecastDayIdx((cur) => Math.min(diasResumo.length - 1, cur + 1));
+                          else setForecastDayIdx((cur) => Math.max(0, cur - 1));
+                        }
+                      }}
+                    >
+                      {/* Faixa de seleção rápida dos dias (hoje, amanhã e sucessivos) */}
+                      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                        {diasResumo.map((dItem, dIdx) => {
+                          const meta = formatForecastDayChipMeta(dItem.dia);
+                          const isActiveDay = dIdx === safeForecastIdx;
+                          const itemAlert =
+                            dItem.badge?.toUpperCase().includes('AVISO') ||
+                            dItem.badge?.toUpperCase().includes('ATENÇÃO') ||
+                            dItem.badge?.toUpperCase().includes('ALERTA') ||
+                            dItem.badge?.toUpperCase().includes('MÁXIMO') ||
+                            dItem.badge_tipo === 'warning' ||
+                            dItem.badge_tipo === 'danger';
+                          return (
+                            <button
+                              key={dItem.dia}
+                              type="button"
+                              onClick={() => setForecastDayIdx(dIdx)}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                                isActiveDay
+                                  ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] border-[#14213D] dark:border-[#FF8244] font-semibold'
+                                  : 'bg-[#F7F8FA] dark:bg-[#0B1324] text-slate-600 dark:text-[#E5E5E5]/80 border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244]'
+                              }`}
+                            >
+                              {itemAlert && (
+                                <span
+                                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                    isActiveDay ? 'bg-[#FF8244] dark:bg-[#14213D]' : 'bg-[#FF8244]'
+                                  }`}
+                                  aria-hidden="true"
+                                />
                               )}
-                              {d.pilares.chuva?.val && (() => {
-                                const prevDiaObj = (boletimMeta as any)?.analise_precipitacao_multifonte?.previsto_por_dia?.[idx];
-                                const fontesDia = prevDiaObj?.fontes;
-                                const probObj = prevDiaObj?.probabilistico;
-                                const srcBits: string[] = [];
-                                if (fontesDia?.inmet_cosmo_meteograma_mm !== undefined && fontesDia?.inmet_cosmo_meteograma_mm !== null) srcBits.push(`COSMO ${Number(fontesDia.inmet_cosmo_meteograma_mm).toFixed(1)}`);
-                                if (fontesDia?.inmet_vime_cosmo28_mm !== undefined && fontesDia?.inmet_vime_cosmo28_mm !== null) srcBits.push(`VIME2.8 ${Number(fontesDia.inmet_vime_cosmo28_mm).toFixed(1)}`);
-                                if (fontesDia?.inmet_vime_cosmo7_mm !== undefined && fontesDia?.inmet_vime_cosmo7_mm !== null) srcBits.push(`VIME7 ${Number(fontesDia.inmet_vime_cosmo7_mm).toFixed(1)}`);
-                                if (fontesDia?.cptec_wrf_mm !== undefined && fontesDia?.cptec_wrf_mm !== null) srcBits.push(`WRF ${Number(fontesDia.cptec_wrf_mm).toFixed(1)}`);
-                                if (fontesDia?.cptec_multimodel_mm !== undefined && fontesDia?.cptec_multimodel_mm !== null) srcBits.push(`Multi ${Number(fontesDia.cptec_multimodel_mm).toFixed(1)}`);
-                                if (fontesDia?.ecmwf_ifs_mm !== undefined && fontesDia?.ecmwf_ifs_mm !== null) srcBits.push(`ECMWF ${Number(fontesDia.ecmwf_ifs_mm).toFixed(1)}`);
-                                if (fontesDia?.gfs_mm !== undefined && fontesDia?.gfs_mm !== null) srcBits.push(`GFS ${Number(fontesDia.gfs_mm).toFixed(1)}`);
-                                if (fontesDia?.icon_mm !== undefined && fontesDia?.icon_mm !== null) srcBits.push(`ICON ${Number(fontesDia.icon_mm).toFixed(1)}`);
-                                if (fontesDia?.inea_faixa_municipio_mm) srcBits.push(`INEA ${fontesDia.inea_faixa_municipio_mm}`);
-                                return (
-                                  <div className="p-2.5 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
-                                    <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1">
-                                      <CloudRain className="w-3.5 h-3.5 text-[#FF8244]" /> Chuva Probabilística
-                                    </span>
-                                    <span className="font-bold text-[#14213D] dark:text-white text-xs leading-snug block mt-0.5">
-                                      {prevDiaObj
-                                        ? `${Number(prevDiaObj.chuva_media_modelos_mm ?? 0).toFixed(1)} mm (${probObj?.probabilidade_pct ?? prevDiaObj.chuva_prob_pct ?? '--'}%)`
-                                        : d.pilares.chuva.val}
-                                    </span>
-                                    {(prevDiaObj?.intensidade_chuva || (d as any)?.intensidade_chuva) && (
-                                      <span className={`text-[9.5px] font-semibold block mt-0.5 ${prevDiaObj?.tem_alerta_inmet ? 'text-[#FF8244]' : 'text-[#14213D]/80 dark:text-[#E5E5E5]/85'}`}>
-                                        {prevDiaObj?.intensidade_chuva || (d as any)?.intensidade_chuva}
-                                      </span>
-                                    )}
-                                    {(prevDiaObj?.tem_alerta_inmet || probObj) && (
-                                      <span className="text-[9px] font-medium text-slate-600 dark:text-[#E5E5E5]/80 block mt-0.5 leading-snug">
-                                        {prevDiaObj?.tem_alerta_inmet
-                                          ? `Alerta ${prevDiaObj?.fontes?.inmet_aviso_desc || (d as any)?.alerta_inmet_desc || 'INMET'} nº ${prevDiaObj?.alerta_inmet_id || '--'} · Teto ${Number(prevDiaObj?.chuva_pico_convectivo_mm ?? 50).toFixed(0)} mm (${prevDiaObj?.taxa_horaria_pico || '20 a 30 mm/h'})`
-                                          : `P25–P90: ${Number(probObj?.p25_mm ?? 0).toFixed(1)}–${Number(probObj?.p90_teto_mm ?? 0).toFixed(1)} mm`}
-                                      </span>
-                                    )}
-                                    {srcBits.length > 0 && (
-                                      <span className="text-[9px] text-slate-400 dark:text-[#E5E5E5]/55 block mt-0.5 leading-snug">
-                                        {srcBits.join(' · ')}
-                                      </span>
-                                    )}
-                                  </div>
-                                );
-                              })()}
-                              {d.pilares.vento?.val && (
-                                <div className="p-2.5 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
-                                  <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1">
-                                    <Wind className="w-3.5 h-3.5 text-[#FF8244]" /> Vento
-                                  </span>
-                                  <span className="font-bold text-[#14213D] dark:text-white text-xs leading-snug block mt-0.5">
-                                    {d.pilares.vento.val}
-                                  </span>
-                                </div>
-                              )}
-                              {d.pilares.mar?.val && (
-                                <div className="p-2.5 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
-                                  <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1">
-                                    <Waves className="w-3.5 h-3.5 text-[#FF8244]" /> Mar na Orla
-                                  </span>
-                                  <span className="font-bold text-[#14213D] dark:text-white text-xs leading-snug block mt-0.5">
-                                    {d.pilares.mar.val}
-                                  </span>
-                                </div>
-                              )}
-                            </div>
-                          )}
+                              <span>{meta.chipLabel}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
 
-                          {Array.isArray(d.informe_populacao) && d.informe_populacao.length > 0 ? (
-                            <div className="p-3.5 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/60 border-[#E5E5E5] dark:border-[#233354] space-y-2.5 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-relaxed text-justify">
-                              {d.informe_populacao.map((paragrafo, pIdx) => (
-                                <p key={pIdx}>
-                                  {paragrafo}
-                                </p>
-                              ))}
-                            </div>
-                          ) : textoOficial ? (
-                            <div className="p-3 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/60 border-[#E5E5E5] dark:border-[#233354]">
-                              <p className="text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-relaxed text-justify">
-                                {textoOficial}
-                              </p>
-                            </div>
-                          ) : null}
-
-                          {!d.pilares && omMin !== undefined && omMax !== undefined && (
-                            <div className={`pt-2 border-t ${isDark ? 'border-[#233354] text-[#E5E5E5]/75' : 'border-[#E5E5E5] text-slate-500'} flex items-center gap-4 font-mono text-xs`}>
-                              <span>Mín {Math.round(omMin)}°C / Máx {Math.round(omMax)}°C</span>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>) : (
+                      {renderDayCard(diasResumo[safeForecastIdx], safeForecastIdx)}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {diasResumo.map((d, idx) => renderDayCard(d, idx))}
+                    </div>
+                  )
+                ) : (
                   <div className="divide-y divide-[#E5E5E5] dark:divide-[#233354]">
                     {openMeteo?.daily?.time?.map((iso, i) => (
                       <div key={iso} className="py-3 flex items-center justify-between text-sm font-mono">
@@ -3305,7 +3586,8 @@ export default function App() {
                     </div>
                   )}
               </section>
-            )}
+              );
+            })()}
 
             {showSub('sinotico') && (
               <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-5">
