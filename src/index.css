@@ -155,6 +155,7 @@ html.dark select.dark\:bg-\[\#0B1324\] {
 }
 
 /* Nível 1: Seções principais, barra lateral, cards externos e modais */
+aside > nav.bg-white,
 aside > div.bg-white,
 main section.bg-white,
 main section .grid > div.bg-white.rounded-xl,
@@ -164,6 +165,7 @@ div[role="dialog"] .bg-white.rounded-2xl {
   box-shadow: var(--ui-shadow-1);
 }
 
+html.dark aside > nav.dark\:bg-\[\#14213D\],
 html.dark aside > div.dark\:bg-\[\#14213D\],
 html.dark main section.dark\:bg-\[\#14213D\],
 html.dark main section .grid > div.dark\:bg-\[\#14213D\].rounded-xl,
