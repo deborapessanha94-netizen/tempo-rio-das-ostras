@@ -5,6 +5,7 @@ import type {
   GlobalNwpDataset,
   InmetAviso,
 } from './siteData';
+import { distributeTenthsExact, SHIFT_HOURLY_WEIGHTS } from './forecastHarmonizer';
 
 const SHIFTS = [
   { name: 'Madrugada', startH: 0, endH: 6 },
@@ -1105,8 +1106,82 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
               r.chuva_faixa_turno = `${Number(r.chuva_media ?? 0).toFixed(1)} mm`;
             }
           }
+
+        }
+
+        // Garante coerência bidirecional entre a probabilidade máxima dos turnos e probPct consensual do card diário
+        const maxTurnProb = Math.max(...dayTurnRows.map((r) => Number(r.chuva_prob ?? 0)));
+        const peakProbOrWeightRow = dayTurnRows.reduce((best, r) => {
+          const dMedia = Number(r.chuva_media ?? 0) - Number(best.chuva_media ?? 0);
+          if (Math.abs(dMedia) > 0.01) return dMedia > 0 ? r : best;
+          return Number(r.chuva_prob ?? 0) > Number(best.chuva_prob ?? 0) ? r : best;
+        }, dayTurnRows[0]);
+        if (probPct > maxTurnProb && peakProbOrWeightRow) {
+          if (maxTurnProb > 0) {
+            const probScale = probPct / maxTurnProb;
+            for (const r of dayTurnRows) {
+              if (Number(r.chuva_media ?? 0) > 0 || r === peakProbOrWeightRow) {
+                r.chuva_prob = Math.min(probPct, Math.round(Number(r.chuva_prob ?? 0) * probScale));
+              }
+            }
+          }
+          peakProbOrWeightRow.chuva_prob = Math.max(Number(peakProbOrWeightRow.chuva_prob ?? 0), probPct);
+        } else if (maxTurnProb > probPct) {
+          const probScale = maxTurnProb > 0 ? probPct / maxTurnProb : 0;
+          for (const r of dayTurnRows) {
+            const prevProb = Number(r.chuva_prob ?? 0);
+            if (probPct <= 0) {
+              r.chuva_prob = 0;
+            } else if (prevProb > 0) {
+              const scaled = Math.min(probPct, Math.round(prevProb * probScale));
+              r.chuva_prob = Math.max(Math.min(5, probPct), scaled);
+            }
+          }
+          if (probPct > 0) {
+            const peakProbRow = dayTurnRows.reduce(
+              (best, r) => (Number(r.chuva_prob ?? 0) > Number(best.chuva_prob ?? 0) ? r : best),
+              dayTurnRows[0],
+            );
+            if (peakProbRow && Number(peakProbRow.chuva_prob ?? 0) !== probPct) {
+              peakProbRow.chuva_prob = probPct;
+            }
+          }
         }
       }
+    }
+
+    // Sincroniza perfil_horario_oficial_chuva para que gráficos (inclusive dias 4..7) sigam exatamente p50
+    if (multi && typeof perfilHoraOficial === 'object') {
+      const dayTurnRowsNow = oficial ? oficial.filter((r) => r.data_iso === dateIso) : [];
+      if (dayTurnRowsNow.length > 0) {
+        for (const s of SHIFTS) {
+          const tRow = dayTurnRowsNow.find((r) => (r.turno || r.turno_label) === s.name);
+          const targetTurnMm = Math.max(0, Number(tRow?.chuva_media ?? 0));
+          const keys = Array.from({ length: 6 }, (_, k) => `${dateIso}T${String(s.startH + k).padStart(2, '0')}`);
+          const rawW = keys.map((ky, idxInS) => {
+            const existing = Number(perfilHoraOficial[ky] ?? 0);
+            return existing > 0 ? existing : (SHIFT_HOURLY_WEIGHTS[s.name]?.[idxInS] ?? 1 / 6);
+          });
+          const dist = distributeTenthsExact(targetTurnMm, rawW);
+          keys.forEach((ky, k) => {
+            perfilHoraOficial[ky] = dist[k];
+          });
+        }
+      } else {
+        const keys24 = Array.from({ length: 24 }, (_, hr) => `${dateIso}T${String(hr).padStart(2, '0')}`);
+        const rawW24 = keys24.map((ky, hr) => {
+          const existing = Number(perfilHoraOficial[ky] ?? 0);
+          if (existing > 0) return existing;
+          const s = SHIFTS.find((sh) => hr >= sh.startH && hr < sh.endH) || SHIFTS[0];
+          const wFallback = SHIFT_HOURLY_WEIGHTS[s.name]?.[hr - s.startH] ?? 1 / 6;
+          return wFallback;
+        });
+        const dist24 = distributeTenthsExact(p50, rawW24);
+        keys24.forEach((ky, hr) => {
+          perfilHoraOficial[ky] = dist24[hr];
+        });
+      }
+      multi.perfil_horario_oficial_chuva = perfilHoraOficial;
     }
   }
 

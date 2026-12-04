@@ -85,7 +85,8 @@ import {
   PLANCON_RESPOSTA_MUNICIPAL,
   REDEC_1_MUNICIPIOS,
 } from './data/planconStatic';
-import { ChartMetric, HourlyChart, HourlyPoint } from './components/HourlyChart';
+import { ChartMetric, HourlyChart } from './components/HourlyChart';
+import { buildHarmonizedHourlyPoints } from './services/forecastHarmonizer';
 import { exportChartToInstagramPng, InstagramFormat } from './utils/exportChartInstagram';
 import { exportHeatIndicesToInstagramPng } from './utils/exportHeatInstagram';
 import { exportWindRoseToInstagramPng } from './utils/exportWindRoseInstagram';
@@ -870,118 +871,10 @@ export default function App() {
     }
   }, [isDark]);
 
-  const SHIFT_HOURLY_WEIGHTS: Record<string, number[]> = useMemo(() => ({
-    Madrugada: [0.10, 0.15, 0.25, 0.25, 0.15, 0.10], // 00h - 05h
-    Manhã:     [0.10, 0.10, 0.15, 0.20, 0.25, 0.20], // 06h - 11h
-    Tarde:     [0.08, 0.12, 0.25, 0.30, 0.15, 0.10], // 12h - 17h (pico convectivo 14h-16h)
-    Noite:     [0.25, 0.30, 0.20, 0.15, 0.07, 0.03], // 18h - 23h
-  }), []);
-
-  const { hourlyPoints, allHourlyPoints, chartDayOptions } = useMemo(() => {
-    if (!openMeteo?.hourly) {
-      return { hourlyPoints: [] as HourlyPoint[], allHourlyPoints: [] as HourlyPoint[], chartDayOptions: [] as string[] };
-    }
-
-    const officialHourlyMap: Record<string, number> =
-      (boletimMeta as any)?.analise_precipitacao_multifonte?.perfil_horario_oficial_chuva || {};
-
-    const offShiftSums: Record<string, number> = {};
-    openMeteo.hourly.time.forEach((t) => {
-      const [datePart, hourPart] = t.split('T');
-      const hourNum = parseInt(hourPart?.slice(0, 2) || '0', 10);
-      const shiftName =
-        hourNum >= 18 ? 'Noite' : hourNum >= 12 ? 'Tarde' : hourNum >= 6 ? 'Manhã' : 'Madrugada';
-      const hhKey = `${datePart}T${String(hourNum).padStart(2, '0')}`;
-      const k = `${datePart}|${shiftName}`;
-      offShiftSums[k] = (offShiftSums[k] || 0) + Number(officialHourlyMap[hhKey] ?? 0);
-    });
-
-    const allPts: HourlyPoint[] = openMeteo.hourly.time.map((t, i) => {
-      const [datePart, hourPart] = t.split('T');
-      const hourNum = parseInt(hourPart?.slice(0, 2) || '0', 10);
-      const hhKey = `${datePart}T${String(hourNum).padStart(2, '0')}`;
-
-      let shiftName = 'Madrugada';
-      let hourIdxInShift = hourNum;
-      if (hourNum >= 18) {
-        shiftName = 'Noite';
-        hourIdxInShift = hourNum - 18;
-      } else if (hourNum >= 12) {
-        shiftName = 'Tarde';
-        hourIdxInShift = hourNum - 12;
-      } else if (hourNum >= 6) {
-        shiftName = 'Manhã';
-        hourIdxInShift = hourNum - 6;
-      }
-
-      const shiftRow = boletimOficial?.find(
-        (b) => b.data_iso === datePart && (b.turno === shiftName || b.turno_label === shiftName)
-      );
-      const prevDia = (boletimMeta as any)?.analise_precipitacao_multifonte?.previsto_por_dia?.find(
-        (p: any) => p.data_iso === datePart
-      );
-
-      let rainVal = Number(officialHourlyMap[hhKey] ?? 0);
-      let rainProbVal = Number(prevDia?.chuva_prob_pct ?? prevDia?.probabilistico?.probabilidade_pct ?? 0);
-
-      // Harmonização 100% oficial brasileira (COSMO 7km / CPTEC WRF / Multimodel) escalada ao consenso do turno
-      if (shiftRow) {
-        if (typeof shiftRow.chuva_media === 'number') {
-          const offSum = offShiftSums[`${datePart}|${shiftName}`] || 0;
-          const weight =
-            offSum > 0.05
-              ? Number(officialHourlyMap[hhKey] ?? 0) / offSum
-              : (SHIFT_HOURLY_WEIGHTS[shiftName]?.[hourIdxInShift] ?? 1 / 6);
-          rainVal = Math.round(shiftRow.chuva_media * weight * 10) / 10;
-        }
-        if (typeof shiftRow.chuva_prob === 'number') {
-          rainProbVal = shiftRow.chuva_prob;
-        }
-      }
-
-      const windVal = openMeteo.hourly.wind_speed_10m[i] ?? 0;
-      const gustRaw = openMeteo.hourly.wind_gusts_10m?.[i];
-      const windGustVal =
-        typeof gustRaw === 'number' && Number.isFinite(gustRaw)
-          ? Math.max(windVal, gustRaw)
-          : Math.round(windVal * 1.45);
-      const tempVal = openMeteo.hourly.temperature_2m[i] ?? 0;
-      const apparentRaw = openMeteo.hourly.apparent_temperature?.[i];
-      const apparentVal =
-        typeof apparentRaw === 'number' && Number.isFinite(apparentRaw) ? apparentRaw : tempVal;
-
-      return {
-        hour: hourPart || t,
-        dayLabel: formatDateBr(datePart),
-        temp: tempVal,
-        apparentTemp: apparentVal,
-        rainMm: rainVal,
-        rainProb: rainProbVal,
-        windKmh: windVal,
-        windGustKmh: windGustVal,
-        windDir: degToCompass(openMeteo.hourly.wind_direction_10m[i] ?? 0),
-        pressureHpa: openMeteo.hourly.surface_pressure[i] ?? 1015,
-        humidity: openMeteo.hourly.relative_humidity_2m[i] ?? 75,
-      };
-    });
-
-    // Current local hour in America/Sao_Paulo (YYYY-MM-DDTHH)
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'America/Sao_Paulo',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      hour12: false,
-    }).formatToParts(new Date());
-    const getP = (type: string) => parts.find((p) => p.type === type)?.value || '00';
-    const nowBrtHour = `${getP('year')}-${getP('month')}-${getP('day')}T${getP('hour')}`;
-    const startIdx = Math.max(0, openMeteo.hourly.time.findIndex((t) => t >= nowBrtHour));
-    const forwardPts = allPts.slice(startIdx, startIdx + 192);
-    const days = Array.from(new Set(allPts.map((p) => p.dayLabel)));
-
-    return { hourlyPoints: forwardPts, allHourlyPoints: allPts, chartDayOptions: days };
-  }, [openMeteo, boletimOficial, boletimMeta, SHIFT_HOURLY_WEIGHTS]);
+  const { hourlyPoints, allHourlyPoints, chartDayOptions } = useMemo(
+    () => buildHarmonizedHourlyPoints(openMeteo, boletimOficial, boletimMeta, degToCompass, formatDateBr),
+    [openMeteo, boletimOficial, boletimMeta]
+  );
 
   const displayedChartPoints = useMemo(() => {
     if (chartDayFilter === 'all') return hourlyPoints;
@@ -2622,6 +2515,7 @@ export default function App() {
                     { label: '72h', count: 72 },
                     { label: '5 dias', count: 120 },
                     { label: '7 dias', count: 168 },
+                    { label: '8 dias', count: 192 },
                   ];
 
                   const activeDayIdx = chartDayOptions.indexOf(chartDayFilter);
@@ -2938,14 +2832,30 @@ export default function App() {
                   dayFilter={chartDayFilter}
                 />
 
-                {/* Resumo Estatístico do Período (Preenche a tela com proporção e dados úteis) */}
+                {/* Resumo Estatístico do Período (Sincronizado 100% com Previsão Oficial) */}
+                {(() => {
+                  const statsPts = displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : displayedChartPoints.length);
+                  const maxT = statsPts.length ? statsPts.reduce((prev, curr) => (curr.temp > prev.temp ? curr : prev), statsPts[0]) : null;
+                  const minT = statsPts.length ? statsPts.reduce((prev, curr) => (curr.temp < prev.temp ? curr : prev), statsPts[0]) : null;
+                  const totalRainStats = statsPts.reduce((acc, p) => acc + p.rainMm, 0);
+                  const maxRainStats = statsPts.length ? statsPts.reduce((prev, curr) => (curr.rainMm > prev.rainMm ? curr : prev), statsPts[0]) : null;
+                  const maxProbStats = statsPts.length ? Math.max(...statsPts.map((p) => p.rainProb || 0)) : 0;
+                  const maxW = statsPts.length ? statsPts.reduce((prev, curr) => (curr.windKmh > prev.windKmh ? curr : prev), statsPts[0]) : null;
+                  const maxG = statsPts.length
+                    ? statsPts.reduce(
+                        (prev, curr) => ((curr.windGustKmh ?? curr.windKmh) > (prev.windGustKmh ?? prev.windKmh) ? curr : prev),
+                        statsPts[0]
+                      )
+                    : null;
+                  const gustKmh = maxG ? (maxG.windGustKmh ?? maxG.windKmh) : 0;
+                  return (
                 <div className="pt-4 border-t border-[#E5E5E5] dark:border-[#233354] space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/60 font-bold">
                       Resumo Estatístico ({chartDayFilter === 'all' ? `${horizonCount}h Projetadas` : `${chartDayFilter} · 00:00–23:59`})
                     </h3>
                     <span className="text-[11px] font-mono text-[#FF8244]">
-                      {displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : displayedChartPoints.length).length} pontos horários
+                      {statsPts.length} pontos horários
                     </span>
                   </div>
 
@@ -2954,20 +2864,10 @@ export default function App() {
                     <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-0.5">
                       <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 font-medium">Temp. Máxima</div>
                       <div className="text-lg font-bold font-mono text-[#FF8244]">
-                        {(() => {
-                          const pts = displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : displayedChartPoints.length);
-                          if (!pts.length) return '--';
-                          const maxP = pts.reduce((prev, curr) => curr.temp > prev.temp ? curr : prev, pts[0]);
-                          return `${maxP.temp.toFixed(1)}°C`;
-                        })()}
+                        {maxT ? `${maxT.temp.toFixed(1)}°C` : '--'}
                       </div>
                       <div className="text-[10px] text-slate-400 dark:text-[#E5E5E5]/50 truncate">
-                        {(() => {
-                          const pts = displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : 24);
-                          if (!pts.length) return '';
-                          const maxP = pts.reduce((prev, curr) => curr.temp > prev.temp ? curr : prev, pts[0]);
-                          return `às ${maxP.hour.slice(0, 5)} (${maxP.dayLabel})`;
-                        })()}
+                        {maxT ? `às ${maxT.hour.slice(0, 5)} (${maxT.dayLabel})` : ''}
                       </div>
                     </div>
 
@@ -2975,20 +2875,10 @@ export default function App() {
                     <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-0.5">
                       <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 font-medium">Temp. Mínima</div>
                       <div className="text-lg font-bold font-mono text-blue-500 dark:text-blue-400">
-                        {(() => {
-                          const pts = displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : 24);
-                          if (!pts.length) return '--';
-                          const minP = pts.reduce((prev, curr) => curr.temp < prev.temp ? curr : prev, pts[0]);
-                          return `${minP.temp.toFixed(1)}°C`;
-                        })()}
+                        {minT ? `${minT.temp.toFixed(1)}°C` : '--'}
                       </div>
                       <div className="text-[10px] text-slate-400 dark:text-[#E5E5E5]/50 truncate">
-                        {(() => {
-                          const pts = displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : 24);
-                          if (!pts.length) return '';
-                          const minP = pts.reduce((prev, curr) => curr.temp < prev.temp ? curr : prev, pts[0]);
-                          return `às ${minP.hour.slice(0, 5)} (${minP.dayLabel})`;
-                        })()}
+                        {minT ? `às ${minT.hour.slice(0, 5)} (${minT.dayLabel})` : ''}
                       </div>
                     </div>
 
@@ -2996,44 +2886,25 @@ export default function App() {
                     <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-0.5">
                       <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 font-medium">Chuva Total</div>
                       <div className="text-lg font-bold font-mono text-[#14213D] dark:text-white">
-                        {(() => {
-                          const pts = displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : 24);
-                          const tot = pts.reduce((acc, p) => acc + p.rainMm, 0);
-                          return `${tot.toFixed(1)} mm`;
-                        })()}
+                        {`${totalRainStats.toFixed(1)} mm`}
                       </div>
                       <div className="text-[10px] text-slate-400 dark:text-[#E5E5E5]/50 truncate">
-                        {(() => {
-                          const pts = displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : 24);
-                          const maxR = pts.reduce((prev, curr) => curr.rainMm > prev.rainMm ? curr : prev, pts[0] || { rainMm: 0, hour: '' });
-                          return maxR.rainMm > 0 ? `Pico: ${maxR.rainMm.toFixed(1)}mm (${maxR.hour.slice(0, 5)})` : 'Sem chuva prevista';
-                        })()}
+                        {maxRainStats && maxRainStats.rainMm > 0
+                          ? `Pico: ${maxRainStats.rainMm.toFixed(1)}mm (${maxRainStats.hour.slice(0, 5)}) · ${maxProbStats}%`
+                          : maxProbStats > 0
+                            ? `Sem chuva prevista (${maxProbStats}%)`
+                            : 'Sem chuva prevista'}
                       </div>
                     </div>
 
                     {/* KPI 4: Vento / Rajada Máxima */}
                     <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-0.5">
-                      <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 font-medium">Vento Máximo</div>
+                      <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 font-medium">Vento / Rajada Máx</div>
                       <div className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">
-                        {(() => {
-                          const pts = displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : 24);
-                          if (!pts.length) return '--';
-                          const maxW = pts.reduce((prev, curr) => curr.windKmh > prev.windKmh ? curr : prev, pts[0]);
-                          return `${maxW.windKmh.toFixed(0)} km/h`;
-                        })()}
+                        {maxW ? `${maxW.windKmh.toFixed(0)} / ${gustKmh.toFixed(0)} km/h` : '--'}
                       </div>
                       <div className="text-[10px] text-slate-400 dark:text-[#E5E5E5]/50 truncate">
-                        {(() => {
-                          const pts = displayedChartPoints.slice(0, chartDayFilter === 'all' ? horizonCount : displayedChartPoints.length);
-                          if (!pts.length) return '';
-                          const maxW = pts.reduce((prev, curr) => curr.windKmh > prev.windKmh ? curr : prev, pts[0]);
-                          const maxG = pts.reduce(
-                            (prev, curr) => (curr.windGustKmh ?? curr.windKmh) > (prev.windGustKmh ?? prev.windKmh) ? curr : prev,
-                            pts[0]
-                          );
-                          const gustKmh = maxG.windGustKmh ?? maxG.windKmh;
-                          return `Dir: ${maxW.windDir} (${maxW.hour.slice(0, 5)}) · Rajada: ${gustKmh.toFixed(0)} km/h`;
-                        })()}
+                        {maxW && maxG ? `Dir: ${maxW.windDir} · Raj. ${gustKmh.toFixed(0)} km/h (${maxG.hour.slice(0, 5)})` : ''}
                       </div>
                     </div>
                   </div>
@@ -3050,7 +2921,7 @@ export default function App() {
                     </div>
 
                     <div className="divide-y divide-[#E5E5E5] dark:divide-[#233354] rounded-xl border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#0B1324] overflow-hidden max-h-72 overflow-y-auto scrollbar-thin">
-                      {displayedChartPoints.slice(0, chartDayFilter === 'all' ? Math.min(horizonCount, 24) : 24).map((pt, i) => (
+                      {statsPts.map((pt, i) => (
                         <div key={i} className="px-3 py-2 flex items-center justify-between gap-2 text-xs">
                           <div className="flex items-center gap-2">
                             <span className="font-mono font-bold text-[#14213D] dark:text-white w-11">
@@ -3077,6 +2948,8 @@ export default function App() {
                     </div>
                   </div>
                 </div>
+                  );
+                })()}
               </section>
             )}
 
