@@ -355,7 +355,16 @@ def sync_inea_cheias():
         print(f"Aviso ao sincronizar tabela regional INEA cheias: {e}")
 
     if stations:
-        with open(os.path.join(DATA_DIR, 'inea_cheias.json'), 'w', encoding='utf-8') as f:
+        cheias_out = os.path.join(DATA_DIR, 'inea_cheias.json')
+        if len(stations) <= 1 and os.path.exists(cheias_out):
+            try:
+                with open(cheias_out, 'r', encoding='utf-8') as f_old:
+                    old_sts = json.load(f_old)
+                if isinstance(old_sts, list) and len(old_sts) > 1:
+                    stations.extend([s for s in old_sts if not (s.get('eh_rio_das_ostras') or 'jundi' in str(s.get('nome_estacao','')).lower())])
+            except Exception:
+                pass
+        with open(cheias_out, 'w', encoding='utf-8') as f:
             json.dump(stations, f, ensure_ascii=False, indent=2)
         print("OK: inea_cheias.json atualizado com telemetria real do Rio Jundiá")
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { RiverHistoryPoint } from '../services/siteData';
 
 interface RiverChartProps {
@@ -16,6 +16,16 @@ export const RiverChart: React.FC<RiverChartProps> = ({
   cotaAlertaNum,
   cotaTransbordoNum,
 }) => {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const lastDt = readings.length > 0 ? readings[readings.length - 1]?.datetime_brt : '';
+
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (el) {
+      el.scrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+    }
+  }, [readings.length, lastDt]);
+
   if (!readings || readings.length === 0) {
     return (
       <div className="py-12 text-center text-xs text-slate-400 dark:text-[#E5E5E5]/50">
@@ -85,7 +95,7 @@ export const RiverChart: React.FC<RiverChartProps> = ({
         </div>
       </div>
 
-      <div className="w-full overflow-x-auto pb-2 scrollbar-thin">
+      <div ref={scrollContainerRef} className="w-full overflow-x-auto pb-2 scrollbar-thin">
         <div style={{ minWidth: `${chartWidth}px` }} className="relative">
           <svg
             viewBox={`0 0 ${chartWidth} ${chartHeight}`}

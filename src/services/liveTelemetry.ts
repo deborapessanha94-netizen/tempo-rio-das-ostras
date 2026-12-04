@@ -330,14 +330,14 @@ function classifyJundiaStatus(nivelM: number, deltaM = 0) {
   return { status_rio, alerta_maximo_pct, tendencia_rio };
 }
 
-function resolve10dPointMs(pt: any, nowMs: number): number {
+function resolve10dPointMs(pt: any, nowMs: number, isRawComBr = false): number {
   const dtStr = String(pt?.datetime_brt || '').trim();
   let ms = parseBrtMs(dtStr);
   const dataiStr = String(pt?.datai || '').trim();
-  if (/^\d{12}$/.test(dataiStr)) {
+  if ((isRawComBr || !Number.isFinite(ms)) && /^\d{12}$/.test(dataiStr)) {
     const isoDatai = `${dataiStr.slice(0, 4)}-${dataiStr.slice(4, 6)}-${dataiStr.slice(6, 8)}T${dataiStr.slice(8, 10)}:${dataiStr.slice(10, 12)}:00-03:00`;
     const dataiMs = Date.parse(isoDatai);
-    // Corrige bug conhecido de -3h do espelho alertadecheias.com.br usando datai em BRT
+    // Corrige eventual bug de -3h somente quando vindo diretamente do espelho /stations/2241036/10d
     if (Number.isFinite(dataiMs) && dataiMs <= nowMs + 15 * 60 * 1000 && (!Number.isFinite(ms) || dataiMs - ms >= 2 * 3600 * 1000)) {
       ms = dataiMs;
     }
@@ -355,22 +355,58 @@ async function fetchJundiaLiveSnapshot(
   }
 
   const ts = nowMs;
-  const pickNewestJson = async <T,>(relPath: string): Promise<T | null> => {
+  const pickNewestJson = async <T,>(relPath: string, getMs: (d: T) => number): Promise<T | null> => {
     const [rawRes, localRes] = await Promise.all([
       fetchJsonSafeTimeout<T>(`${RAW_REPO_BASE}/${relPath}?t=${ts}`, 5500),
       fetchJsonSafeTimeout<T>(`./${relPath}?t=${ts}`, 4000),
     ]);
-    if (rawRes.kind === 'ok' && localRes.kind === 'ok') return rawRes.data;
+    if (rawRes.kind === 'ok' && localRes.kind === 'ok') {
+      return getMs(rawRes.data) >= getMs(localRes.data) ? rawRes.data : localRes.data;
+    }
     if (rawRes.kind === 'ok') return rawRes.data;
     if (localRes.kind === 'ok') return localRes.data;
     return null;
   };
 
-  const [accJson, cheiasJson, macaeJson, tenDJson] = await Promise.all([
-    pickNewestJson<AcumuladosDataset>('data/acumulados_estacoes.json'),
-    pickNewestJson<any[]>('data/inea_cheias.json'),
-    pickNewestJson<any>('data/inea_macae_ostras.json'),
-    pickNewestJson<{ dados?: any[] }>('data/inea_jundia_10d.json'),
+  const get10dFreshMs = (d: { dados?: any[]; atualizado_em?: string } | null): number => {
+    if (!d) return 0;
+    const updMs = d.atualizado_em ? Date.parse(d.atualizado_em) : NaN;
+    const arr = Array.isArray(d.dados) ? d.dados : [];
+    const lastDt = arr.length > 0 ? parseBrtMs(arr[arr.length - 1]?.datetime_brt) : NaN;
+    return Math.max(Number.isFinite(updMs) ? updMs : 0, Number.isFinite(lastDt) ? lastDt : 0);
+  };
+
+  const combr10dPromise = fetchJsonSafeTimeout<{ dados?: any[] }>(
+    `https://alertadecheias.com.br/stations/2241036/10d?t=${ts}`,
+    3200
+  );
+  const combrFullPromise = fetchJsonSafeTimeout<any>(
+    `https://alertadecheias.com.br/stations/2241036/full?t=${ts}`,
+    2800
+  );
+
+  const [accJson, cheiasJson, macaeJson, tenDJson, combr10dRes, combrFullRes] = await Promise.all([
+    pickNewestJson<AcumuladosDataset>('data/acumulados_estacoes.json', (d) =>
+      Math.max(parseBrtMs(d?.estacao_rio_jundia?.ultima_leitura) || 0, parseBrtMs(d?.atualizacao) || 0)
+    ),
+    pickNewestJson<any[]>('data/inea_cheias.json', (arr) => {
+      const jr = Array.isArray(arr)
+        ? arr.find((s) => s?.eh_rio_das_ostras || /jundi/i.test(String(s?.nome_estacao || s?.curso_dagua || '')))
+        : null;
+      return parseBrtMs(jr?.ultima_leitura) || 0;
+    }),
+    pickNewestJson<any>('data/inea_macae_ostras.json', (d) =>
+      Math.max(
+        parseBrtMs(d?.estacoes_rio_das_ostras?.[0]?.leitura) || 0,
+        parseBrtMs(d?.atualizacao) || 0
+      )
+    ),
+    pickNewestJson<{ dados?: any[]; tz?: string; fonte?: string; atualizado_em?: string }>(
+      'data/inea_jundia_10d.json',
+      get10dFreshMs
+    ),
+    combr10dPromise,
+    combrFullPromise,
   ]);
 
   let histRecent = baseRioJundia?.historico_recente || accJson?.estacao_rio_jundia?.historico_recente || [];
@@ -386,10 +422,11 @@ async function fetchJundiaLiveSnapshot(
     c30d?: number;
   } | null = null;
 
-  if (Array.isArray(tenDJson?.dados) && tenDJson.dados.length > 0) {
-    const normalizedHist = tenDJson.dados
+  const parse10dSeries = (dadosArr: any[] | undefined, isRawComBr: boolean) => {
+    if (!Array.isArray(dadosArr) || dadosArr.length === 0) return [];
+    return dadosArr
       .map((pt) => {
-        const ms = resolve10dPointMs(pt, nowMs);
+        const ms = resolve10dPointMs(pt, nowMs, isRawComBr);
         const nv = normalizeNivelMeters(pt?.nivel);
         if (!Number.isFinite(ms) || nv === null) return null;
         const b = getBrtParts(ms);
@@ -402,25 +439,55 @@ async function fetchJundiaLiveSnapshot(
       })
       .filter((x): x is any => x !== null)
       .sort((a, b) => a._ms - b._ms);
+  };
 
-    if (normalizedHist.length > 0) {
-      stationRainBuckets['INEA 2241036'] = normalizedHist.map((pt) => ({
-        ms: pt._ms,
-        val: Math.max(0, Number(pt.chuva_15min ?? pt.chuva ?? 0) || 0),
-      }));
-      histRecent = normalizedHist.slice(-24).map(({ _ms, ...rest }) => rest);
-      const lastPt = normalizedHist[normalizedHist.length - 1];
-      const prevPt = normalizedHist[Math.max(0, normalizedHist.length - 4)];
+  const repoHist = parse10dSeries(tenDJson?.dados, false);
+  const liveCombrHist = combr10dRes.kind === 'ok' ? parse10dSeries(combr10dRes.data?.dados, true) : [];
+  const repoLastMs = repoHist.length > 0 ? repoHist[repoHist.length - 1]._ms : 0;
+  const combrLastMs = liveCombrHist.length > 0 ? liveCombrHist[liveCombrHist.length - 1]._ms : 0;
+  const normalizedHist = combrLastMs > repoLastMs ? liveCombrHist : repoHist;
+
+  if (normalizedHist.length > 0) {
+    stationRainBuckets['INEA 2241036'] = normalizedHist.map((pt) => ({
+      ms: pt._ms,
+      val: Math.max(0, Number(pt.chuva_15min ?? pt.chuva ?? 0) || 0),
+    }));
+    histRecent = normalizedHist.slice(-960).map(({ _ms, ...rest }) => rest);
+    const lastPt = normalizedHist[normalizedHist.length - 1];
+    const prevPt = normalizedHist[Math.max(0, normalizedHist.length - 4)];
+    hist10dCand = {
+      ms: lastPt._ms,
+      nivelM: lastPt.nivel,
+      deltaM: lastPt.nivel - prevPt.nivel,
+      leitura: formatMsToBrClock(lastPt._ms),
+      c1h: round1(lastPt.chuva_1h) ?? undefined,
+      c4h: round1(lastPt.chuva_4h) ?? undefined,
+      c24h: round1(lastPt.chuva_24h) ?? undefined,
+      c96h: round1(lastPt.chuva_96h) ?? undefined,
+      c30d: round1(lastPt.chuva_30d) ?? undefined,
+    };
+  }
+
+  if (combrFullRes.kind === 'ok' && combrFullRes.data?.NIVEL_UTIMO !== undefined) {
+    const fd = combrFullRes.data;
+    const nvFull = normalizeNivelMeters(fd.NIVEL_UTIMO);
+    const nv45 = normalizeNivelMeters(fd.NIVEL_45) ?? nvFull;
+    let msFull = parseBrtMs(String(fd.DATA || '').replace(/^(\d{2})-(\d{2})-(\d{4})/, '$1/$2/$3'));
+    const delayMin = Number(fd.delay_min || 0);
+    if (Number.isFinite(msFull) && delayMin >= 170 && msFull + 3 * 3600 * 1000 <= nowMs + 15 * 60 * 1000) {
+      msFull += 3 * 3600 * 1000;
+    }
+    if (nvFull !== null && Number.isFinite(msFull) && (!hist10dCand || msFull > hist10dCand.ms)) {
       hist10dCand = {
-        ms: lastPt._ms,
-        nivelM: lastPt.nivel,
-        deltaM: lastPt.nivel - prevPt.nivel,
-        leitura: formatMsToBrClock(lastPt._ms),
-        c1h: round1(lastPt.chuva_1h) ?? undefined,
-        c4h: round1(lastPt.chuva_4h) ?? undefined,
-        c24h: round1(lastPt.chuva_24h) ?? undefined,
-        c96h: round1(lastPt.chuva_96h) ?? undefined,
-        c30d: round1(lastPt.chuva_30d) ?? undefined,
+        ms: msFull,
+        nivelM: nvFull,
+        deltaM: nv45 !== null ? nvFull - nv45 : 0,
+        leitura: formatMsToBrClock(msFull),
+        c1h: round1(fd.CHUVA_1H) ?? undefined,
+        c4h: round1(fd.CHUVA_4H) ?? undefined,
+        c24h: round1(fd.CHUVA_24H) ?? undefined,
+        c96h: round1(fd.CHUVA_96H) ?? undefined,
+        c30d: round1(fd.CHUVA_30D) ?? undefined,
       };
     }
   }

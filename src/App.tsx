@@ -947,11 +947,22 @@ export default function App() {
 
   const displayedRiverReadings = useMemo(() => {
     const raw = acumulados?.estacao_rio_jundia?.historico_recente ?? [];
-    return raw.filter((r) => {
-      const matchDate = riverDateFilter === 'all' || r.datetime_brt.startsWith(riverDateFilter);
-      const matchInterval = riverInterval === 'all' || r.datetime_brt.includes(':00:00');
-      return matchDate && matchInterval;
-    });
+    let scoped = raw;
+    if (riverDateFilter === 'all' && raw.length > 0) {
+      const latestMs = Date.parse(raw[raw.length - 1]?.datetime_brt || '');
+      if (Number.isFinite(latestMs)) {
+        const cutoff24h = latestMs - 24 * 3600 * 1000;
+        scoped = raw.filter((r) => {
+          const ms = Date.parse(r.datetime_brt || '');
+          return Number.isFinite(ms) ? ms >= cutoff24h : true;
+        });
+      } else {
+        scoped = raw.slice(-96);
+      }
+    } else if (riverDateFilter !== 'all') {
+      scoped = raw.filter((r) => r.datetime_brt.startsWith(riverDateFilter));
+    }
+    return riverInterval === 'all' ? scoped : scoped.filter((r) => r.datetime_brt.includes(':00:00'));
   }, [acumulados, riverInterval, riverDateFilter]);
 
   const riverDayStats = useMemo(() => {
@@ -5406,7 +5417,7 @@ export default function App() {
                         aria-label="Filtrar dia da leitura do rio"
                         className="px-3 py-1.5 text-xs font-mono rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#0B1324] text-[#14213D] dark:text-white cursor-pointer"
                       >
-                        <option value="all">Todos os dias (10d)</option>
+                        <option value="all">Últimas 24h (Tempo Real)</option>
                         {riverDates.map((d) => (
                           <option key={d} value={d}>
                             {formatDateBr(d)}
@@ -5433,7 +5444,7 @@ export default function App() {
                             : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
                         }`}
                       >
-                        Todas (30 min)
+                        Todas (15 min)
                       </button>
                     </div>
                     <button

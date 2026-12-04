@@ -37,6 +37,8 @@ jobs:
           python-version: '3.13'
 
       - name: Coletar Alertas Vigentes & Telemetria Rio Jundiá (INEA + Marinha + INMET)
+        env:
+          INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
         run: |
           python scripts/sync_jundia_fast.py || true
           python scripts/marinha_service.py || true
