@@ -54,3 +54,281 @@ body {
   min-height: 100vh;
   min-height: -webkit-fill-available;
 }
+/* === DESIGN SYSTEM: CLEAN HIERARCHY, TONAL DEPTH & BREATHING ROOM === */
+/* Bloco modular para separação tonal, bordas sutis, respiro interno e hierarquia tipográfica */
+
+:root {
+  --ui-canvas: #eef2f7;
+  --ui-surface-1: #ffffff;
+  --ui-surface-2: #f4f7fb;
+  --ui-surface-3: #ffffff;
+  --ui-surface-hover: #ebf0f8;
+  --ui-control-bg: #ffffff;
+  --ui-border-subtle: rgba(15, 23, 42, 0.068);
+  --ui-border-divider: rgba(15, 23, 42, 0.058);
+  --ui-border-control: rgba(15, 23, 42, 0.115);
+  --ui-shadow-1: 0 6px 24px -8px rgba(15, 23, 42, 0.075), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --ui-shadow-2: 0 1px 2px rgba(15, 23, 42, 0.025);
+  --ui-shadow-3: 0 1px 3px rgba(15, 23, 42, 0.045);
+}
+
+html.dark {
+  --ui-canvas: #070e1c;
+  --ui-surface-1: #101b33;
+  --ui-surface-2: #162542;
+  --ui-surface-3: #1c2e52;
+  --ui-surface-hover: #1b2d50;
+  --ui-control-bg: #152442;
+  --ui-border-subtle: rgba(148, 163, 184, 0.105);
+  --ui-border-divider: rgba(148, 163, 184, 0.09);
+  --ui-border-control: rgba(148, 163, 184, 0.165);
+  --ui-shadow-1: 0 12px 32px -10px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --ui-shadow-2: 0 2px 6px -2px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --ui-shadow-3: 0 2px 6px -1px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Canvas e Chrome Global */
+body.antialiased {
+  background-color: var(--ui-canvas);
+}
+
+header.sticky.bg-white {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.dark header.sticky.bg-white {
+  background-color: rgba(10, 18, 35, 0.88);
+}
+
+footer.bg-white {
+  background-color: var(--ui-surface-1);
+}
+
+/* Bordas bem sutis preservando hover coral (#FF8244) e listras laterais de alerta (border-l-*) */
+.border-\[\#E5E5E5\]:not(:hover):not(:focus-within):not([class*="border-l-"]) {
+  border-color: var(--ui-border-subtle);
+}
+
+.border-\[\#E5E5E5\]:not(:hover):not(:focus-within)[class*="border-l-"] {
+  border-top-color: var(--ui-border-subtle);
+  border-right-color: var(--ui-border-subtle);
+  border-bottom-color: var(--ui-border-subtle);
+}
+
+html.dark .dark\:border-\[\#233354\]:not(:hover):not(:focus-within):not([class*="border-l-"]) {
+  border-color: var(--ui-border-subtle);
+}
+
+html.dark .dark\:border-\[\#233354\]:not(:hover):not(:focus-within)[class*="border-l-"] {
+  border-top-color: var(--ui-border-subtle);
+  border-right-color: var(--ui-border-subtle);
+  border-bottom-color: var(--ui-border-subtle);
+}
+
+.divide-\[\#E5E5E5\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--ui-border-divider);
+}
+
+html.dark .dark\:divide-\[\#233354\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--ui-border-divider);
+}
+
+/* Controles interativos (botões, inputs, selects) mantêm borda e superfície clicável nítida */
+button.border-\[\#E5E5E5\]:not(:hover):not(.bg-\[\#14213D\]):not(.bg-\[\#FF8244\]),
+input.border-\[\#E5E5E5\]:not(:focus),
+select.border-\[\#E5E5E5\]:not(:focus) {
+  border-color: var(--ui-border-control);
+}
+
+html.dark button.dark\:border-\[\#233354\]:not(:hover):not(.dark\:bg-\[\#FF8244\]),
+html.dark input.dark\:border-\[\#233354\]:not(:focus),
+html.dark select.dark\:border-\[\#233354\]:not(:focus) {
+  border-color: var(--ui-border-control);
+}
+
+html.dark button.dark\:bg-\[\#0B1324\]:not(.dark\:bg-\[\#FF8244\]),
+html.dark input.dark\:bg-\[\#0B1324\],
+html.dark select.dark\:bg-\[\#0B1324\] {
+  background-color: var(--ui-control-bg);
+}
+
+/* Nível 1: Seções principais, barra lateral, cards externos e modais */
+aside > div.bg-white,
+main section.bg-white,
+main section .grid > div.bg-white.rounded-xl,
+main section .grid > article.bg-white,
+div[role="dialog"] .bg-white.rounded-2xl {
+  background-color: var(--ui-surface-1);
+  box-shadow: var(--ui-shadow-1);
+}
+
+html.dark aside > div.dark\:bg-\[\#14213D\],
+html.dark main section.dark\:bg-\[\#14213D\],
+html.dark main section .grid > div.dark\:bg-\[\#14213D\].rounded-xl,
+html.dark main section .grid > article.dark\:bg-\[\#14213D\],
+html.dark div[role="dialog"] .dark\:bg-\[\#14213D\].rounded-2xl {
+  background-color: var(--ui-surface-1);
+  box-shadow: var(--ui-shadow-1);
+}
+
+/* Nível 2: Sub-cards e blocos internos dentro de seções (separam por tom sem linhas pesadas) */
+main section div.bg-\[\#F7F8FA\]:not(.border-l-4),
+main section a.bg-\[\#F7F8FA\],
+main section details.bg-\[\#F7F8FA\],
+main section article.bg-\[\#F7F8FA\],
+main section pre.bg-\[\#F7F8FA\],
+main section .grid > div.bg-white.dark\:bg-\[\#0B1324\]:not(.border-l-4),
+main section .grid > a.bg-white.dark\:bg-\[\#0B1324\],
+div[role="dialog"] .bg-\[\#F7F8FA\]:not(button) {
+  background-color: var(--ui-surface-2);
+  box-shadow: var(--ui-shadow-2);
+}
+
+html.dark main section div.dark\:bg-\[\#0B1324\]:not(.border-l-4):not(.aspect-\[9\/16\]),
+html.dark main section a.dark\:bg-\[\#0B1324\],
+html.dark main section details.dark\:bg-\[\#0B1324\],
+html.dark main section article.dark\:bg-\[\#0B1324\],
+html.dark main section pre.dark\:bg-\[\#0B1324\],
+html.dark div[role="dialog"] .dark\:bg-\[\#0B1324\]:not(button) {
+  background-color: var(--ui-surface-2);
+  box-shadow: var(--ui-shadow-2);
+}
+
+main section a.bg-\[\#F7F8FA\]:hover {
+  background-color: var(--ui-surface-hover);
+}
+
+html.dark main section a.dark\:bg-\[\#0B1324\]:hover {
+  background-color: var(--ui-surface-hover);
+}
+
+/* Card de cada dia em Previsão dos Próximos Dias (mantém base limpa Nível 1 + pilares em Nível 2) */
+main section div.border-l-4.bg-white.dark\:bg-\[\#0B1324\] {
+  background-color: var(--ui-surface-1);
+  box-shadow: var(--ui-shadow-2);
+}
+
+html.dark main section div.border-l-4.dark\:bg-\[\#0B1324\] {
+  background-color: #13203d;
+}
+
+main section div.border-l-4 .bg-\[\#F7F8FA\] {
+  background-color: var(--ui-surface-2);
+}
+
+html.dark main section div.border-l-4 .dark\:bg-\[\#14213D\],
+html.dark main section div.border-l-4 .dark\:bg-\[\#14213D\]\/65 {
+  background-color: var(--ui-surface-2);
+}
+
+/* Nível 3: Micro-blocos dentro de sub-cards (ex: fontes do Boletim 16 Turnos, caixas SMM da Marinha) */
+main section .bg-\[\#F7F8FA\] div.bg-white:not(.modern-card),
+main section .bg-\[\#F7F8FA\] pre.bg-white {
+  background-color: var(--ui-surface-3);
+  box-shadow: var(--ui-shadow-3);
+}
+
+html.dark main section .dark\:bg-\[\#0B1324\] div.dark\:bg-\[\#14213D\]:not(.dark\:bg-\[\#FF8244\]),
+html.dark main section .dark\:bg-\[\#0B1324\] div.dark\:bg-\[\#14213D\]\/60 {
+  background-color: var(--ui-surface-3);
+  box-shadow: var(--ui-shadow-3);
+}
+
+/* Espaçamento interno confortável de seções e cards sem distorcer calendários, barras compactas ou botões */
+main section.bg-white.rounded-xl {
+  border-radius: 1.125rem;
+  padding: 1.375rem;
+}
+
+@media (min-width: 640px) {
+  main section.bg-white.rounded-xl {
+    padding: 1.875rem;
+  }
+}
+
+main section.bg-white.rounded-xl > div:first-child.border-b {
+  padding-bottom: 1.15rem;
+}
+
+/* Tiles de KPI e blocos de dados em grids */
+main section .grid:not(.grid-cols-7):not(.grid-cols-8) > div.rounded-lg:not(.border-l-4):not([class*="px-"]),
+main section .grid:not(.grid-cols-7):not(.grid-cols-8) > div.rounded-xl:not(.border-l-4):not([class*="px-"]),
+main section .grid:not(.grid-cols-7):not(.grid-cols-8) > a.rounded-lg,
+main section .grid:not(.grid-cols-7):not(.grid-cols-8) > a.rounded-xl {
+  border-radius: 0.875rem;
+  padding: 1.05rem;
+}
+
+@media (min-width: 640px) {
+  main section .grid:not(.grid-cols-7):not(.grid-cols-8) > div.rounded-lg:not(.border-l-4):not([class*="px-"]),
+  main section .grid:not(.grid-cols-7):not(.grid-cols-8) > div.rounded-xl:not(.border-l-4):not([class*="px-"]),
+  main section .grid:not(.grid-cols-7):not(.grid-cols-8) > a.rounded-lg,
+  main section .grid:not(.grid-cols-7):not(.grid-cols-8) > a.rounded-xl {
+    padding: 1.2rem;
+  }
+}
+
+/* Cards de artigo (Alertas Marinha/INMET/CEMADEN, Estações da Rede, Riscos) */
+main section article.rounded-xl {
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  main section article.rounded-xl {
+    padding: 1.45rem;
+  }
+}
+
+/* Maior separação entre cards em grids (preservando calendário 7-col e faixa 8-col) */
+main section .grid.gap-2:not(.grid-cols-7):not(.grid-cols-8),
+main section .grid.gap-2\.5:not(.grid-cols-7):not(.grid-cols-8),
+main section .grid.gap-3:not(.grid-cols-7):not(.grid-cols-8) {
+  gap: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  main section .grid.gap-2:not(.grid-cols-7):not(.grid-cols-8),
+  main section .grid.gap-2\.5:not(.grid-cols-7):not(.grid-cols-8),
+  main section .grid.gap-3:not(.grid-cols-7):not(.grid-cols-8) {
+    gap: 1rem;
+  }
+}
+
+/* Esconde scrollbar horizontal mantendo rolagem por toque */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Botões de dias no Boletim 16 Turnos (elevação tonal no tema escuro) */
+html.dark main section .grid-cols-8 > button.dark\:bg-\[\#14213D\] {
+  background-color: var(--ui-surface-2);
+}
+
+/* Hierarquia tipográfica: títulos mais nítidos e legendas secundárias equilibradas */
+main section h1,
+main section h2 {
+  letter-spacing: -0.015em;
+}
+
+html.dark main section h1,
+html.dark main section h2,
+html.dark main section h3 {
+  color: #f8fafc;
+}
+
+html.dark .dark\:text-\[\#E5E5E5\]\/60,
+html.dark .dark\:text-\[\#E5E5E5\]\/65 {
+  color: rgba(148, 163, 184, 0.88);
+}
+
+html.dark .dark\:text-\[\#E5E5E5\]\/70,
+html.dark .dark\:text-\[\#E5E5E5\]\/75 {
+  color: rgba(203, 213, 225, 0.84);
+}
