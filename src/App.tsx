@@ -1936,11 +1936,11 @@ export default function App() {
         <aside
           className={`${
             mobileMenuOpen ? 'block' : 'hidden'
-          } lg:block w-full lg:w-72 xl:w-76 shrink-0 lg:sticky lg:top-22`}
+          } lg:block w-full lg:w-72 xl:w-[19rem] shrink-0 lg:sticky lg:top-[5.25rem] lg:self-start`}
         >
           <nav
             aria-label="Abas principais do portal"
-            className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-3 space-y-1.5"
+            className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-2xl p-3.5 space-y-1.5 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto scrollbar-thin"
           >
 
 
