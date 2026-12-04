@@ -1,9 +1,15 @@
 {
   "orgao": "Instituto Nacional de Meteorologia - INMET",
   "portal_url": "https://portal.inmet.gov.br/noticias",
-  "coleta_iso": "2026-12-03 19:37:52",
+  "coleta_iso": "2026-12-04 01:25:19",
   "total_noticias": 10,
   "noticias": [
+    {
+      "titulo": "Chuvas ganham força na Região Norte e podem contribuir para reduzir condições favoráveis às queimadas",
+      "data": "03/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/chuvas-ganham-força-na-região-norte-e-podem-contribuir-para-reduzir-condições-favoráveis-às-queimadas",
+      "relevancia_sudeste": true
+    },
     {
       "titulo": "Previsão para quinta-feira (3), sexta-feira (4) e sábado (5)",
       "data": "02/12/2026",
@@ -57,12 +63,6 @@
       "data": "23/11/2026",
       "url": "https://portal.inmet.gov.br/noticias/previsão-para-terça-feira-24-quarta-feira-25-e-quinta-feira-26",
       "relevancia_sudeste": false
-    },
-    {
-      "titulo": "INMET emite aviso vermelho para tempestades no Sul e explica condições atmosféricas que favoreceram tempestades em Tupanciretã (RS) e Foz do Iguaçu (PR)",
-      "data": "23/11/2026",
-      "url": "https://portal.inmet.gov.br/noticias/inmet-emite-aviso-vermelho-para-tempestades-no-sul-e-explica-condições-atmosféricas-que-favoreceram-tempestades-em-tupanciretã-rs-e-foz-do-iguaçu-pr",
-      "relevancia_sudeste": true
     }
   ]
 }
