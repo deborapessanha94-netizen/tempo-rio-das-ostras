@@ -24,6 +24,9 @@ export const socialState = {
   horizon: '24h',
   horizonHours: 24.0,
   isHoje: false,
+  isCustomPeriod: false,
+  customStartLocal: '',
+  customEndLocal: '',
   selectedStationCodes: new Set(),
   stationFilterText: '',
 
@@ -53,6 +56,57 @@ function round1(val, fallback = 0.0) {
 function formatDec1(val) {
   const num = round1(val, 0.0);
   return num.toFixed(1).replace('.', ',');
+}
+
+function getBrtDateTimeBoundsSocial() {
+  const fmt = (ms) => {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Sao_Paulo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date(ms));
+    const g = (t) => parts.find((p) => p.type === t)?.value || '00';
+    const hh = g('hour') === '24' ? '00' : g('hour');
+    return {
+      date: `${g('year')}-${g('month')}-${g('day')}`,
+      hhmm: `${hh}:${g('minute')}`,
+    };
+  };
+  const nowMs = Date.now();
+  const today = fmt(nowMs);
+  const yesterday = fmt(nowMs - 24 * 3600 * 1000);
+  return {
+    yesterday18: `${yesterday.date}T18:00`,
+    today18: `${today.date}T18:00`,
+    today00: `${today.date}T00:00`,
+    yesterday00: `${yesterday.date}T00:00`,
+    yesterday2359: `${yesterday.date}T23:59`,
+    nowLocal: `${today.date}T${today.hhmm}`,
+  };
+}
+
+function parseBrtLocalMsSocial(dtLocal) {
+  const s = String(dtLocal || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return NaN;
+  return Date.parse(`${s.slice(0, 16)}:00-03:00`);
+}
+
+function formatShortBrtRangeSocial(startLocal, endLocal) {
+  const f = (s) => {
+    const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/);
+    return m ? `${m[3]}/${m[2]} ${m[4]}` : (s || '--');
+  };
+  return `${f(startLocal)} → ${f(endLocal)}`;
+}
+
+function ensureSocialCustomDates() {
+  const b = getBrtDateTimeBoundsSocial();
+  if (!socialState.customStartLocal) socialState.customStartLocal = b.yesterday18;
+  if (!socialState.customEndLocal) socialState.customEndLocal = b.today18;
 }
 
 function isSocialModalOpen() {
@@ -87,7 +141,8 @@ export function setSocialStationsData(data) {
 
 export async function syncFromLiveSiteNow(full = false) {
   try {
-    if (typeof window !== 'undefined' && typeof window.getLiveStationsForSocial === 'function') {
+    const needsBuckets = typeof window !== 'undefined' && socialState.isCustomPeriod && typeof window.hasStationRainBuckets === 'function' && !window.hasStationRainBuckets();
+    if (!full && !needsBuckets && typeof window !== 'undefined' && typeof window.getLiveStationsForSocial === 'function') {
       const liveData = window.getLiveStationsForSocial();
       if (Array.isArray(liveData) && liveData.length > 0) {
         socialState.stationsData = liveData;
@@ -128,7 +183,26 @@ export function openSocialModalTempoAgora() {
 }
 
 export function openSocialModalChuva(horizon = '24h') {
+  if (horizon && typeof horizon === 'object' && horizon.mode === 'custom') {
+    ensureSocialCustomDates();
+    if (horizon.startLocal) socialState.customStartLocal = horizon.startLocal;
+    if (horizon.endLocal) socialState.customEndLocal = horizon.endLocal;
+    socialState.isCustomPeriod = true;
+    socialState.isHoje = false;
+  } else if (typeof horizon === 'string' && horizon.trim()) {
+    const parsed = parseUserQuery(horizon);
+    if (parsed) {
+      socialState.isCustomPeriod = false;
+      socialState.isHoje = parsed.isHoje;
+      socialState.horizonHours = parsed.hours;
+      socialState.horizon = parsed.isHoje ? 'hoje' : `${parsed.hours}h`;
+    }
+  }
+  syncSocialChuvaControlsUI();
   openSocialModalWithTab('chuva');
+  if (socialState.isCustomPeriod && typeof window !== 'undefined' && typeof window.hasStationRainBuckets === 'function' && !window.hasStationRainBuckets()) {
+    syncFromLiveSiteNow(true).then(() => renderSocialCanvas());
+  }
 }
 
 export function openSocialModalVento() {
@@ -206,6 +280,20 @@ export function parseUserQuery(query) {
 
 export function getStationRainForSocial(station, horizon, customHours) {
   if (!station) return 0.0;
+
+  if (socialState.isCustomPeriod) {
+    const startMs = parseBrtLocalMsSocial(socialState.customStartLocal);
+    const endMs = parseBrtLocalMsSocial(socialState.customEndLocal);
+    if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs <= startMs) {
+      return null;
+    }
+    if (typeof window !== 'undefined' && typeof window.computeStationRainInRange === 'function') {
+      const hist = window.state?.historicoDataset || null;
+      const val = window.computeStationRainInRange(station.codigo, startMs, endMs, hist);
+      return val === null || val === undefined ? null : round1(val, 0.0);
+    }
+    return null;
+  }
 
   if (socialState.isHoje || horizon === 'hoje') {
     if (station.chuva_hoje !== undefined && station.chuva_hoje !== null) {
@@ -415,47 +503,154 @@ export function setSocialWindMetric(metric) {
   renderSocialCanvas();
 }
 
+function syncSocialChuvaControlsUI() {
+  if (typeof document === 'undefined') return;
+  const inputEl = document.getElementById('social-custom-hours-input');
+  const btnHoje = document.getElementById('social-btn-toggle-hoje');
+  const btnPeriodo = document.getElementById('social-btn-toggle-periodo');
+  const periodBox = document.getElementById('social-custom-period-box');
+  const startEl = document.getElementById('social-custom-start-input');
+  const endEl = document.getElementById('social-custom-end-input');
+  const statusEl = document.getElementById('social-custom-period-status');
+
+  const activeBtnClass = 'px-3 py-1.5 rounded-xl text-xs font-black bg-[#ffebe4] border-2 border-[#f07a53] text-black cursor-pointer transition shadow-xs flex items-center gap-1.5';
+  const inactiveBtnClass = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-[#ffebe4] border border-[#cbd5e1] text-black cursor-pointer transition shadow-2xs flex items-center gap-1.5';
+
+  if (inputEl && !socialState.isCustomPeriod && !socialState.isHoje) {
+    inputEl.value = String(socialState.horizonHours || 24);
+  }
+  if (btnHoje) {
+    btnHoje.className = (!socialState.isCustomPeriod && socialState.isHoje) ? activeBtnClass : inactiveBtnClass;
+  }
+  if (btnPeriodo) {
+    btnPeriodo.className = socialState.isCustomPeriod ? activeBtnClass : inactiveBtnClass;
+  }
+  if (periodBox) {
+    if (socialState.isCustomPeriod) {
+      periodBox.classList.remove('hidden');
+      ensureSocialCustomDates();
+      if (startEl && startEl.value !== socialState.customStartLocal) startEl.value = socialState.customStartLocal;
+      if (endEl && endEl.value !== socialState.customEndLocal) endEl.value = socialState.customEndLocal;
+
+      const b = getBrtDateTimeBoundsSocial();
+      const presetMap = [
+        { id: 'social-preset-18-18', s: b.yesterday18, e: b.today18 },
+        { id: 'social-preset-hoje', s: b.today00, e: b.nowLocal },
+        { id: 'social-preset-ontem', s: b.yesterday00, e: b.yesterday2359 },
+      ];
+      presetMap.forEach((p) => {
+        const el = document.getElementById(p.id);
+        if (!el) return;
+        const match = socialState.customStartLocal === p.s && socialState.customEndLocal === p.e;
+        el.className = match
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-black bg-[#ffebe4] border border-[#f07a53] text-black cursor-pointer transition'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-white hover:bg-[#ffebe4] border border-[#cbd5e1] text-black cursor-pointer transition';
+      });
+
+      if (statusEl) {
+        const sMs = parseBrtLocalMsSocial(socialState.customStartLocal);
+        const eMs = parseBrtLocalMsSocial(socialState.customEndLocal);
+        if (Number.isFinite(sMs) && Number.isFinite(eMs) && eMs > sMs) {
+          statusEl.className = 'text-[11px] font-mono font-bold text-slate-700';
+          statusEl.textContent = `Janela BRT: ${formatShortBrtRangeSocial(socialState.customStartLocal, socialState.customEndLocal)}`;
+        } else {
+          statusEl.className = 'text-[11px] font-mono font-bold text-rose-600';
+          statusEl.textContent = 'A data/hora final deve ser posterior à inicial.';
+        }
+      }
+    } else {
+      periodBox.classList.add('hidden');
+    }
+  }
+}
+
 export function handleSocialHoursInput(val) {
   const parsed = parseUserQuery(val);
   if (!parsed) return;
 
+  socialState.isCustomPeriod = false;
   socialState.isHoje = parsed.isHoje;
   socialState.horizonHours = parsed.hours;
   socialState.horizon = parsed.isHoje ? 'hoje' : `${parsed.hours}h`;
 
-  const btnHoje = document.getElementById('social-btn-toggle-hoje');
-  if (btnHoje) {
-    if (socialState.isHoje) {
-      btnHoje.className = 'px-3 py-1.5 rounded-xl text-xs font-black bg-[#ffebe4] border-2 border-[#f07a53] text-black cursor-pointer transition shadow-xs flex items-center gap-1.5';
-    } else {
-      btnHoje.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-[#ffebe4] border border-[#cbd5e1] text-black cursor-pointer transition shadow-2xs flex items-center gap-1.5';
-    }
-  }
-
+  syncSocialChuvaControlsUI();
   renderSocialCanvas();
 }
 
 export function toggleSocialHoje() {
+  socialState.isCustomPeriod = false;
   socialState.isHoje = !socialState.isHoje;
   const inputEl = document.getElementById('social-custom-hours-input');
-  const btnHoje = document.getElementById('social-btn-toggle-hoje');
 
   if (socialState.isHoje) {
     socialState.horizon = 'hoje';
     socialState.horizonHours = 24.0;
     if (inputEl) inputEl.value = '24';
-    if (btnHoje) {
-      btnHoje.className = 'px-3 py-1.5 rounded-xl text-xs font-black bg-[#ffebe4] border-2 border-[#f07a53] text-black cursor-pointer transition shadow-xs flex items-center gap-1.5';
-    }
   } else {
     socialState.horizon = '24h';
     socialState.horizonHours = 24.0;
     if (inputEl) inputEl.value = '24';
-    if (btnHoje) {
-      btnHoje.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-[#ffebe4] border border-[#cbd5e1] text-black cursor-pointer transition shadow-2xs flex items-center gap-1.5';
-    }
   }
 
+  syncSocialChuvaControlsUI();
+  renderSocialCanvas();
+}
+
+export function toggleSocialCustomPeriod() {
+  if (socialState.isCustomPeriod) {
+    socialState.isCustomPeriod = false;
+    socialState.isHoje = false;
+    socialState.horizon = '24h';
+    socialState.horizonHours = 24.0;
+  } else {
+    socialState.isHoje = false;
+    socialState.isCustomPeriod = true;
+    ensureSocialCustomDates();
+    if (typeof window !== 'undefined' && typeof window.hasStationRainBuckets === 'function' && !window.hasStationRainBuckets()) {
+      syncFromLiveSiteNow(true).then(() => renderSocialCanvas());
+    }
+  }
+  syncSocialChuvaControlsUI();
+  renderSocialCanvas();
+}
+
+export function applySocialCustomPreset(preset) {
+  const b = getBrtDateTimeBoundsSocial();
+  if (preset === '18_18') {
+    socialState.customStartLocal = b.yesterday18;
+    socialState.customEndLocal = b.today18;
+  } else if (preset === 'hoje') {
+    socialState.customStartLocal = b.today00;
+    socialState.customEndLocal = b.nowLocal;
+  } else if (preset === 'ontem') {
+    socialState.customStartLocal = b.yesterday00;
+    socialState.customEndLocal = b.yesterday2359;
+  } else {
+    ensureSocialCustomDates();
+  }
+  socialState.isHoje = false;
+  socialState.isCustomPeriod = true;
+  if (typeof window !== 'undefined' && typeof window.hasStationRainBuckets === 'function' && !window.hasStationRainBuckets()) {
+    syncFromLiveSiteNow(true).then(() => renderSocialCanvas());
+  }
+  syncSocialChuvaControlsUI();
+  renderSocialCanvas();
+}
+
+export function setSocialCustomDates(startLocal, endLocal) {
+  ensureSocialCustomDates();
+  if (typeof startLocal === 'string' && startLocal) {
+    socialState.customStartLocal = startLocal;
+  }
+  if (typeof endLocal === 'string' && endLocal) {
+    socialState.customEndLocal = endLocal;
+  }
+  socialState.isHoje = false;
+  socialState.isCustomPeriod = true;
+  if (typeof window !== 'undefined' && typeof window.hasStationRainBuckets === 'function' && !window.hasStationRainBuckets()) {
+    syncFromLiveSiteNow(true).then(() => renderSocialCanvas());
+  }
+  syncSocialChuvaControlsUI();
   renderSocialCanvas();
 }
 
@@ -999,7 +1194,9 @@ export function renderSocialCanvasChuva(canvas, ctx, width, height, isStory, isD
     const bIsRiver = b.categoria === 'inea';
     if (aIsRiver && !bIsRiver) return 1;
     if (!aIsRiver && bIsRiver) return -1;
-    return (b.displayRain || 0) - (a.displayRain || 0);
+    const valA = a.displayRain === null || a.displayRain === undefined ? -1 : a.displayRain;
+    const valB = b.displayRain === null || b.displayRain === undefined ? -1 : b.displayRain;
+    return valB - valA;
   });
 
   const leftPad = 65;
@@ -1028,31 +1225,60 @@ export function renderSocialCanvasChuva(canvas, ctx, width, height, isStory, isD
   ctx.font = isStory ? '900 68px sans-serif' : '900 56px sans-serif';
   ctx.fillText('CHUVA', leftPad + 24, topPad + (isStory ? 94 : 78));
 
-  const now = new Date();
-  const dataFormatada = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-  const horaFormatada = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  const horizonLabel = socialState.isHoje
-    ? 'HOJE (DESDE 00H)'
-    : (Number.isInteger(currentHours) ? `${currentHours} HORAS` : `${currentHours.toFixed(1)} HORAS`);
+  const brtNow = getBrtDateTimeBoundsSocial();
+  const nowParts = brtNow.nowLocal.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/);
+  const dataFormatada = nowParts ? `${nowParts[3]}/${nowParts[2]}/${nowParts[1]}` : '';
+  const horaFormatada = nowParts ? nowParts[4] : '';
+  const customRangeShort = socialState.isCustomPeriod
+    ? formatShortBrtRangeSocial(socialState.customStartLocal, socialState.customEndLocal)
+    : '';
+  const horizonLabel = socialState.isCustomPeriod
+    ? customRangeShort
+    : socialState.isHoje
+      ? 'HOJE (DESDE 00H)'
+      : (Number.isInteger(currentHours) ? `${currentHours} HORAS` : `${currentHours.toFixed(1)} HORAS`);
 
   const subY = topPad + (isStory ? 148 : 122);
   ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
-  ctx.font = '700 20px sans-serif';
+  ctx.font = socialState.isCustomPeriod ? '700 18px sans-serif' : '700 20px sans-serif';
   const subText = socialState.filterMode === 'active' ? 'Estações Ativas da Rede Municipal' : 'Rede Municipal & Entorno • Telemetria Oficial';
+  const leftWidth = ctx.measureText(subText).width;
   ctx.fillText(subText, leftPad, subY);
 
   ctx.textAlign = 'right';
-  ctx.font = 'bold 20px monospace';
-  if (isDark) {
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillText(`${dataFormatada} • ${horaFormatada} • ${horizonLabel}`, rightPad, subY);
+  if (socialState.isCustomPeriod) {
+    const maxRightW = (rightPad - leftPad) - leftWidth - 20;
+    const prefix = 'PERÍODO • ';
+    const fullRight = `${prefix}${customRangeShort}`;
+    let monoPx = 19;
+    ctx.font = `bold ${monoPx}px monospace`;
+    while (ctx.measureText(fullRight).width > maxRightW && monoPx > 14) {
+      monoPx -= 1;
+      ctx.font = `bold ${monoPx}px monospace`;
+    }
+    if (isDark) {
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(fullRight, rightPad, subY);
+    } else {
+      const rangeW = ctx.measureText(customRangeShort).width;
+      ctx.fillStyle = '#ea580c';
+      ctx.fillText(customRangeShort, rightPad, subY);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText(prefix, rightPad - rangeW, subY);
+    }
   } else {
-    const horizonSuffix = ` • ${horizonLabel}`;
-    const suffixWidth = ctx.measureText(horizonSuffix).width;
-    ctx.fillStyle = '#ea580c';
-    ctx.fillText(horizonSuffix, rightPad, subY);
-    ctx.fillStyle = '#0f172a';
-    ctx.fillText(`${dataFormatada} • ${horaFormatada}`, rightPad - suffixWidth, subY);
+    ctx.font = 'bold 20px monospace';
+    if (isDark) {
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`${dataFormatada} • ${horaFormatada} • ${horizonLabel}`, rightPad, subY);
+    } else {
+      const horizonSuffix = ` • ${horizonLabel}`;
+      const suffixWidth = ctx.measureText(horizonSuffix).width;
+      ctx.fillStyle = '#ea580c';
+      ctx.fillText(horizonSuffix, rightPad, subY);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText(`${dataFormatada} • ${horaFormatada}`, rightPad - suffixWidth, subY);
+    }
   }
   ctx.textAlign = 'left';
 
@@ -1121,9 +1347,13 @@ export function renderSocialCanvasChuva(canvas, ctx, width, height, isStory, isD
       ctx.font = 'bold 14px sans-serif';
       ctx.fillText('Sem sinal recente', rightPad - 18, rowY + (isStory ? 70 : 52));
     } else if (isJundia) {
-      const riverLevel = (st.rio_nivel !== undefined && st.rio_nivel !== null)
-        ? Number(st.rio_nivel).toFixed(2).replace('.', ',')
-        : '1,40';
+      const rawRiver = st.rio_nivel ?? st.nivel_rio ?? st.nivel_m ?? window.state?.acumuladosDataset?.estacao_rio_jundia?.nivel_rio ?? window.state?.acumuladosDataset?.resumo?.rio_jundia_cota;
+      const numMatch = rawRiver !== undefined && rawRiver !== null ? String(rawRiver).match(/(\d+(?:[.,]\d+)?)/) : null;
+      const riverLevel = numMatch ? Number(numMatch[1].replace(',', '.')).toFixed(2).replace('.', ',') : '--';
+      const rawStatus = st.status_rio || window.state?.acumuladosDataset?.estacao_rio_jundia?.status_rio || window.state?.acumuladosDataset?.resumo?.rio_jundia_status || 'Vigilância';
+      const riverSub = (socialState.isCustomPeriod && st.displayRain !== null && st.displayRain !== undefined)
+        ? `NÍVEL DO RIO • ${rawStatus} · Chuva ${formatDec1(st.displayRain)} mm`
+        : `NÍVEL DO RIO • ${rawStatus}`;
 
       ctx.fillStyle = '#0284c7';
       ctx.font = '900 42px sans-serif';
@@ -1134,7 +1364,17 @@ export function renderSocialCanvasChuva(canvas, ctx, width, height, isStory, isD
 
       ctx.fillStyle = '#0284c7';
       ctx.font = 'bold 14px sans-serif';
-      ctx.fillText('NÍVEL DO RIO • Vigilância', rightPad - 18, rowY + (isStory ? 70 : 52));
+      ctx.fillText(riverSub, rightPad - 18, rowY + (isStory ? 70 : 52));
+    } else if (st.displayRain === null || st.displayRain === undefined) {
+      ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+      ctx.font = '900 34px sans-serif';
+      ctx.fillText('--', rightPad - 72, rowY + (isStory ? 44 : 34));
+
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('mm', rightPad - 18, rowY + (isStory ? 44 : 34));
+
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('Sem registro no período', rightPad - 18, rowY + (isStory ? 70 : 52));
     } else {
       const rainStr = formatDec1(st.displayRain);
 
@@ -1147,7 +1387,11 @@ export function renderSocialCanvasChuva(canvas, ctx, width, height, isStory, isD
 
       ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
       ctx.font = 'bold 14px sans-serif';
-      const labelText = socialState.isHoje ? 'Acumulado HOJE' : `Acumulado ${currentHours} HORAS`;
+      const labelText = socialState.isCustomPeriod
+        ? `Período ${customRangeShort}`
+        : socialState.isHoje
+          ? 'Acumulado HOJE'
+          : `Acumulado ${currentHours} HORAS`;
       ctx.fillText(labelText, rightPad - 18, rowY + (isStory ? 70 : 52));
     }
     ctx.textAlign = 'left';
@@ -1166,6 +1410,13 @@ export function renderSocialCanvasChuva(canvas, ctx, width, height, isStory, isD
   ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
   ctx.font = isStory ? '500 19px sans-serif' : '500 16px sans-serif';
   ctx.fillText('Fontes: Estações em tempo real dos bairros • Rio das Ostras - RJ', leftPad, footerY + (isStory ? 26 : 22));
+
+  if (socialState.isCustomPeriod && dataFormatada) {
+    ctx.textAlign = 'right';
+    ctx.font = isStory ? '600 17px monospace' : '600 15px monospace';
+    ctx.fillText(`Atualizado: ${dataFormatada} ${horaFormatada}`, rightPad, footerY);
+    ctx.textAlign = 'left';
+  }
 
   const previewImg = document.getElementById('social-preview-image');
   if (previewImg) {
@@ -1691,6 +1942,12 @@ export async function downloadSocialFormat(format) {
     fileName = `panorama_semanal_7dias_${fmtName}_riodasostras.png`;
     shareTitle = 'Panorama Semanal (7 Dias) - Rio das Ostras, RJ';
     shareText = 'Panorama Meteorológico Semanal (7 Dias) de Rio das Ostras: vento, rajadas, chuva e sistemas atuantes. Canal Oficial @tempoemriodasostras';
+  } else if (socialState.isCustomPeriod) {
+    const rangeTag = `${socialState.customStartLocal || 'ini'}_${socialState.customEndLocal || 'fim'}`.replace(/[^0-9A-Za-z_-]+/g, '');
+    const rangeText = formatShortBrtRangeSocial(socialState.customStartLocal, socialState.customEndLocal);
+    fileName = `acumulados_chuva_periodo_${rangeTag}_${fmtName}_riodasostras.png`;
+    shareTitle = 'Acumulados de Chuva - Rio das Ostras';
+    shareText = `Acumulados de Chuva da rede municipal de Rio das Ostras (${rangeText} BRT).`;
   } else {
     const horizonName = socialState.isHoje ? 'hoje' : (socialState.horizon || '24h');
     fileName = `acumulados_chuva_${horizonName}_${fmtName}_riodasostras.png`;
@@ -1798,6 +2055,9 @@ if (typeof window !== 'undefined') {
   window.setSocialHorizon = setSocialHorizon;
   window.handleSocialHoursInput = handleSocialHoursInput;
   window.toggleSocialHoje = toggleSocialHoje;
+  window.toggleSocialCustomPeriod = toggleSocialCustomPeriod;
+  window.applySocialCustomPreset = applySocialCustomPreset;
+  window.setSocialCustomDates = setSocialCustomDates;
   window.setSocialCardTheme = setSocialCardTheme;
   window.handleSocialSearch = handleSocialSearch;
   window.toggleOnlyActive = toggleOnlyActive;
