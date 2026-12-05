@@ -12,6 +12,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Cloud,
+  CloudDrizzle,
+  CloudLightning,
   CloudRain,
   CloudSun,
   Compass,
@@ -80,6 +83,10 @@ import {
   getCotaToneClasses,
   normalizeBasinStations,
 } from './services/basinRivers';
+import {
+  buildDailyForecastCardModels,
+  type ForecastCardIconKind,
+} from './services/forecastDailyCards';
 import {
   CENTRAL_EMERGENCIAS,
   PLANCON_AREAS_VULNERAVEIS,
@@ -653,6 +660,8 @@ export default function App() {
   const [forecastDayAutoSynced, setForecastDayAutoSynced] = useState<boolean>(false);
   const [forecastViewMode, setForecastViewMode] = useState<'carousel' | 'all'>('carousel');
   const forecastTouchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const forecastStripRef = useRef<HTMLDivElement | null>(null);
+  const forecastCardRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
     const days = boletimMeta?.dias_resumo;
@@ -661,6 +670,14 @@ export default function App() {
     setForecastDayIdx(todayIdx >= 0 ? todayIdx : 0);
     setForecastDayAutoSynced(true);
   }, [boletimMeta?.dias_resumo, forecastDayAutoSynced]);
+
+  useEffect(() => {
+    const strip = forecastStripRef.current;
+    const cardBtn = forecastCardRefs.current[forecastDayIdx];
+    if (!strip || !cardBtn) return;
+    const targetLeft = cardBtn.offsetLeft - strip.clientWidth / 2 + cardBtn.clientWidth / 2;
+    strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, [forecastDayIdx]);
 
   const [selectedBoletimDate, setSelectedBoletimDate] = useState<string>('');
   const [showFullBoletimTable, setShowFullBoletimTable] = useState<boolean>(false);
@@ -3325,42 +3342,144 @@ export default function App() {
                         }
                       }}
                     >
-                      {/* Faixa de seleção rápida dos dias (hoje, amanhã e sucessivos) */}
-                      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                        {diasResumo.map((dItem, dIdx) => {
-                          const meta = formatForecastDayChipMeta(dItem.dia);
-                          const isActiveDay = dIdx === safeForecastIdx;
-                          const itemAlert =
-                            dItem.badge?.toUpperCase().includes('AVISO') ||
-                            dItem.badge?.toUpperCase().includes('ATENÇÃO') ||
-                            dItem.badge?.toUpperCase().includes('ALERTA') ||
-                            dItem.badge?.toUpperCase().includes('MÁXIMO') ||
-                            dItem.badge_tipo === 'warning' ||
-                            dItem.badge_tipo === 'danger';
-                          return (
-                            <button
-                              key={dItem.dia}
-                              type="button"
-                              onClick={() => setForecastDayIdx(dIdx)}
-                              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                                isActiveDay
-                                  ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] border-[#14213D] dark:border-[#FF8244] font-semibold'
-                                  : 'bg-[#F7F8FA] dark:bg-[#0B1324] text-slate-600 dark:text-[#E5E5E5]/80 border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244]'
-                              }`}
-                            >
-                              {itemAlert && (
-                                <span
-                                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                                    isActiveDay ? 'bg-[#FF8244] dark:bg-[#14213D]' : 'bg-[#FF8244]'
+                      {/* Cards resumo interativos dos próximos dias (scroll horizontal + seleção sincronizada) */}
+                      {(() => {
+                        const cardModels = buildDailyForecastCardModels(
+                          diasResumo,
+                          (boletimMeta as any)?.analise_precipitacao_multifonte?.previsto_por_dia,
+                          openMeteo?.daily?.temperature_2m_min,
+                          openMeteo?.daily?.temperature_2m_max,
+                          formatForecastDayChipMeta
+                        );
+                        const renderMiniIcon = (kind: ForecastCardIconKind) => {
+                          switch (kind) {
+                            case 'storm':
+                              return <CloudLightning className="w-6 h-6 text-[#FF8244] shrink-0" />;
+                            case 'rain':
+                              return <CloudRain className="w-6 h-6 text-sky-600 dark:text-sky-400 shrink-0" />;
+                            case 'drizzle':
+                              return <CloudDrizzle className="w-6 h-6 text-sky-500 dark:text-sky-400 shrink-0" />;
+                            case 'cloudy':
+                              return <Cloud className="w-6 h-6 text-slate-500 dark:text-slate-300 shrink-0" />;
+                            case 'partly-cloudy':
+                              return <CloudSun className="w-6 h-6 text-amber-500 dark:text-amber-400 shrink-0" />;
+                            case 'clear':
+                              return <Sun className="w-6 h-6 text-amber-500 dark:text-amber-400 shrink-0" />;
+                          }
+                        };
+                        return (
+                          <div
+                            ref={forecastStripRef}
+                            className="flex items-stretch gap-2.5 overflow-x-auto pb-2.5 scrollbar-thin snap-x snap-mandatory"
+                          >
+                            {cardModels.map((card) => {
+                              const isActiveDay = card.idx === safeForecastIdx;
+                              return (
+                                <button
+                                  key={card.diaRaw || card.idx}
+                                  ref={(el) => {
+                                    forecastCardRefs.current[card.idx] = el;
+                                  }}
+                                  type="button"
+                                  onClick={() => setForecastDayIdx(card.idx)}
+                                  aria-pressed={isActiveDay}
+                                  title={`${card.diaRaw}${card.alertTitle ? ` — ${card.alertTitle}` : ''}`}
+                                  className={`snap-start min-w-[140px] sm:min-w-[148px] shrink-0 p-3 rounded-xl border text-left flex flex-col justify-between gap-2.5 transition-all cursor-pointer ${
+                                    isActiveDay
+                                      ? 'bg-white dark:bg-[#13203d] border-[#FF8244] ring-1 ring-[#FF8244]/40 shadow-sm'
+                                      : 'bg-[#F8FAFC] dark:bg-[#0D162B] border-slate-200/90 dark:border-[#233354] hover:border-[#FF8244]/60 hover:bg-white dark:hover:bg-[#13203d]/85'
                                   }`}
-                                  aria-hidden="true"
-                                />
-                              )}
-                              <span>{meta.chipLabel}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
+                                >
+                                  {/* Topo: Dia + Data | Alerta + Probabilidade */}
+                                  <div className="flex items-start justify-between gap-1.5">
+                                    <div className="min-w-0">
+                                      <div
+                                        className={`font-display text-sm font-bold leading-none ${
+                                          card.isToday || isActiveDay
+                                            ? 'text-[#FF8244]'
+                                            : 'text-[#14213D] dark:text-white'
+                                        }`}
+                                      >
+                                        {card.shortWeek}
+                                      </div>
+                                      <span className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/60 mt-1 block leading-none whitespace-nowrap">
+                                        {card.shortDate}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center gap-1 shrink-0">
+                                      {card.hasAlert && (
+                                        <span
+                                          className="inline-flex items-center justify-center text-[#FF8244]"
+                                          title={card.alertTitle || 'Atenção meteorológica'}
+                                        >
+                                          <AlertTriangle className="w-3.5 h-3.5" />
+                                        </span>
+                                      )}
+                                      {card.rainProb !== null && (
+                                        <span className="inline-flex items-center gap-0.5 text-[10.5px] font-mono font-semibold text-sky-600 dark:text-sky-400 tabular-nums whitespace-nowrap">
+                                          <Droplets className="w-3 h-3 shrink-0" />
+                                          {card.rainProb}%
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+
+                                  {/* Meio: Ícone de condição + chuva prevista */}
+                                  <div className="flex items-center justify-between gap-2">
+                                    {renderMiniIcon(card.iconKind)}
+                                    <span className="text-xs font-mono font-semibold text-slate-700 dark:text-[#E5E5E5]/90 tabular-nums whitespace-nowrap">
+                                      {card.rainMmLabel}
+                                    </span>
+                                  </div>
+
+                                  {/* Micro-pilares: Rajada e Mar na Orla */}
+                                  {(card.gustLabel || card.waveLabel) && (
+                                    <div className="flex items-center justify-between gap-1.5 text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-none whitespace-nowrap">
+                                      {card.gustLabel ? (
+                                        <span className="inline-flex items-center gap-1">
+                                          <Wind className="w-2.5 h-2.5 text-[#FF8244] shrink-0" />
+                                          {card.gustLabel}
+                                        </span>
+                                      ) : (
+                                        <span />
+                                      )}
+                                      {card.waveLabel && (
+                                        <span className="inline-flex items-center gap-1">
+                                          <Waves className="w-2.5 h-2.5 text-sky-500 dark:text-sky-400 shrink-0" />
+                                          {card.waveLabel}
+                                        </span>
+                                      )}
+                                    </div>
+                                  )}
+
+                                  {/* Rodapé: Mín/Máx + Barra térmica proporcional */}
+                                  <div className="space-y-1.5 pt-0.5">
+                                    <div className="flex items-baseline justify-between font-mono text-xs tabular-nums">
+                                      <span className="text-slate-500 dark:text-[#E5E5E5]/65">
+                                        {card.tempMin !== null ? `${card.tempMin}°` : '--'}
+                                      </span>
+                                      <span className="font-bold text-[#14213D] dark:text-white">
+                                        {card.tempMax !== null ? `${card.tempMax}°` : '--'}
+                                      </span>
+                                    </div>
+                                    <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-[#1E2E4E] relative overflow-hidden">
+                                      <span
+                                        className="absolute top-0 bottom-0 rounded-full"
+                                        style={{
+                                          left: `${card.barLeftPct}%`,
+                                          width: `${card.barWidthPct}%`,
+                                          background:
+                                            'linear-gradient(90deg, #38BDF8 0%, #F59E0B 55%, #FF8244 100%)',
+                                        }}
+                                      />
+                                    </div>
+                                  </div>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        );
+                      })()}
 
                       {renderDayCard(diasResumo[safeForecastIdx], safeForecastIdx)}
                     </div>
