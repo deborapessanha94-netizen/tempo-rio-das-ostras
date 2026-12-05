@@ -166,18 +166,33 @@ def _parse_js_obj_fields(raw_obj_body):
     return out
 
 
+RJ_REF_MUNICIPIOS = [
+    ("3304524", "Rio das Ostras", "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf"),
+    ("3302403", "Macaé", "https://clima.saude.gov.br/RJ/macae?modo=ehf"),
+    ("3301306", "Casimiro de Abreu", "https://clima.saude.gov.br/RJ/casimiro-de-abreu?modo=ehf"),
+    ("3300704", "Cabo Frio", "https://clima.saude.gov.br/RJ/cabo-frio?modo=ehf"),
+    ("3301009", "Campos dos Goytacazes", "https://clima.saude.gov.br/RJ/campos-dos-goytacazes?modo=ehf"),
+    ("3304557", "Rio de Janeiro", "https://clima.saude.gov.br/RJ/rio-de-janeiro?modo=ehf"),
+]
+
+
 def fetch_clima_saude_rio_das_ostras():
-    """Consulta https://clima.saude.gov.br/RJ/rio-das-ostras (Ministério da Saúde - IBGE 3304524)."""
+    """Consulta https://clima.saude.gov.br/RJ/rio-das-ostras e o painel estadual /rj (Ministério da Saúde)."""
+    today_iso = datetime.now(BRT).strftime("%Y-%m-%d")
     res = {
         "disponivel": False,
-        "url_ehf": "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf",
-        "url_risco": "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=risco",
+        "data_ref": today_iso,
+        "url_ehf": f"https://clima.saude.gov.br/RJ/rio-das-ostras?data={today_iso}&modo=ehf",
+        "url_rj_ehf": f"https://clima.saude.gov.br/rj?data={today_iso}&modo=ehf",
+        "url_risco": f"https://clima.saude.gov.br/RJ/rio-das-ostras?data={today_iso}&modo=risco",
         "cd_mun": "3304524",
         "municipio": "Rio das Ostras - RJ",
         "profile": {},
+        "hoje_obs": {},
         "risco": {},
         "weekly": [],
         "series_30d": [],
+        "panorama_rj": {},
         "captura_brt": datetime.now(BRT).strftime("%Y-%m-%d %H:%M"),
     }
     try:
@@ -204,7 +219,72 @@ def fetch_clima_saude_rio_das_ostras():
             for item_m in re.finditer(r'\$R\[\d+\]=\{([^}]+)\}', m_ts.group(1)):
                 res["series_30d"].append(_parse_js_obj_fields(item_m.group(1)))
     except Exception as exc:
-        print(f"[ClimaSaude MS EHF] Aviso: {exc}")
+        print(f"[ClimaSaude MS EHF] Aviso municipal: {exc}")
+
+    # Consulta painel estadual RJ (92 municípios) em https://clima.saude.gov.br/rj?data={today}&modo=ehf
+    rj_by_code = {}
+    try:
+        req_rj = urllib.request.Request(res["url_rj_ehf"], headers=HEADERS)
+        with urllib.request.urlopen(req_rj, context=SSL_CTX, timeout=16) as resp_rj:
+            html_rj = resp_rj.read().decode("utf-8", "ignore")
+
+        class_counts = {}
+        max_ehf_row = None
+        for m_row in re.finditer(r'\{cd_mun:"(33\d+)"([^}]+)\}', html_rj):
+            fields = _parse_js_obj_fields(f'cd_mun:"{m_row.group(1)}"' + m_row.group(2))
+            code = str(fields.get("cd_mun") or m_row.group(1))
+            cls_name = str(fields.get("classification") or "Normal")
+            class_counts[cls_name] = class_counts.get(cls_name, 0) + 1
+            rj_by_code[code] = fields
+            ehf_v = float(fields.get("ehf") or 0.0)
+            if max_ehf_row is None or ehf_v > float(max_ehf_row.get("ehf") or 0.0):
+                max_ehf_row = fields
+
+        if rj_by_code:
+            res["disponivel"] = True
+            qtd_alerta = sum(v for k, v in class_counts.items() if k.lower() != "normal")
+            muns_regiao = []
+            for code, nome, m_url in RJ_REF_MUNICIPIOS:
+                row = rj_by_code.get(code)
+                if row:
+                    muns_regiao.append({
+                        "cd_mun": code,
+                        "nome": nome,
+                        "classification": row.get("classification", "Normal"),
+                        "ehf": row.get("ehf", 0),
+                        "tmax": row.get("tmax"),
+                        "tmax_pico_p75": row.get("tmax_pico_p75"),
+                        "url": f"{m_url.split('?')[0]}?data={today_iso}&modo=ehf",
+                    })
+            res["panorama_rj"] = {
+                "data_ref": today_iso,
+                "total_municipios": len(rj_by_code),
+                "qtd_alerta_ou_onda": qtd_alerta,
+                "contagem_classes": class_counts,
+                "ehf_max_rj": {
+                    "cd_mun": max_ehf_row.get("cd_mun") if max_ehf_row else None,
+                    "ehf": max_ehf_row.get("ehf", 0) if max_ehf_row else 0,
+                    "tmax": max_ehf_row.get("tmax") if max_ehf_row else None,
+                    "classification": max_ehf_row.get("classification", "Normal") if max_ehf_row else "Normal",
+                },
+                "municipios_regiao": muns_regiao,
+            }
+    except Exception as exc_rj:
+        print(f"[ClimaSaude MS EHF RJ] Aviso estadual: {exc_rj}")
+
+    # Consolida leitura exata de HOJE (combinando weekly + /rj?data={today})
+    today_week = next((w for w in res.get("weekly", []) if w.get("date") == today_iso), None)
+    ostras_rj = rj_by_code.get("3304524", {})
+    if today_week or ostras_rj:
+        res["hoje_obs"] = {
+            "date": today_iso,
+            "ehf": ostras_rj.get("ehf", (today_week or {}).get("ehf", 0)),
+            "classification": ostras_rj.get("classification", (today_week or {}).get("classification", "Normal")),
+            "tmax": ostras_rj.get("tmax", (today_week or {}).get("tmax")),
+            "tmean": (today_week or {}).get("tmean"),
+            "tmin": (today_week or {}).get("tmin"),
+            "tmax_pico_p75": ostras_rj.get("tmax_pico_p75", res.get("profile", {}).get("tmax_pico_p75")),
+        }
     return res
 
 
@@ -514,7 +594,8 @@ def compute_and_save_heat_indices(
         "atualizacao_iso": now_b.isoformat(),
         "fontes_oficiais": {
             "cor_rio": "https://cor.rio/niveis-de-calor/",
-            "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf",
+            "clima_saude_ms": clima_saude.get("url_ehf") or "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf",
+            "clima_saude_rj_ehf": clima_saude.get("url_rj_ehf") or "https://clima.saude.gov.br/rj?modo=ehf",
             "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/",
         },
         "agora": {

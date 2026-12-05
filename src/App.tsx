@@ -2160,6 +2160,52 @@ export default function App() {
                           </strong>
                         </span>
                       </div>
+
+                      {(() => {
+                        const todayIso = getBrtDateTimeLocalBounds().todayDate;
+                        const rjUrl =
+                          liveHeat?.clima_saude_ms?.url_rj_ehf ||
+                          `https://clima.saude.gov.br/rj?data=${todayIso}&modo=ehf`;
+                        const ehfVal = liveHeat?.clima_saude_ms?.hoje_obs?.ehf ?? liveHeat?.clima_saude_ms?.profile?.ehf;
+                        const ehfCls =
+                          liveHeat?.clima_saude_ms?.hoje_obs?.classification ||
+                          liveHeat?.clima_saude_ms?.profile?.classification ||
+                          'Normal';
+                        return (
+                          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-mono">
+                            {liveHeat && (
+                              <button
+                                type="button"
+                                onClick={() => setActiveTab('calor')}
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-slate-600 dark:text-[#E5E5E5]/80 transition-colors cursor-pointer"
+                                title="Abrir Índice de Calor e Níveis COR-Rio (Rothfusz/NOAA + EHF)"
+                              >
+                                <span>IC:</span>
+                                <strong className="text-[#14213D] dark:text-white tabular-nums">
+                                  {liveHeat.agora.ic_rede_c !== null ? `${liveHeat.agora.ic_rede_c.toFixed(1)}°C` : '--'}
+                                </strong>
+                                <span className="text-slate-400">·</span>
+                                <span style={{ color: liveHeat.agora.cor_hex }} className="font-bold">
+                                  {liveHeat.agora.cor_nivel}
+                                </span>
+                              </button>
+                            )}
+                            <a
+                              href={rjUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-slate-600 dark:text-[#E5E5E5]/80 transition-colors whitespace-nowrap"
+                              title="Monitoramento Oficial Clima e Saúde MS (RJ — EHF)"
+                            >
+                              <span>Clima Saúde RJ:</span>
+                              <strong className="text-[#14213D] dark:text-white tabular-nums">
+                                EHF {ehfVal !== undefined ? `${Number(ehfVal).toFixed(1)} (${ehfCls})` : ehfCls}
+                              </strong>
+                              <ExternalLink className="w-3 h-3 text-[#FF8244] shrink-0" />
+                            </a>
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* Coluna Direita: Céu no Momento, Condição e Destaques */}
@@ -7881,12 +7927,26 @@ export default function App() {
                     COR-Rio NC1–NC5 <ExternalLink className="w-3 h-3" />
                   </a>
                   <a
-                    href="https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf"
+                    href={
+                      liveHeat?.clima_saude_ms?.url_rj_ehf ||
+                      `https://clima.saude.gov.br/rj?data=${getBrtDateTimeLocalBounds().todayDate}&modo=ehf`
+                    }
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] font-semibold text-[#14213D] dark:text-[#FF8244] hover:border-[#FF8244]"
                   >
-                    Clima e Saúde (MS) <ExternalLink className="w-3 h-3" />
+                    Painel RJ EHF (MS) <ExternalLink className="w-3 h-3" />
+                  </a>
+                  <a
+                    href={
+                      liveHeat?.clima_saude_ms?.url_ehf ||
+                      `https://clima.saude.gov.br/RJ/rio-das-ostras?data=${getBrtDateTimeLocalBounds().todayDate}&modo=ehf`
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] font-semibold text-[#14213D] dark:text-[#FF8244] hover:border-[#FF8244]"
+                  >
+                    Rio das Ostras (MS) <ExternalLink className="w-3 h-3" />
                   </a>
                   <a
                     href="https://cisshiny.saude.rj.gov.br/excesso_calor/"
@@ -8004,17 +8064,41 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="min-w-0 p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
-                        <div className="text-[10px] font-mono uppercase text-slate-500 dark:text-[#E5E5E5]/70">
-                          EHF Oficial (Clima Saúde MS)
+                      <div className="min-w-0 p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-2">
+                        <div>
+                          <div className="flex items-center justify-between gap-1 text-[10px] font-mono uppercase text-slate-500 dark:text-[#E5E5E5]/70">
+                            <span>EHF Oficial (Clima Saúde MS)</span>
+                            <a
+                              href={
+                                liveHeat.clima_saude_ms?.url_rj_ehf ||
+                                `https://clima.saude.gov.br/rj?data=${getBrtDateTimeLocalBounds().todayDate}&modo=ehf`
+                              }
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-[#FF8244] hover:underline inline-flex items-center gap-0.5 shrink-0"
+                            >
+                              RJ <ExternalLink className="w-2.5 h-2.5" />
+                            </a>
+                          </div>
+                          <div className="text-2xl font-mono font-bold text-[#14213D] dark:text-white mt-1 tabular-nums">
+                            {(liveHeat.clima_saude_ms?.hoje_obs?.ehf ?? liveHeat.clima_saude_ms?.profile?.ehf) !== undefined
+                              ? Number(liveHeat.clima_saude_ms?.hoje_obs?.ehf ?? liveHeat.clima_saude_ms?.profile?.ehf).toFixed(2)
+                              : '--'}
+                          </div>
+                          <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
+                            {liveHeat.clima_saude_ms?.hoje_obs?.classification ||
+                              liveHeat.clima_saude_ms?.profile?.classification ||
+                              'Sem excesso'}{' '}
+                            · Risco {liveHeat.clima_saude_ms?.risco?.risco_classe || 'Normal'}
+                          </div>
                         </div>
-                        <div className="text-2xl font-mono font-bold text-[#14213D] dark:text-white mt-1 tabular-nums">
-                          {liveHeat.clima_saude_ms?.profile?.ehf !== undefined
-                            ? Number(liveHeat.clima_saude_ms.profile.ehf).toFixed(2)
-                            : '--'}
-                        </div>
-                        <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-                          {liveHeat.clima_saude_ms?.profile?.classification || 'Sem excesso'} · Risco {liveHeat.clima_saude_ms?.risco?.risco_classe || 'Normal'}
+                        <div className="text-[10.5px] font-mono text-slate-500 dark:text-[#E5E5E5]/70 pt-1.5 border-t border-[#E5E5E5]/70 dark:border-[#233354]">
+                          {liveHeat.clima_saude_ms?.panorama_rj?.total_municipios
+                            ? `${liveHeat.clima_saude_ms.panorama_rj.contagem_classes?.Normal ?? 0}/${liveHeat.clima_saude_ms.panorama_rj.total_municipios} mun. RJ Normais`
+                            : 'Sensação: ' +
+                              (liveHeat.agora.sensacao_rede_c !== null && liveHeat.agora.sensacao_rede_c !== undefined
+                                ? `${Number(liveHeat.agora.sensacao_rede_c).toFixed(1)}°C`
+                                : '--')}
                         </div>
                       </div>
                     </div>
@@ -8314,6 +8398,93 @@ export default function App() {
                       </p>
                     </div>
                   </div>
+
+                  {/* Panorama Estadual RJ (clima.saude.gov.br/rj?modo=ehf — 92 municípios) */}
+                  {liveHeat.clima_saude_ms?.panorama_rj && (
+                    <div className="p-4 sm:p-5 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E5E5E5] dark:border-[#233354]">
+                        <div>
+                          <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/65">
+                            Painel Estadual Clima e Saúde (Ministério da Saúde / Fiocruz) · {liveHeat.clima_saude_ms.panorama_rj.data_ref}
+                          </div>
+                          <h3 className="font-display text-sm sm:text-base font-semibold text-[#14213D] dark:text-white mt-0.5">
+                            Excesso de Calor (EHF) nos {liveHeat.clima_saude_ms.panorama_rj.total_municipios} Municípios do Rio de Janeiro
+                          </h3>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                          <span className="px-2.5 py-1 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-semibold">
+                            Normais: {liveHeat.clima_saude_ms.panorama_rj.contagem_classes?.Normal ?? 0}/{liveHeat.clima_saude_ms.panorama_rj.total_municipios}
+                          </span>
+                          {(liveHeat.clima_saude_ms.panorama_rj.qtd_alerta_ou_onda ?? 0) > 0 && (
+                            <span className="px-2.5 py-1 rounded-full bg-[#FF8244]/15 text-[#9A3412] dark:text-[#FFAD85] border border-[#FF8244]/40 font-semibold">
+                              Em alerta/onda: {liveHeat.clima_saude_ms.panorama_rj.qtd_alerta_ou_onda}
+                            </span>
+                          )}
+                          <a
+                            href={
+                              liveHeat.clima_saude_ms.url_rj_ehf ||
+                              `https://clima.saude.gov.br/rj?data=${getBrtDateTimeLocalBounds().todayDate}&modo=ehf`
+                            }
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] font-semibold text-[#14213D] dark:text-white transition-colors"
+                          >
+                            Mapa RJ EHF <ExternalLink className="w-3 h-3 text-[#FF8244]" />
+                          </a>
+                        </div>
+                      </div>
+
+                      {Array.isArray(liveHeat.clima_saude_ms.panorama_rj.municipios_regiao) &&
+                        liveHeat.clima_saude_ms.panorama_rj.municipios_regiao.length > 0 && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            {liveHeat.clima_saude_ms.panorama_rj.municipios_regiao.map((mun) => {
+                              const isOstras = mun.cd_mun === '3304524';
+                              const isNormal = mun.classification?.toLowerCase() === 'normal';
+                              return (
+                                <a
+                                  key={mun.cd_mun}
+                                  href={mun.url || liveHeat.clima_saude_ms?.url_rj_ehf}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className={`p-3 rounded-xl border bg-white dark:bg-[#14213D] hover:border-[#FF8244] transition-colors space-y-1.5 block ${
+                                    isOstras
+                                      ? 'border-[#FF8244] ring-1 ring-[#FF8244]/30'
+                                      : 'border-[#E5E5E5] dark:border-[#233354]'
+                                  }`}
+                                >
+                                  <div className="flex items-center justify-between gap-1">
+                                    <span className="font-display text-xs font-bold text-[#14213D] dark:text-white truncate">
+                                      {mun.nome}
+                                    </span>
+                                    <ExternalLink className="w-2.5 h-2.5 text-slate-400 shrink-0" />
+                                  </div>
+                                  <div className="flex items-baseline justify-between gap-1 font-mono">
+                                    <span className="text-base font-bold text-[#14213D] dark:text-white tabular-nums">
+                                      EHF {Number(mun.ehf ?? 0).toFixed(1)}
+                                    </span>
+                                    <span
+                                      className={`text-[10px] font-bold uppercase ${
+                                        isNormal
+                                          ? 'text-emerald-600 dark:text-emerald-400'
+                                          : 'text-[#FF8244]'
+                                      }`}
+                                    >
+                                      {mun.classification}
+                                    </span>
+                                  </div>
+                                  <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
+                                    Tmáx {mun.tmax !== null && mun.tmax !== undefined ? `${Number(mun.tmax).toFixed(1)}°C` : '--'}
+                                    {mun.tmax_pico_p75 !== null && mun.tmax_pico_p75 !== undefined
+                                      ? ` · P75 ${Number(mun.tmax_pico_p75).toFixed(1)}°`
+                                      : ''}
+                                  </div>
+                                </a>
+                              );
+                            })}
+                          </div>
+                        )}
+                    </div>
+                  )}
                 </div>
               )}
 

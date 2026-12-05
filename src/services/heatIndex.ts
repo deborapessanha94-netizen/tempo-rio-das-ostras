@@ -117,12 +117,23 @@ const KNOWN_HEAT_STATION_COORDS: Record<string, { lat: number; lon: number }> = 
   ICASIM5: { lat: -22.573707, lon: -41.985545 },
 };
 
+export interface ClimaSaudeRjMunicipio {
+  cd_mun: string;
+  nome: string;
+  classification: string;
+  ehf: number;
+  tmax?: number | null;
+  tmax_pico_p75?: number | null;
+  url?: string;
+}
+
 export interface HeatIndicesDataset {
   atualizacao_brt: string;
   atualizacao_iso: string;
   fontes_oficiais: {
     cor_rio: string;
     clima_saude_ms: string;
+    clima_saude_rj_ehf?: string;
     ses_rj_excesso_calor: string;
   };
   agora: {
@@ -155,15 +166,39 @@ export interface HeatIndicesDataset {
   };
   clima_saude_ms: {
     disponivel: boolean;
+    data_ref?: string;
     url_ehf?: string;
+    url_rj_ehf?: string;
     url_risco?: string;
     cd_mun?: string;
     municipio?: string;
     captura_brt?: string;
     profile?: Record<string, any>;
+    hoje_obs?: {
+      date?: string;
+      ehf?: number;
+      classification?: string;
+      tmax?: number | null;
+      tmean?: number | null;
+      tmin?: number | null;
+      tmax_pico_p75?: number | null;
+    };
     risco?: Record<string, any>;
     weekly?: Array<Record<string, any>>;
     series_30d?: Array<Record<string, any>>;
+    panorama_rj?: {
+      data_ref?: string;
+      total_municipios?: number;
+      qtd_alerta_ou_onda?: number;
+      contagem_classes?: Record<string, number>;
+      ehf_max_rj?: {
+        cd_mun?: string;
+        ehf?: number;
+        tmax?: number | null;
+        classification?: string;
+      };
+      municipios_regiao?: ClimaSaudeRjMunicipio[];
+    };
   };
   previsao_8dias_calor: HeatIndexDayRow[];
   cor_niveis_referencia: CorHeatLevelSpec[];
