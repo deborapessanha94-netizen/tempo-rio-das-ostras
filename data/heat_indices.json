@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "04/12/2026 21:38",
-  "atualizacao_iso": "2026-12-04T21:38:28.812161-03:00",
+  "atualizacao_brt": "04/12/2026 21:53",
+  "atualizacao_iso": "2026-12-04T21:53:07.080860-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf",
@@ -8,9 +8,9 @@
   },
   "agora": {
     "ic_rede_c": 21.4,
-    "temp_rede_c": 21.0,
+    "temp_rede_c": 20.9,
     "ur_rede_pct": 91,
-    "sensacao_rede_c": 24.4,
+    "sensacao_rede_c": 24.3,
     "faixa_instantanea": {
       "faixa": "Conforto Térmico (< 27°C)",
       "cor": "#10B981"
@@ -54,17 +54,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-04 21:30:37",
+        "ultima_leitura": "2026-12-04 21:45:13",
         "lat": -22.426845,
         "lon": -42.020862
       },
       {
         "codigo": "IRIODA16",
         "nome": "Cantagalo / Extensão do Bosque",
-        "temp_c": 20.1,
-        "ur_pct": 93,
-        "sensacao_c": 23.3,
-        "ic_c": 20.6,
+        "temp_c": 20.0,
+        "ur_pct": 94,
+        "sensacao_c": 23.2,
+        "ic_c": 20.5,
         "ic_max_hoje": 24.8,
         "hora_ic_max_hoje": "09:34",
         "temp_max_hoje": 24.3,
@@ -75,17 +75,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-04 21:30:33",
+        "ultima_leitura": "2026-12-04 21:45:12",
         "lat": -22.440357,
         "lon": -41.953913
       },
       {
         "codigo": "IRIODA6",
         "nome": "Escola Jacinto (Costazul)",
-        "temp_c": 21.8,
+        "temp_c": 21.7,
         "ur_pct": 93,
-        "sensacao_c": 25.8,
-        "ic_c": 22.5,
+        "sensacao_c": 25.6,
+        "ic_c": 22.4,
         "ic_max_hoje": 25.1,
         "hora_ic_max_hoje": "09:19",
         "temp_max_hoje": 24.7,
@@ -96,17 +96,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-04 21:30:39",
+        "ultima_leitura": "2026-12-04 21:45:03",
         "lat": -22.527074,
         "lon": -41.957646
       },
       {
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
-        "temp_c": 22.4,
-        "ur_pct": 83,
-        "sensacao_c": 25.6,
-        "ic_c": 22.9,
+        "temp_c": 22.2,
+        "ur_pct": 84,
+        "sensacao_c": 25.4,
+        "ic_c": 22.7,
         "ic_max_hoje": 24.3,
         "hora_ic_max_hoje": "09:14",
         "temp_max_hoje": 24.0,
@@ -117,7 +117,7 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-04 21:29:45",
+        "ultima_leitura": "2026-12-04 21:44:59",
         "lat": -22.531291,
         "lon": -41.957444
       }
@@ -797,7 +797,7 @@
         "fonte": "ecmwf-forecast"
       }
     ],
-    "captura_brt": "2026-12-04 21:38"
+    "captura_brt": "2026-12-04 21:53"
   },
   "previsao_8dias_calor": [
     {
