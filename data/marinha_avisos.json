@@ -15,10 +15,10 @@
   "validade": "Avisos nº 841/2026 e 843/2026 válidos a partir de 05/12 às 09:00h até 07/12 às 00:00h",
   "mar_ondas": "3,0 a 3,5 m (Mar Grosso)",
   "restricao": "Atenção a pescadores, navegantes e banhistas na Área Delta: força 4-5 beaufort (Até 45 km/h) e ondas de 3,0 a 3,5 m (Mar Grosso), válidos de 05/12 às 09:00h até 07/12 às 00:00h.",
-  "atualizacao_brt": "05/12/2026 às 10:09h BRT",
-  "atualizacao_utc": "2026-12-05T13:09:53.808665+00:00",
+  "atualizacao_brt": "05/12/2026 às 15:29h BRT",
+  "atualizacao_utc": "2026-12-05T18:29:24.879188+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-  "total_avisos_brasil": 7,
+  "total_avisos_brasil": 9,
   "avisos_ativos": [
     {
       "numero": "841/2026",
@@ -246,6 +246,56 @@
       "restricao": "Mar agitado com ondas de SW/S 3,0 a 4,5 m (Mar Grosso) e força 4-5 beaufort. Evite navegação de pequeno porte.",
       "texto": "AVISO NR 842/2026 AVISO DE MAR GROSSO/MUITO GROSSO EMITIDO ÀS 1400Z - SEX - 04/DEZ/2026 ÁREA OCEÂNICA ENTRE 34S052.8W, 28.8S048.4W, 31S043W E 36S048W A PARTIR DE 041500Z. ONDAS DE SW/S 3.0/4.5 METROS. VÁLIDO ATÉ 060000Z.",
       "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
+    },
+    {
+      "numero": "845/2026",
+      "tipo": "MAR GROSSO",
+      "area_grupo": "Área Bravo",
+      "areas_abrangidas": [
+        "Área Bravo"
+      ],
+      "area": "Área Bravo (Setor Oceânico)",
+      "eh_area_delta": false,
+      "forca": "FORÇA 4-5 BEAUFORT",
+      "rajadas": "Até 45 km/h",
+      "mar_ondas": "SW/S 3,0 a 3,5 m (Mar Grosso)",
+      "ondas": "SW/S 3,0 a 3,5 m (Mar Grosso)",
+      "emissao": null,
+      "inicio_utc": "2026-12-05T12:00:00Z",
+      "fim_utc": "2026-12-08T03:00:00Z",
+      "inicio_br": "05/12 às 09:00h",
+      "fim_br": "08/12 às 00:00h",
+      "status_vigencia": "Em Vigor",
+      "periodo": "De 05/12 às 09:00h até 08/12 às 00:00h",
+      "validade": "Aviso nº 845/2026 válido até 08/12 às 00:00h",
+      "restricao": "Mar agitado com ondas de SW/S 3,0 a 3,5 m (Mar Grosso) e força 4-5 beaufort. Evite navegação de pequeno porte.",
+      "texto": "AVISO NR 845/2026 AVISO DE MAR GROSSO EMITIDO ÀS 1500Z - SÁB - 05/DEZ/2026 ÁREA OCEÂNICA ENTRE 28.8S048.3W, 23S042W, 26S038W E 31.1S043W A PARTIR DE 051200Z. ONDAS DE SW/S 3.0/3.5 METROS. VÁLIDO ATÉ 080300Z.",
+      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
+    },
+    {
+      "numero": "844/2026",
+      "tipo": "VENTO FORTE",
+      "area_grupo": "Área Bravo",
+      "areas_abrangidas": [
+        "Área Bravo"
+      ],
+      "area": "Área Bravo (Setor Oceânico)",
+      "eh_area_delta": false,
+      "forca": "NE/NW FORÇA 7 COM RAJADAS FORÇA 8",
+      "rajadas": "62 a 74 km/h (Força 7/8)",
+      "mar_ondas": "2,0 a 2,5 m (Agitado)",
+      "ondas": "2,0 a 2,5 m (Agitado)",
+      "emissao": null,
+      "inicio_utc": "2026-12-07T00:00:00Z",
+      "fim_utc": "2026-12-07T21:00:00Z",
+      "inicio_br": "06/12 às 21:00h",
+      "fim_br": "07/12 às 18:00h",
+      "status_vigencia": "Programado",
+      "periodo": "De 06/12 às 21:00h até 07/12 às 18:00h",
+      "validade": "Aviso nº 844/2026 válido até 07/12 às 18:00h",
+      "restricao": "Atenção a pescadores, navegantes e banhistas: NE/NW FORÇA 7 COM RAJADAS FORÇA 8 (62 a 74 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
+      "texto": "AVISO NR 844/2026 AVISO DE VENTO FORTE EMITIDO ÀS 1300Z - SÁB - 05/DEZ/2026 ÁREA OCEÂNICA ENTRE 29.7S046.3W, 26.6S046.4W, 23S042W, 26.8S038.7W E 31S043W A PARTIR DE 070000Z. VENTO NE/NW FORÇA 7 COM RAJADAS FORÇA 8. VÁLIDO ATÉ 072100Z.",
+      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
     }
   ],
   "cartas_sinoticas": [
@@ -261,18 +311,7 @@
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_1.png",
       "analise": {
-        "dimensoes": "1500x2219",
-        "frente_fria_pixels_se": 376,
-        "frente_fria_pixels_rj_delta": 66,
-        "frente_fria_dist_rj_km": 387.0,
-        "frente_fria_na_area_delta": true,
-        "frente_fria_no_sudeste": true,
-        "frente_fria_alcance_lat": -24.5,
-        "baixas_ou_frente_quente_se_px": 0,
-        "zcit_ativa": true,
-        "classificacao_sinotica": "Frente Fria na Área Delta / Litoral RJ",
-        "resumo_tecnico": "Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W).",
-        "frente_fria_alcance_lon": -45.0
+        "erro": "Pillow indisponível"
       }
     },
     {
@@ -287,18 +326,7 @@
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_2.png",
       "analise": {
-        "dimensoes": "1500x2219",
-        "frente_fria_pixels_se": 98,
-        "frente_fria_pixels_rj_delta": 0,
-        "frente_fria_dist_rj_km": 1627.0,
-        "frente_fria_na_area_delta": false,
-        "frente_fria_no_sudeste": true,
-        "frente_fria_alcance_lat": -31.7,
-        "baixas_ou_frente_quente_se_px": 0,
-        "zcit_ativa": true,
-        "classificacao_sinotica": "Frente Fria em Aproximação pelo Sudeste/Sul",
-        "resumo_tecnico": "Sistema frontal avançando pelo Sudeste/Sul a ~1627 km de Rio das Ostras.",
-        "frente_fria_alcance_lon": -28.0
+        "erro": "Pillow indisponível"
       }
     }
   ],
@@ -308,10 +336,10 @@
     "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
     "portal_status": "cloudflare_challenge_block",
     "portal_bloqueado_cloudflare": true,
-    "frente_fria_ativa_rj_delta": true,
-    "frente_fria_no_sudeste": true,
-    "frente_fria_dist_atual_km": 387.0,
-    "frente_fria_dist_anterior_km": 1627.0,
-    "evolucao_sinotica": "Comparativo das 2 últimas Cartas Sinóticas da Marinha (02/12 00 UTC → 03/12 00 UTC): avanço frontal significativo de ~1240 km em direção ao RJ (frente fria passou de ~1627 km para ~387 km de Rio das Ostras). Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W)."
+    "frente_fria_ativa_rj_delta": false,
+    "frente_fria_no_sudeste": false,
+    "frente_fria_dist_atual_km": null,
+    "frente_fria_dist_anterior_km": null,
+    "evolucao_sinotica": "Cartas Sinóticas da Marinha (02/12 00 UTC e 03/12 00 UTC):"
   }
 }
