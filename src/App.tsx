@@ -85,6 +85,7 @@ import {
 } from './services/basinRivers';
 import {
   buildDailyForecastCardModels,
+  splitPillarParenDetail,
   type ForecastCardIconKind,
 } from './services/forecastDailyCards';
 import {
@@ -3017,60 +3018,58 @@ export default function App() {
                   d.badge_tipo === 'warning' ||
                   d.badge_tipo === 'danger';
 
-                const leftBorderClass = hasAlert
-                  ? 'border-l-4 border-l-[#FF8244]'
-                  : 'border-l-4 border-l-[#14213D] dark:border-l-[#FF8244]';
-
                 const prevMeta = idx > 0 ? formatForecastDayChipMeta(diasResumo[idx - 1].dia) : null;
                 const nextMeta = idx < diasResumo.length - 1 ? formatForecastDayChipMeta(diasResumo[idx + 1].dia) : null;
+                const windParts = splitPillarParenDetail(d.pilares?.vento?.val);
+                const waveParts = splitPillarParenDetail(d.pilares?.mar?.val);
 
                 return (
                   <div
                     key={d.dia}
-                    className={`p-3.5 sm:p-4 rounded-xl transition-all space-y-2.5 border bg-white dark:bg-[#0B1324] border-[#E5E5E5] dark:border-[#233354] shadow-2xs ${leftBorderClass}`}
+                    className="p-4 sm:p-5 rounded-xl transition-all space-y-4 border bg-[#F7F8FA] dark:bg-[#0B1324] border-[#E5E5E5] dark:border-[#233354]"
                   >
-                    {/* Cabeçalho compacto do dia */}
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="min-w-0 space-y-0.5">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <Calendar className={`w-3.5 h-3.5 ${hasAlert || isDark ? 'text-[#FF8244]' : 'text-[#14213D]'} shrink-0`} />
-                          <span className="font-display text-sm font-bold text-[#14213D] dark:text-white leading-tight">
+                    {/* Cabeçalho moderno do dia selecionado */}
+                    <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#E5E5E5] dark:border-[#233354]">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Calendar className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/65">
                             {d.dia}
                           </span>
                           {(chipMeta.isToday || chipMeta.isTomorrow) && (
-                            <span className="px-1.5 py-0.5 rounded bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] text-[10px] font-mono font-bold uppercase leading-none">
+                            <span className="px-2 py-0.5 rounded-md bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] text-[10px] font-mono font-bold uppercase leading-none">
                               {chipMeta.isToday ? 'Hoje' : 'Amanhã'}
                             </span>
                           )}
                         </div>
                         {d.subtitulo && (
-                          <div className="text-xs font-semibold text-slate-600 dark:text-[#E5E5E5]/85 leading-snug">
+                          <h3 className="font-display text-base sm:text-lg font-semibold text-[#14213D] dark:text-white leading-snug mt-1">
                             {d.subtitulo}
-                          </div>
+                          </h3>
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0">
                         {d.badge && (
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold tracking-tight border whitespace-nowrap ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-tight border whitespace-nowrap ${
                               hasAlert
-                                ? 'bg-[#FF8244]/15 text-[#14213D] dark:text-[#FF8244] border-[#FF8244]/50'
-                                : 'bg-[#F7F8FA] dark:bg-[#14213D] text-slate-700 dark:text-[#E5E5E5]/90 border-[#E5E5E5] dark:border-[#233354]'
+                                ? 'bg-[#FF8244]/15 text-[#9A3412] dark:text-[#FFAD85] border-[#FF8244]/40'
+                                : 'bg-white dark:bg-[#14213D] text-slate-700 dark:text-[#E5E5E5]/90 border-[#E5E5E5] dark:border-[#233354]'
                             }`}
                           >
-                            {hasAlert && <AlertTriangle className="w-3 h-3 text-[#FF8244]" />}
+                            {hasAlert && <AlertTriangle className="w-3.5 h-3.5 text-[#FF8244]" />}
                             {d.badge}
                           </span>
                         )}
                         {isCarousel && diasResumo.length > 1 && (
-                          <div className="inline-flex items-center gap-1 pl-1">
+                          <div className="inline-flex items-center gap-1">
                             <button
                               type="button"
                               onClick={() => setForecastDayIdx((cur) => Math.max(0, cur - 1))}
                               disabled={idx === 0}
                               aria-label="Dia anterior da previsão"
-                              className="p-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                              className="p-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
                             >
                               <ChevronLeft className="w-3.5 h-3.5" />
                             </button>
@@ -3079,7 +3078,7 @@ export default function App() {
                               onClick={() => setForecastDayIdx((cur) => Math.min(diasResumo.length - 1, cur + 1))}
                               disabled={idx === diasResumo.length - 1}
                               aria-label="Próximo dia da previsão"
-                              className="p-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                              className="p-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
                             >
                               <ChevronRight className="w-3.5 h-3.5" />
                             </button>
@@ -3088,114 +3087,153 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* 4 Pilares Meteorológicos em faixa compacta sem espaços mortos */}
+                    {/* Pilares Meteorológicos em 2 níveis espaçados (3 cards simétricos + bloco multimodelo de chuva) */}
                     {d.pilares && (
-                      <div
-                        className={`grid grid-cols-2 ${
-                          isCarousel
-                            ? 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.75fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]'
-                            : ''
-                        } gap-2 text-[11px] font-mono`}
-                      >
-                        {d.pilares.temp?.val && (
-                          <div className="order-1 px-2.5 py-2 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
-                            <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1 leading-none">
-                              <Thermometer className="w-3 h-3 text-[#FF8244] shrink-0" /> Temperatura
-                            </span>
-                            <span className="font-bold text-[#14213D] dark:text-white text-xs leading-tight block mt-1">
-                              {d.pilares.temp.val}
-                            </span>
-                          </div>
-                        )}
+                      <div className="space-y-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                          {d.pilares.temp?.val && (
+                            <div className="p-4 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-1.5">
+                              <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5">
+                                <Thermometer className="w-3.5 h-3.5 text-[#FF8244] shrink-0" /> Temperatura
+                              </span>
+                              <div className="font-display text-lg font-bold text-[#14213D] dark:text-white leading-tight tabular-nums">
+                                {d.pilares.temp.val}
+                              </div>
+                              {(d.sensacao_faixa || d.pilares?.umid?.val) && (
+                                <div className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
+                                  {d.sensacao_faixa ? `Sensação ${d.sensacao_faixa}` : ''}
+                                  {d.sensacao_faixa && d.pilares?.umid?.val ? ' · ' : ''}
+                                  {d.pilares?.umid?.val ? `UR ${d.pilares.umid.val}` : ''}
+                                </div>
+                              )}
+                            </div>
+                          )}
 
-                        {d.pilares.vento?.val && (
-                          <div className={`order-2 ${isCarousel ? 'lg:order-3' : ''} px-2.5 py-2 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]`}>
-                            <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1 leading-none">
-                              <Wind className="w-3 h-3 text-[#FF8244] shrink-0" /> Vento
-                            </span>
-                            <span className="font-bold text-[#14213D] dark:text-white text-xs leading-tight block mt-1">
-                              {d.pilares.vento.val}
-                            </span>
-                          </div>
-                        )}
+                          {d.pilares.vento?.val && (
+                            <div className="p-4 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-1.5">
+                              <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5">
+                                <Wind className="w-3.5 h-3.5 text-[#FF8244] shrink-0" /> Vento &amp; Rajadas
+                              </span>
+                              <div className="font-display text-base sm:text-lg font-bold text-[#14213D] dark:text-white leading-tight">
+                                {windParts.headline}
+                              </div>
+                              {windParts.detail && (
+                                <div className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
+                                  {windParts.detail}
+                                </div>
+                              )}
+                            </div>
+                          )}
+
+                          {d.pilares.mar?.val && (
+                            <div className="p-4 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-1.5">
+                              <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5">
+                                <Waves className="w-3.5 h-3.5 text-[#FF8244] shrink-0" /> Mar na Orla
+                              </span>
+                              <div className="font-display text-lg font-bold text-[#14213D] dark:text-white leading-tight tabular-nums">
+                                {waveParts.headline}
+                              </div>
+                              {waveParts.detail && (
+                                <div className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
+                                  {waveParts.detail}
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
 
                         {d.pilares.chuva?.val && (() => {
                           const prevDiaObj = (boletimMeta as any)?.analise_precipitacao_multifonte?.previsto_por_dia?.[idx];
                           const fontesDia = prevDiaObj?.fontes;
                           const probObj = prevDiaObj?.probabilistico;
-                          const srcBits: string[] = [];
-                          if (fontesDia?.inmet_cosmo_meteograma_mm !== undefined && fontesDia?.inmet_cosmo_meteograma_mm !== null) srcBits.push(`COSMO ${Number(fontesDia.inmet_cosmo_meteograma_mm).toFixed(1)}`);
-                          if (fontesDia?.inmet_vime_cosmo28_mm !== undefined && fontesDia?.inmet_vime_cosmo28_mm !== null) srcBits.push(`VIME2.8 ${Number(fontesDia.inmet_vime_cosmo28_mm).toFixed(1)}`);
-                          if (fontesDia?.inmet_vime_cosmo7_mm !== undefined && fontesDia?.inmet_vime_cosmo7_mm !== null) srcBits.push(`VIME7 ${Number(fontesDia.inmet_vime_cosmo7_mm).toFixed(1)}`);
-                          if (fontesDia?.cptec_wrf_mm !== undefined && fontesDia?.cptec_wrf_mm !== null) srcBits.push(`WRF ${Number(fontesDia.cptec_wrf_mm).toFixed(1)}`);
-                          if (fontesDia?.cptec_multimodel_mm !== undefined && fontesDia?.cptec_multimodel_mm !== null) srcBits.push(`Multi ${Number(fontesDia.cptec_multimodel_mm).toFixed(1)}`);
-                          if (fontesDia?.ecmwf_ifs_mm !== undefined && fontesDia?.ecmwf_ifs_mm !== null) srcBits.push(`ECMWF ${Number(fontesDia.ecmwf_ifs_mm).toFixed(1)}`);
-                          if (fontesDia?.gfs_mm !== undefined && fontesDia?.gfs_mm !== null) srcBits.push(`GFS ${Number(fontesDia.gfs_mm).toFixed(1)}`);
-                          if (fontesDia?.icon_mm !== undefined && fontesDia?.icon_mm !== null) srcBits.push(`ICON ${Number(fontesDia.icon_mm).toFixed(1)}`);
-                          if (fontesDia?.inea_faixa_municipio_mm) srcBits.push(`INEA ${fontesDia.inea_faixa_municipio_mm}`);
+                          const modelChips: Array<{ name: string; val: string }> = [];
+                          if (fontesDia?.inmet_cosmo_meteograma_mm !== undefined && fontesDia?.inmet_cosmo_meteograma_mm !== null) modelChips.push({ name: 'COSMO', val: `${Number(fontesDia.inmet_cosmo_meteograma_mm).toFixed(1)}` });
+                          if (fontesDia?.inmet_vime_cosmo28_mm !== undefined && fontesDia?.inmet_vime_cosmo28_mm !== null) modelChips.push({ name: 'VIME 2.8', val: `${Number(fontesDia.inmet_vime_cosmo28_mm).toFixed(1)}` });
+                          if (fontesDia?.inmet_vime_cosmo7_mm !== undefined && fontesDia?.inmet_vime_cosmo7_mm !== null) modelChips.push({ name: 'VIME 7', val: `${Number(fontesDia.inmet_vime_cosmo7_mm).toFixed(1)}` });
+                          if (fontesDia?.cptec_wrf_mm !== undefined && fontesDia?.cptec_wrf_mm !== null) modelChips.push({ name: 'WRF', val: `${Number(fontesDia.cptec_wrf_mm).toFixed(1)}` });
+                          if (fontesDia?.cptec_multimodel_mm !== undefined && fontesDia?.cptec_multimodel_mm !== null) modelChips.push({ name: 'Multi', val: `${Number(fontesDia.cptec_multimodel_mm).toFixed(1)}` });
+                          if (fontesDia?.ecmwf_ifs_mm !== undefined && fontesDia?.ecmwf_ifs_mm !== null) modelChips.push({ name: 'ECMWF', val: `${Number(fontesDia.ecmwf_ifs_mm).toFixed(1)}` });
+                          if (fontesDia?.gfs_mm !== undefined && fontesDia?.gfs_mm !== null) modelChips.push({ name: 'GFS', val: `${Number(fontesDia.gfs_mm).toFixed(1)}` });
+                          if (fontesDia?.icon_mm !== undefined && fontesDia?.icon_mm !== null) modelChips.push({ name: 'ICON', val: `${Number(fontesDia.icon_mm).toFixed(1)}` });
+                          if (fontesDia?.inea_faixa_municipio_mm) modelChips.push({ name: 'INEA', val: String(fontesDia.inea_faixa_municipio_mm) });
+                          const intensLabel = prevDiaObj?.intensidade_chuva || (d as any)?.intensidade_chuva;
+                          const probNum = probObj?.probabilidade_pct ?? prevDiaObj?.chuva_prob_pct;
                           return (
-                            <div className={`order-3 col-span-2 ${isCarousel ? 'lg:order-2 lg:col-span-1' : ''} px-2.5 py-2 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]`}>
-                              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                                <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1 leading-none">
-                                  <CloudRain className="w-3 h-3 text-[#FF8244] shrink-0" /> Chuva Probabilística
-                                </span>
-                                {(prevDiaObj?.intensidade_chuva || (d as any)?.intensidade_chuva) && (
-                                  <span className={`text-[9.5px] font-semibold leading-none ${prevDiaObj?.tem_alerta_inmet ? 'text-[#FF8244]' : 'text-[#14213D]/80 dark:text-[#E5E5E5]/85'}`}>
-                                    {prevDiaObj?.intensidade_chuva || (d as any)?.intensidade_chuva}
+                            <div className="p-4 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] space-y-3">
+                              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                                <div className="flex flex-wrap items-center gap-2.5">
+                                  <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5">
+                                    <CloudRain className="w-3.5 h-3.5 text-[#FF8244] shrink-0" /> Chuva Probabilística
+                                  </span>
+                                  <span className="font-display text-xl font-bold text-[#14213D] dark:text-white tabular-nums leading-none">
+                                    {prevDiaObj
+                                      ? `${Number(prevDiaObj.chuva_media_modelos_mm ?? 0).toFixed(1)} mm`
+                                      : d.pilares.chuva.val}
+                                  </span>
+                                  {probNum !== undefined && probNum !== null && (
+                                    <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-sky-500/12 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300 tabular-nums">
+                                      {probNum}% prob.
+                                    </span>
+                                  )}
+                                  {(prevDiaObj?.tem_alerta_inmet || probObj) && (
+                                    <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/80">
+                                      {prevDiaObj?.tem_alerta_inmet
+                                        ? `Alerta ${prevDiaObj?.fontes?.inmet_aviso_desc || (d as any)?.alerta_inmet_desc || 'INMET'} nº ${prevDiaObj?.alerta_inmet_id || '--'} · Teto ${Number(prevDiaObj?.chuva_pico_convectivo_mm ?? 50).toFixed(0)} mm (${prevDiaObj?.taxa_horaria_pico || '20 a 30 mm/h'})`
+                                        : `P25–P90: ${Number(probObj?.p25_mm ?? 0).toFixed(1)}–${Number(probObj?.p90_teto_mm ?? 0).toFixed(1)} mm`}
+                                    </span>
+                                  )}
+                                </div>
+
+                                {intensLabel && (
+                                  <span
+                                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold border whitespace-nowrap ${
+                                      prevDiaObj?.tem_alerta_inmet
+                                        ? 'bg-[#FF8244]/15 text-[#9A3412] dark:text-[#FFAD85] border-[#FF8244]/40'
+                                        : 'bg-[#F7F8FA] dark:bg-[#0B1324] text-slate-700 dark:text-[#E5E5E5]/85 border-[#E5E5E5] dark:border-[#233354]'
+                                    }`}
+                                  >
+                                    {intensLabel}
                                   </span>
                                 )}
                               </div>
-                              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mt-1">
-                                <span className="font-bold text-[#14213D] dark:text-white text-xs leading-tight">
-                                  {prevDiaObj
-                                    ? `${Number(prevDiaObj.chuva_media_modelos_mm ?? 0).toFixed(1)} mm (${probObj?.probabilidade_pct ?? prevDiaObj.chuva_prob_pct ?? '--'}%)`
-                                    : d.pilares.chuva.val}
-                                </span>
-                                {(prevDiaObj?.tem_alerta_inmet || probObj) && (
-                                  <span className="text-[9.5px] font-medium text-slate-600 dark:text-[#E5E5E5]/80 leading-tight">
-                                    {prevDiaObj?.tem_alerta_inmet
-                                      ? `Alerta ${prevDiaObj?.fontes?.inmet_aviso_desc || (d as any)?.alerta_inmet_desc || 'INMET'} nº ${prevDiaObj?.alerta_inmet_id || '--'} · Teto ${Number(prevDiaObj?.chuva_pico_convectivo_mm ?? 50).toFixed(0)} mm (${prevDiaObj?.taxa_horaria_pico || '20 a 30 mm/h'})`
-                                      : `P25–P90: ${Number(probObj?.p25_mm ?? 0).toFixed(1)}–${Number(probObj?.p90_teto_mm ?? 0).toFixed(1)} mm`}
+
+                              {modelChips.length > 0 && (
+                                <div className="pt-2.5 border-t border-[#E5E5E5] dark:border-[#233354] flex flex-wrap items-center gap-1.5">
+                                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/55 mr-1">
+                                    Modelos (mm):
                                   </span>
-                                )}
-                              </div>
-                              {srcBits.length > 0 && (
-                                <span className="text-[9.5px] text-slate-500 dark:text-[#E5E5E5]/60 block mt-1 leading-[1.35]">
-                                  {srcBits.join(' · ')}
-                                </span>
+                                  {modelChips.map((mc) => (
+                                    <span
+                                      key={mc.name}
+                                      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-[10.5px] font-mono"
+                                    >
+                                      <span className="text-slate-500 dark:text-[#E5E5E5]/60">{mc.name}</span>
+                                      <span className="font-bold text-[#14213D] dark:text-white tabular-nums">{mc.val}</span>
+                                    </span>
+                                  ))}
+                                </div>
                               )}
                             </div>
                           );
                         })()}
-
-                        {d.pilares.mar?.val && (
-                          <div className={`order-4 col-span-2 ${isCarousel ? 'lg:col-span-1' : ''} px-2.5 py-2 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]`}>
-                            <span className="text-slate-500 dark:text-[#E5E5E5]/70 font-bold uppercase text-[9.5px] flex items-center gap-1 leading-none">
-                              <Waves className="w-3 h-3 text-[#FF8244] shrink-0" /> Mar na Orla
-                            </span>
-                            <span className="font-bold text-[#14213D] dark:text-white text-xs leading-tight block mt-1">
-                              {d.pilares.mar.val}
-                            </span>
-                          </div>
-                        )}
                       </div>
                     )}
 
-                    {/* Informe detalhado com entrelinhamento compacto e 100% do conteúdo preservado */}
+                    {/* Informe detalhado com entrelinhamento moderno e 100% do conteúdo preservado */}
                     {Array.isArray(d.informe_populacao) && d.informe_populacao.length > 0 ? (() => {
                       const mid = Math.ceil(d.informe_populacao.length / 2);
                       const col1 = isCarousel ? d.informe_populacao.slice(0, mid) : d.informe_populacao;
                       const col2 = isCarousel ? d.informe_populacao.slice(mid) : [];
                       return (
-                        <div className="p-3 sm:p-4 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/65 border-[#E5E5E5] dark:border-[#233354]">
-                          <div className={col2.length > 0 ? 'grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-2' : ''}>
-                            <div className="space-y-2 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.52] text-left">
+                        <div className="p-4 sm:p-5 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
+                          <div className={col2.length > 0 ? 'grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5' : ''}>
+                            <div className="space-y-2.5 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.6] text-left">
                               {col1.map((paragrafo, pIdx) => (
                                 <p key={pIdx}>{paragrafo}</p>
                               ))}
                             </div>
                             {col2.length > 0 && (
-                              <div className="space-y-2 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.52] text-left md:border-l md:border-[#E5E5E5] dark:md:border-[#233354] md:pl-5">
+                              <div className="space-y-2.5 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.6] text-left md:border-l md:border-[#E5E5E5] dark:md:border-[#233354] md:pl-6">
                                 {col2.map((paragrafo, pIdx) => (
                                   <p key={mid + pIdx}>{paragrafo}</p>
                                 ))}
@@ -3205,8 +3243,8 @@ export default function App() {
                         </div>
                       );
                     })() : textoOficial ? (
-                      <div className="p-3 sm:p-4 rounded-lg border bg-[#F7F8FA] dark:bg-[#14213D]/65 border-[#E5E5E5] dark:border-[#233354]">
-                        <p className="text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.52] text-left">
+                      <div className="p-4 sm:p-5 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
+                        <p className="text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.6] text-left">
                           {textoOficial}
                         </p>
                       </div>
