@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "04/12 (Sexta-feira) a 11/12 (Sexta-feira)",
-  "emissao": "04/12/2026 às 15:52h",
-  "emissao_iso": "2026-12-04T15:52:14-03:00",
-  "generation_epoch_ms": 1796429459859,
-  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.86 m (Status: Vigilância). Tempo sem alertas severos do INMET para hoje. Para Sábado (05/12), Domingo (06/12), Segunda-feira (07/12), há Alerta Amarelo de Tempestade do INMET (nº 56596 e nº 56602 e nº 56606) para Rio das Ostras. Avisos da Marinha do Brasil para a Área Delta: MAR GROSSO (nº 841/2026) válidos a partir de 05/12 às 09:00h até 06/12 às 15:00h. Acumulado total de chuva previsto para os próximos 4 dias: 26.8 mm (e 40.9 mm nos 8 dias), com máxima alcançando 33°C.",
+  "emissao": "04/12/2026 às 21:34h",
+  "emissao_iso": "2026-12-04T21:34:01-03:00",
+  "generation_epoch_ms": 1796430841790,
+  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.86 m. Tempo sem alertas severos do INMET para hoje. Para Sábado (05/12), Domingo (06/12), Segunda-feira (07/12), há Alerta Amarelo de Tempestade do INMET (nº 56596 e nº 56602 e nº 56606) para Rio das Ostras. Avisos da Marinha do Brasil para a Área Delta: MAR GROSSO (nº 841/2026) válidos a partir de 05/12 às 09:00h até 06/12 às 15:00h. Acumulado total de chuva previsto para os próximos 4 dias: 26.8 mm (e 41.6 mm nos 8 dias), com máxima alcançando 33°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA PROGRAMADO (Sábado, Domingo) • VIGILÂNCIA PREVENTIVA",
     "status_geral_cor": "warning",
     "tem_alerta_severo": true,
     "tem_alerta_hoje": false,
-    "atualizacao_hora": "04/12/2026 às 21:23h",
+    "atualizacao_hora": "04/12/2026 às 21:38h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -587,9 +587,9 @@
     "sintese_tecnica_precisao": "Hoje em condição regular (1.8 mm estimados e rajadas Até 22 km/h). Vigilância preventiva ativada para Sábado, Domingo devido a aviso meteorológico programado."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "04/12/2026 às 21:19h",
-    "emissao_iso": "2026-12-04T21:19:10-03:00",
-    "generation_epoch_ms": 1796429950731,
+    "emissao": "04/12/2026 às 21:34h",
+    "emissao_iso": "2026-12-04T21:34:01-03:00",
+    "generation_epoch_ms": 1796430841790,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
       "media_mm": 0.2,
@@ -1996,8 +1996,8 @@
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-05T00:23:19Z",
-      "captura_brt": "2026-12-04 21:23",
+      "captura_utc": "2026-12-05T00:38:10Z",
+      "captura_brt": "2026-12-04 21:38",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -2010,7 +2010,7 @@
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-04T21:23:19-03:00",
+      "atualizado_em": "2026-12-04T21:38:10-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -4504,7 +4504,7 @@
         "subtitulo": "Pancadas de Chuva com Raios e Trovoada (Alerta INMET nº 56596)",
         "badge": "AVISO / ATENÇÃO",
         "badge_tipo": "warning",
-        "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (chuva fina e contínua). Temperaturas variando entre mínima de 17°C e máxima de 25°C. Consenso de 5.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas moderadas de até 40 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sob Aviso de Mau Tempo da Marinha do Brasil (Área Delta)).",
+        "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (pancadas isoladas de chuva). Temperaturas variando entre mínima de 17°C e máxima de 25°C. Consenso de 5.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas moderadas de até 40 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sob Aviso de Mau Tempo da Marinha do Brasil (Área Delta)).",
         "informe_populacao": [
           "Neste sábado, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas entre a tarde e a noite.",
           "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 5.0 mm no dia; probabilidade de 80%).",
@@ -4516,8 +4516,8 @@
         "pilares": {
           "ceu": {
             "label": "CÉU",
-            "val": "Garoa Moderada",
-            "icon": "cloud-drizzle"
+            "val": "Pancadas Fracas",
+            "icon": "cloud-rain"
           },
           "temp": {
             "label": "TEMPERATURA",
@@ -4636,7 +4636,7 @@
         "subtitulo": "Pancadas de Chuva com Raios e Trovoada (Alerta INMET nº 56606)",
         "badge": "AVISO / ATENÇÃO",
         "badge_tipo": "warning",
-        "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (garoa persistente). Temperaturas variando entre mínima de 20°C e máxima de 29°C. Consenso de 10.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas moderadas a fortes de até 45 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta).",
+        "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (chuva fraca). Temperaturas variando entre mínima de 20°C e máxima de 29°C. Consenso de 10.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas moderadas a fortes de até 45 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta).",
         "informe_populacao": [
           "Nesta segunda-feira, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas entre a madrugada e a tarde.",
           "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a madrugada e a tarde (consenso de 10.0 mm no dia; probabilidade de 80%).",
@@ -4648,8 +4648,8 @@
         "pilares": {
           "ceu": {
             "label": "CÉU",
-            "val": "Garoa Densa",
-            "icon": "cloud-drizzle"
+            "val": "Chuva Fraca",
+            "icon": "cloud-rain"
           },
           "temp": {
             "label": "TEMPERATURA",
@@ -4930,7 +4930,7 @@
       "badge_tipo": "warning",
       "intensidade_chuva": "Tempestade / Pancadas",
       "intensidade_vento": "Fraco (Moderadas)",
-      "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (chuva fina e contínua). Temperaturas variando entre mínima de 17°C e máxima de 25°C. Consenso de 5.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas moderadas de até 40 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sob Aviso de Mau Tempo da Marinha do Brasil (Área Delta)).",
+      "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (pancadas isoladas de chuva). Temperaturas variando entre mínima de 17°C e máxima de 25°C. Consenso de 5.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas moderadas de até 40 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sob Aviso de Mau Tempo da Marinha do Brasil (Área Delta)).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-05",
         "data_br": "05/12/2026",
@@ -5002,8 +5002,8 @@
       "pilares": {
         "ceu": {
           "label": "CÉU",
-          "val": "Garoa Moderada",
-          "icon": "cloud-drizzle"
+          "val": "Pancadas Fracas",
+          "icon": "cloud-rain"
         },
         "temp": {
           "label": "TEMPERATURA",
@@ -5190,7 +5190,7 @@
       "badge_tipo": "warning",
       "intensidade_chuva": "Tempestade / Pancadas",
       "intensidade_vento": "Fraco (Moderadas a fortes)",
-      "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (garoa persistente). Temperaturas variando entre mínima de 20°C e máxima de 29°C. Consenso de 10.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas moderadas a fortes de até 45 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (chuva fraca). Temperaturas variando entre mínima de 20°C e máxima de 29°C. Consenso de 10.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas moderadas a fortes de até 45 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-07",
         "data_br": "07/12/2026",
@@ -5262,8 +5262,8 @@
       "pilares": {
         "ceu": {
           "label": "CÉU",
-          "val": "Garoa Densa",
-          "icon": "cloud-drizzle"
+          "val": "Chuva Fraca",
+          "icon": "cloud-rain"
         },
         "temp": {
           "label": "TEMPERATURA",
@@ -5445,7 +5445,7 @@
       "alerta_inmet_id": null,
       "alerta_inmet_desc": null,
       "alerta_inmet_cor": null,
-      "subtitulo": "Garoa Fraca",
+      "subtitulo": "Garoa Moderada",
       "badge": "NORMALIDADE",
       "badge_tipo": "info",
       "intensidade_chuva": "Chuva fraca a moderada",
@@ -5575,12 +5575,12 @@
       "alerta_inmet_id": null,
       "alerta_inmet_desc": null,
       "alerta_inmet_cor": null,
-      "subtitulo": "Parcialmente Nublado",
+      "subtitulo": "Poucas Nuvens",
       "badge": "AVISO / ATENÇÃO",
       "badge_tipo": "warning",
       "intensidade_chuva": "Chuva muito fraca",
       "intensidade_vento": "Fraco (Moderadas a fortes)",
-      "descricao": "Previsão de chuva muito fraca ou chuvisco sobre Rio das Ostras (céu nublado a encoberto). Temperaturas variando entre mínima de 23°C e máxima de 31°C. Consenso de 0.5 mm no dia (probabilidade de 41%) e ventos fracos com rajadas moderadas a fortes de até 41 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas e de 0,8 a 1,2 m em praias de mar aberto com mar moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de chuva muito fraca ou chuvisco sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 23°C e máxima de 31°C. Consenso de 0.5 mm no dia (probabilidade de 41%) e ventos fracos com rajadas moderadas a fortes de até 41 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas e de 0,8 a 1,2 m em praias de mar aberto com mar moderado (sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-10",
         "data_br": "10/12/2026",
@@ -5652,8 +5652,8 @@
       "pilares": {
         "ceu": {
           "label": "CÉU",
-          "val": "Nublado",
-          "icon": "cloud"
+          "val": "Garoa Fraca",
+          "icon": "cloud-drizzle"
         },
         "temp": {
           "label": "TEMPERATURA",
@@ -6084,7 +6084,7 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-05T00:19:55.576947"
+    "atualizado_em": "2026-12-05T00:34:46.147038"
   },
   "vime_inmet": {
     "vime_schema_version": 4,
@@ -7485,8 +7485,8 @@
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-05T00:23:19Z",
-    "captura_brt": "2026-12-04 21:23",
+    "captura_utc": "2026-12-05T00:38:10Z",
+    "captura_brt": "2026-12-04 21:38",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -7498,18 +7498,18 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "04/12/2026 21:23",
-    "atualizacao_iso": "2026-12-04T21:23:38.646402-03:00",
+    "atualizacao_brt": "04/12/2026 21:38",
+    "atualizacao_iso": "2026-12-04T21:38:28.812161-03:00",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
       "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf",
       "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
     },
     "agora": {
-      "ic_rede_c": 21.5,
-      "temp_rede_c": 21.1,
-      "ur_rede_pct": 90,
-      "sensacao_rede_c": 24.5,
+      "ic_rede_c": 21.4,
+      "temp_rede_c": 21.0,
+      "ur_rede_pct": 91,
+      "sensacao_rede_c": 24.4,
       "faixa_instantanea": {
         "faixa": "Conforto Térmico (< 27°C)",
         "cor": "#10B981"
@@ -7540,7 +7540,7 @@
           "codigo": "IRIODA15",
           "nome": "Rocha Leão / REBIO União",
           "temp_c": 19.8,
-          "ur_pct": 93,
+          "ur_pct": 94,
           "sensacao_c": 22.9,
           "ic_c": 19.8,
           "ic_max_hoje": 24.8,
@@ -7553,17 +7553,17 @@
           "cor_pico_hoje": "#10B981",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-04 21:15:52",
+          "ultima_leitura": "2026-12-04 21:30:37",
           "lat": -22.426845,
           "lon": -42.020862
         },
         {
           "codigo": "IRIODA16",
           "nome": "Cantagalo / Extensão do Bosque",
-          "temp_c": 20.2,
+          "temp_c": 20.1,
           "ur_pct": 93,
-          "sensacao_c": 23.4,
-          "ic_c": 20.7,
+          "sensacao_c": 23.3,
+          "ic_c": 20.6,
           "ic_max_hoje": 24.8,
           "hora_ic_max_hoje": "09:34",
           "temp_max_hoje": 24.3,
@@ -7574,17 +7574,17 @@
           "cor_pico_hoje": "#10B981",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-04 21:15:54",
+          "ultima_leitura": "2026-12-04 21:30:33",
           "lat": -22.440357,
           "lon": -41.953913
         },
         {
           "codigo": "IRIODA6",
           "nome": "Escola Jacinto (Costazul)",
-          "temp_c": 22.0,
-          "ur_pct": 92,
-          "sensacao_c": 26.0,
-          "ic_c": 22.7,
+          "temp_c": 21.8,
+          "ur_pct": 93,
+          "sensacao_c": 25.8,
+          "ic_c": 22.5,
           "ic_max_hoje": 25.1,
           "hora_ic_max_hoje": "09:19",
           "temp_max_hoje": 24.7,
@@ -7595,16 +7595,16 @@
           "cor_pico_hoje": "#10B981",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-04 21:15:59",
+          "ultima_leitura": "2026-12-04 21:30:39",
           "lat": -22.527074,
           "lon": -41.957646
         },
         {
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
-          "temp_c": 22.5,
-          "ur_pct": 81,
-          "sensacao_c": 25.7,
+          "temp_c": 22.4,
+          "ur_pct": 83,
+          "sensacao_c": 25.6,
           "ic_c": 22.9,
           "ic_max_hoje": 24.3,
           "hora_ic_max_hoje": "09:14",
@@ -7616,7 +7616,7 @@
           "cor_pico_hoje": "#10B981",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-04 21:15:59",
+          "ultima_leitura": "2026-12-04 21:29:45",
           "lat": -22.531291,
           "lon": -41.957444
         }
@@ -8296,7 +8296,7 @@
           "fonte": "ecmwf-forecast"
         }
       ],
-      "captura_brt": "2026-12-04 21:23"
+      "captura_brt": "2026-12-04 21:38"
     },
     "previsao_8dias_calor": [
       {
@@ -8584,7 +8584,7 @@
     "sala_situacao": "Sala de Situação INEA",
     "titulo": "Boletim Hidrometeorológico Oficial",
     "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-    "data_coleta": "2026-12-04 21:20:49 BRT",
+    "data_coleta": "2026-12-04 21:35:40 BRT",
     "publicado_em": "03/12/2026 às 06h30",
     "fonte_pdf_sha256": "fc216519c4ae1192",
     "pdf_bytes": 601610,
@@ -9097,7 +9097,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-04 00z",
-    "atualizacao": "04/12/2026 21:20",
+    "atualizacao": "04/12/2026 21:34",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -9183,7 +9183,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "05/12/2026",
-    "atualizacao": "04/12/2026 21:20",
+    "atualizacao": "04/12/2026 21:35",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/05-12-2026-previsao-de-riscos-geo-hidrologicos",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -9361,7 +9361,7 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-05T00:22:21.996445",
+    "atualizado_em": "2026-12-05T00:37:12.390876",
     "proxima_mare": {
       "tipo": "BAIXA-MAR",
       "hora": "05:18",
