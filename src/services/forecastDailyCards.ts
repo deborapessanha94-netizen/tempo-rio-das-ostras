@@ -196,3 +196,18 @@ export function buildDailyForecastCardModels(
     };
   });
 }
+export function splitPillarParenDetail(raw?: string | null): {
+  headline: string;
+  detail: string | null;
+} {
+  const s = String(raw || '').trim();
+  if (!s) return { headline: '--', detail: null };
+  const m = s.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if (m && m[1].trim()) {
+    return {
+      headline: m[1].replace(/\s*•\s*/g, ' · ').trim(),
+      detail: m[2].trim(),
+    };
+  }
+  return { headline: s.replace(/\s*•\s*/g, ' · '), detail: null };
+}
