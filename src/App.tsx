@@ -52,6 +52,8 @@ import {
   BoletimTurnoRow,
   EstacaoPluvio,
   HistoricoEstacoesDataset,
+  IneaCheiasStation,
+  IneaMacaeOstrasDataset,
   InmetAviso,
   MarinhaAvisoItem,
   MarinhaAvisos,
@@ -65,6 +67,7 @@ import {
   degToCompass,
   hasStationRainBuckets,
   enrichAcumuladosWithLiveTelemetry,
+  fetchBasinRiversLive,
   fetchBoletimMetaLive,
   fetchInmetAvisosLive,
   fetchMarinhaAvisosLive,
@@ -72,6 +75,11 @@ import {
   selectLiveWindStation,
   wmoToPtBr,
 } from './services/siteData';
+import {
+  computeCurrentTideEstimate,
+  getCotaToneClasses,
+  normalizeBasinStations,
+} from './services/basinRivers';
 import {
   CENTRAL_EMERGENCIAS,
   PLANCON_AREAS_VULNERAVEIS,
@@ -423,6 +431,8 @@ export default function App() {
   const [orla, setOrla] = useState<OrlaDataset | null>(null);
   const [balneabilidade, setBalneabilidade] = useState<BalneabilidadeDataset | null>(null);
   const [tabuaMares, setTabuaMares] = useState<TabuaMares | null>(null);
+  const [ineaCheias, setIneaCheias] = useState<IneaCheiasStation[] | null>(null);
+  const [ineaMacaeOstras, setIneaMacaeOstras] = useState<IneaMacaeOstrasDataset | null>(null);
   const [historico, setHistorico] = useState<HistoricoEstacoesDataset | null>(null);
   const [heatIndices, setHeatIndices] = useState<HeatIndicesDataset | null>(null);
   const [windRoseData, setWindRoseData] = useState<WindRoseDataset | null>(null);
@@ -700,13 +710,16 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
+        fetchBasinRiversLive(),
       ]);
       if (mLive) setMarinhaAvisos(mLive);
       if (inmetLive) setInmetAvisos(inmetLive);
+      if (basinLive.ineaCheias) setIneaCheias(basinLive.ineaCheias);
+      if (basinLive.ineaMacaeOstras) setIneaMacaeOstras(basinLive.ineaMacaeOstras);
       if (metaLive) {
         setBoletimMeta((prev) => {
           if (!prev) return metaLive;
@@ -782,6 +795,8 @@ export default function App() {
       if (res.orla) setOrla(res.orla);
       if (res.balneabilidade) setBalneabilidade(res.balneabilidade);
       if (res.tabuaMares) setTabuaMares(res.tabuaMares);
+      if (res.ineaCheias) setIneaCheias(res.ineaCheias);
+      if (res.ineaMacaeOstras) setIneaMacaeOstras(res.ineaMacaeOstras);
       if (res.historico) setHistorico(res.historico);
       if (res.heatIndices) setHeatIndices(res.heatIndices);
       if (res.windRose) setWindRoseData(res.windRose);
@@ -5593,131 +5608,447 @@ export default function App() {
 
             {showSub('macae') && (
               <section className="space-y-6">
-                {/* Cabeçalho da Bacia */}
-                <div className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 space-y-4">
-                  <div className="pb-3 border-b border-[#E5E5E5] dark:border-[#233354]">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/60">
-                      Bacia Hidrográfica RH-VIII · INEA · ANA
-                    </div>
-                    <h2 className="font-display text-xl font-semibold text-[#14213D] dark:text-white mt-1">
-                      Rios de Macaé e Região — Monitoramento Hidrológico
-                    </h2>
-                    <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-1">
-                      Estações telemétricas e fluviométricas oficiais INEA e ANA na bacia RH-VIII (Macaé e das Ostras)
-                    </p>
-                  </div>
+                {/* Cabeçalho e Cotas da Bacia */}
+                {(() => {
+                  const basinStations = normalizeBasinStations(ineaCheias, ineaMacaeOstras, rj);
+                  const byKey = new Map(basinStations.map((s) => [s.key, s]));
+                  const stBaiao = byKey.get('ponte_do_baiao');
+                  const stSaoRomao = byKey.get('sao_romao');
+                  const stGaldinopolis = byKey.get('galdinopolis');
+                  const stMacaeCima = byKey.get('macae_de_cima');
+                  const stJundia = byKey.get('jundia');
+                  const stSana = byKey.get('barra_do_sana');
+                  const stImboassica = byKey.get('lagoa_de_imboassica');
+                  const stSaoPedro = byKey.get('sao_pedro');
+                  const stPiller = byKey.get('piller');
+                  const stGlicerio = byKey.get('glicerio');
+                  const tideNow = computeCurrentTideEstimate(tabuaMares);
+                  const activeBasin = basinStations.filter((s) => s.nivelNum !== null);
+                  const sortedByPct = [...activeBasin].sort((a, b) => (b.pctCalha ?? 0) - (a.pctCalha ?? 0));
+                  const latestBasinRead = ineaMacaeOstras?.atualizacao || activeBasin[0]?.leitura || '--';
 
-                  {/* Cards dos principais rios de Macaé */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {[
-                      {
-                        nome: 'Rio Macaé',
-                        subtipo: 'Rio Principal — Foz em Macaé',
-                        descricao: 'Nasce na Serra do Macaé de Cima (Nova Friburgo), percorre ~170 km e deságua no Atlântico em Macaé. Principal rio da bacia RH-VIII.',
-                        estacao: 'ANA 58750000 · INEA Macaé-Foz',
-                        url: 'https://telemetriainea.rj.gov.br/',
-                        ana_url: 'https://www.snirh.gov.br/hidroweb/mapa',
-                        icon: '🌊',
-                      },
-                      {
-                        nome: 'Rio Macabu',
-                        subtipo: 'Afluente — Bacia RH-VIII Norte',
-                        descricao: 'Afluente relevante da margem esquerda do Rio Macaé. Influencia enchentes nas áreas de Carapebus e Macaé rural.',
-                        estacao: 'ANA 58870000 · Carapebus',
-                        url: 'https://www.snirh.gov.br/hidroweb/mapa',
-                        icon: '🏞️',
-                      },
-                      {
-                        nome: 'Rio Sana',
-                        subtipo: 'Cabeceira — Serra do Macaé de Cima',
-                        descricao: 'Afluente do Rio Macaé vindo da Serra Verde. Referência para previsão de cheias 12–24h à frente na parte baixa do Macaé.',
-                        estacao: 'ANA 58765000 · Mury/Lumiar',
-                        url: 'https://www.snirh.gov.br/hidroweb/mapa',
-                        icon: '⛰️',
-                      },
-                      {
-                        nome: 'Rio Jundiá',
-                        subtipo: 'Rio das Ostras — INEA 2241036',
-                        descricao: 'Corta Rio das Ostras (Cantagalo, Âncora, Cláudio Ribeiro). Monitoramento telemétrico em tempo real pelo INEA.',
-                        estacao: `Sensor INEA 2241036 · Cota atual: ${rj?.nivel_rio || '--'}`,
-                        url: rj?.url || 'https://telemetriainea.rj.gov.br/',
-                        icon: '📡',
-                        badge: rj?.status_rio,
-                      },
-                      {
-                        nome: 'Canal das Ostras',
-                        subtipo: 'Ligação Lagos-Mar · RH-VIII Sul',
-                        descricao: 'Sistema lagunar costeiro que conecta as lagoas de Rio das Ostras ao mar. Sofre influência direta das marés e da precipitação local.',
-                        estacao: 'Monitoramento INEA/SUBDEC',
-                        url: 'https://telemetriainea.rj.gov.br/',
-                        icon: '🌐',
-                      },
-                      {
-                        nome: 'Sala de Situação INEA RH-VIII',
-                        subtipo: 'Central de Monitoramento Oficial',
-                        descricao: 'Sala de Situação do INEA monitora em tempo real todas as estações fluviométricas e pluviométricas da Bacia RH-VIII.',
-                        estacao: 'sala.situacao@inea.rj.gov.br',
-                        url: 'https://telemetriainea.rj.gov.br/',
-                        icon: '🏢',
-                        isLink: true,
-                      },
-                    ].map((rio) => (
-                      <div
-                        key={rio.nome}
-                        className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2"
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-base">{rio.icon}</span>
-                              <span className="font-semibold text-sm text-[#14213D] dark:text-white">{rio.nome}</span>
-                              {rio.badge && (
-                                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-[#FF8244]/20 text-[#FF8244]">
-                                  {rio.badge}
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/60 font-mono mt-0.5">{rio.subtipo}</div>
+                  type RiverSummaryCard = {
+                    nome: string;
+                    subtipo: string;
+                    icon: string;
+                    cotaDisplay: string;
+                    cotaUnitNote: string;
+                    statusLabel: string;
+                    tone: ReturnType<typeof getCotaToneClasses>;
+                    pctCalha: number | null;
+                    thresholdsLine: string;
+                    leituraLine: string;
+                    descricao: string;
+                    footerLabel: string;
+                    url: string;
+                    miniGauges?: Array<{ label: string; cota: string }>;
+                  };
+
+                  const mkStationCard = (
+                    nome: string,
+                    subtipo: string,
+                    icon: string,
+                    st: typeof stBaiao,
+                    fallbackUrl: string,
+                    fallbackFooter: string,
+                    descricao: string,
+                    miniGauges?: Array<{ label: string; cota: string }>
+                  ): RiverSummaryCard => {
+                    const hasVal = Boolean(st && st.nivelNum !== null);
+                    const tone = getCotaToneClasses(st?.status || 'VIGILÂNCIA', hasVal);
+                    return {
+                      nome,
+                      subtipo,
+                      icon,
+                      cotaDisplay: st ? st.cotaTxt : '--',
+                      cotaUnitNote: st?.nome
+                        ? `${st.nome}${st.pctCalha !== null ? ` · ${st.pctCalha}% da calha` : ''}`
+                        : 'Sem leitura',
+                      statusLabel: st?.status || 'SEM DADO',
+                      tone,
+                      pctCalha: st?.pctCalha ?? null,
+                      thresholdsLine: st
+                        ? `Atenção ${st.atencaoTxt} · Alerta ${st.alertaTxt} · Transb. ${st.transbordoTxt}`
+                        : 'Aguardando leitura INEA',
+                      leituraLine: st
+                        ? `Tendência: ${st.tendencia} · ${st.leitura}${st.chuva24h !== null ? ` · Chuva 24h: ${st.chuva24h.toFixed(1)} mm` : ''}`
+                        : '--',
+                      descricao,
+                      footerLabel: st ? `INEA ${st.codigo || st.nome}` : fallbackFooter,
+                      url: st?.link || fallbackUrl,
+                      miniGauges,
+                    };
+                  };
+
+                  const riverCards: RiverSummaryCard[] = [
+                    mkStationCard(
+                      'Rio Macaé',
+                      'Rio Principal — Ponte do Baião & Cabeceiras',
+                      '🌊',
+                      stBaiao,
+                      'https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71501220.html',
+                      'INEA BE715012',
+                      'Nasce em Macaé de Cima (Nova Friburgo), percorre ~170 km até a foz em Macaé. Cota destacada na régua Ponte do Baião.',
+                      [
+                        { label: 'São Romão', cota: stSaoRomao?.cotaTxt || '--' },
+                        { label: 'Galdinópolis', cota: stGaldinopolis?.cotaTxt || '--' },
+                        { label: 'Macaé de Cima', cota: stMacaeCima?.cotaTxt || '--' },
+                      ]
+                    ),
+                    mkStationCard(
+                      'Rio Jundiá',
+                      'Rio das Ostras — INEA 2241036',
+                      '📡',
+                      stJundia,
+                      rj?.url || 'https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html',
+                      'INEA 2241036',
+                      'Principal curso d’água de Rio das Ostras (Cantagalo, Âncora, Cláudio Ribeiro), com leitura automática a cada 15 min.',
+                      stJundia?.folgaTransbordoTxt
+                        ? [
+                            { label: 'Folga', cota: stJundia.folgaTransbordoTxt.replace('Folga ', '') },
+                            { label: 'Atenção', cota: stJundia.atencaoTxt },
+                            { label: 'Transbordo', cota: stJundia.transbordoTxt },
+                          ]
+                        : undefined
+                    ),
+                    mkStationCard(
+                      'Rio Sana',
+                      'Barra do Sana — Macaé · INEA BE708480',
+                      '⛰️',
+                      stSana,
+                      'https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html',
+                      'INEA BE708480',
+                      'Afluente serrano relevante para antecipar ondas de cheia 12–24h à frente no médio e baixo Rio Macaé.'
+                    ),
+                    mkStationCard(
+                      'Lagoa de Imboassica',
+                      'Divisa Macaé / Rio das Ostras · INEA BE711318',
+                      '💧',
+                      stImboassica,
+                      'https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71131820.html',
+                      'INEA BE711318',
+                      'Sistema lagunar costeiro na divisa sul com Macaé; reflete diretamente chuvas na microbacia e extravasamentos costeiros.'
+                    ),
+                    mkStationCard(
+                      'Rio São Pedro',
+                      'Macaé — INEA 2241031 · Afluente Macaé',
+                      '🏞️',
+                      stSaoPedro,
+                      'https://alertadecheias.inea.rj.gov.br/alertadecheias/224103120.html',
+                      'INEA 2241031',
+                      stGlicerio && stGlicerio.nivelNum === null
+                        ? `Monitora a sub-bacia de São Pedro/Frade. Estação vizinha Glicério está sem leitura desde ${stGlicerio.leitura}.`
+                        : 'Monitora a sub-bacia rural de São Pedro e o aporte serrano norte para a parte baixa do Rio Macaé.'
+                    ),
+                    mkStationCard(
+                      'Rio Bonito (Piller)',
+                      'Nova Friburgo — INEA BE707404',
+                      '⛰️',
+                      stPiller,
+                      'https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70740420.html',
+                      'INEA BE707404',
+                      'Cabeceira em Nova Friburgo com resposta rápida a chuvas orográficas intensas na Serra do Mar.'
+                    ),
+                    {
+                      nome: 'Canal das Ostras',
+                      subtipo: 'Ligação Lagos-Mar · Sem régua fluvial própria',
+                      icon: '🌐',
+                      cotaDisplay: tideNow ? `${tideNow.currentHeightM.toFixed(2)} m` : '--',
+                      cotaUnitNote: tideNow
+                        ? `Maré astronômica est. (${tideNow.phase})`
+                        : 'Tábua de Marés CHM Imbetiba',
+                      statusLabel: tideNow ? 'MARÉ CHM' : 'COSTEIRO',
+                      tone: getCotaToneClasses('VIGILÂNCIA', Boolean(tideNow)),
+                      pctCalha: tideNow ? Math.min(100, Math.max(0, Math.round((tideNow.currentHeightM / 1.5) * 100))) : null,
+                      thresholdsLine: tideNow
+                        ? `Próxima ${tideNow.nextEvent.tipo === 'PREAMAR' ? 'preia-mar' : 'baixa-mar'}: ${tideNow.nextEvent.altura.toFixed(2)} m às ${tideNow.nextEvent.hora}`
+                        : 'Canal controlado pelo regime de marés oceânicas',
+                      leituraLine: stImboassica
+                        ? `Referência lagunar vizinha (Imboassica): ${stImboassica.cotaTxt}`
+                        : 'Estação sem régua fluviométrica telemétrica no Canal',
+                      descricao:
+                        'Sem estação fluviométrica dedicada no Canal das Ostras; o nível costeiro acompanha a maré astronômica (CHM/Marinha) e a Lagoa de Imboassica.',
+                      footerLabel: 'CHM Imbetiba · Costeiro',
+                      url: 'https://www.marinha.mil.br/chm/tabuas-de-mare',
+                    },
+                    {
+                      nome: 'Rio Macabu',
+                      subtipo: 'Bacia RH-VIII Norte · Carapebus / Conceição',
+                      icon: '🏞️',
+                      cotaDisplay: 'Sem API',
+                      cotaUnitNote: 'ANA 58870000 (token restrito)',
+                      statusLabel: 'EXTERNA ANA',
+                      tone: getCotaToneClasses('OFFLINE', false),
+                      pctCalha: null,
+                      thresholdsLine: 'INEA RH-VIII online não inclui régua no Rio Macabu',
+                      leituraLine: 'Consulta manual disponível no portal HidroWeb / SNIRH',
+                      descricao:
+                        'Afluente norte na região de Carapebus e Conceição de Macabu. O endpoint público aberto da ANA retorna 0 registros para a estação 58870000.',
+                      footerLabel: 'ANA 58870000 · HidroWeb',
+                      url: 'https://www.snirh.gov.br/hidroweb/mapa',
+                    },
+                    {
+                      nome: 'Sala de Situação INEA RH-VIII',
+                      subtipo: 'Painel Integrado da Bacia',
+                      icon: '🏢',
+                      cotaDisplay: `${activeBasin.length}/${basinStations.length || 10}`,
+                      cotaUnitNote: 'estações telemétricas ativas',
+                      statusLabel: sortedByPct[0]?.status || 'MONITORADO',
+                      tone: getCotaToneClasses(sortedByPct[0]?.status || 'VIGILÂNCIA', activeBasin.length > 0),
+                      pctCalha: sortedByPct[0]?.pctCalha ?? null,
+                      thresholdsLine: sortedByPct[0]
+                        ? `Maior ocupação: ${sortedByPct[0].nome} (${sortedByPct[0].cotaTxt} · ${sortedByPct[0].pctCalha ?? '--'}%)`
+                        : 'Consolidando rede INEA',
+                      leituraLine: `Atualização INEA RH-VIII: ${latestBasinRead}`,
+                      descricao:
+                        'Monitoramento contínuo da rede Alerta de Cheias INEA em Macaé, Rio das Ostras e Nova Friburgo.',
+                      footerLabel: 'sala.situacao@inea.rj.gov.br',
+                      url: 'https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php',
+                      miniGauges: sortedByPct.slice(0, 3).map((s) => ({
+                        label: s.nome.replace(/^Lagoa de /i, '').replace(/^Ponte do /i, ''),
+                        cota: s.cotaTxt,
+                      })),
+                    },
+                  ];
+
+                  return (
+                    <div className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 space-y-5">
+                      <div className="pb-4 border-b border-[#E5E5E5] dark:border-[#233354] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div>
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/60">
+                            Bacia Hidrográfica RH-VIII · INEA · ANA · CHM
+                          </div>
+                          <h2 className="font-display text-xl font-semibold text-[#14213D] dark:text-white mt-1">
+                            Rios de Macaé e Região — Cotas e Níveis em Tempo Real
+                          </h2>
+                          <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-1">
+                            Cotas fluviométricas oficiais em metros (m), ocupação da calha até o transbordo e tendência nas estações da bacia RH-VIII
+                          </p>
+                        </div>
+                        <div className="shrink-0 px-3 py-2 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-right">
+                          <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/60">
+                            Rede INEA RH-VIII
+                          </div>
+                          <div className="text-xs font-mono font-semibold text-[#14213D] dark:text-white">
+                            {activeBasin.length}/{basinStations.length || 10} ativas · {latestBasinRead}
                           </div>
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-[#E5E5E5]/80 leading-relaxed">{rio.descricao}</p>
-                        <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#E5E5E5] dark:border-[#233354]">
-                          <span className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/60 truncate">{rio.estacao}</span>
-                          {rio.url && (
-                            <a
-                              href={rio.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded-lg border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-[#14213D] dark:text-[#E5E5E5] transition-colors"
-                            >
-                              Ver <ExternalLink className="w-3 h-3 text-[#FF8244]" />
-                            </a>
-                          )}
-                        </div>
                       </div>
-                    ))}
-                  </div>
 
-                  {/* Links rápidos */}
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {[
-                      { label: 'Telemetria INEA RJ', url: 'https://telemetriainea.rj.gov.br/' },
-                      { label: 'HidroWeb ANA', url: 'https://www.snirh.gov.br/hidroweb/mapa' },
-                      { label: 'INEA Alertas Cheias', url: 'https://www.inea.rj.gov.br/recursos-hidricos/alertas-de-cheias/' },
-                      { label: 'Boletim RH-VIII', url: 'https://www.inea.rj.gov.br/recursos-hidricos/boletins-hidrologicos/' },
-                    ].map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-[#14213D] dark:text-[#E5E5E5] transition-colors bg-white dark:bg-[#14213D]"
-                      >
-                        {link.label} <ExternalLink className="w-3 h-3 text-[#FF8244]" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
+                      {/* Grade 3x3 com cota principal destacada em cada card */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {riverCards.map((rio) => (
+                          <div
+                            key={rio.nome}
+                            className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-3"
+                          >
+                            <div className="space-y-3">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-base shrink-0">{rio.icon}</span>
+                                    <span className="font-semibold text-sm text-[#14213D] dark:text-white">
+                                      {rio.nome}
+                                    </span>
+                                  </div>
+                                  <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/65 font-mono mt-0.5">
+                                    {rio.subtipo}
+                                  </div>
+                                </div>
+                                <span
+                                  className={`shrink-0 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase border ${rio.tone.badgeCls}`}
+                                >
+                                  {rio.statusLabel}
+                                </span>
+                              </div>
+
+                              {/* Bloco focal de Cota (m) */}
+                              <div className="p-3 rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] space-y-2">
+                                <div className="flex items-baseline justify-between gap-2">
+                                  <span
+                                    className={`font-display text-2xl font-bold tabular-nums tracking-tight whitespace-nowrap shrink-0 ${rio.tone.valueCls}`}
+                                  >
+                                    {rio.cotaDisplay}
+                                  </span>
+                                  <span className="text-[10.5px] leading-tight font-mono text-slate-600 dark:text-[#E5E5E5]/80 text-right">
+                                    {rio.cotaUnitNote}
+                                  </span>
+                                </div>
+                                {rio.pctCalha !== null && (
+                                  <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-[#0B1324] overflow-hidden">
+                                    <div
+                                      className={`h-full rounded-full transition-all duration-300 ${rio.tone.barCls}`}
+                                      style={{ width: `${Math.min(100, Math.max(4, rio.pctCalha))}%` }}
+                                    />
+                                  </div>
+                                )}
+                                <div className="text-[10px] font-mono text-slate-600 dark:text-[#E5E5E5]/75 leading-snug">
+                                  {rio.thresholdsLine}
+                                </div>
+                                <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/60">
+                                  {rio.leituraLine}
+                                </div>
+                              </div>
+
+                              {rio.miniGauges && rio.miniGauges.length > 0 && (
+                                <div className="grid grid-cols-3 gap-1.5">
+                                  {rio.miniGauges.map((mg) => (
+                                    <div
+                                      key={mg.label}
+                                      className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]"
+                                    >
+                                      <div className="text-[9px] font-mono text-slate-500 dark:text-[#E5E5E5]/60 truncate">
+                                        {mg.label}
+                                      </div>
+                                      <div className="text-xs font-mono font-bold text-[#14213D] dark:text-white tabular-nums mt-0.5">
+                                        {mg.cota}
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+
+                              <p className="text-xs text-slate-600 dark:text-[#E5E5E5]/80 leading-relaxed">
+                                {rio.descricao}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5E5E5] dark:border-[#233354]">
+                              <span className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
+                                {rio.footerLabel}
+                              </span>
+                              <a
+                                href={rio.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded-lg border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-[#14213D] dark:text-[#E5E5E5] transition-colors bg-white dark:bg-[#14213D]"
+                              >
+                                Ver <ExternalLink className="w-3 h-3 text-[#FF8244]" />
+                              </a>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Tabela completa de todas as estações da Bacia RH-VIII INEA */}
+                      {basinStations.length > 0 && (
+                        <div className="pt-4 border-t border-[#E5E5E5] dark:border-[#233354] space-y-3">
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div>
+                              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/60">
+                                Detalhamento Completo · {basinStations.length} Réguas INEA RH-VIII
+                              </div>
+                              <h3 className="font-display text-base font-semibold text-[#14213D] dark:text-white">
+                                Cotas de Todas as Estações Monitoradas na Bacia
+                              </h3>
+                            </div>
+                            <span className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/60">
+                              Ordenado por % de ocupação da calha
+                            </span>
+                          </div>
+
+                          <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] dark:border-[#233354]">
+                            <table className="w-full text-left border-collapse text-xs">
+                              <thead className="bg-[#F7F8FA] dark:bg-[#0B1324] text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/65 border-b border-[#E5E5E5] dark:border-[#233354]">
+                                <tr>
+                                  <th className="py-2.5 px-3">Estação / Município</th>
+                                  <th className="py-2.5 px-3">Curso d’Água</th>
+                                  <th className="py-2.5 px-3 text-right">Cota Atual</th>
+                                  <th className="py-2.5 px-3 text-right">Calha / Transbordo</th>
+                                  <th className="py-2.5 px-3 text-right">Atenção / Alerta</th>
+                                  <th className="py-2.5 px-3 text-right">Chuva 24h</th>
+                                  <th className="py-2.5 px-3">Status &amp; Leitura</th>
+                                  <th className="py-2.5 px-3 text-right">Fonte</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-[#E5E5E5] dark:divide-[#233354] bg-white dark:bg-[#14213D]">
+                                {basinStations.map((st) => {
+                                  const stTone = getCotaToneClasses(st.status, st.nivelNum !== null);
+                                  return (
+                                    <tr
+                                      key={st.key}
+                                      className="hover:bg-[#F7F8FA] dark:hover:bg-[#0B1324]/60 transition-colors"
+                                    >
+                                      <td className="py-2.5 px-3 whitespace-nowrap">
+                                        <div className="font-semibold text-[#14213D] dark:text-white">
+                                          {st.nome}
+                                        </div>
+                                        <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/60">
+                                          {st.municipio}{st.codigo ? ` · ${st.codigo}` : ''}
+                                        </div>
+                                      </td>
+                                      <td className="py-2.5 px-3 text-slate-700 dark:text-[#E5E5E5]/85 whitespace-nowrap">
+                                        {st.curso}
+                                      </td>
+                                      <td className={`py-2.5 px-3 text-right font-mono font-bold text-sm tabular-nums whitespace-nowrap ${stTone.valueCls}`}>
+                                        {st.cotaTxt}
+                                      </td>
+                                      <td className="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap text-slate-600 dark:text-[#E5E5E5]/80">
+                                        {st.pctCalha !== null ? `${st.pctCalha}%` : '--'} / {st.transbordoTxt}
+                                      </td>
+                                      <td className="py-2.5 px-3 text-right font-mono text-[11px] tabular-nums whitespace-nowrap text-slate-500 dark:text-[#E5E5E5]/70">
+                                        {st.atencaoTxt} / {st.alertaTxt}
+                                      </td>
+                                      <td className="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap text-slate-600 dark:text-[#E5E5E5]/80">
+                                        {st.chuva24h !== null ? `${st.chuva24h.toFixed(1)} mm` : '--'}
+                                      </td>
+                                      <td className="py-2.5 px-3 whitespace-nowrap">
+                                        <div className="flex items-center gap-1.5">
+                                          <span
+                                            className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase border ${stTone.badgeCls}`}
+                                          >
+                                            {stTone.label}
+                                          </span>
+                                          <span className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/60">
+                                            {st.tendencia}
+                                          </span>
+                                        </div>
+                                        <div className="text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/60 mt-0.5">
+                                          {st.leitura}
+                                        </div>
+                                      </td>
+                                      <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                                        <a
+                                          href={st.link}
+                                          target="_blank"
+                                          rel="noreferrer"
+                                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#3A73BA] dark:text-sky-400 hover:underline"
+                                        >
+                                          INEA <ExternalLink className="w-3 h-3" />
+                                        </a>
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Links rápidos */}
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {[
+                          { label: 'Painel INEA RH-VIII', url: 'https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php' },
+                          { label: 'Telemetria INEA RJ', url: 'https://telemetriainea.rj.gov.br/' },
+                          { label: 'HidroWeb ANA', url: 'https://www.snirh.gov.br/hidroweb/mapa' },
+                          { label: 'INEA Alertas Cheias', url: 'https://www.inea.rj.gov.br/recursos-hidricos/alertas-de-cheias/' },
+                          { label: 'Boletim RH-VIII', url: 'https://www.inea.rj.gov.br/recursos-hidricos/boletins-hidrologicos/' },
+                        ].map((link) => (
+                          <a
+                            key={link.label}
+                            href={link.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-[#14213D] dark:text-[#E5E5E5] transition-colors bg-[#F7F8FA] dark:bg-[#0B1324]"
+                          >
+                            {link.label} <ExternalLink className="w-3 h-3 text-[#FF8244]" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 space-y-4">

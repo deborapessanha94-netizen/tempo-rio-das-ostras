@@ -126,6 +126,75 @@ export interface UvTempoReal {
   hora_leitura: string;
 }
 
+export interface IneaCheiasStation {
+  municipio: string;
+  curso_dagua: string;
+  nome_estacao: string;
+  codigo?: string;
+  ultima_leitura: string;
+  status: string;
+  tendencia?: string;
+  chuva_1h?: string;
+  chuva_4h?: string;
+  chuva_6h?: string;
+  chuva_12h?: string;
+  chuva_24h?: string;
+  chuva_36h?: string;
+  chuva_48h?: string;
+  chuva_96h?: string;
+  chuva_30d?: string;
+  nivel_rio: string;
+  nivel_15min?: string;
+  cota_atencao?: string;
+  cota_alerta?: string;
+  cota_transborda?: string;
+  porcentagem_calha?: number | null;
+  link?: string;
+  eh_rio_das_ostras?: boolean;
+}
+
+export interface IneaMacaeOstrasStationRow {
+  municipio: string;
+  curso_agua: string;
+  estacao: string;
+  codigo?: string;
+  tendencia?: string;
+  leitura: string;
+  status_bruto?: string;
+  status: string;
+  cor_badge?: string;
+  fora_limite_seguranca?: boolean;
+  nivel_atual_m: string;
+  nivel_15min_m?: string;
+  cota_atencao?: string;
+  cota_alerta?: string;
+  cota_transborda?: string;
+  porcentagem_calha?: number | null;
+  chuva_24h_mm?: string;
+  chuva_96h_mm?: string;
+  link?: string;
+}
+
+export interface IneaMacaeOstrasDataset {
+  fonte?: string;
+  url_oficial?: string;
+  atualizacao?: string;
+  bacia?: string;
+  alerta_macae?: {
+    tem_elevacao_fora_limite?: boolean;
+    maior_nivel?: string;
+    qtd_estacoes_elevadas?: number;
+    estacoes_afetadas?: IneaMacaeOstrasStationRow[];
+    resumo_texto?: string;
+  };
+  alerta_friburgo_cabeceiras?: {
+    tem_elevacao?: boolean;
+    estacoes_afetadas?: IneaMacaeOstrasStationRow[];
+  };
+  estacoes_rio_das_ostras?: IneaMacaeOstrasStationRow[];
+  todas_estacoes?: IneaMacaeOstrasStationRow[];
+}
+
 export interface AcumuladosDataset {
   atualizacao: string;
   total_estacoes?: number;
@@ -655,23 +724,45 @@ export async function fetchInmetAvisosLive(): Promise<InmetAviso[] | null> {
   return rawRes || localRes;
 }
 
+function parseBrOrIsoMs(val?: string | null): number {
+  if (!val) return 0;
+  const s = String(val).trim();
+  const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
+  if (m) return Date.parse(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}:00-03:00`) || 0;
+  const mIso = s.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2})$/);
+  if (mIso) return Date.parse(`${mIso[1]}T${mIso[2]}-03:00`) || 0;
+  return parseIsoMs(s);
+}
+
 export async function fetchBoletimMetaLive(): Promise<BoletimMetadata | null> {
   return fetchLatestRepoJson<BoletimMetadata>('data/boletim_metadata.json', (item) =>
     Number(item.generation_epoch_ms || parseIsoMs(item.emissao_iso) || 0)
   );
 }
 
+export async function fetchBasinRiversLive(): Promise<{
+  ineaCheias: IneaCheiasStation[] | null;
+  ineaMacaeOstras: IneaMacaeOstrasDataset | null;
+}> {
+  const getCheiasFreshnessMs = (arr: IneaCheiasStation[]) => {
+    if (!Array.isArray(arr) || arr.length === 0) return 0;
+    const latest = Math.max(...arr.map((s) => parseBrOrIsoMs(s.ultima_leitura)));
+    return arr.length > 1 ? latest + 6 * 3600 * 1000 : latest;
+  };
+  const [ineaCheias, ineaMacaeOstras] = await Promise.all([
+    fetchLatestRepoJson<IneaCheiasStation[]>('data/inea_cheias.json', getCheiasFreshnessMs),
+    fetchLatestRepoJson<IneaMacaeOstrasDataset>('data/inea_macae_ostras.json', (item) =>
+      Math.max(
+        parseBrOrIsoMs(item.atualizacao),
+        ...((item.todas_estacoes || []).map((s) => parseBrOrIsoMs(s.leitura)))
+      )
+    ),
+  ]);
+  return { ineaCheias, ineaMacaeOstras };
+}
+
 export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean } = {}) {
   const ts = Date.now();
-  const parseBrOrIsoMs = (val?: string | null): number => {
-    if (!val) return 0;
-    const s = String(val).trim();
-    const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
-    if (m) return Date.parse(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}:00-03:00`) || 0;
-    const mIso = s.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2})$/);
-    if (mIso) return Date.parse(`${mIso[1]}T${mIso[2]}-03:00`) || 0;
-    return parseIsoMs(s);
-  };
   const getAccFreshnessMs = (item: AcumuladosDataset) =>
     Math.max(
       parseIsoMs(item.atualizacao),
@@ -712,6 +803,7 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
   const [
     acumulados,
     metaOficial,
+    basinRivers,
     inmetAvisosFile,
     marinhaAvisos,
     orla,
@@ -729,6 +821,7 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
   ] = await Promise.all([
     acumuladosLivePromise,
     metaAndOficialPromise,
+    fetchBasinRiversLive(),
     fetchJsonSafe<InmetAviso[]>(`${RAW_REPO_DATA_BASE}/data/inmet_avisos.json?t=${ts}`).then(
       (raw) => raw || fetchJsonSafe<InmetAviso[]>(`${SITE_BASE}/data/inmet_avisos.json?t=${ts}`)
     ),
@@ -789,6 +882,8 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
     boletimOficial: reconciled.boletimOficial,
     boletimMeta: reconciled.boletimMeta,
     inmetAvisos: reconciled.inmetAvisos,
+    ineaCheias: basinRivers.ineaCheias,
+    ineaMacaeOstras: basinRivers.ineaMacaeOstras,
     marinhaAvisos,
     orla,
     balneabilidade,

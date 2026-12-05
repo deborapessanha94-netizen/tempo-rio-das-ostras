@@ -17,19 +17,137 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 os.makedirs(DATA_DIR, exist_ok=True)
 
-# Cotas de Referência Oficiais (metros) extraídas dos hidrogramas e cotagramas do INEA
+# Cotas de Referência Oficiais (metros) verificadas diretamente nos cotagramas do INEA (alertadecheias/*.html)
 COTAS_REFERENCIA = {
     'Jundiá': {'atencao': 1.99, 'alerta': 2.27, 'transborda': 2.84},
     'São Pedro': {'atencao': 1.69, 'alerta': 1.93, 'transborda': 2.41},
-    'Glicério': {'atencao': 3.86, 'alerta': 4.42, 'transborda': 5.52},
-    'Macaé de Cima': {'atencao': 3.43, 'alerta': 3.92, 'transborda': 4.90},
-    'Lagoa de Imboassica': {'atencao': 2.03, 'alerta': 2.32, 'transborda': 2.90},
+    'Glicério': {'atencao': 3.43, 'alerta': 3.92, 'transborda': 4.90},
+    'Macaé de Cima': {'atencao': 3.86, 'alerta': 4.42, 'transborda': 5.52},
+    'Lagoa de Imboassica': {'atencao': 1.12, 'alerta': 1.28, 'transborda': 1.60},
     'Barra do Sana': {'atencao': 2.62, 'alerta': 2.99, 'transborda': 3.74},
     'São Romão': {'atencao': 2.04, 'alerta': 2.34, 'transborda': 2.92},
     'Galdinópolis': {'atencao': 1.90, 'alerta': 2.18, 'transborda': 2.72},
-    'Piller': {'atencao': 3.10, 'alerta': 3.54, 'transborda': 4.42},
-    'Ponte do Baião': {'atencao': 1.12, 'alerta': 1.28, 'transborda': 1.60}
+    'Piller': {'atencao': 2.03, 'alerta': 2.32, 'transborda': 2.90},
+    'Ponte do Baião': {'atencao': 3.09, 'alerta': 3.54, 'transborda': 4.42},
 }
+
+INEA_TREND_MAP = {
+    'subindo': 'Subindo',
+    'descendo': 'Descendo',
+    'estavel': 'Estável',
+}
+
+
+def resolve_inea_cotas_ref(estacao: str, curso: str = ''):
+    est_l = (estacao or '').lower()
+    cur_l = (curso or '').lower()
+    for k, v in COTAS_REFERENCIA.items():
+        if k.lower() in est_l:
+            return v
+    for k, v in COTAS_REFERENCIA.items():
+        if k.lower() in cur_l:
+            return v
+    return None
+
+
+def normalize_inea_station_link(
+    href: str,
+    fallback_url: str = "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
+):
+    h = (href or '').strip()
+    if not h:
+        return fallback_url, ''
+    if '../alertadecheias/' in h:
+        tail = h.split('../alertadecheias/', 1)[1]
+        url = f"https://alertadecheias.inea.rj.gov.br/alertadecheias/{tail}"
+    elif h.startswith('http'):
+        url = h
+    else:
+        url = f"https://alertadecheias.inea.rj.gov.br/dados/{h.lstrip('/')}"
+    m_code = re.search(r'/([A-Za-z0-9]+)20\.html', url)
+    return url, (m_code.group(1) if m_code else '')
+
+
+def build_inea_macae_ostras_payload(stations: list) -> dict:
+    from datetime import datetime, timezone, timedelta
+
+    def _status_norm(st_raw: str) -> tuple[str, str]:
+        up = (st_raw or '').upper()
+        if 'ALERTA M' in up or 'TRANSBORD' in up:
+            return 'ALERTA MÁXIMO', 'danger-extreme'
+        if 'ALERTA' in up:
+            return 'ALERTA', 'danger'
+        if 'ATEN' in up:
+            return 'ATENÇÃO', 'warning'
+        return 'VIGILÂNCIA', 'success'
+
+    all_estacoes = []
+    for st in stations:
+        status_norm, cor_badge = _status_norm(st.get('status', ''))
+        is_vig = status_norm == 'VIGILÂNCIA'
+        nivel_str = str(st.get('nivel_rio', '-')).replace(',', '.').replace(' m', '').strip()
+        nivel_15 = str(st.get('nivel_15min', nivel_str)).replace(',', '.').replace(' m', '').strip()
+        all_estacoes.append({
+            'municipio': st.get('municipio', ''),
+            'curso_agua': st.get('curso_dagua', ''),
+            'estacao': st.get('nome_estacao', ''),
+            'codigo': st.get('codigo', ''),
+            'tendencia': st.get('tendencia', 'Estável'),
+            'leitura': st.get('ultima_leitura', ''),
+            'status_bruto': str(st.get('status', '')).upper() or status_norm,
+            'status': status_norm,
+            'cor_badge': cor_badge,
+            'fora_limite_seguranca': not is_vig,
+            'nivel_atual_m': nivel_str,
+            'nivel_15min_m': nivel_15,
+            'cota_atencao': st.get('cota_atencao', ''),
+            'cota_alerta': st.get('cota_alerta', ''),
+            'cota_transborda': st.get('cota_transborda', ''),
+            'porcentagem_calha': st.get('porcentagem_calha'),
+            'chuva_24h_mm': str(st.get('chuva_24h', '0')),
+            'chuva_96h_mm': str(st.get('chuva_96h', '0')),
+            'link': st.get('link') or "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
+        })
+
+    macae_fora = [e for e in all_estacoes if e['municipio'].lower() == 'macaé' and e['fora_limite_seguranca']]
+    friburgo_fora = [e for e in all_estacoes if 'friburgo' in e['municipio'].lower() and e['fora_limite_seguranca']]
+    ostras_est = [e for e in all_estacoes if 'ostras' in e['municipio'].lower()]
+
+    maior_macae = 'NORMAL'
+    if any(e['status'] == 'ALERTA MÁXIMO' for e in macae_fora):
+        maior_macae = 'ALERTA MÁXIMO'
+    elif any(e['status'] == 'ALERTA' for e in macae_fora):
+        maior_macae = 'ALERTA'
+    elif any(e['status'] == 'ATENÇÃO' for e in macae_fora):
+        maior_macae = 'ATENÇÃO'
+
+    now_dt = datetime.now(timezone(timedelta(hours=-3)))
+    tem_elevacao = len(macae_fora) > 0
+    return {
+        'fonte': 'INEA - Sistema de Alerta de Cheias',
+        'url_oficial': 'https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php',
+        'atualizacao': now_dt.strftime('%d/%m/%Y %H:%M'),
+        'bacia': 'Rios Macaé e das Ostras',
+        'alerta_macae': {
+            'tem_elevacao_fora_limite': tem_elevacao,
+            'maior_nivel': maior_macae,
+            'qtd_estacoes_elevadas': len(macae_fora),
+            'estacoes_afetadas': macae_fora,
+            'resumo_texto': (
+                f"{len(macae_fora)} estação(ões) em Macaé fora da cota de segurança ({maior_macae}): "
+                + ", ".join([
+                    f"{e['estacao']} ({e['status']}: {e['nivel_atual_m']} m)" if e['nivel_atual_m'] != '-' else f"{e['estacao']} ({e['status']})"
+                    for e in macae_fora
+                ])
+            ) if tem_elevacao else 'Todas as estações de rios em Macaé operam dentro dos limites normais de segurança (Vigilância).',
+        },
+        'alerta_friburgo_cabeceiras': {
+            'tem_elevacao': len(friburgo_fora) > 0,
+            'estacoes_afetadas': friburgo_fora,
+        },
+        'estacoes_rio_das_ostras': ostras_est,
+        'todas_estacoes': all_estacoes,
+    }
 
 def format_date_br(d_str, h_str=None):
     if not d_str: return ''
@@ -247,16 +365,18 @@ def sync_inea_cheias():
             'chuva_96h': f"{c96:.1f}",
             'chuva_30d': f"{j_live.get('chuva_30d', 0.0):.1f}",
             'nivel_rio': j_live['nivel_dot'],
+            'nivel_15min': j_live['nivel_dot'],
             'cota_atencao': '1.99 m',
             'cota_alerta': '2.27 m',
             'cota_transborda': '2.84 m',
             'porcentagem_calha': j_live['pct_calha'],
+            'link': 'https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html',
             'eh_rio_das_ostras': True
         })
 
     url = "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php"
+    regional_ok = False
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
         with _open_url_resilient(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=14) as res:
             raw_bytes = res.read()
             try:
@@ -264,17 +384,22 @@ def sync_inea_cheias():
             except Exception:
                 html_doc = raw_bytes.decode('latin1', errors='replace')
 
-        rows = re.findall(r'<tr[^>]*>.*?</tr>', html_doc, re.DOTALL)
+        rows = re.findall(r'<tr[^>]*>.*?</tr>', html_doc, re.DOTALL | re.IGNORECASE)
         for r in rows:
-            cells = [html_lib.unescape(re.sub(r'<[^>]+>', '', c).strip()) for c in re.findall(r'<t[dh][^>]*>.*?</t[dh]>', r, re.DOTALL)]
+            raw_cells = re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>', r, re.DOTALL | re.IGNORECASE)
+            cells = [html_lib.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', c)).strip()) for c in raw_cells]
             if len(cells) >= 14:
                 muni = cells[0].strip()
+                if any(h in muni for h in ('Município', 'Municipio', 'Último', 'Ultimo')):
+                    continue
                 curso = cells[1].strip()
                 estacao = cells[2].strip()
                 eh_ostras = 'Ostras' in muni or 'Jundi' in curso or 'Jundi' in estacao
                 if eh_ostras and j_live:
                     continue
 
+                img_trend = re.findall(r'imagens/(subindo|descendo|estavel)\.png', raw_cells[3], re.IGNORECASE)
+                tendencia = INEA_TREND_MAP.get(img_trend[0].lower(), 'Estável') if img_trend else 'Estável'
                 leitura = cells[4].strip()
                 status = cells[5].strip()
                 chuva_1h = cells[7].strip()
@@ -283,6 +408,9 @@ def sync_inea_cheias():
                 chuva_96h = cells[10].strip()
                 chuva_30d = cells[11].strip()
                 nivel_rio = cells[12].strip()
+                nivel_15min = cells[13].strip()
+                hrefs = re.findall(r'href=["\']([^"\']+\.html)["\']', r, re.IGNORECASE)
+                link_estacao, codigo_est = normalize_inea_station_link(hrefs[-1] if hrefs else '', url)
 
                 try: c1 = float(chuva_1h.replace(',', '.'))
                 except: c1 = 0.0
@@ -306,35 +434,27 @@ def sync_inea_cheias():
                 cota_atencao = '1.99 m'
                 cota_alerta = '2.27 m'
                 cota_transborda = '2.84 m'
-                porcentagem_calha = 45
+                porcentagem_calha = None
 
-                ref = None
-                for k, v in COTAS_REFERENCIA.items():
-                    if k.lower() in estacao.lower():
-                        ref = v
-                        break
-                if not ref:
-                    for k, v in COTAS_REFERENCIA.items():
-                        if k.lower() in curso.lower():
-                            ref = v
-                            break
-
+                ref = resolve_inea_cotas_ref(estacao, curso)
                 if ref:
                     cota_atencao = f"{ref['atencao']:.2f} m"
                     cota_alerta = f"{ref['alerta']:.2f} m"
                     cota_transborda = f"{ref['transborda']:.2f} m"
                     try:
                         val_float = float(nivel_rio.replace(',', '.'))
-                        porcentagem_calha = min(100, max(5, int((val_float / ref['transborda']) * 100)))
-                    except:
-                        pass
+                        porcentagem_calha = max(0, round((val_float / ref['transborda']) * 100))
+                    except Exception:
+                        porcentagem_calha = None
 
                 stations.append({
                     'municipio': muni,
                     'curso_dagua': curso,
                     'nome_estacao': estacao,
+                    'codigo': codigo_est,
                     'ultima_leitura': leitura,
                     'status': status,
+                    'tendencia': tendencia,
                     'chuva_1h': chuva_1h,
                     'chuva_4h': chuva_4h,
                     'chuva_6h': chuva_6h,
@@ -345,18 +465,21 @@ def sync_inea_cheias():
                     'chuva_96h': chuva_96h,
                     'chuva_30d': chuva_30d,
                     'nivel_rio': nivel_rio,
+                    'nivel_15min': nivel_15min,
                     'cota_atencao': cota_atencao,
                     'cota_alerta': cota_alerta,
                     'cota_transborda': cota_transborda,
                     'porcentagem_calha': porcentagem_calha,
+                    'link': link_estacao,
                     'eh_rio_das_ostras': eh_ostras
                 })
+        regional_ok = len(stations) > 1
     except Exception as e:
         print(f"Aviso ao sincronizar tabela regional INEA cheias: {e}")
 
     if stations:
         cheias_out = os.path.join(DATA_DIR, 'inea_cheias.json')
-        if len(stations) <= 1 and os.path.exists(cheias_out):
+        if not regional_ok and len(stations) <= 1 and os.path.exists(cheias_out):
             try:
                 with open(cheias_out, 'r', encoding='utf-8') as f_old:
                     old_sts = json.load(f_old)
@@ -366,7 +489,12 @@ def sync_inea_cheias():
                 pass
         with open(cheias_out, 'w', encoding='utf-8') as f:
             json.dump(stations, f, ensure_ascii=False, indent=2)
-        print("OK: inea_cheias.json atualizado com telemetria real do Rio Jundiá")
+        if regional_ok:
+            mo_out = os.path.join(DATA_DIR, 'inea_macae_ostras.json')
+            mo_payload = build_inea_macae_ostras_payload(stations)
+            with open(mo_out, 'w', encoding='utf-8') as f_mo:
+                json.dump(mo_payload, f_mo, ensure_ascii=False, indent=2)
+        print(f"OK: inea_cheias.json atualizado ({len(stations)} estações da bacia RH-VIII)")
 
 def update_live_jundia_kpi(stations):
     """
