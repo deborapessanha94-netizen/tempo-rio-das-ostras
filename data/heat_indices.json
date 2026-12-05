@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "04/12/2026 22:19",
-  "atualizacao_iso": "2026-12-04T22:19:08.347202-03:00",
+  "atualizacao_brt": "04/12/2026 23:36",
+  "atualizacao_iso": "2026-12-04T23:36:21.619238-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-04&modo=ehf",
@@ -8,10 +8,10 @@
     "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
   },
   "agora": {
-    "ic_rede_c": 21.2,
-    "temp_rede_c": 20.8,
-    "ur_rede_pct": 91,
-    "sensacao_rede_c": 24.1,
+    "ic_rede_c": 20.8,
+    "temp_rede_c": 20.6,
+    "ur_rede_pct": 92,
+    "sensacao_rede_c": 23.8,
     "faixa_instantanea": {
       "faixa": "Conforto Térmico (< 27°C)",
       "cor": "#10B981"
@@ -41,10 +41,10 @@
       {
         "codigo": "IRIODA15",
         "nome": "Rocha Leão / REBIO União",
-        "temp_c": 19.8,
-        "ur_pct": 94,
-        "sensacao_c": 22.9,
-        "ic_c": 19.8,
+        "temp_c": 19.5,
+        "ur_pct": 95,
+        "sensacao_c": 22.6,
+        "ic_c": 19.5,
         "ic_max_hoje": 24.8,
         "hora_ic_max_hoje": "14:44",
         "temp_max_hoje": 24.4,
@@ -55,38 +55,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-04 22:10:40",
+        "ultima_leitura": "2026-12-04 23:28:32",
         "lat": -22.426845,
         "lon": -42.020862
       },
       {
-        "codigo": "IRIODA16",
-        "nome": "Cantagalo / Extensão do Bosque",
-        "temp_c": 20.0,
-        "ur_pct": 94,
-        "sensacao_c": 23.2,
-        "ic_c": 20.5,
-        "ic_max_hoje": 24.8,
-        "hora_ic_max_hoje": "09:34",
-        "temp_max_hoje": 24.3,
-        "hora_temp_max_hoje": "09:49",
-        "temp_pico_ic_hoje": 24.2,
-        "ur_pico_ic_hoje": 80,
-        "faixa_pico_hoje": "Conforto Térmico (< 27°C)",
-        "cor_pico_hoje": "#10B981",
-        "faixa": "Conforto Térmico (< 27°C)",
-        "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-04 22:10:23",
-        "lat": -22.440357,
-        "lon": -41.953913
-      },
-      {
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
-        "temp_c": 22.0,
-        "ur_pct": 84,
-        "sensacao_c": 25.2,
-        "ic_c": 22.4,
+        "temp_c": 21.7,
+        "ur_pct": 86,
+        "sensacao_c": 24.5,
+        "ic_c": 22.2,
         "ic_max_hoje": 24.3,
         "hora_ic_max_hoje": "09:14",
         "temp_max_hoje": 24.0,
@@ -97,17 +76,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-04 22:10:46",
+        "ultima_leitura": "2026-12-04 23:28:41",
         "lat": -22.531291,
         "lon": -41.957444
       },
       {
         "codigo": "IRIODA6",
         "nome": "Escola Jacinto (Costazul)",
-        "temp_c": 21.5,
+        "temp_c": 21.2,
         "ur_pct": 93,
-        "sensacao_c": 25.3,
-        "ic_c": 22.1,
+        "sensacao_c": 24.9,
+        "ic_c": 21.8,
         "ic_max_hoje": 25.1,
         "hora_ic_max_hoje": "09:19",
         "temp_max_hoje": 24.7,
@@ -118,9 +97,30 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-04 22:10:39",
+        "ultima_leitura": "2026-12-04 23:28:31",
         "lat": -22.527074,
         "lon": -41.957646
+      },
+      {
+        "codigo": "IRIODA16",
+        "nome": "Cantagalo / Extensão do Bosque",
+        "temp_c": 19.8,
+        "ur_pct": 96,
+        "sensacao_c": 23.1,
+        "ic_c": 19.8,
+        "ic_max_hoje": 24.8,
+        "hora_ic_max_hoje": "09:34",
+        "temp_max_hoje": 24.3,
+        "hora_temp_max_hoje": "09:49",
+        "temp_pico_ic_hoje": 24.2,
+        "ur_pico_ic_hoje": 80,
+        "faixa_pico_hoje": "Conforto Térmico (< 27°C)",
+        "cor_pico_hoje": "#10B981",
+        "faixa": "Conforto Térmico (< 27°C)",
+        "cor_hex": "#10B981",
+        "ultima_leitura": "2026-12-04 23:28:43",
+        "lat": -22.440357,
+        "lon": -41.953913
       }
     ]
   },
@@ -889,7 +889,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-04 22:19"
+    "captura_brt": "2026-12-04 23:36"
   },
   "previsao_8dias_calor": [
     {
