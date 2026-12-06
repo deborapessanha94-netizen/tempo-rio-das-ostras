@@ -1836,7 +1836,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8FA] text-[#14213D] dark:bg-[#05080F] dark:text-white transition-colors duration-200">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F7F8FA] text-[#14213D] dark:bg-[#05080F] dark:text-white transition-colors duration-200">
       {/* Top Bar: 3 zones (Logo | Live Sync Status | Actions) */}
       <header
         className="sticky top-0 z-40 bg-white/95 dark:bg-[#14213D]/95 backdrop-blur-sm border-b border-[#E5E5E5] dark:border-[#233354]"
@@ -1915,7 +1915,7 @@ export default function App() {
 
       {/* Workspace Shell: Left Vertical Tabs Rail + Main Content */}
       <div
-        className="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-8 py-4 sm:py-6 lg:py-8 flex flex-col lg:flex-row gap-5 lg:gap-8 items-start"
+        className="flex-1 max-w-[1440px] w-full min-w-0 mx-auto px-3 sm:px-8 py-4 sm:py-6 lg:py-8 flex flex-col lg:flex-row gap-5 lg:gap-8 items-start"
         style={{
           paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 2rem)',
           paddingLeft: 'max(env(safe-area-inset-left, 0px), 0.75rem)',
@@ -1984,7 +1984,7 @@ export default function App() {
         </div>
 
         {/* Mobile Horizontal Subsections Pill Bar (Navegação horizontal rápida de sub-seções) */}
-        <div className="w-full lg:hidden overflow-x-auto scrollbar-none py-1 -mt-2">
+        <div className="w-full max-w-full min-w-0 lg:hidden overflow-x-auto scrollbar-none py-1 -mt-2">
           <div className="flex items-center gap-1.5 min-w-max px-1 pr-10">
             {TAB_SUBSECTIONS[activeTab]?.map((sub) => {
               const isSubActive = subSection === sub.id;
@@ -2133,83 +2133,169 @@ export default function App() {
         {/* ================= ABA 1: PREVISÃO & TEMPO ================= */}
         {activeTab === 'previsao' && (
           <div className="space-y-8">
-            {showSub('tempo-agora') && (
-              <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                {/* Main Tempo Agora Card */}
-                <div className="lg:col-span-8 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
-                  {/* Topo do Tempo Agora */}
-                  <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-3">
-                        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#14213D] dark:text-white text-balance">
-                          Rio das Ostras, RJ — Tempo Agora
-                        </h1>
-                        {boletimMeta?.astronomia?.estacao_ano && (
-                          <span className="text-xs font-mono text-slate-500 dark:text-[#E5E5E5]/70">
-                            Estação: {boletimMeta.astronomia.estacao_ano}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-1">
-                        Região dos Lagos · Costa do Sol · Estação Telemétrica Sede
-                      </p>
-                    </div>
+            {showSub('tempo-agora') && (() => {
+              const prevHoje = (boletimMeta as any)?.analise_precipitacao_multifonte?.previsto_por_dia?.[0];
+              const probHoje = prevHoje?.probabilistico;
+              const ineaHoje = boletimMeta?.inea_boletim_hidrometeorologico?.previsao_rh8?.hoje;
+              const ineaHojeValido = Boolean(
+                ineaHoje?.extraido_pdf &&
+                  isIneaBoletimFreshForDate(boletimMeta?.inea_boletim_hidrometeorologico, prevHoje?.data_br || '') &&
+                  (!prevHoje?.data_br || ineaHoje.data === prevHoje.data_br)
+              );
+              const qtdFontes =
+                boletimMeta?.analise_precipitacao_multifonte?.fontes_ao_vivo_status?.fontes_respondedoras?.length ||
+                probHoje?.qtd_fontes_numericas ||
+                9;
 
-                    <div className="flex items-center gap-2 text-xs font-mono">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-[#14213D] dark:text-white">
+              const effGustNow =
+                currentGustVal !== undefined && currentGustVal !== null
+                  ? Math.max(currentGustVal, currentWindVal ?? 0)
+                  : currentWindVal;
+              const liveWindPlancon = classifyWindPlancon(currentWindVal, effGustNow);
+              const windClock =
+                liveWindStation?.ultima_leitura && String(liveWindStation.ultima_leitura).length >= 16
+                  ? String(liveWindStation.ultima_leitura).slice(11, 16)
+                  : null;
+              const gustPeakHoje = liveWindStation?.rajada_max_hoje ?? (windGustMaxHoje > 0 ? windGustMaxHoje : null);
+
+              const todayIso = getBrtDateTimeLocalBounds().todayDate;
+              const rjUrl =
+                liveHeat?.clima_saude_ms?.url_rj_ehf ||
+                `https://clima.saude.gov.br/rj?data=${todayIso}&modo=ehf`;
+              const ehfVal = liveHeat?.clima_saude_ms?.hoje_obs?.ehf ?? liveHeat?.clima_saude_ms?.profile?.ehf;
+              const ehfCls =
+                liveHeat?.clima_saude_ms?.hoje_obs?.classification ||
+                liveHeat?.clima_saude_ms?.profile?.classification ||
+                'Normal';
+
+              const rawSub =
+                hojeDiaResumo?.subtitulo ||
+                (openMeteo?.current
+                  ? wmoToPtBr(openMeteo.current.weather_code)
+                  : loading
+                    ? 'Carregando condição atual...'
+                    : 'Monitoramento contínuo em Rio das Ostras');
+              const matchParen = rawSub.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+              const mainCond = matchParen ? matchParen[1].trim() : rawSub;
+              const alertNote = matchParen ? matchParen[2].trim() : null;
+
+              const raiosObs = (boletimMeta as any)?.atividade_raios;
+              const raiosFresh = raiosObs?.captura_utc
+                ? Date.now() - Date.parse(raiosObs.captura_utc) <= 45 * 60_000
+                : false;
+              const liveWmoThunder = [95, 96, 99].includes(Number(openMeteo?.current?.weather_code ?? -1));
+              const temRaiosAgora = Boolean((raiosObs?.atividade_ativa && raiosFresh) || liveWmoThunder);
+              let raiosTexto = 'Trovoadas com atividade elétrica na região';
+              if (raiosObs?.atividade_ativa && raiosFresh) {
+                const cnt = Number(raiosObs.raios_25km || 0) > 0 ? Number(raiosObs.raios_25km) : Number(raiosObs.raios_50km || 0);
+                const alc = Number(raiosObs.raios_25km || 0) > 0 ? 'perto do município' : 'em raio de 50 km';
+                const distStr =
+                  raiosObs.dist_min_km !== null && raiosObs.dist_min_km !== undefined
+                    ? ` (mais próximo a ${Number(raiosObs.dist_min_km).toFixed(0)} km ${raiosObs.dir_min || ''}`.trimEnd() +
+                      (raiosObs.ultimo_raio_brt ? `, ${raiosObs.ultimo_raio_brt})` : ')')
+                    : '';
+                raiosTexto = `${cnt} descarga${cnt === 1 ? '' : 's'} ${alc}${distStr} · Satélite GOES-19`;
+              }
+
+              const todayHeroIconKind = (() => {
+                if (hojeDiaResumo) {
+                  const models = buildDailyForecastCardModels(
+                    [hojeDiaResumo],
+                    (boletimMeta as any)?.analise_precipitacao_multifonte?.previsto_por_dia?.slice(0, 1),
+                    openMeteo?.daily?.temperature_2m_min?.slice(0, 1),
+                    openMeteo?.daily?.temperature_2m_max?.slice(0, 1),
+                    formatForecastDayChipMeta,
+                    boletimOficial
+                  );
+                  if (models[0]?.iconKind) return models[0].iconKind;
+                }
+                const wmo = Number(openMeteo?.current?.weather_code ?? 3);
+                if ([95, 96, 99].includes(wmo)) return 'storm';
+                if ([61, 63, 65, 80, 81, 82].includes(wmo)) return 'rain';
+                if ([51, 53, 55].includes(wmo)) return 'drizzle';
+                if (wmo === 0 || wmo === 1) return 'clear';
+                if (wmo === 2) return 'partly-cloudy';
+                return 'cloudy';
+              })();
+
+              return (
+                <section className="space-y-4 min-w-0 w-full">
+                  {/* Linha 1: Hero Principal + Mapa Geográfico Compacto */}
+                  <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+                    {/* Hero Card */}
+                    <div className="xl:col-span-8 min-w-0 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 shadow-2xs">
+                      {/* Cabeçalho Hero */}
+                      <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[#E5E5E5] dark:border-[#233354]">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <h1 className="font-display text-xl sm:text-2xl lg:text-[26px] font-bold text-[#14213D] dark:text-white tracking-tight text-balance">
+                              Rio das Ostras, RJ — Tempo Agora
+                            </h1>
+                            {boletimMeta?.astronomia?.estacao_ano && (
+                              <span className="px-2 py-0.5 rounded-full text-[10.5px] font-mono font-medium bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/75">
+                                {boletimMeta.astronomia.estacao_ano}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70">
+                            Região dos Lagos · Costa do Sol · Estação Telemétrica Sede
+                          </p>
+                        </div>
+
                         <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            hasAlertaVigenteHoje ? 'bg-[#FF8244]' : 'bg-emerald-500'
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold border sm:whitespace-nowrap max-w-full ${
+                            hasAlertaVigenteHoje
+                              ? 'bg-[#FF8244]/10 text-[#C2410C] dark:text-[#FFAD85] border-[#FF8244]/35'
+                              : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
                           }`}
-                          aria-hidden="true"
-                        />
-                        {heroAlertStatus}
-                      </span>
-                      <span className="text-slate-400">·</span>
-                      <span className="text-slate-500 dark:text-[#E5E5E5]/70">24H</span>
-                    </div>
-                  </div>
-
-                  {/* Centro: Coluna Térmica | Coluna Condição & Destaques do Dia */}
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center py-1">
-                    {/* Coluna Esquerda: Temperatura & Sensação */}
-                    <div className="md:col-span-5 space-y-3">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="font-mono text-6xl sm:text-7xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums leading-none">
-                          {currentTempVal !== undefined && currentTempVal !== null ? Math.round(currentTempVal) : '--'}°
-                        </span>
-                        <span className="font-mono text-2xl text-[#FF8244]">C</span>
-                      </div>
-
-                      <div className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-[#E5E5E5]/85">
-                        <Flame className="w-4 h-4 text-[#FF8244] shrink-0" />
-                        <span>
-                          Sensação agora:{' '}
-                          <strong className="font-mono text-[#14213D] dark:text-white tabular-nums">
-                            {currentSensacaoVal !== undefined && currentSensacaoVal !== null
-                              ? `${Math.round(currentSensacaoVal)}°C`
-                              : '--'}
-                          </strong>
+                        >
+                          <span
+                            className={`w-2 h-2 rounded-full ${
+                              hasAlertaVigenteHoje ? 'bg-[#FF8244] animate-pulse' : 'bg-emerald-500 animate-pulse'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span>{heroAlertStatus}</span>
+                          <span className="opacity-50">·</span>
+                          <span>24H</span>
                         </span>
                       </div>
 
-                      {(() => {
-                        const todayIso = getBrtDateTimeLocalBounds().todayDate;
-                        const rjUrl =
-                          liveHeat?.clima_saude_ms?.url_rj_ehf ||
-                          `https://clima.saude.gov.br/rj?data=${todayIso}&modo=ehf`;
-                        const ehfVal = liveHeat?.clima_saude_ms?.hoje_obs?.ehf ?? liveHeat?.clima_saude_ms?.profile?.ehf;
-                        const ehfCls =
-                          liveHeat?.clima_saude_ms?.hoje_obs?.classification ||
-                          liveHeat?.clima_saude_ms?.profile?.classification ||
-                          'Normal';
-                        return (
-                          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-mono">
+                      {/* Núcleo Visual: Temperatura + Ícone | Condição + Destaques */}
+                      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center p-4 sm:p-5 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
+                        {/* Esquerda: Temperatura, Ícone e Conforto Térmico */}
+                        <div className="md:col-span-5 space-y-3">
+                          <div className="flex items-center gap-3.5">
+                            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] flex items-center justify-center shrink-0 shadow-2xs">
+                              <ForecastWeatherIcon kind={todayHeroIconKind} className="w-7 h-7 sm:w-8 sm:h-8" />
+                            </div>
+                            <div>
+                              <div className="flex items-baseline gap-1 leading-none">
+                                <span className="font-mono text-5xl sm:text-[56px] font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums">
+                                  {currentTempVal !== undefined && currentTempVal !== null ? Math.round(currentTempVal) : '--'}°
+                                </span>
+                                <span className="font-mono text-xl sm:text-2xl font-bold text-[#FF8244]">C</span>
+                              </div>
+                              <div className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-[#E5E5E5]/85 mt-1 whitespace-nowrap">
+                                <Flame className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                                <span>
+                                  Sensação agora:{' '}
+                                  <strong className="font-mono text-[#14213D] dark:text-white tabular-nums">
+                                    {currentSensacaoVal !== undefined && currentSensacaoVal !== null
+                                      ? `${Math.round(currentSensacaoVal)}°C`
+                                      : '--'}
+                                  </strong>
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
                             {liveHeat && (
                               <button
                                 type="button"
                                 onClick={() => setActiveTab('calor')}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-slate-600 dark:text-[#E5E5E5]/80 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-slate-600 dark:text-[#E5E5E5]/85 transition-colors cursor-pointer"
                                 title="Abrir Índice de Calor e Níveis COR-Rio (Rothfusz/NOAA + EHF)"
                               >
                                 <span>IC:</span>
@@ -2226,7 +2312,7 @@ export default function App() {
                               href={rjUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-slate-600 dark:text-[#E5E5E5]/80 transition-colors whitespace-nowrap"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-slate-600 dark:text-[#E5E5E5]/85 transition-colors sm:whitespace-nowrap"
                               title="Monitoramento Oficial Clima e Saúde MS (RJ — EHF)"
                             >
                               <span>Clima Saúde RJ:</span>
@@ -2236,228 +2322,302 @@ export default function App() {
                               <ExternalLink className="w-3 h-3 text-[#FF8244] shrink-0" />
                             </a>
                           </div>
-                        );
-                      })()}
-                    </div>
+                        </div>
 
-                    {/* Coluna Direita: Céu no Momento, Condição e Destaques */}
-                    <div className="md:col-span-7 md:border-l md:border-[#E5E5E5] dark:md:border-[#233354] md:pl-6 space-y-3.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Eye className="w-3.5 h-3.5 text-[#FF8244]" />
-                          <span className="font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/65">
-                            Céu:
-                          </span>
-                          <span className="font-semibold text-[#14213D] dark:text-white">
-                            {hojeDiaResumo?.pilares?.ceu?.val ||
-                              (openMeteo?.current ? wmoToPtBr(openMeteo.current.weather_code) : 'Monitoramento ativo')}
-                          </span>
-                        </span>
-                      </div>
-
-                      {(() => {
-                        const rawSub =
-                          hojeDiaResumo?.subtitulo ||
-                          (openMeteo?.current
-                            ? wmoToPtBr(openMeteo.current.weather_code)
-                            : loading
-                              ? 'Carregando condição atual...'
-                              : 'Monitoramento contínuo em Rio das Ostras');
-                        const matchParen = rawSub.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
-                        const mainCond = matchParen ? matchParen[1].trim() : rawSub;
-                        const alertNote = matchParen ? matchParen[2].trim() : null;
-                        return (
-                          <div>
-                            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#14213D] dark:text-white leading-snug">
-                              {mainCond}
-                            </h2>
-                            {alertNote && (
-                              <div className="text-xs font-medium text-[#FF8244] mt-1">
-                                {alertNote}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })()}
-
-                      {(() => {
-                        const raiosObs = (boletimMeta as any)?.atividade_raios;
-                        const raiosFresh = raiosObs?.captura_utc
-                          ? Date.now() - Date.parse(raiosObs.captura_utc) <= 45 * 60_000
-                          : false;
-                        const liveWmoThunder = [95, 96, 99].includes(Number(openMeteo?.current?.weather_code ?? -1));
-                        const temRaiosAgora = Boolean((raiosObs?.atividade_ativa && raiosFresh) || liveWmoThunder);
-                        if (!hojeInspecao?.chuva?.janela_critica_horaria && !hojeInspecao?.vento?.horario_pico && !temRaiosAgora) {
-                          return null;
-                        }
-                        let raiosTexto = 'Trovoadas com atividade elétrica na região';
-                        if (raiosObs?.atividade_ativa && raiosFresh) {
-                          const cnt = Number(raiosObs.raios_25km || 0) > 0 ? Number(raiosObs.raios_25km) : Number(raiosObs.raios_50km || 0);
-                          const alc = Number(raiosObs.raios_25km || 0) > 0 ? 'perto do município' : 'em raio de 50 km';
-                          const distStr =
-                            raiosObs.dist_min_km !== null && raiosObs.dist_min_km !== undefined
-                              ? ` (mais próximo a ${Number(raiosObs.dist_min_km).toFixed(0)} km ${raiosObs.dir_min || ''}`.trimEnd() +
-                                (raiosObs.ultimo_raio_brt ? `, ${raiosObs.ultimo_raio_brt})` : ')')
-                              : '';
-                          raiosTexto = `${cnt} descarga${cnt === 1 ? '' : 's'} ${alc}${distStr} · Satélite GOES-19`;
-                        }
-                        return (
-                          <div className="text-xs text-slate-600 dark:text-[#E5E5E5]/80 space-y-0.5 pt-1">
-                            {hojeInspecao?.chuva?.janela_critica_horaria && (
-                              <div>
-                                Janela de maior atenção:{' '}
-                                <span className="font-mono font-semibold text-[#14213D] dark:text-white">
-                                  {hojeInspecao.chuva.janela_critica_horaria}
-                                </span>
-                              </div>
-                            )}
-                            {hojeInspecao?.vento?.horario_pico && (
-                              <div>
-                                Pico de rajadas:{' '}
-                                <span className="font-mono font-semibold text-[#14213D] dark:text-white">
-                                  {hojeInspecao.vento.horario_pico}
-                                </span>
-                              </div>
-                            )}
-                            {temRaiosAgora && (
-                              <div className="text-amber-700 dark:text-amber-300 font-medium">
-                                Atividade de raios:{' '}
-                                <span className="font-mono font-semibold">
-                                  {raiosTexto}
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })()}
-                    </div>
-                  </div>
-
-                  {/* Grade Completa das 8 Métricas Essenciais (Exata do Site Oficial) */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[#E5E5E5] dark:border-[#233354]">
-                    {/* 1. Chuva Prevista (100% Consenso Probabilístico Brasileiro) */}
-                    {(() => {
-                      const prevHoje = (boletimMeta as any)?.analise_precipitacao_multifonte?.previsto_por_dia?.[0];
-                      const probHoje = prevHoje?.probabilistico;
-                      const ineaHoje = boletimMeta?.inea_boletim_hidrometeorologico?.previsao_rh8?.hoje;
-                      const ineaHojeValido = Boolean(
-                        ineaHoje?.extraido_pdf &&
-                          isIneaBoletimFreshForDate(boletimMeta?.inea_boletim_hidrometeorologico, prevHoje?.data_br || '') &&
-                          (!prevHoje?.data_br || ineaHoje.data === prevHoje.data_br)
-                      );
-                      const qtdFontes =
-                        boletimMeta?.analise_precipitacao_multifonte?.fontes_ao_vivo_status?.fontes_respondedoras?.length ||
-                        probHoje?.qtd_fontes_numericas ||
-                        9;
-                      return (
-                        <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
-                          <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
-                            <CloudRain className="w-3.5 h-3.5 text-slate-400 dark:text-[#FF8244]/80 shrink-0" />
-                            <span>Chuva Prevista (Consenso)</span>
-                          </div>
-                          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 leading-tight">
-                            <span className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums">
-                              {prevHoje
-                                ? `${Number(prevHoje.chuva_media_modelos_mm ?? 0).toFixed(1)} mm`
-                                : hojeDiaResumo?.pilares?.chuva?.val
-                                  ? hojeDiaResumo.pilares.chuva.val.split(' (')[0]
-                                  : '--'}
+                        {/* Direita: Condição Atual, Alerta e Janelas */}
+                        <div className="md:col-span-7 md:border-l md:border-[#E5E5E5] dark:md:border-[#233354] md:pl-5 space-y-2.5">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
+                              <Eye className="w-3 h-3 text-[#FF8244] shrink-0" />
+                              <span className="font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/65">Céu:</span>
+                              <span className="font-semibold text-[#14213D] dark:text-white">
+                                {hojeDiaResumo?.pilares?.ceu?.val ||
+                                  (openMeteo?.current ? wmoToPtBr(openMeteo.current.weather_code) : 'Monitoramento ativo')}
+                              </span>
                             </span>
-                            {(prevHoje?.intensidade_chuva || (hojeDiaResumo as any)?.intensidade_chuva) && (
-                              <span
-                                className="text-[11px] font-sans font-semibold text-[#FF8244] break-words leading-snug"
-                                title="Intensidade por volume 24h: Muito fraca < 1 · Fraca 1–10 · Fraca a moderada 10–15 · Moderada 15–50 · Moderada a forte 50–70 · Forte 70–100 · Muito forte > 100 mm | Nível PLANCON: Normalidade ≤ 20/30 mm · Observação 20–70 mm · Atenção 70–100 mm · Alerta > 100 mm"
-                              >
-                                ({prevHoje?.intensidade_chuva || (hojeDiaResumo as any)?.intensidade_chuva})
+                            {alertNote && (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FF8244]/15 text-[#C2410C] dark:text-[#FFAD85] border border-[#FF8244]/35 font-mono font-semibold">
+                                <AlertTriangle className="w-3 h-3 text-[#FF8244] shrink-0" />
+                                {alertNote}
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 leading-snug">
-                            {probHoje
-                              ? `Probabilidade: ${probHoje.probabilidade_pct ?? prevHoje?.chuva_prob_pct ?? '--'}%`
-                              : `Rede 24h: ${acumulados ? acumulados.resumo.media_chuva_24h.toFixed(1) : '--'} mm`}
-                          </div>
-                          {prevHoje?.fontes?.observado_hoje_media_mm > 0 && (
-                            <div className="text-[10.5px] font-mono text-sky-700 dark:text-sky-300 leading-snug">
-                              Já choveu: {Number(prevHoje.fontes.observado_hoje_media_mm).toFixed(1)} mm (máx {Number(prevHoje.fontes.observado_hoje_max_mm ?? prevHoje.fontes.observado_hoje_media_mm).toFixed(1)} mm)
-                              {prevHoje.fontes.restante_previsto_hoje_mm !== undefined && prevHoje.fontes.restante_previsto_hoje_mm !== null
-                                ? ` · Restante: +${Number(prevHoje.fontes.restante_previsto_hoje_mm).toFixed(1)} mm`
-                                : ''}
-                            </div>
-                          )}
-                          {(hojeInspecao?.alerta_ativo || prevHoje?.tem_alerta_inmet || inmetOstrasVigentesHoje.length > 0) && (
-                            <div className="text-[10.5px] font-mono font-semibold text-[#FF8244] leading-snug">
-                              {`${inmetOstrasVigentesHoje[0]?.descricao || prevHoje?.fontes?.inmet_aviso_desc || 'Alerta INMET'}: ${hojeInspecao?.chuva?.taxa_horaria_pico || prevHoje?.taxa_horaria_pico || '20 a 30 mm/h'} · Teto ${Number(prevHoje?.chuva_pico_convectivo_mm ?? hojeInspecao?.chuva?.teto_tempestade_alerta_mm ?? 50).toFixed(0)} mm`}
-                            </div>
-                          )}
-                          <div className="text-[10px] font-mono text-slate-400 dark:text-[#E5E5E5]/55 leading-snug break-words">
-                            {ineaHojeValido ? `INEA: ${ineaHoje.faixa_municipio_mm || ineaHoje.faixa_chuva_mm} · ` : ''}
-                            {qtdFontes} fontes integradas (BR + ECMWF/GFS/ICON)
-                            {inmetAvisosFuturosOstras.length > 0 ? ` · Próx. ${inmetAvisosFuturosOstras.length} dia(s): ${inmetAvisosFuturosOstras[0]?.descricao}` : ''}
-                          </div>
-                        </div>
-                      );
-                    })()}
 
-                    {/* 2. Vento / Rajadas */}
-                    {(() => {
-                      const effGustNow =
-                        currentGustVal !== undefined && currentGustVal !== null
-                          ? Math.max(currentGustVal, currentWindVal ?? 0)
-                          : currentWindVal;
-                      const liveWindPlancon = classifyWindPlancon(currentWindVal, effGustNow);
-                      const windClock =
-                        liveWindStation?.ultima_leitura && String(liveWindStation.ultima_leitura).length >= 16
-                          ? String(liveWindStation.ultima_leitura).slice(11, 16)
-                          : null;
-                      const gustPeakHoje = liveWindStation?.rajada_max_hoje ?? (windGustMaxHoje > 0 ? windGustMaxHoje : null);
-                      return (
-                        <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
-                          <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
-                            <Wind className="w-3.5 h-3.5 text-slate-400 dark:text-[#FF8244]/80 shrink-0" />
-                            <span>Vento / Rajadas</span>
+                          <h2 className="font-display text-lg sm:text-xl font-bold text-[#14213D] dark:text-white leading-snug">
+                            {mainCond}
+                          </h2>
+
+                          {(hojeInspecao?.chuva?.janela_critica_horaria || hojeInspecao?.vento?.horario_pico || temRaiosAgora) && (
+                            <div className="flex flex-col gap-1 text-xs text-slate-600 dark:text-[#E5E5E5]/80 pt-0.5">
+                              {hojeInspecao?.chuva?.janela_critica_horaria && (
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <Clock className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                                  <span>Janela de atenção:</span>
+                                  <span className="font-mono font-semibold text-[#14213D] dark:text-white">
+                                    {hojeInspecao.chuva.janela_critica_horaria}
+                                  </span>
+                                </div>
+                              )}
+                              {hojeInspecao?.vento?.horario_pico && (
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <Wind className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                                  <span>Pico de rajadas:</span>
+                                  <span className="font-mono font-semibold text-[#14213D] dark:text-white">
+                                    {hojeInspecao.vento.horario_pico}
+                                  </span>
+                                </div>
+                              )}
+                              {temRaiosAgora && (
+                                <div className="flex flex-wrap items-center gap-1.5 text-amber-700 dark:text-amber-300 font-medium">
+                                  <Zap className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                                  <span>Atividade de raios:</span>
+                                  <span className="font-mono font-semibold">{raiosTexto}</span>
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Rodapé Hero */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-[#E5E5E5]/70">
+                        <span className="font-semibold text-[#14213D] dark:text-white">{todayDateFull}</span>
+                        <span className="font-mono">
+                          Atualização em Tempo Real {acumulados ? `· Sync ${acumulados.atualizacao}` : ''}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Localização & Mapa RJ Compacto */}
+                    <div className="xl:col-span-4 min-w-0 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-2xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#14213D] dark:text-white">
+                          <MapPin className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                          <span>Localização · Rio das Ostras</span>
+                        </div>
+                        <span className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">22.52°S 41.94°W</span>
+                      </div>
+
+                      <div className="flex-1 min-h-[156px] w-full rounded-xl overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#0B1324] flex items-center justify-center p-2.5">
+                        <img
+                          src={`${SITE_BASE}/${isDark ? 'img/mapa_rj_marcado_hd_dark.png' : 'img/mapa_rj_marcado_hd.png'}`}
+                          alt="Mapa do Estado do Rio de Janeiro com marcação de Rio das Ostras"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-auto max-h-44 object-contain rounded transition-all"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/70">
+                        <span>Bacia Macaé e das Ostras</span>
+                        <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Rede Online</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Linha 2: 4 KPIs Operacionais Horizontais em Largura Total */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('rio')}
+                      className="text-left min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] transition-colors space-y-1 cursor-pointer shadow-2xs"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                        <span>Rio Jundiá (INEA)</span>
+                        <Waves className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                      </div>
+                      <div className="font-mono text-lg sm:text-xl font-bold text-[#14213D] dark:text-white tabular-nums leading-tight">
+                        {rj ? rj.nivel_rio : boletimMeta?.kpis?.jundia_nivel || '--'}
+                      </div>
+                      <div className="text-[11px] font-mono font-semibold text-[#FF8244] truncate">
+                        {rj ? `${rj.status_rio} · Calha ${rj.alerta_maximo_pct?.toFixed(0) ?? '--'}%` : 'Monitoramento Contínuo'}
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('chuva')}
+                      className="text-left min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] transition-colors space-y-1 cursor-pointer shadow-2xs"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                        <span>Média Rede 24h</span>
+                        <CloudRain className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                      </div>
+                      <div className="font-mono text-lg sm:text-xl font-bold text-[#14213D] dark:text-white tabular-nums leading-tight">
+                        {acumulados ? `${acumulados.resumo.media_chuva_24h.toFixed(1)} mm` : '--'}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 truncate">
+                        {acumulados?.resumo?.maior_acumulado_24h
+                          ? `Pico: ${acumulados.resumo.maior_acumulado_24h.toFixed(1)} mm`
+                          : 'Rede Municipal (8 pts)'}
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setSubForTab('previsao', 'proximos-dias')}
+                      className="text-left min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] transition-colors space-y-1 cursor-pointer shadow-2xs"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                        <span>Chuva Prev. 4 Dias</span>
+                        <Calendar className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                      </div>
+                      <div className="font-mono text-lg sm:text-xl font-bold text-[#FF8244] tabular-nums leading-tight">
+                        {boletimMeta?.kpis?.chuva_4d || '--'}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 truncate">
+                        Consenso Probabilístico
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('alertas')}
+                      className="text-left min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] transition-colors space-y-1 cursor-pointer shadow-2xs"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                        <span>PLANCON / Marinha</span>
+                        <ShieldAlert className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                      </div>
+                      <div className="font-mono text-sm sm:text-base font-bold text-[#14213D] dark:text-white leading-snug truncate">
+                        {boletimMeta?.kpis ? `${boletimMeta.kpis.plancon_status} · ${boletimMeta.kpis.aviso_marinha}` : '--'}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 truncate">
+                        Protocolo e Área Delta
+                      </div>
+                    </button>
+                  </div>
+
+                  {/* Linha 3: Cards Largos 50/50 para Chuva Consenso e Vento / Rajadas */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {/* Card 1: Chuva Prevista (Consenso Probabilístico Brasileiro) */}
+                    <div className="min-w-0 overflow-hidden p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-3 shadow-2xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/70">
+                          <CloudRain className="w-4 h-4 text-[#FF8244] shrink-0" />
+                          <span>Chuva Prevista (Consenso)</span>
+                        </div>
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-[#14213D] dark:text-white whitespace-nowrap">
+                          {probHoje
+                            ? `Probabilidade: ${probHoje.probabilidade_pct ?? prevHoje?.chuva_prob_pct ?? '--'}%`
+                            : `Rede 24h: ${acumulados ? acumulados.resumo.media_chuva_24h.toFixed(1) : '--'} mm`}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums leading-none">
+                          {prevHoje
+                            ? `${Number(prevHoje.chuva_media_modelos_mm ?? 0).toFixed(1)} mm`
+                            : hojeDiaResumo?.pilares?.chuva?.val
+                              ? hojeDiaResumo.pilares.chuva.val.split(' (')[0]
+                              : '--'}
+                        </span>
+                        {(prevHoje?.intensidade_chuva || (hojeDiaResumo as any)?.intensidade_chuva) && (
+                          <span
+                            className="px-2.5 py-1 rounded-full text-[11px] font-sans font-semibold bg-[#FF8244]/15 text-[#C2410C] dark:text-[#FFAD85] border border-[#FF8244]/30"
+                            title="Intensidade por volume 24h: Muito fraca < 1 · Fraca 1–10 · Fraca a moderada 10–15 · Moderada 15–50 · Moderada a forte 50–70 · Forte 70–100 · Muito forte > 100 mm | Nível PLANCON: Normalidade ≤ 20/30 mm · Observação 20–70 mm · Atenção 70–100 mm · Alerta > 100 mm"
+                          >
+                            {prevHoje?.intensidade_chuva || (hojeDiaResumo as any)?.intensidade_chuva}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="space-y-1.5">
+                        {prevHoje?.fontes?.observado_hoje_media_mm > 0 && (
+                          <div className="px-3 py-1.5 rounded-lg bg-sky-500/10 dark:bg-sky-500/15 border border-sky-500/30 text-[11px] font-mono text-sky-800 dark:text-sky-200 leading-snug">
+                            Já choveu: <strong>{Number(prevHoje.fontes.observado_hoje_media_mm).toFixed(1)} mm</strong>{' '}
+                            (máx {Number(prevHoje.fontes.observado_hoje_max_mm ?? prevHoje.fontes.observado_hoje_media_mm).toFixed(1)} mm)
+                            {prevHoje.fontes.restante_previsto_hoje_mm !== undefined && prevHoje.fontes.restante_previsto_hoje_mm !== null
+                              ? ` · Restante: +${Number(prevHoje.fontes.restante_previsto_hoje_mm).toFixed(1)} mm`
+                              : ''}
                           </div>
-                          <div className="font-mono text-base sm:text-lg font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums leading-snug">
+                        )}
+                        {(hojeInspecao?.alerta_ativo || prevHoje?.tem_alerta_inmet || inmetOstrasVigentesHoje.length > 0) && (
+                          <div className="px-3 py-1.5 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-[11px] font-mono font-semibold text-[#FF8244] leading-snug">
+                            {`${inmetOstrasVigentesHoje[0]?.descricao || prevHoje?.fontes?.inmet_aviso_desc || 'Alerta INMET'}: ${hojeInspecao?.chuva?.taxa_horaria_pico || prevHoje?.taxa_horaria_pico || '20 a 30 mm/h'} · Teto ${Number(prevHoje?.chuva_pico_convectivo_mm ?? hojeInspecao?.chuva?.teto_tempestade_alerta_mm ?? 50).toFixed(0)} mm`}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="pt-2 border-t border-[#E5E5E5] dark:border-[#233354] text-[10.5px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
+                        {ineaHojeValido ? `INEA: ${ineaHoje.faixa_municipio_mm || ineaHoje.faixa_chuva_mm} · ` : ''}
+                        {qtdFontes} fontes integradas (BR + ECMWF/GFS/ICON)
+                        {inmetAvisosFuturosOstras.length > 0 ? ` · Próx. ${inmetAvisosFuturosOstras.length} dia(s): ${inmetAvisosFuturosOstras[0]?.descricao}` : ''}
+                      </div>
+                    </div>
+
+                    {/* Card 2: Vento / Rajadas */}
+                    <div className="min-w-0 overflow-hidden p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-3 shadow-2xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/70">
+                          <Wind className="w-4 h-4 text-[#FF8244] shrink-0" />
+                          <span>Vento / Rajadas</span>
+                        </div>
+                        {currentWindVal !== undefined && currentWindVal !== null && (
+                          <span
+                            className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/85 whitespace-nowrap"
+                            title="Escala PLANCON / Beaufort (Tabela 7): Baixo ≤40 · Moderado 41–55 · Alto 56–75 · Muito Alto >75 km/h"
+                          >
+                            {liveWindPlancon.riscoLabel}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
+                          <div className="text-[10.5px] font-mono uppercase text-slate-500 dark:text-[#E5E5E5]/65">Velocidade</div>
+                          <div className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums mt-0.5">
                             {currentWindVal !== undefined && currentWindVal !== null
-                              ? `Vento: ${Math.round(currentWindVal)} km/h ${currentWindDirLabel}`
+                              ? `${Math.round(currentWindVal)} km/h ${currentWindDirLabel}`
                               : '--'}
                           </div>
-                          <div className="font-mono text-xs sm:text-sm font-semibold text-[#FF8244] tabular-nums leading-snug">
-                            {currentGustVal !== undefined && currentGustVal !== null
-                              ? `Rajadas: ${Math.round(Math.max(currentGustVal, currentWindVal ?? 0))} km/h`
-                              : hojeDiaResumo?.pilares?.vento?.val || 'Rajadas: --'}
-                          </div>
                           {currentWindVal !== undefined && currentWindVal !== null && (
-                            <div
-                              className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 leading-snug"
-                              title="Escala PLANCON / Beaufort (Tabela 7): Baixo ≤40 · Moderado 41–55 · Alto 56–75 · Muito Alto >75 km/h"
-                            >
-                              {liveWindPlancon.windTitulo} · Rajadas {liveWindPlancon.gustTitulo.toLowerCase()} ({liveWindPlancon.riscoLabel})
-                            </div>
-                          )}
-                          <div className="text-[10.5px] font-mono text-slate-500 dark:text-[#E5E5E5]/60 leading-snug">
-                            {liveWindStation
-                              ? `Ao vivo: ${liveWindStation.codigo}${windClock ? ` (${windClock})` : ''}${
-                                  gustPeakHoje !== null ? ` · Máx hoje ${Number(gustPeakHoje).toFixed(0)} km/h` : ''
-                                }`
-                              : 'Ref. Open-Meteo (15 min)'}
-                          </div>
-                          {hojeInspecao?.alerta_ativo && hojeInspecao.vento?.rajada_faixa && (
-                            <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 leading-snug">
-                              Pico prev.: {hojeInspecao.vento.rajada_faixa}
+                            <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5 truncate">
+                              {liveWindPlancon.windTitulo}
                             </div>
                           )}
                         </div>
-                      );
-                    })()}
 
+                        <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
+                          <div className="text-[10.5px] font-mono uppercase text-slate-500 dark:text-[#E5E5E5]/65">Rajadas</div>
+                          <div className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-[#FF8244] tabular-nums mt-0.5">
+                            {currentGustVal !== undefined && currentGustVal !== null
+                              ? `${Math.round(Math.max(currentGustVal, currentWindVal ?? 0))} km/h`
+                              : hojeDiaResumo?.pilares?.vento?.val || '--'}
+                          </div>
+                          {currentWindVal !== undefined && currentWindVal !== null && (
+                            <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5 truncate">
+                              {liveWindPlancon.gustTitulo}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="pt-2 border-t border-[#E5E5E5] dark:border-[#233354] flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
+                        <span>
+                          {liveWindStation
+                            ? `Ao vivo: ${liveWindStation.codigo}${windClock ? ` (${windClock})` : ''}${
+                                gustPeakHoje !== null ? ` · Máx hoje ${Number(gustPeakHoje).toFixed(0)} km/h` : ''
+                              }`
+                            : 'Ref. Open-Meteo (15 min)'}
+                        </span>
+                        {hojeInspecao?.alerta_ativo && hojeInspecao.vento?.rajada_faixa && (
+                          <span className="font-semibold text-[#14213D] dark:text-white">
+                            Pico prev.: {hojeInspecao.vento.rajada_faixa}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Linha 4: 6 Métricas Complementares em Grade 3×2 Equilibrada */}
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5">
                     {/* 3. Umidade do Ar */}
-                    <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
-                        <Droplets className="w-3.5 h-3.5 text-slate-400 dark:text-[#FF8244]/80 shrink-0" />
+                    <div className="min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5 shadow-2xs">
+                      <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                        <Droplets className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
                         <span>Umidade do Ar</span>
                       </div>
-                      <div className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums leading-snug">
+                      <div className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums">
                         {currentHumVal !== undefined && currentHumVal !== null
                           ? `${Math.round(currentHumVal)}%`
                           : hojeDiaResumo?.pilares?.umid?.val || '--'}
@@ -2469,26 +2629,30 @@ export default function App() {
                     </div>
 
                     {/* 4. Mar na Orla */}
-                    <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
-                        <Waves className="w-3.5 h-3.5 text-slate-400 dark:text-[#FF8244]/80 shrink-0" />
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('orla')}
+                      className="text-left min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] transition-colors space-y-1.5 cursor-pointer shadow-2xs"
+                    >
+                      <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                        <Waves className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
                         <span>Mar na Orla</span>
                       </div>
-                      <div className="font-mono text-base sm:text-lg font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums leading-snug">
+                      <div className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums leading-tight">
                         {marHojeOrla?.ondas || hojeDiaResumo?.pilares?.mar?.val || orla?.mar_ondas || '--'}
                       </div>
                       <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 leading-snug">
                         {marHojeOrla?.estado || orla?.status_geral || 'Moderado'}
                       </div>
-                    </div>
+                    </button>
 
                     {/* 5. Pressão Atmosférica */}
-                    <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
-                        <Gauge className="w-3.5 h-3.5 text-slate-400 dark:text-[#FF8244]/80 shrink-0" />
+                    <div className="min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5 shadow-2xs">
+                      <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                        <Gauge className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
                         <span>Pressão Atm.</span>
                       </div>
-                      <div className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums leading-snug">
+                      <div className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums">
                         {currentPressVal !== undefined ? `${Math.round(currentPressVal)} hPa` : '--'}
                       </div>
                       <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 leading-snug">
@@ -2501,16 +2665,16 @@ export default function App() {
                       href={acumulados?.uv_tempo_real?.url_estacao || 'https://www.wunderground.com/dashboard/pws/IRIODA17'}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] transition-colors space-y-1.5 block"
+                      className="min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] transition-colors space-y-1.5 block shadow-2xs"
                     >
-                      <div className="flex items-center justify-between gap-1 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                      <div className="flex items-center justify-between gap-1 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
                         <span className="inline-flex items-center gap-1.5">
-                          <Sun className="w-3.5 h-3.5 text-slate-400 dark:text-[#FF8244]/80 shrink-0" />
+                          <Sun className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
                           <span>Índice UV</span>
                         </span>
                         <ExternalLink className="w-3 h-3 shrink-0 opacity-70" />
                       </div>
-                      <div className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#FF8244] tabular-nums leading-snug">
+                      <div className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-[#FF8244] tabular-nums">
                         {acumulados?.uv_tempo_real ? `${acumulados.uv_tempo_real.uv.toFixed(0)} - ${uvLabel}` : '--'}
                       </div>
                       <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 leading-snug">
@@ -2521,12 +2685,12 @@ export default function App() {
                     </a>
 
                     {/* 7. Nascer & Pôr do Sol */}
-                    <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
-                        <Sunrise className="w-3.5 h-3.5 text-slate-400 dark:text-[#FF8244]/80 shrink-0" />
-                        <span>Nascer & Pôr</span>
+                    <div className="min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5 shadow-2xs">
+                      <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                        <Sunrise className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                        <span>Nascer &amp; Pôr</span>
                       </div>
-                      <div className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums leading-snug">
+                      <div className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-[#14213D] dark:text-white tabular-nums">
                         {boletimMeta?.astronomia
                           ? `${boletimMeta.astronomia.nascer_sol} · ${boletimMeta.astronomia.por_sol}`
                           : '--'}
@@ -2537,12 +2701,12 @@ export default function App() {
                     </div>
 
                     {/* 8. Fase da Lua */}
-                    <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
-                        <Moon className="w-3.5 h-3.5 text-slate-400 dark:text-[#FF8244]/80 shrink-0" />
+                    <div className="min-w-0 overflow-hidden p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5 shadow-2xs">
+                      <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65">
+                        <Moon className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
                         <span>Fase da Lua</span>
                       </div>
-                      <div className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#14213D] dark:text-white leading-snug">
+                      <div className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-[#14213D] dark:text-white leading-snug">
                         {boletimMeta?.astronomia?.fase_lua || '--'}
                       </div>
                       <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 leading-snug">
@@ -2551,64 +2715,9 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-
-                  {/* Rodapé do Tempo Agora */}
-                  <div className="pt-3 border-t border-[#E5E5E5] dark:border-[#233354] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-[#E5E5E5]/70">
-                    <span className="font-semibold text-[#14213D] dark:text-white">{todayDateFull}</span>
-                    <span className="font-mono">
-                      Atualização em Tempo Real {acumulados ? `· Sync ${acumulados.atualizacao}` : ''}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Mapa Geográfico RJ + KPIs Operacionais */}
-                <div className="lg:col-span-4 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 flex flex-col justify-between space-y-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-[#E5E5E5]/80">
-                      <MapPin className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
-                      <span>Localização · Rio das Ostras RJ</span>
-                    </div>
-                    <span className="text-xs font-mono text-slate-500 dark:text-[#E5E5E5]/65">22.52°S 41.94°W</span>
-                  </div>
-
-                  <div className="w-full rounded-lg overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#0B1324] flex items-center justify-center p-2">
-                    <img
-                      src={`${SITE_BASE}/${isDark ? 'img/mapa_rj_marcado_hd_dark.png' : 'img/mapa_rj_marcado_hd.png'}`}
-                      alt="Mapa do Estado do Rio de Janeiro com marcação de Rio das Ostras"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-auto max-h-72 sm:max-h-80 object-contain rounded drop-shadow-xs transition-all"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 pt-4 border-t border-[#E5E5E5] dark:border-[#233354]">
-                    <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1">
-                      <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/65">Rio Jundiá (INEA)</div>
-                      <div className="font-mono text-sm sm:text-base font-bold text-[#14213D] dark:text-white tabular-nums">
-                        {rj ? `${rj.nivel_rio} · ${rj.status_rio}` : boletimMeta?.kpis?.jundia_nivel || '--'}
-                      </div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1">
-                      <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/65">Média Rede 24h</div>
-                      <div className="font-mono text-sm sm:text-base font-bold text-[#14213D] dark:text-white tabular-nums">
-                        {acumulados ? `${acumulados.resumo.media_chuva_24h.toFixed(1)} mm` : '--'}
-                      </div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1">
-                      <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/65">Chuva Prev. 4 Dias</div>
-                      <div className="font-mono text-sm sm:text-base font-bold text-[#FF8244] tabular-nums">
-                        {boletimMeta?.kpis?.chuva_4d || '--'}
-                      </div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1">
-                      <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/65">PLANCON / Marinha</div>
-                      <div className="font-mono text-sm font-bold text-[#14213D] dark:text-white leading-snug">
-                        {boletimMeta?.kpis ? `${boletimMeta.kpis.plancon_status} · ${boletimMeta.kpis.aviso_marinha}` : '--'}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            )}
+                </section>
+              );
+            })()}
 
             {showSub('graficos') && (
               <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-4 sm:p-7 space-y-5">
@@ -4719,7 +4828,7 @@ export default function App() {
 
             {/* Sub-aba 2: 8 Estações da Rede — Cards Minimalistas */}
             {showSub('cards') && (
-              <section className="space-y-4">
+              <section className="space-y-4 min-w-0 w-full">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <h2 className="font-display text-lg sm:text-xl font-semibold text-[#14213D] dark:text-white">
