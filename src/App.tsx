@@ -3044,6 +3044,28 @@ export default function App() {
               const diasResumo = boletimMeta?.dias_resumo ?? [];
               const safeForecastIdx = diasResumo.length > 0 ? Math.max(0, Math.min(forecastDayIdx, diasResumo.length - 1)) : 0;
               const isCarousel = forecastViewMode === 'carousel';
+              const totalPairs = Math.max(1, Math.ceil(diasResumo.length / 2));
+              const activePairIdx = Math.floor(safeForecastIdx / 2);
+              const pairStart = activePairIdx * 2;
+              const pairDays = diasResumo.slice(pairStart, pairStart + 2);
+              const hasPrevPair = activePairIdx > 0;
+              const hasNextPair = activePairIdx < totalPairs - 1;
+              const stepPair = (delta: number) => {
+                setForecastDayIdx((cur) => {
+                  const safeCur = diasResumo.length > 0 ? Math.max(0, Math.min(cur, diasResumo.length - 1)) : 0;
+                  const nextPair = Math.max(0, Math.min(totalPairs - 1, Math.floor(safeCur / 2) + delta));
+                  return nextPair * 2;
+                });
+              };
+              const formatPairLabel = (startIdx: number) => {
+                const first = diasResumo[startIdx];
+                const second = diasResumo[startIdx + 1];
+                if (!first) return '';
+                const m1 = formatForecastDayChipMeta(first.dia);
+                const m2 = second ? formatForecastDayChipMeta(second.dia) : null;
+                const l1 = m1.shortDate || m1.shortWeek;
+                return m2 ? `${l1} – ${m2.shortDate || m2.shortWeek}` : l1;
+              };
 
               const renderDayCard = (d: (typeof diasResumo)[number], idx: number) => {
                 const omMin = openMeteo?.daily?.temperature_2m_min?.[idx];
@@ -3061,20 +3083,18 @@ export default function App() {
                   d.badge_tipo === 'warning' ||
                   d.badge_tipo === 'danger';
 
-                const prevMeta = idx > 0 ? formatForecastDayChipMeta(diasResumo[idx - 1].dia) : null;
-                const nextMeta = idx < diasResumo.length - 1 ? formatForecastDayChipMeta(diasResumo[idx + 1].dia) : null;
                 const windParts = splitPillarParenDetail(d.pilares?.vento?.val);
                 const waveParts = splitPillarParenDetail(d.pilares?.mar?.val);
 
                 return (
                   <div
                     key={d.dia}
-                    className="p-4 sm:p-5 rounded-xl transition-all space-y-4 border bg-[#F7F8FA] dark:bg-[#0B1324] border-[#E5E5E5] dark:border-[#233354]"
+                    className="px-4 py-4 sm:px-5 sm:py-4 rounded-xl transition-all space-y-3.5 border bg-[#F7F8FA] dark:bg-[#0B1324] border-[#E5E5E5] dark:border-[#233354] flex flex-col h-full"
                   >
-                    {/* Cabeçalho moderno do dia selecionado */}
-                    <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#E5E5E5] dark:border-[#233354]">
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
+                    {/* Cabeçalho limpo do dia dentro do card metade-a-metade */}
+                    <div className="pb-3 border-b border-[#E5E5E5] dark:border-[#233354]">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2 min-w-0">
                           <Calendar className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
                           <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/65">
                             {d.dia}
@@ -3085,65 +3105,42 @@ export default function App() {
                             </span>
                           )}
                         </div>
-                        {d.subtitulo && (
-                          <h3 className="font-display text-base sm:text-lg font-semibold text-[#14213D] dark:text-white leading-snug mt-1">
-                            {d.subtitulo}
-                          </h3>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
                         {d.badge && (
                           <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-tight border whitespace-nowrap ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-bold tracking-tight border whitespace-nowrap shrink-0 ${
                               hasAlert
                                 ? 'bg-[#FF8244]/15 text-[#9A3412] dark:text-[#FFAD85] border-[#FF8244]/40'
                                 : 'bg-white dark:bg-[#14213D] text-slate-700 dark:text-[#E5E5E5]/90 border-[#E5E5E5] dark:border-[#233354]'
                             }`}
                           >
-                            {hasAlert && <AlertTriangle className="w-3.5 h-3.5 text-[#FF8244]" />}
+                            {hasAlert && <AlertTriangle className="w-3 h-3 text-[#FF8244] shrink-0" />}
                             {d.badge}
                           </span>
                         )}
-                        {isCarousel && diasResumo.length > 1 && (
-                          <div className="inline-flex items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={() => setForecastDayIdx((cur) => Math.max(0, cur - 1))}
-                              disabled={idx === 0}
-                              aria-label="Dia anterior da previsão"
-                              className="p-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                            >
-                              <ChevronLeft className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setForecastDayIdx((cur) => Math.min(diasResumo.length - 1, cur + 1))}
-                              disabled={idx === diasResumo.length - 1}
-                              aria-label="Próximo dia da previsão"
-                              className="p-1.5 rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                            >
-                              <ChevronRight className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        )}
                       </div>
+                      {d.subtitulo && (
+                        <h3 className="font-display text-base font-semibold text-[#14213D] dark:text-white leading-snug mt-2">
+                          {d.subtitulo}
+                        </h3>
+                      )}
                     </div>
 
                     {/* Pilares Meteorológicos em 2 níveis espaçados (3 cards simétricos + bloco multimodelo de chuva) */}
                     {d.pilares && (
                       <div className="space-y-3">
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                           {d.pilares.temp?.val && (
-                            <div className="p-4 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-1.5">
-                              <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5">
-                                <Thermometer className="w-3.5 h-3.5 text-[#FF8244] shrink-0" /> Temperatura
-                              </span>
-                              <div className="font-display text-lg font-bold text-[#14213D] dark:text-white leading-tight tabular-nums">
-                                {d.pilares.temp.val}
+                            <div className="px-3 py-2.5 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex flex-col gap-1.5">
+                              <div className="space-y-1">
+                                <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wide text-[9.5px] flex items-center gap-1">
+                                  <Thermometer className="w-3 h-3 text-[#FF8244] shrink-0" /> Temperatura
+                                </span>
+                                <div className="font-display text-[15px] sm:text-base font-bold text-[#14213D] dark:text-white leading-snug tabular-nums">
+                                  {d.pilares.temp.val}
+                                </div>
                               </div>
                               {(d.sensacao_faixa || d.pilares?.umid?.val) && (
-                                <div className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
+                                <div className="mt-auto pt-0.5 text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
                                   {d.sensacao_faixa ? `Sensação ${d.sensacao_faixa}` : ''}
                                   {d.sensacao_faixa && d.pilares?.umid?.val ? ' · ' : ''}
                                   {d.pilares?.umid?.val ? `UR ${d.pilares.umid.val}` : ''}
@@ -3153,15 +3150,17 @@ export default function App() {
                           )}
 
                           {d.pilares.vento?.val && (
-                            <div className="p-4 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-1.5">
-                              <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5">
-                                <Wind className="w-3.5 h-3.5 text-[#FF8244] shrink-0" /> Vento &amp; Rajadas
-                              </span>
-                              <div className="font-display text-base sm:text-lg font-bold text-[#14213D] dark:text-white leading-tight">
-                                {windParts.headline}
+                            <div className="px-3 py-2.5 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex flex-col gap-1.5">
+                              <div className="space-y-1">
+                                <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wide text-[9.5px] flex items-center gap-1">
+                                  <Wind className="w-3 h-3 text-[#FF8244] shrink-0" /> Vento &amp; Rajadas
+                                </span>
+                                <div className="font-display text-[15px] sm:text-base font-bold text-[#14213D] dark:text-white leading-snug">
+                                  {windParts.headline}
+                                </div>
                               </div>
                               {windParts.detail && (
-                                <div className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
+                                <div className="mt-auto pt-0.5 text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
                                   {windParts.detail}
                                 </div>
                               )}
@@ -3169,15 +3168,17 @@ export default function App() {
                           )}
 
                           {d.pilares.mar?.val && (
-                            <div className="p-4 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between gap-1.5">
-                              <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5">
-                                <Waves className="w-3.5 h-3.5 text-[#FF8244] shrink-0" /> Mar na Orla
-                              </span>
-                              <div className="font-display text-lg font-bold text-[#14213D] dark:text-white leading-tight tabular-nums">
-                                {waveParts.headline}
+                            <div className="px-3 py-2.5 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex flex-col gap-1.5">
+                              <div className="space-y-1">
+                                <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wide text-[9.5px] flex items-center gap-1">
+                                  <Waves className="w-3 h-3 text-[#FF8244] shrink-0" /> Mar na Orla
+                                </span>
+                                <div className="font-display text-[15px] sm:text-base font-bold text-[#14213D] dark:text-white leading-snug tabular-nums">
+                                  {waveParts.headline}
+                                </div>
                               </div>
                               {waveParts.detail && (
-                                <div className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
+                                <div className="mt-auto pt-0.5 text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65 leading-snug">
                                   {waveParts.detail}
                                 </div>
                               )}
@@ -3202,7 +3203,7 @@ export default function App() {
                           const intensLabel = prevDiaObj?.intensidade_chuva || (d as any)?.intensidade_chuva;
                           const probNum = probObj?.probabilidade_pct ?? prevDiaObj?.chuva_prob_pct;
                           return (
-                            <div className="p-4 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] space-y-3">
+                            <div className="px-3.5 py-3 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] space-y-2.5">
                               <div className="flex flex-wrap items-center justify-between gap-2.5">
                                 <div className="flex flex-wrap items-center gap-2.5">
                                   <span className="text-slate-500 dark:text-[#E5E5E5]/65 font-mono font-bold uppercase tracking-wider text-[10px] flex items-center gap-1.5">
@@ -3263,30 +3264,16 @@ export default function App() {
                     )}
 
                     {/* Informe detalhado com entrelinhamento moderno e 100% do conteúdo preservado */}
-                    {Array.isArray(d.informe_populacao) && d.informe_populacao.length > 0 ? (() => {
-                      const mid = Math.ceil(d.informe_populacao.length / 2);
-                      const col1 = isCarousel ? d.informe_populacao.slice(0, mid) : d.informe_populacao;
-                      const col2 = isCarousel ? d.informe_populacao.slice(mid) : [];
-                      return (
-                        <div className="p-4 sm:p-5 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
-                          <div className={col2.length > 0 ? 'grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5' : ''}>
-                            <div className="space-y-2.5 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.6] text-left">
-                              {col1.map((paragrafo, pIdx) => (
-                                <p key={pIdx}>{paragrafo}</p>
-                              ))}
-                            </div>
-                            {col2.length > 0 && (
-                              <div className="space-y-2.5 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.6] text-left md:border-l md:border-[#E5E5E5] dark:md:border-[#233354] md:pl-6">
-                                {col2.map((paragrafo, pIdx) => (
-                                  <p key={mid + pIdx}>{paragrafo}</p>
-                                ))}
-                              </div>
-                            )}
-                          </div>
+                    {Array.isArray(d.informe_populacao) && d.informe_populacao.length > 0 ? (
+                      <div className="px-4 py-3.5 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex-1">
+                        <div className="space-y-2 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.6] text-left">
+                          {d.informe_populacao.map((paragrafo, pIdx) => (
+                            <p key={pIdx}>{paragrafo}</p>
+                          ))}
                         </div>
-                      );
-                    })() : textoOficial ? (
-                      <div className="p-4 sm:p-5 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354]">
+                      </div>
+                    ) : textoOficial ? (
+                      <div className="px-4 py-3.5 rounded-xl border bg-white dark:bg-[#14213D] border-[#E5E5E5] dark:border-[#233354] flex-1">
                         <p className="text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-[1.6] text-left">
                           {textoOficial}
                         </p>
@@ -3296,54 +3283,6 @@ export default function App() {
                     {!d.pilares && omMin !== undefined && omMax !== undefined && (
                       <div className={`pt-1.5 border-t ${isDark ? 'border-[#233354] text-[#E5E5E5]/75' : 'border-[#E5E5E5] text-slate-500'} flex items-center gap-4 font-mono text-xs`}>
                         <span>Mín {Math.round(omMin)}°C / Máx {Math.round(omMax)}°C</span>
-                      </div>
-                    )}
-
-                    {/* Barra inferior rápida de paginação entre os dias no modo carrossel */}
-                    {isCarousel && diasResumo.length > 1 && (
-                      <div className="pt-2 border-t border-[#E5E5E5] dark:border-[#233354] flex items-center justify-between gap-2 text-[11px] font-mono">
-                        <button
-                          type="button"
-                          onClick={() => setForecastDayIdx((cur) => Math.max(0, cur - 1))}
-                          disabled={!prevMeta}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                        >
-                          <ChevronLeft className="w-3.5 h-3.5" />
-                          <span>{prevMeta ? prevMeta.chipLabel : 'Início'}</span>
-                        </button>
-
-                        <div className="flex items-center gap-1.5">
-                          {diasResumo.map((item, dotIdx) => (
-                            <button
-                              key={item.dia}
-                              type="button"
-                              onClick={() => setForecastDayIdx(dotIdx)}
-                              aria-label={`Ir para ${item.dia}`}
-                              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                                dotIdx === idx
-                                  ? 'w-5 bg-[#FF8244]'
-                                  : 'w-1.5 bg-slate-300 dark:bg-[#233354] hover:bg-slate-400'
-                              }`}
-                            />
-                          ))}
-                          <span className="ml-1 text-[10px] text-slate-500 dark:text-[#E5E5E5]/65 hidden sm:inline">
-                            {idx + 1}/{diasResumo.length}
-                          </span>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => setForecastDayIdx((cur) => Math.min(diasResumo.length - 1, cur + 1))}
-                          disabled={!nextMeta}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${
-                            nextMeta
-                              ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] border-[#14213D] dark:border-[#FF8244] font-semibold'
-                              : 'bg-[#F7F8FA] dark:bg-[#14213D] text-slate-400 border-[#E5E5E5] dark:border-[#233354]'
-                          }`}
-                        >
-                          <span>{nextMeta ? nextMeta.chipLabel : 'Fim'}</span>
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </button>
                       </div>
                     )}
                   </div>
@@ -3365,29 +3304,57 @@ export default function App() {
                   </div>
 
                   {diasResumo.length > 1 && (
-                    <div className="flex items-center gap-1 p-1 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg">
-                      <button
-                        type="button"
-                        onClick={() => setForecastViewMode('carousel')}
-                        className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                          isCarousel
-                            ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
-                            : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
-                        }`}
-                      >
-                        Dia a dia
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setForecastViewMode('all')}
-                        className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                          !isCarousel
-                            ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
-                            : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
-                        }`}
-                      >
-                        Ver todos ({diasResumo.length})
-                      </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {isCarousel && totalPairs > 1 && (
+                        <div className="inline-flex items-center gap-1 p-1 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg">
+                          <button
+                            type="button"
+                            onClick={() => stepPair(-1)}
+                            disabled={!hasPrevPair}
+                            aria-label="Par de dias anterior"
+                            className="p-1 rounded-md text-[#14213D] dark:text-white hover:bg-white dark:hover:bg-[#14213D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                          >
+                            <ChevronLeft className="w-3.5 h-3.5" />
+                          </button>
+                          <span className="px-1.5 text-[11px] font-mono font-semibold text-slate-600 dark:text-[#E5E5E5]/85 tabular-nums whitespace-nowrap">
+                            {formatPairLabel(pairStart)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => stepPair(1)}
+                            disabled={!hasNextPair}
+                            aria-label="Próximo par de dias"
+                            className="p-1 rounded-md text-[#14213D] dark:text-white hover:bg-white dark:hover:bg-[#14213D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                          >
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+
+                      <div className="flex items-center gap-1 p-1 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg">
+                        <button
+                          type="button"
+                          onClick={() => setForecastViewMode('carousel')}
+                          className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                            isCarousel
+                              ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
+                              : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
+                          }`}
+                        >
+                          2 em 2 dias
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setForecastViewMode('all')}
+                          className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                            !isCarousel
+                              ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
+                              : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
+                          }`}
+                        >
+                          Ver todos ({diasResumo.length})
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -3395,15 +3362,15 @@ export default function App() {
                 {diasResumo.length > 0 ? (
                   isCarousel ? (
                     <div
-                      className="space-y-2.5 outline-hidden"
+                      className="space-y-3 outline-hidden"
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === 'ArrowRight') {
                           e.preventDefault();
-                          setForecastDayIdx((cur) => Math.min(diasResumo.length - 1, cur + 1));
+                          stepPair(1);
                         } else if (e.key === 'ArrowLeft') {
                           e.preventDefault();
-                          setForecastDayIdx((cur) => Math.max(0, cur - 1));
+                          stepPair(-1);
                         }
                       }}
                       onTouchStart={(e) => {
@@ -3418,8 +3385,8 @@ export default function App() {
                         const dx = t.clientX - start.x;
                         const dy = t.clientY - start.y;
                         if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-                          if (dx < 0) setForecastDayIdx((cur) => Math.min(diasResumo.length - 1, cur + 1));
-                          else setForecastDayIdx((cur) => Math.max(0, cur - 1));
+                          if (dx < 0) stepPair(1);
+                          else stepPair(-1);
                         }
                       }}
                     >
@@ -3439,7 +3406,7 @@ export default function App() {
                             className="flex items-stretch gap-2.5 overflow-x-auto pb-2.5 scrollbar-thin snap-x snap-mandatory"
                           >
                             {cardModels.map((card) => {
-                              const isActiveDay = card.idx === safeForecastIdx;
+                              const isInPair = card.idx >= pairStart && card.idx <= pairStart + 1;
                               return (
                                 <button
                                   key={card.diaRaw || card.idx}
@@ -3448,10 +3415,10 @@ export default function App() {
                                   }}
                                   type="button"
                                   onClick={() => setForecastDayIdx(card.idx)}
-                                  aria-pressed={isActiveDay}
+                                  aria-pressed={isInPair}
                                   title={`${card.diaRaw}${card.alertTitle ? ` — ${card.alertTitle}` : ''}`}
                                   className={`snap-start min-w-[140px] sm:min-w-[148px] shrink-0 p-3 rounded-xl border text-left flex flex-col justify-between gap-2.5 transition-all cursor-pointer ${
-                                    isActiveDay
+                                    isInPair
                                       ? 'bg-white dark:bg-[#13203d] border-[#FF8244] ring-1 ring-[#FF8244]/40 shadow-sm'
                                       : 'bg-[#F8FAFC] dark:bg-[#0D162B] border-slate-200/90 dark:border-[#233354] hover:border-[#FF8244]/60 hover:bg-white dark:hover:bg-[#13203d]/85'
                                   }`}
@@ -3461,7 +3428,7 @@ export default function App() {
                                     <div className="min-w-0">
                                       <div
                                         className={`font-display text-sm font-bold leading-none ${
-                                          card.isToday || isActiveDay
+                                          card.isToday || isInPair
                                             ? 'text-[#FF8244]'
                                             : 'text-[#14213D] dark:text-white'
                                         }`}
@@ -3547,10 +3514,59 @@ export default function App() {
                         );
                       })()}
 
-                      {renderDayCard(diasResumo[safeForecastIdx], safeForecastIdx)}
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+                        {pairDays.map((dItem, pairOffset) => renderDayCard(dItem, pairStart + pairOffset))}
+                      </div>
+
+                      {totalPairs > 1 && (
+                        <div className="pt-2 border-t border-[#E5E5E5] dark:border-[#233354] flex items-center justify-between gap-2 text-[11px] font-mono">
+                          <button
+                            type="button"
+                            onClick={() => stepPair(-1)}
+                            disabled={!hasPrevPair}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#14213D] text-[#14213D] dark:text-white hover:border-[#FF8244] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                          >
+                            <ChevronLeft className="w-3.5 h-3.5" />
+                            <span>{hasPrevPair ? formatPairLabel((activePairIdx - 1) * 2) : 'Início'}</span>
+                          </button>
+
+                          <div className="flex items-center gap-1.5">
+                            {Array.from({ length: totalPairs }).map((_, pIdx) => (
+                              <button
+                                key={pIdx}
+                                type="button"
+                                onClick={() => setForecastDayIdx(pIdx * 2)}
+                                aria-label={`Ir para dias ${formatPairLabel(pIdx * 2)}`}
+                                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                  pIdx === activePairIdx
+                                    ? 'w-5 bg-[#FF8244]'
+                                    : 'w-1.5 bg-slate-300 dark:bg-[#233354] hover:bg-slate-400'
+                                }`}
+                              />
+                            ))}
+                            <span className="ml-1 text-[10px] text-slate-500 dark:text-[#E5E5E5]/65 hidden sm:inline">
+                              {activePairIdx + 1}/{totalPairs}
+                            </span>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => stepPair(1)}
+                            disabled={!hasNextPair}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${
+                              hasNextPair
+                                ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] border-[#14213D] dark:border-[#FF8244] font-semibold'
+                                : 'bg-[#F7F8FA] dark:bg-[#14213D] text-slate-400 border-[#E5E5E5] dark:border-[#233354]'
+                            }`}
+                          >
+                            <span>{hasNextPair ? formatPairLabel((activePairIdx + 1) * 2) : 'Fim'}</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
                       {diasResumo.map((d, idx) => renderDayCard(d, idx))}
                     </div>
                   )
