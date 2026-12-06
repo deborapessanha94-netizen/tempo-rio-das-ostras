@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "06/12 (Domingo) a 13/12 (Domingo)",
-  "emissao": "06/12/2026 às 10:37h",
-  "emissao_iso": "2026-12-06T10:37:03-03:00",
-  "generation_epoch_ms": 1796564223881,
+  "emissao": "06/12/2026 às 10:51h",
+  "emissao_iso": "2026-12-06T10:51:14-03:00",
+  "generation_epoch_ms": 1796565074146,
   "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.86 m. Alerta Amarelo de Chuvas Intensas do INMET (nº 56620) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Segunda-feira (07/12) e Terça-feira (08/12), há Alerta Amarelo de Tempestade do INMET (nº 56614 e nº 56617) para Rio das Ostras. Avisos da Marinha do Brasil para a Área Delta: MAR GROSSO E RESSACA (nº 841/2026 e 843/2026) válidos a partir de 05/12 às 09:00h até 07/12 às 00:00h. Acumulado total de chuva previsto para os próximos 4 dias: 33.6 mm (e 56.7 mm nos 8 dias), com máxima alcançando 32°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
     "tem_alerta_severo": true,
     "tem_alerta_hoje": true,
-    "atualizacao_hora": "06/12/2026 às 10:41h",
+    "atualizacao_hora": "06/12/2026 às 10:55h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -587,13 +587,13 @@
     "sintese_tecnica_precisao": "Atenção para Alerta Amarelo de Chuvas Intensas nº 56620 na janela 00:00 às 24:00h: média contínua estimada em 10.0 mm com teto convectivo de até 50 mm e rajadas de 40 a 60 km/h."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "06/12/2026 às 10:37h",
-    "emissao_iso": "2026-12-06T10:37:03-03:00",
-    "generation_epoch_ms": 1796564223881,
+    "emissao": "06/12/2026 às 10:51h",
+    "emissao_iso": "2026-12-06T10:51:14-03:00",
+    "generation_epoch_ms": 1796565074146,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
-      "media_mm": 8.7,
-      "max_mm": 12.2,
+      "media_mm": 9.2,
+      "max_mm": 13.2,
       "estacoes_ativas": 6
     },
     "inea_boletim_publicado_em": "03/12/2026 às 06h30",
@@ -1996,8 +1996,8 @@
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-06T13:41:25Z",
-      "captura_brt": "2026-12-06 10:41",
+      "captura_utc": "2026-12-06T13:55:21Z",
+      "captura_brt": "2026-12-06 10:55",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -2010,7 +2010,7 @@
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-06T10:41:25-03:00",
+      "atualizado_em": "2026-12-06T10:55:21-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -3574,7 +3574,7 @@
         "chuva_1h": 2.6,
         "chuva_24h": 10.6,
         "chuva_96h": 107.2,
-        "leitura": "2026-12-06 10:30:00"
+        "leitura": "2026-12-06 10:50:00"
       },
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
@@ -3592,12 +3592,12 @@
         "dia_semana": "Domingo",
         "intensidade_chuva": "Chuvas Intensas / Pancadas",
         "chuva_media_modelos_mm": 10.0,
-        "chuva_p25_mm": 8.7,
+        "chuva_p25_mm": 9.2,
         "chuva_p50_mm": 10.0,
         "chuva_p75_mm": 25.0,
         "chuva_p90_teto_mm": 50.0,
         "probabilistico": {
-          "p25_mm": 8.7,
+          "p25_mm": 9.2,
           "p50_mm": 10.0,
           "p75_mm": 25.0,
           "p90_teto_mm": 50.0,
@@ -3605,7 +3605,7 @@
           "qtd_fontes_numericas": 9
         },
         "chuva_pico_convectivo_mm": 50.0,
-        "faixa_oficial": "10.0 mm (P50) • Faixa 8.7–50.0 mm • Até 50 mm (Alerta INMET)",
+        "faixa_oficial": "10.0 mm (P50) • Faixa 9.2–50.0 mm • Até 50 mm (Alerta INMET)",
         "chuva_prob_pct": 91,
         "tem_alerta_inmet": true,
         "alerta_inmet_id": 56620,
@@ -3682,8 +3682,8 @@
           "gfs_prob_pct": 100,
           "icon_mm": 8.5,
           "icon_prob_pct": 75,
-          "observado_hoje_media_mm": 8.7,
-          "observado_hoje_max_mm": 12.2
+          "observado_hoje_media_mm": 9.2,
+          "observado_hoje_max_mm": 13.2
         }
       },
       {
@@ -4346,7 +4346,7 @@
       "impacto": "Hoje sob Alerta Amarelo de Chuvas Intensas (20–30 mm/h ou até 50 mm/dia). Próximos dias com Alerta de Tempestade (nº 56614 e nº 56617)."
     }
   ],
-  "sinopse_geral": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 06/12 (Domingo) a 13/12 (Domingo) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Comparativo das 2 últimas Cartas Sinóticas da Marinha (02/12 00 UTC → 03/12 00 UTC): avanço frontal significativo de ~1240 km em direção ao RJ (frente fria passou de ~1627 km para ~387 km de Rio das Ostras). Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W). Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 22°C no domingo (06/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em chuvas intensas localizadas em forma de pancadas com raios e trovoadas (10.0 mm (P50) • Faixa 8.7–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Chuvas Intensas nº 56620 do INMET).\n\nO forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 50 a 55 mm, CAPE 0 a 100 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 53 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Nível 1 para Chuva Intensa. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Chuvas Intensas e Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,86 m (Status: Vigilância, ocupação de calha em 65% e ampla margem de segurança de 0,98 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na segunda-feira (07/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (18°C a 27°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 3.2–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56614 do INMET). Na terça-feira (08/12) e na quarta-feira (09/12), o padrão de aproximação / passagem de frente fria mantém variação de nuvens e chuva prevista de 10.0 mm (P50) • Faixa 4.2–50.0 mm • Até 50 mm (Alerta INMET) (sob Alerta Amarelo de Tempestade nº 56617 do INMET) e 3.6 mm (P50) • P25–P90: 0.0–11.4 mm (75%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 3,0 a 3,5 m (Mar Grosso) e aviso de vento forte vigente, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+  "sinopse_geral": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 06/12 (Domingo) a 13/12 (Domingo) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Comparativo das 2 últimas Cartas Sinóticas da Marinha (02/12 00 UTC → 03/12 00 UTC): avanço frontal significativo de ~1240 km em direção ao RJ (frente fria passou de ~1627 km para ~387 km de Rio das Ostras). Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W). Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 22°C no domingo (06/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em chuvas intensas localizadas em forma de pancadas com raios e trovoadas (10.0 mm (P50) • Faixa 9.2–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Chuvas Intensas nº 56620 do INMET).\n\nO forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 50 a 55 mm, CAPE 0 a 100 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 53 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Nível 1 para Chuva Intensa. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Chuvas Intensas e Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,86 m (Status: Vigilância, ocupação de calha em 65% e ampla margem de segurança de 0,98 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na segunda-feira (07/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (18°C a 27°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 3.2–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56614 do INMET). Na terça-feira (08/12) e na quarta-feira (09/12), o padrão de aproximação / passagem de frente fria mantém variação de nuvens e chuva prevista de 10.0 mm (P50) • Faixa 4.2–50.0 mm • Até 50 mm (Alerta INMET) (sob Alerta Amarelo de Tempestade nº 56617 do INMET) e 3.6 mm (P50) • P25–P90: 0.0–11.4 mm (75%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 3,0 a 3,5 m (Mar Grosso) e aviso de vento forte vigente, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
   "sinopse_estruturada": {
     "periodo": "06/12 (Domingo) a 13/12 (Domingo)",
     "evolucao_3_dias": [
@@ -4396,7 +4396,7 @@
           },
           "chuva": {
             "label": "CHUVA",
-            "val": "10.0 mm (91% • P25–P90: 8.7–50.0 mm • Teto 50 mm)",
+            "val": "10.0 mm (91% • P25–P90: 9.2–50.0 mm • Teto 50 mm)",
             "icon": "cloud-rain"
           },
           "mar": {
@@ -4618,7 +4618,7 @@
     "ordem_1_atmosfera": {
       "titulo": "1. Configuração Sinótica Regional & Dinâmica Atmosférica",
       "badge": "MASSA TROPICAL ÚMIDA • CONVECÇÃO DIURNA",
-      "texto": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 06/12 (Domingo) a 13/12 (Domingo) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Comparativo das 2 últimas Cartas Sinóticas da Marinha (02/12 00 UTC → 03/12 00 UTC): avanço frontal significativo de ~1240 km em direção ao RJ (frente fria passou de ~1627 km para ~387 km de Rio das Ostras). Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W). Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 22°C no domingo (06/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em chuvas intensas localizadas em forma de pancadas com raios e trovoadas (10.0 mm (P50) • Faixa 8.7–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Chuvas Intensas nº 56620 do INMET).",
+      "texto": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 06/12 (Domingo) a 13/12 (Domingo) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Comparativo das 2 últimas Cartas Sinóticas da Marinha (02/12 00 UTC → 03/12 00 UTC): avanço frontal significativo de ~1240 km em direção ao RJ (frente fria passou de ~1627 km para ~387 km de Rio das Ostras). Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W). Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 22°C no domingo (06/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em chuvas intensas localizadas em forma de pancadas com raios e trovoadas (10.0 mm (P50) • Faixa 9.2–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Chuvas Intensas nº 56620 do INMET).",
       "pilares": [
         {
           "label": "Modelos BR + Globais (96h)",
@@ -4652,11 +4652,11 @@
         },
         {
           "nome": "Rocha Leão / REBIO",
-          "valor": "13,0 mm (24h)"
+          "valor": "13,2 mm (24h)"
         },
         {
           "nome": "Tartaruga / Orla",
-          "valor": "13,0 mm (24h)"
+          "valor": "13,7 mm (24h)"
         }
       ]
     },
@@ -4818,7 +4818,7 @@
         },
         "chuva": {
           "label": "CHUVA",
-          "val": "10.0 mm (91% • P25–P90: 8.7–50.0 mm • Teto 50 mm)",
+          "val": "10.0 mm (91% • P25–P90: 9.2–50.0 mm • Teto 50 mm)",
           "icon": "cloud-rain"
         },
         "mar": {
@@ -6003,7 +6003,7 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-06T13:37:50.336503"
+    "atualizado_em": "2026-12-06T13:51:59.968251"
   },
   "vime_inmet": {
     "vime_schema_version": 4,
@@ -7404,8 +7404,8 @@
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-06T13:41:25Z",
-    "captura_brt": "2026-12-06 10:41",
+    "captura_utc": "2026-12-06T13:55:21Z",
+    "captura_brt": "2026-12-06 10:55",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -7417,8 +7417,8 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "06/12/2026 10:41",
-    "atualizacao_iso": "2026-12-06T10:41:50.195767-03:00",
+    "atualizacao_brt": "06/12/2026 10:55",
+    "atualizacao_iso": "2026-12-06T10:55:44.073457-03:00",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
       "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-06&modo=ehf",
@@ -7426,10 +7426,10 @@
       "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
     },
     "agora": {
-      "ic_rede_c": 21.3,
+      "ic_rede_c": 21.4,
       "temp_rede_c": 20.7,
-      "ur_rede_pct": 96,
-      "sensacao_rede_c": 23.6,
+      "ur_rede_pct": 95,
+      "sensacao_rede_c": 23.1,
       "faixa_instantanea": {
         "faixa": "Conforto Térmico (< 27°C)",
         "cor": "#10B981"
@@ -7459,10 +7459,10 @@
         {
           "codigo": "IRIODA16",
           "nome": "Cantagalo / Extensão do Bosque",
-          "temp_c": 20.5,
+          "temp_c": 20.7,
           "ur_pct": 96,
-          "sensacao_c": 23.9,
-          "ic_c": 21.1,
+          "sensacao_c": 23.6,
+          "ic_c": 21.3,
           "ic_max_hoje": 21.7,
           "hora_ic_max_hoje": "09:29",
           "temp_max_hoje": 21.1,
@@ -7473,37 +7473,16 @@
           "cor_pico_hoje": "#10B981",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-06 10:34:00",
+          "ultima_leitura": "2026-12-06 10:48:12",
           "lat": -22.440357,
           "lon": -41.953913
-        },
-        {
-          "codigo": "IRIODA15",
-          "nome": "Rocha Leão / REBIO União",
-          "temp_c": 20.5,
-          "ur_pct": 95,
-          "sensacao_c": 24.0,
-          "ic_c": 21.1,
-          "ic_max_hoje": 21.2,
-          "hora_ic_max_hoje": "09:14",
-          "temp_max_hoje": 20.6,
-          "hora_temp_max_hoje": "09:14",
-          "temp_pico_ic_hoje": 20.6,
-          "ur_pico_ic_hoje": 94,
-          "faixa_pico_hoje": "Conforto Térmico (< 27°C)",
-          "cor_pico_hoje": "#10B981",
-          "faixa": "Conforto Térmico (< 27°C)",
-          "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-06 10:33:56",
-          "lat": -22.426845,
-          "lon": -42.020862
         },
         {
           "codigo": "IRIODA6",
           "nome": "Escola Jacinto (Costazul)",
           "temp_c": 20.6,
           "ur_pct": 99,
-          "sensacao_c": 24.5,
+          "sensacao_c": 24.2,
           "ic_c": 21.3,
           "ic_max_hoje": 21.6,
           "hora_ic_max_hoje": "10:09",
@@ -7515,17 +7494,17 @@
           "cor_pico_hoje": "#10B981",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-06 10:33:49",
+          "ultima_leitura": "2026-12-06 10:48:13",
           "lat": -22.527074,
           "lon": -41.957646
         },
         {
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
-          "temp_c": 21.1,
+          "temp_c": 21.0,
           "ur_pct": 93,
-          "sensacao_c": 23.4,
-          "ic_c": 21.7,
+          "sensacao_c": 22.6,
+          "ic_c": 21.6,
           "ic_max_hoje": 21.9,
           "hora_ic_max_hoje": "09:44",
           "temp_max_hoje": 21.3,
@@ -7536,28 +7515,49 @@
           "cor_pico_hoje": "#10B981",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-06 10:33:57",
+          "ultima_leitura": "2026-12-06 10:48:10",
           "lat": -22.531291,
           "lon": -41.957444
+        },
+        {
+          "codigo": "IRIODA15",
+          "nome": "Rocha Leão / REBIO União",
+          "temp_c": 20.6,
+          "ur_pct": 94,
+          "sensacao_c": 23.5,
+          "ic_c": 21.2,
+          "ic_max_hoje": 21.2,
+          "hora_ic_max_hoje": "10:48",
+          "temp_max_hoje": 20.6,
+          "hora_temp_max_hoje": "10:48",
+          "temp_pico_ic_hoje": 20.6,
+          "ur_pico_ic_hoje": 94,
+          "faixa_pico_hoje": "Conforto Térmico (< 27°C)",
+          "cor_pico_hoje": "#10B981",
+          "faixa": "Conforto Térmico (< 27°C)",
+          "cor_hex": "#10B981",
+          "ultima_leitura": "2026-12-06 10:48:05",
+          "lat": -22.426845,
+          "lon": -42.020862
         },
         {
           "codigo": "ICASIM5",
           "nome": "Barra de São João / Praiamar",
           "temp_c": 20.8,
           "ur_pct": 95,
-          "sensacao_c": 22.1,
+          "sensacao_c": 21.5,
           "ic_c": 21.4,
-          "ic_max_hoje": 21.5,
-          "hora_ic_max_hoje": "00:04",
+          "ic_max_hoje": 21.6,
+          "hora_ic_max_hoje": "10:39",
           "temp_max_hoje": 21.0,
           "hora_temp_max_hoje": "00:04",
-          "temp_pico_ic_hoje": 21.0,
-          "ur_pico_ic_hoje": 91,
+          "temp_pico_ic_hoje": 20.9,
+          "ur_pico_ic_hoje": 96,
           "faixa_pico_hoje": "Conforto Térmico (< 27°C)",
           "cor_pico_hoje": "#10B981",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-06 10:33:54",
+          "ultima_leitura": "2026-12-06 10:48:16",
           "lat": -22.573707,
           "lon": -41.985545
         }
@@ -8328,7 +8328,7 @@
           }
         ]
       },
-      "captura_brt": "2026-12-06 10:41"
+      "captura_brt": "2026-12-06 10:55"
     },
     "previsao_8dias_calor": [
       {
@@ -8616,7 +8616,7 @@
     "sala_situacao": "Sala de Situação INEA",
     "titulo": "Boletim Hidrometeorológico Oficial",
     "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-    "data_coleta": "2026-12-06 10:38:47 BRT",
+    "data_coleta": "2026-12-06 10:52:58 BRT",
     "publicado_em": "03/12/2026 às 06h30",
     "fonte_pdf_sha256": "fc216519c4ae1192",
     "pdf_bytes": 601610,
@@ -9123,7 +9123,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-06 00z",
-    "atualizacao": "06/12/2026 10:38",
+    "atualizacao": "06/12/2026 10:52",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -9209,7 +9209,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "06/12/2026",
-    "atualizacao": "06/12/2026 10:38",
+    "atualizacao": "06/12/2026 10:52",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/06-12-2026-previsao-de-riscos-geo-hidrologicos-1",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -9387,7 +9387,7 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-06T13:40:21.733737",
+    "atualizado_em": "2026-12-06T13:54:30.232411",
     "proxima_mare": {
       "tipo": "BAIXA-MAR",
       "hora": "18:34",
