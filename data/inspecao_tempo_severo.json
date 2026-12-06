@@ -3,7 +3,7 @@
   "status_geral_cor": "danger",
   "tem_alerta_severo": true,
   "tem_alerta_hoje": true,
-  "atualizacao_hora": "06/12/2026 às 16:07h",
+  "atualizacao_hora": "06/12/2026 às 17:03h",
   "cidade": "Rio das Ostras - RJ",
   "dias_inspecionados": [
     {
@@ -18,25 +18,25 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 24.5,
+        "media_continua_modelos_mm": 23.8,
         "teto_tempestade_alerta_mm": 50.0,
-        "faixa_completa_txt": "24.5 mm (Média) • Até 50 mm (Teto Alerta)",
+        "faixa_completa_txt": "23.8 mm (Média) • Até 50 mm (Teto Alerta)",
         "taxa_horaria_pico": "20 a 30 mm/h",
         "janela_critica_horaria": "00:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "18.4 a 42.5 mm",
+            "volume_estimado": "17.9 a 42.5 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "24.5 a 50.0 mm",
+            "volume_estimado": "23.8 a 50.0 mm",
             "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "30.6 a 67.5 mm",
+            "volume_estimado": "29.8 a 67.5 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -50,7 +50,7 @@
       },
       "vento": {
         "rajada_faixa": "40 a 60 km/h",
-        "rajada_pico_modelado_kmh": 37.8,
+        "rajada_pico_modelado_kmh": 43.7,
         "horario_pico": "Entre 14h e 18h (pico por volta das 17:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -164,9 +164,9 @@
       },
       "vento": {
         "rajada_faixa": "40 a 60 km/h",
-        "rajada_pico_modelado_kmh": 23.1,
+        "rajada_pico_modelado_kmh": 32.6,
         "horario_pico": "Entre 14h e 18h (pico por volta das 11:00)",
-        "direcao_pico": "Sul-Sudoeste (SSW)",
+        "direcao_pico": "Sul (S)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -189,25 +189,25 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 3.4,
-        "teto_tempestade_alerta_mm": 10.4,
-        "faixa_completa_txt": "3.4 mm",
+        "media_continua_modelos_mm": 2.4,
+        "teto_tempestade_alerta_mm": 8.7,
+        "faixa_completa_txt": "2.4 mm",
         "taxa_horaria_pico": "< 5 mm/h",
         "janela_critica_horaria": "00:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "2.5 a 3.7 mm",
+            "volume_estimado": "1.8 a 2.6 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "3.4 a 10.4 mm",
+            "volume_estimado": "2.4 a 8.7 mm",
             "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "4.2 a 5.1 mm",
+            "volume_estimado": "3.0 a 3.6 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -220,10 +220,10 @@
         }
       },
       "vento": {
-        "rajada_faixa": "Até 37 km/h",
-        "rajada_pico_modelado_kmh": 37.3,
+        "rajada_faixa": "Até 29 km/h",
+        "rajada_pico_modelado_kmh": 29.0,
         "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
-        "direcao_pico": "Leste-Sudeste (ESE)",
+        "direcao_pico": "Leste (E)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -246,25 +246,25 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 4.2,
+        "media_continua_modelos_mm": 3.6,
         "teto_tempestade_alerta_mm": 13.1,
-        "faixa_completa_txt": "4.2 mm",
+        "faixa_completa_txt": "3.6 mm",
         "taxa_horaria_pico": "< 5 mm/h",
         "janela_critica_horaria": "00:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "3.2 a 4.6 mm",
+            "volume_estimado": "2.7 a 4.0 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "4.2 a 13.1 mm",
+            "volume_estimado": "3.6 a 13.1 mm",
             "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "5.2 a 6.3 mm",
+            "volume_estimado": "4.5 a 5.4 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -277,9 +277,9 @@
         }
       },
       "vento": {
-        "rajada_faixa": "Até 39 km/h",
-        "rajada_pico_modelado_kmh": 39.2,
-        "horario_pico": "Entre 14h e 18h (pico por volta das 12:00)",
+        "rajada_faixa": "Até 28 km/h",
+        "rajada_pico_modelado_kmh": 28.2,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
@@ -303,25 +303,25 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 7.1,
+        "media_continua_modelos_mm": 5.9,
         "teto_tempestade_alerta_mm": 23.3,
-        "faixa_completa_txt": "7.1 mm",
+        "faixa_completa_txt": "5.9 mm",
         "taxa_horaria_pico": "< 5 mm/h",
         "janela_critica_horaria": "00:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "5.3 a 7.8 mm",
+            "volume_estimado": "4.4 a 6.5 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "7.1 a 23.3 mm",
+            "volume_estimado": "5.9 a 23.3 mm",
             "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "8.9 a 10.6 mm",
+            "volume_estimado": "7.4 a 8.9 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -334,10 +334,10 @@
         }
       },
       "vento": {
-        "rajada_faixa": "Até 17 km/h",
-        "rajada_pico_modelado_kmh": 17.4,
-        "horario_pico": "Entre 14h e 18h (pico por volta das 12:00)",
-        "direcao_pico": "Sul-Sudeste (SSE)",
+        "rajada_faixa": "Até 16 km/h",
+        "rajada_pico_modelado_kmh": 16.4,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
+        "direcao_pico": "Oeste (W)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -360,25 +360,25 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 3.7,
+        "media_continua_modelos_mm": 4.0,
         "teto_tempestade_alerta_mm": 20.8,
-        "faixa_completa_txt": "3.7 mm",
+        "faixa_completa_txt": "4.0 mm",
         "taxa_horaria_pico": "< 5 mm/h",
         "janela_critica_horaria": "12:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "2.8 a 4.1 mm",
+            "volume_estimado": "3.0 a 4.4 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "3.7 a 20.8 mm",
+            "volume_estimado": "4.0 a 20.8 mm",
             "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "4.6 a 5.6 mm",
+            "volume_estimado": "5.0 a 6.0 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -391,10 +391,10 @@
         }
       },
       "vento": {
-        "rajada_faixa": "Até 23 km/h",
-        "rajada_pico_modelado_kmh": 23.1,
+        "rajada_faixa": "Até 20 km/h",
+        "rajada_pico_modelado_kmh": 20.5,
         "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
-        "direcao_pico": "Sul-Sudeste (SSE)",
+        "direcao_pico": "Leste-Sudeste (ESE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -417,25 +417,25 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 4.6,
+        "media_continua_modelos_mm": 6.6,
         "teto_tempestade_alerta_mm": 11.0,
-        "faixa_completa_txt": "4.6 mm",
+        "faixa_completa_txt": "6.6 mm",
         "taxa_horaria_pico": "< 5 mm/h",
         "janela_critica_horaria": "00:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "3.4 a 5.1 mm",
+            "volume_estimado": "4.9 a 7.3 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "4.6 a 11.0 mm",
+            "volume_estimado": "6.6 a 11.0 mm",
             "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "5.8 a 6.9 mm",
+            "volume_estimado": "8.2 a 9.9 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -448,10 +448,10 @@
         }
       },
       "vento": {
-        "rajada_faixa": "Até 19 km/h",
-        "rajada_pico_modelado_kmh": 19.2,
-        "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
-        "direcao_pico": "Leste-Sudeste (ESE)",
+        "rajada_faixa": "Até 22 km/h",
+        "rajada_pico_modelado_kmh": 22.2,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 14:00)",
+        "direcao_pico": "Leste (E)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -475,25 +475,25 @@
     "granizo": false,
     "granizo_detalhe": "Sem previsão de granizo.",
     "chuva": {
-      "media_continua_modelos_mm": 24.5,
+      "media_continua_modelos_mm": 23.8,
       "teto_tempestade_alerta_mm": 50.0,
-      "faixa_completa_txt": "24.5 mm (Média) • Até 50 mm (Teto Alerta)",
+      "faixa_completa_txt": "23.8 mm (Média) • Até 50 mm (Teto Alerta)",
       "taxa_horaria_pico": "20 a 30 mm/h",
       "janela_critica_horaria": "00:00 às 24:00h",
       "distribuicao_geografica": {
         "orla_costeira": {
           "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-          "volume_estimado": "18.4 a 42.5 mm",
+          "volume_estimado": "17.9 a 42.5 mm",
           "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
         },
         "centro_urbano": {
           "regiao": "Centro Urbano & Baixadas",
-          "volume_estimado": "24.5 a 50.0 mm",
+          "volume_estimado": "23.8 a 50.0 mm",
           "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
         },
         "regiao_rural": {
           "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-          "volume_estimado": "30.6 a 67.5 mm",
+          "volume_estimado": "29.8 a 67.5 mm",
           "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
         }
       },
@@ -507,7 +507,7 @@
     },
     "vento": {
       "rajada_faixa": "40 a 60 km/h",
-      "rajada_pico_modelado_kmh": 37.8,
+      "rajada_pico_modelado_kmh": 43.7,
       "horario_pico": "Entre 14h e 18h (pico por volta das 17:00)",
       "direcao_pico": "Nordeste (NE)",
       "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -577,5 +577,5 @@
       "Em caso de emergência ou alagamentos pontuais, acione a Defesa Civil Municipal pelo telefone 199 ou o Corpo de Bombeiros pelo 193."
     ]
   },
-  "sintese_tecnica_precisao": "Atenção para Alerta Amarelo de Chuvas Intensas nº 56620 na janela 00:00 às 24:00h: média contínua estimada em 24.5 mm com teto convectivo de até 50 mm e rajadas de 40 a 60 km/h."
+  "sintese_tecnica_precisao": "Atenção para Alerta Amarelo de Chuvas Intensas nº 56620 na janela 00:00 às 24:00h: média contínua estimada em 23.8 mm com teto convectivo de até 50 mm e rajadas de 40 a 60 km/h."
 }
