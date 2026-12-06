@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "05/12/2026 22:49",
-  "atualizacao_iso": "2026-12-05T22:49:18.941383-03:00",
+  "atualizacao_brt": "05/12/2026 23:38",
+  "atualizacao_iso": "2026-12-05T23:38:03.445107-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-05&modo=ehf",
@@ -8,10 +8,10 @@
     "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
   },
   "agora": {
-    "ic_rede_c": 21.0,
-    "temp_rede_c": 20.5,
-    "ur_rede_pct": 94,
-    "sensacao_rede_c": 23.5,
+    "ic_rede_c": 20.9,
+    "temp_rede_c": 20.4,
+    "ur_rede_pct": 93,
+    "sensacao_rede_c": 23.3,
     "faixa_instantanea": {
       "faixa": "Conforto Térmico (< 27°C)",
       "cor": "#10B981"
@@ -42,8 +42,8 @@
         "codigo": "IRIODA16",
         "nome": "Cantagalo / Extensão do Bosque",
         "temp_c": 20.8,
-        "ur_pct": 91,
-        "sensacao_c": 23.9,
+        "ur_pct": 89,
+        "sensacao_c": 23.4,
         "ic_c": 21.3,
         "ic_max_hoje": 25.3,
         "hora_ic_max_hoje": "14:04",
@@ -55,17 +55,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-05 22:41:26",
+        "ultima_leitura": "2026-12-05 23:30:01",
         "lat": -22.440357,
         "lon": -41.953913
       },
       {
         "codigo": "IRIODA15",
         "nome": "Rocha Leão / REBIO União",
-        "temp_c": 19.9,
+        "temp_c": 19.8,
         "ur_pct": 95,
-        "sensacao_c": 23.1,
-        "ic_c": 19.9,
+        "sensacao_c": 23.0,
+        "ic_c": 19.8,
         "ic_max_hoje": 25.1,
         "hora_ic_max_hoje": "12:19",
         "temp_max_hoje": 24.8,
@@ -76,17 +76,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-05 22:41:26",
+        "ultima_leitura": "2026-12-05 23:30:14",
         "lat": -22.426845,
         "lon": -42.020862
       },
       {
         "codigo": "IRIODA6",
         "nome": "Escola Jacinto (Costazul)",
-        "temp_c": 20.2,
+        "temp_c": 20.0,
         "ur_pct": 99,
-        "sensacao_c": 23.9,
-        "ic_c": 20.9,
+        "sensacao_c": 23.6,
+        "ic_c": 20.6,
         "ic_max_hoje": 25.3,
         "hora_ic_max_hoje": "12:04",
         "temp_max_hoje": 24.9,
@@ -97,17 +97,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-05 22:41:18",
+        "ultima_leitura": "2026-12-05 23:30:22",
         "lat": -22.527074,
         "lon": -41.957646
       },
       {
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
-        "temp_c": 20.8,
-        "ur_pct": 91,
-        "sensacao_c": 23.3,
-        "ic_c": 21.3,
+        "temp_c": 20.9,
+        "ur_pct": 90,
+        "sensacao_c": 23.4,
+        "ic_c": 21.4,
         "ic_max_hoje": 24.8,
         "hora_ic_max_hoje": "13:54",
         "temp_max_hoje": 24.6,
@@ -118,17 +118,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-05 22:41:11",
+        "ultima_leitura": "2026-12-05 23:30:17",
         "lat": -22.531291,
         "lon": -41.957444
       },
       {
         "codigo": "ICASIM5",
         "nome": "Barra de São João / Praiamar",
-        "temp_c": 20.8,
+        "temp_c": 20.7,
         "ur_pct": 93,
-        "sensacao_c": 23.5,
-        "ic_c": 21.4,
+        "sensacao_c": 23.3,
+        "ic_c": 21.3,
         "ic_max_hoje": 24.5,
         "hora_ic_max_hoje": "12:09",
         "temp_max_hoje": 24.1,
@@ -139,7 +139,7 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-05 22:41:07",
+        "ultima_leitura": "2026-12-05 23:30:07",
         "lat": -22.573707,
         "lon": -41.985545
       }
@@ -910,7 +910,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-05 22:49"
+    "captura_brt": "2026-12-05 23:37"
   },
   "previsao_8dias_calor": [
     {
