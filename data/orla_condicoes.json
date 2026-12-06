@@ -1,11 +1,11 @@
 {
-  "status_geral": "Aviso de Mar Grosso Vigente da Marinha (nº 841/2026)",
-  "badge": "MAR GROSSO",
-  "badge_tipo": "danger",
-  "aviso_ativo": true,
-  "aviso_numero": "841/2026",
-  "aviso_tipo": "MAR GROSSO",
-  "mar_ondas": "3,0 a 3,5 m (Mar Grosso)",
+  "status_geral": "Sem avisos de mau tempo vigentes na orla",
+  "badge": "NORMALIDADE",
+  "badge_tipo": "success",
+  "aviso_ativo": false,
+  "aviso_numero": null,
+  "aviso_tipo": "NORMALIDADE",
+  "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "fonte_marinha": "Marinha do Brasil (CHM / SMM - Área Delta)",
   "fonte_balneabilidade": "INEA - Instituto Estadual do Ambiente (Boletim nº 20)",
   "nota_rodape": "Em dias de aviso da Marinha, respeite as bandeiras de sinalização dos Guarda-Vidas do Corpo de Bombeiros (193).",
@@ -39,10 +39,10 @@
       "perfil": "Orla oceânica extensa com ondas expressivas e orla urbanizada",
       "dias": {
         "d0": {
-          "estado": "Agitado (Mar Grosso ao Largo)",
-          "ondas": "1,5 a 2,2 m (3,0 a 3,5 m ao largo)",
-          "badge": "danger",
-          "detalhe": "Swell de SE/S • Aviso de Mar Grosso nº 841/2026 na Área Delta (Até 45 km/h)"
+          "estado": "Moderado a Agitado",
+          "ondas": "1,2 a 1,6 m",
+          "badge": "warning",
+          "detalhe": "Swell de SE/E • Arrebentação regular e mar arejado"
         },
         "d1": {
           "estado": "Moderado",
@@ -214,10 +214,10 @@
       "perfil": "Orla selvagem de mar aberto na divisa norte com Macaé",
       "dias": {
         "d0": {
-          "estado": "Agitado (Mar Grosso ao Largo)",
-          "ondas": "1,5 a 2,2 m (3,0 a 3,5 m ao largo)",
-          "badge": "danger",
-          "detalhe": "Mar aberto • Aviso de Mar Grosso nº 841/2026 na Área Delta (Até 45 km/h)"
+          "estado": "Moderado a Agitado",
+          "ondas": "1,2 a 1,6 m",
+          "badge": "warning",
+          "detalhe": "Ondas de mar aberto, atenção a correntezas"
         },
         "d1": {
           "estado": "Moderado a Agitado",
@@ -266,7 +266,7 @@
         "d0": {
           "estado": "Agitado / Correnteza",
           "ondas": "0,8 a 1,2 m",
-          "badge": "danger",
+          "badge": "warning",
           "detalhe": "Correnteza de vazante fluvial nas trocas de maré"
         },
         "d1": {
@@ -289,10 +289,10 @@
       "perfil": "Área de preservação ambiental com vegetação nativa de restinga",
       "dias": {
         "d0": {
-          "estado": "Agitado (Mar Grosso ao Largo)",
-          "ondas": "1,4 a 2,0 m",
-          "badge": "danger",
-          "detalhe": "Mar aberto • Aviso de Mar Grosso nº 841/2026 na Área Delta (Até 45 km/h)"
+          "estado": "Moderado",
+          "ondas": "1,2 a 1,6 m",
+          "badge": "warning",
+          "detalhe": "Mar aberto, ondas consistentes para surf e trilhas"
         },
         "d1": {
           "estado": "Moderado",
@@ -312,9 +312,9 @@
   "praias": [
     {
       "praia": "Praia de Costazul",
-      "detalhes": "Ondas 1,5 a 2,2 m (3,0 a 3,5 m ao largo) • Agitado (Mar Grosso ao Largo)",
+      "detalhes": "Ondas 1,2 a 1,6 m • Moderado a Agitado",
       "status": "Atenção",
-      "badge": "danger",
+      "badge": "warning",
       "icone": "waves"
     },
     {
@@ -361,9 +361,9 @@
     },
     {
       "praia": "Praia do Mar do Norte",
-      "detalhes": "Ondas 1,5 a 2,2 m (3,0 a 3,5 m ao largo) • Agitado (Mar Grosso ao Largo)",
+      "detalhes": "Ondas 1,2 a 1,6 m • Moderado a Agitado",
       "status": "Atenção",
-      "badge": "danger",
+      "badge": "warning",
       "icone": "waves"
     },
     {
@@ -377,14 +377,14 @@
       "praia": "Boca da Barra",
       "detalhes": "Ondas 0,8 a 1,2 m • Agitado / Correnteza",
       "status": "Atenção",
-      "badge": "danger",
+      "badge": "warning",
       "icone": "waves"
     },
     {
       "praia": "Praia Virgem / Itapebussus",
-      "detalhes": "Ondas 1,4 a 2,0 m • Agitado (Mar Grosso ao Largo)",
+      "detalhes": "Ondas 1,2 a 1,6 m • Moderado",
       "status": "Atenção",
-      "badge": "danger",
+      "badge": "warning",
       "icone": "waves"
     }
   ],
@@ -392,10 +392,10 @@
     "estacao": "Terminal de Imbetiba (Macaé / Rio das Ostras)",
     "data": "2026-12-06",
     "proxima_mare": {
-      "tipo": "BAIXA-MAR",
-      "hora": "18:34",
-      "altura": 0.15,
-      "rotulo": "Baixa-mar (0.1 m)"
+      "tipo": "PREAMAR",
+      "hora": "00:47",
+      "altura": 1.45,
+      "rotulo": "Preia-mar (1.4 m)"
     },
     "mares_do_dia": [
       {
