@@ -15,8 +15,8 @@
   "validade": "Aviso nº 841/2026 válido de 05/12 às 09:00h até 06/12 às 15:00h",
   "mar_ondas": "3,0 a 3,5 m (Mar Grosso)",
   "restricao": "Atenção a pescadores, navegantes e banhistas na Área Delta: força 4-5 beaufort (Até 45 km/h) e ondas de 3,0 a 3,5 m (Mar Grosso), válidos de 05/12 às 09:00h até 06/12 às 15:00h.",
-  "atualizacao_brt": "06/12/2026 às 11:31h BRT",
-  "atualizacao_utc": "2026-12-06T14:31:04.081154+00:00",
+  "atualizacao_brt": "06/12/2026 às 11:36h BRT",
+  "atualizacao_utc": "2026-12-06T14:36:00.673167+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 5,
   "avisos_ativos": [
@@ -177,53 +177,31 @@
     {
       "ordem": 1,
       "mais_recente": true,
-      "arquivo": "C26120600.png",
-      "data_carta": "06/12/2026",
-      "horario": "06/12 00 UTC",
+      "arquivo": "C26120300.png",
+      "data_carta": "03/12/2026",
+      "horario": "03/12 00 UTC",
       "hora_utc": "00 UTC",
-      "emitida_em_utc": "2026-12-06T00:00:00+00:00",
-      "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-12/C26120600.png",
+      "emitida_em_utc": "2026-12-03T00:00:00+00:00",
+      "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-12/C26120300.png",
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_1.png",
       "analise": {
-        "dimensoes": "1500x2219",
-        "frente_fria_pixels_se": 51,
-        "frente_fria_pixels_rj_delta": 11,
-        "frente_fria_dist_rj_km": 419.0,
-        "frente_fria_na_area_delta": true,
-        "frente_fria_no_sudeste": true,
-        "frente_fria_alcance_lat": -18.5,
-        "baixas_ou_frente_quente_se_px": 0,
-        "zcit_ativa": true,
-        "classificacao_sinotica": "Frente Fria na Área Delta / Litoral RJ",
-        "resumo_tecnico": "Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~419 km de Rio das Ostras, alcance norte em 18.5°S/29.5°W).",
-        "frente_fria_alcance_lon": -29.5
+        "erro": "Pillow indisponível"
       }
     },
     {
       "ordem": 2,
       "mais_recente": false,
-      "arquivo": "C26120500.png",
-      "data_carta": "05/12/2026",
-      "horario": "05/12 00 UTC",
+      "arquivo": "C26120200.png",
+      "data_carta": "02/12/2026",
+      "horario": "02/12 00 UTC",
       "hora_utc": "00 UTC",
-      "emitida_em_utc": "2026-12-05T00:00:00+00:00",
-      "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-12/C26120500.png",
+      "emitida_em_utc": "2026-12-02T00:00:00+00:00",
+      "url": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-12/C26120200.png",
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_2.png",
       "analise": {
-        "dimensoes": "1500x2219",
-        "frente_fria_pixels_se": 141,
-        "frente_fria_pixels_rj_delta": 13,
-        "frente_fria_dist_rj_km": 416.0,
-        "frente_fria_na_area_delta": true,
-        "frente_fria_no_sudeste": true,
-        "frente_fria_alcance_lat": -17.6,
-        "baixas_ou_frente_quente_se_px": 0,
-        "zcit_ativa": true,
-        "classificacao_sinotica": "Frente Fria na Área Delta / Litoral RJ",
-        "resumo_tecnico": "Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~416 km de Rio das Ostras, alcance norte em 17.6°S/34.8°W).",
-        "frente_fria_alcance_lon": -34.8
+        "erro": "Pillow indisponível"
       }
     }
   ],
@@ -233,10 +211,10 @@
     "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
     "portal_status": "cloudflare_challenge_block",
     "portal_bloqueado_cloudflare": true,
-    "frente_fria_ativa_rj_delta": true,
-    "frente_fria_no_sudeste": true,
-    "frente_fria_dist_atual_km": 419.0,
-    "frente_fria_dist_anterior_km": 416.0,
-    "evolucao_sinotica": "Cartas Sinóticas da Marinha (05/12 00 UTC e 06/12 00 UTC): Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~419 km de Rio das Ostras, alcance norte em 18.5°S/29.5°W)."
+    "frente_fria_ativa_rj_delta": false,
+    "frente_fria_no_sudeste": false,
+    "frente_fria_dist_atual_km": null,
+    "frente_fria_dist_anterior_km": null,
+    "evolucao_sinotica": "Cartas Sinóticas da Marinha (02/12 00 UTC e 03/12 00 UTC):"
   }
 }
