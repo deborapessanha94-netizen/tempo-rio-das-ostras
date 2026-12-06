@@ -12,9 +12,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Cloud,
-  CloudDrizzle,
-  CloudLightning,
   CloudRain,
   CloudSun,
   Compass,
@@ -86,8 +83,8 @@ import {
 import {
   buildDailyForecastCardModels,
   splitPillarParenDetail,
-  type ForecastCardIconKind,
 } from './services/forecastDailyCards';
+import { ForecastWeatherIcon } from './components/ForecastWeatherIcon';
 import {
   CENTRAL_EMERGENCIAS,
   PLANCON_AREAS_VULNERAVEIS,
@@ -3433,24 +3430,9 @@ export default function App() {
                           (boletimMeta as any)?.analise_precipitacao_multifonte?.previsto_por_dia,
                           openMeteo?.daily?.temperature_2m_min,
                           openMeteo?.daily?.temperature_2m_max,
-                          formatForecastDayChipMeta
+                          formatForecastDayChipMeta,
+                          boletimOficial
                         );
-                        const renderMiniIcon = (kind: ForecastCardIconKind) => {
-                          switch (kind) {
-                            case 'storm':
-                              return <CloudLightning className="w-6 h-6 text-[#FF8244] shrink-0" />;
-                            case 'rain':
-                              return <CloudRain className="w-6 h-6 text-sky-600 dark:text-sky-400 shrink-0" />;
-                            case 'drizzle':
-                              return <CloudDrizzle className="w-6 h-6 text-sky-500 dark:text-sky-400 shrink-0" />;
-                            case 'cloudy':
-                              return <Cloud className="w-6 h-6 text-slate-500 dark:text-slate-300 shrink-0" />;
-                            case 'partly-cloudy':
-                              return <CloudSun className="w-6 h-6 text-amber-500 dark:text-amber-400 shrink-0" />;
-                            case 'clear':
-                              return <Sun className="w-6 h-6 text-amber-500 dark:text-amber-400 shrink-0" />;
-                          }
-                        };
                         return (
                           <div
                             ref={forecastStripRef}
@@ -3510,7 +3492,7 @@ export default function App() {
 
                                   {/* Meio: Ícone de condição + chuva prevista */}
                                   <div className="flex items-center justify-between gap-2">
-                                    {renderMiniIcon(card.iconKind)}
+                                    <ForecastWeatherIcon kind={card.iconKind} />
                                     <span className="text-xs font-mono font-semibold text-slate-700 dark:text-[#E5E5E5]/90 tabular-nums whitespace-nowrap">
                                       {card.rainMmLabel}
                                     </span>

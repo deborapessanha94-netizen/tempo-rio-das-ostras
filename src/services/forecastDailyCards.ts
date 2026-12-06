@@ -1,10 +1,13 @@
 export type ForecastCardIconKind =
+  | 'sun-storm'
+  | 'sun-rain'
+  | 'sun-drizzle'
+  | 'partly-cloudy'
+  | 'clear'
   | 'storm'
   | 'rain'
   | 'drizzle'
-  | 'partly-cloudy'
-  | 'cloudy'
-  | 'clear';
+  | 'cloudy';
 
 export interface DailyCardViewModel {
   idx: number;
@@ -16,6 +19,7 @@ export interface DailyCardViewModel {
   hasAlert: boolean;
   alertTitle: string | null;
   iconKind: ForecastCardIconKind;
+  hasSun: boolean;
   rainMm: number | null;
   rainMmLabel: string;
   rainProb: number | null;
@@ -75,30 +79,82 @@ function parseCompactWave(marStr?: string | null): string | null {
   return mSingle ? `${mSingle[1].replace('.', ',')}m` : null;
 }
 
+export interface TurnoForecastBrief {
+  data_iso?: string;
+  turno_label?: string;
+  turno?: string;
+  tempo_icone?: string;
+  condicao_resumo?: string;
+  tempo_desc?: string;
+}
+
+function detectDaytimeSunSignal(
+  dItem: any,
+  turnosDia: TurnoForecastBrief[],
+  rainProb: number | null
+): boolean {
+  const dayTurnos = turnosDia.filter((t) => /manh|tarde/i.test(`${t.turno_label || ''} ${t.turno || ''}`));
+  if (dayTurnos.some((t) => t.tempo_icone === 'sun' || t.tempo_icone === 'cloud-sun')) {
+    return true;
+  }
+
+  const narrative = [
+    dItem?.subtitulo,
+    dItem?.pilares?.ceu?.val,
+    Array.isArray(dItem?.informe_populacao) ? dItem.informe_populacao.slice(0, 2).join(' ') : '',
+    dItem?.descricao,
+    ...dayTurnos.map((t) => `${t.condicao_resumo || ''} ${t.tempo_desc || ''}`),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  if (/\bsem sol\b|encoberto o dia todo/.test(narrative)) return false;
+
+  if (/\bsol\b|predom[íi]nio de sol|abertura|poucas nuvens|c[ée]u claro|parcialmente nublado|nebulosidade vari[aá]vel/.test(narrative)) {
+    return true;
+  }
+
+  const hasPreFrontalSunHeat =
+    /antes do aumento da nebulosidade|antes do aumento das nuvens|calor ao longo do dia.*a partir da tarde/.test(narrative);
+  if (hasPreFrontalSunHeat && !dItem?.alerta_inmet_id && (rainProb === null || rainProb < 92)) {
+    return true;
+  }
+
+  return false;
+}
+
 function classifyWeatherIconKind(
   dItem: any,
   rainMm: number | null,
-  rainProb: number | null
-): ForecastCardIconKind {
+  rainProb: number | null,
+  turnosDia: TurnoForecastBrief[]
+): { kind: ForecastCardIconKind; hasSun: boolean } {
   const headline = `${dItem?.intensidade_chuva || ''} ${dItem?.subtitulo || ''}`.toLowerCase();
+  const hasSun = detectDaytimeSunSignal(dItem, turnosDia, rainProb);
   const hasStormText = /tempestade|trovoad|raios|granizo/.test(headline);
+
   if (hasStormText || Boolean(dItem?.alerta_inmet_id)) {
-    return 'storm';
+    return { kind: hasSun ? 'sun-storm' : 'storm', hasSun };
   }
-  if (rainMm !== null && rainMm >= 2.0) {
-    return 'rain';
+  if (rainMm !== null && rainMm >= 3.0) {
+    return { kind: hasSun ? 'sun-rain' : 'rain', hasSun };
   }
   if ((rainMm !== null && rainMm >= 0.3) || (rainProb !== null && rainProb >= 45)) {
-    return 'drizzle';
+    return { kind: hasSun ? 'sun-drizzle' : 'drizzle', hasSun };
   }
-  if (/encoberto|nublado/.test(headline)) return 'cloudy';
-  if (/muitas nuvens|parcialmente/.test(headline)) return 'partly-cloudy';
-  return 'clear';
+  if (/encoberto|nublado/.test(headline) && !hasSun) {
+    return { kind: 'cloudy', hasSun: false };
+  }
+  if (hasSun && /nuvens|parcialmente/.test(headline)) {
+    return { kind: 'partly-cloudy', hasSun: true };
+  }
+  return { kind: hasSun ? 'clear' : 'partly-cloudy', hasSun };
 }
 
 /**
  * Constroi os modelos de resumo para os cards horizontais da Previsao Diaria (7/8 dias),
- * garantindo alinhamento exato de temperaturas, chuva, rajadas, ondas e alertas com o detalhamento abaixo.
+ * garantindo alinhamento exato de temperaturas, chuva, rajadas, ondas, sol e alertas com o detalhamento abaixo.
  */
 export function buildDailyForecastCardModels(
   diasResumo: any[],
@@ -110,9 +166,21 @@ export function buildDailyForecastCardModels(
     shortDate: string;
     isToday: boolean;
     isTomorrow: boolean;
-  }
+  },
+  boletimTurnos?: TurnoForecastBrief[]
 ): DailyCardViewModel[] {
   if (!Array.isArray(diasResumo) || diasResumo.length === 0) return [];
+
+  const turnosByDate = new Map<string, TurnoForecastBrief[]>();
+  if (Array.isArray(boletimTurnos)) {
+    for (const row of boletimTurnos) {
+      const k = row?.data_iso;
+      if (!k) continue;
+      const arr = turnosByDate.get(k) || [];
+      arr.push(row);
+      turnosByDate.set(k, arr);
+    }
+  }
 
   const rawList = diasResumo.map((d, idx) => {
     const meta = getDayMeta(d.dia);
@@ -164,7 +232,10 @@ export function buildDailyForecastCardModels(
       isTomorrow: meta.isTomorrow,
       hasAlert,
       alertTitle,
-      iconKind: classifyWeatherIconKind(d, rainMm, rainProb),
+      ...(() => {
+        const ic = classifyWeatherIconKind(d, rainMm, rainProb, turnosByDate.get(d?.data_iso) || []);
+        return { iconKind: ic.kind, hasSun: ic.hasSun };
+      })(),
       rainMm,
       rainMmLabel: rainMm !== null ? `${rainMm.toFixed(1).replace('.', ',')} mm` : '--',
       rainProb: rainProb !== null ? Math.round(rainProb) : null,
