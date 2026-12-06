@@ -1870,6 +1870,9 @@ def run_auto_bulletin_pipeline():
             inea_prev_dia=inea_prev_dia,
             obs_today_info=obs_today_info,
             marinha_cartas_resumo=(m_data or {}).get('cartas_sinoticas_resumo') if isinstance(m_data, dict) else None,
+            inea_publicado_em=(inea_boletim_data or {}).get('publicado_em'),
+            inea_desatualizado=bool((inea_boletim_data or {}).get('boletim_desatualizado')),
+            now_brt=now_dt,
         )
         day_rain_sources[day_date_iso] = consensus_day['fontes_dia']
         day_chuva_model = consensus_day['consensus_day_mm']
@@ -2247,6 +2250,12 @@ def run_auto_bulletin_pipeline():
 
     jundia_live_info = fetch_jundia_realtime(DATA_DIR, save_10d=False)
     jundia_st = next((s for s in inea_stations if s.get('eh_rio_das_ostras') or 'jundi' in s.get('nome_estacao', '').lower()), None)
+    if not jundia_live_info and inea_pluv_st and inea_pluv_st.get('nivel_rio'):
+        try:
+            lvl_prev = float(str(inea_pluv_st.get('nivel_rio')).replace(' m', '').strip().replace(',', '.'))
+            jundia_live_info = classify_jundia_level(lvl_prev, 0.0)
+        except Exception:
+            jundia_live_info = None
     if not jundia_live_info and jundia_st and jundia_st.get('nivel_rio'):
         jundia_live_info = classify_jundia_level(jundia_st.get('nivel_rio'), 0.0)
     if not jundia_live_info:
@@ -3442,6 +3451,22 @@ def run_auto_bulletin_pipeline():
             "cartas": (m_data.get('cartas_sinoticas') if isinstance(m_data, dict) else None) or [],
         },
         "inea_radartool": official_extractions.get('inea_radartool', {}),
+        "hourly_modelos_hoje": {
+            "data_iso": now_dt.strftime("%Y-%m-%d"),
+            "inmet_cosmo": {
+                f"{hh:02d}": round(float((official_extractions.get('inmet_cosmo_meteograma') or {}).get('hourly_brt', {}).get(f"{now_dt.strftime('%Y-%m-%d')}T{hh:02d}", 0.0)), 2)
+                for hh in range(24)
+            } if ((official_extractions.get('inmet_cosmo_meteograma') or {}).get('hourly_brt')) else {},
+            "cptec_wrf": {
+                f"{hh:02d}": round(float((official_extractions.get('cptec_wrf') or {}).get('hourly_brt', {}).get(f"{now_dt.strftime('%Y-%m-%d')}T{hh:02d}", 0.0)), 2)
+                for hh in range(24)
+            } if ((official_extractions.get('cptec_wrf') or {}).get('hourly_brt')) else {},
+            "cptec_multimodel": {
+                f"{hh:02d}": round(float((mm_slots.get((now_dt.strftime('%Y-%m-%d'), hh)) or {}).get('prec') or 0.0), 2)
+                for hh in range(24)
+                if (now_dt.strftime('%Y-%m-%d'), hh) in mm_slots
+            },
+        },
         "perfil_horario_oficial_chuva": perfil_horario_oficial_chuva,
         "perfil_horario_oficial_vento": perfil_horario_oficial_vento,
         "observado_recente": {

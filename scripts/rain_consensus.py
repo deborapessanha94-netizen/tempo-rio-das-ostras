@@ -54,10 +54,10 @@ def classify_inmet_text_level(desc):
 
 
 def compute_observed_today_rain_mm(estacoes_obs):
-    """Calcula chuva média e máxima já observadas hoje (00h até agora) nas estações ativas."""
+    """Calcula chuva média e máxima já observadas hoje (00h até agora) nas estações ativas de Rio das Ostras."""
     if not estacoes_obs:
         return {"media_mm": 0.0, "max_mm": 0.0, "estacoes_ativas": 0}
-    vals = []
+    candidates = []
     for st in estacoes_obs:
         if st.get("categoria") == "inea":
             continue
@@ -68,11 +68,23 @@ def compute_observed_today_rain_mm(estacoes_obs):
         try:
             fv = float(v)
             if 0.0 <= fv <= 300.0:
-                vals.append(fv)
+                code = str(st.get("codigo", "")).upper()
+                is_local_ro = code.startswith("IRIODA") or code.startswith("PCD ")
+                candidates.append((code, is_local_ro, fv))
         except (TypeError, ValueError):
             continue
-    if not vals:
+    if not candidates:
         return {"media_mm": 0.0, "max_mm": 0.0, "estacoes_ativas": 0}
+
+    local_ro = [c for c in candidates if c[1]]
+    pool = local_ro if len(local_ro) >= 2 else candidates
+    wet_cnt = sum(1 for _, _, fv in pool if fv >= 1.5)
+    if wet_cnt >= 3:
+        non_stuck = [fv for _, _, fv in pool if fv > 0.0]
+        vals = non_stuck if non_stuck else [fv for _, _, fv in pool]
+    else:
+        vals = [fv for _, _, fv in pool]
+
     return {
         "media_mm": round(sum(vals) / len(vals), 1),
         "max_mm": round(max(vals), 1),
@@ -109,6 +121,9 @@ def compute_daily_rain_consensus(
     inea_prev_dia,
     obs_today_info,
     marinha_cartas_resumo=None,
+    inea_publicado_em=None,
+    inea_desatualizado=False,
+    now_brt=None,
 ):
     """
     Executa o cálculo probabilístico (P25, P50 consensual, P75, P90 teto e Probabilidade %)
@@ -260,8 +275,25 @@ def compute_daily_rain_consensus(
     inmet_day_level = max(inmet_turn_levels.values(), default=0)
     inmet_resumo_dia = " / ".join(dict.fromkeys([d for d in inmet_turn_descs.values() if d])) or None
 
-    # 7. INEA Alerta de Cheias RH-VIII / Rio das Ostras (extração real do PDF)
-    inea_valid = bool(inea_prev_dia and inea_prev_dia.get("extraido_pdf") and inea_prev_dia.get("data") == dt_br_format)
+    # 7. INEA Alerta de Cheias RH-VIII / Rio das Ostras (extração real do PDF, descartando boletim defasado >= 2 dias)
+    inea_fresh = not bool(inea_desatualizado)
+    if inea_fresh and inea_publicado_em:
+        import re as _re_inea
+        mp_d = _re_inea.search(r"(\d{2}/\d{2}/20\d{2})", str(inea_publicado_em))
+        if mp_d:
+            try:
+                dt_pub_inea = datetime.strptime(mp_d.group(1), "%d/%m/%Y").date()
+                dt_target_inea = datetime.strptime(dt_br_format, "%d/%m/%Y").date()
+                if (dt_target_inea - dt_pub_inea).days >= 2:
+                    inea_fresh = False
+            except Exception:
+                pass
+    inea_valid = bool(
+        inea_fresh
+        and inea_prev_dia
+        and inea_prev_dia.get("extraido_pdf")
+        and inea_prev_dia.get("data") == dt_br_format
+    )
     inea_ro_min = inea_prev_dia.get("chuva_min_mm") if inea_valid else None
     inea_ro_max = inea_prev_dia.get("chuva_max_mm") if inea_valid else None
     inea_bacia_max = inea_prev_dia.get("chuva_bacia_max_mm") if inea_valid else None
@@ -448,17 +480,109 @@ def compute_daily_rain_consensus(
         m_d = re.search(r"(?:at[eé]|entre)?\s*(\d+)\s*(?:e|a|-)?\s*(\d+)?\s*mm/dia", txt_r, re.I)
         alert_ceil_mm = float(m_d.group(2) or m_d.group(1)) if m_d else 50.0
 
-    # Piso físico do já observado hoje pelos pluviômetros (apenas D+0)
-    if day_idx == 0 and obs_today_info.get("media_mm", 0.0) > 0:
-        consensus_mm = max(consensus_mm, float(obs_today_info["media_mm"]))
+    # Assimilação Nowcast D+0: Observado até agora (00h..now) + Chuva restante prevista (now..23h59)
+    restante_previsto_hoje = None
+    obs_media_d0 = float(obs_today_info.get("media_mm", 0.0) or 0.0) if day_idx == 0 else 0.0
+    obs_max_d0 = float(obs_today_info.get("max_mm", 0.0) or 0.0) if day_idx == 0 else 0.0
+    rem_consensus = 0.0
+    rem_q75 = 0.0
+    cur_h_brt = 0
+    cur_m_brt = 0
+
+    if day_idx == 0:
+        from datetime import timezone as _tz
+        ref_brt = now_brt or datetime.now(_tz(timedelta(hours=-3)))
+        cur_h_brt = int(ref_brt.hour)
+        cur_m_brt = int(ref_brt.minute)
+        frac_cur_h = max(0.0, (60.0 - cur_m_brt) / 60.0)
+
+        def _sum_rem_hourly(h_dict):
+            if not h_dict:
+                return None
+            total_r = 0.0
+            found_h = False
+            for hh in range(cur_h_brt, 24):
+                k1 = f"{day_date_iso}T{hh:02d}"
+                k2 = f"{day_date_iso}T{hh:02d}:00"
+                val_h = h_dict.get(k1)
+                if val_h is None:
+                    val_h = h_dict.get(k2)
+                if val_h is not None:
+                    found_h = True
+                    w_h = frac_cur_h if hh == cur_h_brt else 1.0
+                    total_r += float(val_h) * w_h
+            return round(max(0.0, total_r), 2) if found_h else None
+
+        rem_mm_dict = {}
+        for hh in range(cur_h_brt, 24):
+            row_mm = mm_slots.get((day_date_iso, hh))
+            if row_mm is not None:
+                rem_mm_dict[f"{day_date_iso}T{hh:02d}"] = float(row_mm.get("prec") or 0.0)
+
+        rem_v7 = None
+        if vime7_turn_mm:
+            v7_turns = [("madrugada", 0, 6), ("manha", 6, 12), ("tarde", 12, 18), ("noite", 18, 24)]
+            r7_sum = 0.0
+            has_v7_t = False
+            for tn, hs, he in v7_turns:
+                if tn in vime7_turn_mm:
+                    has_v7_t = True
+                    tv = float(vime7_turn_mm[tn] or 0.0)
+                    if cur_h_brt <= hs:
+                        r7_sum += tv
+                    elif cur_h_brt < he:
+                        rem_h_in_turn = max(0.0, (he - cur_h_brt) - (1.0 - frac_cur_h))
+                        r7_sum += tv * (rem_h_in_turn / 6.0)
+            if has_v7_t:
+                rem_v7 = round(max(0.0, r7_sum), 2)
+
+        rem_pairs = []
+        rem_cosmo = _sum_rem_hourly(cosmo_met_hourly)
+        if rem_cosmo is not None:
+            rem_pairs.append((rem_cosmo, 0.25))
+        rem_v28 = _sum_rem_hourly(vime28_hourly)
+        if rem_v28 is not None:
+            rem_pairs.append((rem_v28, 0.22))
+        if rem_v7 is not None:
+            rem_pairs.append((rem_v7, 0.14))
+        rem_wrf = _sum_rem_hourly(wrf_hourly)
+        if rem_wrf is not None:
+            rem_pairs.append((rem_wrf, 0.20))
+        rem_mm_h = _sum_rem_hourly(rem_mm_dict)
+        if rem_mm_h is not None and has_mm_day:
+            rem_pairs.append((rem_mm_h, 0.21))
+        rem_ecmwf = _sum_rem_hourly(ecmwf_hourly)
+        if rem_ecmwf is not None:
+            rem_pairs.append((rem_ecmwf, 0.18))
+        rem_gfs = _sum_rem_hourly(gfs_hourly)
+        if rem_gfs is not None:
+            rem_pairs.append((rem_gfs, 0.12))
+        rem_icon = _sum_rem_hourly(icon_hourly)
+        if rem_icon is not None:
+            rem_pairs.append((rem_icon, 0.14))
+
+        if rem_pairs:
+            rw_tot = sum(w for _v, w in rem_pairs) or 1.0
+            rem_consensus = round(sum(v * w for v, w in rem_pairs) / rw_tot, 1)
+            rem_q75 = round(_weighted_quantile(rem_pairs, 0.75), 1)
+        else:
+            frac_day_rem = max(0.0, (24.0 - (cur_h_brt + cur_m_brt / 60.0)) / 24.0)
+            rem_consensus = round(esperanca_modelos * frac_day_rem, 1)
+            rem_q75 = rem_consensus
+
+        restante_previsto_hoje = rem_consensus
+        if obs_media_d0 > 0:
+            consensus_mm = max(consensus_mm, obs_media_d0 + rem_consensus)
 
     consensus_day_mm = round(max(0.0, consensus_mm), 1)
     p25_val = round(min(consensus_day_mm, _weighted_quantile(model_pairs, 0.25)), 1)
-    if day_idx == 0 and obs_today_info.get("media_mm", 0.0) > 0:
-        p25_val = max(p25_val, float(obs_today_info["media_mm"]))
+    if day_idx == 0 and obs_media_d0 > 0:
+        p25_val = round(min(consensus_day_mm, max(p25_val, obs_media_d0 + 0.35 * rem_consensus)), 1)
     p75_val = round(max(consensus_day_mm, alert_p75_floor, _weighted_quantile(model_pairs, 0.75)), 1)
+    if day_idx == 0 and obs_media_d0 > 0:
+        p75_val = round(max(p75_val, obs_media_d0 + max(rem_consensus, rem_q75)), 1)
 
-    upper_cands = [v for v, _w in model_pairs] + [consensus_day_mm]
+    upper_cands = [v for v, _w in model_pairs] + [consensus_day_mm, p75_val]
     if nc_ci_lvl >= 2.0:
         upper_cands.append(35.0)
     if inea_valid and inea_ro_max is not None:
@@ -470,8 +594,8 @@ def compute_daily_rain_consensus(
             pass
     if alert_ceil_mm is not None:
         upper_cands.append(alert_ceil_mm)
-    if day_idx == 0 and obs_today_info.get("max_mm", 0.0) > 0:
-        upper_cands.append(float(obs_today_info["max_mm"]))
+    if day_idx == 0 and obs_max_d0 > 0:
+        upper_cands.append(obs_max_d0 + max(rem_consensus, rem_q75))
     p90_val = round(max(upper_cands), 1)
 
     # 11. Perfil horário oficial (INMET COSMO 7x7km + CPTEC WRF + CPTEC Multimodel) para os 4 turnos e 24h
@@ -549,13 +673,50 @@ def compute_daily_rain_consensus(
         turn_weights[t_name] = max(0.0, nwp_t + conv_cue * 0.45 + (turn_probs[t_name] / 100.0) * 0.15)
 
     if consensus_day_mm > 0.0:
-        w_sum = sum(turn_weights.values()) or 1.0
-        alloc = {k: round(consensus_day_mm * (w / w_sum), 1) for k, w in turn_weights.items()}
-        diff = round(consensus_day_mm - sum(alloc.values()), 1)
-        if abs(diff) > 0:
-            heaviest = max(turn_weights, key=turn_weights.get)
-            alloc[heaviest] = round(max(0.0, alloc[heaviest] + diff), 1)
-        turn_rain = alloc
+        if day_idx == 0 and obs_media_d0 > 0 and cur_h_brt >= 3 and (obs_media_d0 + rem_consensus) >= (consensus_day_mm - 0.15):
+            # Divide horas já decorridas (observado hoje) vs horas futuras (restante previsto) para coerência entre curvas/turnos
+            frac_cur = max(0.0, (60.0 - cur_m_brt) / 60.0)
+            elapsed_target = obs_media_d0
+            rem_target = max(0.0, round(consensus_day_mm - elapsed_target, 1))
+            el_w = {}
+            rm_w = {}
+            for t_name, h_s, h_e, _sig in TURNOS_ORDER:
+                el_hrs = 0.0
+                rm_hrs = 0.0
+                for hh in range(h_s, h_e):
+                    if hh < cur_h_brt:
+                        el_hrs += 1.0
+                    elif hh == cur_h_brt:
+                        el_hrs += (1.0 - frac_cur)
+                        rm_hrs += frac_cur
+                    else:
+                        rm_hrs += 1.0
+                bw = max(0.05, float(turn_weights.get(t_name, 0.25)))
+                el_w[t_name] = bw * (el_hrs / 6.0) if el_hrs > 0 else 0.0
+                rm_w[t_name] = bw * (rm_hrs / 6.0) if rm_hrs > 0 else 0.0
+            el_sum = sum(el_w.values()) or 1.0
+            rm_sum = sum(rm_w.values()) or 1.0
+            alloc = {
+                t_name: round(
+                    (elapsed_target * (el_w[t_name] / el_sum) if el_w[t_name] > 0 else 0.0)
+                    + (rem_target * (rm_w[t_name] / rm_sum) if rm_w[t_name] > 0 else 0.0),
+                    1,
+                )
+                for t_name, _, _, _ in TURNOS_ORDER
+            }
+            diff = round(consensus_day_mm - sum(alloc.values()), 1)
+            if abs(diff) > 0:
+                heaviest = max(turn_weights, key=turn_weights.get)
+                alloc[heaviest] = round(max(0.0, alloc[heaviest] + diff), 1)
+            turn_rain = alloc
+        else:
+            w_sum = sum(turn_weights.values()) or 1.0
+            alloc = {k: round(consensus_day_mm * (w / w_sum), 1) for k, w in turn_weights.items()}
+            diff = round(consensus_day_mm - sum(alloc.values()), 1)
+            if abs(diff) > 0:
+                heaviest = max(turn_weights, key=turn_weights.get)
+                alloc[heaviest] = round(max(0.0, alloc[heaviest] + diff), 1)
+            turn_rain = alloc
 
     # Distribuição horária oficial escalada para bater exatamente com os 4 turnos
     hourly_official_day = {}
@@ -634,5 +795,6 @@ def compute_daily_rain_consensus(
             "icon_prob_pct": int(round(icon_prob)) if icon_prob is not None else None,
             "observado_hoje_media_mm": obs_today_info.get("media_mm") if day_idx == 0 else None,
             "observado_hoje_max_mm": obs_today_info.get("max_mm") if day_idx == 0 else None,
+            "restante_previsto_hoje_mm": restante_previsto_hoje if day_idx == 0 else None,
         },
     }

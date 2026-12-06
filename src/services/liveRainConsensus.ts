@@ -60,6 +60,7 @@ export interface RainSourceDayBreakdown {
   icon_prob_pct?: number | null;
   observado_hoje_media_mm?: number | null;
   observado_hoje_max_mm?: number | null;
+  restante_previsto_hoje_mm?: number | null;
 }
 
 export interface ProbabilisticRainStats {
@@ -434,22 +435,71 @@ function extractAlertMaxRain(alert: any): { taxaMin: number; taxaMax: number; di
 
 function computeObservedHoje(acumulados: AcumuladosDataset | null): { mediaMm: number; maxMm: number; ativas: number } {
   const list = acumulados?.estacoes || [];
-  const vals: number[] = [];
+  const candidates: Array<{ isLocalRo: boolean; val: number }> = [];
   for (const st of list) {
     if (st.categoria === 'inea') continue;
     const ultima = String(st.ultima_leitura || '').toLowerCase();
     if (ultima.includes('offline') || ultima.includes('sem dados')) continue;
     if (typeof st.chuva_hoje === 'number' && Number.isFinite(st.chuva_hoje) && st.chuva_hoje >= 0 && st.chuva_hoje <= 300) {
-      vals.push(st.chuva_hoje);
+      const code = String(st.codigo || '').toUpperCase();
+      const isLocalRo = code.startsWith('IRIODA') || code.startsWith('PCD ');
+      candidates.push({ isLocalRo, val: st.chuva_hoje });
     }
   }
-  if (vals.length === 0) return { mediaMm: 0, maxMm: 0, ativas: 0 };
+  if (candidates.length === 0) return { mediaMm: 0, maxMm: 0, ativas: 0 };
+  const localRo = candidates.filter((c) => c.isLocalRo);
+  const pool = localRo.length >= 2 ? localRo : candidates;
+  const wetCnt = pool.filter((c) => c.val >= 1.5).length;
+  const nonStuck = wetCnt >= 3 ? pool.filter((c) => c.val > 0) : pool;
+  const vals = (nonStuck.length > 0 ? nonStuck : pool).map((c) => c.val);
   const sum = vals.reduce((acc, v) => acc + v, 0);
   return {
     mediaMm: round1(sum / vals.length),
     maxMm: round1(Math.max(...vals)),
     ativas: vals.length,
   };
+}
+
+function getBrtNowClock(): { dateIso: string; hour: number; minute: number } {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Sao_Paulo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date());
+    const get = (t: string) => parts.find((p) => p.type === t)?.value || '00';
+    const hr = Number(get('hour')) % 24;
+    return {
+      dateIso: `${get('year')}-${get('month')}-${get('day')}`,
+      hour: Number.isFinite(hr) ? hr : 0,
+      minute: Number(get('minute')) || 0,
+    };
+  } catch {
+    const d = new Date(Date.now() - 3 * 3600_000);
+    return {
+      dateIso: d.toISOString().slice(0, 10),
+      hour: d.getUTCHours(),
+      minute: d.getUTCMinutes(),
+    };
+  }
+}
+
+export function isIneaBoletimFreshForDate(
+  ineaMeta: Record<string, any> | undefined | null,
+  targetDateBr: string
+): boolean {
+  if (!ineaMeta || ineaMeta.boletim_desatualizado) return false;
+  const pubStr = String(ineaMeta.publicado_em || '');
+  const m = pubStr.match(/(\d{2})\/(\d{2})\/(20\d{2})/);
+  const mTgt = String(targetDateBr || '').match(/(\d{2})\/(\d{2})\/(20\d{2})/);
+  if (!m || !mTgt) return true;
+  const pubMs = Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  const tgtMs = Date.UTC(Number(mTgt[3]), Number(mTgt[2]) - 1, Number(mTgt[1]));
+  return (tgtMs - pubMs) / 86_400_000 < 2;
 }
 
 function isoToBr(iso: string): string {
@@ -540,8 +590,9 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     return { boletimMeta: meta, boletimOficial: oficial, inmetAvisos: mergedAlerts };
   }
 
-  // Indexa série horária ao vivo de ECMWF / GFS / ICON por dia-hora
+  // Indexa série horária ao vivo de ECMWF / GFS / ICON por dia-hora e horas individuais
   const globalHourlyShiftMap: Record<string, Record<string, number>> = {};
+  const globalHourlyByDateHour: Record<string, Record<number, { ecmwf: number | null; gfs: number | null; icon: number | null }>> = {};
   if (liveGlobalHourly?.time?.length) {
     for (let i = 0; i < liveGlobalHourly.time.length; i++) {
       const t = liveGlobalHourly.time[i];
@@ -549,14 +600,25 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       const [dIso, hPart] = t.split('T');
       const h = parseInt(hPart.slice(0, 2), 10);
       const shift = SHIFTS.find((s) => h >= s.startH && h < s.endH)?.name || 'Madrugada';
-      const eVal = Number(liveGlobalHourly.precipitation_ecmwf_ifs?.[i] ?? 0);
-      const gVal = Number(liveGlobalHourly.precipitation_gfs_seamless?.[i] ?? 0);
-      const icVal = Number(liveGlobalHourly.precipitation_icon_global?.[i] ?? 0);
+      const eRaw = liveGlobalHourly.precipitation_ecmwf_ifs?.[i];
+      const gRaw = liveGlobalHourly.precipitation_gfs_seamless?.[i];
+      const icRaw = liveGlobalHourly.precipitation_icon_global?.[i];
+      const eVal = Number(eRaw ?? 0);
+      const gVal = Number(gRaw ?? 0);
+      const icVal = Number(icRaw ?? 0);
       const blend = (eVal * 0.22 + gVal * 0.12 + icVal * 0.14) / 0.48;
       globalHourlyShiftMap[dIso] ??= { Madrugada: 0, Manhã: 0, Tarde: 0, Noite: 0 };
       globalHourlyShiftMap[dIso][shift] += blend;
+      globalHourlyByDateHour[dIso] ??= {};
+      globalHourlyByDateHour[dIso][h] = {
+        ecmwf: eRaw !== null && eRaw !== undefined && Number.isFinite(Number(eRaw)) ? Number(eRaw) : null,
+        gfs: gRaw !== null && gRaw !== undefined && Number.isFinite(Number(gRaw)) ? Number(gRaw) : null,
+        icon: icRaw !== null && icRaw !== undefined && Number.isFinite(Number(icRaw)) ? Number(icRaw) : null,
+      };
     }
   }
+  const brtClockNow = getBrtNowClock();
+  const hourlyModelosHoje = (multi as any)?.hourly_modelos_hoje || null;
 
   const perfilHoraOficial: Record<string, number> = multi?.perfil_horario_oficial_chuva || {};
   const obsHoje = computeObservedHoje(inputs.acumulados);
@@ -713,9 +775,11 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       return ini === dateIso;
     });
 
-    // 6. INEA Boletim RH-VIII (extração real do PDF do backend)
-    const ineaPrev =
-      ineaRh8?.hoje?.extraido_pdf && ineaRh8.hoje.data === dateBr
+    // 6. INEA Boletim RH-VIII (extração real do PDF, descartando boletim de dias anteriores)
+    const ineaFresh = isIneaBoletimFreshForDate(meta.inea_boletim_hidrometeorologico, dateBr);
+    const ineaPrev = !ineaFresh
+      ? null
+      : ineaRh8?.hoje?.extraido_pdf && ineaRh8.hoje.data === dateBr
         ? ineaRh8.hoje
         : ineaRh8?.amanha?.extraido_pdf && ineaRh8.amanha.data === dateBr
           ? ineaRh8.amanha
@@ -751,7 +815,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
         ineaW = 0.3;
       }
       samples.push([ineaTargetMm, ineaW]);
-    } else if (ineaTargetMm !== null) {
+    } else if (ineaFresh && ineaTargetMm !== null) {
       samples.push([ineaTargetMm, 0.18]);
     }
 
@@ -816,11 +880,107 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       p90 = Math.max(p90, alertLimits.diaMax);
     }
 
-    if (dIdx === 0 && obsHoje.mediaMm > 0) {
-      p50 = Math.max(p50, obsHoje.mediaMm);
-      p25 = Math.max(p25, obsHoje.mediaMm);
-      p75 = Math.max(p75, p50);
-      p90 = Math.max(p90, obsHoje.maxMm);
+    let restantePrevistoHoje: number | null = null;
+    if (dIdx === 0) {
+      const curH = brtClockNow.dateIso === dateIso ? brtClockNow.hour : 0;
+      const fracCurH = brtClockNow.dateIso === dateIso ? Math.max(0, (60 - brtClockNow.minute) / 60) : 1;
+
+      const sumRemMap = (srcMap?: Record<string, number> | null, isFullIsoKey = false): number | null => {
+        if (!srcMap) return null;
+        let s = 0;
+        let found = false;
+        for (let h = curH; h < 24; h++) {
+          const hh = String(h).padStart(2, '0');
+          const raw = isFullIsoKey
+            ? (srcMap[`${dateIso}T${hh}:00`] ?? srcMap[`${dateIso}T${hh}`])
+            : srcMap[hh];
+          if (raw !== undefined && raw !== null && Number.isFinite(Number(raw))) {
+            found = true;
+            s += Number(raw) * (h === curH ? fracCurH : 1);
+          }
+        }
+        return found ? Math.max(0, round1(s)) : null;
+      };
+
+      const gHourMap = globalHourlyByDateHour[dateIso];
+      const sumRemGlobal = (key: 'ecmwf' | 'gfs' | 'icon'): number | null => {
+        if (!gHourMap) return null;
+        let s = 0;
+        let found = false;
+        for (let h = curH; h < 24; h++) {
+          const slot = gHourMap[h]?.[key];
+          if (slot !== undefined && slot !== null && Number.isFinite(slot)) {
+            found = true;
+            s += slot * (h === curH ? fracCurH : 1);
+          }
+        }
+        return found ? Math.max(0, round1(s)) : null;
+      };
+
+      const v7Turns = (meta.vime_inmet as any)?.turn_cosmo7_prec_mm?.[dateIso] || null;
+      let remV7: number | null = null;
+      if (v7Turns && typeof v7Turns === 'object') {
+        let s7 = 0;
+        let has7 = false;
+        const turnSpec: Array<[string, number, number]> = [
+          ['madrugada', 0, 6],
+          ['manha', 6, 12],
+          ['tarde', 12, 18],
+          ['noite', 18, 24],
+        ];
+        for (const [tn, hs, he] of turnSpec) {
+          if (tn in v7Turns) {
+            has7 = true;
+            const tv = Number(v7Turns[tn] ?? 0);
+            if (curH <= hs) s7 += tv;
+            else if (curH < he) {
+              const remH = Math.max(0, he - curH - (1 - fracCurH));
+              s7 += tv * (remH / 6);
+            }
+          }
+        }
+        if (has7) remV7 = Math.max(0, round1(s7));
+      }
+
+      const remSamples: Array<[number, number]> = [];
+      const sameTodayHourly = hourlyModelosHoje && hourlyModelosHoje.data_iso === dateIso;
+      if (sameTodayHourly) {
+        const rc = sumRemMap(hourlyModelosHoje.inmet_cosmo, false);
+        if (rc !== null) remSamples.push([rc, 0.25]);
+        const rw = sumRemMap(hourlyModelosHoje.cptec_wrf, false);
+        if (rw !== null) remSamples.push([rw, 0.2]);
+        const rmm = sumRemMap(hourlyModelosHoje.cptec_multimodel, false);
+        if (rmm !== null && hasMmDay) remSamples.push([rmm, 0.21]);
+      }
+      const rv28 = sumRemMap(meta.vime_inmet?.hourly_cosmo28_mm, true);
+      if (rv28 !== null) remSamples.push([rv28, 0.22]);
+      if (remV7 !== null) remSamples.push([remV7, 0.14]);
+      const re = sumRemGlobal('ecmwf');
+      if (re !== null) remSamples.push([re, 0.18]);
+      const rg = sumRemGlobal('gfs');
+      if (rg !== null) remSamples.push([rg, 0.12]);
+      const ri = sumRemGlobal('icon');
+      if (ri !== null) remSamples.push([ri, 0.14]);
+
+      let remConsensus = 0;
+      let remQ75 = 0;
+      if (remSamples.length > 0) {
+        const rw = remSamples.reduce((acc, [, w]) => acc + w, 0) || 1;
+        remConsensus = round1(remSamples.reduce((acc, [v, w]) => acc + v * w, 0) / rw);
+        remQ75 = round1(weightedQuantiles(remSamples).p75);
+      } else {
+        const fracRemDay = brtClockNow.dateIso === dateIso ? Math.max(0, (24 - (curH + brtClockNow.minute / 60)) / 24) : 1;
+        remConsensus = round1(esperancaModelos * fracRemDay);
+        remQ75 = remConsensus;
+      }
+
+      restantePrevistoHoje = remConsensus;
+      if (obsHoje.mediaMm > 0) {
+        p50 = Math.max(p50, obsHoje.mediaMm + remConsensus);
+        p25 = Math.max(p25, obsHoje.mediaMm + 0.35 * remConsensus);
+        p75 = Math.max(p75, p50, obsHoje.mediaMm + Math.max(remConsensus, remQ75));
+        p90 = Math.max(p90, p75, obsHoje.maxMm + Math.max(remConsensus, remQ75));
+      }
     }
 
     p25 = round1(Math.min(p25, p50));
@@ -951,9 +1111,12 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       inmet_aviso_id: activeAlert ? activeAlert.id : null,
       inmet_aviso_cor: activeAlert ? activeAlert.cor_nome : null,
       inmet_aviso_desc: alertDescStr,
-      inea_referencia_mm: ineaTargetMm !== null ? round1(ineaTargetMm) : prevFontes.inea_referencia_mm ?? null,
+      inea_faixa_municipio_mm: ineaFresh ? prevFontes.inea_faixa_municipio_mm ?? null : null,
+      inea_faixa_bacia_mm: ineaFresh ? prevFontes.inea_faixa_bacia_mm ?? null : null,
+      inea_referencia_mm: ineaFresh ? (ineaTargetMm !== null ? round1(ineaTargetMm) : prevFontes.inea_referencia_mm ?? null) : null,
       observado_hoje_media_mm: dIdx === 0 ? obsHoje.mediaMm : null,
       observado_hoje_max_mm: dIdx === 0 ? obsHoje.maxMm : null,
+      restante_previsto_hoje_mm: dIdx === 0 ? restantePrevistoHoje : null,
     };
 
     const card = meta.dias_resumo?.[dIdx];
@@ -1080,23 +1243,75 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
             r.chuva_faixa_turno = '0.0 mm';
           }
         } else {
-          let running = 0;
-          let heaviestRow = dayTurnRows[0];
-          let maxW = -1;
-          for (const r of dayTurnRows) {
-            const tName = r.turno || r.turno_label || '';
-            const w = weights[tName] ?? 0.25;
-            if (w > maxW) {
-              maxW = w;
-              heaviestRow = r;
+          const useObsTurnSplit =
+            dIdx === 0 &&
+            obsHoje.mediaMm > 0 &&
+            brtClockNow.dateIso === dateIso &&
+            brtClockNow.hour >= 3 &&
+            restantePrevistoHoje !== null &&
+            obsHoje.mediaMm + restantePrevistoHoje >= p50 - 0.15;
+
+          if (useObsTurnSplit) {
+            const curH = brtClockNow.hour;
+            const fracCur = Math.max(0, (60 - brtClockNow.minute) / 60);
+            const elapsedTarget = obsHoje.mediaMm;
+            const remTarget = Math.max(0, round1(p50 - elapsedTarget));
+            const elW: Record<string, number> = {};
+            const rmW: Record<string, number> = {};
+            for (const s of SHIFTS) {
+              let elHrs = 0;
+              let rmHrs = 0;
+              for (let hh = s.startH; hh < s.endH; hh++) {
+                if (hh < curH) elHrs += 1;
+                else if (hh === curH) {
+                  elHrs += 1 - fracCur;
+                  rmHrs += fracCur;
+                } else rmHrs += 1;
+              }
+              const bw = Math.max(0.05, Number(weights[s.name] ?? 0.25));
+              elW[s.name] = elHrs > 0 ? bw * (elHrs / 6) : 0;
+              rmW[s.name] = rmHrs > 0 ? bw * (rmHrs / 6) : 0;
             }
-            const alloc = round1(p50 * (w / wSum));
-            r.chuva_media = alloc;
-            running += alloc;
-          }
-          const residual = round1(p50 - running);
-          if (Math.abs(residual) > 0) {
-            heaviestRow.chuva_media = round1(Math.max(0, Number(heaviestRow.chuva_media ?? 0) + residual));
+            const elSum = Object.values(elW).reduce((a, b) => a + b, 0) || 1;
+            const rmSum = Object.values(rmW).reduce((a, b) => a + b, 0) || 1;
+            let running = 0;
+            let heaviestRow = dayTurnRows[0];
+            let maxV = -1;
+            for (const r of dayTurnRows) {
+              const tName = r.turno || r.turno_label || '';
+              const ePart = elW[tName] > 0 ? elapsedTarget * (elW[tName] / elSum) : 0;
+              const rPart = rmW[tName] > 0 ? remTarget * (rmW[tName] / rmSum) : 0;
+              const alloc = round1(ePart + rPart);
+              r.chuva_media = alloc;
+              running += alloc;
+              if (alloc > maxV) {
+                maxV = alloc;
+                heaviestRow = r;
+              }
+            }
+            const residual = round1(p50 - running);
+            if (Math.abs(residual) > 0 && heaviestRow) {
+              heaviestRow.chuva_media = round1(Math.max(0, Number(heaviestRow.chuva_media ?? 0) + residual));
+            }
+          } else {
+            let running = 0;
+            let heaviestRow = dayTurnRows[0];
+            let maxW = -1;
+            for (const r of dayTurnRows) {
+              const tName = r.turno || r.turno_label || '';
+              const w = weights[tName] ?? 0.25;
+              if (w > maxW) {
+                maxW = w;
+                heaviestRow = r;
+              }
+              const alloc = round1(p50 * (w / wSum));
+              r.chuva_media = alloc;
+              running += alloc;
+            }
+            const residual = round1(p50 - running);
+            if (Math.abs(residual) > 0) {
+              heaviestRow.chuva_media = round1(Math.max(0, Number(heaviestRow.chuva_media ?? 0) + residual));
+            }
           }
           for (const r of dayTurnRows) {
             if (activeAlert && (r.turno === 'Tarde' || r.turno === 'Noite')) {

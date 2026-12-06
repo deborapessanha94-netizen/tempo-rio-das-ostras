@@ -121,7 +121,8 @@ import {
   recomputeLiveHeatIndices,
 } from './services/heatIndex';
 import { recomputeLiveWindRose, type WindRosePeriodKey } from './services/windRose';
-import { classifyRainPlancon, classifyWindPlancon } from './services/liveRainConsensus';
+import { classifyRainPlancon, classifyWindPlancon, isIneaBoletimFreshForDate,
+} from './services/liveRainConsensus';
 import { SocialExportModal } from './components/SocialExportModal';
 import { PwaInstallModal } from './components/PwaInstallModal';
 import { HeatStationsMap } from './components/HeatStationsMap';
@@ -2307,7 +2308,9 @@ export default function App() {
                       const probHoje = prevHoje?.probabilistico;
                       const ineaHoje = boletimMeta?.inea_boletim_hidrometeorologico?.previsao_rh8?.hoje;
                       const ineaHojeValido = Boolean(
-                        ineaHoje?.extraido_pdf && (!prevHoje?.data_br || ineaHoje.data === prevHoje.data_br)
+                        ineaHoje?.extraido_pdf &&
+                          isIneaBoletimFreshForDate(boletimMeta?.inea_boletim_hidrometeorologico, prevHoje?.data_br || '') &&
+                          (!prevHoje?.data_br || ineaHoje.data === prevHoje.data_br)
                       );
                       const qtdFontes =
                         boletimMeta?.analise_precipitacao_multifonte?.fontes_ao_vivo_status?.fontes_respondedoras?.length ||
@@ -2341,6 +2344,14 @@ export default function App() {
                               ? `Probabilidade: ${probHoje.probabilidade_pct ?? prevHoje?.chuva_prob_pct ?? '--'}%`
                               : `Rede 24h: ${acumulados ? acumulados.resumo.media_chuva_24h.toFixed(1) : '--'} mm`}
                           </div>
+                          {prevHoje?.fontes?.observado_hoje_media_mm > 0 && (
+                            <div className="text-[10.5px] font-mono text-sky-700 dark:text-sky-300 leading-snug">
+                              Já choveu: {Number(prevHoje.fontes.observado_hoje_media_mm).toFixed(1)} mm (máx {Number(prevHoje.fontes.observado_hoje_max_mm ?? prevHoje.fontes.observado_hoje_media_mm).toFixed(1)} mm)
+                              {prevHoje.fontes.restante_previsto_hoje_mm !== undefined && prevHoje.fontes.restante_previsto_hoje_mm !== null
+                                ? ` · Restante: +${Number(prevHoje.fontes.restante_previsto_hoje_mm).toFixed(1)} mm`
+                                : ''}
+                            </div>
+                          )}
                           {(hojeInspecao?.alerta_ativo || prevHoje?.tem_alerta_inmet || inmetOstrasVigentesHoje.length > 0) && (
                             <div className="text-[10.5px] font-mono font-semibold text-[#FF8244] leading-snug">
                               {`${inmetOstrasVigentesHoje[0]?.descricao || prevHoje?.fontes?.inmet_aviso_desc || 'Alerta INMET'}: ${hojeInspecao?.chuva?.taxa_horaria_pico || prevHoje?.taxa_horaria_pico || '20 a 30 mm/h'} · Teto ${Number(prevHoje?.chuva_pico_convectivo_mm ?? hojeInspecao?.chuva?.teto_tempestade_alerta_mm ?? 50).toFixed(0)} mm`}
@@ -3229,11 +3240,20 @@ export default function App() {
                                 )}
                               </div>
 
-                              {(prevDiaObj?.tem_alerta_inmet || probObj) && (
-                                <div className="px-2 py-0.5 rounded text-[10px] font-mono leading-tight bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/80 inline-block max-w-full">
-                                  {prevDiaObj?.tem_alerta_inmet
-                                    ? `Alerta ${prevDiaObj?.fontes?.inmet_aviso_desc || (d as any)?.alerta_inmet_desc || 'INMET'} nº ${prevDiaObj?.alerta_inmet_id || '--'} · Teto ${Number(prevDiaObj?.chuva_pico_convectivo_mm ?? 50).toFixed(0)} mm (${prevDiaObj?.taxa_horaria_pico || '20 a 30 mm/h'})`
-                                    : `P25–P90: ${Number(probObj?.p25_mm ?? 0).toFixed(1)}–${Number(probObj?.p90_teto_mm ?? 0).toFixed(1)} mm`}
+                              {(prevDiaObj?.tem_alerta_inmet || probObj || (idx === 0 && (fontesDia?.observado_hoje_media_mm ?? 0) > 0)) && (
+                                <div className="flex flex-wrap items-center gap-1">
+                                  {(prevDiaObj?.tem_alerta_inmet || probObj) && (
+                                    <div className="px-2 py-0.5 rounded text-[10px] font-mono leading-tight bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/80 inline-block max-w-full">
+                                      {prevDiaObj?.tem_alerta_inmet
+                                        ? `Alerta ${prevDiaObj?.fontes?.inmet_aviso_desc || (d as any)?.alerta_inmet_desc || 'INMET'} nº ${prevDiaObj?.alerta_inmet_id || '--'} · Teto ${Number(prevDiaObj?.chuva_pico_convectivo_mm ?? 50).toFixed(0)} mm (${prevDiaObj?.taxa_horaria_pico || '20 a 30 mm/h'})`
+                                        : `P25–P90: ${Number(probObj?.p25_mm ?? 0).toFixed(1)}–${Number(probObj?.p90_teto_mm ?? 0).toFixed(1)} mm`}
+                                    </div>
+                                  )}
+                                  {idx === 0 && (fontesDia?.observado_hoje_media_mm ?? 0) > 0 && (
+                                    <span className="px-2 py-0.5 rounded text-[10px] font-mono leading-tight bg-sky-500/10 dark:bg-sky-500/15 border border-sky-500/30 text-sky-800 dark:text-sky-200">
+                                      {`Já choveu ${Number(fontesDia.observado_hoje_media_mm).toFixed(1)} mm (máx ${Number(fontesDia.observado_hoje_max_mm ?? fontesDia.observado_hoje_media_mm).toFixed(1)} mm)${fontesDia.restante_previsto_hoje_mm !== undefined && fontesDia.restante_previsto_hoje_mm !== null ? ` · Restante +${Number(fontesDia.restante_previsto_hoje_mm).toFixed(1)} mm` : ''}`}
+                                    </span>
+                                  )}
                                 </div>
                               )}
 

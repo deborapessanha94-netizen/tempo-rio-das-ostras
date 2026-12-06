@@ -465,8 +465,26 @@ def parse_inea_bulletin_pdf(pdf_path, bulletin_date_br):
     if not pages_parsed:
         return None
 
+    # Detecta boletim defasado (ex.: INEA reaproveitou PDF de quinta 03/12 dentro do arquivo de domingo 06/12)
+    boletim_desatualizado = False
+    if publicado_em:
+        m_pub_d = re.search(r"(\d{2}/\d{2}/20\d{2})", publicado_em)
+        if m_pub_d:
+            try:
+                dt_pub = datetime.strptime(m_pub_d.group(1), "%d/%m/%Y")
+                lag_days = (base_dt.date() - dt_pub.date()).days
+                if lag_days >= 2:
+                    boletim_desatualizado = True
+                    for idx_pg, pg in enumerate(pages_parsed):
+                        expected_stale = (dt_pub + timedelta(days=idx_pg)).strftime("%d/%m/%Y")
+                        if pg.get("data") == (base_dt + timedelta(days=idx_pg)).strftime("%d/%m/%Y"):
+                            pg["data"] = expected_stale
+            except Exception:
+                pass
+
     return {
         "publicado_em": publicado_em,
+        "boletim_desatualizado": boletim_desatualizado,
         "hoje": pages_parsed[0],
         "amanha": pages_parsed[1] if len(pages_parsed) > 1 else None,
     }
@@ -558,6 +576,7 @@ def get_hydro_forecast_summary():
         "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
         "data_coleta": now.strftime("%Y-%m-%d %H:%M:%S BRT"),
         "publicado_em": parsed.get("publicado_em"),
+        "boletim_desatualizado": bool(parsed.get("boletim_desatualizado")),
         "fonte_pdf_sha256": pdf_sha,
         "pdf_bytes": pdf_size or (os.path.getsize(OUTPUT_PDF) if os.path.exists(OUTPUT_PDF) else 0),
         "bulletin_info": info,

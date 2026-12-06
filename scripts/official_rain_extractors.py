@@ -791,20 +791,54 @@ def extract_inmet_vime_data(data_dir):
         except Exception:
             cached = None
 
+    now_brt = datetime.now(BRT)
+    today_iso = now_brt.strftime("%Y-%m-%d")
     init_c28 = None
     init_c7 = None
     try:
-        inits28 = _fetch_vime_json_retry("https://apivime.inmet.gov.br/inicializacao/COSMO2P8/SE-RJ/prec24h", timeout=10, retries=2)
+        inits28 = _fetch_vime_json_retry("https://apivime.inmet.gov.br/inicializacao/COSMO2P8/SE-RJ/prec24h", timeout=12, retries=3)
         if inits28:
             init_c28 = max(inits28, key=lambda x: str(x.get("sigla", "")))["sigla"]
     except Exception:
         pass
     try:
-        inits7 = _fetch_vime_json_retry("https://apivime.inmet.gov.br/inicializacao/COSMO7/SE/prec24h", timeout=10, retries=2)
+        inits7 = _fetch_vime_json_retry("https://apivime.inmet.gov.br/inicializacao/COSMO7/SE/prec24h", timeout=12, retries=3)
         if inits7:
             init_c7 = max(inits7, key=lambda x: str(x.get("sigla", "")))["sigla"]
     except Exception:
         pass
+
+    # Fallback determinístico de rodada caso /inicializacao/ falhe transitoriamente
+    now_utc = datetime.now(timezone.utc)
+    if not init_c28 or not init_c7:
+        for hrs_back in (0, 6, 12, 18, 24):
+            dt_cand = now_utc - timedelta(hours=hrs_back)
+            hh = "12:00" if dt_cand.hour >= 12 else "00:00"
+            sig_cand = f"{dt_cand.strftime('%Y-%m-%d')}H{hh}"
+            if not init_c28:
+                try:
+                    probe = _fetch_vime_json_retry(f"https://apivime.inmet.gov.br/COSMO2P8/SE-RJ/prec24h/{sig_cand}", timeout=8, retries=1)
+                    if probe:
+                        init_c28 = sig_cand
+                except Exception:
+                    pass
+            if not init_c7:
+                try:
+                    probe7 = _fetch_vime_json_retry(f"https://apivime.inmet.gov.br/COSMO7/SE/prec24h/{sig_cand}", timeout=8, retries=1)
+                    if probe7:
+                        init_c7 = sig_cand
+                except Exception:
+                    pass
+            if init_c28 and init_c7:
+                break
+
+    cache_fresh = False
+    if isinstance(cached, dict) and cached.get("atualizado_em_brt"):
+        try:
+            dt_c = datetime.strptime(str(cached["atualizado_em_brt"])[:16], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+            cache_fresh = (now_brt - dt_c).total_seconds() <= 10 * 3600
+        except Exception:
+            cache_fresh = False
 
     if (
         isinstance(cached, dict)
@@ -813,6 +847,9 @@ def extract_inmet_vime_data(data_dir):
         and isinstance(cached.get("daily_vime_vars"), dict)
         and isinstance(cached.get("hourly_vime_vars"), dict)
         and len(cached["daily_vime_vars"]) >= 5
+        and cache_fresh
+        and today_iso in (cached.get("daily_cosmo28_mm") or {})
+        and today_iso in (cached.get("daily_cosmo7_mm") or {})
         and (not init_c28 or cached.get("rodada_cosmo28") == init_c28)
         and (not init_c7 or cached.get("rodada_cosmo7") == init_c7)
     ):

@@ -758,6 +758,23 @@ def collect_stations_network():
     except Exception as e:
         print(f"   [AVISO] Erro ao consultar API alertadecheias.com.br: {e}")
 
+    if inea_entry.get("ultima_leitura") == "Hoje":
+        try:
+            prev_acum = DATA_DIR / "acumulados_estacoes.json"
+            if prev_acum.exists():
+                prev_data = json.loads(prev_acum.read_text(encoding="utf-8"))
+                prev_j = prev_data.get("estacao_rio_jundia")
+                if not prev_j:
+                    for st in prev_data.get("estacoes", []) or []:
+                        if st.get("codigo") == inea_entry.get("codigo"):
+                            prev_j = st
+                            break
+                if isinstance(prev_j, dict) and prev_j.get("nivel_rio") and prev_j.get("ultima_leitura") != "Hoje":
+                    inea_entry.update(prev_j)
+                    print(f"   [JUNDIA] Preservado dado anterior ({prev_j.get('nivel_rio')}, {prev_j.get('ultima_leitura')})")
+        except Exception as prev_e:
+            print(f"   [AVISO] Nao foi possivel preservar jundia anterior: {prev_e}")
+
     stations.append(inea_entry)
 
     # 3. PCD Pluviométrica Oficial (CEMADEN Palmital 03 / divisa Rio das Ostras) — sem inventar vento/temperatura
