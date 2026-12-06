@@ -204,6 +204,365 @@ export interface RainBucket {
 
 const stationRainBuckets: Record<string, RainBucket[]> = {};
 
+export interface LiveHourStationRec {
+  rain_mm: number;
+  wind_avg: number;
+  wind_high: number;
+  gust_high: number;
+  wind_dir: number | null;
+  temp: number | null;
+  temp_high: number | null;
+  temp_low: number | null;
+  humidity: number | null;
+  pressure: number | null;
+}
+
+export interface LiveCalendarDayEntry {
+  data_iso: string;
+  estacoes_totais_dia: Record<string, {
+    nome: string;
+    chuva_mm: number;
+    rajada_max_kmh: number;
+    vento_max_kmh: number;
+    ativa: boolean;
+  }>;
+  chuva_total_media_mm: number;
+  chuva_maior_estacao_mm: number;
+  chuva_maior_estacao_nome: string;
+  chuva_pico_hora_mm: number;
+  chuva_pico_horario: string;
+  horas_registradas: number;
+  horas_com_chuva: number;
+  vento_vel_media_kmh: number;
+  vento_vel_max_kmh: number;
+  vento_vel_max_horario: string;
+  vento_vel_max_estacao: string;
+  vento_dir_predominante: string;
+  vento_rajada_max_kmh: number;
+  vento_rajada_max_horario: string;
+  vento_rajada_max_estacao: string;
+  temp_min_c?: number;
+  temp_max_c?: number;
+  umidade_media_pct?: number;
+  pressao_min_hpa?: number;
+  pressao_max_hpa?: number;
+}
+
+export interface LiveCalendarHourlyRow {
+  data_iso: string;
+  data_br: string;
+  horario: string;
+  chuva_mm_hora: number;
+  chuva_max_estacao_mm: number;
+  chuva_max_estacao_nome: string;
+  chuva_por_estacao: Record<string, number>;
+  vento_velocidade_kmh: number;
+  vento_velocidade_media_kmh: number;
+  vento_direcao_completa: string;
+  vento_rajada_kmh: number;
+  vento_estacao_nome: string;
+  temperatura_c: number | null;
+  umidade_pct: number | null;
+  pressao_hpa: number | null;
+}
+
+const CALENDAR_STATION_META: Array<{ id: string; nome: string }> = [
+  { id: 'IRIODA17', nome: 'Praia da Tartaruga' },
+  { id: 'IRIODA6', nome: 'Costazul (Escola Jacinto)' },
+  { id: 'IRIODA16', nome: 'Cantagalo / Extensão do Bosque' },
+  { id: 'IRIODA15', nome: 'Rocha Leão / REBIO União' },
+  { id: 'ICASIM5', nome: 'Praiamar / Divisa Sul' },
+  { id: 'PCD18789', nome: 'Palmital (PCD 18789)' },
+];
+
+const CALENDAR_STATION_NAME_BY_ID: Record<string, string> = Object.fromEntries(
+  CALENDAR_STATION_META.map((m) => [m.id, m.nome])
+);
+
+// Armazena em tempo real blocos horarios e maximos diarios por estacao (ultimos ~7 dias)
+const liveCalendarStationHours: Record<string, Record<string, Record<string, LiveHourStationRec>>> = {};
+const liveCalendarDayPeakRain: Record<string, Record<string, number>> = {};
+
+function mergeLiveCalendarHour(
+  dateIso: string,
+  stKey: string,
+  hh: string,
+  rec: LiveHourStationRec,
+  replaceRain = false
+) {
+  if (!dateIso || !stKey || !hh) return;
+  const dayMap = (liveCalendarStationHours[dateIso] = liveCalendarStationHours[dateIso] || {});
+  const stMap = (dayMap[stKey] = dayMap[stKey] || {});
+  const cur = stMap[hh];
+  if (!cur) {
+    stMap[hh] = { ...rec };
+    return;
+  }
+  const prevGust = cur.gust_high;
+  stMap[hh] = {
+    rain_mm: replaceRain ? rec.rain_mm : Math.round(Math.max(cur.rain_mm, rec.rain_mm) * 100) / 100,
+    wind_avg: Math.round(Math.max(cur.wind_avg, rec.wind_avg) * 10) / 10,
+    wind_high: Math.round(Math.max(cur.wind_high, rec.wind_high) * 10) / 10,
+    gust_high: Math.round(Math.max(prevGust, rec.gust_high) * 10) / 10,
+    wind_dir: rec.gust_high >= prevGust && rec.wind_dir !== null ? rec.wind_dir : cur.wind_dir ?? rec.wind_dir,
+    temp: rec.temp ?? cur.temp,
+    temp_high:
+      cur.temp_high !== null && rec.temp_high !== null
+        ? Math.max(cur.temp_high, rec.temp_high)
+        : cur.temp_high ?? rec.temp_high,
+    temp_low:
+      cur.temp_low !== null && rec.temp_low !== null
+        ? Math.min(cur.temp_low, rec.temp_low)
+        : cur.temp_low ?? rec.temp_low,
+    humidity: rec.humidity ?? cur.humidity,
+    pressure: rec.pressure ?? cur.pressure,
+  };
+}
+
+function recordLiveDayPeakRain(dateIso: string, stKey: string, cumMm: number) {
+  if (!dateIso || !stKey || !Number.isFinite(cumMm) || cumMm < 0) return;
+  const m = (liveCalendarDayPeakRain[dateIso] = liveCalendarDayPeakRain[dateIso] || {});
+  m[stKey] = Math.max(m[stKey] ?? 0, Math.round(cumMm * 10) / 10);
+}
+
+export function getLiveCalendarHourlyRows(dateIso: string): LiveCalendarHourlyRow[] {
+  const dayMap = liveCalendarStationHours[dateIso];
+  if (!dayMap) return [];
+  const hrSet = new Set<string>();
+  for (const stMap of Object.values(dayMap)) {
+    for (const hh of Object.keys(stMap)) hrSet.add(hh);
+  }
+  const hrs = Array.from(hrSet).sort();
+  if (hrs.length === 0) return [];
+  const dataBr = `${dateIso.slice(8, 10)}/${dateIso.slice(5, 7)}/${dateIso.slice(0, 4)}`;
+
+  return hrs.map((hh) => {
+    const chuvaPorEstacao: Record<string, number> = {};
+    const activeRains: Array<{ id: string; nome: string; rain: number }> = [];
+    const winds: Array<{ nome: string; windAvg: number; windHigh: number; gustHigh: number; dir: number | null }> = [];
+    const temps: number[] = [];
+    const hums: number[] = [];
+    const presses: number[] = [];
+
+    for (const meta of CALENDAR_STATION_META) {
+      const rec = dayMap[meta.id]?.[hh];
+      if (!rec) {
+        chuvaPorEstacao[meta.id] = 0;
+        continue;
+      }
+      const rVal = Math.round(Math.max(0, rec.rain_mm) * 100) / 100;
+      chuvaPorEstacao[meta.id] = rVal;
+      activeRains.push({ id: meta.id, nome: meta.nome, rain: rVal });
+      if (meta.id !== 'PCD18789' && (rec.wind_high > 0 || rec.gust_high > 0 || rec.wind_avg > 0)) {
+        winds.push({
+          nome: meta.nome,
+          windAvg: rec.wind_avg,
+          windHigh: rec.wind_high,
+          gustHigh: rec.gust_high,
+          dir: rec.wind_dir,
+        });
+      }
+      if (rec.temp !== null && Number.isFinite(rec.temp)) temps.push(rec.temp);
+      if (rec.humidity !== null && Number.isFinite(rec.humidity)) hums.push(rec.humidity);
+      if (rec.pressure !== null && Number.isFinite(rec.pressure)) presses.push(rec.pressure);
+    }
+
+    const rainMeanHr =
+      activeRains.length > 0
+        ? Math.round((activeRains.reduce((s, x) => s + x.rain, 0) / activeRains.length) * 100) / 100
+        : 0;
+    let rainMaxHr = 0;
+    let rainMaxName = 'Sem chuva (0.0 mm)';
+    for (const x of activeRains) {
+      if (x.rain > rainMaxHr) {
+        rainMaxHr = x.rain;
+        rainMaxName = x.nome;
+      }
+    }
+
+    let wVel = 0;
+    let wAvg = 0;
+    let gVel = 0;
+    let wDeg: number | null = null;
+    let wStName = 'Rede Municipal';
+    if (winds.length > 0) {
+      const bestG = winds.slice().sort((a, b) => b.gustHigh - a.gustHigh || b.windHigh - a.windHigh)[0];
+      const bestW = winds.slice().sort((a, b) => b.windHigh - a.windHigh || b.gustHigh - a.gustHigh)[0];
+      wVel = Math.round(bestW.windHigh * 10) / 10;
+      wAvg = Math.round((winds.reduce((s, x) => s + x.windAvg, 0) / winds.length) * 10) / 10;
+      gVel = Math.round(bestG.gustHigh * 10) / 10;
+      wDeg = bestG.dir ?? winds.find((x) => x.dir !== null)?.dir ?? null;
+      wStName = bestG.nome;
+    }
+    const card = degToCardinalPt(wDeg) || 'N/D';
+    const dirFull = wDeg !== null ? `${card} (${Math.round(wDeg)}°)` : card;
+
+    return {
+      data_iso: dateIso,
+      data_br: dataBr,
+      horario: `${hh}:00`,
+      chuva_mm_hora: rainMeanHr,
+      chuva_max_estacao_mm: rainMaxHr,
+      chuva_max_estacao_nome: rainMaxName,
+      chuva_por_estacao: chuvaPorEstacao,
+      vento_velocidade_kmh: wVel,
+      vento_velocidade_media_kmh: wAvg,
+      vento_direcao_completa: dirFull,
+      vento_rajada_kmh: gVel,
+      vento_estacao_nome: wStName,
+      temperatura_c: temps.length > 0 ? Math.round((temps.reduce((a, b) => a + b, 0) / temps.length) * 10) / 10 : null,
+      umidade_pct: hums.length > 0 ? Math.round(hums.reduce((a, b) => a + b, 0) / hums.length) : null,
+      pressao_hpa: presses.length > 0 ? Math.round((presses.reduce((a, b) => a + b, 0) / presses.length) * 10) / 10 : null,
+    };
+  });
+}
+
+export function getLiveCalendarDailySnapshots(): Map<string, LiveCalendarDayEntry> {
+  const out = new Map<string, LiveCalendarDayEntry>();
+  const dateSet = new Set<string>([
+    ...Object.keys(liveCalendarStationHours),
+    ...Object.keys(liveCalendarDayPeakRain),
+  ]);
+
+  for (const dateIso of dateSet) {
+    const dayHours = liveCalendarStationHours[dateIso] || {};
+    const peaks = liveCalendarDayPeakRain[dateIso] || {};
+    const hourlyRows = getLiveCalendarHourlyRows(dateIso);
+    const estTotals: LiveCalendarDayEntry['estacoes_totais_dia'] = {};
+
+    let bestRainMm = 0;
+    let bestRainName = 'Rede Municipal';
+    let bestWindKmh = 0;
+    let bestWindHr = '--';
+    let bestWindName = 'Rede Municipal';
+    let bestGustKmh = 0;
+    let bestGustHr = '--';
+    let bestGustName = 'Rede Municipal';
+    const windAvgs: number[] = [];
+    const dirCounts = new Map<string, number>();
+    const tempLows: number[] = [];
+    const tempHighs: number[] = [];
+    const humVals: number[] = [];
+    const pressVals: number[] = [];
+
+    for (const meta of CALENDAR_STATION_META) {
+      const stHours = dayHours[meta.id] || {};
+      const hrKeys = Object.keys(stHours);
+      const peakRain = peaks[meta.id] ?? 0;
+      if (hrKeys.length === 0 && peaks[meta.id] === undefined) continue;
+
+      let rainSum = 0;
+      let stMaxWind = 0;
+      let stMaxGust = 0;
+      for (const hh of hrKeys) {
+        const r = stHours[hh];
+        rainSum += Math.max(0, r.rain_mm);
+        if (r.wind_high > stMaxWind) stMaxWind = r.wind_high;
+        if (r.gust_high > stMaxGust) stMaxGust = r.gust_high;
+        if (meta.id !== 'PCD18789') {
+          if (r.wind_avg > 0) windAvgs.push(r.wind_avg);
+          if (r.wind_dir !== null) {
+            const c = degToCardinalPt(r.wind_dir);
+            if (c) dirCounts.set(c, (dirCounts.get(c) ?? 0) + 1);
+          }
+          if (r.wind_high > bestWindKmh) {
+            bestWindKmh = Math.round(r.wind_high * 10) / 10;
+            bestWindHr = `${hh}:00`;
+            bestWindName = meta.nome;
+          }
+          if (r.gust_high > bestGustKmh) {
+            bestGustKmh = Math.round(r.gust_high * 10) / 10;
+            bestGustHr = `${hh}:00`;
+            bestGustName = meta.nome;
+          }
+        }
+        const tHi = r.temp_high ?? r.temp;
+        const tLo = r.temp_low ?? r.temp;
+        if (tHi !== null && Number.isFinite(tHi)) tempHighs.push(tHi);
+        if (tLo !== null && Number.isFinite(tLo)) tempLows.push(tLo);
+        if (r.humidity !== null && Number.isFinite(r.humidity)) humVals.push(r.humidity);
+        if (r.pressure !== null && Number.isFinite(r.pressure)) pressVals.push(r.pressure);
+      }
+
+      const stRain = Math.round(Math.max(rainSum, peakRain) * 10) / 10;
+      estTotals[meta.id] = {
+        nome: meta.nome,
+        chuva_mm: stRain,
+        rajada_max_kmh: Math.round(stMaxGust * 10) / 10,
+        vento_max_kmh: Math.round(stMaxWind * 10) / 10,
+        ativa: true,
+      };
+      if (stRain > bestRainMm) {
+        bestRainMm = stRain;
+        bestRainName = meta.nome;
+      }
+    }
+
+    const activeStValues = Object.values(estTotals);
+    if (activeStValues.length === 0) continue;
+
+    const hrMeanSum = Math.round(hourlyRows.reduce((s, r) => s + r.chuva_mm_hora, 0) * 10) / 10;
+    const stMean = Math.round((activeStValues.reduce((s, x) => s + x.chuva_mm, 0) / activeStValues.length) * 10) / 10;
+    const meanMm = Math.round(Math.max(hrMeanSum, stMean) * 10) / 10;
+
+    let picoHoraMm = 0;
+    let picoHorario = '--';
+    let horasComChuva = 0;
+    for (const hr of hourlyRows) {
+      if (hr.chuva_max_estacao_mm >= 0.1 || hr.chuva_mm_hora >= 0.1) horasComChuva++;
+      if (hr.chuva_max_estacao_mm > picoHoraMm) {
+        picoHoraMm = Math.round(hr.chuva_max_estacao_mm * 10) / 10;
+        picoHorario = hr.horario;
+      }
+    }
+
+    let domDir = 'NE';
+    let domDirCnt = -1;
+    for (const [d, cnt] of dirCounts.entries()) {
+      if (cnt > domDirCnt) {
+        domDirCnt = cnt;
+        domDir = d;
+      }
+    }
+
+    const hrTemps = hourlyRows.map((r) => r.temperatura_c).filter((v): v is number => v !== null && Number.isFinite(v));
+    const hrHums = hourlyRows.map((r) => r.umidade_pct).filter((v): v is number => v !== null && Number.isFinite(v));
+    const hrPresses = hourlyRows.map((r) => r.pressao_hpa).filter((v): v is number => v !== null && Number.isFinite(v));
+    const hrWindMean =
+      hourlyRows.length > 0
+        ? Math.round((hourlyRows.reduce((a, r) => a + Number(r.vento_velocidade_kmh ?? 0), 0) / hourlyRows.length) * 10) / 10
+        : windAvgs.length > 0
+          ? Math.round((windAvgs.reduce((a, b) => a + b, 0) / windAvgs.length) * 10) / 10
+          : 0;
+
+    out.set(dateIso, {
+      data_iso: dateIso,
+      estacoes_totais_dia: estTotals,
+      chuva_total_media_mm: meanMm,
+      chuva_maior_estacao_mm: bestRainMm,
+      chuva_maior_estacao_nome: bestRainName,
+      chuva_pico_hora_mm: picoHoraMm,
+      chuva_pico_horario: picoHorario,
+      horas_registradas: hourlyRows.length,
+      horas_com_chuva: horasComChuva,
+      vento_vel_media_kmh: hrWindMean,
+      vento_vel_max_kmh: bestWindKmh,
+      vento_vel_max_horario: bestWindHr,
+      vento_vel_max_estacao: bestWindName,
+      vento_dir_predominante: domDir,
+      vento_rajada_max_kmh: bestGustKmh,
+      vento_rajada_max_horario: bestGustHr,
+      vento_rajada_max_estacao: bestGustName,
+      temp_min_c: hrTemps.length > 0 ? Math.round(Math.min(...hrTemps) * 10) / 10 : (tempLows.length > 0 ? Math.round(Math.min(...tempLows) * 10) / 10 : undefined),
+      temp_max_c: hrTemps.length > 0 ? Math.round(Math.max(...hrTemps) * 10) / 10 : (tempHighs.length > 0 ? Math.round(Math.max(...tempHighs) * 10) / 10 : undefined),
+      umidade_media_pct: hrHums.length > 0 ? Math.round(hrHums.reduce((a, b) => a + b, 0) / hrHums.length) : (humVals.length > 0 ? Math.round(humVals.reduce((a, b) => a + b, 0) / humVals.length) : undefined),
+      pressao_min_hpa: hrPresses.length > 0 ? Math.round(Math.min(...hrPresses) * 10) / 10 : (pressVals.length > 0 ? Math.round(Math.min(...pressVals) * 10) / 10 : undefined),
+      pressao_max_hpa: hrPresses.length > 0 ? Math.round(Math.max(...hrPresses) * 10) / 10 : (pressVals.length > 0 ? Math.round(Math.max(...pressVals) * 10) / 10 : undefined),
+    });
+  }
+  return out;
+}
+
 export function hasStationRainBuckets(codigo?: string): boolean {
   if (codigo) return Array.isArray(stationRainBuckets[codigo]) && stationRainBuckets[codigo].length > 0;
   return Object.keys(stationRainBuckets).length > 0;
@@ -577,6 +936,23 @@ async function fetchJundiaLiveSnapshot(
   const cls = classifyJundiaStatus(best.nivelM, best.deltaM);
   const tendenciaFinal = best.tendencia || cls.tendencia_rio;
 
+  const jTodayIso = getBrtParts(nowMs).dateIso;
+  const jTodayPts = normalizedHist.filter((pt) => getBrtParts(pt._ms).dateIso === jTodayIso);
+  let jChuvaHoje = baseRioJundia?.chuva_hoje ?? accJson?.estacao_rio_jundia?.chuva_hoje ?? null;
+  let jInicioHoje = baseRioJundia?.inicio_chuva_hoje ?? accJson?.estacao_rio_jundia?.inicio_chuva_hoje ?? null;
+  if (jTodayPts.length > 0) {
+    const sumToday = Math.round(
+      jTodayPts.reduce((acc, p) => acc + Math.max(0, Number(p.chuva_15min ?? p.chuva ?? 0) || 0), 0) * 10
+    ) / 10;
+    const firstRain = jTodayPts.find((p) => Number(p.chuva_15min ?? p.chuva ?? 0) > 0);
+    if (sumToday > (jChuvaHoje ?? 0) || jChuvaHoje === null) {
+      jChuvaHoje = sumToday;
+    }
+    if (!jInicioHoje && firstRain) {
+      jInicioHoje = getBrtParts(firstRain._ms).hhmm;
+    }
+  }
+
   const updated: RioJundiaData = {
     ...(baseRioJundia || accJson?.estacao_rio_jundia || ({} as RioJundiaData)),
     codigo: baseRioJundia?.codigo || accJson?.estacao_rio_jundia?.codigo || 'INEA 2241036',
@@ -601,6 +977,8 @@ async function fetchJundiaLiveSnapshot(
     chuva_pluvio_24h: best.c24h ?? withRain.c24h ?? baseRioJundia?.chuva_pluvio_24h ?? 0,
     chuva_pluvio_96h: best.c96h ?? withRain.c96h ?? baseRioJundia?.chuva_pluvio_96h ?? 0,
     chuva_pluvio_30d: best.c30d ?? withRain.c30d ?? baseRioJundia?.chuva_pluvio_30d ?? 0,
+    chuva_hoje: jChuvaHoje,
+    inicio_chuva_hoje: jInicioHoje,
     historico_recente: histRecent,
   };
 
@@ -911,17 +1289,32 @@ async function fetchWuStationLive(
       inicioChuvaHoje = obsLocal.slice(11, 16);
     }
 
-    chuva1h = round1(prev.baseAcc.h1 + deltaRain, 0);
-    chuva4h = Math.max(round1(prev.baseAcc.h4 + deltaRain, 0), chuva1h);
-    chuva6h = Math.max(round1(prev.baseAcc.h6 + deltaRain, 0), chuva4h);
-    chuva12h = Math.max(round1(prev.baseAcc.h12 + deltaRain, 0), chuva6h);
-    chuva24h = Math.max(round1(prev.baseAcc.h24 + deltaRain, 0), chuvaHoje);
-    chuva36h = Math.max(round1(prev.baseAcc.h36 + deltaRain, 0), chuva24h);
-    chuva48h = Math.max(round1(prev.baseAcc.h48 + deltaRain, 0), chuva36h);
-    chuva96h = Math.max(round1(prev.baseAcc.h96 + deltaRain, 0), chuva48h);
     if (Array.isArray(prev.baseBuckets) && prev.baseBuckets.length > 0) {
       const tailMs = Number.isFinite(obsMs) ? obsMs : nowMs;
-      stationRainBuckets[pid] = deltaRain > 0 ? [...prev.baseBuckets, { ms: tailMs, val: deltaRain }] : prev.baseBuckets;
+      const mergedBuckets = deltaRain > 0 ? [...prev.baseBuckets, { ms: tailMs, val: deltaRain }] : prev.baseBuckets;
+      stationRainBuckets[pid] = mergedBuckets;
+      const refNowMs = Math.max(tailMs, nowMs);
+      const sumWin = (hrs: number) => {
+        const cutoff = refNowMs - hrs * 3600 * 1000;
+        return round1(mergedBuckets.reduce((acc, b) => (b.ms > cutoff ? acc + b.val : acc), 0), 0);
+      };
+      chuva1h = sumWin(1);
+      chuva4h = Math.max(sumWin(4), chuva1h);
+      chuva6h = Math.max(sumWin(6), chuva4h);
+      chuva12h = Math.max(sumWin(12), chuva6h);
+      chuva24h = Math.max(sumWin(24), chuvaHoje);
+      chuva36h = Math.max(sumWin(36), chuva24h);
+      chuva48h = Math.max(sumWin(48), chuva36h);
+      chuva96h = Math.max(sumWin(96), chuva48h);
+    } else {
+      chuva1h = round1(prev.baseAcc.h1 + deltaRain, 0);
+      chuva4h = Math.max(round1(prev.baseAcc.h4 + deltaRain, 0), chuva1h);
+      chuva6h = Math.max(round1(prev.baseAcc.h6 + deltaRain, 0), chuva4h);
+      chuva12h = Math.max(round1(prev.baseAcc.h12 + deltaRain, 0), chuva6h);
+      chuva24h = Math.max(round1(prev.baseAcc.h24 + deltaRain, 0), chuvaHoje);
+      chuva36h = Math.max(round1(prev.baseAcc.h36 + deltaRain, 0), chuva24h);
+      chuva48h = Math.max(round1(prev.baseAcc.h48 + deltaRain, 0), chuva36h);
+      chuva96h = Math.max(round1(prev.baseAcc.h96 + deltaRain, 0), chuva48h);
     }
     ventoMax24h = prev.ventoMax24h ?? ventoMaxHoje;
     rajadaMax24h = prev.rajadaMax24h ?? rajadaMaxHoje;
@@ -1067,6 +1460,147 @@ async function fetchWuStationLive(
       }
     }
 
+    // Atualiza grade horaria e diaria multi-dias do calendario em tempo real (ultimos 7d + 5m de hoje)
+    if (histObs.length > 0) {
+      const sortedHistCal = histObs
+        .slice()
+        .sort((a, b) => String(a?.obsTimeLocal || '').localeCompare(String(b?.obsTimeLocal || '')));
+      const byDayHr: Record<string, Record<string, {
+        rain: number; cumRain: number; wAvgs: number[]; wHi: number; gHi: number; wDir: number | null;
+        temps: number[]; tHis: number[]; tLos: number[]; hums: number[]; presses: number[];
+      }>> = {};
+      let cDay: string | null = null;
+      let cPrevVal = 0;
+      for (const h of sortedHistCal) {
+        const tLocal = String(h?.obsTimeLocal || '');
+        const tMs = parseWuObsMs(h);
+        if (!Number.isFinite(tMs) && tLocal.length < 13) continue;
+        const dStr = tLocal.length >= 10 ? tLocal.slice(0, 10) : getBrtParts(tMs).dateIso;
+        const hhStr = tLocal.length >= 13 ? tLocal.slice(11, 13) : getBrtParts(tMs).hhmm.slice(0, 2);
+        const hm = h?.metric || {};
+        const tot = Math.max(0, Number(hm.precipTotal || 0));
+        let inc = 0;
+        if (cDay !== dStr) {
+          inc = tot;
+          cPrevVal = tot;
+          cDay = dStr;
+        } else {
+          inc = Math.max(0, tot - cPrevVal);
+          cPrevVal = Math.max(cPrevVal, tot);
+        }
+        const dayObj = (byDayHr[dStr] = byDayHr[dStr] || {});
+        const hb = (dayObj[hhStr] = dayObj[hhStr] || {
+          rain: 0, cumRain: 0, wAvgs: [], wHi: 0, gHi: 0, wDir: null,
+          temps: [], tHis: [], tLos: [], hums: [], presses: [],
+        });
+        hb.rain += inc;
+        hb.cumRain = Math.max(hb.cumRain, tot);
+        const wA = Number(hm.windspeedAvg ?? hm.windSpeed ?? 0) || 0;
+        const wH = Number(hm.windspeedHigh ?? wA) || wA;
+        const gH = Number(hm.windgustHigh ?? wH) || wH;
+        hb.wAvgs.push(wA);
+        hb.wHi = Math.max(hb.wHi, wH);
+        if (gH >= hb.gHi) {
+          hb.gHi = gH;
+          if (h?.winddirAvg !== undefined && h?.winddirAvg !== null) hb.wDir = Math.round(Number(h.winddirAvg));
+        }
+        const tA = round1(hm.tempAvg ?? hm.temp);
+        const tH = round1(hm.tempHigh ?? tA);
+        const tL = round1(hm.tempLow ?? tA);
+        if (tA !== null) hb.temps.push(tA);
+        if (tH !== null) hb.tHis.push(tH);
+        if (tL !== null) hb.tLos.push(tL);
+        const hu = round1(h?.humidityAvg ?? h?.humidity);
+        if (hu !== null) hb.hums.push(hu);
+        const pMax = round1(hm.pressureMax);
+        const pMin = round1(hm.pressureMin ?? pMax);
+        const pAvg = pMax !== null && pMin !== null ? round1((pMax + pMin) / 2)! : pMax;
+        if (pAvg !== null) hb.presses.push(pAvg);
+      }
+      for (const [dStr, hrsMap] of Object.entries(byDayHr)) {
+        let dayPeak = 0;
+        for (const [hhStr, hb] of Object.entries(hrsMap)) {
+          dayPeak = Math.max(dayPeak, hb.cumRain);
+          mergeLiveCalendarHour(dStr, pid, hhStr, {
+            rain_mm: Math.round(hb.rain * 100) / 100,
+            wind_avg: hb.wAvgs.length > 0 ? Math.round((hb.wAvgs.reduce((a, b) => a + b, 0) / hb.wAvgs.length) * 10) / 10 : 0,
+            wind_high: Math.round(hb.wHi * 10) / 10,
+            gust_high: Math.round(Math.max(hb.gHi, hb.wHi) * 10) / 10,
+            wind_dir: hb.wDir,
+            temp: hb.temps.length > 0 ? round1(hb.temps.reduce((a, b) => a + b, 0) / hb.temps.length) : null,
+            temp_high: hb.tHis.length > 0 ? Math.max(...hb.tHis) : null,
+            temp_low: hb.tLos.length > 0 ? Math.min(...hb.tLos) : null,
+            humidity: hb.hums.length > 0 ? Math.round(hb.hums.reduce((a, b) => a + b, 0) / hb.hums.length) : null,
+            pressure: hb.presses.length > 0 ? round1(hb.presses.reduce((a, b) => a + b, 0) / hb.presses.length) : null,
+          });
+        }
+        recordLiveDayPeakRain(dStr, pid, dayPeak);
+      }
+    }
+
+    if (dayObs.length > 0) {
+      const sortedDay5m = dayObs
+        .slice()
+        .filter((o) => String(o?.obsTimeLocal || '').startsWith(todayIso))
+        .sort((a, b) => String(a?.obsTimeLocal || '').localeCompare(String(b?.obsTimeLocal || '')));
+      const todayHrMap: Record<string, {
+        rain: number; cumRain: number; wAvgs: number[]; wHi: number; gHi: number; wDir: number | null;
+        temps: number[]; tHis: number[]; tLos: number[]; hums: number[]; presses: number[];
+      }> = {};
+      let prev5mCum = 0;
+      for (const rec of sortedDay5m) {
+        const tStr = String(rec?.obsTimeLocal || '');
+        if (tStr.length < 13) continue;
+        const hhStr = tStr.slice(11, 13);
+        const mr = rec?.metric || {};
+        const tot = Math.max(0, Number(mr.precipTotal || 0));
+        const inc = tot < prev5mCum && tot > 0 ? tot : Math.max(0, tot - prev5mCum);
+        prev5mCum = Math.max(prev5mCum, tot);
+        const hb = (todayHrMap[hhStr] = todayHrMap[hhStr] || {
+          rain: 0, cumRain: 0, wAvgs: [], wHi: 0, gHi: 0, wDir: null,
+          temps: [], tHis: [], tLos: [], hums: [], presses: [],
+        });
+        hb.rain += inc;
+        hb.cumRain = Math.max(hb.cumRain, tot);
+        const wA = Number(mr.windspeedAvg ?? mr.windSpeed ?? 0) || 0;
+        const wH = Number(mr.windspeedHigh ?? wA) || wA;
+        const gH = Number(mr.windgustHigh ?? wH) || wH;
+        hb.wAvgs.push(wA);
+        hb.wHi = Math.max(hb.wHi, wH);
+        if (gH >= hb.gHi) {
+          hb.gHi = gH;
+          if (rec?.winddirAvg !== undefined && rec?.winddirAvg !== null) hb.wDir = Math.round(Number(rec.winddirAvg));
+        }
+        const tA = round1(mr.tempAvg ?? mr.temp);
+        const tH = round1(mr.tempHigh ?? tA);
+        const tL = round1(mr.tempLow ?? tA);
+        if (tA !== null) hb.temps.push(tA);
+        if (tH !== null) hb.tHis.push(tH);
+        if (tL !== null) hb.tLos.push(tL);
+        const hu = round1(rec?.humidityAvg ?? rec?.humidity);
+        if (hu !== null) hb.hums.push(hu);
+        const pMax = round1(mr.pressureMax);
+        const pMin = round1(mr.pressureMin ?? pMax);
+        const pAvg = pMax !== null && pMin !== null ? round1((pMax + pMin) / 2)! : pMax;
+        if (pAvg !== null) hb.presses.push(pAvg);
+      }
+      for (const [hhStr, hb] of Object.entries(todayHrMap)) {
+        mergeLiveCalendarHour(todayIso, pid, hhStr, {
+          rain_mm: Math.round(hb.rain * 100) / 100,
+          wind_avg: hb.wAvgs.length > 0 ? Math.round((hb.wAvgs.reduce((a, b) => a + b, 0) / hb.wAvgs.length) * 10) / 10 : 0,
+          wind_high: Math.round(hb.wHi * 10) / 10,
+          gust_high: Math.round(Math.max(hb.gHi, hb.wHi) * 10) / 10,
+          wind_dir: hb.wDir,
+          temp: hb.temps.length > 0 ? round1(hb.temps.reduce((a, b) => a + b, 0) / hb.temps.length) : null,
+          temp_high: hb.tHis.length > 0 ? Math.max(...hb.tHis) : null,
+          temp_low: hb.tLos.length > 0 ? Math.min(...hb.tLos) : null,
+          humidity: hb.hums.length > 0 ? Math.round(hb.hums.reduce((a, b) => a + b, 0) / hb.hums.length) : null,
+          pressure: hb.presses.length > 0 ? round1(hb.presses.reduce((a, b) => a + b, 0) / hb.presses.length) : null,
+        });
+      }
+      recordLiveDayPeakRain(todayIso, pid, prev5mCum);
+    }
+
     const combined = priorBuckets.concat(today5mBuckets.length > 0 ? today5mBuckets : todayHourlyBuckets).sort((a, b) => a.ms - b.ms);
     stationRainBuckets[pid] = combined;
     if (combined.length > 0) {
@@ -1127,6 +1661,27 @@ async function fetchWuStationLive(
   const currHumNum = obs.humidity !== undefined && obs.humidity !== null && Number.isFinite(Number(obs.humidity))
     ? Math.round(Number(obs.humidity))
     : null;
+  if (obsLocal.startsWith(todayIso) && obsLocal.length >= 13) {
+    const currHhKey = obsLocal.slice(11, 13);
+    recordLiveDayPeakRain(todayIso, pid, chuvaHoje);
+    const existingDayMap = liveCalendarStationHours[todayIso]?.[pid] || {};
+    const curHrSumAll = Object.values(existingDayMap).reduce((s, r) => s + Math.max(0, r.rain_mm), 0);
+    const missingRainNow = Math.max(0, Math.round((chuvaHoje - curHrSumAll) * 100) / 100);
+    const prevHrRain = existingDayMap[currHhKey]?.rain_mm ?? 0;
+    const pressCur = m.pressure !== undefined && m.pressure !== null && Number.isFinite(Number(m.pressure)) ? round1(Number(m.pressure)) : null;
+    mergeLiveCalendarHour(todayIso, pid, currHhKey, {
+      rain_mm: Math.round((prevHrRain + missingRainNow) * 100) / 100,
+      wind_avg: ventoAtual,
+      wind_high: ventoAtual,
+      gust_high: rajadaAtual,
+      wind_dir: ventoDirGraus,
+      temp: tempAtual,
+      temp_high: tempAtual,
+      temp_low: tempAtual,
+      humidity: currHumNum,
+      pressure: pressCur,
+    });
+  }
   if (tempAtual !== null && (tempMaxHoje === null || tempAtual > tempMaxHoje)) {
     tempMaxHoje = tempAtual;
     horaTempMaxHoje = currHhmm;
@@ -1265,7 +1820,7 @@ async function fetchCemadenStationLive(
 ): Promise<Partial<EstacaoPluvio> | null> {
   const nowMs = Date.now();
   const cached = cemadenCache[cid];
-  if (!options.forceRefresh && cached && nowMs - cached.fetchedAtMs < 90_000) {
+  if (!options.forceRefresh && cached && nowMs - cached.fetchedAtMs < 45_000) {
     return cached.patch;
   }
 
@@ -1309,6 +1864,33 @@ async function fetchCemadenStationLive(
   if (pts.length === 0) return cached?.patch ?? null;
   pts.sort((a, b) => a.utcMs - b.utcMs);
   stationRainBuckets[`PCD ${cid}`] = pts.map((p) => ({ ms: p.utcMs, val: p.val }));
+  const cemStKey = `PCD${cid}`;
+  const cemSumByDay: Record<string, number> = {};
+  for (const p of pts) {
+    const hhKey = p.brtHhmm.slice(0, 2);
+    mergeLiveCalendarHour(
+      p.brtIsoDate,
+      cemStKey,
+      hhKey,
+      {
+        rain_mm: Math.round(p.val * 100) / 100,
+        wind_avg: 0,
+        wind_high: 0,
+        gust_high: 0,
+        wind_dir: null,
+        temp: null,
+        temp_high: null,
+        temp_low: null,
+        humidity: null,
+        pressure: null,
+      },
+      true
+    );
+    cemSumByDay[p.brtIsoDate] = Math.round(((cemSumByDay[p.brtIsoDate] ?? 0) + p.val) * 10) / 10;
+  }
+  for (const [dIso, totVal] of Object.entries(cemSumByDay)) {
+    recordLiveDayPeakRain(dIso, cemStKey, totVal);
+  }
 
   const todayIso = getBrtParts(nowMs).dateIso;
   const lastPt = pts[pts.length - 1];

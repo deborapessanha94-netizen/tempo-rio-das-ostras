@@ -69,6 +69,7 @@ import {
   enrichAcumuladosWithLiveTelemetry,
   fetchBasinRiversLive,
   fetchBoletimMetaLive,
+  fetchHistoricoLive,
   fetchInmetAvisosLive,
   fetchMarinhaAvisosLive,
   loadAllLiveSiteData,
@@ -705,6 +706,7 @@ export default function App() {
 
   const acumuladosRef = useRef<AcumuladosDataset | null>(null);
   const lastLiveSyncMsRef = useRef<number>(0);
+  const lastHistoricoSyncMsRef = useRef<number>(0);
 
   useEffect(() => {
     acumuladosRef.current = acumulados;
@@ -770,6 +772,25 @@ export default function App() {
     }
   };
 
+  const refreshHistoricoIfNeeded = async (force = false) => {
+    const elapsed = Date.now() - lastHistoricoSyncMsRef.current;
+    if (!force && elapsed < 120_000) return;
+    try {
+      const hLive = await fetchHistoricoLive();
+      if (hLive) {
+        lastHistoricoSyncMsRef.current = Date.now();
+        setHistorico((prev) => {
+          if (!prev) return hLive;
+          const prevIso = Date.parse(prev.atualizacao_iso || '') || 0;
+          const nextIso = Date.parse(hLive.atualizacao_iso || '') || 0;
+          return nextIso >= prevIso ? hLive : prev;
+        });
+      }
+    } catch (e) {
+      console.warn('Falha ao atualizar historico/calendario:', e);
+    }
+  };
+
   const runLiveStationsRefresh = async (quickOnly = false, forceFullHistory = false) => {
     try {
       const live = await enrichAcumuladosWithLiveTelemetry(acumuladosRef.current, {
@@ -813,7 +834,10 @@ export default function App() {
       if (res.tabuaMares) setTabuaMares(res.tabuaMares);
       if (res.ineaCheias) setIneaCheias(res.ineaCheias);
       if (res.ineaMacaeOstras) setIneaMacaeOstras(res.ineaMacaeOstras);
-      if (res.historico) setHistorico(res.historico);
+      if (res.historico) {
+        setHistorico(res.historico);
+        lastHistoricoSyncMsRef.current = Date.now();
+      }
       if (res.heatIndices) setHeatIndices(res.heatIndices);
       if (res.windRose) setWindRoseData(res.windRose);
       if (res.openMeteo) setOpenMeteo(res.openMeteo);
@@ -833,12 +857,12 @@ export default function App() {
       }
     }, 20_000);
 
-    // Sincronizacao completa das janelas de chuva (WU 5m/7d + CEMADEN 96h) a cada 2 minutos
+    // Sincronizacao completa das janelas de chuva e calendario (WU 5m/7d + CEMADEN 96h) a cada 60 segundos
     const stationsTimer = window.setInterval(() => {
       if (document.visibilityState !== 'hidden') {
         runLiveStationsRefresh(false, false);
       }
-    }, 120_000);
+    }, 60_000);
 
     // Verificacao prioritaria a cada 60s dos Avisos Oficiais (Marinha CHM + INMET Ao Vivo)
     const marinhaTimer = window.setInterval(() => {
@@ -857,9 +881,12 @@ export default function App() {
     const onVisibility = () => {
       if (document.visibilityState === 'visible' && Date.now() - lastLiveSyncMsRef.current > 15_000) {
         const elapsed = Date.now() - lastLiveSyncMsRef.current;
-        const needFull = elapsed > 120_000;
+        const needFull = elapsed > 60_000;
         runLiveStationsRefresh(!needFull, false);
         refreshAlertasLive();
+        if (elapsed > 120_000) {
+          refreshHistoricoIfNeeded(false);
+        }
         if (elapsed > 180_000) {
           fetchAll(false);
         }
@@ -885,11 +912,17 @@ export default function App() {
     if (activeTab === 'rio') {
       runLiveStationsRefresh(false, true);
     }
+    if (activeTab === 'chuva') {
+      const subChuva = activeSub.chuva;
+      const forceHist = subChuva === 'calendario' || subChuva === 'cards' || subChuva === 'tabela' || subChuva === 'all';
+      runLiveStationsRefresh(false, forceHist);
+      refreshHistoricoIfNeeded(false);
+    }
     if (activeTab === 'alertas' || activeTab === 'orla' || activeTab === 'rio') {
       refreshAlertasLive();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTab]);
+  }, [activeTab, activeSub.chuva]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -4446,6 +4479,11 @@ export default function App() {
                 onSelectIso={setSelectedCalendarIso}
                 darkTheme={isDark}
                 siteBase={SITE_BASE}
+                onRefreshLive={() => {
+                  runLiveStationsRefresh(false, true);
+                  refreshHistoricoIfNeeded(true);
+                }}
+                isRefreshingLive={syncing}
               />
             )}
 

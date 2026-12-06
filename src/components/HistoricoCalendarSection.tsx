@@ -28,6 +28,7 @@ import type {
   WindRoseDataset,
 } from '../services/siteData';
 import { classifyRainPlancon, classifyWindPlancon } from '../services/liveRainConsensus';
+import { getLiveCalendarDailySnapshots, getLiveCalendarHourlyRows } from '../services/liveTelemetry';
 import {
   exportCalendarToHighResPng,
   type CalendarExportFormat,
@@ -410,12 +411,95 @@ export function buildMergedDailyHistoryMap(
       vento_rajada_max_estacao: bestGust.stationName,
     });
   }
+
+  // Concilia multi-dias ao vivo (ultimos 7d WU + 96h CEMADEN em memoria no navegador) antes do dia atual
+  const liveMultiSnapshots = getLiveCalendarDailySnapshots();
+  for (const [dIso, liveSnap] of liveMultiSnapshots.entries()) {
+    if (dIso === todayIso) continue;
+    const prevRow = map.get(dIso);
+    if (!prevRow && liveSnap.horas_registradas < 12) continue;
+
+    const mergedStations: Record<string, HistoricoDiaEstacao> = {
+      ...(prevRow?.estacoes_totais_dia || {}),
+    };
+    for (const [stCode, liveSt] of Object.entries(liveSnap.estacoes_totais_dia)) {
+      const curSt = mergedStations[stCode];
+      mergedStations[stCode] = {
+        nome: curSt?.nome || liveSt.nome,
+        chuva_mm: Math.round(Math.max(Number(curSt?.chuva_mm ?? 0), liveSt.chuva_mm) * 10) / 10,
+        rajada_max_kmh: Math.round(Math.max(Number(curSt?.rajada_max_kmh ?? 0), liveSt.rajada_max_kmh) * 10) / 10,
+        vento_max_kmh: Math.round(Math.max(Number(curSt?.vento_max_kmh ?? 0), liveSt.vento_max_kmh) * 10) / 10,
+        ativa: curSt?.ativa ?? true,
+      };
+    }
+    const [yy, mm, dd] = dIso.split('-').map(Number);
+    const baseMerged: MergedDailyHistoryEntry = prevRow
+      ? { ...prevRow, estacoes_totais_dia: mergedStations }
+      : {
+          data_iso: dIso,
+          data_br: formatDateBrFromIso(dIso),
+          dia: dd,
+          mes_num: mm,
+          mes_nome: MONTHS_PT[(mm || 1) - 1],
+          ano: yy,
+          horas_registradas: liveSnap.horas_registradas,
+          horas_com_chuva: liveSnap.horas_com_chuva,
+          chuva_total_media_mm: liveSnap.chuva_total_media_mm,
+          chuva_maior_estacao_mm: liveSnap.chuva_maior_estacao_mm,
+          chuva_maior_estacao_nome: liveSnap.chuva_maior_estacao_nome,
+          chuva_pico_hora_mm: liveSnap.chuva_pico_hora_mm,
+          chuva_pico_horario: liveSnap.chuva_pico_horario,
+          estacoes_totais_dia: mergedStations,
+          vento_vel_media_kmh: liveSnap.vento_vel_media_kmh,
+          vento_vel_max_kmh: liveSnap.vento_vel_max_kmh,
+          vento_vel_max_horario: liveSnap.vento_vel_max_horario,
+          vento_vel_max_estacao: liveSnap.vento_vel_max_estacao,
+          vento_dir_predominante: liveSnap.vento_dir_predominante,
+          giro_quadrante_sul: false,
+          vento_rajada_max_kmh: liveSnap.vento_rajada_max_kmh,
+          vento_rajada_max_horario: liveSnap.vento_rajada_max_horario,
+          vento_rajada_max_estacao: liveSnap.vento_rajada_max_estacao,
+          temp_min_c: liveSnap.temp_min_c,
+          temp_max_c: liveSnap.temp_max_c,
+          umidade_media_pct: liveSnap.umidade_media_pct,
+          pressao_min_hpa: liveSnap.pressao_min_hpa,
+          pressao_max_hpa: liveSnap.pressao_max_hpa,
+          live_atualizacao: acumulados?.atualizacao,
+        };
+
+    const bestR = resolveDayMaxRainRecord(baseMerged);
+    const bestG = resolveDayMaxGustRecord(baseMerged);
+    const bestW = resolveDayMaxSustainedRecord(baseMerged);
+    const stRainValues = Object.values(mergedStations).map((s) => Number(s?.chuva_mm ?? 0));
+    const stMean =
+      stRainValues.length > 0
+        ? Math.round((stRainValues.reduce((a, b) => a + b, 0) / stRainValues.length) * 10) / 10
+        : 0;
+    baseMerged.chuva_maior_estacao_mm = bestR.mm;
+    baseMerged.chuva_maior_estacao_nome = bestR.stationName;
+    baseMerged.chuva_total_media_mm = Math.round(
+      Math.max(Number(baseMerged.chuva_total_media_mm ?? 0), liveSnap.chuva_total_media_mm, stMean) * 10
+    ) / 10;
+    baseMerged.vento_rajada_max_kmh = bestG.kmh;
+    baseMerged.vento_rajada_max_estacao = bestG.stationName;
+    baseMerged.vento_vel_max_kmh = bestW.kmh;
+    baseMerged.vento_vel_max_estacao = bestW.stationName;
+    baseMerged.horas_registradas = Math.max(Number(baseMerged.horas_registradas ?? 0), liveSnap.horas_registradas);
+    baseMerged.horas_com_chuva = Math.max(Number(baseMerged.horas_com_chuva ?? 0), liveSnap.horas_com_chuva);
+    if (liveSnap.chuva_pico_hora_mm > Number(baseMerged.chuva_pico_hora_mm ?? 0)) {
+      baseMerged.chuva_pico_hora_mm = liveSnap.chuva_pico_hora_mm;
+      baseMerged.chuva_pico_horario = liveSnap.chuva_pico_horario;
+    }
+    map.set(dIso, baseMerged);
+  }
+
   const onlineGauges = (acumulados?.estacoes ?? []).filter(
     (s) => s && s.categoria !== 'inea' && s.online !== false
   );
   const existingToday = map.get(todayIso);
+  const liveTodaySnap = liveMultiSnapshots.get(todayIso);
 
-  if (existingToday || onlineGauges.length > 0 || liveWindRose?.rede?.periodos?.hoje) {
+  if (existingToday || liveTodaySnap || onlineGauges.length > 0 || liveWindRose?.rede?.periodos?.hoje) {
     const [ty, tm, td] = todayIso.split('-').map(Number);
     const baseToday: MergedDailyHistoryEntry = existingToday
       ? {
@@ -453,6 +537,53 @@ export function buildMergedDailyHistoryMap(
     const stTotals: Record<string, HistoricoDiaEstacao> = {
       ...(baseToday.estacoes_totais_dia || {}),
     };
+    if (liveTodaySnap) {
+      for (const [stCode, liveSt] of Object.entries(liveTodaySnap.estacoes_totais_dia)) {
+        const curSt = stTotals[stCode];
+        stTotals[stCode] = {
+          nome: curSt?.nome || liveSt.nome,
+          chuva_mm: Math.round(Math.max(Number(curSt?.chuva_mm ?? 0), liveSt.chuva_mm) * 10) / 10,
+          rajada_max_kmh: Math.round(Math.max(Number(curSt?.rajada_max_kmh ?? 0), liveSt.rajada_max_kmh) * 10) / 10,
+          vento_max_kmh: Math.round(Math.max(Number(curSt?.vento_max_kmh ?? 0), liveSt.vento_max_kmh) * 10) / 10,
+          ativa: true,
+        };
+      }
+      baseToday.horas_registradas = Math.max(Number(baseToday.horas_registradas ?? 0), liveTodaySnap.horas_registradas);
+      baseToday.horas_com_chuva = Math.max(Number(baseToday.horas_com_chuva ?? 0), liveTodaySnap.horas_com_chuva);
+      if (liveTodaySnap.chuva_pico_hora_mm > Number(baseToday.chuva_pico_hora_mm ?? 0)) {
+        baseToday.chuva_pico_hora_mm = liveTodaySnap.chuva_pico_hora_mm;
+        baseToday.chuva_pico_horario = liveTodaySnap.chuva_pico_horario;
+      }
+      if (liveTodaySnap.temp_min_c !== undefined) {
+        baseToday.temp_min_c = baseToday.temp_min_c !== undefined
+          ? Math.min(Number(baseToday.temp_min_c), liveTodaySnap.temp_min_c)
+          : liveTodaySnap.temp_min_c;
+      }
+      if (liveTodaySnap.temp_max_c !== undefined) {
+        baseToday.temp_max_c = baseToday.temp_max_c !== undefined
+          ? Math.max(Number(baseToday.temp_max_c), liveTodaySnap.temp_max_c)
+          : liveTodaySnap.temp_max_c;
+      }
+      if (liveTodaySnap.umidade_media_pct !== undefined) {
+        baseToday.umidade_media_pct = liveTodaySnap.umidade_media_pct;
+      }
+      if (liveTodaySnap.pressao_min_hpa !== undefined) {
+        baseToday.pressao_min_hpa = baseToday.pressao_min_hpa !== undefined
+          ? Math.min(Number(baseToday.pressao_min_hpa), liveTodaySnap.pressao_min_hpa)
+          : liveTodaySnap.pressao_min_hpa;
+      }
+      if (liveTodaySnap.pressao_max_hpa !== undefined) {
+        baseToday.pressao_max_hpa = baseToday.pressao_max_hpa !== undefined
+          ? Math.max(Number(baseToday.pressao_max_hpa), liveTodaySnap.pressao_max_hpa)
+          : liveTodaySnap.pressao_max_hpa;
+      }
+      if (liveTodaySnap.vento_vel_media_kmh > 0) {
+        baseToday.vento_vel_media_kmh = liveTodaySnap.vento_vel_media_kmh;
+      }
+      if (liveTodaySnap.vento_dir_predominante && (!baseToday.vento_dir_predominante || baseToday.vento_dir_predominante === '--')) {
+        baseToday.vento_dir_predominante = liveTodaySnap.vento_dir_predominante;
+      }
+    }
 
     const liveRainSamples: number[] = [];
     let bestGustVal = Number(baseToday.vento_rajada_max_kmh ?? 0);
@@ -585,9 +716,15 @@ export function buildMergedDailyHistoryMap(
         ? Math.round((liveRainSamples.reduce((a, b) => a + b, 0) / liveRainSamples.length) * 10) / 10
         : 0;
     const histMean = Number(baseToday.chuva_total_media_mm ?? 0);
+    const snapMean = liveTodaySnap ? liveTodaySnap.chuva_total_media_mm : 0;
+    const allStVals = Object.values(stTotals).map((e) => Number(e.chuva_mm ?? 0));
+    const mergedStMean =
+      allStVals.length > 0
+        ? Math.round((allStVals.reduce((a, b) => a + b, 0) / allStVals.length) * 10) / 10
+        : 0;
 
     baseToday.estacoes_totais_dia = stTotals;
-    baseToday.chuva_total_media_mm = Math.round(Math.max(histMean, liveMean) * 10) / 10;
+    baseToday.chuva_total_media_mm = Math.round(Math.max(histMean, liveMean, snapMean, mergedStMean) * 10) / 10;
     baseToday.chuva_maior_estacao_mm = Math.round(topRainVal * 10) / 10;
     baseToday.chuva_maior_estacao_nome = topRainName;
     baseToday.vento_rajada_max_kmh = Math.round(bestGustVal * 10) / 10;
@@ -658,6 +795,8 @@ interface HistoricoCalendarSectionProps {
   onSelectIso?: (iso: string) => void;
   darkTheme?: boolean;
   siteBase?: string;
+  onRefreshLive?: () => void;
+  isRefreshingLive?: boolean;
 }
 
 export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> = ({
@@ -668,6 +807,8 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
   onSelectIso,
   darkTheme,
   siteBase = '.',
+  onRefreshLive,
+  isRefreshingLive = false,
 }) => {
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [exportTheme, setExportTheme] = useState<'auto' | 'dark' | 'light'>('auto');
@@ -685,7 +826,18 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
   }, [exportMenuOpen]);
-  const todayIso = useMemo(() => getTodayBrtIso(), []);
+  const [todayIso, setTodayIso] = useState<string>(() => getTodayBrtIso());
+  const prevTodayIsoRef = useRef<string>(todayIso);
+
+  useEffect(() => {
+    const syncClock = () => {
+      const next = getTodayBrtIso();
+      setTodayIso((cur) => (cur !== next ? next : cur));
+    };
+    syncClock();
+    const t = window.setInterval(syncClock, 30_000);
+    return () => window.clearInterval(t);
+  }, [acumulados?.atualizacao]);
   const dailyMap = useMemo(
     () => buildMergedDailyHistoryMap(historico, acumulados, liveWindRose, todayIso),
     [historico, acumulados, liveWindRose, todayIso]
@@ -717,6 +869,17 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
       setViewMonthYm(controlledIso.slice(0, 7));
     }
   }, [controlledIso, dailyMap]);
+
+  useEffect(() => {
+    const prevToday = prevTodayIsoRef.current;
+    if (todayIso !== prevToday) {
+      prevTodayIsoRef.current = todayIso;
+      if (internalSelectedIso === prevToday) {
+        setInternalSelectedIso(todayIso);
+        setViewMonthYm(todayIso.slice(0, 7));
+      }
+    }
+  }, [todayIso, internalSelectedIso]);
 
   useEffect(() => {
     if (availableMonths.length > 0 && !availableMonths.includes(viewMonthYm)) {
@@ -811,9 +974,44 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
   }, [selectedDay]);
 
   const selectedDayHourly = useMemo(() => {
-    const list = historico?.registros_horarios ?? [];
-    return list.filter((r) => r.data_iso === activeSelectedIso);
-  }, [historico, activeSelectedIso]);
+    const histList = (historico?.registros_horarios ?? []).filter((r) => r.data_iso === activeSelectedIso);
+    const liveRows = getLiveCalendarHourlyRows(activeSelectedIso);
+    if (liveRows.length === 0) return histList;
+    const byHr = new Map<string, any>();
+    for (const r of histList) {
+      if (r?.horario) byHr.set(r.horario, r);
+    }
+    for (const lr of liveRows) {
+      const existing = byHr.get(lr.horario);
+      if (!existing) {
+        byHr.set(lr.horario, lr);
+        continue;
+      }
+      const mergedSt: Record<string, number> = { ...(existing.chuva_por_estacao || {}) };
+      for (const [k, v] of Object.entries(lr.chuva_por_estacao || {})) {
+        mergedSt[k] = Math.round(Math.max(Number(mergedSt[k] ?? 0), Number(v ?? 0)) * 100) / 100;
+      }
+      const activeVals = Object.values(mergedSt).map((n) => Number(n ?? 0));
+      const meanHr =
+        activeVals.length > 0
+          ? Math.round((activeVals.reduce((a, b) => a + b, 0) / activeVals.length) * 100) / 100
+          : lr.chuva_mm_hora;
+      const useLiveMax = lr.chuva_max_estacao_mm >= Number(existing.chuva_max_estacao_mm ?? 0);
+      byHr.set(lr.horario, {
+        ...existing,
+        chuva_por_estacao: mergedSt,
+        chuva_mm_hora: Math.round(Math.max(Number(existing.chuva_mm_hora ?? 0), lr.chuva_mm_hora, meanHr) * 100) / 100,
+        chuva_max_estacao_mm: Math.round(Math.max(Number(existing.chuva_max_estacao_mm ?? 0), lr.chuva_max_estacao_mm) * 100) / 100,
+        chuva_max_estacao_nome: useLiveMax ? lr.chuva_max_estacao_nome : existing.chuva_max_estacao_nome,
+        vento_velocidade_kmh: Math.max(Number(existing.vento_velocidade_kmh ?? 0), lr.vento_velocidade_kmh),
+        vento_rajada_kmh: Math.max(Number(existing.vento_rajada_kmh ?? 0), lr.vento_rajada_kmh),
+        temperatura_c: lr.temperatura_c ?? existing.temperatura_c,
+        umidade_pct: lr.umidade_pct ?? existing.umidade_pct,
+        pressao_hpa: lr.pressao_hpa ?? existing.pressao_hpa,
+      });
+    }
+    return Array.from(byHr.values()).sort((a, b) => String(a.horario || '').localeCompare(String(b.horario || '')));
+  }, [historico, acumulados, activeSelectedIso]);
 
   if (!selectedDay && sortedDates.length === 0) {
     return null;
@@ -851,6 +1049,21 @@ export const HistoricoCalendarSection: React.FC<HistoricoCalendarSectionProps> =
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/75">
                 {sortedDates.length} dias registrados
               </span>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Tempo Real{acumulados?.atualizacao ? ` · ${acumulados.atualizacao.slice(11, 19)}` : ''}
+              </span>
+              {onRefreshLive && (
+                <button
+                  type="button"
+                  onClick={onRefreshLive}
+                  disabled={isRefreshingLive}
+                  className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-[#14213D] dark:text-[#FF8244] transition cursor-pointer disabled:opacity-60"
+                  title="Sincronizar agora estações ao vivo e calendário"
+                >
+                  {isRefreshingLive ? 'Sincronizando...' : 'Atualizar'}
+                </button>
+              )}
             </div>
             <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-1">
               Alterne entre toda a rede ou uma estação individual para acompanhar dia a dia a chuva, o vento e as rajadas em cada bairro monitorado.

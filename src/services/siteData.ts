@@ -113,6 +113,8 @@ export interface RioJundiaData {
   chuva_pluvio_24h: number;
   chuva_pluvio_30d?: number;
   chuva_pluvio_96h: number;
+  chuva_hoje?: number | null;
+  inicio_chuva_hoje?: string | null;
   ultima_leitura: string;
   historico_recente: RiverHistoryPoint[];
 }
@@ -687,12 +689,13 @@ function parseIsoMs(val?: string | null): number {
 
 async function fetchLatestRepoJson<T>(
   relPath: string,
-  getFreshnessMs: (item: T) => number
+  getFreshnessMs: (item: T) => number,
+  timeoutMs = 8000
 ): Promise<T | null> {
   const ts = Date.now();
   const [localRes, rawRes] = await Promise.all([
-    fetchJsonSafe<T>(`${SITE_BASE}/${relPath}?t=${ts}`),
-    fetchJsonSafe<T>(`${RAW_REPO_DATA_BASE}/${relPath}?t=${ts}`),
+    fetchJsonSafe<T>(`${SITE_BASE}/${relPath}?t=${ts}`, timeoutMs),
+    fetchJsonSafe<T>(`${RAW_REPO_DATA_BASE}/${relPath}?t=${ts}`, timeoutMs),
   ]);
   if (localRes && rawRes) {
     return getFreshnessMs(rawRes) > getFreshnessMs(localRes) ? rawRes : localRes;
@@ -737,6 +740,14 @@ function parseBrOrIsoMs(val?: string | null): number {
 export async function fetchBoletimMetaLive(): Promise<BoletimMetadata | null> {
   return fetchLatestRepoJson<BoletimMetadata>('data/boletim_metadata.json', (item) =>
     Number(item.generation_epoch_ms || parseIsoMs(item.emissao_iso) || 0)
+  );
+}
+
+export async function fetchHistoricoLive(): Promise<HistoricoEstacoesDataset | null> {
+  return fetchLatestRepoJson<HistoricoEstacoesDataset>(
+    'data/historico_estacoes.json',
+    (item) => parseIsoMs(item.atualizacao_iso || item.atualizacao),
+    25000
   );
 }
 
@@ -835,9 +846,7 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
     fetchLatestRepoJson<TabuaMares>('data/tabua_mares.json', (item) =>
       parseIsoMs(item.atualizado_em || item.data)
     ),
-    fetchLatestRepoJson<HistoricoEstacoesDataset>('data/historico_estacoes.json', (item) =>
-      parseIsoMs(item.atualizacao_iso || item.atualizacao)
-    ),
+    fetchHistoricoLive(),
     fetchLatestRepoJson<HeatIndicesDataset>('data/heat_indices.json', (item) =>
       parseIsoMs(item.atualizacao_iso)
     ),
