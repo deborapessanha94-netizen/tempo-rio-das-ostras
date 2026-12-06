@@ -709,15 +709,26 @@ def fetch_marinha_avisos():
                 if dt_fim is not None and dt_fim <= now_utc:
                     continue
 
+                # Fronteira oficial CHM/METAREA V: Área Charlie termina em Arraial do Cabo / Cabo Frio;
+                # Área Delta abrange Cabo Frio ao norte (Rio das Ostras, Macaé, Campos, Bacia de Campos, São Tomé).
+                # Avisos exclusivos de Área Charlie (ex.: "entre Ilhabela/SP e Arraial do Cabo/RJ") NÃO pertencem à Área Delta.
                 eh_area_delta = bool(
                     is_delta_group
                     or any(k in up_text for k in [
-                        'DELTA', 'MACAÉ', 'MACAE', 'CABO FRIO', 'ARRAIAL DO CABO',
-                        'BÚZIOS', 'BUZIOS', 'SÃO TOMÉ', 'SAO TOME', 'RIO DAS OSTRAS',
-                        'BACIA DE CAMPOS', 'SÃO JOÃO DA BARRA', 'SAO JOAO DA BARRA',
-                        'LITORAL FLUMINENSE', 'LITORAL DO RIO DE JANEIRO'
+                        'ÁREA DELTA', 'AREA DELTA', 'RIO DAS OSTRAS',
+                        'MACAÉ', 'MACAE', 'BACIA DE CAMPOS',
+                        'FAROL DE SÃO TOMÉ', 'FAROL DE SAO TOME',
+                        'SÃO TOMÉ', 'SAO TOME',
+                        'CAMPOS DOS GOYTACAZES', 'SÃO JOÃO DA BARRA', 'SAO JOAO DA BARRA',
                     ])
-                    or ('CAMPOS DOS GOYTACAZES' in up_text and ('ILHABELA' in up_text or 'SANTOS' in up_text or 'PARATY' in up_text))
+                    or (
+                        ('ARRAIAL DO CABO' in up_text or 'CABO FRIO' in up_text)
+                        and any(n in up_text for n in [
+                            'VITÓRIA', 'VITORIA', '/ES', 'CARAVELAS', '/BA',
+                            'LINHARES', 'GUARAPARI', 'REGÊNCIA', 'REGENCIA',
+                            'SÃO MATEUS', 'SAO MATEUS',
+                        ])
+                    )
                 )
 
                 # Consolida avisos presentes em múltiplas áreas (ex.: Charlie/Bravo + Delta)
@@ -749,7 +760,7 @@ def fetch_marinha_avisos():
                 else:
                     tipo_aviso = "MAU TEMPO"
 
-                emissao_m = re.search(r'EMITIDO\s+[ÀA]S\s+([A-Z0-9\s/:-]+?)(?=\s+(?:ÁREA|AREA|ENTRE)\b|$)', up_text)
+                emissao_m = re.search(r'EMITIDO\s+[ÀA]S\s+([A-Z0-9\s/:-]+?)(?=\s+(?:ÁREA|AREA|ENTRE|RESSACA|VENTO|ONDAS|MAR\b|NEVOEIRO)\b|$)', up_text)
                 emissao_txt = emissao_m.group(1).strip() if emissao_m else None
 
                 forca_txt, rajadas_txt, ondas_txt = _parse_marinha_wind_and_waves(clean_text, tipo_aviso)
@@ -838,7 +849,9 @@ def fetch_marinha_avisos():
                 marinha_info["fim"] = marinha_info["fim_formatado"]
 
             marinha_info["emissao"] = avisos_delta[0].get("emissao")
-            marinha_info["validade"] = f"Avisos nº {nums_str} válidos a partir de {marinha_info['inicio_formatado']} até {marinha_info['fim_formatado']}"
+            prefix_av = "Avisos nº" if len(avisos_delta) > 1 else "Aviso nº"
+            verb_av = "válidos" if len(avisos_delta) > 1 else "válido"
+            marinha_info["validade"] = f"{prefix_av} {nums_str} {verb_av} de {marinha_info['inicio_formatado']} até {marinha_info['fim_formatado']}"
 
             best_wind = max(avisos_delta, key=lambda a: (
                 int(re.findall(r'\d+', a.get('rajadas', '0'))[-1]) if re.findall(r'\d+', a.get('rajadas', '0')) else 0
@@ -983,20 +996,71 @@ def build_orla_e_tabua_dataset():
         }
     ]
 
-    # Modelagem para as praias nos 3 dias considerando os avisos vigentes a partir de 24/10 às 21h e 25/10
+    # Vigência real dos avisos ativos da Área Delta em d0, d1 e d2
+    def _delta_flags_for_day(day_idx):
+        tgt = (today_dt + timedelta(days=day_idx)).date()
+        ativos = marinha_info.get("avisos_ativos") or []
+        matching = []
+        for av in ativos:
+            ini_s = av.get("inicio_utc")
+            fim_s = av.get("fim_utc")
+            if ini_s and fim_s:
+                try:
+                    dt_i = (datetime.fromisoformat(ini_s.replace("Z", "+00:00")) - timedelta(hours=3)).date()
+                    dt_f = (datetime.fromisoformat(fim_s.replace("Z", "+00:00")) - timedelta(hours=3)).date()
+                    if dt_i <= tgt <= dt_f:
+                        matching.append(av)
+                    continue
+                except Exception:
+                    pass
+            if day_idx == 0:
+                matching.append(av)
+        tipos_d = " ".join(str(a.get("tipo", "")) for a in matching).upper()
+        nums_d = " e ".join(a["numero"] for a in matching if a.get("numero"))
+        return {
+            "ativo": len(matching) > 0,
+            "mar_grosso": "GROSSO" in tipos_d or "RESSACA" in tipos_d,
+            "vento_forte": "VENTO" in tipos_d or "TEMPORAL" in tipos_d,
+            "ressaca": "RESSACA" in tipos_d,
+            "nums": nums_d,
+            "tipo": " e ".join(dict.fromkeys(str(a.get("tipo", "")).title() for a in matching if a.get("tipo"))) or "Mau Tempo",
+            "ondas": marinha_info.get("mar_ondas", "3,0 a 3,5 m"),
+            "rajadas": marinha_info.get("rajadas", "Até 45 km/h"),
+        }
+
+    fl_d0 = _delta_flags_for_day(0)
+    fl_d1 = _delta_flags_for_day(1)
+    fl_d2 = _delta_flags_for_day(2)
+
+    def _orla_alert_txt(fl):
+        if not fl["ativo"]:
+            return "Sem avisos vigentes na Área Delta"
+        num_part = f" nº {fl['nums']}" if fl["nums"] else ""
+        return f"Aviso de {fl['tipo']}{num_part} na Área Delta ({fl['rajadas']})"
+
     praias_condicoes = [
         {
             'nome': 'Praia de Costazul',
             'tipo_orla': 'Mar Aberto com Arrebentação',
             'perfil': 'Orla oceânica extensa com ondas expressivas e orla urbanizada',
             'dias': {
-                'd0': {'estado': 'Moderado a Agitado', 'ondas': '1,2 a 1,6 m', 'badge': 'warning', 'detalhe': 'Swell de SE/E • Arrebentação regular e mar arejado'},
-                'd1': {'estado': 'Moderado (Agitando à Noite)', 'ondas': '1,2 a 1,8 m', 'badge': 'warning', 'detalhe': 'Swell de E • Entrada de vento forte a partir das 21h (Aviso nº 781)'},
+                'd0': {
+                    'estado': 'Agitado (Mar Grosso ao Largo)' if fl_d0['mar_grosso'] else ('Agitado' if fl_d0['vento_forte'] else 'Moderado a Agitado'),
+                    'ondas': '1,5 a 2,2 m (3,0 a 3,5 m ao largo)' if fl_d0['mar_grosso'] else '1,2 a 1,6 m',
+                    'badge': 'danger' if fl_d0['mar_grosso'] else 'warning',
+                    'detalhe': f"Swell de SE/S • {_orla_alert_txt(fl_d0)}" if fl_d0['ativo'] else 'Swell de SE/E • Arrebentação regular e mar arejado',
+                },
+                'd1': {
+                    'estado': 'Mar Grosso / Agitado' if fl_d1['ativo'] else 'Moderado',
+                    'ondas': '1,5 a 2,2 m' if fl_d1['mar_grosso'] else '1,2 a 1,8 m',
+                    'badge': 'danger' if fl_d1['mar_grosso'] else ('warning' if fl_d1['ativo'] else 'success'),
+                    'detalhe': f"Ondulação costeira • {_orla_alert_txt(fl_d1)}" if fl_d1['ativo'] else 'Swell de E/SE • Sem avisos da Marinha na Área Delta',
+                },
                 'd2': {
-                    'estado': 'Mar Grosso / Agitado' if (tem_mar_grosso or tem_vento_forte) else 'Moderado',
-                    'ondas': '2,0 a 2,8 m (3,5 m ao largo)' if tem_mar_grosso else '1,0 a 1,4 m',
-                    'badge': 'danger' if (tem_mar_grosso or tem_vento_forte) else 'success',
-                    'detalhe': 'Aviso de Mar Grosso (nº 778) e Vento Forte (nº 781) • Ondas severas e vento até 74 km/h' if (tem_mar_grosso or tem_vento_forte) else 'Swell de E/NE'
+                    'estado': 'Mar Grosso / Agitado' if fl_d2['mar_grosso'] else ('Agitado' if fl_d2['vento_forte'] else 'Moderado'),
+                    'ondas': '2,0 a 2,8 m (3,5 m ao largo)' if fl_d2['mar_grosso'] else '1,0 a 1,4 m',
+                    'badge': 'danger' if (fl_d2['mar_grosso'] or fl_d2['vento_forte']) else 'success',
+                    'detalhe': f"{_orla_alert_txt(fl_d2)} • Ondas elevadas em mar aberto" if fl_d2['ativo'] else 'Swell de E/NE • Sem avisos vigentes na Área Delta'
                 }
             }
         },
@@ -1006,12 +1070,12 @@ def build_orla_e_tabua_dataset():
             'perfil': 'Praia central protegida por costões rochosos e pontais',
             'dias': {
                 'd0': {'estado': 'Calmo a Moderado', 'ondas': '0,7 a 1,0 m', 'badge': 'success', 'detalhe': 'Ondas suaves junto à faixa de areia central'},
-                'd1': {'estado': 'Calmo a Moderado', 'ondas': '0,7 a 1,1 m', 'badge': 'success', 'detalhe': 'Mar propício para caminhada; vento aumentando à noite'},
+                'd1': {'estado': 'Calmo a Moderado', 'ondas': '0,7 a 1,1 m', 'badge': 'success', 'detalhe': 'Mar propício para caminhada costeira'},
                 'd2': {
-                    'estado': 'Moderado (Vento Forte NW/SW)' if tem_vento_forte else 'Calmo',
-                    'ondas': '0,9 a 1,3 m' if tem_vento_forte else '0,5 a 0,8 m',
-                    'badge': 'warning' if tem_vento_forte else 'success',
-                    'detalhe': 'Enseada protegida de ondas gigantes, mas com rajadas fortes de vento na orla' if tem_vento_forte else 'Águas calmas na orla central'
+                    'estado': 'Moderado (Vento Costeiro)' if fl_d2['vento_forte'] else 'Calmo',
+                    'ondas': '0,9 a 1,3 m' if fl_d2['vento_forte'] else '0,5 a 0,8 m',
+                    'badge': 'warning' if fl_d2['vento_forte'] else 'success',
+                    'detalhe': f"Enseada protegida • {_orla_alert_txt(fl_d2)}" if fl_d2['vento_forte'] else 'Águas calmas na orla central'
                 }
             }
         },
@@ -1020,13 +1084,13 @@ def build_orla_e_tabua_dataset():
             'tipo_orla': 'Enseada Abrigada em Concha',
             'perfil': 'Águas mansas protegidas por costões rochosos, ideal para famílias',
             'dias': {
-                'd0': {'estado': 'Calmo', 'ondas': '0,4 a 0,7 m', 'badge': 'success', 'detalhe': 'Águas calmas e abrigadas do vento sul'},
+                'd0': {'estado': 'Calmo', 'ondas': '0,4 a 0,7 m', 'badge': 'success', 'detalhe': 'Águas calmas e abrigadas por costões'},
                 'd1': {'estado': 'Calmo', 'ondas': '0,4 a 0,7 m', 'badge': 'success', 'detalhe': 'Mar calmo, condições boas para banho'},
                 'd2': {
-                    'estado': 'Calmo a Moderado' if tem_vento_forte else 'Calmo',
-                    'ondas': '0,6 a 1,0 m' if tem_vento_forte else '0,3 a 0,5 m',
-                    'badge': 'warning' if tem_vento_forte else 'success',
-                    'detalhe': 'Águas abrigadas de swell oceânico, atenção a rajadas de vento' if tem_vento_forte else 'Piscina natural calma'
+                    'estado': 'Calmo a Moderado' if fl_d2['vento_forte'] else 'Calmo',
+                    'ondas': '0,6 a 1,0 m' if fl_d2['vento_forte'] else '0,3 a 0,5 m',
+                    'badge': 'warning' if fl_d2['vento_forte'] else 'success',
+                    'detalhe': 'Águas abrigadas de swell oceânico, atenção a rajadas de vento' if fl_d2['vento_forte'] else 'Piscina natural calma'
                 }
             }
         },
@@ -1038,10 +1102,10 @@ def build_orla_e_tabua_dataset():
                 'd0': {'estado': 'Calmo', 'ondas': '0,4 a 0,7 m', 'badge': 'success', 'detalhe': 'Mar calmo, protegido de correntezas marítimas'},
                 'd1': {'estado': 'Calmo', 'ondas': '0,4 a 0,7 m', 'badge': 'success', 'detalhe': 'Águas mansas para lazer familiar'},
                 'd2': {
-                    'estado': 'Calmo a Moderado' if tem_vento_forte else 'Calmo',
-                    'ondas': '0,6 a 0,9 m' if tem_vento_forte else '0,3 a 0,5 m',
-                    'badge': 'warning' if tem_vento_forte else 'success',
-                    'detalhe': 'Protegida de ondas fortes; rajadas de vento presentes' if tem_vento_forte else 'Águas serenas'
+                    'estado': 'Calmo a Moderado' if fl_d2['vento_forte'] else 'Calmo',
+                    'ondas': '0,6 a 0,9 m' if fl_d2['vento_forte'] else '0,3 a 0,5 m',
+                    'badge': 'warning' if fl_d2['vento_forte'] else 'success',
+                    'detalhe': 'Protegida de ondas fortes; atenção eventual a rajadas' if fl_d2['vento_forte'] else 'Águas serenas'
                 }
             }
         },
@@ -1053,10 +1117,10 @@ def build_orla_e_tabua_dataset():
                 'd0': {'estado': 'Calmo', 'ondas': '0,5 a 0,8 m', 'badge': 'success', 'detalhe': 'Mar tranquilo protegido pelos costões rochosos'},
                 'd1': {'estado': 'Calmo', 'ondas': '0,5 a 0,8 m', 'badge': 'success', 'detalhe': 'Águas cristalinas para mergulho livre'},
                 'd2': {
-                    'estado': 'Moderado nas Pontas' if tem_mar_grosso else 'Calmo',
-                    'ondas': '0,8 a 1,2 m' if tem_mar_grosso else '0,4 a 0,6 m',
-                    'badge': 'warning' if tem_mar_grosso else 'success',
-                    'detalhe': 'Ondulação entrando nas pontas rochosas sob aviso da Marinha' if tem_mar_grosso else 'Mar muito calmo'
+                    'estado': 'Moderado nas Pontas' if fl_d2['mar_grosso'] else 'Calmo',
+                    'ondas': '0,8 a 1,2 m' if fl_d2['mar_grosso'] else '0,4 a 0,6 m',
+                    'badge': 'warning' if fl_d2['mar_grosso'] else 'success',
+                    'detalhe': f"Ondulação nas pontas • {_orla_alert_txt(fl_d2)}" if fl_d2['mar_grosso'] else 'Mar muito calmo'
                 }
             }
         },
@@ -1068,10 +1132,10 @@ def build_orla_e_tabua_dataset():
                 'd0': {'estado': 'Calmo', 'ondas': '0,5 a 0,8 m', 'badge': 'success', 'detalhe': 'Mar calmo protegido da ondulação direta pelo pontal'},
                 'd1': {'estado': 'Calmo', 'ondas': '0,5 a 0,8 m', 'badge': 'success', 'detalhe': 'Águas mansas para stand-up paddle'},
                 'd2': {
-                    'estado': 'Moderado com Vento' if tem_vento_forte else 'Calmo',
-                    'ondas': '0,7 a 1,1 m' if tem_vento_forte else '0,4 a 0,6 m',
-                    'badge': 'warning' if tem_vento_forte else 'success',
-                    'detalhe': 'Atenção ao vento forte próximo ao costão de Costazul' if tem_vento_forte else 'Águas cristalinas'
+                    'estado': 'Moderado com Vento' if fl_d2['vento_forte'] else 'Calmo',
+                    'ondas': '0,7 a 1,1 m' if fl_d2['vento_forte'] else '0,4 a 0,6 m',
+                    'badge': 'warning' if fl_d2['vento_forte'] else 'success',
+                    'detalhe': 'Atenção ao vento próximo ao costão de Costazul' if fl_d2['vento_forte'] else 'Águas cristalinas'
                 }
             }
         },
@@ -1083,10 +1147,10 @@ def build_orla_e_tabua_dataset():
                 'd0': {'estado': 'Calmo', 'ondas': '0,5 a 0,8 m', 'badge': 'success', 'detalhe': 'Mar calmo com ondulação fraca nas pedras'},
                 'd1': {'estado': 'Calmo', 'ondas': '0,5 a 0,8 m', 'badge': 'success', 'detalhe': 'Águas calmas e temperatura agradável'},
                 'd2': {
-                    'estado': 'Moderado' if tem_vento_forte else 'Calmo',
-                    'ondas': '0,7 a 1,0 m' if tem_vento_forte else '0,4 a 0,6 m',
-                    'badge': 'warning' if tem_vento_forte else 'success',
-                    'detalhe': 'Resguardo parcial dos costões com vento forte na faixa de areia' if tem_vento_forte else 'Mar sereno'
+                    'estado': 'Moderado' if fl_d2['vento_forte'] else 'Calmo',
+                    'ondas': '0,7 a 1,0 m' if fl_d2['vento_forte'] else '0,4 a 0,6 m',
+                    'badge': 'warning' if fl_d2['vento_forte'] else 'success',
+                    'detalhe': 'Resguardo parcial dos costões com vento na faixa de areia' if fl_d2['vento_forte'] else 'Mar sereno'
                 }
             }
         },
@@ -1095,13 +1159,23 @@ def build_orla_e_tabua_dataset():
             'tipo_orla': 'Mar Aberto Oceânico',
             'perfil': 'Orla selvagem de mar aberto na divisa norte com Macaé',
             'dias': {
-                'd0': {'estado': 'Moderado a Agitado', 'ondas': '1,2 a 1,6 m', 'badge': 'warning', 'detalhe': 'Ondas fortes de mar aberto, atenção a correntezas'},
-                'd1': {'estado': 'Moderado a Agitado', 'ondas': '1,3 a 1,8 m', 'badge': 'warning', 'detalhe': 'Mar aberto, ondulação constante e vento à noite'},
+                'd0': {
+                    'estado': 'Agitado (Mar Grosso ao Largo)' if fl_d0['mar_grosso'] else 'Moderado a Agitado',
+                    'ondas': '1,5 a 2,2 m (3,0 a 3,5 m ao largo)' if fl_d0['mar_grosso'] else '1,2 a 1,6 m',
+                    'badge': 'danger' if fl_d0['mar_grosso'] else 'warning',
+                    'detalhe': f"Mar aberto • {_orla_alert_txt(fl_d0)}" if fl_d0['ativo'] else 'Ondas de mar aberto, atenção a correntezas'
+                },
+                'd1': {
+                    'estado': 'Mar Grosso / Agitado' if fl_d1['ativo'] else 'Moderado a Agitado',
+                    'ondas': '1,5 a 2,2 m' if fl_d1['mar_grosso'] else '1,3 a 1,8 m',
+                    'badge': 'danger' if fl_d1['mar_grosso'] else 'warning',
+                    'detalhe': f"Mar aberto • {_orla_alert_txt(fl_d1)}" if fl_d1['ativo'] else 'Mar aberto, ondulação regular sem avisos na Área Delta'
+                },
                 'd2': {
-                    'estado': 'Muito Agitado (Mar Grosso)' if (tem_mar_grosso or tem_vento_forte) else 'Moderado',
-                    'ondas': '2,2 a 3,0 m (3,5 m ao largo)' if tem_mar_grosso else '0,7 a 1,1 m',
-                    'badge': 'danger' if (tem_mar_grosso or tem_vento_forte) else 'success',
-                    'detalhe': 'Aviso de Mar Grosso (nº 778) e Vento Força 7/8 (nº 781) • Evite banho e navegação' if (tem_mar_grosso or tem_vento_forte) else 'Ondas regulares'
+                    'estado': 'Muito Agitado (Mar Grosso)' if (fl_d2['mar_grosso'] or fl_d2['vento_forte']) else 'Moderado',
+                    'ondas': '2,2 a 3,0 m (3,5 m ao largo)' if fl_d2['mar_grosso'] else '0,7 a 1,1 m',
+                    'badge': 'danger' if (fl_d2['mar_grosso'] or fl_d2['vento_forte']) else 'success',
+                    'detalhe': f"{_orla_alert_txt(fl_d2)} • Evite banho e navegação" if fl_d2['ativo'] else 'Ondas regulares'
                 }
             }
         },
@@ -1113,10 +1187,10 @@ def build_orla_e_tabua_dataset():
                 'd0': {'estado': 'Calmo', 'ondas': '0,4 a 0,7 m', 'badge': 'success', 'detalhe': 'Sem arrebentação expressiva, mar chão'},
                 'd1': {'estado': 'Calmo', 'ondas': '0,4 a 0,7 m', 'badge': 'success', 'detalhe': 'Águas calmas para caminhada'},
                 'd2': {
-                    'estado': 'Calmo a Moderado' if tem_vento_forte else 'Calmo',
-                    'ondas': '0,6 a 0,9 m' if tem_vento_forte else '0,3 a 0,5 m',
-                    'badge': 'warning' if tem_vento_forte else 'success',
-                    'detalhe': 'Atenção para pequenas embarcações e barcos de pesca fundeados' if tem_vento_forte else 'Mar calmo'
+                    'estado': 'Calmo a Moderado' if fl_d2['vento_forte'] else 'Calmo',
+                    'ondas': '0,6 a 0,9 m' if fl_d2['vento_forte'] else '0,3 a 0,5 m',
+                    'badge': 'warning' if fl_d2['vento_forte'] else 'success',
+                    'detalhe': 'Atenção para pequenas embarcações fundeadas' if fl_d2['vento_forte'] else 'Mar calmo'
                 }
             }
         },
@@ -1125,13 +1199,13 @@ def build_orla_e_tabua_dataset():
             'tipo_orla': 'Desembocadura Fluvial / Foz',
             'perfil': 'Encontro do Rio das Ostras com o Mar, sob regime de marés',
             'dias': {
-                'd0': {'estado': 'Agitado / Correnteza', 'ondas': '0,8 a 1,2 m', 'badge': 'danger', 'detalhe': 'Correnteza forte de vazante fluvial, atenção redobrada'},
-                'd1': {'estado': 'Moderado / Correnteza', 'ondas': '0,8 a 1,3 m', 'badge': 'warning', 'detalhe': 'Correnteza nas trocas de maré e vento aumentando à noite'},
+                'd0': {'estado': 'Agitado / Correnteza', 'ondas': '0,8 a 1,2 m', 'badge': 'danger' if fl_d0['ativo'] else 'warning', 'detalhe': 'Correnteza de vazante fluvial nas trocas de maré'},
+                'd1': {'estado': 'Moderado / Correnteza', 'ondas': '0,8 a 1,3 m', 'badge': 'warning', 'detalhe': 'Correnteza moderada nas trocas de maré'},
                 'd2': {
-                    'estado': 'Muito Agitado / Perigo de Correnteza' if (tem_mar_grosso or tem_vento_forte) else 'Moderado',
-                    'ondas': '1,4 a 2,0 m' if (tem_mar_grosso or tem_vento_forte) else '0,5 a 0,9 m',
-                    'badge': 'danger' if (tem_mar_grosso or tem_vento_forte) else 'warning',
-                    'detalhe': 'Confluência crítica de mar grosso com vazante fluvial e ventos até 74 km/h' if (tem_mar_grosso or tem_vento_forte) else 'Escoamento fluvial estabilizado'
+                    'estado': 'Muito Agitado / Perigo de Correnteza' if (fl_d2['mar_grosso'] or fl_d2['vento_forte']) else 'Moderado',
+                    'ondas': '1,4 a 2,0 m' if (fl_d2['mar_grosso'] or fl_d2['vento_forte']) else '0,5 a 0,9 m',
+                    'badge': 'danger' if (fl_d2['mar_grosso'] or fl_d2['vento_forte']) else 'warning',
+                    'detalhe': f"Confluência marítima com vazante fluvial • {_orla_alert_txt(fl_d2)}" if fl_d2['ativo'] else 'Escoamento fluvial estabilizado'
                 }
             }
         },
@@ -1140,13 +1214,18 @@ def build_orla_e_tabua_dataset():
             'tipo_orla': 'Costa Selvagem de Preservação',
             'perfil': 'Área de preservação ambiental com vegetação nativa de restinga',
             'dias': {
-                'd0': {'estado': 'Moderado', 'ondas': '1,2 a 1,6 m', 'badge': 'warning', 'detalhe': 'Mar aberto, ondas consistentes para surf e trilhas'},
-                'd1': {'estado': 'Moderado', 'ondas': '1,2 a 1,7 m', 'badge': 'warning', 'detalhe': 'Ondulação aumentando no final do dia'},
+                'd0': {
+                    'estado': 'Agitado (Mar Grosso ao Largo)' if fl_d0['mar_grosso'] else 'Moderado',
+                    'ondas': '1,4 a 2,0 m' if fl_d0['mar_grosso'] else '1,2 a 1,6 m',
+                    'badge': 'danger' if fl_d0['mar_grosso'] else 'warning',
+                    'detalhe': f"Mar aberto • {_orla_alert_txt(fl_d0)}" if fl_d0['ativo'] else 'Mar aberto, ondas consistentes para surf e trilhas'
+                },
+                'd1': {'estado': 'Moderado', 'ondas': '1,2 a 1,7 m', 'badge': 'warning', 'detalhe': 'Ondulação regular em mar aberto'},
                 'd2': {
-                    'estado': 'Muito Agitado' if (tem_mar_grosso or tem_vento_forte) else 'Moderado',
-                    'ondas': '2,0 a 2,8 m' if tem_mar_grosso else '0,8 a 1,2 m',
-                    'badge': 'danger' if (tem_mar_grosso or tem_vento_forte) else 'success',
-                    'detalhe': 'Mar aberto selvagem sob aviso da Marinha de Mar Grosso e Vento Forte' if (tem_mar_grosso or tem_vento_forte) else 'Mar aberto limpo'
+                    'estado': 'Muito Agitado' if (fl_d2['mar_grosso'] or fl_d2['vento_forte']) else 'Moderado',
+                    'ondas': '2,0 a 2,8 m' if fl_d2['mar_grosso'] else '0,8 a 1,2 m',
+                    'badge': 'danger' if (fl_d2['mar_grosso'] or fl_d2['vento_forte']) else 'success',
+                    'detalhe': f"{_orla_alert_txt(fl_d2)} • Mar aberto" if fl_d2['ativo'] else 'Mar aberto limpo'
                 }
             }
         }

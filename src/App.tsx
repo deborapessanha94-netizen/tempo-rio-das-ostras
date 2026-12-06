@@ -1737,7 +1737,8 @@ export default function App() {
 
   const hasMarinhaDeltaAtivo = Boolean(
     marinhaDeltaVigentesAgora.length > 0 ||
-      (marinhaAvisos?.aviso_ativo &&
+      (!marinhaAvisos?.todos_avisos?.length &&
+        marinhaAvisos?.aviso_ativo &&
         (!marinhaAvisos.inicio_utc || Date.parse(marinhaAvisos.inicio_utc) <= Date.now()) &&
         (!marinhaAvisos.fim_utc || Date.parse(marinhaAvisos.fim_utc) > Date.now()))
   );

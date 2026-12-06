@@ -1611,11 +1611,13 @@ def run_auto_bulletin_pipeline():
     records_12_turnos = []
     dias_3 = []
 
-    # Carrega avisos da Marinha do Brasil verificando vigência real
+    # Carrega avisos da Marinha do Brasil verificando vigência real (Área Delta)
     marinha_path = DATA_DIR / "marinha_avisos.json"
     tem_aviso_marinha = False
-    marinha_rajada_alerta = 53
+    marinha_rajada_alerta = 0
     marinha_ondas_alerta = "2,0 a 2,5 m"
+    marinha_tipo_str = ""
+    marinha_num_str = ""
     if marinha_path.exists():
         try:
             with open(marinha_path, 'r', encoding='utf-8') as f:
@@ -1628,8 +1630,15 @@ def run_auto_bulletin_pipeline():
                         tem_aviso_marinha = True
                 elif m_data.get('aviso_ativo'):
                     tem_aviso_marinha = True
-                if tem_aviso_marinha and m_data.get('mar_ondas'):
-                    marinha_ondas_alerta = m_data.get('mar_ondas')
+                if tem_aviso_marinha:
+                    if m_data.get('mar_ondas'):
+                        marinha_ondas_alerta = m_data.get('mar_ondas')
+                    marinha_tipo_str = str(m_data.get('tipo', '')).upper()
+                    marinha_num_str = str(m_data.get('numero', ''))
+                    import re as _re_mar
+                    rj_nums = _re_mar.findall(r'\d+', str(m_data.get('rajadas', '')))
+                    if rj_nums:
+                        marinha_rajada_alerta = int(rj_nums[-1])
         except Exception:
             pass
 
@@ -2086,11 +2095,21 @@ def run_auto_bulletin_pipeline():
                     tempo_desc = f"Pancadas e Trovoadas Isoladas (Alerta INMET nº {alerta_num})"
                     icon_name = "cloud-lightning"
 
-            # Se Marinha tiver aviso ativo
+            # Se Marinha tiver aviso ativo na Área Delta, refletir tipo real sem rotular Mar Grosso como Ressaca
             if tem_aviso_marinha and day_idx == 0:
-                rajada_max = max(rajada_max, marinha_rajada_alerta)
+                if marinha_rajada_alerta > 0:
+                    rajada_max = max(rajada_max, marinha_rajada_alerta)
                 mar_ondas = marinha_ondas_alerta
-                mar_cond = "Muito Agitado (Ressaca)"
+                if 'RESSACA' in marinha_tipo_str:
+                    mar_cond = "Muito Agitado (Ressaca)"
+                elif 'MAR MUITO GROSSO' in marinha_tipo_str:
+                    mar_cond = "Mar Muito Grosso (Marinha)"
+                elif 'MAR GROSSO' in marinha_tipo_str:
+                    mar_cond = "Muito Agitado (Mar Grosso)"
+                elif 'VENTO' in marinha_tipo_str or 'TEMPORAL' in marinha_tipo_str:
+                    mar_cond = "Agitado (Vento Forte)"
+                else:
+                    mar_cond = "Agitado (Aviso Marinha)"
 
             # Água Precipitável real do VIME INMET (ou fallback termodinâmico de Bolton se ausente)
             import math
@@ -2311,7 +2330,8 @@ def run_auto_bulletin_pipeline():
         )
 
     if tem_aviso_marinha:
-        alerta_partes.append(f"Avisos da Marinha do Brasil para a Área Delta: {m_data.get('tipo', 'Vento Forte')} (nº {m_data.get('numero')}) válidos a partir de {m_data.get('inicio_formatado', '24/10 às 21h')} até {m_data.get('fim_formatado', '26/10 às 00h')}")
+        m_lbl_prefix = "Avisos da Marinha do Brasil" if " e " in str(m_data.get('numero', '')) else "Aviso da Marinha do Brasil"
+        alerta_partes.append(f"{m_lbl_prefix} para a Área Delta: {m_data.get('tipo', 'Mau Tempo')} (nº {m_data.get('numero')}) vigente de {m_data.get('inicio_formatado', '--')} até {m_data.get('fim_formatado', '--')}")
 
     alerta_partes.append(f"Acumulado total de chuva previsto para os próximos 4 dias: {sum(d['chuva_tot'] for d in dias_3[:4]):.1f} mm (e {chuva_total_3d:.1f} mm nos 8 dias), com máxima alcançando {pico_calor:.0f}°C")
 
@@ -2783,11 +2803,14 @@ def run_auto_bulletin_pipeline():
         marinha_dia = sys_info['marinha_ativa']
         marinha_status = sys_info.get('marinha_status', 'ativa' if marinha_dia else 'none')
 
+        m_real_tipo = (m_data.get('tipo', 'Mau Tempo').title() if (m_data and m_data.get('tipo')) else 'Mau Tempo')
+        m_real_num = (m_data.get('numero') if m_data else '')
+        m_num_suf = f" nº {m_real_num}" if m_real_num else ""
         avisos_ref = []
         if marinha_dia or (tem_marinha and dia_idx == 0):
-            avisos_ref.append("Aviso de Mau Tempo da Marinha do Brasil")
+            avisos_ref.append(f"Aviso de {m_real_tipo}{m_num_suf} da Marinha do Brasil")
         elif marinha_status == 'madrugada_fim':
-            avisos_ref.append("Aviso da Marinha do Brasil vigente até a madrugada")
+            avisos_ref.append(f"Aviso de {m_real_tipo}{m_num_suf} da Marinha do Brasil vigente até a madrugada")
 
         for a in day_alerts:
             avisos_ref.append(f"Alerta {a.get('cor_nome', 'Amarelo')} de {a.get('descricao', 'Tempestade')} nº {a.get('id', '')} do INMET")
@@ -2858,11 +2881,11 @@ def run_auto_bulletin_pipeline():
         # Tópico 6: Condições do Mar na Orla & Marinha do Brasil
         dia_ondas = day_turnos[1]['mar_ondas'] if len(day_turnos) > 1 else (day_turnos[0]['mar_ondas'] if day_turnos else "1,2 a 1,6 m")
         if marinha_dia or (tem_marinha and dia_idx == 0):
-            mar_aviso_txt = "sob Aviso de Mau Tempo da Marinha do Brasil (Área Delta)"
+            mar_aviso_txt = f"sob Aviso de {m_real_tipo}{m_num_suf} da Marinha do Brasil na Área Delta"
         elif marinha_status == 'madrugada_fim':
-            mar_aviso_txt = "com Aviso da Marinha válido apenas até a madrugada na Área Delta"
+            mar_aviso_txt = f"com Aviso de {m_real_tipo}{m_num_suf} da Marinha válido apenas até a madrugada na Área Delta"
         else:
-            mar_aviso_txt = "sem avisos de ressaca da Marinha do Brasil vigentes na Área Delta"
+            mar_aviso_txt = "sem avisos da Marinha do Brasil vigentes na Área Delta"
 
         if dia_idx == 0:
             t6 = f"Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas (Praia do Bosque, Tartaruga e Centro) com águas calmas; e de 1,2 a 1,6 m em praias oceânicas de mar aberto (Costazul e Mar do Norte) com arrebentação regular sob ondulação de SE/E ({mar_aviso_txt})."
@@ -2986,7 +3009,7 @@ def run_auto_bulletin_pipeline():
                 f"o padrão de {sys2.get('rotulo', 'circulação marítima').lower()} mantém variação de nuvens e chuva prevista de {d2_faixa} ({d2_aviso_str}) "
                 f"e {d3_faixa} ({d3_aviso_str})."
             )
-        mar_aviso_p3 = "e aviso de vento forte vigente" if tem_aviso_marinha else "sem avisos severos de vento costeiro"
+        mar_aviso_p3 = f"sob aviso de {str(m_data.get('tipo', 'mau tempo')).lower()} nº {m_data.get('numero', '')} vigente" if (tem_aviso_marinha and m_data) else "sem avisos marítimos vigentes na Área Delta"
         mar_waves_48h = [r.get('mar_ondas') for r in records_12_turnos if r.get('data_iso') in (d0['date_iso'], d1['date_iso']) and r.get('mar_ondas')]
         mar_ondas_sinopse = (m_data.get('mar_ondas') if (tem_aviso_marinha and m_data and m_data.get('mar_ondas')) else (mar_waves_48h[1] if len(mar_waves_48h) > 1 else mar_ondas))
         d1_aviso_p3 = (
@@ -3599,7 +3622,7 @@ def run_auto_bulletin_pipeline():
             "chuva_3d": f"{sum(d['chuva_tot'] for d in dias_3[:3]):.1f} mm",
             "chuva_4d": f"{sum(d['chuva_tot'] for d in dias_3[:4]):.1f} mm",
             "chuva_8d": f"{chuva_total_3d:.1f} mm",
-            "aviso_marinha": "NORMAL" if not tem_aviso_marinha else "FORÇA 7",
+            "aviso_marinha": "NORMAL" if not tem_aviso_marinha else (m_data.get("tipo") or "AVISO ATIVO"),
             "pico_calor": f"{pico_calor:.0f}°C",
             "plancon_status": (
                 "ALERTA MÁXIMO" if (c0 > 130.0 or jundia_nivel_float >= 2.20)

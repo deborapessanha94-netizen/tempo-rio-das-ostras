@@ -1,10 +1,10 @@
 {
-  "status_geral": "Aviso de Ressaca Vigente da Marinha (nº 841/2026 e 843/2026)",
-  "badge": "RESSACA",
+  "status_geral": "Aviso de Mar Grosso Vigente da Marinha (nº 841/2026)",
+  "badge": "MAR GROSSO",
   "badge_tipo": "danger",
   "aviso_ativo": true,
-  "aviso_numero": "841/2026 e 843/2026",
-  "aviso_tipo": "MAR GROSSO E RESSACA",
+  "aviso_numero": "841/2026",
+  "aviso_tipo": "MAR GROSSO",
   "mar_ondas": "3,0 a 3,5 m (Mar Grosso)",
   "fonte_marinha": "Marinha do Brasil (CHM / SMM - Área Delta)",
   "fonte_balneabilidade": "INEA - Instituto Estadual do Ambiente (Boletim nº 20)",
@@ -39,22 +39,22 @@
       "perfil": "Orla oceânica extensa com ondas expressivas e orla urbanizada",
       "dias": {
         "d0": {
-          "estado": "Moderado a Agitado",
-          "ondas": "1,2 a 1,6 m",
-          "badge": "warning",
-          "detalhe": "Swell de SE/E • Arrebentação regular e mar arejado"
+          "estado": "Agitado (Mar Grosso ao Largo)",
+          "ondas": "1,5 a 2,2 m (3,0 a 3,5 m ao largo)",
+          "badge": "danger",
+          "detalhe": "Swell de SE/S • Aviso de Mar Grosso nº 841/2026 na Área Delta (Até 45 km/h)"
         },
         "d1": {
-          "estado": "Moderado (Agitando à Noite)",
+          "estado": "Moderado",
           "ondas": "1,2 a 1,8 m",
-          "badge": "warning",
-          "detalhe": "Swell de E • Entrada de vento forte a partir das 21h (Aviso nº 781)"
+          "badge": "success",
+          "detalhe": "Swell de E/SE • Sem avisos da Marinha na Área Delta"
         },
         "d2": {
-          "estado": "Mar Grosso / Agitado",
-          "ondas": "2,0 a 2,8 m (3,5 m ao largo)",
-          "badge": "danger",
-          "detalhe": "Aviso de Mar Grosso (nº 778) e Vento Forte (nº 781) • Ondas severas e vento até 74 km/h"
+          "estado": "Moderado",
+          "ondas": "1,0 a 1,4 m",
+          "badge": "success",
+          "detalhe": "Swell de E/NE • Sem avisos vigentes na Área Delta"
         }
       }
     },
@@ -73,7 +73,7 @@
           "estado": "Calmo a Moderado",
           "ondas": "0,7 a 1,1 m",
           "badge": "success",
-          "detalhe": "Mar propício para caminhada; vento aumentando à noite"
+          "detalhe": "Mar propício para caminhada costeira"
         },
         "d2": {
           "estado": "Calmo",
@@ -92,7 +92,7 @@
           "estado": "Calmo",
           "ondas": "0,4 a 0,7 m",
           "badge": "success",
-          "detalhe": "Águas calmas e abrigadas do vento sul"
+          "detalhe": "Águas calmas e abrigadas por costões"
         },
         "d1": {
           "estado": "Calmo",
@@ -151,10 +151,10 @@
           "detalhe": "Águas cristalinas para mergulho livre"
         },
         "d2": {
-          "estado": "Moderado nas Pontas",
-          "ondas": "0,8 a 1,2 m",
-          "badge": "warning",
-          "detalhe": "Ondulação entrando nas pontas rochosas sob aviso da Marinha"
+          "estado": "Calmo",
+          "ondas": "0,4 a 0,6 m",
+          "badge": "success",
+          "detalhe": "Mar muito calmo"
         }
       }
     },
@@ -214,22 +214,22 @@
       "perfil": "Orla selvagem de mar aberto na divisa norte com Macaé",
       "dias": {
         "d0": {
-          "estado": "Moderado a Agitado",
-          "ondas": "1,2 a 1,6 m",
-          "badge": "warning",
-          "detalhe": "Ondas fortes de mar aberto, atenção a correntezas"
+          "estado": "Agitado (Mar Grosso ao Largo)",
+          "ondas": "1,5 a 2,2 m (3,0 a 3,5 m ao largo)",
+          "badge": "danger",
+          "detalhe": "Mar aberto • Aviso de Mar Grosso nº 841/2026 na Área Delta (Até 45 km/h)"
         },
         "d1": {
           "estado": "Moderado a Agitado",
           "ondas": "1,3 a 1,8 m",
           "badge": "warning",
-          "detalhe": "Mar aberto, ondulação constante e vento à noite"
+          "detalhe": "Mar aberto, ondulação regular sem avisos na Área Delta"
         },
         "d2": {
-          "estado": "Muito Agitado (Mar Grosso)",
-          "ondas": "2,2 a 3,0 m (3,5 m ao largo)",
-          "badge": "danger",
-          "detalhe": "Aviso de Mar Grosso (nº 778) e Vento Força 7/8 (nº 781) • Evite banho e navegação"
+          "estado": "Moderado",
+          "ondas": "0,7 a 1,1 m",
+          "badge": "success",
+          "detalhe": "Ondas regulares"
         }
       }
     },
@@ -267,19 +267,19 @@
           "estado": "Agitado / Correnteza",
           "ondas": "0,8 a 1,2 m",
           "badge": "danger",
-          "detalhe": "Correnteza forte de vazante fluvial, atenção redobrada"
+          "detalhe": "Correnteza de vazante fluvial nas trocas de maré"
         },
         "d1": {
           "estado": "Moderado / Correnteza",
           "ondas": "0,8 a 1,3 m",
           "badge": "warning",
-          "detalhe": "Correnteza nas trocas de maré e vento aumentando à noite"
+          "detalhe": "Correnteza moderada nas trocas de maré"
         },
         "d2": {
-          "estado": "Muito Agitado / Perigo de Correnteza",
-          "ondas": "1,4 a 2,0 m",
-          "badge": "danger",
-          "detalhe": "Confluência crítica de mar grosso com vazante fluvial e ventos até 74 km/h"
+          "estado": "Moderado",
+          "ondas": "0,5 a 0,9 m",
+          "badge": "warning",
+          "detalhe": "Escoamento fluvial estabilizado"
         }
       }
     },
@@ -289,22 +289,22 @@
       "perfil": "Área de preservação ambiental com vegetação nativa de restinga",
       "dias": {
         "d0": {
-          "estado": "Moderado",
-          "ondas": "1,2 a 1,6 m",
-          "badge": "warning",
-          "detalhe": "Mar aberto, ondas consistentes para surf e trilhas"
+          "estado": "Agitado (Mar Grosso ao Largo)",
+          "ondas": "1,4 a 2,0 m",
+          "badge": "danger",
+          "detalhe": "Mar aberto • Aviso de Mar Grosso nº 841/2026 na Área Delta (Até 45 km/h)"
         },
         "d1": {
           "estado": "Moderado",
           "ondas": "1,2 a 1,7 m",
           "badge": "warning",
-          "detalhe": "Ondulação aumentando no final do dia"
+          "detalhe": "Ondulação regular em mar aberto"
         },
         "d2": {
-          "estado": "Muito Agitado",
-          "ondas": "2,0 a 2,8 m",
-          "badge": "danger",
-          "detalhe": "Mar aberto selvagem sob aviso da Marinha de Mar Grosso e Vento Forte"
+          "estado": "Moderado",
+          "ondas": "0,8 a 1,2 m",
+          "badge": "success",
+          "detalhe": "Mar aberto limpo"
         }
       }
     }
@@ -312,9 +312,9 @@
   "praias": [
     {
       "praia": "Praia de Costazul",
-      "detalhes": "Ondas 1,2 a 1,6 m • Moderado a Agitado",
+      "detalhes": "Ondas 1,5 a 2,2 m (3,0 a 3,5 m ao largo) • Agitado (Mar Grosso ao Largo)",
       "status": "Atenção",
-      "badge": "warning",
+      "badge": "danger",
       "icone": "waves"
     },
     {
@@ -361,9 +361,9 @@
     },
     {
       "praia": "Praia do Mar do Norte",
-      "detalhes": "Ondas 1,2 a 1,6 m • Moderado a Agitado",
+      "detalhes": "Ondas 1,5 a 2,2 m (3,0 a 3,5 m ao largo) • Agitado (Mar Grosso ao Largo)",
       "status": "Atenção",
-      "badge": "warning",
+      "badge": "danger",
       "icone": "waves"
     },
     {
@@ -382,9 +382,9 @@
     },
     {
       "praia": "Praia Virgem / Itapebussus",
-      "detalhes": "Ondas 1,2 a 1,6 m • Moderado",
+      "detalhes": "Ondas 1,4 a 2,0 m • Agitado (Mar Grosso ao Largo)",
       "status": "Atenção",
-      "badge": "warning",
+      "badge": "danger",
       "icone": "waves"
     }
   ],
@@ -392,10 +392,10 @@
     "estacao": "Terminal de Imbetiba (Macaé / Rio das Ostras)",
     "data": "2026-12-06",
     "proxima_mare": {
-      "tipo": "BAIXA-MAR",
-      "hora": "18:34",
-      "altura": 0.15,
-      "rotulo": "Baixa-mar (0.1 m)"
+      "tipo": "PREAMAR",
+      "hora": "12:21",
+      "altura": 1.43,
+      "rotulo": "Preia-mar (1.4 m)"
     },
     "mares_do_dia": [
       {
