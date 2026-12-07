@@ -15,37 +15,12 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "06/12/2026 às 23:00h BRT",
-  "atualizacao_utc": "2026-12-07T02:00:56.247150+00:00",
+  "atualizacao_brt": "07/12/2026 às 01:13h BRT",
+  "atualizacao_utc": "2026-12-07T04:13:26.535619+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-  "total_avisos_brasil": 3,
+  "total_avisos_brasil": 2,
   "avisos_ativos": [],
   "todos_avisos": [
-    {
-      "numero": "843/2026",
-      "tipo": "RESSACA",
-      "area_grupo": "Área Charlie",
-      "areas_abrangidas": [
-        "Área Charlie"
-      ],
-      "area": "Área Charlie — Litoral (Ilhabela/SP e Arraial do Cabo/RJ)",
-      "eh_area_delta": false,
-      "forca": "FORÇA 4-5 BEAUFORT",
-      "rajadas": "Até 45 km/h",
-      "mar_ondas": "SW/S 2,5 a 3,0 m (Ressaca)",
-      "ondas": "SW/S 2,5 a 3,0 m (Ressaca)",
-      "emissao": null,
-      "inicio_utc": "2026-12-05T12:00:00Z",
-      "fim_utc": "2026-12-07T03:00:00Z",
-      "inicio_br": "05/12 às 09:00h",
-      "fim_br": "07/12 às 00:00h",
-      "status_vigencia": "Em Vigor",
-      "periodo": "De 05/12 às 09:00h até 07/12 às 00:00h",
-      "validade": "Aviso nº 843/2026 válido até 07/12 às 00:00h",
-      "restricao": "Risco de ressaca na faixa litorânea com ondas de SW/S 2,5 a 3,0 m (Ressaca). Atenção redobrada em molhes, costões e praias.",
-      "texto": "AVISO NR 843/2026 AVISO DE RESSACA EMITIDO ÀS 1300Z - SÁB - 05/DEZ/2026 RESSACA ENTRE ILHABELA/SP E ARRAIAL DO CABO/RJ A PARTIR DE 051200Z. ONDAS DE SW/S 2.5/3.0 METROS. VÁLIDO ATÉ 070300Z.",
-      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
-    },
     {
       "numero": "845/2026",
       "tipo": "MAR GROSSO",
@@ -110,18 +85,7 @@
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_1.png",
       "analise": {
-        "dimensoes": "1500x2219",
-        "frente_fria_pixels_se": 376,
-        "frente_fria_pixels_rj_delta": 66,
-        "frente_fria_dist_rj_km": 387.0,
-        "frente_fria_na_area_delta": true,
-        "frente_fria_no_sudeste": true,
-        "frente_fria_alcance_lat": -24.5,
-        "baixas_ou_frente_quente_se_px": 0,
-        "zcit_ativa": true,
-        "classificacao_sinotica": "Frente Fria na Área Delta / Litoral RJ",
-        "resumo_tecnico": "Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W).",
-        "frente_fria_alcance_lon": -45.0
+        "erro": "Pillow indisponível"
       }
     },
     {
@@ -136,18 +100,7 @@
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_2.png",
       "analise": {
-        "dimensoes": "1500x2219",
-        "frente_fria_pixels_se": 98,
-        "frente_fria_pixels_rj_delta": 0,
-        "frente_fria_dist_rj_km": 1627.0,
-        "frente_fria_na_area_delta": false,
-        "frente_fria_no_sudeste": true,
-        "frente_fria_alcance_lat": -31.7,
-        "baixas_ou_frente_quente_se_px": 0,
-        "zcit_ativa": true,
-        "classificacao_sinotica": "Frente Fria em Aproximação pelo Sudeste/Sul",
-        "resumo_tecnico": "Sistema frontal avançando pelo Sudeste/Sul a ~1627 km de Rio das Ostras.",
-        "frente_fria_alcance_lon": -28.0
+        "erro": "Pillow indisponível"
       }
     }
   ],
@@ -157,10 +110,10 @@
     "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
     "portal_status": "cloudflare_challenge_block",
     "portal_bloqueado_cloudflare": true,
-    "frente_fria_ativa_rj_delta": true,
-    "frente_fria_no_sudeste": true,
-    "frente_fria_dist_atual_km": 387.0,
-    "frente_fria_dist_anterior_km": 1627.0,
-    "evolucao_sinotica": "Comparativo das 2 últimas Cartas Sinóticas da Marinha (02/12 00 UTC → 03/12 00 UTC): avanço frontal significativo de ~1240 km em direção ao RJ (frente fria passou de ~1627 km para ~387 km de Rio das Ostras). Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W)."
+    "frente_fria_ativa_rj_delta": false,
+    "frente_fria_no_sudeste": false,
+    "frente_fria_dist_atual_km": null,
+    "frente_fria_dist_anterior_km": null,
+    "evolucao_sinotica": "Cartas Sinóticas da Marinha (02/12 00 UTC e 03/12 00 UTC):"
   }
 }
