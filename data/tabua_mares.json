@@ -7,7 +7,7 @@
   "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
   "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
   "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-  "atualizado_em": "2026-12-07T23:55:24.186870",
+  "atualizado_em": "2026-12-08T01:11:45.428599",
   "proxima_mare": {
     "tipo": "PREAMAR",
     "hora": "01:37",
@@ -15,37 +15,6 @@
     "rotulo": "Preia-mar (1.4 m)"
   },
   "dias": [
-    {
-      "data_iso": "2026-12-07",
-      "data_br": "07/12/2026",
-      "dia_semana": "Segunda",
-      "eventos": [
-        {
-          "tipo": "PREAMAR",
-          "hora": "00:47",
-          "altura": 1.45,
-          "rotulo": "Preia-mar (1.4 m)"
-        },
-        {
-          "tipo": "BAIXA-MAR",
-          "hora": "06:59",
-          "altura": 0.15,
-          "rotulo": "Baixa-mar (0.1 m)"
-        },
-        {
-          "tipo": "PREAMAR",
-          "hora": "13:12",
-          "altura": 1.45,
-          "rotulo": "Preia-mar (1.4 m)"
-        },
-        {
-          "tipo": "BAIXA-MAR",
-          "hora": "19:24",
-          "altura": 0.15,
-          "rotulo": "Baixa-mar (0.1 m)"
-        }
-      ]
-    },
     {
       "data_iso": "2026-12-08",
       "data_br": "08/12/2026",
@@ -223,6 +192,37 @@
           "hora": "18:15",
           "altura": 0.87,
           "rotulo": "Preia-mar (0.9 m)"
+        }
+      ]
+    },
+    {
+      "data_iso": "2026-12-14",
+      "data_br": "14/12/2026",
+      "dia_semana": "Segunda",
+      "eventos": [
+        {
+          "tipo": "BAIXA-MAR",
+          "hora": "00:27",
+          "altura": 0.44,
+          "rotulo": "Baixa-mar (0.4 m)"
+        },
+        {
+          "tipo": "PREAMAR",
+          "hora": "06:40",
+          "altura": 0.86,
+          "rotulo": "Preia-mar (0.9 m)"
+        },
+        {
+          "tipo": "BAIXA-MAR",
+          "hora": "12:52",
+          "altura": 0.45,
+          "rotulo": "Baixa-mar (0.5 m)"
+        },
+        {
+          "tipo": "PREAMAR",
+          "hora": "19:05",
+          "altura": 0.85,
+          "rotulo": "Preia-mar (0.8 m)"
         }
       ]
     }
