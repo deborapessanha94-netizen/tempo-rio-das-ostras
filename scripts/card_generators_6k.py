@@ -504,15 +504,17 @@ body {{
 
 
 # ==============================================================================
-# 2. REGISTRO DE VENTOS FORTES — STORIES 6K CONDICIONAL (>= 40 km/h)
+# 2. REGISTRO DE VENTOS (PICO DIÁRIO DA REDE) — STORIES 6K
 # ==============================================================================
-def generate_vento_forte_card(blue_tpl_path, acumulados_data, wind_rose_data, out_dir, min_threshold_kmh=40.0):
+def generate_vento_forte_card(blue_tpl_path, acumulados_data, wind_rose_data, out_dir, min_threshold_kmh=0.0):
     best = None
     for s in (acumulados_data or {}).get("estacoes") or []:
         v_now = s.get("vento_atual")
         v_max = s.get("vento_max_hoje")
         g_now = s.get("rajada_atual")
         g_max = s.get("rajada_max_hoje")
+        if v_now is None and v_max is None and g_now is None and g_max is None:
+            continue
         vento_eff = max(float(v_now or 0), float(v_max or 0))
         rajada_eff = max(float(g_now or 0), float(g_max or 0), vento_eff)
         peak = max(vento_eff, rajada_eff)
@@ -527,10 +529,21 @@ def generate_vento_forte_card(blue_tpl_path, acumulados_data, wind_rose_data, ou
                     "peak": peak,
                 }
 
-    # Fallback em wind_rose.json se tiver estação > limiar
+    # Fallback em wind_rose.json se necessário
     if best is None and wind_rose_data:
         wr_stations = wind_rose_data.get("estacoes") or (wind_rose_data.get("rede") or {}).get("estacoes") or []
         for st in wr_stations:
+            raw_vals = [
+                st.get("vento_max_hoje_kmh"),
+                st.get("vento_atual_kmh"),
+                st.get("vel_max_kmh"),
+                st.get("vel_media_kmh"),
+                st.get("rajada_max_hoje_kmh"),
+                st.get("rajada_atual_kmh"),
+                st.get("rajada_max_kmh"),
+            ]
+            if all(v is None for v in raw_vals):
+                continue
             v_val = float(
                 st.get("vento_max_hoje_kmh")
                 or st.get("vento_atual_kmh")
@@ -558,24 +571,27 @@ def generate_vento_forte_card(blue_tpl_path, acumulados_data, wind_rose_data, ou
     if best is None:
         return None, None
 
-    # Banner 3x crisp "REGISTRO DE / VENTOS FORTES" (idêntico a STORIES/VENTO.png)
-    banner_html = """<!DOCTYPE html>
+    is_forte = best["peak"] >= 40.0
+    banner_l2 = "VENTOS FORTES" if is_forte else "VENTOS DO DIA"
+
+    # Banner 3x crisp no estilo STORIES/VENTO.png
+    banner_html = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"/>
 <style>
 /*ZOOM_RULE*/
-* { margin:0; padding:0; box-sizing:border-box; }
-body { width: 880px; height: 150px; background: #283964; font-family: 'DejaVu Sans', Arial, sans-serif; overflow:hidden; }
-.wrap { display:flex; align-items:center; gap:20px; height:150px; padding:10px 8px; }
-.bar { width: 14px; height: 112px; border-radius: 7px; background: linear-gradient(180deg, #00D2FF 0%, #26D0CE 100%); flex-shrink:0; }
-.txt { display:flex; flex-direction:column; gap:6px; }
-.l1 { font-size: 32px; font-weight: 800; color: #F8FAFC; letter-spacing: 0.6px; line-height: 1.05; }
-.l2 { font-size: 56px; font-weight: 900; color: #3AD6DA; letter-spacing: 0.8px; line-height: 1.0; }
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+body {{ width: 880px; height: 150px; background: #283964; font-family: 'DejaVu Sans', Arial, sans-serif; overflow:hidden; }}
+.wrap {{ display:flex; align-items:center; gap:20px; height:150px; padding:10px 8px; }}
+.bar {{ width: 14px; height: 112px; border-radius: 7px; background: linear-gradient(180deg, #00D2FF 0%, #26D0CE 100%); flex-shrink:0; }}
+.txt {{ display:flex; flex-direction:column; gap:6px; }}
+.l1 {{ font-size: 32px; font-weight: 800; color: #F8FAFC; letter-spacing: 0.6px; line-height: 1.05; }}
+.l2 {{ font-size: 56px; font-weight: 900; color: #3AD6DA; letter-spacing: 0.8px; line-height: 1.0; }}
 </style></head>
-<body><div class="wrap"><div class="bar"></div><div class="txt"><div class="l1">REGISTRO DE</div><div class="l2">VENTOS FORTES</div></div></div></body></html>"""
+<body><div class="wrap"><div class="bar"></div><div class="txt"><div class="l1">REGISTRO DE</div><div class="l2">{banner_l2}</div></div></div></body></html>"""
     banner_png = OUTPUT_DIR / "_vento_banner_3x.png"
     _render_html_at_scale3(banner_html, 880, 150, banner_png, tag="vento_banner")
 
-    im = Image.open(blue_tpl_path).convert("RGB")
+    im = _build_story_blue_custom_footer(blue_tpl_path, footer_line1="Fonte: Estações Meteorológicas do Município")
     ban = Image.open(banner_png).convert("RGB").resize((2640, 450), Image.Resampling.LANCZOS)
     im.paste(ban, (335, 1620))
 
@@ -616,9 +632,10 @@ body { width: 880px; height: 150px; background: #283964; font-family: 'DejaVu Sa
     draw.text((x_left - bb[0], cur_y - bb[1]), r_str, font=f_big, fill=ORANGE)
 
     if best["hora"]:
-        now_br_str = str(best["hora"])[:16]
-        bb_h = f_sub.getbbox(f"Registro observado em: {now_br_str}")
-        draw.text((x_left - bb_h[0], cur_y + 290 - bb_h[1]), f"Registro observado em: {now_br_str}", font=f_sub, fill=(203, 213, 225))
+        raw_h = str(best["hora"]).strip()
+        hora_lbl = f"Pico observado hoje às {raw_h}" if re.fullmatch(r"\d{2}:\d{2}", raw_h) else f"Registro observado em: {raw_h[:16]}"
+        bb_h = f_sub.getbbox(hora_lbl)
+        draw.text((x_left - bb_h[0], cur_y + 290 - bb_h[1]), hora_lbl, font=f_sub, fill=(203, 213, 225))
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -626,19 +643,32 @@ body { width: 880px; height: 150px; background: #283964; font-family: 'DejaVu Sa
     out_path = out_dir / "vento_forte_story.png"
     im.save(out_path, format="PNG", optimize=False)
 
-    resumo_txt = (
-        f"Registro de Ventos Fortes em {st_label}: vento de {_fmt_num_pt(best['vento'], 1)} km/h "
-        f"e rajada de {_fmt_num_pt(best['rajada'], 1)} km/h."
-    )
+    if is_forte:
+        resumo_txt = (
+            f"Registro de Ventos Fortes em {st_label}: vento de {_fmt_num_pt(best['vento'], 1)} km/h "
+            f"e rajada de {_fmt_num_pt(best['rajada'], 1)} km/h."
+        )
+        card_title = f"Registro de Ventos Fortes — {st_label}"
+        card_sub = f"Rajada máxima de {_fmt_num_pt(best['rajada'], 1)} km/h (≥ 40 km/h) · Stories 6K"
+        dl_name = f"VENTOS_FORTES_{now_br}.png"
+    else:
+        resumo_txt = (
+            f"Maior registro de vento do dia em {st_label}: vento de {_fmt_num_pt(best['vento'], 1)} km/h "
+            f"e rajada máxima de {_fmt_num_pt(best['rajada'], 1)} km/h."
+        )
+        card_title = f"Registro de Ventos — {st_label}"
+        card_sub = f"Maior pico hoje: rajada de {_fmt_num_pt(best['rajada'], 1)} km/h · Stories 6K"
+        dl_name = f"VENTOS_{now_br}.png"
+
     return out_path, {
         "id": "vento_forte",
         "categoria": "vento",
         "grupo": "diario_06_18",
         "formato": "story",
-        "titulo": f"Registro de Ventos Fortes — {st_label}",
-        "subtitulo": f"Rajada de {_fmt_num_pt(best['rajada'], 1)} km/h (>= 40 km/h) · Stories 6K",
-        "fonte": "Estações de Monitoramento Municipal",
-        "download_filename": f"VENTOS_FORTES_{now_br}.png",
+        "titulo": card_title,
+        "subtitulo": card_sub,
+        "fonte": "Estações Meteorológicas do Município",
+        "download_filename": dl_name,
         "largura": STORY_W,
         "altura": STORY_H,
         "texto_resumo": resumo_txt,

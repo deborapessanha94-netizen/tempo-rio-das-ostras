@@ -6,7 +6,7 @@ Publicador Completo das Artes Oficiais do Portal (6K Lossless) — 06:00 e 18:00
 Organiza 5 grupos persistentes no portal (data/imagens_diarias.json + img/imagens_diarias/):
   1. diario_06_18    — 06h (Hoje) e 18h (Amanhã): Previsão Diária, Alertas INMET,
                        Alertas Marinha, Acumulados 24h, Carta Sinótica (2 slides),
-                       Vento Forte (condicional >= 40 km/h) e Sensação Térmica 4:5
+                       Registro de Ventos (diário — pico da rede) e Sensação Térmica 4:5
                        (condicional IC >= 32°C / nível >= 2 nos próximos 3 dias).
   2. semanal_domingo — Atualizado aos Domingos (ou na carga inicial): Panorama Semanal
                        (Stories 6K) + Carrossel Técnico 3 slides 4:5 (Sinótica,
@@ -350,8 +350,8 @@ def main():
             staged_copies.append((wn, Path(p_calor)))
             g1.append(_norm_card_meta(m_calor, wn, "diario_06_18", "post"))
 
-        # 1E. Registro de Ventos Fortes (Stories 6K Azul — condicional >= 40 km/h)
-        p_vento, m_vento = cg.generate_vento_forte_card(blue_tpl, acumulados_data, wind_rose_data, stage_dir, min_threshold_kmh=40.0)
+        # 1E. Registro de Ventos do Dia (Stories 6K Azul — sempre exibe o maior pico da rede)
+        p_vento, m_vento = cg.generate_vento_forte_card(blue_tpl, acumulados_data, wind_rose_data, stage_dir, min_threshold_kmh=0.0)
         if p_vento and Path(p_vento).exists():
             wn = Path(p_vento).name
             staged_copies.append((wn, Path(p_vento)))

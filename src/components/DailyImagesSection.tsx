@@ -64,7 +64,7 @@ function getCardBadge(card: DailyImageCard): { label: string; cls: string } {
       };
     case 'vento':
       return {
-        label: `Ventos Fortes · ${fmtSuffix}`,
+        label: `${card.titulo.includes('Fortes') ? 'Ventos Fortes' : 'Registro de Ventos'} · ${fmtSuffix}`,
         cls: 'bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-500/30',
       };
     case 'acumulados':
@@ -352,7 +352,7 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
               {grouped.diario.length} Diárias · {grouped.semanal.length} Domingo · {grouped.balneabilidade.length} Baln. · {grouped.mensalInst.length} Mensal/Inst.
             </div>
             <div className="text-[11px] text-white/60">
-              Alertas (INMET, Marinha, Vento ≥40, Calor ≥32°C) são condicionais
+              Alertas (INMET, Marinha, Calor ≥32°C) são condicionais
             </div>
           </div>
         </div>
@@ -412,7 +412,7 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                 Nenhuma arte nesta filtragem no momento
               </div>
               <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 leading-relaxed">
-                Cards condicionais (Alertas INMET, Marinha, Ventos ≥ 40 km/h e Sensação Térmica ≥ 32°C) só aparecem quando o critério meteorológico está ativo para Rio das Ostras.
+                Cards condicionais (Alertas INMET, Marinha e Sensação Térmica ≥ 32°C) só aparecem quando o critério meteorológico está ativo para Rio das Ostras.
               </p>
             </div>
           </div>
@@ -553,10 +553,10 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
             </span>
 
             <span className="inline-flex items-center gap-1.5">
-              <span className={`w-2 h-2 rounded-full ${ventoAtivo ? 'bg-cyan-500' : 'bg-emerald-500'}`} />
+              <span className={`w-2 h-2 rounded-full ${ventoAtivo ? 'bg-cyan-500' : 'bg-slate-400'}`} />
               <span>
-                <strong>Ventos Fortes:</strong>{' '}
-                {ventoAtivo ? 'registro ≥ 40 km/h emitido' : 'abaixo de 40 km/h na rede (não emitido)'}
+                <strong>Registro de Ventos:</strong>{' '}
+                {ventoAtivo ? 'maior pico diário emitido' : 'aguardando leitura da rede'}
               </span>
             </span>
 
