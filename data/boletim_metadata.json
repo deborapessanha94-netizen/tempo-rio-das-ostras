@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "09/12 (Quarta-feira) a 16/12 (Quarta-feira)",
-  "emissao": "09/12/2026 às 17:25h",
-  "emissao_iso": "2026-12-09T17:25:24-03:00",
-  "generation_epoch_ms": 1796847924246,
+  "emissao": "09/12/2026 às 17:40h",
+  "emissao_iso": "2026-12-09T17:40:11-03:00",
+  "generation_epoch_ms": 1796848811331,
   "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.70 m. Tempo sem alertas severos do INMET para hoje. Para Quinta-feira (10/12) e Sábado (12/12), há Alerta Amarelo de Tempestade do INMET (nº 56653 e nº 56659) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 20.6 mm (e 37.0 mm nos 8 dias), com máxima alcançando 34°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA PROGRAMADO (Quinta-feira, Sábado) • VIGILÂNCIA PREVENTIVA",
     "status_geral_cor": "warning",
     "tem_alerta_severo": true,
     "tem_alerta_hoje": false,
-    "atualizacao_hora": "09/12/2026 às 17:30h",
+    "atualizacao_hora": "09/12/2026 às 17:44h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -587,9 +587,9 @@
     "sintese_tecnica_precisao": "Hoje em condição regular (2.2 mm estimados e rajadas Até 42 km/h). Vigilância preventiva ativada para Quinta-feira, Sábado devido a aviso meteorológico programado."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "09/12/2026 às 17:25h",
-    "emissao_iso": "2026-12-09T17:25:24-03:00",
-    "generation_epoch_ms": 1796847924246,
+    "emissao": "09/12/2026 às 17:40h",
+    "emissao_iso": "2026-12-09T17:40:11-03:00",
+    "generation_epoch_ms": 1796848811331,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
       "media_mm": 0.0,
@@ -3505,8 +3505,8 @@
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-09T20:30:06Z",
-      "captura_brt": "2026-12-09 17:30",
+      "captura_utc": "2026-12-09T20:44:38Z",
+      "captura_brt": "2026-12-09 17:44",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -3519,7 +3519,7 @@
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-09T17:30:06-03:00",
+      "atualizado_em": "2026-12-09T17:44:38-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -7779,7 +7779,7 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-09T20:26:11.182430"
+    "atualizado_em": "2026-12-09T20:40:57.421974"
   },
   "vime_inmet": {
     "vime_schema_version": 4,
@@ -10689,8 +10689,8 @@
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-09T20:30:06Z",
-    "captura_brt": "2026-12-09 17:30",
+    "captura_utc": "2026-12-09T20:44:38Z",
+    "captura_brt": "2026-12-09 17:44",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -10702,8 +10702,8 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "09/12/2026 17:30",
-    "atualizacao_iso": "2026-12-09T17:30:32.610319-03:00",
+    "atualizacao_brt": "09/12/2026 17:44",
+    "atualizacao_iso": "2026-12-09T17:44:59.075175-03:00",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
       "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-09&modo=ehf",
@@ -10711,10 +10711,10 @@
       "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
     },
     "agora": {
-      "ic_rede_c": 27.6,
-      "temp_rede_c": 25.9,
-      "ur_rede_pct": 83,
-      "sensacao_rede_c": 29.5,
+      "ic_rede_c": 27.1,
+      "temp_rede_c": 25.7,
+      "ur_rede_pct": 84,
+      "sensacao_rede_c": 29.3,
       "faixa_instantanea": {
         "faixa": "Cuidado (27–32°C)",
         "cor": "#CA8A04"
@@ -10744,10 +10744,10 @@
         {
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
-          "temp_c": 26.0,
-          "ur_pct": 80,
-          "sensacao_c": 29.2,
-          "ic_c": 27.7,
+          "temp_c": 25.8,
+          "ur_pct": 82,
+          "sensacao_c": 29.3,
+          "ic_c": 27.3,
           "ic_max_hoje": 30.3,
           "hora_ic_max_hoje": "14:14",
           "temp_max_hoje": 27.6,
@@ -10758,17 +10758,17 @@
           "cor_pico_hoje": "#CA8A04",
           "faixa": "Cuidado (27–32°C)",
           "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-09 17:22:09",
+          "ultima_leitura": "2026-12-09 17:37:04",
           "lat": -22.531291,
           "lon": -41.957444
         },
         {
           "codigo": "IRIODA6",
           "nome": "Escola Jacinto (Costazul)",
-          "temp_c": 26.0,
-          "ur_pct": 86,
-          "sensacao_c": 29.8,
-          "ic_c": 27.9,
+          "temp_c": 25.7,
+          "ur_pct": 87,
+          "sensacao_c": 29.0,
+          "ic_c": 27.2,
           "ic_max_hoje": 32.4,
           "hora_ic_max_hoje": "11:19",
           "temp_max_hoje": 28.7,
@@ -10779,17 +10779,17 @@
           "cor_pico_hoje": "#F97316",
           "faixa": "Cuidado (27–32°C)",
           "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-09 17:22:16",
+          "ultima_leitura": "2026-12-09 17:37:12",
           "lat": -22.527074,
           "lon": -41.957646
         },
         {
           "codigo": "IRIODA16",
           "nome": "Cantagalo / Extensão do Bosque",
-          "temp_c": 25.7,
-          "ur_pct": 83,
-          "sensacao_c": 29.5,
-          "ic_c": 27.2,
+          "temp_c": 25.5,
+          "ur_pct": 84,
+          "sensacao_c": 29.6,
+          "ic_c": 26.8,
           "ic_max_hoje": 34.5,
           "hora_ic_max_hoje": "13:24",
           "temp_max_hoje": 29.9,
@@ -10798,9 +10798,9 @@
           "ur_pico_ic_hoje": 71,
           "faixa_pico_hoje": "Cuidado Extremo (32–36°C)",
           "cor_pico_hoje": "#F97316",
-          "faixa": "Cuidado (27–32°C)",
-          "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-09 17:22:10",
+          "faixa": "Conforto Térmico (< 27°C)",
+          "cor_hex": "#10B981",
+          "ultima_leitura": "2026-12-09 17:37:10",
           "lat": -22.440357,
           "lon": -41.953913
         }
@@ -11743,7 +11743,7 @@
           }
         ]
       },
-      "captura_brt": "2026-12-09 17:30"
+      "captura_brt": "2026-12-09 17:44"
     },
     "previsao_8dias_calor": [
       {
@@ -12031,7 +12031,7 @@
     "sala_situacao": "Sala de Situação INEA",
     "titulo": "Boletim Hidrometeorológico Oficial",
     "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-    "data_coleta": "2026-12-09 17:27:14 BRT",
+    "data_coleta": "2026-12-09 17:41:58 BRT",
     "publicado_em": "06/12/2026 às 06h30",
     "boletim_desatualizado": true,
     "fonte_pdf_sha256": "7957618b0a3f10e2",
@@ -12545,7 +12545,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-09 00z",
-    "atualizacao": "09/12/2026 17:26",
+    "atualizacao": "09/12/2026 17:41",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -12631,7 +12631,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "10/12/2026",
-    "atualizacao": "09/12/2026 17:26",
+    "atualizacao": "09/12/2026 17:41",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/10-12-2026-previsao-de-riscos-geo-hidrologicos",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -12808,7 +12808,7 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-09T20:28:46.061343",
+    "atualizado_em": "2026-12-09T20:43:33.023894",
     "proxima_mare": {
       "tipo": "BAIXA-MAR",
       "hora": "21:05",
