@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "09/12/2026 às 14:35 BRT",
-  "atualizado_em_utc": "2026-12-09T17:35:22Z",
+  "atualizado_em_brt": "09/12/2026 às 16:54 BRT",
+  "atualizado_em_utc": "2026-12-09T19:54:06Z",
   "boletim_emissao": "09/12/2026 às 10:50h",
   "data_alvo_iso": "2026-12-09",
   "data_alvo_br": "09/12/2026",
@@ -57,7 +57,7 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/diario_atual.png",
-      "tamanho_bytes": 731717
+      "tamanho_bytes": 726103
     },
     {
       "id": "sensacao_termica",
@@ -66,13 +66,13 @@
       "formato": "post",
       "titulo": "Atenção - Sensação Térmica (até 43ºC)",
       "subtitulo": "Projeção de Índice de Calor para os próximos 3 dias · Post 4:5",
-      "fonte": "INMET, Open-Meteo e Protocolo COR / Rothfusz",
+      "fonte": "INMET e CPTEC",
       "download_filename": "SENSACAO_TERMICA_09_12_2026.png",
       "largura": 3375,
       "altura": 4219,
       "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e sensação térmica de até 43ºC. Na quarta-feira 09/12/2026 as temperaturas podem chegar em até 26ºC ao longo da tarde, com sensação de 33ºC. Já na quinta-feira 10/12/2026 as temperaturas alcançam 33ºC ao longo da tarde com sensação de 38ºC. E na sexta-feira 11/12/2026 as temperaturas alcançam 33ºC ao longo da tarde com sensação de 43ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 614923
+      "tamanho_bytes": 598238
     },
     {
       "id": "acumulados_24h",
@@ -81,13 +81,13 @@
       "formato": "story",
       "titulo": "Acumulados de Chuva (24h)",
       "subtitulo": "Estações da rede municipal + Rio Jundiá · Stories 6K",
-      "fonte": "INMET, CEMADEN, INEA e Estações PWS",
+      "fonte": "Estações Meteorológicas do Município",
       "download_filename": "ACUMULADOS_CHUVA_24H_09_12_2026.png",
       "largura": 3375,
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2659091
+      "tamanho_bytes": 2463279
     },
     {
       "id": "carta_sinotica_01",
@@ -102,7 +102,7 @@
       "altura": 6000,
       "texto_resumo": "Carta Sinótica CHM - 00HMG 2026-12-03 — Carta de pressão ao nível do mar oficial da Marinha do Brasil (METAREA V).",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_01.png",
-      "tamanho_bytes": 3859907
+      "tamanho_bytes": 3777760
     },
     {
       "id": "carta_sinotica_detalhamento",
@@ -117,7 +117,7 @@
       "altura": 6000,
       "texto_resumo": "Na carta de 03/12/2026, 00Z, o destaque sinótico é Frente Fria na Área Delta / Litoral RJ. Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W). Ao norte da METAREA V, a ZCIT segue ativa organizando instabilidades tropicais. A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 09/12 (Quarta-feira) a 16/12 (Quarta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Nesta quarta-feira, a aproximação e a passagem de uma frente fria ligada a um ciclone em alto-mar mudam aos poucos a direção dos ventos, mantendo calor ao longo do dia antes do aumento de nuvens e da chegada de chuva entre a tarde e a noite. No oceano e na orla de Rio das Ostras, as ondas ficam em 1,2 a 1,6 m (Moderado) (mar sem avisos de mau tempo vigentes na orla). Sem avisos de mau tempo da Marinha vigentes para a Área Delta no momento. Para quinta-feira – 10/12/2026, a tendência indica cenário em transição: Há previsão de pancadas de chuva moderada a forte, com risco de tempestade, raios e granizo isolado. Os ventos estarão fracos, com rajadas moderadas a fortes de até 42 km/h.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 883133
+      "tamanho_bytes": 858288
     },
     {
       "id": "semanal_story",

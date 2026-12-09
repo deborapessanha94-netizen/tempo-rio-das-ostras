@@ -113,6 +113,17 @@ def _build_story_white_blank_template(white_tpl_path, with_footer=False, footer_
     return im
 
 
+def _build_story_blue_custom_footer(blue_tpl_path, footer_line1=None):
+    """Carrega base Story 6K azul preservando logo e faixas tracejadas, substituindo o rodapé inferior."""
+    im_hd = Image.open(blue_tpl_path).convert("RGB")
+    arr = np.array(im_hd)
+    arr[5410:5710, :, :] = BG_BLUE
+    im = Image.fromarray(arr)
+    draw = ImageDraw.Draw(im)
+    _draw_footer_lines(draw, STORY_W, 5435, WHITE, line1=footer_line1, fs=86)
+    return im
+
+
 def _draw_footer_lines(draw, canvas_w, y_start, color, line1=None, fs=82):
     f_foot = ImageFont.truetype(FONT_REG, fs)
     l1 = line1 or "Fontes: INMET, CPTEC, CHM, CEMADEN e INEA"
@@ -438,7 +449,7 @@ body {{
     card_png = OUTPUT_DIR / "_acumulados_panel_3x.png"
     _render_html_at_scale3(card_html, css_w, css_h, card_png, tag="acumulados")
 
-    im = Image.open(blue_tpl_path).convert("RGB")
+    im = _build_story_blue_custom_footer(blue_tpl_path, footer_line1="Fonte: Estações Meteorológicas do Município")
     draw = ImageDraw.Draw(im)
     f_head = ImageFont.truetype(FONT_REG, 126)
     _draw_centered_multiline(
@@ -483,7 +494,7 @@ body {{
         "formato": "story",
         "titulo": "Acumulados de Chuva (24h)",
         "subtitulo": "Estações da rede municipal + Rio Jundiá · Stories 6K",
-        "fonte": "INMET, CEMADEN, INEA e Estações PWS",
+        "fonte": "Estações Meteorológicas do Município",
         "download_filename": f"ACUMULADOS_CHUVA_24H_{now_br}.png",
         "largura": STORY_W,
         "altura": STORY_H,
@@ -858,7 +869,7 @@ def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_d
         "se proteger do sol sempre que possível."
     )
 
-    im = _build_post_white_template(white_tpl_path, with_footer=True)
+    im = _build_post_white_template(white_tpl_path, with_footer=True, footer_line1="Fontes: INMET e CPTEC")
     draw = ImageDraw.Draw(im)
     f_t = ImageFont.truetype(FONT_BOLD, 128)
     _draw_centered_multiline(draw, POST_W, 710, ["ATENÇÃO - SENSAÇÃO TÉRMICA"], f_t, BLUE)
@@ -893,7 +904,7 @@ def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_d
         "formato": "post",
         "titulo": f"Atenção - Sensação Térmica (até {peak_round}ºC)",
         "subtitulo": f"Projeção de Índice de Calor para os próximos {len(win)} dias · Post 4:5",
-        "fonte": "INMET, Open-Meteo e Protocolo COR / Rothfusz",
+        "fonte": "INMET e CPTEC",
         "download_filename": f"SENSACAO_TERMICA_{safe_date}.png",
         "largura": POST_W,
         "altura": POST_H,
