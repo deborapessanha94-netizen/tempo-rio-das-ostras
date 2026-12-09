@@ -361,7 +361,7 @@ def generate_acumulados_24h_card(blue_tpl_path, acumulados_data, out_dir):
 
     css_w = 900
     row_count = max(1, len(rows_html))
-    css_h = 165 + row_count * 96 + 75
+    css_h = 135 + row_count * 98 + 110
     card_html = f"""<!DOCTYPE html>
 <html>
 <head>
@@ -381,45 +381,46 @@ body {{
   width: {css_w}px;
   height: {css_h}px;
   background: linear-gradient(180deg, #1E2C52 0%, #1B284B 100%);
-  border: 1px solid rgba(56, 189, 248, 0.20);
-  padding: 36px 48px 28px 48px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  padding: 26px 34px 22px 34px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }}
-.title-wrap {{ display: flex; align-items: stretch; gap: 16px; margin-bottom: 18px; }}
-.bar {{ width: 7px; border-radius: 4px; background: #26D0CE; }}
-.kicker {{ font-size: 17px; font-weight: 700; letter-spacing: 0.8px; color: #E2E8F0; line-height: 1.15; }}
-.big-title {{ font-size: 38px; font-weight: 800; letter-spacing: 0.5px; color: #38D4D2; line-height: 1.05; }}
+.title-wrap {{ display: flex; align-items: stretch; gap: 14px; margin-bottom: 14px; }}
+.bar {{ width: 8px; border-radius: 4px; background: #26D0CE; }}
+.kicker {{ font-size: 22px; font-weight: 700; letter-spacing: 0.8px; color: #E2E8F0; line-height: 1.15; }}
+.big-title {{ font-size: 46px; font-weight: 800; letter-spacing: 0.5px; color: #38D4D2; line-height: 1.05; }}
 .meta-bar {{
   display: flex; justify-content: space-between; align-items: center;
-  padding-bottom: 12px; border-bottom: 2px solid #26D0CE;
-  font-size: 13.5px; font-weight: 700;
+  padding-bottom: 10px; border-bottom: 2px solid #26D0CE;
+  font-size: 17px; font-weight: 700;
 }}
-.meta-left {{ color: #CBD5E1; }}
-.meta-right {{ color: #38D4D2; letter-spacing: 0.4px; }}
+.meta-left {{ color: #E2E8F0; }}
+.meta-right {{ color: #38D4D2; letter-spacing: 0.3px; }}
 .rows {{ flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }}
 .row {{
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 12px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 10px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.24);
 }}
 .row:last-child {{ border-bottom: none; }}
-.name {{ font-size: 16.5px; font-weight: 700; color: #F8FAFC; margin-bottom: 6px; }}
-.sub {{ display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: #94A3B8; }}
+.left {{ min-width: 0; flex: 1; }}
+.name {{ font-size: 25px; font-weight: 700; color: #F8FAFC; margin-bottom: 5px; line-height: 1.15; }}
+.sub {{ display: flex; align-items: center; gap: 10px; font-size: 17px; color: #CBD5E1; flex-wrap: nowrap; }}
 .badge {{
-  background: rgba(38, 208, 206, 0.16); color: #38D4D2;
-  border: 1px solid rgba(38, 208, 206, 0.35);
-  padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 11px;
+  background: rgba(38, 208, 206, 0.18); color: #38D4D2;
+  border: 1px solid rgba(38, 208, 206, 0.40);
+  padding: 2px 9px; border-radius: 5px; font-weight: 700; font-size: 15px; white-space: nowrap;
 }}
-.right {{ text-align: right; }}
-.val {{ font-size: 24px; font-weight: 800; color: #38D4D2; line-height: 1.1; }}
-.lbl {{ font-size: 11px; color: #38D4D2; opacity: 0.85; margin-top: 3px; letter-spacing: 0.3px; }}
+.right {{ text-align: right; flex-shrink: 0; }}
+.val {{ font-size: 33px; font-weight: 800; color: #38D4D2; line-height: 1.05; white-space: nowrap; }}
+.lbl {{ font-size: 14.5px; font-weight: 700; color: #38D4D2; opacity: 0.92; margin-top: 3px; letter-spacing: 0.25px; white-space: nowrap; }}
 .foot {{
-  border-top: 2px solid #26D0CE; padding-top: 12px;
+  border-top: 2px solid #26D0CE; padding-top: 10px;
   display: flex; flex-direction: column; gap: 3px;
 }}
-.handle {{ font-size: 13.5px; font-weight: 700; color: #F8FAFC; }}
-.fsub {{ font-size: 11px; color: #94A3B8; }}
+.handle {{ font-size: 17.5px; font-weight: 700; color: #F8FAFC; }}
+.fsub {{ font-size: 14.5px; color: #CBD5E1; }}
 </style>
 </head>
 <body>
@@ -463,15 +464,15 @@ body {{
     )
 
     panel = Image.open(card_png).convert("RGB")
-    target_w = 2940
+    target_w = 3060
     target_h = int(round(panel.height * (target_w / panel.width)))
-    max_panel_h = 3520
+    max_panel_h = 3560
     if target_h > max_panel_h:
         target_h = max_panel_h
         target_w = int(round(panel.width * (target_h / panel.height)))
     panel_r = panel.resize((target_w, target_h), Image.Resampling.LANCZOS)
     px = (STORY_W - target_w) // 2
-    py = 1790 + max(0, (3560 - target_h) // 2)
+    py = 1775 + max(0, (3590 - target_h) // 2)
     im.paste(panel_r, (px, py))
 
     out_dir = Path(out_dir)
@@ -528,9 +529,21 @@ def generate_vento_forte_card(blue_tpl_path, acumulados_data, wind_rose_data, ou
 
     # Fallback em wind_rose.json se tiver estação > limiar
     if best is None and wind_rose_data:
-        for st in (wind_rose_data.get("rede") or {}).get("estacoes") or []:
-            v_val = float(st.get("vel_max_kmh") or st.get("vel_media_kmh") or 0)
-            r_val = float(st.get("rajada_max_kmh") or v_val)
+        wr_stations = wind_rose_data.get("estacoes") or (wind_rose_data.get("rede") or {}).get("estacoes") or []
+        for st in wr_stations:
+            v_val = float(
+                st.get("vento_max_hoje_kmh")
+                or st.get("vento_atual_kmh")
+                or st.get("vel_max_kmh")
+                or st.get("vel_media_kmh")
+                or 0
+            )
+            r_val = float(
+                st.get("rajada_max_hoje_kmh")
+                or st.get("rajada_atual_kmh")
+                or st.get("rajada_max_kmh")
+                or v_val
+            )
             peak = max(v_val, r_val)
             if peak >= min_threshold_kmh and (best is None or peak > best["peak"]):
                 best = {
