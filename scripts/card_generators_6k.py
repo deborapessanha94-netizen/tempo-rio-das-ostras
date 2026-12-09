@@ -1,0 +1,1600 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Geradores modulares em máxima resolução (Stories 6K 3375x6000 · Feed Post 4:5 3375x4219 · Cartão)
+para a aba Imagens Diárias do portal TEMPO em Rio das Ostras.
+
+Reutiliza os templates 6K oficiais e helpers de gerar_imagens_diarias_6k.py.
+"""
+
+import os
+import re
+import ssl
+import html as html_lib
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import matplotlib
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+import gerar_imagens_diarias_6k as g6k
+
+BASE_DIR = g6k.BASE_DIR
+TEMPLATES_DIR = g6k.TEMPLATES_DIR
+DATA_DIR = BASE_DIR / "data"
+OUTPUT_DIR = g6k.OUTPUT_DIR
+
+MPL_FONTS = os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf")
+FONT_REG = os.path.join(MPL_FONTS, "DejaVuSerif.ttf")
+FONT_BOLD = os.path.join(MPL_FONTS, "DejaVuSerif-Bold.ttf")
+FONT_ITALIC = os.path.join(MPL_FONTS, "DejaVuSerif-Italic.ttf")
+FONT_BOLD_ITALIC = os.path.join(MPL_FONTS, "DejaVuSerif-BoldItalic.ttf")
+FONT_SANS = os.path.join(MPL_FONTS, "DejaVuSans.ttf")
+FONT_SANS_BOLD = os.path.join(MPL_FONTS, "DejaVuSans-Bold.ttf")
+
+BG_BLUE = g6k.BG_BLUE       # (40, 57, 100) #283964
+WHITE = g6k.WHITE           # (255, 255, 255)
+BLUE = g6k.BLUE             # (60, 123, 196) #3C7BC4
+ORANGE = g6k.ORANGE         # (255, 130, 68) #FF8244
+
+POST_W, POST_H = 3375, 4219
+STORY_W, STORY_H = 3375, 6000
+
+WEEKDAYS_PT = [
+    "segunda-feira",
+    "terça-feira",
+    "quarta-feira",
+    "quinta-feira",
+    "sexta-feira",
+    "sábado",
+    "domingo",
+]
+MONTHS_PT = [
+    "",
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
+]
+
+
+# ==============================================================================
+# UTILITÁRIOS DE TEMPLATES 6K & TIPOGRAFIA RICA
+# ==============================================================================
+def _build_post_blue_template(blue_tpl_path, with_footer=True, footer_line1=None):
+    """Cria base 4:5 (3375x4219) azul-marinho com logo 6K nítido e rodapé opcional."""
+    im = Image.new("RGB", (POST_W, POST_H), BG_BLUE)
+    src = Image.open(blue_tpl_path).convert("RGB")
+    logo_crop = src.crop((600, 325, 2745, 1135))
+    tw = 1190
+    th = int(round(logo_crop.height * (tw / logo_crop.width)))
+    im.paste(logo_crop.resize((tw, th), Image.Resampling.LANCZOS), ((POST_W - tw) // 2, 118))
+
+    if with_footer:
+        draw = ImageDraw.Draw(im)
+        _draw_footer_lines(draw, POST_W, 3850, WHITE, line1=footer_line1, fs=72)
+    return im
+
+
+def _build_post_white_template(white_tpl_path, with_footer=True, footer_line1=None):
+    """Cria base 4:5 (3375x4219) branca com logo 6K nítido e rodapé opcional."""
+    im = Image.new("RGB", (POST_W, POST_H), WHITE)
+    src = Image.open(white_tpl_path).convert("RGB")
+    logo_crop = src.crop((680, 290, 2790, 1120))
+    tw = 1230
+    th = int(round(logo_crop.height * (tw / logo_crop.width)))
+    im.paste(logo_crop.resize((tw, th), Image.Resampling.LANCZOS), ((POST_W - tw) // 2, 110))
+
+    if with_footer:
+        draw = ImageDraw.Draw(im)
+        _draw_footer_lines(draw, POST_W, 3860, BLUE, line1=footer_line1, fs=72)
+    return im
+
+
+def _build_story_white_blank_template(white_tpl_path, with_footer=False, footer_line1=None):
+    """Cria base Story 6K (3375x6000) branca preservando logo superior + faixas tracejadas."""
+    im_hd = Image.open(white_tpl_path).convert("RGB")
+    arr = np.array(im_hd)
+    arr[1220:5735, :, :] = 255
+    im = Image.fromarray(arr)
+    if with_footer:
+        draw = ImageDraw.Draw(im)
+        _draw_footer_lines(draw, STORY_W, 5410, BLUE, line1=footer_line1, fs=86)
+    return im
+
+
+def _draw_footer_lines(draw, canvas_w, y_start, color, line1=None, fs=82):
+    f_foot = ImageFont.truetype(FONT_REG, fs)
+    l1 = line1 or "Fontes: INMET, CPTEC, CHM, CEMADEN e INEA"
+    l2 = "Novas diretrizes serão informadas em caso de mudança de cenário."
+    for idx, txt in enumerate((l1, l2)):
+        bb = f_foot.getbbox(txt)
+        tw = bb[2] - bb[0]
+        y = y_start + idx * int(fs * 1.45) - bb[1]
+        draw.text((int((canvas_w - tw) / 2) - bb[0], y), txt, font=f_foot, fill=color)
+
+
+def _draw_centered_multiline(draw, canvas_w, y_top, lines, font, fill, line_mult=1.28):
+    cur_y = y_top
+    for txt in lines:
+        bb = font.getbbox(txt)
+        tw = bb[2] - bb[0]
+        draw.text((int((canvas_w - tw) / 2) - bb[0], cur_y - bb[1]), txt, font=font, fill=fill)
+        cur_y += int(font.size * line_mult)
+    return cur_y
+
+
+def _parse_rich_words(text, fonts, base_color, bold_color=None, orange_color=ORANGE):
+    """Suporta @@laranja_negrito@@ e **base_negrito**."""
+    b_col = bold_color or base_color
+    pattern = re.compile(r"(@@.*?@@|\*\*.*?\*\*)")
+    words = []
+    cur_word = []
+    for part in pattern.split(text):
+        if not part:
+            continue
+        if part.startswith("@@") and part.endswith("@@"):
+            content = part[2:-2]
+            f, c = fonts["bold"], orange_color
+        elif part.startswith("**") and part.endswith("**"):
+            content = part[2:-2]
+            f, c = fonts["bold"], b_col
+        else:
+            content = part
+            f, c = fonts["reg"], base_color
+
+        for sp in re.split(r"( +)", content):
+            if not sp:
+                continue
+            if sp.startswith(" "):
+                if cur_word:
+                    words.append((cur_word, sum(s[3] for s in cur_word)))
+                    cur_word = []
+            else:
+                disp = sp.replace("\u00A0", " ")
+                cur_word.append((disp, c, f, f.getlength(disp)))
+    if cur_word:
+        words.append((cur_word, sum(s[3] for s in cur_word)))
+    return words
+
+
+def _draw_rich_paragraphs_block(
+    draw,
+    paragraphs,
+    x_left,
+    x_right,
+    avail_top,
+    avail_bot,
+    base_color,
+    bold_color=None,
+    orange_color=ORANGE,
+    fs_range=(120, 62, -2),
+    line_mult=1.38,
+    para_mult=0.90,
+    justify=True,
+    center_vertical=True,
+):
+    max_w = x_right - x_left
+    avail_h = avail_bot - avail_top
+    chosen = None
+
+    for fs in range(fs_range[0], fs_range[1] - 1, fs_range[2]):
+        fonts = {
+            "reg": ImageFont.truetype(FONT_REG, fs),
+            "bold": ImageFont.truetype(FONT_BOLD, fs),
+        }
+        space_w = fonts["reg"].getlength(" ")
+        line_h = int(fs * line_mult)
+        para_gap = int(fs * para_mult)
+
+        wrapped_paras = []
+        total_h = 0
+        for p_idx, p_txt in enumerate(paragraphs):
+            words = _parse_rich_words(p_txt, fonts, base_color, bold_color=bold_color, orange_color=orange_color)
+            wlines = g6k.wrap_words(words, max_w, space_w)
+            wrapped_paras.append(wlines)
+            total_h += len(wlines) * line_h
+            if p_idx < len(paragraphs) - 1:
+                total_h += para_gap
+
+        if total_h <= avail_h or fs <= fs_range[1]:
+            chosen = (fs, fonts["reg"], space_w, line_h, para_gap, wrapped_paras, total_h)
+            break
+
+    fs, f_reg, space_w, line_h, para_gap, wrapped_paras, total_h = chosen
+    y_off = f_reg.getbbox("M")[1]
+    cur_y = (avail_top + max(0, (avail_h - total_h) // 2)) if center_vertical else avail_top
+
+    for p_idx, wlines in enumerate(wrapped_paras):
+        for line_words, is_last in wlines:
+            if (not justify) or is_last or len(line_words) == 1:
+                cur_x = float(x_left)
+                for w_segs, _ in line_words:
+                    for txt, col, f_obj, seg_w in w_segs:
+                        draw.text((int(round(cur_x)), cur_y - y_off), txt, font=f_obj, fill=col)
+                        cur_x += seg_w
+                    cur_x += space_w
+            else:
+                tot_w = sum(wl for _, wl in line_words)
+                gap_w = (max_w - tot_w) / (len(line_words) - 1)
+                cur_x = float(x_left)
+                for w_segs, _ in line_words:
+                    for txt, col, f_obj, seg_w in w_segs:
+                        draw.text((int(round(cur_x)), cur_y - y_off), txt, font=f_obj, fill=col)
+                        cur_x += seg_w
+                    cur_x += gap_w
+            cur_y += line_h
+        if p_idx < len(wrapped_paras) - 1:
+            cur_y += para_gap
+    return fs
+
+
+def _render_html_at_scale3(html_content, css_w, css_h, out_png, tag="htmlcard"):
+    """Renderiza HTML/CSS vetorial com zoom 3x em janela 3*css_w x 3*css_h para nitidez 6K."""
+    scale = 3
+    win_w = css_w * scale
+    win_h = css_h * scale
+    wrapped_html = html_content.replace("/*ZOOM_RULE*/", f"html {{ zoom: {scale}; }}")
+    tmp_html = OUTPUT_DIR / f"_temp_{tag}.html"
+    tmp_raw = OUTPUT_DIR / f"_temp_{tag}_raw.png"
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    tmp_html.write_text(wrapped_html, encoding="utf-8")
+
+    ok = g6k.run_headless_screenshot(tmp_html, tmp_raw, f"{win_w},{win_h}", virtual_time_ms=2500)
+    if not ok or not tmp_raw.exists():
+        raise RuntimeError(f"Falha ao renderizar HTML 3x ({tag})")
+
+    with Image.open(tmp_raw) as shot:
+        im_rgb = shot.convert("RGB")
+        cw = min(win_w, im_rgb.width)
+        ch = min(win_h, im_rgb.height)
+        im_crop = im_rgb.crop((0, 0, cw, ch))
+        im_crop.save(out_png, format="PNG", optimize=False)
+    return out_png
+
+
+def _fmt_num_pt(val, decimals=1):
+    try:
+        return f"{float(val):.{decimals}f}".replace(".", ",")
+    except Exception:
+        return str(val)
+
+
+# ==============================================================================
+# 1. ACUMULADOS DE CHUVA 24H — STORIES 6K (STORIES/MODELO AZUL (2).png)
+# ==============================================================================
+def generate_acumulados_24h_card(blue_tpl_path, acumulados_data, out_dir):
+    resumo = acumulados_data.get("resumo") or {}
+    estacoes_raw = list(acumulados_data.get("estacoes") or [])
+    rj = acumulados_data.get("estacao_rio_jundia")
+
+    # Ordena estações pluvio por acumulado 24h decrescente (mostra top 7 para caber com folga igual ao card original)
+    pluvio_rows = []
+    for s in estacoes_raw:
+        if rj and s.get("codigo") == rj.get("codigo"):
+            continue
+        c24 = s.get("chuva_24h")
+        if c24 is None:
+            continue
+        pluvio_rows.append(
+            {
+                "nome": s.get("nome_curto") or s.get("nome") or s.get("codigo"),
+                "sub": s.get("bairro") or s.get("nome_curto") or "",
+                "codigo": s.get("codigo") or "",
+                "val": float(c24),
+            }
+        )
+    pluvio_rows.sort(key=lambda x: (-x["val"], str(x["nome"])))
+    pluvio_rows = pluvio_rows[:7]
+
+    atu = str(acumulados_data.get("atualizacao") or "")
+    # Converte "2026-12-09 10:02:00" ou ISO em "09/12/2026 • 10:02 • 24 HORAS"
+    m_dt = re.search(r"(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}:\d{2})", atu)
+    if m_dt:
+        header_stamp = f"{m_dt.group(3)}/{m_dt.group(2)}/{m_dt.group(1)} &bull; {m_dt.group(4)} &bull; 24 HORAS"
+    else:
+        now_brt = datetime.now(timezone.utc) - timedelta(hours=3)
+        header_stamp = now_brt.strftime("%d/%m/%Y &bull; %H:%M &bull; 24 HORAS")
+
+    rows_html = []
+    for r in pluvio_rows:
+        rows_html.append(
+            f"""
+            <div class="row">
+              <div class="left">
+                <div class="name">{html_lib.escape(str(r['nome']))}</div>
+                <div class="sub">
+                  <span class="badge">{html_lib.escape(str(r['codigo']))}</span>
+                  <span>{html_lib.escape(str(r['sub']))}</span>
+                </div>
+              </div>
+              <div class="right">
+                <div class="val">{_fmt_num_pt(r['val'], 1)} mm</div>
+                <div class="lbl">Acumulado 24 HORAS</div>
+              </div>
+            </div>"""
+        )
+
+    if rj:
+        nivel = str(rj.get("nivel_rio") or "--").replace(" m", "").strip()
+        status_r = str(rj.get("status_rio") or "Monitorado")
+        rj_cod = str(rj.get("codigo") or "INEA 2241036")
+        if not rj_cod.startswith("INEA") and rj_cod.isdigit():
+            rj_cod = f"INEA {rj_cod}"
+        rows_html.append(
+            f"""
+            <div class="row">
+              <div class="left">
+                <div class="name">Rio Jundiá (Cantagalo)</div>
+                <div class="sub">
+                  <span class="badge">{html_lib.escape(rj_cod)}</span>
+                  <span>Cantagalo</span>
+                </div>
+              </div>
+              <div class="right">
+                <div class="val">{html_lib.escape(nivel.replace('.', ','))} m</div>
+                <div class="lbl">NÍVEL DO RIO &middot; {html_lib.escape(status_r)}</div>
+              </div>
+            </div>"""
+        )
+
+    css_w = 900
+    row_count = max(1, len(rows_html))
+    css_h = 165 + row_count * 96 + 75
+    card_html = f"""<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<style>
+/*ZOOM_RULE*/
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+body {{
+  width: {css_w}px;
+  height: {css_h}px;
+  background: #202E54;
+  font-family: 'DejaVu Sans', Arial, sans-serif;
+  color: #FFFFFF;
+  overflow: hidden;
+}}
+.card {{
+  width: {css_w}px;
+  height: {css_h}px;
+  background: linear-gradient(180deg, #1E2C52 0%, #1B284B 100%);
+  border: 1px solid rgba(56, 189, 248, 0.20);
+  padding: 36px 48px 28px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}}
+.title-wrap {{ display: flex; align-items: stretch; gap: 16px; margin-bottom: 18px; }}
+.bar {{ width: 7px; border-radius: 4px; background: #26D0CE; }}
+.kicker {{ font-size: 17px; font-weight: 700; letter-spacing: 0.8px; color: #E2E8F0; line-height: 1.15; }}
+.big-title {{ font-size: 38px; font-weight: 800; letter-spacing: 0.5px; color: #38D4D2; line-height: 1.05; }}
+.meta-bar {{
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 12px; border-bottom: 2px solid #26D0CE;
+  font-size: 13.5px; font-weight: 700;
+}}
+.meta-left {{ color: #CBD5E1; }}
+.meta-right {{ color: #38D4D2; letter-spacing: 0.4px; }}
+.rows {{ flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }}
+.row {{
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}}
+.row:last-child {{ border-bottom: none; }}
+.name {{ font-size: 16.5px; font-weight: 700; color: #F8FAFC; margin-bottom: 6px; }}
+.sub {{ display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: #94A3B8; }}
+.badge {{
+  background: rgba(38, 208, 206, 0.16); color: #38D4D2;
+  border: 1px solid rgba(38, 208, 206, 0.35);
+  padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 11px;
+}}
+.right {{ text-align: right; }}
+.val {{ font-size: 24px; font-weight: 800; color: #38D4D2; line-height: 1.1; }}
+.lbl {{ font-size: 11px; color: #38D4D2; opacity: 0.85; margin-top: 3px; letter-spacing: 0.3px; }}
+.foot {{
+  border-top: 2px solid #26D0CE; padding-top: 12px;
+  display: flex; flex-direction: column; gap: 3px;
+}}
+.handle {{ font-size: 13.5px; font-weight: 700; color: #F8FAFC; }}
+.fsub {{ font-size: 11px; color: #94A3B8; }}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <div class="title-wrap">
+        <div class="bar"></div>
+        <div>
+          <div class="kicker">ACUMULADOS DE</div>
+          <div class="big-title">CHUVA</div>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <span class="meta-left">Estações Ativas da Rede Municipal</span>
+        <span class="meta-right">{header_stamp}</span>
+      </div>
+    </div>
+    <div class="rows">{''.join(rows_html)}</div>
+    <div class="foot">
+      <div class="handle">@tempoemriodasostras</div>
+      <div class="fsub">Fontes: Estações em tempo real dos bairros &bull; Rio das Ostras - RJ</div>
+    </div>
+  </div>
+</body>
+</html>"""
+
+    card_png = OUTPUT_DIR / "_acumulados_panel_3x.png"
+    _render_html_at_scale3(card_html, css_w, css_h, card_png, tag="acumulados")
+
+    im = Image.open(blue_tpl_path).convert("RGB")
+    draw = ImageDraw.Draw(im)
+    f_head = ImageFont.truetype(FONT_REG, 126)
+    _draw_centered_multiline(
+        draw,
+        STORY_W,
+        1360,
+        ["Acumulados de chuva em 24h", "registrados pelas estações:"],
+        f_head,
+        WHITE,
+        line_mult=1.32,
+    )
+
+    panel = Image.open(card_png).convert("RGB")
+    target_w = 2940
+    target_h = int(round(panel.height * (target_w / panel.width)))
+    max_panel_h = 3520
+    if target_h > max_panel_h:
+        target_h = max_panel_h
+        target_w = int(round(panel.width * (target_h / panel.height)))
+    panel_r = panel.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    px = (STORY_W - target_w) // 2
+    py = 1790 + max(0, (3560 - target_h) // 2)
+    im.paste(panel_r, (px, py))
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    now_br = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%d_%m_%Y")
+    out_path = out_dir / "acumulados_24h_story.png"
+    im.save(out_path, format="PNG", optimize=False)
+
+    media_24 = resumo.get("media_chuva_24h")
+    maior_24 = resumo.get("maior_acumulado_24h")
+    resumo_txt = (
+        f"Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de "
+        f"{_fmt_num_pt(media_24 or 0)} mm e pico de {_fmt_num_pt(maior_24 or 0)} mm "
+        f"entre {len(pluvio_rows)} pontos monitorados."
+    )
+    return out_path, {
+        "id": "acumulados_24h",
+        "categoria": "acumulados",
+        "grupo": "diario_06_18",
+        "formato": "story",
+        "titulo": "Acumulados de Chuva (24h)",
+        "subtitulo": "Estações da rede municipal + Rio Jundiá · Stories 6K",
+        "fonte": "INMET, CEMADEN, INEA e Estações PWS",
+        "download_filename": f"ACUMULADOS_CHUVA_24H_{now_br}.png",
+        "largura": STORY_W,
+        "altura": STORY_H,
+        "texto_resumo": resumo_txt,
+    }
+
+
+# ==============================================================================
+# 2. REGISTRO DE VENTOS FORTES — STORIES 6K CONDICIONAL (>= 40 km/h)
+# ==============================================================================
+def generate_vento_forte_card(blue_tpl_path, acumulados_data, wind_rose_data, out_dir, min_threshold_kmh=40.0):
+    best = None
+    for s in (acumulados_data or {}).get("estacoes") or []:
+        v_now = s.get("vento_atual")
+        v_max = s.get("vento_max_hoje")
+        g_now = s.get("rajada_atual")
+        g_max = s.get("rajada_max_hoje")
+        vento_eff = max(float(v_now or 0), float(v_max or 0))
+        rajada_eff = max(float(g_now or 0), float(g_max or 0), vento_eff)
+        peak = max(vento_eff, rajada_eff)
+        if peak >= min_threshold_kmh:
+            if best is None or peak > best["peak"]:
+                best = {
+                    "codigo": str(s.get("codigo") or "").strip(),
+                    "nome": str(s.get("nome_curto") or s.get("nome") or "Estação Municipal").strip(),
+                    "vento": vento_eff,
+                    "rajada": rajada_eff,
+                    "hora": s.get("hora_rajada_max_hoje") or s.get("hora_vento_max_hoje") or s.get("ultima_leitura") or "",
+                    "peak": peak,
+                }
+
+    # Fallback em wind_rose.json se tiver estação > limiar
+    if best is None and wind_rose_data:
+        for st in (wind_rose_data.get("rede") or {}).get("estacoes") or []:
+            v_val = float(st.get("vel_max_kmh") or st.get("vel_media_kmh") or 0)
+            r_val = float(st.get("rajada_max_kmh") or v_val)
+            peak = max(v_val, r_val)
+            if peak >= min_threshold_kmh and (best is None or peak > best["peak"]):
+                best = {
+                    "codigo": str(st.get("codigo") or "").strip(),
+                    "nome": str(st.get("nome") or "Rede Municipal").strip(),
+                    "vento": v_val,
+                    "rajada": r_val,
+                    "hora": "",
+                    "peak": peak,
+                }
+
+    if best is None:
+        return None, None
+
+    # Banner 3x crisp "REGISTRO DE / VENTOS FORTES" (idêntico a STORIES/VENTO.png)
+    banner_html = """<!DOCTYPE html>
+<html><head><meta charset="utf-8"/>
+<style>
+/*ZOOM_RULE*/
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width: 880px; height: 150px; background: #283964; font-family: 'DejaVu Sans', Arial, sans-serif; overflow:hidden; }
+.wrap { display:flex; align-items:center; gap:20px; height:150px; padding:10px 8px; }
+.bar { width: 14px; height: 112px; border-radius: 7px; background: linear-gradient(180deg, #00D2FF 0%, #26D0CE 100%); flex-shrink:0; }
+.txt { display:flex; flex-direction:column; gap:6px; }
+.l1 { font-size: 32px; font-weight: 800; color: #F8FAFC; letter-spacing: 0.6px; line-height: 1.05; }
+.l2 { font-size: 56px; font-weight: 900; color: #3AD6DA; letter-spacing: 0.8px; line-height: 1.0; }
+</style></head>
+<body><div class="wrap"><div class="bar"></div><div class="txt"><div class="l1">REGISTRO DE</div><div class="l2">VENTOS FORTES</div></div></div></body></html>"""
+    banner_png = OUTPUT_DIR / "_vento_banner_3x.png"
+    _render_html_at_scale3(banner_html, 880, 150, banner_png, tag="vento_banner")
+
+    im = Image.open(blue_tpl_path).convert("RGB")
+    ban = Image.open(banner_png).convert("RGB").resize((2640, 450), Image.Resampling.LANCZOS)
+    im.paste(ban, (335, 1620))
+
+    draw = ImageDraw.Draw(im)
+    f_big = ImageFont.truetype(FONT_REG, 178)
+    f_sub = ImageFont.truetype(FONT_REG, 84)
+    st_label = f"{best['codigo']} - {best['nome']}" if best["codigo"] else best["nome"]
+
+    x_left, x_right = 385, 3020
+    # Quebra título da estação em no máximo 2 linhas se longo
+    words_st = st_label.split()
+    st_lines = []
+    cur = ""
+    for w in words_st:
+        cand = f"{cur} {w}".strip()
+        if f_big.getlength(cand) <= (x_right - x_left) or not cur:
+            cur = cand
+        else:
+            st_lines.append(cur)
+            cur = w
+    if cur:
+        st_lines.append(cur)
+
+    cur_y = 2470
+    for ln in st_lines[:2]:
+        bb = f_big.getbbox(ln)
+        draw.text((x_left - bb[0], cur_y - bb[1]), ln, font=f_big, fill=WHITE)
+        cur_y += int(178 * 1.32)
+
+    cur_y += 140
+    v_str = f"Vento: {_fmt_num_pt(best['vento'], 1)} km/h"
+    bb = f_big.getbbox(v_str)
+    draw.text((x_left - bb[0], cur_y - bb[1]), v_str, font=f_big, fill=WHITE)
+    cur_y += int(178 * 1.32) + 120
+
+    r_str = f"Rajada: {_fmt_num_pt(best['rajada'], 1)} km/h"
+    bb = f_big.getbbox(r_str)
+    draw.text((x_left - bb[0], cur_y - bb[1]), r_str, font=f_big, fill=ORANGE)
+
+    if best["hora"]:
+        now_br_str = str(best["hora"])[:16]
+        bb_h = f_sub.getbbox(f"Registro observado em: {now_br_str}")
+        draw.text((x_left - bb_h[0], cur_y + 290 - bb_h[1]), f"Registro observado em: {now_br_str}", font=f_sub, fill=(203, 213, 225))
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    now_br = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%d_%m_%Y")
+    out_path = out_dir / "vento_forte_story.png"
+    im.save(out_path, format="PNG", optimize=False)
+
+    resumo_txt = (
+        f"Registro de Ventos Fortes em {st_label}: vento de {_fmt_num_pt(best['vento'], 1)} km/h "
+        f"e rajada de {_fmt_num_pt(best['rajada'], 1)} km/h."
+    )
+    return out_path, {
+        "id": "vento_forte",
+        "categoria": "vento",
+        "grupo": "diario_06_18",
+        "formato": "story",
+        "titulo": f"Registro de Ventos Fortes — {st_label}",
+        "subtitulo": f"Rajada de {_fmt_num_pt(best['rajada'], 1)} km/h (>= 40 km/h) · Stories 6K",
+        "fonte": "Estações de Monitoramento Municipal",
+        "download_filename": f"VENTOS_FORTES_{now_br}.png",
+        "largura": STORY_W,
+        "altura": STORY_H,
+        "texto_resumo": resumo_txt,
+    }
+
+
+# ==============================================================================
+# 3. CARTA SINÓTICA 01 + DETALHAMENTO — STORIES 6K
+# ==============================================================================
+def _ensure_carta_analysis(carta_meta, img_path):
+    analise = carta_meta.get("analise") or {}
+    if not analise or "erro" in analise:
+        try:
+            import marinha_service as ms
+            if Path(img_path).exists():
+                analise = ms._analyze_carta_sinotica_png(Path(img_path))
+        except Exception:
+            pass
+    return analise
+
+
+def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, orla_data, out_dir):
+    cartas = list((marinha_data or {}).get("cartas_sinoticas") or [])
+    if not cartas:
+        return [], []
+    c0 = cartas[0]
+    img_rel = c0.get("imagem_local") or "img/marinha/carta_sinotica_1.png"
+    carta_img_path = BASE_DIR / img_rel
+    if not carta_img_path.exists():
+        return [], []
+
+    data_carta = str(c0.get("data_carta") or "")
+    hora_utc = str(c0.get("hora_utc") or "00 UTC")
+    hh = hora_utc.split()[0].zfill(2)
+    iso_part = ""
+    if "/" in data_carta:
+        dd, mm, yyyy = data_carta.split("/")
+        iso_part = f"{yyyy}-{mm}-{dd}"
+    else:
+        iso_part = data_carta
+
+    header_label = f"Carta Sinótica CHM - {hh}HMG {iso_part}".strip()
+    safe_date = (data_carta or datetime.now().strftime("%d/%m/%Y")).replace("/", "_")
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cards_out = []
+
+    # CARD 1: CARTA SINÓTICA 01 (imagem oficial CHM em 6K)
+    im1 = _build_story_white_blank_template(white_tpl_path, with_footer=False)
+    d1 = ImageDraw.Draw(im1)
+    f_title = ImageFont.truetype(FONT_BOLD, 108)
+    _draw_centered_multiline(d1, STORY_W, 1300, [header_label], f_title, BLUE)
+
+    im_chart = Image.open(carta_img_path).convert("RGB")
+    box_w, box_h = 2820, 4050
+    ratio = min(box_w / im_chart.width, box_h / im_chart.height)
+    nw, nh = int(round(im_chart.width * ratio)), int(round(im_chart.height * ratio))
+    im_chart_r = im_chart.resize((nw, nh), Image.Resampling.LANCZOS).filter(
+        ImageFilter.UnsharpMask(radius=1.0, percent=105, threshold=2)
+    )
+    im1.paste(im_chart_r, ((STORY_W - nw) // 2, 1510 + (box_h - nh) // 2))
+
+    p1 = out_dir / "carta_sinotica_01.png"
+    im1.save(p1, format="PNG", optimize=False)
+    cards_out.append(
+        (
+            p1,
+            {
+                "id": "carta_sinotica_01",
+                "categoria": "carta_sinotica",
+                "grupo": "diario_06_18",
+                "formato": "story",
+                "titulo": f"{header_label}",
+                "subtitulo": "Carta Sinótica oficial da Marinha (CHM) · Slide 1/2 (6K)",
+                "fonte": "CHM (Marinha do Brasil)",
+                "download_filename": f"CARTA_SINOTICA_01_{safe_date}.png",
+                "largura": STORY_W,
+                "altura": STORY_H,
+                "texto_resumo": f"{header_label} — Carta de pressão ao nível do mar oficial da Marinha do Brasil (METAREA V).",
+            },
+        )
+    )
+
+    # CARD 2: CARTA SINÓTICA DETALHAMENTO
+    analise = _ensure_carta_analysis(c0, carta_img_path)
+    dias = list((boletim_meta or {}).get("dias_resumo") or [])
+    d0 = dias[0] if dias else {}
+    d1_next = dias[1] if len(dias) > 1 else {}
+    sinopse_parts = [p.strip() for p in str((boletim_meta or {}).get("sinopse_geral") or "").split("\n\n") if p.strip()]
+
+    classif = analise.get("classificacao_sinotica") or "Circulação Marítima e Alta Subtropical"
+    res_tec = analise.get("resumo_tecnico") or ""
+    zcit_on = bool(analise.get("zcit_ativa"))
+
+    para1 = (
+        f"Na carta de **{data_carta or iso_part}, {hh}Z**, o destaque sinótico é "
+        f"@@{classif}@@."
+    )
+    if res_tec:
+        para1 += f" {res_tec}"
+    if zcit_on:
+        para1 += " Ao norte da METAREA V, a ZCIT segue ativa organizando instabilidades tropicais."
+
+    # Parágrafo 2: reflexo atual em Rio das Ostras
+    inf0 = d0.get("informe_populacao") or []
+    p_tempo = g6k.simplify_overview(inf0[0] if inf0 else "", d0) if d0 else ""
+    if sinopse_parts:
+        first_sent = sinopse_parts[0].split(".")[0].strip() + "."
+        para2 = f"{first_sent} {p_tempo}".strip()
+    else:
+        para2 = p_tempo or "Sobre Rio das Ostras, a circulação costeira modula a nebulosidade e as temperaturas ao longo do dia."
+    para2 = re.sub(
+        r"\b(céu [^.]+|rajadas de [^.]+|temperaturas [^.]+|ventos [^.]+)\b",
+        r"**\1**",
+        para2,
+        count=1,
+        flags=re.I,
+    )
+
+    # Parágrafo 3: vento e mar na Área Delta / Orla
+    mar_st = (orla_data or {}).get("status_geral") or "Moderado"
+    mar_ond = (orla_data or {}).get("mar_ondas") or ((d0.get("pilares") or {}).get("mar") or {}).get("val") or "1,0 a 1,5 m"
+    mar_av = (marinha_data or {}).get("aviso_ativo")
+    mar_av_txt = (
+        f"Há aviso vigente da Marinha ({(marinha_data or {}).get('tipo') or 'Mau Tempo'}) na Área Delta."
+        if mar_av
+        else "Sem avisos de mau tempo da Marinha vigentes para a Área Delta no momento."
+    )
+    para3 = (
+        f"No oceano e na orla de Rio das Ostras, as ondas ficam em **{mar_ond}** (**mar {mar_st.lower()}**). "
+        f"{mar_av_txt}"
+    )
+
+    # Parágrafo 4: tendência para os próximos dias
+    if d1_next:
+        inf1 = d1_next.get("informe_populacao") or []
+        d_next_lbl = d1_next.get("dia") or "amanhã"
+        p_chuva_next = g6k.build_rain_paragraph(inf1[1] if len(inf1) > 1 else "", d1_next)
+        p_vento_next = g6k.build_wind_paragraph(inf1[4] if len(inf1) > 4 else "", d1_next)
+        para4 = f"Para **{d_next_lbl.lower()}**, a tendência indica cenário em transição: {p_chuva_next} {p_vento_next}"
+    else:
+        para4 = (
+            "Nos próximos dias, o avanço gradual dos sistemas de pressão sobre o Atlântico Sul "
+            "continua modulando a umidade marítima e as rajadas de vento na costa."
+        )
+
+    im2 = _build_story_white_blank_template(white_tpl_path, with_footer=False)
+    d2 = ImageDraw.Draw(im2)
+    f_t2 = ImageFont.truetype(FONT_BOLD, 102)
+    _draw_centered_multiline(d2, STORY_W, 1300, [header_label, "DETALHAMENTO"], f_t2, BLUE, line_mult=1.35)
+
+    paras_det = [para1, para2, para3, para4]
+    _draw_rich_paragraphs_block(
+        d2,
+        paras_det,
+        x_left=165,
+        x_right=STORY_W - 165,
+        avail_top=1660,
+        avail_bot=5520,
+        base_color=BLUE,
+        bold_color=BLUE,
+        orange_color=ORANGE,
+        fs_range=(126, 84, -2),
+        line_mult=1.42,
+        para_mult=0.95,
+        justify=True,
+        center_vertical=True,
+    )
+
+    p2 = out_dir / "carta_sinotica_detalhamento.png"
+    im2.save(p2, format="PNG", optimize=False)
+    cards_out.append(
+        (
+            p2,
+            {
+                "id": "carta_sinotica_detalhamento",
+                "categoria": "carta_sinotica",
+                "grupo": "diario_06_18",
+                "formato": "story",
+                "titulo": f"{header_label} — Detalhamento",
+                "subtitulo": "Leitura sinótica dos sistemas e reflexo na costa · Slide 2/2 (6K)",
+                "fonte": "CHM (Marinha do Brasil) & Modelos Sinóticos",
+                "download_filename": f"CARTA_SINOTICA_DETALHAMENTO_{safe_date}.png",
+                "largura": STORY_W,
+                "altura": STORY_H,
+                "texto_resumo": " ".join(x.replace("**", "").replace("@@", "") for x in paras_det),
+            },
+        )
+    )
+    return [c[0] for c in cards_out], [c[1] for c in cards_out]
+
+
+# ==============================================================================
+# 4. ATENÇÃO - SENSAÇÃO TÉRMICA — POST 4:5 CONDICIONAL (IC >= 32°C / NC >= 2)
+# ==============================================================================
+def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_dir):
+    previsao = list((heat_data or {}).get("previsao_8dias_calor") or [])
+    if not previsao:
+        return None, None
+
+    alvo_iso = target_date.isoformat()
+    start_idx = 0
+    for idx, d in enumerate(previsao):
+        if str(d.get("data_iso") or "") >= alvo_iso:
+            start_idx = idx
+            break
+    win = previsao[start_idx : start_idx + 3]
+    if not win:
+        return None, None
+
+    peak_ic = max(float(d.get("ic_max_c") or 0) for d in win)
+    max_nc = max(int(d.get("cor_nivel_num") or 1) for d in win)
+    if peak_ic < 32.0 and max_nc < 2:
+        return None, None
+
+    peak_round = int(round(peak_ic))
+    p_intro = (
+        f"Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e "
+        f"sensação térmica de até @@{peak_round}ºC@@."
+    )
+
+    paras = [p_intro]
+    for idx, d in enumerate(win):
+        iso = str(d.get("data_iso") or "")
+        br = str(d.get("data_br") or iso)
+        dt_obj = datetime.strptime(iso, "%Y-%m-%d").date() if re.match(r"^\d{4}-\d{2}-\d{2}$", iso) else target_date + timedelta(days=idx)
+        wname = WEEKDAYS_PT[dt_obj.weekday()]
+        tmax = int(round(float(d.get("t_max_c") or 0)))
+        icmax = int(round(float(d.get("ic_max_c") or tmax)))
+        if idx == 0:
+            paras.append(f"Na **{wname} {br}** as temperaturas podem chegar em até {tmax}ºC ao longo da tarde, com sensação de {icmax}ºC.")
+        elif idx == 1:
+            paras.append(f"Já na **{wname} {br}** as temperaturas alcançam {tmax}ºC ao longo da tarde com sensação de {icmax}ºC.")
+        else:
+            paras.append(f"E na **{wname} {br}** as temperaturas alcançam {tmax}ºC ao longo da tarde com sensação de {icmax}ºC.")
+
+    paras.append(
+        "**Recomendações:** Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, "
+        "umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e "
+        "se proteger do sol sempre que possível."
+    )
+
+    im = _build_post_white_template(white_tpl_path, with_footer=True)
+    draw = ImageDraw.Draw(im)
+    f_t = ImageFont.truetype(FONT_BOLD, 128)
+    _draw_centered_multiline(draw, POST_W, 710, ["ATENÇÃO - SENSAÇÃO TÉRMICA"], f_t, BLUE)
+
+    _draw_rich_paragraphs_block(
+        draw,
+        paras,
+        x_left=155,
+        x_right=POST_W - 155,
+        avail_top=945,
+        avail_bot=3740,
+        base_color=BLUE,
+        bold_color=BLUE,
+        orange_color=ORANGE,
+        fs_range=(116, 76, -2),
+        line_mult=1.35,
+        para_mult=0.88,
+        justify=True,
+        center_vertical=True,
+    )
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    safe_date = target_date.strftime("%d_%m_%Y")
+    out_path = out_dir / "sensacao_termica_post.png"
+    im.save(out_path, format="PNG", optimize=False)
+
+    return out_path, {
+        "id": "sensacao_termica",
+        "categoria": "calor",
+        "grupo": "diario_06_18",
+        "formato": "post",
+        "titulo": f"Atenção - Sensação Térmica (até {peak_round}ºC)",
+        "subtitulo": f"Projeção de Índice de Calor para os próximos {len(win)} dias · Post 4:5",
+        "fonte": "INMET, Open-Meteo e Protocolo COR / Rothfusz",
+        "download_filename": f"SENSACAO_TERMICA_{safe_date}.png",
+        "largura": POST_W,
+        "altura": POST_H,
+        "texto_resumo": " ".join(p.replace("**", "").replace("@@", "") for p in paras),
+    }
+
+
+# ==============================================================================
+# 5. BALNEABILIDADE — STORIES 6K (3375x6000) + POST 4:5 (3375x4219)
+# ==============================================================================
+def _render_inea_proprias_box_3x(balneabilidade_data):
+    pontos = list((balneabilidade_data or {}).get("pontos") or [])
+    proprias = []
+    seen = set()
+    for pt in pontos:
+        st = str(pt.get("status") or "").upper()
+        if ("PRÓPRIA" in st or "PROPRIA" in st) and "IMPRÓPRIA" not in st and "IMPROPRIA" not in st:
+            name = str(pt.get("praia_powerbi") or pt.get("praia") or "").strip()
+            name = re.sub(r"^Praia\s+(?:da|do|de|das|dos)\s+", "", name, flags=re.I)
+            if name and name not in seen:
+                seen.add(name)
+                proprias.append(name)
+
+    if not proprias:
+        proprias = ["Sem pontos próprios no boletim atual"]
+
+    items_html = []
+    for name in proprias:
+        items_html.append(
+            f"""
+            <div class="b-item">
+              <svg class="chk" viewBox="0 0 24 24" width="26" height="26">
+                <circle cx="12" cy="12" r="11" fill="#16A34A"/>
+                <path d="M7 12.5l3.2 3.2L17.2 8.7" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <span>{html_lib.escape(name)}</span>
+            </div>"""
+        )
+
+    css_w = 400
+    css_h = max(470, 128 + len(proprias) * 48)
+    box_html = f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"/>
+<style>
+/*ZOOM_RULE*/
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+body {{
+  width:{css_w}px; height:{css_h}px; overflow:hidden;
+  background: linear-gradient(155deg, #0047A8 0%, #0A67CC 55%, #064E9C 100%);
+  font-family: 'DejaVu Sans', Arial, sans-serif;
+}}
+.outer {{
+  width:{css_w}px; height:{css_h}px; padding: 24px 20px 20px 20px;
+  position: relative; display:flex; flex-direction:column; align-items:center;
+}}
+.pill {{
+  background: #041547; color: #FFFFFF; font-size: 27px; font-weight: 800;
+  padding: 7px 34px; border-radius: 999px; z-index: 2;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.28); margin-bottom: -18px;
+}}
+.card {{
+  width: 100%; flex: 1; background: #FFFFFF; border-radius: 28px;
+  border: 3px solid #041547; padding: 30px 24px 18px 24px;
+  display: flex; flex-direction: column; justify-content: space-evenly;
+}}
+.b-item {{
+  display: flex; align-items: flex-start; gap: 12px;
+  color: #06184C; font-size: 24px; font-weight: 800; line-height: 1.15;
+}}
+.chk {{ flex-shrink: 0; margin-top: 2px; }}
+</style></head>
+<body>
+  <div class="outer">
+    <div class="pill">Rio das Ostras</div>
+    <div class="card">{''.join(items_html)}</div>
+  </div>
+</body></html>"""
+
+    box_png = OUTPUT_DIR / "_inea_balneabilidade_3x.png"
+    _render_html_at_scale3(box_html, css_w, css_h, box_png, tag="inea_baln")
+    return box_png, proprias
+
+
+def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
+    box_png, proprias = _render_inea_proprias_box_3x(balneabilidade_data)
+    boletim_num = (balneabilidade_data or {}).get("boletim_numero") or ""
+    data_curta = str((balneabilidade_data or {}).get("data_boletim_curta") or "")
+    safe_date = (data_curta or datetime.now().strftime("%d/%m/%Y")).replace("/", "_")
+    sub_boletim = f"Boletim INEA nº {boletim_num} ({data_curta})" if boletim_num else f"Boletim INEA ({data_curta})"
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    im_box = Image.open(box_png).convert("RGB")
+    res_paths, res_metas = [], []
+
+    # 1. STORIES 6K (3375x6000)
+    im_s = _build_story_white_blank_template(white_tpl_path, with_footer=True, footer_line1="Fonte: INEA")
+    ds = ImageDraw.Draw(im_s)
+    f_t_s = ImageFont.truetype(FONT_BOLD, 146)
+    _draw_centered_multiline(ds, STORY_W, 1460, ["Boletim de Balneabilidade"], f_t_s, BLUE)
+
+    _draw_rich_paragraphs_block(
+        ds,
+        ["Confira as praias próprias para banho em Rio das Ostras, de acordo com o INEA:"],
+        x_left=300,
+        x_right=STORY_W - 300,
+        avail_top=1880,
+        avail_bot=2620,
+        base_color=BLUE,
+        fs_range=(126, 98, -2),
+        line_mult=1.36,
+        justify=True,
+        center_vertical=True,
+    )
+
+    bw_s = 1360
+    bh_s = int(round(im_box.height * (bw_s / im_box.width)))
+    if bh_s > 2180:
+        bh_s = 2180
+        bw_s = int(round(im_box.width * (bh_s / im_box.height)))
+    im_s.paste(im_box.resize((bw_s, bh_s), Image.Resampling.LANCZOS), ((STORY_W - bw_s) // 2, 2820))
+
+    p_story = out_dir / "balneabilidade_story.png"
+    im_s.save(p_story, format="PNG", optimize=False)
+    resumo_txt = f"{sub_boletim}: {len(proprias)} praias próprias para banho em Rio das Ostras — {', '.join(proprias)}."
+    res_paths.append(p_story)
+    res_metas.append(
+        {
+            "id": "balneabilidade_story",
+            "categoria": "balneabilidade",
+            "grupo": "balneabilidade",
+            "formato": "story",
+            "titulo": f"Balneabilidade (Stories) — {data_curta}",
+            "subtitulo": f"{sub_boletim} · {len(proprias)} praias próprias · Stories 6K",
+            "fonte": "INEA / SEIRHI",
+            "download_filename": f"BALNEABILIDADE_STORY_{safe_date}.png",
+            "largura": STORY_W,
+            "altura": STORY_H,
+            "texto_resumo": resumo_txt,
+        }
+    )
+
+    # 2. POST FEED 4:5 (3375x4219)
+    im_p = _build_post_white_template(white_tpl_path, with_footer=True, footer_line1="Fonte: INEA")
+    dp = ImageDraw.Draw(im_p)
+    f_t_p = ImageFont.truetype(FONT_BOLD, 128)
+    _draw_centered_multiline(dp, POST_W, 730, ["Boletim de Balneabilidade"], f_t_p, BLUE)
+
+    _draw_rich_paragraphs_block(
+        dp,
+        ["Confira as praias próprias para banho em Rio das Ostras, de acordo com o INEA:"],
+        x_left=440,
+        x_right=POST_W - 440,
+        avail_top=1050,
+        avail_bot=1520,
+        base_color=BLUE,
+        fs_range=(112, 88, -2),
+        line_mult=1.34,
+        justify=True,
+        center_vertical=True,
+    )
+
+    bw_p = 1156
+    bh_p = int(round(im_box.height * (bw_p / im_box.width)))
+    if bh_p > 1860:
+        bh_p = 1860
+        bw_p = int(round(im_box.width * (bh_p / im_box.height)))
+    im_p.paste(im_box.resize((bw_p, bh_p), Image.Resampling.LANCZOS), ((POST_W - bw_p) // 2, 1680))
+
+    p_post = out_dir / "balneabilidade_post.png"
+    im_p.save(p_post, format="PNG", optimize=False)
+    res_paths.append(p_post)
+    res_metas.append(
+        {
+            "id": "balneabilidade_post",
+            "categoria": "balneabilidade",
+            "grupo": "balneabilidade",
+            "formato": "post",
+            "titulo": f"Balneabilidade (Feed) — {data_curta}",
+            "subtitulo": f"{sub_boletim} · Post Instagram 4:5 (3375×4219)",
+            "fonte": "INEA / SEIRHI",
+            "download_filename": f"BALNEABILIDADE_POST_{safe_date}.png",
+            "largura": POST_W,
+            "altura": POST_H,
+            "texto_resumo": resumo_txt,
+        }
+    )
+    return res_paths, res_metas
+
+
+# ==============================================================================
+# 6. DOMINGO: PANORAMA SEMANAL (STORIES 6K) + CARROSSEL TÉCNICO 3 SLIDES (POST 4:5)
+# ==============================================================================
+def _summarize_day_for_weekly(dia_resumo):
+    inf = dia_resumo.get("informe_populacao") or []
+    p0 = (inf[0] if len(inf) > 0 else "").lower()
+    p_rain = g6k.build_rain_paragraph(inf[1] if len(inf) > 1 else "", dia_resumo)
+    p_wind = g6k.build_wind_paragraph(inf[4] if len(inf) > 4 else "", dia_resumo)
+
+    # Descritor de céu acessível
+    ceu_val = str(((dia_resumo.get("pilares") or {}).get("ceu") or {}).get("val") or "").lower()
+    if "aberto" in p0 or "sol" in ceu_val and "nublado" not in ceu_val:
+        ceu_txt = "Céu aberto com poucas nuvens"
+    elif "aberturas de sol" in p0 or "parcial" in ceu_val or "sol entre" in p0:
+        ceu_txt = "Céu parcialmente nublado com sol"
+    elif "encoberto" in p0 or "muitas nuvens" in p0:
+        ceu_txt = "Céu nublado a encoberto"
+    else:
+        ceu_txt = "Céu nublado a parcialmente nublado"
+
+    if p_rain.startswith("Não há"):
+        rain_part = "baixíssima probabilidade de chuva"
+    else:
+        rain_clean = re.sub(r"^Há previsão de\s+", "", p_rain, flags=re.I).rstrip(".")
+        rain_part = f"probabilidade de {rain_clean}"
+
+    wind_clean = re.sub(r"^Os ventos estarão\s+", "ventos ", p_wind, flags=re.I).rstrip(".")
+    return f"{ceu_txt} com {rain_part} e {wind_clean}."
+
+
+def generate_semanal_story(blue_tpl_path, boletim_meta, start_date, out_dir):
+    dias = list((boletim_meta or {}).get("dias_resumo") or [])
+    if not dias:
+        return None, None
+    start_iso = start_date.isoformat()
+    upcoming = [d for d in dias if str(d.get("data_iso") or "") >= start_iso]
+    if len(upcoming) >= 7:
+        selected = upcoming[1:7]  # próximos 6 dias (seg a sáb quando gerado no domingo)
+    else:
+        selected = upcoming[:6] if len(upcoming) >= 6 else dias[:6]
+
+    im = Image.open(blue_tpl_path).convert("RGB")
+    draw = ImageDraw.Draw(im)
+    f_title = ImageFont.truetype(FONT_REG, 134)
+    _draw_centered_multiline(draw, STORY_W, 1310, ["Panorama Semanal"], f_title, WHITE)
+
+    x_left, x_right = 200, STORY_W - 200
+    max_w = x_right - x_left
+    avail_top, avail_bot = 1640, 5200
+    avail_h = avail_bot - avail_top
+
+    entries = []
+    for d in selected:
+        inspec = d.get("inspecao_tempo_severo") or {}
+        d_sem = inspec.get("dia_semana") or str(d.get("dia") or "Dia").split("•")[0].strip().capitalize()
+        d_br = inspec.get("data_br") or ""
+        short_br = d_br[:5] if len(d_br) >= 5 else d_br
+        entries.append((f"{d_sem} {short_br}".strip(), _summarize_day_for_weekly(d)))
+
+    best = None
+    for fs in range(100, 68, -2):
+        f_h = ImageFont.truetype(FONT_BOLD, fs)
+        f_b = ImageFont.truetype(FONT_REG, fs)
+        sp = f_b.getlength(" ")
+        lh = int(fs * 1.32)
+        block_gap = int(fs * 0.85)
+        rendered = []
+        tot_h = 0
+        for idx, (head, body) in enumerate(entries):
+            words = g6k.wrap_words([( [(w, WHITE, f_b, f_b.getlength(w))], f_b.getlength(w) ) for w in body.split()], max_w, sp)
+            rendered.append((head, words))
+            tot_h += lh + len(words) * lh + (block_gap if idx < len(entries) - 1 else 0)
+        if tot_h <= avail_h or fs == 70:
+            best = (fs, f_h, f_b, sp, lh, block_gap, rendered, tot_h)
+            break
+
+    fs, f_h, f_b, sp, lh, block_gap, rendered, tot_h = best
+    y_off = f_b.getbbox("M")[1]
+    cur_y = avail_top + max(0, (avail_h - tot_h) // 2)
+    for idx, (head, wlines) in enumerate(rendered):
+        draw.text((x_left, cur_y - y_off), head, font=f_h, fill=WHITE)
+        cur_y += lh
+        for line_words, is_last in wlines:
+            if is_last or len(line_words) == 1:
+                cx = float(x_left)
+                for w_segs, _ in line_words:
+                    for sub, col, f_o, sw in w_segs:
+                        draw.text((int(round(cx)), cur_y - y_off), sub, font=f_o, fill=col)
+                        cx += sw
+                    cx += sp
+            else:
+                tw = sum(wl for _, wl in line_words)
+                gw = (max_w - tw) / (len(line_words) - 1)
+                cx = float(x_left)
+                for w_segs, _ in line_words:
+                    for sub, col, f_o, sw in w_segs:
+                        draw.text((int(round(cx)), cur_y - y_off), sub, font=f_o, fill=col)
+                        cx += sw
+                    cx += gw
+            cur_y += lh
+        if idx < len(rendered) - 1:
+            cur_y += block_gap
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    safe_date = start_date.strftime("%d_%m_%Y")
+    out_path = out_dir / "semanal_story.png"
+    im.save(out_path, format="PNG", optimize=False)
+
+    return out_path, {
+        "id": "semanal_story",
+        "categoria": "semanal",
+        "grupo": "semanal_domingo",
+        "formato": "story",
+        "titulo": "Panorama Semanal (Próximos 6 Dias)",
+        "subtitulo": "Atualização semanal aos domingos · Stories 6K",
+        "fonte": "INMET, CPTEC, CHM, CEMADEN e INEA",
+        "download_filename": f"PANORAMA_SEMANAL_{safe_date}.png",
+        "largura": STORY_W,
+        "altura": STORY_H,
+        "texto_resumo": " | ".join(f"{h}: {b}" for h, b in entries),
+    }
+
+
+def generate_tecnico_carousel_posts(blue_tpl_path, boletim_meta, ref_date, out_dir):
+    sinopse = str((boletim_meta or {}).get("sinopse_geral") or "")
+    parts = [p.strip() for p in sinopse.split("\n\n") if p.strip()]
+    if len(parts) < 3:
+        return [], []
+
+    dias = list((boletim_meta or {}).get("dias_resumo") or [])
+    if dias:
+        ini_br = (dias[0].get("inspecao_tempo_severo") or {}).get("data_br") or ref_date.strftime("%d/%m/%Y")
+        fim_br = (dias[-1].get("inspecao_tempo_severo") or {}).get("data_br") or (ref_date + timedelta(days=3)).strftime("%d/%m/%Y")
+    else:
+        ini_br = ref_date.strftime("%d/%m/%Y")
+        fim_br = (ref_date + timedelta(days=3)).strftime("%d/%m/%Y")
+    valido_txt = f"Válido de: {ini_br} até {fim_br}"
+    safe_date = ref_date.strftime("%d_%m_%Y")
+
+    slides_spec = [
+        (
+            "post_sinotica_01.png",
+            "post_sinotica_01",
+            "Sinótica — Configuração Regional",
+            "Configuração Sinótica Regional, Campos de Pressão & Escoamento Troposférico",
+            parts[0],
+            f"CARROSSEL_01_SINOTICA_{safe_date}.png",
+        ),
+        (
+            "post_termodinamica_02.png",
+            "post_termodinamica_02",
+            "Termodinâmica & Rio Jundiá",
+            "Termodinâmica Atmosférica, Instabilidade Convectiva & Resposta Hidrológica do Rio Jundiá",
+            parts[1],
+            f"CARROSSEL_02_TERMODINAMICA_{safe_date}.png",
+        ),
+        (
+            "post_modelagem_03.png",
+            "post_modelagem_03",
+            "Modelagem Numérica & Orla",
+            "Prognóstico Numérico de Mesoescala (ECMWF/GFS), Oceanografia Costeira & Tendência",
+            parts[2],
+            f"CARROSSEL_03_MODELAGEM_{safe_date}.png",
+        ),
+    ]
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths, metas = [], []
+
+    for web_fn, cid, card_title, sec_heading, body_txt, dl_name in slides_spec:
+        im = _build_post_blue_template(blue_tpl_path, with_footer=False)
+        draw = ImageDraw.Draw(im)
+
+        f_val = ImageFont.truetype(FONT_BOLD, 108)
+        _draw_centered_multiline(draw, POST_W, 715, [valido_txt], f_val, WHITE)
+
+        # Heading esquerdo em 2 linhas
+        f_sec = ImageFont.truetype(FONT_BOLD, 92)
+        h_words = sec_heading.split()
+        h_lines = []
+        cur = ""
+        for w in h_words:
+            cand = f"{cur} {w}".strip()
+            if f_sec.getlength(cand) <= (POST_W - 200) or not cur:
+                cur = cand
+            else:
+                h_lines.append(cur)
+                cur = w
+        if cur:
+            h_lines.append(cur)
+
+        hy = 980
+        for hln in h_lines[:2]:
+            bb = f_sec.getbbox(hln)
+            draw.text((100 - bb[0], hy - bb[1]), hln, font=f_sec, fill=WHITE)
+            hy += int(92 * 1.28)
+
+        _draw_rich_paragraphs_block(
+            draw,
+            [body_txt],
+            x_left=155,
+            x_right=POST_W - 155,
+            avail_top=hy + 55,
+            avail_bot=POST_H - 180,
+            base_color=WHITE,
+            bold_color=WHITE,
+            orange_color=ORANGE,
+            fs_range=(88, 60, -2),
+            line_mult=1.34,
+            justify=True,
+            center_vertical=False,
+        )
+
+        out_p = out_dir / web_fn
+        im.save(out_p, format="PNG", optimize=False)
+        paths.append(out_p)
+        metas.append(
+            {
+                "id": cid,
+                "categoria": "tecnico_semanal",
+                "grupo": "semanal_domingo",
+                "formato": "post",
+                "titulo": card_title,
+                "subtitulo": f"{valido_txt} · Post Carrossel 4:5 (3375×4219)",
+                "fonte": "INMET, ECMWF, GFS, CHM & INEA",
+                "download_filename": dl_name,
+                "largura": POST_W,
+                "altura": POST_H,
+                "texto_resumo": body_txt,
+            }
+        )
+    return paths, metas
+
+
+# ==============================================================================
+# 7. MENSAL (1X/MÊS): PERSPECTIVAS DO EL NIÑO (POST 4:5 AZUL)
+# ==============================================================================
+def _fetch_live_noaa_enso():
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    headers = {"User-Agent": "Mozilla/5.0"}
+
+    oni_val = "+2,7°C"
+    nino34 = "+2,5°C"
+    chance_txt = "79%"
+    trimestre_txt = "janeiro-fevereiro-março"
+    fase_desc = "forte a muito forte"
+
+    try:
+        req = urllib.request.Request("https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", headers=headers)
+        with urllib.request.urlopen(req, context=ctx, timeout=10) as r:
+            lines = [ln.strip() for ln in r.read().decode("utf-8", errors="ignore").splitlines() if ln.strip()]
+        if lines:
+            parts = lines[-1].split()
+            if len(parts) >= 4:
+                oni_num = float(parts[-1])
+                oni_val = f"+{oni_num:.1f}°C".replace(".", ",") if oni_num >= 0 else f"{oni_num:.1f}°C".replace(".", ",")
+                if oni_num >= 2.0:
+                    fase_desc = "muito forte (Super El Niño)"
+                elif oni_num >= 1.5:
+                    fase_desc = "forte a muito forte"
+                elif oni_num >= 1.0:
+                    fase_desc = "moderado a forte"
+                elif oni_num >= 0.5:
+                    fase_desc = "fraco a moderado"
+    except Exception:
+        pass
+
+    try:
+        req2 = urllib.request.Request("https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.html", headers=headers)
+        with urllib.request.urlopen(req2, context=ctx, timeout=10) as r2:
+            raw = html_lib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r2.read().decode("utf-8", errors="ignore"))))
+        m34 = re.search(r"([+-]?\d+\.\d+)[°\s]*C\s+in\s+Ni(?:ñ|n)o-3\.4", raw, re.I)
+        if m34:
+            v34 = float(m34.group(1))
+            nino34 = f"+{v34:.1f}°C".replace(".", ",") if v34 >= 0 else f"{v34:.1f}°C".replace(".", ",")
+        m_ch = re.search(r"greater than a (\d+%)\s+chance", raw, re.I)
+        if m_ch:
+            chance_txt = m_ch.group(1)
+    except Exception:
+        pass
+
+    return {
+        "oni": oni_val,
+        "nino34": nino34,
+        "chance": chance_txt,
+        "trimestre": trimestre_txt,
+        "fase": fase_desc,
+    }
+
+
+def generate_el_nino_post(blue_tpl_path, now_brt, out_dir):
+    enso = _fetch_live_noaa_enso()
+    mes_nome = MONTHS_PT[now_brt.month].upper()
+    ano = now_brt.year
+
+    p1 = (
+        f"As previsões dos centros mundiais de meteorologia indicam a continuidade do aquecimento sobre o Pacífico "
+        f"Equatorial para os próximos meses até, pelo menos, o primeiro trimestre de {ano + 1 if now_brt.month == 12 else ano}, "
+        f"com intensidade @@{enso['fase']}@@ e redução gradual nos meses seguintes, mantendo impactos atmosféricos neste período."
+    )
+    p2 = (
+        f"Para o trimestre seguinte, o acompanhamento do Climate Prediction Center da NOAA (CPC/NOAA) aponta índice "
+        f"oceânico (ONI) de {enso['oni']} (e {enso['nino34']} na região Niño-3.4), configurando @@El Niño muito forte@@ "
+        f"(probabilidade superior a {enso['chance']}). Em Rio das Ostras, o cenário favorece calor intenso, ondas de calor "
+        f"e temporais convectivos isolados no verão."
+    )
+
+    im = _build_post_blue_template(blue_tpl_path, with_footer=False)
+    draw = ImageDraw.Draw(im)
+    f_t = ImageFont.truetype(FONT_BOLD, 98)
+    _draw_centered_multiline(
+        draw,
+        POST_W,
+        740,
+        ["PERSPECTIVAS DO EL NIÑO", f"PANORAMA DO MÊS DE {mes_nome}"],
+        f_t,
+        WHITE,
+        line_mult=1.35,
+    )
+
+    _draw_rich_paragraphs_block(
+        draw,
+        [p1, p2],
+        x_left=155,
+        x_right=POST_W - 155,
+        avail_top=1130,
+        avail_bot=POST_H - 180,
+        base_color=WHITE,
+        bold_color=WHITE,
+        orange_color=ORANGE,
+        fs_range=(106, 74, -2),
+        line_mult=1.38,
+        para_mult=1.05,
+        justify=True,
+        center_vertical=True,
+    )
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "elnino_post.png"
+    im.save(out_path, format="PNG", optimize=False)
+
+    return out_path, {
+        "id": "elnino_mensal",
+        "categoria": "mensal",
+        "grupo": "mensal_elnino",
+        "formato": "post",
+        "titulo": f"Perspectivas do El Niño — {MONTHS_PT[now_brt.month].capitalize()}/{ano}",
+        "subtitulo": f"Atualização mensal (NOAA CPC · ONI {enso['oni']}) · Post 4:5 (3375×4219)",
+        "fonte": "NOAA / CPC & Defesa Civil (PLANCON El Niño)",
+        "download_filename": f"EL_NINO_{mes_nome}_{ano}.png",
+        "largura": POST_W,
+        "altura": POST_H,
+        "texto_resumo": f"{p1} {p2}".replace("@@", ""),
+    }
+
+
+# ==============================================================================
+# 8. INSTITUCIONAIS & SLIDES FINAIS ("CURTE, COMENTA E COMPARTILHA" / CARTÃO)
+# ==============================================================================
+def generate_institutional_cards(blue_tpl_path, white_tpl_path, out_dir):
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths, metas = [], []
+
+    # A. Slide Final Azul ("Curte, comenta e compartilha.")
+    im_ca = Image.new("RGB", (POST_W, POST_H), BG_BLUE)
+    src_b = Image.open(blue_tpl_path).convert("RGB")
+    logo_b = src_b.crop((600, 325, 2745, 1135))
+    lw = 2360
+    lh = int(round(logo_b.height * (lw / logo_b.width)))
+    im_ca.paste(logo_b.resize((lw, lh), Image.Resampling.LANCZOS), ((POST_W - lw) // 2, 1520))
+    da = ImageDraw.Draw(im_ca)
+    f_cta = ImageFont.truetype(FONT_REG, 118)
+    _draw_centered_multiline(da, POST_W, 3720, ["Curte, comenta e compartilha."], f_cta, WHITE)
+    p_ca = out_dir / "post_encerramento_azul.png"
+    im_ca.save(p_ca, format="PNG", optimize=False)
+    paths.append(p_ca)
+    metas.append(
+        {
+            "id": "encerramento_azul",
+            "categoria": "institucional",
+            "grupo": "institucionais",
+            "formato": "post",
+            "titulo": "Encerramento Carrossel (Azul)",
+            "subtitulo": "Slide final 'Curte, comenta e compartilha.' · Modelo Azul 4:5 (3375×4219)",
+            "fonte": "TEMPO em Rio das Ostras",
+            "download_filename": "ENCERRAMENTO_AZUL_POST.png",
+            "largura": POST_W,
+            "altura": POST_H,
+            "texto_resumo": "Curte, comenta e compartilha.",
+        }
+    )
+
+    # B. Slide Final Branco ("Curte, comenta e compartilha.")
+    im_cb = Image.new("RGB", (POST_W, POST_H), WHITE)
+    src_w = Image.open(white_tpl_path).convert("RGB")
+    logo_w = src_w.crop((680, 290, 2790, 1120))
+    lw_w = 2360
+    lh_w = int(round(logo_w.height * (lw_w / logo_w.width)))
+    im_cb.paste(logo_w.resize((lw_w, lh_w), Image.Resampling.LANCZOS), ((POST_W - lw_w) // 2, 1500))
+    db = ImageDraw.Draw(im_cb)
+    _draw_centered_multiline(db, POST_W, 3720, ["Curte, comenta e compartilha."], f_cta, BLUE)
+    p_cb = out_dir / "post_encerramento_branco.png"
+    im_cb.save(p_cb, format="PNG", optimize=False)
+    paths.append(p_cb)
+    metas.append(
+        {
+            "id": "encerramento_branco",
+            "categoria": "institucional",
+            "grupo": "institucionais",
+            "formato": "post",
+            "titulo": "Encerramento Carrossel (Branco)",
+            "subtitulo": "Slide final 'Curte, comenta e compartilha.' · Modelo Branco 4:5 (3375×4219)",
+            "fonte": "TEMPO em Rio das Ostras",
+            "download_filename": "ENCERRAMENTO_BRANCO_POST.png",
+            "largura": POST_W,
+            "altura": POST_H,
+            "texto_resumo": "Curte, comenta e compartilha.",
+        }
+    )
+
+    # C. Post Informativo de Fontes Oficiais (limpo sem marca d'água Canva)
+    im_inf = _build_post_white_template(white_tpl_path, with_footer=False)
+    di = ImageDraw.Draw(im_inf)
+    f_it = ImageFont.truetype(FONT_BOLD, 134)
+    _draw_centered_multiline(di, POST_W, 740, ["INFORMATIVO:"], f_it, BLUE)
+
+    inf_paras = [
+        "Seriedade e responsabilidade com a informação são prioridades por aqui.\n"
+        "Por isso, se faz necessário reforçar que: **TODAS** as previsões e dados compartilhados pela página "
+        "são exclusivamente retirados dos sites oficiais e nacionais de Meteorologia.",
+        "**Quais são essas fontes?**\n"
+        "INMET, CPTEC, CHM (Marinha), CEMADEN, INEA e acesso aos dados coletados nas estações instaladas por "
+        "estes mesmos órgãos pela cidade.",
+        "@@Nada de achismos ou fontes duvidosas.@@ Aqui você encontra dados confiáveis em resumo, com a verdade "
+        "sobre o Tempo e Clima de Rio das Ostras.",
+    ]
+    # Quebras manuais dentro dos parágrafos
+    inf_split = []
+    for p in inf_paras:
+        inf_split.extend(p.split("\n"))
+
+    _draw_rich_paragraphs_block(
+        di,
+        inf_split,
+        x_left=240,
+        x_right=POST_W - 240,
+        avail_top=1040,
+        avail_bot=3660,
+        base_color=BLUE,
+        bold_color=BLUE,
+        orange_color=ORANGE,
+        fs_range=(108, 76, -2),
+        line_mult=1.34,
+        para_mult=0.72,
+        justify=True,
+        center_vertical=True,
+    )
+    f_cta_i = ImageFont.truetype(FONT_REG, 110)
+    _draw_centered_multiline(di, POST_W, 3830, ["Curte, comenta e compartilha."], f_cta_i, BLUE)
+
+    p_inf = out_dir / "post_informativo_fontes.png"
+    im_inf.save(p_inf, format="PNG", optimize=False)
+    paths.append(p_inf)
+    metas.append(
+        {
+            "id": "informativo_fontes",
+            "categoria": "institucional",
+            "grupo": "institucionais",
+            "formato": "post",
+            "titulo": "Informativo — Fontes Oficiais",
+            "subtitulo": "Card institucional permanente · Post 4:5 (3375×4219)",
+            "fonte": "INMET, CPTEC, CHM, CEMADEN e INEA",
+            "download_filename": "INFORMATIVO_FONTES_OFICIAIS.png",
+            "largura": POST_W,
+            "altura": POST_H,
+            "texto_resumo": "TODAS as previsões e dados compartilhados pela página são exclusivamente retirados dos sites oficiais: INMET, CPTEC, CHM (Marinha), CEMADEN e INEA.",
+        }
+    )
+
+    # D. Cartão Horizontal do Portal
+    src_cartao = TEMPLATES_DIR / "master_cartao_tempoemro.png"
+    if src_cartao.exists():
+        im_card = Image.open(src_cartao).convert("RGBA")
+        # Mantém a arte nítida em 3x (3150x1800) fundo azul #283964 sólido sem transparência inesperada
+        bg_card = Image.new("RGB", im_card.size, BG_BLUE)
+        bg_card.paste(im_card, (0, 0), im_card)
+        cw_hd, ch_hd = im_card.width * 3, im_card.height * 3
+        bg_hd = bg_card.resize((cw_hd, ch_hd), Image.Resampling.LANCZOS)
+        p_card = out_dir / "cartao_portal.png"
+        bg_hd.save(p_card, format="PNG", optimize=False)
+        paths.append(p_card)
+        metas.append(
+            {
+                "id": "cartao_portal",
+                "categoria": "institucional",
+                "grupo": "institucionais",
+                "formato": "cartao",
+                "titulo": "Cartão Oficial do Portal (@tempoemriodasostras)",
+                "subtitulo": "Identidade horizontal para capa e redes · PNG Alta Resolução",
+                "fonte": "TEMPO em Rio das Ostras",
+                "download_filename": "CARTAO_TEMPO_EM_RIO_DAS_OSTRAS.png",
+                "largura": cw_hd,
+                "altura": ch_hd,
+                "texto_resumo": "PREVISÃO DO TEMPO — Monitoramento e Análises Atmosféricas • @tempoemriodasostras • @tempoemro",
+            }
+        )
+
+    return paths, metas

@@ -629,7 +629,28 @@ export interface GlobalNwpDataset {
 
 export interface DailyImageCard {
   id: string;
-  categoria: 'diario' | 'inmet' | 'marinha' | string;
+  categoria:
+    | 'diario'
+    | 'inmet'
+    | 'marinha'
+    | 'acumulados'
+    | 'vento'
+    | 'carta_sinotica'
+    | 'calor'
+    | 'balneabilidade'
+    | 'semanal'
+    | 'tecnico_semanal'
+    | 'mensal'
+    | 'institucional'
+    | string;
+  grupo?:
+    | 'diario_06_18'
+    | 'semanal_domingo'
+    | 'balneabilidade'
+    | 'mensal_elnino'
+    | 'institucionais'
+    | string;
+  formato?: 'story' | 'post' | 'cartao' | string;
   titulo: string;
   subtitulo?: string;
   fonte?: string;
@@ -662,10 +683,18 @@ export interface DailyImagesDataset {
   dia_semana?: string;
   formato_padrao: string;
   total_imagens: number;
+  grupos_chaves?: Record<string, string>;
   status_fontes?: {
     diario_gerado?: boolean;
     inmet_ativos?: number;
     marinha_delta_ativos?: number;
+    carta_sinotica_gerada?: boolean;
+    acumulados_gerado?: boolean;
+    vento_forte_ativo?: boolean;
+    sensacao_termica_alerta?: boolean;
+    semanal_gerado?: boolean;
+    balneabilidade_boletim?: string;
+    carta_sinotica_ref?: string;
   };
   cards: DailyImageCard[];
   _assetBaseUrl?: string;

@@ -1,19 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Publicador das Imagens Diárias 6K (3375 x 6000 px) no Portal — 06:00 e 18:00 BRT.
+Publicador Completo das Artes Oficiais do Portal (6K Lossless) — 06:00 e 18:00 BRT.
+
+Organiza 5 grupos persistentes no portal (data/imagens_diarias.json + img/imagens_diarias/):
+  1. diario_06_18    — 06h (Hoje) e 18h (Amanhã): Previsão Diária, Alertas INMET,
+                       Alertas Marinha, Acumulados 24h, Carta Sinótica (2 slides),
+                       Vento Forte (condicional >= 40 km/h) e Sensação Térmica 4:5
+                       (condicional IC >= 32°C / nível >= 2 nos próximos 3 dias).
+  2. semanal_domingo — Atualizado aos Domingos (ou na carga inicial): Panorama Semanal
+                       (Stories 6K) + Carrossel Técnico 3 slides 4:5 (Sinótica,
+                       Termodinâmica, Modelagem).
+  3. balneabilidade  — Atualizado automaticamente sempre que data/balneabilidade.json
+                       receber novo boletim INEA/SEIRHI (Stories 6K + Feed 4:5).
+  4. mensal_elnino   — Atualizado 1x por mês (ou na carga inicial) com ONI/NOAA CPC
+                       vivo (Feed 4:5).
+  5. institucionais  — Encerramento Azul 4:5, Encerramento Branco 4:5, Informativo de
+                       Fontes Oficiais 4:5 (sem selo Canva) e Cartão Horizontal do Portal.
 
 Modos:
   --check-guard-only   Verificação ultraleve (apenas biblioteca padrão) para GitHub Actions;
-                       evita execuções duplicadas nas janelas de backup do mesmo turno.
+                       impede reexecuções duplicadas nos crons de backup do mesmo turno.
   --turno=auto|manha|noite
-                       manha (06:00 BRT): Previsão + Alertas de HOJE.
-                       noite (18:00 BRT): Previsão + Alertas de AMANHÃ.
-                       auto: usa manha entre 05:00 e 17:59 BRT e noite a partir das 18:00 BRT.
-  --force              Ignora a trava idempotente do slot e regera as imagens.
-  --skip-guard         Não bloqueia caso o mesmo slot já exista.
+  --force              Ignora travas idempotentes e regera TODOS os 5 grupos.
+  --skip-guard         Não bloqueia pelo guard de slot_key no grupo diário.
 """
 
+import hashlib
 import json
 import os
 import shutil
@@ -26,6 +39,17 @@ DATA_DIR = BASE_DIR / "data"
 MANIFEST_PATH = DATA_DIR / "imagens_diarias.json"
 SITE_IMG_DIR = BASE_DIR / "img" / "imagens_diarias"
 SCRIPTS_DIR = Path(__file__).resolve().parent
+
+INSTITUCIONAL_VERSION = "inst_v1_clean"
+
+
+def _configure_stdio():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
 
 
 def parse_args():
@@ -49,7 +73,6 @@ def resolve_slot(turno_arg="auto"):
     elif turno_arg == "noite":
         eff_turno = "noite"
     else:
-        # 06h window & daytime -> manha (hoje); 18h window & night -> noite (amanha)
         eff_turno = "noite" if (now_brt.hour >= 18 or now_brt.hour < 5) else "manha"
 
     if eff_turno == "manha":
@@ -86,37 +109,128 @@ def write_gh_output(pairs):
                 fh.write(f"{k}={v}\n")
 
 
-def already_published_slot(slot_key):
-    if not MANIFEST_PATH.exists():
-        return False
+def load_local_json(rel_path):
+    p = BASE_DIR / rel_path
+    if not p.exists():
+        return {}
     try:
-        data = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        return data.get("slot_key") == slot_key and bool(data.get("cards"))
+        return json.loads(p.read_text(encoding="utf-8"))
     except Exception:
-        return False
+        return {}
+
+
+def compute_balneabilidade_key(baln_data):
+    num = str((baln_data or {}).get("boletim_numero") or "").strip()
+    dt = str((baln_data or {}).get("data_coleta_iso") or "").strip()
+    pts = [
+        f"{p.get('codigo', '')}:{p.get('status', '')}"
+        for p in sorted((baln_data or {}).get("pontos") or [], key=lambda x: str(x.get("codigo") or ""))
+    ]
+    digest = hashlib.sha256("|".join(pts).encode("utf-8")).hexdigest()[:12]
+    return f"b{num}_{dt}_{digest}"
+
+
+def compute_group_needs(old_manifest, slot, baln_data, force=False, skip_guard=False):
+    old_keys = (old_manifest or {}).get("grupos_chaves") or {}
+    old_cards = list((old_manifest or {}).get("cards") or [])
+    now_brt = slot["now_brt"]
+    is_sunday = now_brt.weekday() == 6
+
+    def group_files_ok(grupo_name):
+        g_cards = [c for c in old_cards if c.get("grupo") == grupo_name]
+        if not g_cards:
+            return False
+        return all((BASE_DIR / c["arquivo_rel"]).exists() for c in g_cards if c.get("arquivo_rel"))
+
+    diario_key = slot["slot_key"]
+    semanal_target_key = f"domingo_{now_brt.date().isoformat()}" if is_sunday else str(old_keys.get("semanal_domingo") or f"init_{now_brt.date().isoformat()}")
+    baln_key = compute_balneabilidade_key(baln_data)
+    mensal_key = now_brt.strftime("%Y-%m")
+    inst_key = INSTITUCIONAL_VERSION
+
+    need_diario = (
+        force
+        or skip_guard
+        or old_manifest.get("slot_key") != diario_key
+        or old_keys.get("diario_06_18") != diario_key
+        or not group_files_ok("diario_06_18")
+    )
+    need_semanal = (
+        force
+        or not group_files_ok("semanal_domingo")
+        or (is_sunday and old_keys.get("semanal_domingo") != semanal_target_key)
+    )
+    need_baln = (
+        force
+        or old_keys.get("balneabilidade") != baln_key
+        or not group_files_ok("balneabilidade")
+    )
+    need_mensal = (
+        force
+        or old_keys.get("mensal_elnino") != mensal_key
+        or not group_files_ok("mensal_elnino")
+    )
+    need_inst = (
+        force
+        or old_keys.get("institucionais") != inst_key
+        or not group_files_ok("institucionais")
+    )
+
+    return {
+        "keys": {
+            "diario_06_18": diario_key,
+            "semanal_domingo": semanal_target_key,
+            "balneabilidade": baln_key,
+            "mensal_elnino": mensal_key,
+            "institucionais": inst_key,
+        },
+        "needs": {
+            "diario_06_18": need_diario,
+            "semanal_domingo": need_semanal,
+            "balneabilidade": need_baln,
+            "mensal_elnino": need_mensal,
+            "institucionais": need_inst,
+        },
+    }
+
+
+def _norm_card_meta(meta, web_name, grupo_default, formato_default="story"):
+    item = dict(meta)
+    item.setdefault("grupo", grupo_default)
+    item.setdefault("formato", formato_default)
+    item["arquivo_rel"] = f"img/imagens_diarias/{web_name}"
+    return item
 
 
 def main():
+    _configure_stdio()
     turno_arg, force, check_guard_only, skip_guard = parse_args()
     slot = resolve_slot(turno_arg)
 
+    old_manifest = load_local_json("data/imagens_diarias.json")
+    baln_local = load_local_json("data/balneabilidade.json")
+    plan = compute_group_needs(old_manifest, slot, baln_local, force=force, skip_guard=skip_guard)
+    needs = plan["needs"]
+    any_needed = any(needs.values())
+
     if check_guard_only:
-        dup = (not force) and already_published_slot(slot["slot_key"])
-        if dup:
-            print(f"[GUARD] Slot {slot['slot_key']} ({slot['turno_titulo']}) já publicado no site. Ignorando backup duplicado.")
+        pending = [k for k, v in needs.items() if v]
+        if not any_needed:
+            print(f"[GUARD] Slot {slot['slot_key']} ({slot['turno_titulo']}) e todos os grupos já estão atualizados. Ignorando backup duplicado.")
         else:
-            print(f"[GUARD] Liberado para gerar imagens 6K: slot={slot['slot_key']} ({slot['turno_titulo']}, alvo={slot['target_date'].isoformat()})")
-        write_gh_output({"should_run": "false" if dup else "true", "slot_key": slot["slot_key"], "turno": slot["turno"]})
+            print(f"[GUARD] Liberado para atualizar grupos={pending} · slot={slot['slot_key']} ({slot['turno_titulo']}, alvo={slot['target_date'].isoformat()})")
+        write_gh_output({"should_run": "true" if any_needed else "false", "slot_key": slot["slot_key"], "turno": slot["turno"]})
         return
 
-    if (not force) and (not skip_guard) and already_published_slot(slot["slot_key"]):
-        print(f"[INFO] Slot {slot['slot_key']} já publicado. Use --force para regerar.")
+    if not any_needed:
+        print(f"[INFO] Slot {slot['slot_key']} e todos os grupos já publicados. Use --force para regerar.")
         return
 
     if str(SCRIPTS_DIR) not in sys.path:
         sys.path.insert(0, str(SCRIPTS_DIR))
 
     import gerar_imagens_diarias_6k as gen
+    import card_generators_6k as cg
 
     blue_tpl, white_tpl = gen.ensure_master_templates()
     stage_dir = gen.OUTPUT_DIR / "_stage_site"
@@ -129,93 +243,276 @@ def main():
         "https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/data/boletim_metadata.json",
         prefer_local=True,
     )
+    marinha_data = gen.load_data_json_prefer_local(
+        "data/marinha_avisos.json",
+        "https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/data/marinha_avisos.json",
+        prefer_local=True,
+    )
+    orla_data = gen.load_data_json_prefer_local(
+        "data/orla_condicoes.json",
+        "https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/data/orla_condicoes.json",
+        prefer_local=True,
+    )
+    acumulados_data = gen.load_data_json_prefer_local(
+        "data/acumulados_estacoes.json",
+        "https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/data/acumulados_estacoes.json",
+        prefer_local=True,
+    )
+    wind_rose_data = gen.load_data_json_prefer_local(
+        "data/wind_rose.json",
+        "https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/data/wind_rose.json",
+        prefer_local=True,
+    )
+    heat_data = gen.load_data_json_prefer_local(
+        "data/heat_indices.json",
+        "https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/data/heat_indices.json",
+        prefer_local=True,
+    )
+    baln_data = gen.load_data_json_prefer_local(
+        "data/balneabilidade.json",
+        "https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/data/balneabilidade.json",
+        prefer_local=True,
+    ) or baln_local
+
+    # Recalcula balneabilidade key caso prefer_local tenha trazido cópia atualizada
+    plan["keys"]["balneabilidade"] = compute_balneabilidade_key(baln_data)
 
     target_date = slot["target_date"]
-    cards_manifest = []
-    staged_pairs = []
+    now_brt = slot["now_brt"]
+    old_by_group = {}
+    for c in (old_manifest or {}).get("cards") or []:
+        g = c.get("grupo") or "diario_06_18"
+        old_by_group.setdefault(g, []).append(c)
 
-    print(f"=== GERANDO IMAGENS DIÁRIAS 6K PARA O PORTAL ({slot['turno_titulo']} · alvo {target_date.isoformat()}) ===")
-    diario_path, diario_meta = gen.generate_daily_forecast_card(
-        blue_tpl,
-        boletim_meta,
-        target_date=target_date,
-        out_dir=stage_dir,
-        mirror_downloads=False,
-        return_meta=True,
-    )
-    if diario_path and Path(diario_path).exists():
-        staged_pairs.append(("diario_atual.png", Path(diario_path), diario_meta))
+    staged_copies = []  # (web_name, src_path)
+    cards_by_group = {}
 
-    inmet_paths, _, inmet_metas = gen.generate_inmet_alert_cards(
-        white_tpl,
-        skip_sent=None,
-        target_date=target_date,
-        out_dir=stage_dir,
-        mirror_downloads=False,
-        return_meta=True,
-        prefer_local_fallback=True,
-    )
-    for idx, (p, meta) in enumerate(zip(inmet_paths, inmet_metas), 1):
-        if p and Path(p).exists():
-            staged_pairs.append((f"inmet_atual_{idx}.png", Path(p), meta))
+    print(f"=== PUBLICANDO ARTES 6K DO PORTAL ({slot['turno_titulo']} · alvo {target_date.isoformat()}) ===")
+    print(f"    Grupos a gerar agora: {[k for k, v in needs.items() if v]}")
 
-    marinha_paths, _, marinha_metas = gen.generate_marinha_alert_cards(
-        white_tpl,
-        force_test=False,
-        skip_sent=None,
-        target_date=target_date,
-        out_dir=stage_dir,
-        mirror_downloads=False,
-        return_meta=True,
-        prefer_local_fallback=True,
-    )
-    for idx, (p, meta) in enumerate(zip(marinha_paths, marinha_metas), 1):
-        if p and Path(p).exists():
-            staged_pairs.append((f"marinha_atual_{idx}.png", Path(p), meta))
+    # --------------------------------------------------------------------------
+    # GRUPO 1: DIÁRIAS 06H / 18H (+ CONDICIONAIS & CARTA SINÓTICA)
+    # --------------------------------------------------------------------------
+    diario_meta = {}
+    if needs["diario_06_18"]:
+        g1 = []
+        # 1A. Previsão Diária 6K (Azul)
+        d_path, d_meta = gen.generate_daily_forecast_card(
+            blue_tpl,
+            boletim_meta,
+            target_date=target_date,
+            out_dir=stage_dir,
+            mirror_downloads=False,
+            return_meta=True,
+        )
+        if d_path and Path(d_path).exists():
+            diario_meta = dict(d_meta)
+            staged_copies.append(("diario_atual.png", Path(d_path)))
+            g1.append(_norm_card_meta(d_meta, "diario_atual.png", "diario_06_18", "story"))
 
+        # 1B. Alertas INMET 6K (Branco)
+        inmet_paths, _, inmet_metas = gen.generate_inmet_alert_cards(
+            white_tpl,
+            skip_sent=None,
+            target_date=target_date,
+            out_dir=stage_dir,
+            mirror_downloads=False,
+            return_meta=True,
+            prefer_local_fallback=True,
+        )
+        for idx, (p, meta) in enumerate(zip(inmet_paths, inmet_metas), 1):
+            if p and Path(p).exists():
+                wn = f"inmet_atual_{idx}.png"
+                staged_copies.append((wn, Path(p)))
+                g1.append(_norm_card_meta(meta, wn, "diario_06_18", "story"))
+
+        # 1C. Alertas MARINHA 6K (Branco)
+        mar_paths, _, mar_metas = gen.generate_marinha_alert_cards(
+            white_tpl,
+            force_test=False,
+            skip_sent=None,
+            target_date=target_date,
+            out_dir=stage_dir,
+            mirror_downloads=False,
+            return_meta=True,
+            prefer_local_fallback=True,
+        )
+        for idx, (p, meta) in enumerate(zip(mar_paths, mar_metas), 1):
+            if p and Path(p).exists():
+                wn = f"marinha_atual_{idx}.png"
+                staged_copies.append((wn, Path(p)))
+                g1.append(_norm_card_meta(meta, wn, "diario_06_18", "story"))
+
+        # 1D. Atenção - Sensação Térmica (Post 4:5 Branco — condicional IC >= 32°C / NC >= 2)
+        p_calor, m_calor = cg.generate_sensacao_termica_post(white_tpl, heat_data, target_date, stage_dir)
+        if p_calor and Path(p_calor).exists():
+            wn = Path(p_calor).name
+            staged_copies.append((wn, Path(p_calor)))
+            g1.append(_norm_card_meta(m_calor, wn, "diario_06_18", "post"))
+
+        # 1E. Registro de Ventos Fortes (Stories 6K Azul — condicional >= 40 km/h)
+        p_vento, m_vento = cg.generate_vento_forte_card(blue_tpl, acumulados_data, wind_rose_data, stage_dir, min_threshold_kmh=40.0)
+        if p_vento and Path(p_vento).exists():
+            wn = Path(p_vento).name
+            staged_copies.append((wn, Path(p_vento)))
+            g1.append(_norm_card_meta(m_vento, wn, "diario_06_18", "story"))
+
+        # 1F. Acumulados de Chuva 24h (Stories 6K Azul)
+        p_acum, m_acum = cg.generate_acumulados_24h_card(blue_tpl, acumulados_data, stage_dir)
+        if p_acum and Path(p_acum).exists():
+            wn = Path(p_acum).name
+            staged_copies.append((wn, Path(p_acum)))
+            g1.append(_norm_card_meta(m_acum, wn, "diario_06_18", "story"))
+
+        # 1G. Carta Sinótica CHM (2 slides Stories 6K Branco)
+        cs_paths, cs_metas = cg.generate_carta_sinotica_cards(white_tpl, marinha_data, boletim_meta, orla_data, stage_dir)
+        for p, meta in zip(cs_paths, cs_metas):
+            if p and Path(p).exists():
+                wn = Path(p).name
+                staged_copies.append((wn, Path(p)))
+                g1.append(_norm_card_meta(meta, wn, "diario_06_18", "story"))
+
+        cards_by_group["diario_06_18"] = g1
+    else:
+        cards_by_group["diario_06_18"] = old_by_group.get("diario_06_18", [])
+        for c in cards_by_group["diario_06_18"]:
+            if c.get("categoria") == "diario":
+                diario_meta = c
+                break
+
+    # --------------------------------------------------------------------------
+    # GRUPO 2: DOMINGO — PANORAMA SEMANAL + CARROSSEL TÉCNICO 3 SLIDES
+    # --------------------------------------------------------------------------
+    if needs["semanal_domingo"]:
+        g2 = []
+        semanal_ref = now_brt.date() if now_brt.weekday() == 6 else target_date
+        p_sem, m_sem = cg.generate_semanal_story(blue_tpl, boletim_meta, semanal_ref, stage_dir)
+        if p_sem and Path(p_sem).exists():
+            wn = Path(p_sem).name
+            staged_copies.append((wn, Path(p_sem)))
+            g2.append(_norm_card_meta(m_sem, wn, "semanal_domingo", "story"))
+
+        tec_paths, tec_metas = cg.generate_tecnico_carousel_posts(blue_tpl, boletim_meta, semanal_ref, stage_dir)
+        for p, meta in zip(tec_paths, tec_metas):
+            if p and Path(p).exists():
+                wn = Path(p).name
+                staged_copies.append((wn, Path(p)))
+                g2.append(_norm_card_meta(meta, wn, "semanal_domingo", "post"))
+        cards_by_group["semanal_domingo"] = g2
+    else:
+        cards_by_group["semanal_domingo"] = old_by_group.get("semanal_domingo", [])
+
+    # --------------------------------------------------------------------------
+    # GRUPO 3: BALNEABILIDADE INEA/SEIRHI (STORIES + FEED 4:5)
+    # --------------------------------------------------------------------------
+    if needs["balneabilidade"]:
+        g3 = []
+        b_paths, b_metas = cg.generate_balneabilidade_cards(white_tpl, baln_data, stage_dir)
+        for p, meta in zip(b_paths, b_metas):
+            if p and Path(p).exists():
+                wn = Path(p).name
+                staged_copies.append((wn, Path(p)))
+                g3.append(_norm_card_meta(meta, wn, "balneabilidade", meta.get("formato", "story")))
+        cards_by_group["balneabilidade"] = g3
+    else:
+        cards_by_group["balneabilidade"] = old_by_group.get("balneabilidade", [])
+
+    # --------------------------------------------------------------------------
+    # GRUPO 4: MENSAL (1X/MÊS) — PERSPECTIVAS DO EL NIÑO (POST 4:5 AZUL)
+    # --------------------------------------------------------------------------
+    if needs["mensal_elnino"]:
+        g4 = []
+        p_en, m_en = cg.generate_el_nino_post(blue_tpl, now_brt, stage_dir)
+        if p_en and Path(p_en).exists():
+            wn = Path(p_en).name
+            staged_copies.append((wn, Path(p_en)))
+            g4.append(_norm_card_meta(m_en, wn, "mensal_elnino", "post"))
+        cards_by_group["mensal_elnino"] = g4
+    else:
+        cards_by_group["mensal_elnino"] = old_by_group.get("mensal_elnino", [])
+
+    # --------------------------------------------------------------------------
+    # GRUPO 5: INSTITUCIONAIS & ENCERRAMENTOS
+    # --------------------------------------------------------------------------
+    if needs["institucionais"]:
+        g5 = []
+        inst_paths, inst_metas = cg.generate_institutional_cards(blue_tpl, white_tpl, stage_dir)
+        for p, meta in zip(inst_paths, inst_metas):
+            if p and Path(p).exists():
+                wn = Path(p).name
+                staged_copies.append((wn, Path(p)))
+                g5.append(_norm_card_meta(meta, wn, "institucionais", meta.get("formato", "post")))
+        cards_by_group["institucionais"] = g5
+    else:
+        cards_by_group["institucionais"] = old_by_group.get("institucionais", [])
+
+    # --------------------------------------------------------------------------
+    # SINCRONIZAÇÃO SEGURA EM img/imagens_diarias/ (mantém persistentes + limpa inativos)
+    # --------------------------------------------------------------------------
     SITE_IMG_DIR.mkdir(parents=True, exist_ok=True)
-    for old_png in SITE_IMG_DIR.glob("*.png"):
-        old_png.unlink()
+    for web_name, src_path in staged_copies:
+        shutil.copy2(src_path, SITE_IMG_DIR / web_name)
 
-    for web_name, src_path, meta in staged_pairs:
-        dest_path = SITE_IMG_DIR / web_name
-        shutil.copy2(src_path, dest_path)
-        item = dict(meta)
-        item["arquivo_rel"] = f"img/imagens_diarias/{web_name}"
-        item["tamanho_bytes"] = dest_path.stat().st_size
-        cards_manifest.append(item)
+    ordered_groups = ["diario_06_18", "semanal_domingo", "balneabilidade", "mensal_elnino", "institucionais"]
+    cards_manifest = []
+    active_web_names = set()
+    for gname in ordered_groups:
+        for item in cards_by_group.get(gname, []):
+            rel = item.get("arquivo_rel") or ""
+            dest_path = BASE_DIR / rel
+            if dest_path.exists():
+                c_out = dict(item)
+                c_out["tamanho_bytes"] = dest_path.stat().st_size
+                cards_manifest.append(c_out)
+                active_web_names.add(dest_path.name)
+
+    for existing_png in SITE_IMG_DIR.glob("*.png"):
+        if existing_png.name not in active_web_names:
+            existing_png.unlink()
 
     now_utc = datetime.now(timezone.utc)
-    now_brt = now_utc - timedelta(hours=3)
+    now_brt_done = now_utc - timedelta(hours=3)
+    baln_num = str(baln_data.get("boletim_numero") or "").strip()
+    baln_dt = str(baln_data.get("data_boletim_curta") or "").strip()
+    baln_label = f"Boletim nº {baln_num} · {baln_dt}".strip(" ·") if (baln_num or baln_dt) else ""
+
     manifest = {
-        "versao": 1,
+        "versao": 2,
         "slot_key": slot["slot_key"],
         "turno": slot["turno"],
         "turno_titulo": slot["turno_titulo"],
         "horario_programado": slot["horario_programado"],
         "proxima_atualizacao_label": slot["proxima_atualizacao"],
-        "atualizado_em_brt": now_brt.strftime("%d/%m/%Y às %H:%M BRT"),
+        "atualizado_em_brt": now_brt_done.strftime("%d/%m/%Y às %H:%M BRT"),
         "atualizado_em_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "boletim_emissao": boletim_meta.get("emissao", ""),
         "data_alvo_iso": target_date.isoformat(),
         "data_alvo_br": diario_meta.get("data_br") or target_date.strftime("%d/%m/%Y"),
         "dia_semana": diario_meta.get("dia_semana") or "",
-        "formato_padrao": "3375 × 6000 px (PNG 6K · 9:16)",
+        "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
         "total_imagens": len(cards_manifest),
+        "grupos_chaves": plan["keys"],
         "status_fontes": {
-            "diario_gerado": any(c["categoria"] == "diario" for c in cards_manifest),
-            "inmet_ativos": sum(1 for c in cards_manifest if c["categoria"] == "inmet"),
-            "marinha_delta_ativos": sum(1 for c in cards_manifest if c["categoria"] == "marinha"),
+            "diario_gerado": any(c.get("categoria") == "diario" for c in cards_manifest),
+            "inmet_ativos": sum(1 for c in cards_manifest if c.get("categoria") == "inmet"),
+            "marinha_delta_ativos": sum(1 for c in cards_manifest if c.get("categoria") == "marinha"),
+            "carta_sinotica_gerada": any(c.get("categoria") == "carta_sinotica" for c in cards_manifest),
+            "acumulados_gerado": any(c.get("categoria") == "acumulados" for c in cards_manifest),
+            "vento_forte_ativo": any(c.get("categoria") == "vento" for c in cards_manifest),
+            "sensacao_termica_alerta": any(c.get("categoria") == "calor" for c in cards_manifest),
+            "semanal_gerado": any(c.get("grupo") == "semanal_domingo" for c in cards_manifest),
+            "balneabilidade_boletim": baln_label,
+            "carta_sinotica_ref": next((c.get("titulo", "") for c in cards_manifest if c.get("id") == "carta_sinotica_01"), ""),
         },
         "cards": cards_manifest,
     }
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"=== PUBLICADO NO PORTAL: {len(cards_manifest)} imagem(ns) 6K em {SITE_IMG_DIR} ===")
+    print(f"=== PUBLICADO NO PORTAL: {len(cards_manifest)} arte(s) em {SITE_IMG_DIR} ===")
     for c in cards_manifest:
         mb = c["tamanho_bytes"] / (1024 * 1024)
-        print(f"  - [{c['categoria'].upper()}] {c['arquivo_rel']} ({c['largura']}x{c['altura']}, {mb:.2f} MB) -> download={c['download_filename']}")
+        print(f"  - [{c.get('grupo')}/{c.get('categoria')}] {c['arquivo_rel']} ({c['largura']}x{c['altura']}, {mb:.2f} MB) -> {c['download_filename']}")
 
 
 if __name__ == "__main__":

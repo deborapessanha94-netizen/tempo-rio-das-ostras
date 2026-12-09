@@ -204,9 +204,11 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
     { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
   ],
   imagens: [
-    { id: 'pacote-atual', label: 'Todas Prontas (06h / 18h)', shortLabel: 'Prontas Agora' },
-    { id: 'diario', label: 'Previsão Diária 6K (Azul)', shortLabel: 'Previsão 6K' },
-    { id: 'alertas-img', label: 'Alertas Oficiais 6K (INMET & Marinha)', shortLabel: 'Alertas 6K' },
+    { id: 'pacote-atual', label: 'Todas Prontas (Acervo Completo)', shortLabel: 'Todas' },
+    { id: 'diario', label: 'Diárias 06h / 18h (Stories & Calor)', shortLabel: 'Diárias 06h/18h' },
+    { id: 'semanal', label: 'Domingo (Semanal & Técnico)', shortLabel: 'Domingo' },
+    { id: 'balneabilidade', label: 'Balneabilidade INEA', shortLabel: 'Balneabilidade' },
+    { id: 'mensal-inst', label: 'Mensal (El Niño) & Institucionais', shortLabel: 'Mensal & Inst.' },
   ],
   panorama: [
     { id: 'video', label: 'Vídeo Reels (9:16)', shortLabel: 'Vídeo' },

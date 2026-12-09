@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CalendarClock,
@@ -7,6 +7,7 @@ import {
   Copy,
   Download,
   Image as ImageIcon,
+  Layers,
   Maximize2,
   RefreshCw,
   Share2,
@@ -37,6 +38,93 @@ function buildImageUrl(card: DailyImageCard, dataset: DailyImagesDataset | null)
   return ver ? `${base}/${rel}?v=${encodeURIComponent(ver)}` : `${base}/${rel}`;
 }
 
+function getCardBadge(card: DailyImageCard): { label: string; cls: string } {
+  const fmtSuffix =
+    card.formato === 'post' ? 'Feed 4:5' : card.formato === 'cartao' ? 'Cartão Horizontal' : 'Story 9:16 · 6K';
+
+  switch (card.categoria) {
+    case 'diario':
+      return {
+        label: `Previsão Diária · ${fmtSuffix}`,
+        cls: 'bg-[#14213D]/10 dark:bg-white/10 text-[#14213D] dark:text-white border-[#14213D]/20 dark:border-white/20',
+      };
+    case 'inmet':
+      return {
+        label: `Alerta INMET · ${fmtSuffix}`,
+        cls: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30',
+      };
+    case 'marinha':
+      return {
+        label: `Alerta Marinha · ${fmtSuffix}`,
+        cls: 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/30',
+      };
+    case 'calor':
+      return {
+        label: `Sensação Térmica · ${fmtSuffix}`,
+        cls: 'bg-[#FF8244]/20 text-[#9A3412] dark:text-[#FFBE99] border-[#FF8244]/40',
+      };
+    case 'vento':
+      return {
+        label: `Ventos Fortes · ${fmtSuffix}`,
+        cls: 'bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-500/30',
+      };
+    case 'acumulados':
+      return {
+        label: `Acumulados 24h · ${fmtSuffix}`,
+        cls: 'bg-blue-500/15 text-blue-800 dark:text-blue-300 border-blue-500/30',
+      };
+    case 'carta_sinotica':
+      return {
+        label: `Carta Sinótica CHM · ${fmtSuffix}`,
+        cls: 'bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border-indigo-500/30',
+      };
+    case 'semanal':
+      return {
+        label: `Panorama Semanal · ${fmtSuffix}`,
+        cls: 'bg-blue-600/15 text-blue-800 dark:text-blue-300 border-blue-500/30',
+      };
+    case 'tecnico_semanal':
+      return {
+        label: `Carrossel Técnico · ${fmtSuffix}`,
+        cls: 'bg-violet-500/15 text-violet-800 dark:text-violet-300 border-violet-500/30',
+      };
+    case 'balneabilidade':
+      return {
+        label: `Balneabilidade INEA · ${fmtSuffix}`,
+        cls: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30',
+      };
+    case 'mensal':
+      return {
+        label: `Perspectiva Mensal · ${fmtSuffix}`,
+        cls: 'bg-purple-500/15 text-purple-800 dark:text-purple-300 border-purple-500/30',
+      };
+    default:
+      return {
+        label: `Institucional · ${fmtSuffix}`,
+        cls: 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/30',
+      };
+  }
+}
+
+function getPreviewAspectClass(card: DailyImageCard): string {
+  if (card.formato === 'cartao' || card.largura > card.altura) {
+    return 'aspect-[7/4] object-contain bg-[#283964]';
+  }
+  if (card.formato === 'post' || Math.abs(card.largura / Math.max(1, card.altura) - 0.8) < 0.08) {
+    return 'aspect-[4/5] object-cover';
+  }
+  return 'aspect-[9/16] object-cover';
+}
+
+function resolveCardGroup(card: DailyImageCard): string {
+  if (card.grupo) return card.grupo;
+  if (['semanal', 'tecnico_semanal'].includes(card.categoria)) return 'semanal_domingo';
+  if (card.categoria === 'balneabilidade') return 'balneabilidade';
+  if (card.categoria === 'mensal') return 'mensal_elnino';
+  if (card.categoria === 'institucional') return 'institucionais';
+  return 'diario_06_18';
+}
+
 export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
   data,
   subSection,
@@ -45,6 +133,7 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
   syncing = false,
 }) => {
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [downloadingBatch, setDownloadingBatch] = useState<string | null>(null);
   const [downloadedId, setDownloadedId] = useState<string | null>(null);
   const [sharingId, setSharingId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -60,15 +149,39 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
   }, [zoomCard]);
 
   const allCards = data?.cards || [];
-  const diarioCards = allCards.filter((c) => c.categoria === 'diario');
-  const alertCards = allCards.filter((c) => c.categoria === 'inmet' || c.categoria === 'marinha');
 
-  const visibleCards =
-    subSection === 'diario'
-      ? diarioCards
-      : subSection === 'alertas-img'
-        ? alertCards
-        : allCards;
+  const grouped = useMemo(() => {
+    const diario = allCards.filter((c) => resolveCardGroup(c) === 'diario_06_18');
+    const semanal = allCards.filter((c) => resolveCardGroup(c) === 'semanal_domingo');
+    const balneabilidade = allCards.filter((c) => resolveCardGroup(c) === 'balneabilidade');
+    const mensalInst = allCards.filter((c) => {
+      const g = resolveCardGroup(c);
+      return g === 'mensal_elnino' || g === 'institucionais';
+    });
+    const alertas = allCards.filter((c) => ['inmet', 'marinha', 'vento', 'calor'].includes(c.categoria));
+    return { diario, semanal, balneabilidade, mensalInst, alertas };
+  }, [allCards]);
+
+  const visibleCards = useMemo(() => {
+    if (subSection === 'diario') return grouped.diario;
+    if (subSection === 'semanal') return grouped.semanal;
+    if (subSection === 'balneabilidade') return grouped.balneabilidade;
+    if (subSection === 'mensal-inst') return grouped.mensalInst;
+    if (subSection === 'alertas-img') return grouped.alertas;
+    return allCards;
+  }, [allCards, grouped, subSection]);
+
+  // Pacotes de carrossel prontos para baixar juntos
+  const carrosselTecnicoSlides = useMemo(() => {
+    const tech = allCards.filter((c) => c.categoria === 'tecnico_semanal');
+    const ctaAzul = allCards.find((c) => c.id === 'encerramento_azul');
+    return ctaAzul ? [...tech, ctaAzul] : tech;
+  }, [allCards]);
+
+  const cartaSinoticaSlides = useMemo(
+    () => allCards.filter((c) => c.categoria === 'carta_sinotica'),
+    [allCards]
+  );
 
   const handleDownloadLossless = async (card: DailyImageCard) => {
     const url = buildImageUrl(card, data);
@@ -101,9 +214,16 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
     }
   };
 
-  const handleDownloadAll = async () => {
-    for (const card of allCards) {
-      await handleDownloadLossless(card);
+  const handleDownloadBatch = async (cards: DailyImageCard[], batchId: string) => {
+    if (!cards.length) return;
+    setDownloadingBatch(batchId);
+    try {
+      for (const card of cards) {
+        await handleDownloadLossless(card);
+        await new Promise((r) => window.setTimeout(r, 180));
+      }
+    } finally {
+      setDownloadingBatch(null);
     }
   };
 
@@ -133,7 +253,7 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
       }
       await handleDownloadLossless(card);
     } catch {
-      // Usuário cancelou ou navegador bloqueou share; fallback discreto para download
+      // Usuário cancelou ou navegador bloqueou share
     } finally {
       setSharingId(null);
     }
@@ -148,13 +268,15 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
     } catch {}
   };
 
-  const inmetCount = data?.status_fontes?.inmet_ativos ?? allCards.filter((c) => c.categoria === 'inmet').length;
-  const marinhaCount =
-    data?.status_fontes?.marinha_delta_ativos ?? allCards.filter((c) => c.categoria === 'marinha').length;
+  const sf = data?.status_fontes;
+  const inmetCount = sf?.inmet_ativos ?? allCards.filter((c) => c.categoria === 'inmet').length;
+  const marinhaCount = sf?.marinha_delta_ativos ?? allCards.filter((c) => c.categoria === 'marinha').length;
+  const ventoAtivo = sf?.vento_forte_ativo ?? allCards.some((c) => c.categoria === 'vento');
+  const calorAtivo = sf?.sensacao_termica_alerta ?? allCards.some((c) => c.categoria === 'calor');
 
   return (
     <div className="space-y-6">
-      {/* Cabeçalho Editorial da Aba Imagens Diárias */}
+      {/* Cabeçalho Editorial da Aba Imagens Oficiais */}
       <section className="rounded-2xl bg-gradient-to-br from-[#14213D] via-[#192B50] to-[#0F1B35] dark:from-[#162749] dark:via-[#12203E] dark:to-[#0A1326] border border-[#1E335E] dark:border-[#2A3E68] text-white p-5 sm:p-7 space-y-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2 min-w-0">
@@ -164,15 +286,15 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                 {data?.turno_titulo || 'Atualização 06:00 & 18:00 BRT'}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white/85 border border-white/15">
-                {data?.formato_padrao || '3375 × 6000 px · PNG 6K sem perdas'}
+                {data?.formato_padrao || 'Stories 6K (9:16) · Feed 4:5 · Cartão Horizontal'}
               </span>
             </div>
 
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Imagens Diárias Oficiais — {data?.dia_semana ? `${data.dia_semana} ${data.data_alvo_br}` : 'Rio das Ostras'}
+              Artes Oficiais do Portal — {data?.dia_semana ? `${data.dia_semana} ${data.data_alvo_br}` : 'Rio das Ostras'}
             </h1>
             <p className="text-xs sm:text-sm text-white/75 max-w-3xl leading-relaxed">
-              Cards prontos em resolução máxima <strong>6K (3375 × 6000 px, formato Stories/WhatsApp 9:16)</strong>, gerados automaticamente no padrão azul da previsão diária e no padrão branco oficial de alertas do <strong>INMET</strong> e da <strong>Marinha (Área Delta)</strong>.
+              Central completa em resolução <strong>PNG 6K sem perdas</strong> organizada nos modelos oficiais da página: <strong>Stories 9:16 (3375×6000)</strong>, <strong>Posts Feed 4:5 (3375×4219)</strong> e <strong>Cartão Horizontal</strong>, alimentados automaticamente pelos dados ao vivo do site.
             </p>
           </div>
 
@@ -188,20 +310,27 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                 <span>Sincronizar</span>
               </button>
             )}
-            {allCards.length > 1 && (
+            {visibleCards.length > 1 && (
               <button
                 type="button"
-                onClick={handleDownloadAll}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF8244] hover:bg-[#ff722c] text-[#0B1324] transition cursor-pointer shadow-xs"
+                onClick={() => handleDownloadBatch(visibleCards, 'visible')}
+                disabled={downloadingBatch !== null}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF8244] hover:bg-[#ff722c] text-[#0B1324] transition cursor-pointer shadow-xs disabled:opacity-60"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Baixar Todas ({allCards.length})</span>
+                <span>
+                  {downloadingBatch === 'visible'
+                    ? 'Baixando...'
+                    : subSection === 'pacote-atual' || subSection === 'all'
+                      ? `Baixar Todas (${visibleCards.length})`
+                      : `Baixar Selecionadas (${visibleCards.length})`}
+                </span>
               </button>
             )}
           </div>
         </div>
 
-        {/* Grade de Agendamento 06h / 18h & Status das Fontes */}
+        {/* Grade de Agendamento & Cobertura */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/12 text-xs">
           <div className="rounded-xl bg-white/6 border border-white/10 px-3.5 py-2.5 space-y-0.5">
             <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/60">
@@ -219,48 +348,50 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
           <div className="rounded-xl bg-white/6 border border-white/10 px-3.5 py-2.5 space-y-0.5">
             <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/60">
               <CalendarClock className="w-3.5 h-3.5 text-[#FF8244]" />
-              <span>Rotina Automática (Brasília)</span>
+              <span>Frequências Automáticas (BRT)</span>
             </div>
-            <div className="font-semibold text-white">06:00 Manhã (Hoje) · 18:00 Noite (Amanhã)</div>
+            <div className="font-semibold text-white">Diárias 06h/18h · Semanais Dom · Mensal 1x</div>
             <div className="text-[11px] text-white/60">
-              Próx. atualização: {data?.proxima_atualizacao_label || '06:00 e 18:00 BRT'}
+              Próx. janela diária: {data?.proxima_atualizacao_label || '06:00 e 18:00 BRT'}
             </div>
           </div>
 
           <div className="rounded-xl bg-white/6 border border-white/10 px-3.5 py-2.5 space-y-0.5">
             <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/60">
               <ShieldCheck className="w-3.5 h-3.5 text-[#FF8244]" />
-              <span>Cobertura desta Edição</span>
+              <span>Cobertura Disponível Agora</span>
             </div>
             <div className="font-semibold text-white tabular-nums">
-              {diarioCards.length} Previsão Diária · {inmetCount} INMET · {marinhaCount} Marinha
+              {grouped.diario.length} Diárias · {grouped.semanal.length} Domingo · {grouped.balneabilidade.length} Baln. · {grouped.mensalInst.length} Mensal/Inst.
             </div>
             <div className="text-[11px] text-white/60">
-              Cards de alerta são criados somente com aviso ativo
+              Alertas (INMET, Marinha, Vento ≥40, Calor ≥32°C) são condicionais
             </div>
           </div>
         </div>
       </section>
 
-      {/* Filtros Rápidos + Painel de Imagens Prontas */}
+      {/* Filtros Rápidos + Galeria */}
       <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
           <div className="flex items-center gap-2">
             <ImageIcon className="w-4 h-4 text-[#FF8244]" />
             <h2 className="font-display text-lg font-bold text-[#14213D] dark:text-white">
-              Galeria Oficial de Cards ({visibleCards.length})
+              Galeria Oficial 6K ({visibleCards.length})
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
             {[
-              { id: 'pacote-atual', label: `Todas Prontas (${allCards.length})` },
-              { id: 'diario', label: `Previsão Diária (${diarioCards.length})` },
-              { id: 'alertas-img', label: `Alertas INMET & Marinha (${alertCards.length})` },
+              { id: 'pacote-atual', label: `Todas (${allCards.length})` },
+              { id: 'diario', label: `Diárias 06h/18h (${grouped.diario.length})` },
+              { id: 'semanal', label: `Domingo (${grouped.semanal.length})` },
+              { id: 'balneabilidade', label: `Balneabilidade (${grouped.balneabilidade.length})` },
+              { id: 'mensal-inst', label: `Mensal & Inst. (${grouped.mensalInst.length})` },
             ].map((tab) => {
               const active =
                 tab.id === 'pacote-atual'
-                  ? subSection === 'pacote-atual' || subSection === 'all'
+                  ? subSection === 'pacote-atual' || subSection === 'all' || !subSection
                   : subSection === tab.id;
               return (
                 <button
@@ -280,9 +411,49 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
           </div>
         </div>
 
+        {/* Atalhos de Download por Carrossel / Sequência */}
+        {(carrosselTecnicoSlides.length >= 2 || cartaSinoticaSlides.length >= 2) && (
+          <div className="flex flex-wrap items-center gap-2.5 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-xl px-4 py-2.5 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#14213D] dark:text-white">
+              <Layers className="w-3.5 h-3.5 text-[#FF8244]" />
+              <span>Pacotes em Sequência:</span>
+            </span>
+            {cartaSinoticaSlides.length >= 2 && (
+              <button
+                type="button"
+                onClick={() => handleDownloadBatch(cartaSinoticaSlides, 'carta')}
+                disabled={downloadingBatch !== null}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-semibold bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] text-[#14213D] dark:text-white hover:border-[#FF8244] transition cursor-pointer disabled:opacity-60"
+              >
+                <Download className="w-3 h-3 text-[#FF8244]" />
+                <span>
+                  {downloadingBatch === 'carta'
+                    ? 'Baixando...'
+                    : `Carta Sinótica (${cartaSinoticaSlides.length} slides)`}
+                </span>
+              </button>
+            )}
+            {carrosselTecnicoSlides.length >= 2 && (
+              <button
+                type="button"
+                onClick={() => handleDownloadBatch(carrosselTecnicoSlides, 'tecnico')}
+                disabled={downloadingBatch !== null}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-semibold bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] text-[#14213D] dark:text-white hover:border-[#FF8244] transition cursor-pointer disabled:opacity-60"
+              >
+                <Download className="w-3 h-3 text-[#FF8244]" />
+                <span>
+                  {downloadingBatch === 'tecnico'
+                    ? 'Baixando...'
+                    : `Carrossel Técnico + Encerramento (${carrosselTecnicoSlides.length} slides)`}
+                </span>
+              </button>
+            )}
+          </div>
+        )}
+
         {!data && (
           <div className="p-8 text-center rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-dashed border-[#E5E5E5] dark:border-[#233354] text-sm text-slate-500 dark:text-[#E5E5E5]/70">
-            Carregando pacote diário de imagens 6K...
+            Carregando acervo oficial de imagens 6K...
           </div>
         )}
 
@@ -291,27 +462,21 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
             <AlertTriangle className="w-5 h-5 text-[#FF8244] shrink-0 mt-0.5" />
             <div className="space-y-1 text-sm">
               <div className="font-semibold text-[#14213D] dark:text-white">
-                {subSection === 'alertas-img'
-                  ? 'Nenhum alerta oficial do INMET ou da Marinha (Área Delta) vigente nesta edição'
-                  : 'Nenhuma imagem disponível nesta filtragem'}
+                Nenhuma arte nesta filtragem no momento
               </div>
               <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 leading-relaxed">
-                Seguindo exatamente a regra da produção automática, os cards de <strong>Alerta - INMET</strong> e <strong>Alerta - MARINHA</strong> só são gerados quando existe aviso ativo para Rio das Ostras (`IBGE 3304524`) ou para a Área Delta.
+                Cards condicionais (Alertas INMET, Marinha, Ventos ≥ 40 km/h e Sensação Térmica ≥ 32°C) só aparecem quando o critério meteorológico está ativo para Rio das Ostras.
               </p>
             </div>
           </div>
         )}
 
         {visibleCards.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
             {visibleCards.map((card) => {
               const imgUrl = buildImageUrl(card, data);
-              const badgeTone =
-                card.categoria === 'inmet'
-                  ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
-                  : card.categoria === 'marinha'
-                    ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30'
-                    : 'bg-[#14213D]/10 dark:bg-white/10 text-[#14213D] dark:text-white border-[#14213D]/20 dark:border-white/20';
+              const badge = getCardBadge(card);
+              const aspectCls = getPreviewAspectClass(card);
 
               return (
                 <article
@@ -321,12 +486,8 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                   {/* Topo do Card */}
                   <div className="px-4 pt-4 pb-3 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                      <span className={`px-2.5 py-0.5 rounded-full font-semibold border ${badgeTone}`}>
-                        {card.categoria === 'diario'
-                          ? 'Previsão Diária · Azul 6K'
-                          : card.categoria === 'inmet'
-                            ? 'Alerta INMET · 6K'
-                            : 'Alerta Marinha · 6K'}
+                      <span className={`px-2.5 py-0.5 rounded-full font-semibold border ${badge.cls}`}>
+                        {badge.label}
                       </span>
                       <span className="font-mono text-slate-500 dark:text-[#E5E5E5]/65 tabular-nums">
                         {card.largura}×{card.altura} · {formatBytesMb(card.tamanho_bytes)}
@@ -341,18 +502,18 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                     )}
                   </div>
 
-                  {/* Preview 9:16 Fiel ao Template Original */}
+                  {/* Preview Fiel ao Formato Nativo (9:16 Story, 4:5 Post ou Horizontal Cartão) */}
                   <div className="px-4">
                     <button
                       type="button"
                       onClick={() => setZoomCard(card)}
-                      className="group relative w-full rounded-xl overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-[#14213D] cursor-zoom-in block shadow-xs"
-                      title="Clique para ampliar a imagem 6K em tela cheia"
+                      className="group relative w-full rounded-xl overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-[#283964] cursor-zoom-in block shadow-xs"
+                      title="Clique para ampliar em tela cheia (6K)"
                     >
                       <img
                         src={imgUrl}
                         alt={card.titulo}
-                        className="w-full aspect-[9/16] object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+                        className={`w-full ${aspectCls} transition-transform duration-300 group-hover:scale-[1.015]`}
                         loading="lazy"
                       />
                       <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 text-white text-[11px] font-semibold backdrop-blur-xs opacity-85 group-hover:opacity-100 transition">
@@ -425,22 +586,46 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
           </div>
         )}
 
-        {/* Rodapé informativo quando não houver alertas INMET/Marinha */}
-        {data && (inmetCount === 0 || marinhaCount === 0) && visibleCards.length > 0 && (
+        {/* Rodapé de Monitoramento das Regras Condicionais */}
+        {data && (
           <div className="pt-3 border-t border-[#E5E5E5] dark:border-[#233354] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500 dark:text-[#E5E5E5]/70">
-            {inmetCount === 0 && (
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>
-                  <strong>INMET:</strong> nenhum alerta vigente para Rio das Ostras nesta janela (card não emitido).
-                </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className={`w-2 h-2 rounded-full ${inmetCount > 0 ? 'bg-amber-500' : 'bg-emerald-500'}`} />
+              <span>
+                <strong>INMET:</strong>{' '}
+                {inmetCount > 0 ? `${inmetCount} alerta(s) ativo(s)` : 'nenhum alerta vigente (não emitido)'}
               </span>
-            )}
-            {marinhaCount === 0 && (
+            </span>
+
+            <span className="inline-flex items-center gap-1.5">
+              <span className={`w-2 h-2 rounded-full ${marinhaCount > 0 ? 'bg-sky-500' : 'bg-emerald-500'}`} />
+              <span>
+                <strong>Marinha (Área Delta):</strong>{' '}
+                {marinhaCount > 0 ? `${marinhaCount} aviso(s) ativo(s)` : 'nenhum aviso vigente (não emitido)'}
+              </span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5">
+              <span className={`w-2 h-2 rounded-full ${ventoAtivo ? 'bg-cyan-500' : 'bg-emerald-500'}`} />
+              <span>
+                <strong>Ventos Fortes:</strong>{' '}
+                {ventoAtivo ? 'registro ≥ 40 km/h emitido' : 'abaixo de 40 km/h na rede (não emitido)'}
+              </span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5">
+              <span className={`w-2 h-2 rounded-full ${calorAtivo ? 'bg-[#FF8244]' : 'bg-emerald-500'}`} />
+              <span>
+                <strong>Sensação Térmica:</strong>{' '}
+                {calorAtivo ? 'alerta de calor (IC ≥ 32°C) ativo' : 'conforto térmico (não emitido)'}
+              </span>
+            </span>
+
+            {sf?.balneabilidade_boletim && (
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>
-                  <strong>Marinha (Área Delta):</strong> nenhum aviso de mau tempo ativo nesta janela (card não emitido).
+                  <strong>INEA Balneabilidade:</strong> {sf.balneabilidade_boletim}
                 </span>
               </span>
             )}
