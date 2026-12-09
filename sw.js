@@ -1,8 +1,8 @@
-const CACHE_NAME = 'meteo-ostras-v338';
+const CACHE_NAME = 'meteo-ostras-v339';
 const STATIC_ASSETS = [
   './index.html',
-  './assets/index-Cfy1bmK9.js',
-  './assets/index-tQ-6L8W5.css',
+  './assets/index-BGvwx6IY.js',
+  './assets/index-D-dig1xA.css',
   './img/logo-dark-text.png',
   './img/logo-transparent.png',
   './img/logo.png',
@@ -86,7 +86,7 @@ self.addEventListener('fetch', event => {
   }
 
   // 2. DADOS JSON / TELEMETRIA: Network-first com fallback
-  if (url.pathname.includes('/data/') || url.pathname.endsWith('.json')) {
+  if (url.pathname.includes('/data/') || url.pathname.includes('/img/imagens_diarias/') || url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(event.request)
         .then(response => {

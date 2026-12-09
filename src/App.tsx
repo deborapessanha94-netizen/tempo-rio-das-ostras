@@ -23,6 +23,7 @@ import {
   Film,
   Flame,
   Gauge,
+  Images,
   Info,
   MapPin,
   Menu,
@@ -50,6 +51,7 @@ import {
   BalneabilidadeDataset,
   BoletimMetadata,
   BoletimTurnoRow,
+  DailyImagesDataset,
   EstacaoPluvio,
   HistoricoEstacoesDataset,
   IneaCheiasStation,
@@ -70,6 +72,7 @@ import {
   fetchBasinRiversLive,
   fetchBoletimMetaLive,
   fetchHistoricoLive,
+  fetchImagensDiariasLive,
   fetchInmetAvisosLive,
   fetchMarinhaAvisosLive,
   loadAllLiveSiteData,
@@ -128,8 +131,9 @@ import { SocialExportModal } from './components/SocialExportModal';
 import { PwaInstallModal } from './components/PwaInstallModal';
 import { HeatStationsMap } from './components/HeatStationsMap';
 import { WindRoseChart } from './components/WindRoseChart';
+import { DailyImagesSection } from './components/DailyImagesSection';
 
-type SectionTab = 'previsao' | 'chuva' | 'rio' | 'orla' | 'alertas' | 'calor' | 'vento' | 'boletim' | 'panorama';
+type SectionTab = 'previsao' | 'chuva' | 'rio' | 'orla' | 'alertas' | 'calor' | 'vento' | 'boletim' | 'imagens' | 'panorama';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
 
 const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -141,6 +145,7 @@ const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ cl
   { id: 'calor', label: 'Índices de Calor', icon: Flame },
   { id: 'vento', label: 'Rosa dos Ventos', icon: Compass },
   { id: 'boletim', label: 'Boletim 16 Turnos', icon: CalendarClock },
+  { id: 'imagens', label: 'Imagens Diárias', icon: Images },
   { id: 'panorama', label: 'Panorama Mensal', icon: Film },
 ];
 
@@ -197,6 +202,11 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
     { id: 'meteogramas', label: 'Meteogramas Numéricos', shortLabel: 'Meteogramas' },
     { id: 'telefones', label: 'Telefones Úteis & Pronta Resposta', shortLabel: 'Telefones' },
     { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
+  ],
+  imagens: [
+    { id: 'pacote-atual', label: 'Todas Prontas (06h / 18h)', shortLabel: 'Prontas Agora' },
+    { id: 'diario', label: 'Previsão Diária 6K (Azul)', shortLabel: 'Previsão 6K' },
+    { id: 'alertas-img', label: 'Alertas Oficiais 6K (INMET & Marinha)', shortLabel: 'Alertas 6K' },
   ],
   panorama: [
     { id: 'video', label: 'Vídeo Reels (9:16)', shortLabel: 'Vídeo' },
@@ -362,7 +372,7 @@ export default function App() {
     try {
       const p = new URLSearchParams(window.location.search);
       const t = p.get('tab') as SectionTab;
-      if (t && ['previsao', 'chuva', 'rio', 'orla', 'alertas', 'calor', 'vento', 'boletim', 'panorama'].includes(t)) return t;
+      if (t && ['previsao', 'chuva', 'rio', 'orla', 'alertas', 'calor', 'vento', 'boletim', 'imagens', 'panorama'].includes(t)) return t;
     } catch {}
     return 'previsao';
   });
@@ -376,6 +386,7 @@ export default function App() {
       calor: 'agora',
       vento: 'rosa',
       boletim: 'turnos',
+      imagens: 'pacote-atual',
       panorama: 'video',
     };
     try {
@@ -443,6 +454,7 @@ export default function App() {
   const [historico, setHistorico] = useState<HistoricoEstacoesDataset | null>(null);
   const [heatIndices, setHeatIndices] = useState<HeatIndicesDataset | null>(null);
   const [windRoseData, setWindRoseData] = useState<WindRoseDataset | null>(null);
+  const [imagensDiarias, setImagensDiarias] = useState<DailyImagesDataset | null>(null);
   const [openMeteo, setOpenMeteo] = useState<OpenMeteoData | null>(null);
 
   // Inner controls
@@ -840,6 +852,7 @@ export default function App() {
       }
       if (res.heatIndices) setHeatIndices(res.heatIndices);
       if (res.windRose) setWindRoseData(res.windRose);
+      if (res.imagensDiarias) setImagensDiarias(res.imagensDiarias);
       if (res.openMeteo) setOpenMeteo(res.openMeteo);
     } finally {
       setLoading(false);
@@ -920,6 +933,11 @@ export default function App() {
     }
     if (activeTab === 'alertas' || activeTab === 'orla' || activeTab === 'rio') {
       refreshAlertasLive();
+    }
+    if (activeTab === 'imagens') {
+      fetchImagensDiariasLive().then((imgs) => {
+        if (imgs) setImagensDiarias(imgs);
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab, activeSub.chuva]);
@@ -2088,6 +2106,17 @@ export default function App() {
                             }`}
                           >
                             {liveWindRose?.rede?.periodos?.hoje?.dir_predominante}
+                          </span>
+                        )}
+                        {item.id === 'imagens' && (imagensDiarias?.cards?.length || 0) > 0 && (
+                          <span
+                            className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold tabular-nums shrink-0 ${
+                              isActive
+                                ? 'bg-white/20 text-white dark:bg-[#000000]/15 dark:text-[#000000]'
+                                : 'bg-[#FF8244]/15 text-[#FF8244]'
+                            }`}
+                          >
+                            {imagensDiarias?.cards?.length}
                           </span>
                         )}
                       </span>
@@ -10593,6 +10622,17 @@ export default function App() {
               </section>
             )}
           </div>
+        )}
+
+        {/* ================= ABA: IMAGENS DIÁRIAS 6K ================= */}
+        {activeTab === 'imagens' && (
+          <DailyImagesSection
+            data={imagensDiarias}
+            subSection={subSection}
+            onSelectSub={(s) => setSubForTab('imagens', s)}
+            onSync={() => fetchAll(false)}
+            syncing={syncing}
+          />
         )}
 
         {/* ================= ABA 7: PANORAMA DO CLIMA ================= */}

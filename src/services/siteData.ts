@@ -627,6 +627,50 @@ export interface GlobalNwpDataset {
   };
 }
 
+export interface DailyImageCard {
+  id: string;
+  categoria: 'diario' | 'inmet' | 'marinha' | string;
+  titulo: string;
+  subtitulo?: string;
+  fonte?: string;
+  severidade?: string;
+  aviso_codigo?: string;
+  download_filename: string;
+  data_br?: string;
+  dia_semana?: string;
+  data_iso?: string;
+  largura: number;
+  altura: number;
+  tamanho_bytes?: number;
+  texto_resumo?: string;
+  paragrafos?: string[];
+  arquivo_rel: string;
+}
+
+export interface DailyImagesDataset {
+  versao: number;
+  slot_key: string;
+  turno: 'manha' | 'noite' | string;
+  turno_titulo: string;
+  horario_programado: string;
+  proxima_atualizacao_label: string;
+  atualizado_em_brt: string;
+  atualizado_em_utc: string;
+  boletim_emissao?: string;
+  data_alvo_iso: string;
+  data_alvo_br: string;
+  dia_semana?: string;
+  formato_padrao: string;
+  total_imagens: number;
+  status_fontes?: {
+    diario_gerado?: boolean;
+    inmet_ativos?: number;
+    marinha_delta_ativos?: number;
+  };
+  cards: DailyImageCard[];
+  _assetBaseUrl?: string;
+}
+
 export interface OpenMeteoData {
   current?: {
     time: string;
@@ -743,6 +787,23 @@ export async function fetchBoletimMetaLive(): Promise<BoletimMetadata | null> {
   );
 }
 
+export async function fetchImagensDiariasLive(): Promise<DailyImagesDataset | null> {
+  const ts = Date.now();
+  const [localRes, rawRes] = await Promise.all([
+    fetchJsonSafe<DailyImagesDataset>(`${SITE_BASE}/data/imagens_diarias.json?t=${ts}`),
+    fetchJsonSafe<DailyImagesDataset>(`${RAW_REPO_DATA_BASE}/data/imagens_diarias.json?t=${ts}`),
+  ]);
+  if (localRes && rawRes) {
+    const rawNewer = parseIsoMs(rawRes.atualizado_em_utc) > parseIsoMs(localRes.atualizado_em_utc);
+    return rawNewer
+      ? { ...rawRes, _assetBaseUrl: RAW_REPO_DATA_BASE }
+      : { ...localRes, _assetBaseUrl: SITE_BASE };
+  }
+  if (rawRes) return { ...rawRes, _assetBaseUrl: RAW_REPO_DATA_BASE };
+  if (localRes) return { ...localRes, _assetBaseUrl: SITE_BASE };
+  return null;
+}
+
 export async function fetchHistoricoLive(): Promise<HistoricoEstacoesDataset | null> {
   return fetchLatestRepoJson<HistoricoEstacoesDataset>(
     'data/historico_estacoes.json',
@@ -823,6 +884,7 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
     historico,
     heatIndices,
     windRose,
+    imagensDiarias,
     openMeteo,
     liveGlobalNwp,
     liveInmetForecastPayload,
@@ -853,6 +915,7 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
     fetchLatestRepoJson<WindRoseDataset>('data/wind_rose.json', (item) =>
       parseIsoMs(item.atualizacao_iso)
     ),
+    fetchImagensDiariasLive(),
     fetchJsonSafe<OpenMeteoData>(
       'https://api.open-meteo.com/v1/forecast?latitude=-22.5269&longitude=-41.945&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,apparent_temperature,surface_pressure,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=temperature_2m_max,temperature_2m_min,wind_speed_10m_max,uv_index_max&timezone=America%2FSao_Paulo&forecast_days=8'
     ),
@@ -900,6 +963,7 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
     historico,
     heatIndices,
     windRose,
+    imagensDiarias,
     openMeteo: harmonizedOpenMeteo,
   };
 }

@@ -1,0 +1,47 @@
+{
+  "versao": 1,
+  "slot_key": "2026-12-09_06h",
+  "turno": "manha",
+  "turno_titulo": "Edição Manhã (06:00) · Hoje",
+  "horario_programado": "06:00",
+  "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
+  "atualizado_em_brt": "09/12/2026 às 10:02 BRT",
+  "atualizado_em_utc": "2026-12-09T13:02:20Z",
+  "boletim_emissao": "09/12/2026 às 06:34h",
+  "data_alvo_iso": "2026-12-09",
+  "data_alvo_br": "09/12/2026",
+  "dia_semana": "Quarta-feira",
+  "formato_padrao": "3375 × 6000 px (PNG 6K · 9:16)",
+  "total_imagens": 1,
+  "status_fontes": {
+    "diario_gerado": true,
+    "inmet_ativos": 0,
+    "marinha_delta_ativos": 0
+  },
+  "cards": [
+    {
+      "id": "diario",
+      "categoria": "diario",
+      "titulo": "Previsão Diária — Quarta-feira 09/12/2026",
+      "subtitulo": "Panorama em linguagem acessível · Modelo Azul 6K",
+      "fonte": "INMET, CPTEC, CHM, CEMADEN e INEA",
+      "download_filename": "DIARIO_09_12_2026.png",
+      "data_br": "09/12/2026",
+      "dia_semana": "Quarta-feira",
+      "data_iso": "2026-12-09",
+      "largura": 3375,
+      "altura": 6000,
+      "texto_resumo": "Nesta quarta-feira, a aproximação e a passagem de uma frente fria ligada a um ciclone em alto-mar mudam aos poucos a direção dos ventos, mantendo calor ao longo do dia antes do aumento de nuvens e da chegada de chuva entre a tarde e a noite. Há previsão de chuva fraca, com possibilidade de pancadas pontuais e trovoadas. As temperaturas ficam em queda, variando entre mínima de 18°C ao amanhecer e máxima de 27°C à tarde. Na região rural, oscilam entre 16°C e 25°C. A umidade relativa do ar oscila entre 74% no período da tarde e 92% na madrugada. Os ventos estarão fracos, com rajadas moderadas de até 40 km/h. O mar estará calmo a moderado.",
+      "paragrafos": [
+        "Nesta quarta-feira, a aproximação e a passagem de uma frente fria ligada a um ciclone em alto-mar mudam aos poucos a direção dos ventos, mantendo calor ao longo do dia antes do aumento de nuvens e da chegada de chuva entre a tarde e a noite.",
+        "Há previsão de chuva fraca, com possibilidade de pancadas pontuais e trovoadas.",
+        "As temperaturas ficam em queda, variando entre mínima de 18°C ao amanhecer e máxima de 27°C à tarde. Na região rural, oscilam entre 16°C e 25°C.",
+        "A umidade relativa do ar oscila entre 74% no período da tarde e 92% na madrugada.",
+        "Os ventos estarão fracos, com rajadas moderadas de até 40 km/h.",
+        "O mar estará calmo a moderado."
+      ],
+      "arquivo_rel": "img/imagens_diarias/diario_atual.png",
+      "tamanho_bytes": 726780
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+name: Imagens Diárias 6K do Portal (06:00 Manhã e 18:00 Noite BRT)
+
+on:
+  schedule:
+    # Janela 06:00 BRT (09:00 UTC) — Previsão & Alertas de HOJE
+    - cron: '0 9 * * *'
+    - cron: '12 9 * * *'
+    - cron: '28 9 * * *'
+    - cron: '45 9 * * *'
+    # Janela 18:00 BRT (21:00 UTC) — Previsão & Alertas de AMANHÃ
+    - cron: '0 21 * * *'
+    - cron: '12 21 * * *'
+    - cron: '28 21 * * *'
+    - cron: '45 21 * * *'
+  workflow_dispatch:
+    inputs:
+      turno:
+        description: 'Turno da edição (auto, manha=06h Hoje, noite=18h Amanhã)'
+        required: true
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - manha
+          - noite
+      force:
+        description: 'Forçar regeração mesmo se o turno de hoje já estiver publicado'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: site-imagens-diarias-6k
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar_imagens_diarias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+
+      - name: Configurar Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Guarda Idempotente de Slot (06:00 / 18:00 BRT)
+        id: guard
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TURNO: ${{ inputs.turno }}
+          INPUT_FORCE: ${{ inputs.force }}
+        run: |
+          TURNO_VAL="${INPUT_TURNO:-auto}"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            TURNO_VAL="auto"
+          fi
+          EXTRA=""
+          if [ "$INPUT_FORCE" = "true" ]; then
+            EXTRA="--force"
+          fi
+          python scripts/publish_daily_images_site.py --check-guard-only "--turno=${TURNO_VAL}" $EXTRA
+
+      - name: Instalar Dependências Python (Pillow, NumPy, Matplotlib)
+        if: steps.guard.outputs.should_run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow numpy matplotlib pandas pypdf openpyxl reportlab || true
+
+      - name: Verificar Navegador Headless para Mapas Oficiais (INMET / CHM)
+        if: steps.guard.outputs.should_run == 'true'
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "Chrome encontrado: $(google-chrome --version)"
+          elif command -v chromium-browser >/dev/null 2>&1; then
+            echo "Chromium encontrado: $(chromium-browser --version)"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq chromium-browser || true
+          fi
+
+      - name: Atualizar Boletim e Alertas Antes de Gerar Imagens
+        if: steps.guard.outputs.should_run == 'true'
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python scripts/marinha_service.py || true
+          python scripts/sync_data.py --alerts-only || true
+          python scripts/collector.py --skip-auto-bulletin || true
+          python scripts/auto_bulletin.py || true
+
+      - name: Gerar Imagens 6K (3375x6000 PNG) e Manifesto do Portal
+        if: steps.guard.outputs.should_run == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TURNO: ${{ inputs.turno }}
+          INPUT_FORCE: ${{ inputs.force }}
+        run: |
+          TURNO_VAL="${INPUT_TURNO:-auto}"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            TURNO_VAL="auto"
+          fi
+          EXTRA=""
+          if [ "$INPUT_FORCE" = "true" ]; then
+            EXTRA="--force"
+          fi
+          python scripts/publish_daily_images_site.py "--turno=${TURNO_VAL}" $EXTRA
+
+      - name: Publicar Imagens Diárias e Dados no Repositório
+        if: steps.guard.outputs.should_run == 'true'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add img/imagens_diarias/ data/imagens_diarias.json data/boletim_metadata.json data/boletim_oficial.json data/inmet_avisos.json data/marinha_avisos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(imagens): atualizar cards 6K diarios (${{ steps.guard.outputs.slot_key }}) [skip ci]"
+            for attempt in 1 2 3; do
+              if git push origin main; then
+                exit 0
+              fi
+              git fetch origin main
+              git rebase origin/main -X theirs || (git rebase --abort || true; git merge -X ours origin/main --no-edit)
+            done
+          else
+            echo "Nenhuma alteração nas imagens diárias para publicar."
+          fi
