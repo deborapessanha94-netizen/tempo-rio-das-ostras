@@ -15,62 +15,12 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "09/12/2026 às 06:38h BRT",
-  "atualizacao_utc": "2026-12-09T09:38:07.794334+00:00",
+  "atualizacao_brt": "09/12/2026 às 10:20h BRT",
+  "atualizacao_utc": "2026-12-09T13:20:43.865848+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 4,
   "avisos_ativos": [],
   "todos_avisos": [
-    {
-      "numero": "849/2026",
-      "tipo": "VENTO MUITO FORTE",
-      "area_grupo": "Área Sul Oceânica",
-      "areas_abrangidas": [
-        "Área Sul Oceânica"
-      ],
-      "area": "Área Sul Oceânica (Setor Oceânico)",
-      "eh_area_delta": false,
-      "forca": "NW/SW FORÇA 8/9 BEAUFORT",
-      "rajadas": "75 a 88 km/h (Força 8 a 9)",
-      "mar_ondas": "2,0 a 2,5 m (Agitado)",
-      "ondas": "2,0 a 2,5 m (Agitado)",
-      "emissao": "1500Z - SEG - 07/DEZ/2026",
-      "inicio_utc": "2026-12-07T18:00:00Z",
-      "fim_utc": "2026-12-09T12:00:00Z",
-      "inicio_br": "07/12 às 15:00h",
-      "fim_br": "09/12 às 09:00h",
-      "status_vigencia": "Em Vigor",
-      "periodo": "De 07/12 às 15:00h até 09/12 às 09:00h",
-      "validade": "Aviso nº 849/2026 válido até 09/12 às 09:00h",
-      "restricao": "Atenção a pescadores, navegantes e banhistas: NW/SW FORÇA 8/9 BEAUFORT (75 a 88 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
-      "texto": "AVISO NR 849/2026 AVISO DE VENTO MUITO FORTE/DURO EMITIDO ÀS 1500Z - SEG - 07/DEZ/2026 ÁREA OCEÂNICA ENTRE 32S043W, 36S037W, 36S030W, 29S030W E 28S 038W A PARTIR DE 071800Z. VENTO NW/SW FORÇA 8/9. VÁLIDO ATÉ 091200Z.",
-      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
-    },
-    {
-      "numero": "847/2026",
-      "tipo": "MAR MUITO GROSSO",
-      "area_grupo": "Área Sul Oceânica",
-      "areas_abrangidas": [
-        "Área Sul Oceânica"
-      ],
-      "area": "Área Sul Oceânica (Setor Oceânico)",
-      "eh_area_delta": false,
-      "forca": "FORÇA 4-5 BEAUFORT",
-      "rajadas": "Até 45 km/h",
-      "mar_ondas": "NW/W 4,0 a 5,0 m (Mar Muito Grosso)",
-      "ondas": "NW/W 4,0 a 5,0 m (Mar Muito Grosso)",
-      "emissao": "1500Z - SEG - 07/DEZ/2026",
-      "inicio_utc": "2026-12-08T12:00:00Z",
-      "fim_utc": "2026-12-09T12:00:00Z",
-      "inicio_br": "08/12 às 09:00h",
-      "fim_br": "09/12 às 09:00h",
-      "status_vigencia": "Em Vigor",
-      "periodo": "De 08/12 às 09:00h até 09/12 às 09:00h",
-      "validade": "Aviso nº 847/2026 válido até 09/12 às 09:00h",
-      "restricao": "Mar agitado com ondas de NW/W 4,0 a 5,0 m (Mar Muito Grosso) e força 4-5 beaufort. Evite navegação de pequeno porte.",
-      "texto": "AVISO NR 847/2026 AVISO DE MAR MUITO GROSSO EMITIDO ÀS 1500Z - SEG - 07/DEZ/2026 ÁREA OCEÂNICA ENTRE 31S030W, 31S026W, 36S020W E 36S030W A PARTIR DE 081200Z. ONDAS DE NW/W 4.0/5.0 METROS. VÁLIDO ATÉ 091200Z.",
-      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
-    },
     {
       "numero": "851/2026",
       "tipo": "VENTO FORTE",
@@ -90,7 +40,7 @@
       "fim_utc": "2026-12-11T00:00:00Z",
       "inicio_br": "09/12 às 09:00h",
       "fim_br": "10/12 às 21:00h",
-      "status_vigencia": "Programado",
+      "status_vigencia": "Em Vigor",
       "periodo": "De 09/12 às 09:00h até 10/12 às 21:00h",
       "validade": "Aviso nº 851/2026 válido até 10/12 às 21:00h",
       "restricao": "Atenção a pescadores, navegantes e banhistas: NE/N FORÇA 7 COM RAJADAS FORÇA 8 (62 a 74 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
@@ -121,6 +71,56 @@
       "restricao": "Mar agitado com ondas de SW/SE 3,0 a 4,0 m (Mar Grosso) e força 4-5 beaufort. Evite navegação de pequeno porte.",
       "texto": "AVISO NR 850/2026 AVISO DE MAR GROSSO EMITIDO ÀS 1300Z - TER - 08/DEZ/2026 ÁREA OCEÂNICA ENTRE 34S052.5W, 29S048W, 31S043W E 36S048W A PARTIR DE 100000Z. ONDAS DE SW/SE 3.0/4.0 METROS. VÁLIDO ATÉ 111200Z.",
       "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
+    },
+    {
+      "numero": "852/2026",
+      "tipo": "VENTO FORTE",
+      "area_grupo": "Área Bravo",
+      "areas_abrangidas": [
+        "Área Bravo"
+      ],
+      "area": "Área Bravo (Setor Oceânico)",
+      "eh_area_delta": false,
+      "forca": "NE/N FORÇA 7 COM RAJADAS FORÇA 8",
+      "rajadas": "62 a 74 km/h (Força 7/8)",
+      "mar_ondas": "2,0 a 2,5 m (Agitado)",
+      "ondas": "2,0 a 2,5 m (Agitado)",
+      "emissao": "1200Z - QUA - 09/DEZ/2026",
+      "inicio_utc": "2026-12-10T00:00:00Z",
+      "fim_utc": "2026-12-11T00:00:00Z",
+      "inicio_br": "09/12 às 21:00h",
+      "fim_br": "10/12 às 21:00h",
+      "status_vigencia": "Programado",
+      "periodo": "De 09/12 às 21:00h até 10/12 às 21:00h",
+      "validade": "Aviso nº 852/2026 válido até 10/12 às 21:00h",
+      "restricao": "Atenção a pescadores, navegantes e banhistas: NE/N FORÇA 7 COM RAJADAS FORÇA 8 (62 a 74 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
+      "texto": "AVISO NR 852/2026 AVISO DE VENTO FORTE EMITIDO ÀS 1200Z - QUA - 09/DEZ/2026 ÁREA OCEÂNICA ENTRE 28.5S048.5W, 26.5S045W, 26S038W E 31S043W A PARTIR DE 100000Z. VENTO NE/N FORÇA 7 COM RAJADAS FORÇA 8. VÁLIDO ATÉ 110000Z.",
+      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
+    },
+    {
+      "numero": "853/2026",
+      "tipo": "VENTO MUITO FORTE",
+      "area_grupo": "Área Sul Oceânica",
+      "areas_abrangidas": [
+        "Área Sul Oceânica"
+      ],
+      "area": "Área Sul Oceânica (Setor Oceânico)",
+      "eh_area_delta": false,
+      "forca": "FORÇA 8 BEAUFORT",
+      "rajadas": "62 a 74 km/h (Força 8)",
+      "mar_ondas": "2,0 a 2,5 m (Agitado)",
+      "ondas": "2,0 a 2,5 m (Agitado)",
+      "emissao": "1200Z - QUA - 09/DEZ/2026",
+      "inicio_utc": "2026-12-10T12:00:00Z",
+      "fim_utc": "2026-12-12T00:00:00Z",
+      "inicio_br": "10/12 às 09:00h",
+      "fim_br": "11/12 às 21:00h",
+      "status_vigencia": "Programado",
+      "periodo": "De 10/12 às 09:00h até 11/12 às 21:00h",
+      "validade": "Aviso nº 853/2026 válido até 11/12 às 21:00h",
+      "restricao": "Atenção a pescadores, navegantes e banhistas: FORÇA 8 BEAUFORT (62 a 74 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
+      "texto": "AVISO NR 853/2026 AVISO DE VENTO MUITO FORTE EMITIDO ÀS 1200Z - QUA - 09/DEZ/2026 ÁREA OCEÂNICA ENTRE 32S042W, 36S048W, 36S030W E 32S030W A PARTIR DE 101200Z. VENTO NNW RONDANDO PARA SW/S FORÇA 8. VÁLIDO ATÉ 120000Z.",
+      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
     }
   ],
   "cartas_sinoticas": [
@@ -136,18 +136,7 @@
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_1.png",
       "analise": {
-        "dimensoes": "1500x2219",
-        "frente_fria_pixels_se": 376,
-        "frente_fria_pixels_rj_delta": 66,
-        "frente_fria_dist_rj_km": 387.0,
-        "frente_fria_na_area_delta": true,
-        "frente_fria_no_sudeste": true,
-        "frente_fria_alcance_lat": -24.5,
-        "baixas_ou_frente_quente_se_px": 0,
-        "zcit_ativa": true,
-        "classificacao_sinotica": "Frente Fria na Área Delta / Litoral RJ",
-        "resumo_tecnico": "Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W).",
-        "frente_fria_alcance_lon": -45.0
+        "erro": "Pillow indisponível"
       }
     },
     {
@@ -162,18 +151,7 @@
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_2.png",
       "analise": {
-        "dimensoes": "1500x2219",
-        "frente_fria_pixels_se": 98,
-        "frente_fria_pixels_rj_delta": 0,
-        "frente_fria_dist_rj_km": 1627.0,
-        "frente_fria_na_area_delta": false,
-        "frente_fria_no_sudeste": true,
-        "frente_fria_alcance_lat": -31.7,
-        "baixas_ou_frente_quente_se_px": 0,
-        "zcit_ativa": true,
-        "classificacao_sinotica": "Frente Fria em Aproximação pelo Sudeste/Sul",
-        "resumo_tecnico": "Sistema frontal avançando pelo Sudeste/Sul a ~1627 km de Rio das Ostras.",
-        "frente_fria_alcance_lon": -28.0
+        "erro": "Pillow indisponível"
       }
     }
   ],
@@ -183,10 +161,10 @@
     "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
     "portal_status": "cloudflare_challenge_block",
     "portal_bloqueado_cloudflare": true,
-    "frente_fria_ativa_rj_delta": true,
-    "frente_fria_no_sudeste": true,
-    "frente_fria_dist_atual_km": 387.0,
-    "frente_fria_dist_anterior_km": 1627.0,
-    "evolucao_sinotica": "Comparativo das 2 últimas Cartas Sinóticas da Marinha (02/12 00 UTC → 03/12 00 UTC): avanço frontal significativo de ~1240 km em direção ao RJ (frente fria passou de ~1627 km para ~387 km de Rio das Ostras). Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W)."
+    "frente_fria_ativa_rj_delta": false,
+    "frente_fria_no_sudeste": false,
+    "frente_fria_dist_atual_km": null,
+    "frente_fria_dist_anterior_km": null,
+    "evolucao_sinotica": "Cartas Sinóticas da Marinha (02/12 00 UTC e 03/12 00 UTC):"
   }
 }
