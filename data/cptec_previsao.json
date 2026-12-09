@@ -35,8 +35,80 @@
   "id_cidade": 3866,
   "id_ibge": 3304524,
   "url_portal": "https://www.cptec.inpe.br/",
-  "hoje": {},
-  "proximos_dias": [],
+  "hoje": {
+    "id_cidade": 3866,
+    "id_ibge": 3304524,
+    "latitude": "-22.52690",
+    "longitude": "-41.94500",
+    "cidade": "Rio das Ostras",
+    "uf": "RJ",
+    "probabilidade_chuva": 5,
+    "precipitacao_acumulada": "0",
+    "indice_uv": 13,
+    "temperatura_max": "28",
+    "temperatura_min": "21",
+    "vento": "5",
+    "umidade": 80,
+    "temperatura_prev": "28",
+    "sensacao_termica": "26",
+    "hora_atual": "2026-12-09T20:00:00.000Z"
+  },
+  "proximos_dias": [
+    {
+      "data_atual": "10",
+      "semana_dia": "Qui",
+      "probabilidade_chuva": 5,
+      "temperatura_max": "33",
+      "temperatura_min": "23",
+      "umidade": 68,
+      "indice_uv": 13
+    },
+    {
+      "data_atual": "11",
+      "semana_dia": "Sex",
+      "probabilidade_chuva": 30,
+      "temperatura_max": "33",
+      "temperatura_min": "25",
+      "umidade": 68,
+      "indice_uv": 13
+    },
+    {
+      "data_atual": "12",
+      "semana_dia": "Sáb",
+      "probabilidade_chuva": 5,
+      "temperatura_max": "30",
+      "temperatura_min": "24",
+      "umidade": 78,
+      "indice_uv": 13
+    },
+    {
+      "data_atual": "13",
+      "semana_dia": "Dom",
+      "probabilidade_chuva": 5,
+      "temperatura_max": "30",
+      "temperatura_min": "23",
+      "umidade": 81,
+      "indice_uv": 13
+    },
+    {
+      "data_atual": "14",
+      "semana_dia": "Seg",
+      "probabilidade_chuva": 5,
+      "temperatura_max": "32",
+      "temperatura_min": "24",
+      "umidade": 73,
+      "indice_uv": 14
+    },
+    {
+      "data_atual": "15",
+      "semana_dia": "Ter",
+      "probabilidade_chuva": 10,
+      "temperatura_max": "34",
+      "temperatura_min": "25",
+      "umidade": 65,
+      "indice_uv": 14
+    }
+  ],
   "meteograma_multimodel": {
     "area": "Rio/RJ",
     "data": [
