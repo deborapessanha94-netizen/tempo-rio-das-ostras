@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "09/12/2026 às 19:13 BRT",
-  "atualizado_em_utc": "2026-12-09T22:13:56Z",
+  "atualizado_em_brt": "09/12/2026 às 19:51 BRT",
+  "atualizado_em_utc": "2026-12-09T22:51:15Z",
   "boletim_emissao": "09/12/2026 às 17:40h",
   "data_alvo_iso": "2026-12-10",
   "data_alvo_br": "10/12/2026",
@@ -14,7 +14,7 @@
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 18,
   "grupos_chaves": {
-    "diario_06_18": "2026-12-09_18h",
+    "diario_06_18": "2026-12-09_18h_C26120900.png_353511cf",
     "semanal_domingo": "init_2026-12-09",
     "balneabilidade": "b20_2026-11-24_bc86909c4757",
     "mensal_elnino": "2026-12",
@@ -30,7 +30,7 @@
     "sensacao_termica_alerta": true,
     "semanal_gerado": true,
     "balneabilidade_boletim": "Boletim nº 20 · 24/11/2026",
-    "carta_sinotica_ref": "Carta Sinótica CHM - 00HMG 2026-12-03"
+    "carta_sinotica_ref": "Carta Sinótica CHM - 00HMG 2026-12-09"
   },
   "cards": [
     {
@@ -74,7 +74,7 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2925352
+      "tamanho_bytes": 2925342
     },
     {
       "id": "sensacao_termica",
@@ -126,30 +126,30 @@
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica CHM - 00HMG 2026-12-03",
+      "titulo": "Carta Sinótica CHM - 00HMG 2026-12-09",
       "subtitulo": "Carta Sinótica oficial da Marinha (CHM) · Slide 1/2 (6K)",
       "fonte": "CHM (Marinha do Brasil)",
-      "download_filename": "CARTA_SINOTICA_01_03_12_2026.png",
+      "download_filename": "CARTA_SINOTICA_01_09_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Carta Sinótica CHM - 00HMG 2026-12-03 — Carta de pressão ao nível do mar oficial da Marinha do Brasil (METAREA V).",
+      "texto_resumo": "Carta Sinótica CHM - 00HMG 2026-12-09 — Carta de pressão ao nível do mar oficial da Marinha do Brasil (METAREA V).",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_01.png",
-      "tamanho_bytes": 3777760
+      "tamanho_bytes": 3745583
     },
     {
       "id": "carta_sinotica_detalhamento",
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica CHM - 00HMG 2026-12-03 — Detalhamento",
+      "titulo": "Carta Sinótica CHM - 00HMG 2026-12-09 — Detalhamento",
       "subtitulo": "Leitura sinótica dos sistemas e reflexo na costa · Slide 2/2 (6K)",
-      "fonte": "CHM (Marinha do Brasil) & Modelos Sinóticos",
-      "download_filename": "CARTA_SINOTICA_DETALHAMENTO_03_12_2026.png",
+      "fonte": "CHM (Marinha do Brasil)",
+      "download_filename": "CARTA_SINOTICA_DETALHAMENTO_09_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta de 03/12/2026, 00Z, o destaque sinótico é Frente Fria na Área Delta / Litoral RJ. Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~387 km de Rio das Ostras, alcance norte em 24.5°S/45.0°W). Ao norte da METAREA V, a ZCIT segue ativa organizando instabilidades tropicais. A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 09/12 (Quarta-feira) a 16/12 (Quarta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Nesta quarta-feira, a aproximação e a passagem de uma frente fria ligada a um ciclone em alto-mar mudam aos poucos a direção dos ventos, mantendo calor ao longo do dia antes do aumento de nuvens e da chegada de chuva entre a tarde e a noite. No oceano e na orla de Rio das Ostras, as ondas ficam em 1,2 a 1,6 m (Moderado) (mar sem avisos de mau tempo vigentes na orla). Sem avisos de mau tempo da Marinha vigentes para a Área Delta no momento. Para quinta-feira – 10/12/2026, a tendência indica cenário em transição: Há previsão de pancadas de chuva moderada a forte, com risco de tempestade, raios e granizo isolado. Os ventos estarão fracos, com rajadas moderadas de até 40 km/h.",
+      "texto_resumo": "Na carta de 09/12/2026, 00Z, o sistema que comanda o tempo em Rio das Ostras é uma frente fria sobre o litoral do Rio de Janeiro, ligada a um ciclone extratropical em alto-mar (990 hPa) sobre o Atlântico Sul. O avanço desse sistema frontal quebra o bloqueio seco, aumenta a nebulosidade e organiza pancadas de chuva e trovoadas, com queda gradual das temperaturas. No mar, os ventos giram para o quadrante S/SE, moderados a fortes na retaguarda da frente, deixando o mar mais agitado e desativando temporariamente a ressurgência costeira. O centro de alta pressão (1022 hPa) no Atlântico Sul e na retaguarda pós-frontal regula o gradiente de pressão e impulsiona o transporte de umidade marítima em direção à costa. Ao norte da METAREA V, a ZCIT segue ativa organizando instabilidades tropicais próximo à faixa equatorial, sem impacto direto no Rio de Janeiro. A baixa térmica no interior sul-americano e norte da Argentina (1002 hPa) reforça a convergência de ar quente e úmido adiante da frente, sustentando nuvens de desenvolvimento vertical antes da entrada mais firme do ar pós-frontal. No extremo Atlântico Sul, ciclones profundos e frentes oceânicas (958 hPa e 990 hPa) seguem afastados e não atingem diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por eles pode chegar em 2 a 4 dias, com ondas maiores e séries mais espaçadas. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 858078
+      "tamanho_bytes": 884390
     },
     {
       "id": "semanal_story",

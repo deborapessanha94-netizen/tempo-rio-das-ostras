@@ -130,6 +130,17 @@ def compute_balneabilidade_key(baln_data):
     return f"b{num}_{dt}_{digest}"
 
 
+def compute_carta_key():
+    mar_local = load_local_json("data/marinha_avisos.json")
+    cartas = list((mar_local or {}).get("cartas_sinoticas") or [])
+    c0_arq = str((cartas[0] if cartas else {}).get("arquivo") or "")
+    c0_path = BASE_DIR / str((cartas[0] if cartas else {}).get("imagem_local") or "img/marinha/carta_sinotica_1.png")
+    c0_sig = ""
+    if c0_path.exists():
+        c0_sig = hashlib.sha256(c0_path.read_bytes()).hexdigest()[:8]
+    return f"{c0_arq}_{c0_sig}".strip("_")
+
+
 def compute_group_needs(old_manifest, slot, baln_data, force=False, skip_guard=False):
     old_keys = (old_manifest or {}).get("grupos_chaves") or {}
     old_cards = list((old_manifest or {}).get("cards") or [])
@@ -142,7 +153,8 @@ def compute_group_needs(old_manifest, slot, baln_data, force=False, skip_guard=F
             return False
         return all((BASE_DIR / c["arquivo_rel"]).exists() for c in g_cards if c.get("arquivo_rel"))
 
-    diario_key = slot["slot_key"]
+    carta_k = compute_carta_key()
+    diario_key = f"{slot['slot_key']}_{carta_k}" if carta_k else slot["slot_key"]
     semanal_target_key = f"domingo_{now_brt.date().isoformat()}" if is_sunday else str(old_keys.get("semanal_domingo") or f"init_{now_brt.date().isoformat()}")
     baln_key = compute_balneabilidade_key(baln_data)
     mensal_key = now_brt.strftime("%Y-%m")
@@ -151,7 +163,7 @@ def compute_group_needs(old_manifest, slot, baln_data, force=False, skip_guard=F
     need_diario = (
         force
         or skip_guard
-        or old_manifest.get("slot_key") != diario_key
+        or old_manifest.get("slot_key") != slot["slot_key"]
         or old_keys.get("diario_06_18") != diario_key
         or not group_files_ok("diario_06_18")
     )
@@ -248,6 +260,22 @@ def main():
         "https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/data/marinha_avisos.json",
         prefer_local=True,
     )
+    try:
+        import marinha_service as ms
+        fresh_cartas, fresh_resumo = ms.fetch_and_analyze_cartas_sinoticas(slot["now_utc"])
+        if fresh_cartas and (fresh_cartas[0].get("imagem_local") or "").endswith("carta_sinotica_1.png"):
+            marinha_data = dict(marinha_data or {})
+            marinha_data["cartas_sinoticas"] = fresh_cartas
+            marinha_data["cartas_sinoticas_resumo"] = fresh_resumo
+            (DATA_DIR / "marinha_avisos.json").write_text(
+                json.dumps(marinha_data, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            carta_k_new = compute_carta_key()
+            if carta_k_new:
+                plan["keys"]["diario_06_18"] = f"{slot['slot_key']}_{carta_k_new}"
+    except Exception as exc_cs:
+        print(f"[AVISO] Sincronia local de Carta Sinótica: {exc_cs}")
     orla_data = gen.load_data_json_prefer_local(
         "data/orla_condicoes.json",
         "https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/data/orla_condicoes.json",

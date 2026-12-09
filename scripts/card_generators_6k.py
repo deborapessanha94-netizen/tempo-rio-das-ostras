@@ -680,7 +680,7 @@ body {{ width: 880px; height: 150px; background: #283964; font-family: 'DejaVu S
 # ==============================================================================
 def _ensure_carta_analysis(carta_meta, img_path):
     analise = carta_meta.get("analise") or {}
-    if not analise or "erro" in analise:
+    if not analise or "erro" in analise or int(analise.get("versao_analise") or 0) < 2:
         try:
             import marinha_service as ms
             if Path(img_path).exists():
@@ -753,88 +753,187 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
         )
     )
 
-    # CARD 2: CARTA SINÓTICA DETALHAMENTO
+    # CARD 2: CARTA SINÓTICA DETALHAMENTO — análise integral da própria carta (no estilo CARTA SINÓTICA DETALHAMENTO.png)
     analise = _ensure_carta_analysis(c0, carta_img_path)
-    dias = list((boletim_meta or {}).get("dias_resumo") or [])
-    d0 = dias[0] if dias else {}
-    d1_next = dias[1] if len(dias) > 1 else {}
-    sinopse_parts = [p.strip() for p in str((boletim_meta or {}).get("sinopse_geral") or "").split("\n\n") if p.strip()]
-
-    classif = analise.get("classificacao_sinotica") or "Circulação Marítima e Alta Subtropical"
-    res_tec = analise.get("resumo_tecnico") or ""
+    altas = list(analise.get("altas") or [])
+    baixas = list(analise.get("baixas") or [])
+    alta_dom = analise.get("alta_dominante")
+    cont_lows = sorted(analise.get("baixa_continental_hpa") or [])
+    cyc_front = list(analise.get("ciclones_frontais") or [])
+    cyc_sul = list(analise.get("ciclones_sul_profundos") or [])
     zcit_on = bool(analise.get("zcit_ativa"))
+    frente_delta = bool(analise.get("frente_fria_na_area_delta"))
+    frente_se = bool(analise.get("frente_fria_no_sudeste"))
+    frente_km = analise.get("frente_fria_dist_rj_km")
+    frente_lat = analise.get("frente_fria_alcance_lat")
+    dt_lbl = data_carta or iso_part
 
-    para1 = (
-        f"Na carta de **{data_carta or iso_part}, {hh}Z**, o destaque sinótico é "
-        f"@@{classif}@@."
-    )
-    if res_tec:
-        para1 += f" {res_tec}"
-    if zcit_on:
-        para1 += " Ao norte da METAREA V, a ZCIT segue ativa organizando instabilidades tropicais."
+    def _fmt_hpa_range(vals):
+        vals = sorted({int(v) for v in vals if v})
+        if not vals:
+            return "1000 a 1004 hPa"
+        if len(vals) == 1:
+            return f"{vals[0]} hPa"
+        return f"{vals[0]} a {vals[-1]} hPa"
 
-    # Parágrafo 2: reflexo atual em Rio das Ostras
-    inf0 = d0.get("informe_populacao") or []
-    p_tempo = g6k.simplify_overview(inf0[0] if inf0 else "", d0) if d0 else ""
-    if sinopse_parts:
-        first_sent = sinopse_parts[0].split(".")[0].strip() + "."
-        para2 = f"{first_sent} {p_tempo}".strip()
+    def _describe_high(a_obj):
+        if not a_obj:
+            return "Alta Subtropical do Atlântico Sul"
+        hpa_s = f" ({a_obj['hpa']} hPa)" if a_obj.get("hpa") else ""
+        lat_a, lon_a = float(a_obj.get("lat", -30.0)), float(a_obj.get("lon", -35.0))
+        if lat_a <= -30.0 and lon_a <= -38.0:
+            pos_s = "no oceano ao largo da costa Sul"
+        elif lon_a >= -25.0:
+            pos_s = "mais afastada a leste sobre o Atlântico Sul"
+        else:
+            pos_s = "no oceano a sudeste da costa"
+        return f"Alta Subtropical do Atlântico Sul{hpa_s}", pos_s
+
+    # Parágrafo 1: sistema sinótico dominante NA CARTA (data_carta, hhZ)
+    if frente_delta:
+        cyc0 = cyc_front[0] if cyc_front else None
+        cyc_s = f" ligada a um ciclone extratropical em alto-mar ({cyc0['hpa']} hPa)" if cyc0 else " conectada a um sistema de baixa pressão em alto-mar"
+        para1 = (
+            f"Na carta de **{dt_lbl}, {hh}Z**, o sistema que comanda o tempo em Rio das Ostras é uma "
+            f"@@frente fria sobre o litoral do Rio de Janeiro@@,{cyc_s} sobre o Atlântico Sul."
+        )
+        # Parágrafo 2: reflexo em tempo, vento e ressurgência para frente no RJ
+        para2 = (
+            "O avanço desse sistema frontal quebra o bloqueio seco, aumenta a nebulosidade e organiza "
+            "**pancadas de chuva e trovoadas**, com queda gradual das temperaturas. No mar, os ventos giram "
+            "para o quadrante **S/SE**, moderados a fortes na retaguarda da frente, deixando o **mar mais "
+            "agitado** e desativando temporariamente a ressurgência costeira."
+        )
+    elif frente_se:
+        cyc0 = cyc_front[0] if cyc_front else None
+        cyc_s = f" associada a baixa de {cyc0['hpa']} hPa no oceano" if cyc0 else ""
+        km_s = f" a cerca de {int(round(frente_km))} km" if frente_km else ""
+        para1 = (
+            f"Na carta de **{dt_lbl}, {hh}Z**, o destaque sinótico é a "
+            f"@@aproximação de uma frente fria pelo Sul/Sudeste@@{km_s},{cyc_s}, enquanto a circulação pré-frontal "
+            "já modula os ventos sobre o litoral fluminense."
+        )
+        para2 = (
+            "Esse padrão favorece escoamento pré-frontal do quadrante **N/NW**, elevando as temperaturas "
+            "e o abafamento antes da virada do tempo, com **aumento progressivo de nuvens** e risco de "
+            "pancadas isoladas com trovoadas entre a tarde e a noite. No mar, os ventos ainda sopram de NE/N "
+            "antes de girar para sul na chegada frontal."
+        )
     else:
-        para2 = p_tempo or "Sobre Rio das Ostras, a circulação costeira modula a nebulosidade e as temperaturas ao longo do dia."
-    para2 = re.sub(
-        r"\b(céu [^.]+|rajadas de [^.]+|temperaturas [^.]+|ventos [^.]+)\b",
-        r"**\1**",
-        para2,
-        count=1,
-        flags=re.I,
+        asas_lbl, asas_pos = _describe_high(alta_dom) if alta_dom else ("Alta Subtropical do Atlântico Sul", "no oceano a sudeste da costa")
+        para1 = (
+            f"Na carta de **{dt_lbl}, {hh}Z**, o sistema que comanda o tempo em Rio das Ostras é a "
+            f"@@{asas_lbl}@@, posicionada {asas_pos}."
+        )
+        para2 = (
+            "O ar descendente da alta pressão inibe a formação de nuvens carregadas, deixando a cidade com "
+            "**céu claro a parcialmente nublado, calor e brisa à tarde**. No mar, o vento é de **NE/E, fraco a "
+            "moderado**, com mar calmo a moderado, padrão que favorece a ressurgência em Cabo Frio e na "
+            "costa, com água mais fria."
+        )
+
+    # Parágrafo 3: demais sistemas presentes NA CARTA (Altas A pós-frontal/ASAS, baixas/instabilidade interior, ZCIT)
+    other_highs = sorted(
+        [a for a in altas if -44.0 <= a["lat"] <= -12.0 and a.get("hpa")],
+        key=lambda x: x["lon"],
+    )
+    highs_notes = []
+    if frente_delta or frente_se:
+        if other_highs:
+            if len(other_highs) == 1:
+                highs_notes.append(
+                    f"O centro de alta pressão ({other_highs[0]['hpa']} hPa) no Atlântico Sul e na retaguarda pós-frontal "
+                    "regula o gradiente de pressão e impulsiona o transporte de umidade marítima em direção à costa."
+                )
+            else:
+                h_desc = " e ".join(f"{a['hpa']} hPa" for a in other_highs[:2])
+                highs_notes.append(
+                    f"Os centros de alta pressão ({h_desc}) no Atlântico Sul e na retaguarda pós-frontal "
+                    "regulam o gradiente de pressão e impulsionam o transporte de umidade marítima em direção à costa."
+                )
+    else:
+        interior_lows = [b for b in baixas if -26.0 <= b["lat"] <= -4.0 and -66.0 <= b["lon"] <= -45.0 and b.get("hpa")]
+        if interior_lows:
+            il_rng = _fmt_hpa_range([b["hpa"] for b in interior_lows])
+            highs_notes.append(
+                f"Áreas de baixa pressão e cavados no interior do país ({il_rng}) concentram calor e umidade, "
+                "podendo gerar **pancadas isoladas com trovoadas à tarde e à noite** que eventualmente alcançam a região de forma pontual."
+            )
+    if zcit_on:
+        highs_notes.append(
+            "Ao norte da METAREA V, a ZCIT segue ativa organizando instabilidades tropicais próximo à faixa equatorial, sem impacto direto no Rio de Janeiro."
+        )
+    para3 = " ".join(highs_notes).strip() or (
+        "Ao redor da METAREA V, sistemas de pressão secundários mantêm o contraste entre o continente aquecido e a circulação marítima."
     )
 
-    # Parágrafo 3: vento e mar na Área Delta / Orla
-    mar_st = (orla_data or {}).get("status_geral") or "Moderado"
-    mar_ond = (orla_data or {}).get("mar_ondas") or ((d0.get("pilares") or {}).get("mar") or {}).get("val") or "1,0 a 1,5 m"
-    mar_av = (marinha_data or {}).get("aviso_ativo")
-    mar_av_txt = (
-        f"Há aviso vigente da Marinha ({(marinha_data or {}).get('tipo') or 'Mau Tempo'}) na Área Delta."
-        if mar_av
-        else "Sem avisos de mau tempo da Marinha vigentes para a Área Delta no momento."
-    )
-    para3 = (
-        f"No oceano e na orla de Rio das Ostras, as ondas ficam em **{mar_ond}** (**mar {mar_st.lower()}**). "
-        f"{mar_av_txt}"
-    )
-
-    # Parágrafo 4: tendência para os próximos dias
-    if d1_next:
-        inf1 = d1_next.get("informe_populacao") or []
-        d_next_lbl = d1_next.get("dia") or "amanhã"
-        p_chuva_next = g6k.build_rain_paragraph(inf1[1] if len(inf1) > 1 else "", d1_next)
-        p_vento_next = g6k.build_wind_paragraph(inf1[4] if len(inf1) > 4 else "", d1_next)
-        para4 = f"Para **{d_next_lbl.lower()}**, a tendência indica cenário em transição: {p_chuva_next} {p_vento_next}"
+    # Parágrafo 4: baixa térmica continental e gradiente pré-frontal
+    cont_rng = _fmt_hpa_range(cont_lows)
+    if frente_delta:
+        para4 = (
+            f"A baixa térmica no interior sul-americano e norte da Argentina ({cont_rng}) reforça a "
+            "convergência de ar quente e úmido adiante da frente, sustentando nuvens de desenvolvimento vertical "
+            "antes da entrada mais firme do ar pós-frontal."
+        )
     else:
         para4 = (
-            "Nos próximos dias, o avanço gradual dos sistemas de pressão sobre o Atlântico Sul "
-            "continua modulando a umidade marítima e as rajadas de vento na costa."
+            f"A baixa térmica no norte da Argentina, Paraguai e interior continental ({cont_rng}) reforça "
+            "o escoamento de nordeste/norte e mantém o tempo quente e abafado. Quando uma frente fria volta a se "
+            "aproximar pelo Sul, o vento tende a girar para N/NW antes da mudança."
         )
+
+    # Parágrafo 5: ciclones profundos ao sul + swell (2 a 4 dias) + condição da carta/Área Delta
+    deep_vals = sorted({int(c["hpa"]) for c in cyc_sul if c.get("hpa")})
+    if deep_vals:
+        deep_txt = " e ".join(f"{v} hPa" for v in deep_vals[:2])
+        swell_intro = (
+            f"No extremo Atlântico Sul, ciclones profundos e frentes oceânicas ({deep_txt}) seguem afastados "
+            "e não atingem diretamente a cidade agora, mas o **swell (ondulação de S/SE)** gerado por eles pode "
+            "chegar em 2 a 4 dias, com ondas maiores e séries mais espaçadas."
+        )
+    elif frente_km and frente_km > 700:
+        swell_intro = (
+            f"A frente oceânica e os ciclones do sul estão afastados (~{int(round(frente_km))} km) e não afetam "
+            "a cidade agora, mas o **swell (ondulação de S/SE)** gerado por eles pode alcançar a costa em 2 a 4 dias."
+        )
+    else:
+        swell_intro = (
+            "Sobre o Atlântico Sul em latitudes mais altas, a pista de ventos dos ciclones oceânicos segue gerando "
+            "**swell (ondulação de S/SE)** com reflexo gradual em séries mais espaçadas na costa entre 2 e 4 dias."
+        )
+
+    # Só anexa status ao vivo da Área Delta se a carta for de hoje/ontem
+    try:
+        dt_chart = datetime.strptime(dt_lbl, "%d/%m/%Y").date() if "/" in dt_lbl else None
+    except Exception:
+        dt_chart = None
+    is_recent_chart = bool(dt_chart and abs(((datetime.now(timezone.utc) - timedelta(hours=3)).date() - dt_chart).days) <= 1)
+    if is_recent_chart and (marinha_data or {}).get("aviso_ativo"):
+        mar_ond = (orla_data or {}).get("mar_ondas") or "ondas elevadas"
+        swell_intro += f" Há aviso vigente da Marinha ({(marinha_data or {}).get('tipo') or 'Mau Tempo'}) na Área Delta ({mar_ond})."
+    elif is_recent_chart:
+        swell_intro += " No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta."
+    para5 = swell_intro
 
     im2 = _build_story_white_blank_template(white_tpl_path, with_footer=False)
     d2 = ImageDraw.Draw(im2)
     f_t2 = ImageFont.truetype(FONT_BOLD, 102)
     _draw_centered_multiline(d2, STORY_W, 1300, [header_label, "DETALHAMENTO"], f_t2, BLUE, line_mult=1.35)
 
-    paras_det = [para1, para2, para3, para4]
+    paras_det = [para1, para2, para3, para4, para5]
     _draw_rich_paragraphs_block(
         d2,
         paras_det,
         x_left=165,
         x_right=STORY_W - 165,
-        avail_top=1660,
-        avail_bot=5520,
+        avail_top=1620,
+        avail_bot=5560,
         base_color=BLUE,
         bold_color=BLUE,
         orange_color=ORANGE,
-        fs_range=(126, 84, -2),
-        line_mult=1.42,
-        para_mult=0.95,
+        fs_range=(122, 80, -2),
+        line_mult=1.40,
+        para_mult=0.88,
         justify=True,
         center_vertical=True,
     )
@@ -851,7 +950,7 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
                 "formato": "story",
                 "titulo": f"{header_label} — Detalhamento",
                 "subtitulo": "Leitura sinótica dos sistemas e reflexo na costa · Slide 2/2 (6K)",
-                "fonte": "CHM (Marinha do Brasil) & Modelos Sinóticos",
+                "fonte": "CHM (Marinha do Brasil)",
                 "download_filename": f"CARTA_SINOTICA_DETALHAMENTO_{safe_date}.png",
                 "largura": STORY_W,
                 "altura": STORY_H,

@@ -284,14 +284,201 @@ def _parse_carta_filename(fname):
         return None, None, None
 
 
+# Templates bitmap exatos (altura 20px / letras 21px) das cartas sinóticas 1500x2219 do CHM
+_CHM_RAW_DIGITS = {
+    "0": [
+        "....#####....", "..#########..", ".###.....###.", ".##........##", ".##........##", ".##........##",
+        "##..........#", "##..........#", "##..........#", "##..........#", "##..........#", "##..........#",
+        "##..........#", ".##........##", ".##........##", ".##........##", ".##.......##.", "..##.....###.",
+        "..#########..", "....#####....",
+    ],
+    "2": [
+        "....#####.....", "...########...", "..##.....###..", ".##........##.", ".##........##.", "...........##.",
+        "..........##..", "..........##..", ".........##...", ".........##...", "........##....", ".......##.....",
+        "......##......", ".....##.......", "....##........", "....##........", "...##.........", "..##..........",
+        ".#############", "##############",
+    ],
+    "3": [
+        "..###########.", "..##########..", ".........##...", "........##....", ".......##.....", ".......##.....",
+        "......##......", ".....####.....", "....#######...", ".........###..", "...........##.", "...........##.",
+        "............##", "............##", "............##", "##.........##.", ".##........##.", ".###.....###..",
+        "..#########...", "...######.....",
+    ],
+    "4": [
+        "........###...###...", ".......###....###...", "......###.....###...", ".....###......###...",
+        "....###.......###...", "...###........###...", "..###........###....", ".###........###.....",
+        "###........###......", "###############.....", "###############.....", "##############......",
+        "............###.....", "............###.....", "............###.....", "............###.....",
+        "............###.....", "............###.....", "............###.....", "....................",
+    ],
+    "5": [
+        "..##########..", "..##########..", "..##..........", "..##..........", ".##...........", ".##...........",
+        ".########.....", ".##########...", ".##......###..", "...........##.", "...........##.", "............##",
+        "............##", "............##", "............##", "##.........##.", ".##........##.", ".##......###..",
+        "..#########...", "...######.....",
+    ],
+    "6": [
+        "....#####....", "..#########..", ".###.....###.", ".##.......##.", ".##..........", ".##..........",
+        "##...........", "##..####.....", "##########...", "####....###..", "###.......##.", "###.......##.",
+        "##.........##", "##.........##", "##.........##", ".##.......##.", ".##.......##.", "..##....###..",
+        "..########...", "....####.....",
+    ],
+    "7": [
+        "##############", "#############.", "...........##.", "...........#..", "..........##..", "..........#...",
+        ".........##...", ".........#....", "........##....", "........#.....", ".......##.....", ".......#......",
+        "......##......", "......#.......", ".....##.......", ".....#........", "....##........", "....#.........",
+        "...##.........", "...#..........",
+    ],
+    "8": [
+        "....######....", "..##########..", ".###......###.", ".##........##.", ".##........##.", "..##......##..",
+        "..##.....###..", "...########...", "....#####.....", "...########...", "..##.....###..", ".##........##.",
+        "##..........##", "##..........##", "##..........##", "##..........##", ".##........##.", ".###......###.",
+        "..##########..", "....######....",
+    ],
+    "9": [
+        "....####....", "..########..", ".###....###.", ".#........##", "##........##", "##.........#",
+        "##.........#", "##.........#", ".#........##", ".##.......##", "..##....####", "..########.#",
+        "....####...#", "..........##", "..........##", "..........##", ".#.......##.", ".##.....###.",
+        ".#########..", "...#####....",
+    ],
+}
+_CHM_LETTER_A = [
+    ".......#.......", ".......#.......", "......#.#......", "......###......", "......###......",
+    ".....##.##.....", ".....##.##.....", "....##...##....", "....##...##....", "....##...##....",
+    "...##.....##...", "...##.....##...", "...##.....##...", "..##.......##..", "..###########..",
+    ".#############.", ".##.........##.", ".##.........##.", "##...........##", "##...........##",
+]
+_CHM_LETTER_B = [
+    "#########....", "###########..", "##.......###.", "##.........##", "##.........##", "##.........##",
+    "##.........##", "##.........##", "##........##.", "##.......###.", "###########..", "##.......###.",
+    "##.........##", "##.........##", "##.........##", "##.........##", "##.........##", "##.........##",
+    "##........##.", "###########..", "#########....",
+]
+
+
+def _chm_prep_tpl(rows, target_sz, np_mod, img_mod):
+    arr = np_mod.array([[1.0 if ch == "#" else 0.0 for ch in r] for r in rows], dtype=np_mod.float32)
+    ys, xs = np_mod.where(arr > 0.5)
+    arr = arr[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    im_t = img_mod.fromarray((arr * 255).astype(np_mod.uint8)).resize(target_sz, img_mod.Resampling.BILINEAR)
+    return np_mod.array(im_t, dtype=np_mod.float32) / 255.0
+
+
+def _chm_cosine_sim(crop_bool, tpl, np_mod, img_mod):
+    ys, xs = np_mod.where(crop_bool)
+    if not len(ys):
+        return 0.0
+    c = crop_bool[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    th, tw = tpl.shape
+    v = np_mod.array(img_mod.fromarray((c.astype(np_mod.uint8) * 255)).resize((tw, th), img_mod.Resampling.BILINEAR), dtype=np_mod.float32) / 255.0
+    num = float(np_mod.sum(v * tpl))
+    den = float(np_mod.sqrt(np_mod.sum(v * v) * np_mod.sum(tpl * tpl))) + 1e-6
+    return num / den
+
+
+def _chm_cc8(mask, np_mod):
+    from collections import deque
+    ys, xs = np_mod.where(mask)
+    if len(ys) == 0:
+        return []
+    h, w = mask.shape
+    vis = np_mod.zeros_like(mask)
+    out = []
+    for y0, x0 in zip(ys, xs):
+        if vis[y0, x0]:
+            continue
+        q = deque([(int(y0), int(x0))])
+        vis[y0, x0] = True
+        pts = []
+        while q:
+            cy, cx = q.popleft()
+            pts.append((cx, cy))
+            for ny in range(max(0, cy - 1), min(h, cy + 2)):
+                for nx in range(max(0, cx - 1), min(w, cx + 2)):
+                    if not vis[ny, nx] and mask[ny, nx]:
+                        vis[ny, nx] = True
+                        q.append((ny, nx))
+        xs_c = [p[0] for p in pts]
+        ys_c = [p[1] for p in pts]
+        out.append((len(pts), min(xs_c), min(ys_c), max(xs_c), max(ys_c)))
+    return out
+
+
+def _chm_decode_hpa_below(mask, bx0, by0, bx1, by1, tpl_digits, np_mod, img_mod):
+    h, w = mask.shape
+    sx0, sy0 = max(0, bx0 - 34), min(h, by1 + 5)
+    sx1, sy1 = min(w, bx1 + 34), min(h, by1 + 29)
+    sub = mask[sy0:sy1, sx0:sx1]
+    if sub.shape[0] < 18:
+        return None
+    rh = np_mod.where(sub.any(axis=1))[0]
+    if not len(rh):
+        return None
+    candidates_y = sorted({min(int(rh.min()), 2), 1})
+    best_res = None
+    best_conf = 0.0
+    for y_start in candidates_y:
+        row_sub = sub[y_start:min(sub.shape[0], y_start + 20), :]
+        if row_sub.shape[0] < 18:
+            continue
+        col_on = row_sub.any(axis=0)
+        segs = []
+        in_s = False
+        s0 = 0
+        for xx in range(len(col_on)):
+            if col_on[xx] and not in_s:
+                s0 = xx
+                in_s = True
+            elif not col_on[xx] and in_s:
+                segs.append((s0, xx - 1))
+                in_s = False
+        if in_s:
+            segs.append((s0, len(col_on) - 1))
+        digits = []
+        scores = []
+        for a0, a1 in segs:
+            sw = a1 - a0 + 1
+            if sw < 3 or sw > 20:
+                continue
+            ys_d, xs_d = np_mod.where(row_sub[:, a0:a1 + 1])
+            if not len(ys_d):
+                continue
+            c = row_sub[:, a0:a1 + 1][ys_d.min():ys_d.max() + 1, xs_d.min():xs_d.max() + 1]
+            ch_d, cw_d = c.shape
+            if ch_d < 12:
+                continue
+            if cw_d <= 7 and ch_d >= 15:
+                d, sc = "1", 0.95
+            else:
+                best_d, best_s = None, -1.0
+                for dk, tpl in tpl_digits.items():
+                    s_val = _chm_cosine_sim(c, tpl, np_mod, img_mod)
+                    if s_val > best_s:
+                        best_s, best_d = s_val, dk
+                d, sc = best_d, best_s
+            if d is not None and sc >= 0.65:
+                digits.append(d)
+                scores.append(sc)
+        val_str = "".join(digits)
+        if len(val_str) in (3, 4) and val_str.isdigit():
+            val_int = int(val_str)
+            if 930 <= val_int <= 1045:
+                avg_s = sum(scores) / len(scores)
+                if avg_s > best_conf:
+                    best_conf = avg_s
+                    best_res = val_int
+    return best_res
+
+
 def _analyze_carta_sinotica_png(img_path):
-    """Analisa geometricamente uma Carta Sinótica PNG (1500x2219) da Marinha para detectar frentes e sistemas no SE/Área Delta."""
+    """Analisa uma Carta Sinótica PNG (1500x2219) da Marinha: extrai altas (A), baixas (B), frentes e ZCIT."""
     try:
         from PIL import Image
     except ImportError:
         return {"erro": "Pillow indisponível"}
 
     res = {
+        "versao_analise": 2,
         "dimensoes": None,
         "frente_fria_pixels_se": 0,
         "frente_fria_pixels_rj_delta": 0,
@@ -299,8 +486,16 @@ def _analyze_carta_sinotica_png(img_path):
         "frente_fria_na_area_delta": False,
         "frente_fria_no_sudeste": False,
         "frente_fria_alcance_lat": None,
+        "frente_fria_alcance_lon": None,
         "baixas_ou_frente_quente_se_px": 0,
+        "frentes_oclusas_sul_px": 0,
         "zcit_ativa": False,
+        "altas": [],
+        "baixas": [],
+        "alta_dominante": None,
+        "baixa_continental_hpa": [],
+        "ciclones_frontais": [],
+        "ciclones_sul_profundos": [],
         "classificacao_sinotica": "Indeterminada",
         "resumo_tecnico": "",
     }
@@ -311,6 +506,7 @@ def _analyze_carta_sinotica_png(img_path):
         res["dimensoes"] = f"{w}x{h}"
         px = im.load()
 
+        # Calibração da grade Mercator (linhas pretas/cinzas de lat/lon)
         lon_xs = []
         for x in range(int(w * 0.05), int(w * 0.96)):
             dots = sum(1 for y in range(int(h * 0.12), int(h * 0.94), 6) if max(px[x, y]) < 100)
@@ -354,92 +550,178 @@ def _analyze_carta_sinotica_png(img_path):
         def _x_to_lon(xx):
             return -45.0 + (xx - x_45) / px_per_deg
 
-        y_min_scan = int(h * 0.25)
-        y_max_scan = int(h * 0.78)
-        x_min_scan = int(w * 0.22)
-        x_max_scan = int(w * 0.88)
-
-        raw_blue = []
-        raw_red_se = 0
-        zcit_orange = 0
-
-        for y in range(int(h * 0.14), int(h * 0.28), 3):
-            for x in range(int(w * 0.15), int(w * 0.88), 3):
-                r, g, b = px[x, y]
-                if r > 210 and 110 <= g <= 185 and b < 50:
-                    zcit_orange += 1
-
         x_55w = int(x_45 - 10.0 * px_per_deg)
         x_32w = int(x_40 + 8.0 * px_per_deg)
         y_16s = int(y_20 - (y_25 - y_20) * 0.8)
         y_36s = int(y_25 + (y_25 - y_20) * 2.4)
 
-        for y in range(y_min_scan, y_max_scan, 2):
-            for x in range(x_min_scan, x_max_scan, 2):
-                r, g, b = px[x, y]
-                if b > 190 and r < 45 and g < 65:
-                    # Exige densidade em raio amplo para ignorar textos azuis "A 1022" e isolar a frente fria
-                    nbr = 0
-                    spread = 0
-                    for dy in range(-8, 9, 2):
-                        for dx in range(-8, 9, 2):
-                            if dx == 0 and dy == 0:
-                                continue
-                            nx, ny = x + dx, y + dy
-                            if 0 <= nx < w and 0 <= ny < h:
-                                nr, ng, nb = px[nx, ny]
-                                if nb > 180 and nr < 55 and ng < 75:
-                                    nbr += 1
-                                    if abs(dx) >= 6 or abs(dy) >= 6:
-                                        spread += 1
-                    if nbr >= 10 and spread >= 3:
+        try:
+            import numpy as np
+        except ImportError:
+            np = None
+
+        if np is not None:
+            arr = np.array(im)
+            r_c = arr[:, :, 0].astype(int)
+            g_c = arr[:, :, 1].astype(int)
+            b_c = arr[:, :, 2].astype(int)
+            region = np.zeros((h, w), dtype=bool)
+            region[int(h * 0.11):int(h * 0.95), int(w * 0.03):int(w * 0.96)] = True
+
+            blue_m = region & (b_c > 170) & (r_c < 110) & (g_c < 130)
+            red_m = region & (r_c > 170) & (g_c < 110) & (b_c < 110)
+            purple_m = region & (r_c > 110) & (b_c > 140) & (g_c < 85)
+            zcit_m = (
+                (r_c[int(h * 0.14):int(h * 0.28), int(w * 0.15):int(w * 0.88)] > 210)
+                & (g_c[int(h * 0.14):int(h * 0.28), int(w * 0.15):int(w * 0.88)] >= 110)
+                & (g_c[int(h * 0.14):int(h * 0.28), int(w * 0.15):int(w * 0.88)] <= 185)
+                & (b_c[int(h * 0.14):int(h * 0.28), int(w * 0.15):int(w * 0.88)] < 50)
+            )
+            res["zcit_ativa"] = bool(int(zcit_m.sum()) >= 35)
+            res["frentes_oclusas_sul_px"] = int(purple_m[int(h * 0.36):int(h * 0.92), :].sum())
+
+            tpl_digits = {k: _chm_prep_tpl(v, (14, 20), np, Image) for k, v in _CHM_RAW_DIGITS.items()}
+            tpl_a = _chm_prep_tpl(_CHM_LETTER_A, (15, 21), np, Image)
+            tpl_b = _chm_prep_tpl(_CHM_LETTER_B, (13, 21), np, Image)
+
+            altas, baixas = [], []
+            blue_front_mask = blue_m.copy()
+            red_front_mask = red_m.copy()
+
+            for kind, mask, tpl_l, out_list in [("A", blue_m, tpl_a, altas), ("B", red_m, tpl_b, baixas)]:
+                for n, bx0, by0, bx1, by1 in _chm_cc8(mask, np):
+                    cw, ch_b = bx1 - bx0 + 1, by1 - by0 + 1
+                    if 10 <= cw <= 18 and 17 <= ch_b <= 24 and 60 <= n <= 160:
+                        sim = _chm_cosine_sim(mask[by0:by1 + 1, bx0:bx1 + 1], tpl_l, np, Image)
+                        if sim < 0.78:
+                            continue
+                        hpa = _chm_decode_hpa_below(mask, bx0, by0, bx1, by1, tpl_digits, np, Image)
+                        lat_v = round(_y_to_lat((by0 + by1) / 2.0), 1)
+                        lon_v = round(_x_to_lon((bx0 + bx1) / 2.0), 1)
+                        out_list.append({"hpa": hpa, "lat": lat_v, "lon": lon_v})
+                        if kind == "A":
+                            blue_front_mask[max(0, by0 - 4):min(h, by1 + 34), max(0, bx0 - 42):min(w, bx1 + 42)] = False
+                        else:
+                            red_front_mask[max(0, by0 - 4):min(h, by1 + 34), max(0, bx0 - 42):min(w, bx1 + 42)] = False
+
+            res["altas"] = altas
+            res["baixas"] = baixas
+
+            # Frentes frias reais (componentes azuis longos após remoção dos centros A + dígitos)
+            min_dist_km = None
+            north_pt = None
+            se_count = 0
+            rj_delta_count = 0
+            for n, fx0, fy0, fx1, fy1 in _chm_cc8(blue_front_mask, np):
+                if n >= 45 and math.hypot(fx1 - fx0, fy1 - fy0) >= 35.0:
+                    if _y_to_lat(fy1) > -5.0:
+                        continue
+                    ys_f, xs_f = np.where(blue_front_mask[fy0:fy1 + 1, fx0:fx1 + 1])
+                    for yy, xx in zip(ys_f[::2], xs_f[::2]):
+                        ax, ay = fx0 + int(xx), fy0 + int(yy)
+                        if _x_to_lon(ax) > -20.0:
+                            continue
+                        d_deg = math.hypot(ax - ro_x, ay - ro_y) / px_per_deg
+                        d_km = d_deg * 106.0
+                        if min_dist_km is None or d_km < min_dist_km:
+                            min_dist_km = d_km
+                        if north_pt is None or ay < north_pt[1]:
+                            north_pt = (ax, ay)
+                        if x_55w <= ax <= x_32w and y_16s <= ay <= y_36s:
+                            se_count += 1
+                        if d_km <= 450.0:
+                            rj_delta_count += 1
+
+            raw_red_se = int(red_front_mask[max(0, y_16s):min(h, y_36s), max(0, x_55w):min(w, x_32w)].sum())
+            res["frente_fria_pixels_se"] = se_count
+            res["frente_fria_pixels_rj_delta"] = rj_delta_count
+            res["frente_fria_dist_rj_km"] = round(min_dist_km, 0) if min_dist_km is not None else None
+            res["frente_fria_na_area_delta"] = bool((min_dist_km is not None and min_dist_km <= 430.0) or rj_delta_count >= 12)
+            res["frente_fria_no_sudeste"] = bool(se_count >= 25 or (min_dist_km is not None and min_dist_km <= 750.0))
+            if north_pt is not None:
+                res["frente_fria_alcance_lat"] = round(_y_to_lat(north_pt[1]), 1)
+                res["frente_fria_alcance_lon"] = round(_x_to_lon(north_pt[0]), 1)
+            res["baixas_ou_frente_quente_se_px"] = raw_red_se
+
+            # Agrupamentos semânticos dos sistemas sinóticos detectados na carta
+            ocean_highs = [
+                a for a in altas
+                if -44.0 <= a["lat"] <= -12.0 and a["lon"] >= -54.0
+            ]
+            if ocean_highs:
+                # Prioriza alta com hPa lido e mais próxima de Rio das Ostras (-22.5, -41.9)
+                ocean_highs.sort(key=lambda a: (0 if a["hpa"] else 1, math.hypot(a["lat"] + 22.5, a["lon"] + 41.9)))
+                res["alta_dominante"] = ocean_highs[0]
+
+            cont_lows = sorted(
+                {
+                    int(b["hpa"])
+                    for b in baixas
+                    if b["hpa"] is not None and -36.0 <= b["lat"] <= -12.0 and -72.0 <= b["lon"] <= -48.0 and 990 <= b["hpa"] <= 1012
+                }
+            )
+            res["baixa_continental_hpa"] = cont_lows
+
+            front_cycs = [
+                b for b in baixas
+                if b["hpa"] is not None and -52.0 <= b["lat"] <= -30.0 and -56.0 <= b["lon"] <= 0.0 and b["hpa"] <= 1008
+            ]
+            deep_south = [
+                b for b in baixas
+                if b["hpa"] is not None and -70.0 <= b["lat"] <= -45.0 and -68.0 <= b["lon"] <= 0.0 and b["hpa"] <= 995
+            ]
+            front_cycs.sort(key=lambda b: b["hpa"])
+            deep_south.sort(key=lambda b: b["hpa"])
+            res["ciclones_frontais"] = front_cycs
+            res["ciclones_sul_profundos"] = deep_south
+        else:
+            # Fallback leve sem NumPy
+            raw_blue = []
+            zcit_orange = 0
+            for y in range(int(h * 0.14), int(h * 0.28), 3):
+                for x in range(int(w * 0.15), int(w * 0.88), 3):
+                    r, g, b = px[x, y]
+                    if r > 210 and 110 <= g <= 185 and b < 50:
+                        zcit_orange += 1
+            for y in range(int(h * 0.25), int(h * 0.78), 2):
+                for x in range(int(w * 0.22), int(w * 0.88), 2):
+                    r, g, b = px[x, y]
+                    if b > 190 and r < 45 and g < 65:
                         raw_blue.append((x, y))
-                elif x_55w <= x <= x_32w and y_16s <= y <= y_36s and r > 180 and g < 60 and b < 60:
-                    raw_red_se += 1
+            min_dist_km = None
+            for x, y in raw_blue:
+                if _x_to_lon(x) > -20.0:
+                    continue
+                d_km = (math.hypot(x - ro_x, y - ro_y) / px_per_deg) * 106.0
+                if min_dist_km is None or d_km < min_dist_km:
+                    min_dist_km = d_km
+            res["frente_fria_dist_rj_km"] = round(min_dist_km, 0) if min_dist_km is not None else None
+            res["frente_fria_na_area_delta"] = bool(min_dist_km is not None and min_dist_km <= 430.0)
+            res["frente_fria_no_sudeste"] = bool(min_dist_km is not None and min_dist_km <= 750.0)
+            res["zcit_ativa"] = bool(zcit_orange >= 20)
 
-        min_dist_km = None
-        north_pt = None
-        se_count = 0
-        rj_delta_count = 0
-        for x, y in raw_blue:
-            if _x_to_lon(x) > -20.0:
-                continue
-            d_deg = math.hypot(x - ro_x, y - ro_y) / px_per_deg
-            d_km = d_deg * 106.0
-            if min_dist_km is None or d_km < min_dist_km:
-                min_dist_km = d_km
-            if north_pt is None or y < north_pt[1]:
-                north_pt = (x, y)
-            if x_55w <= x <= x_32w and y_16s <= y <= y_36s:
-                se_count += 1
-            if d_km <= 480.0:
-                rj_delta_count += 1
-
-        res["frente_fria_pixels_se"] = se_count
-        res["frente_fria_pixels_rj_delta"] = rj_delta_count
-        res["frente_fria_dist_rj_km"] = round(min_dist_km, 0) if min_dist_km is not None else None
-        res["frente_fria_na_area_delta"] = bool((min_dist_km is not None and min_dist_km <= 460.0) or rj_delta_count >= 12)
-        res["frente_fria_no_sudeste"] = bool(se_count >= 25 or (min_dist_km is not None and min_dist_km <= 750.0))
-        if north_pt is not None:
-            res["frente_fria_alcance_lat"] = round(_y_to_lat(north_pt[1]), 1)
-            res["frente_fria_alcance_lon"] = round(_x_to_lon(north_pt[0]), 1)
-        res["baixas_ou_frente_quente_se_px"] = raw_red_se
-        res["zcit_ativa"] = bool(zcit_orange >= 20)
-
+        # Síntese sinótica coerente com os elementos detectados
+        d_km_v = res["frente_fria_dist_rj_km"]
+        ad = res.get("alta_dominante")
+        cyc0 = (res.get("ciclones_frontais") or [None])[0]
         if res["frente_fria_na_area_delta"]:
             res["classificacao_sinotica"] = "Frente Fria na Área Delta / Litoral RJ"
+            cyc_txt = f" conectada a ciclone extratropical ({cyc0['hpa']} hPa)" if cyc0 else ""
             res["resumo_tecnico"] = (
-                f"Frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~{int(round(min_dist_km or 0))} km de Rio das Ostras, "
-                f"alcance norte em {abs(res['frente_fria_alcance_lat'] or 22):.1f}°S/{abs(res['frente_fria_alcance_lon'] or 42):.1f}°W)."
+                f"Frente fria atuando sobre/próximo ao litoral do RJ e Área Delta (~{int(round(d_km_v or 0))} km de Rio das Ostras){cyc_txt}."
             )
         elif res["frente_fria_no_sudeste"]:
             res["classificacao_sinotica"] = "Frente Fria em Aproximação pelo Sudeste/Sul"
-            res["resumo_tecnico"] = f"Sistema frontal avançando pelo Sudeste/Sul a ~{int(round(min_dist_km or 600))} km de Rio das Ostras."
-        else:
-            d_txt = f"~{int(round(min_dist_km))} km ao sul/oceano" if min_dist_km is not None else "afastada no oceano"
-            res["classificacao_sinotica"] = "Influência Oceânica / Alta Subtropical (ASAS)"
+            cyc_txt = f" associada a baixa de {cyc0['hpa']} hPa" if cyc0 else ""
             res["resumo_tecnico"] = (
-                f"Sem frente fria ativa sobre a Área Delta (ramo frontal mais próximo a {d_txt}); predomínio de circulação marítima/cavado costeiro."
+                f"Sistema frontal avançando pelo Sul/Sudeste (~{int(round(d_km_v or 600))} km de Rio das Ostras){cyc_txt}."
+            )
+        else:
+            asas_txt = f" ({ad['hpa']} hPa)" if (ad and ad.get("hpa")) else ""
+            d_txt = f"~{int(round(d_km_v))} km no oceano/sul" if d_km_v is not None else "afastada no oceano"
+            res["classificacao_sinotica"] = f"Alta Subtropical do Atlântico Sul{asas_txt}"
+            res["resumo_tecnico"] = (
+                f"Alta Subtropical (ASAS{asas_txt}) atuando sobre o Atlântico a sudeste/leste da costa; frente fria {d_txt}."
             )
     except Exception as exc:
         res["erro"] = str(exc)
