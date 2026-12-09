@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "09/12/2026 17:15",
-  "atualizacao_iso": "2026-12-09T17:15:09.139658-03:00",
+  "atualizacao_brt": "09/12/2026 17:30",
+  "atualizacao_iso": "2026-12-09T17:30:32.610319-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-09&modo=ehf",
@@ -11,7 +11,7 @@
     "ic_rede_c": 27.6,
     "temp_rede_c": 25.9,
     "ur_rede_pct": 83,
-    "sensacao_rede_c": 29.2,
+    "sensacao_rede_c": 29.5,
     "faixa_instantanea": {
       "faixa": "Cuidado (27–32°C)",
       "cor": "#CA8A04"
@@ -41,10 +41,10 @@
       {
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
-        "temp_c": 25.9,
+        "temp_c": 26.0,
         "ur_pct": 80,
-        "sensacao_c": 28.4,
-        "ic_c": 27.5,
+        "sensacao_c": 29.2,
+        "ic_c": 27.7,
         "ic_max_hoje": 30.3,
         "hora_ic_max_hoje": "14:14",
         "temp_max_hoje": 27.6,
@@ -55,7 +55,7 @@
         "cor_pico_hoje": "#CA8A04",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-09 17:07:00",
+        "ultima_leitura": "2026-12-09 17:22:09",
         "lat": -22.531291,
         "lon": -41.957444
       },
@@ -64,7 +64,7 @@
         "nome": "Escola Jacinto (Costazul)",
         "temp_c": 26.0,
         "ur_pct": 86,
-        "sensacao_c": 29.1,
+        "sensacao_c": 29.8,
         "ic_c": 27.9,
         "ic_max_hoje": 32.4,
         "hora_ic_max_hoje": "11:19",
@@ -76,17 +76,17 @@
         "cor_pico_hoje": "#F97316",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-09 17:07:04",
+        "ultima_leitura": "2026-12-09 17:22:16",
         "lat": -22.527074,
         "lon": -41.957646
       },
       {
         "codigo": "IRIODA16",
         "nome": "Cantagalo / Extensão do Bosque",
-        "temp_c": 25.8,
+        "temp_c": 25.7,
         "ur_pct": 83,
-        "sensacao_c": 30.0,
-        "ic_c": 27.4,
+        "sensacao_c": 29.5,
+        "ic_c": 27.2,
         "ic_max_hoje": 34.5,
         "hora_ic_max_hoje": "13:24",
         "temp_max_hoje": 29.9,
@@ -97,7 +97,7 @@
         "cor_pico_hoje": "#F97316",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-09 17:07:00",
+        "ultima_leitura": "2026-12-09 17:22:10",
         "lat": -22.440357,
         "lon": -41.953913
       }
@@ -1040,7 +1040,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-09 17:15"
+    "captura_brt": "2026-12-09 17:30"
   },
   "previsao_8dias_calor": [
     {
