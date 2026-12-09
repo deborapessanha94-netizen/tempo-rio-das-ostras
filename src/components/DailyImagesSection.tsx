@@ -7,7 +7,6 @@ import {
   Copy,
   Download,
   Image as ImageIcon,
-  Layers,
   Maximize2,
   RefreshCw,
   Share2,
@@ -170,18 +169,6 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
     if (subSection === 'alertas-img') return grouped.alertas;
     return allCards;
   }, [allCards, grouped, subSection]);
-
-  // Pacotes de carrossel prontos para baixar juntos
-  const carrosselTecnicoSlides = useMemo(() => {
-    const tech = allCards.filter((c) => c.categoria === 'tecnico_semanal');
-    const ctaAzul = allCards.find((c) => c.id === 'encerramento_azul');
-    return ctaAzul ? [...tech, ctaAzul] : tech;
-  }, [allCards]);
-
-  const cartaSinoticaSlides = useMemo(
-    () => allCards.filter((c) => c.categoria === 'carta_sinotica'),
-    [allCards]
-  );
 
   const handleDownloadLossless = async (card: DailyImageCard) => {
     const url = buildImageUrl(card, data);
@@ -410,46 +397,6 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
             })}
           </div>
         </div>
-
-        {/* Atalhos de Download por Carrossel / Sequência */}
-        {(carrosselTecnicoSlides.length >= 2 || cartaSinoticaSlides.length >= 2) && (
-          <div className="flex flex-wrap items-center gap-2.5 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-xl px-4 py-2.5 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#14213D] dark:text-white">
-              <Layers className="w-3.5 h-3.5 text-[#FF8244]" />
-              <span>Pacotes em Sequência:</span>
-            </span>
-            {cartaSinoticaSlides.length >= 2 && (
-              <button
-                type="button"
-                onClick={() => handleDownloadBatch(cartaSinoticaSlides, 'carta')}
-                disabled={downloadingBatch !== null}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-semibold bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] text-[#14213D] dark:text-white hover:border-[#FF8244] transition cursor-pointer disabled:opacity-60"
-              >
-                <Download className="w-3 h-3 text-[#FF8244]" />
-                <span>
-                  {downloadingBatch === 'carta'
-                    ? 'Baixando...'
-                    : `Carta Sinótica (${cartaSinoticaSlides.length} slides)`}
-                </span>
-              </button>
-            )}
-            {carrosselTecnicoSlides.length >= 2 && (
-              <button
-                type="button"
-                onClick={() => handleDownloadBatch(carrosselTecnicoSlides, 'tecnico')}
-                disabled={downloadingBatch !== null}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-semibold bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] text-[#14213D] dark:text-white hover:border-[#FF8244] transition cursor-pointer disabled:opacity-60"
-              >
-                <Download className="w-3 h-3 text-[#FF8244]" />
-                <span>
-                  {downloadingBatch === 'tecnico'
-                    ? 'Baixando...'
-                    : `Carrossel Técnico + Encerramento (${carrosselTecnicoSlides.length} slides)`}
-                </span>
-              </button>
-            )}
-          </div>
-        )}
 
         {!data && (
           <div className="p-8 text-center rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-dashed border-[#E5E5E5] dark:border-[#233354] text-sm text-slate-500 dark:text-[#E5E5E5]/70">
