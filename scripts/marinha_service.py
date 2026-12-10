@@ -269,11 +269,15 @@ CARTAS_RAW_DIR = IMG_MARINHA_DIR / "cartas_raw"
 
 
 def _parse_carta_filename(fname):
-    """Extrai (datetime_utc, label_pt, hora_utc_str) de nomes como C26120300.png."""
-    m = re.search(r'[Cc](\d{2})(\d{2})(\d{2})(\d{2})', str(fname))
+    """Extrai (datetime_utc, label_pt, hora_utc_str) de nomes como C26120300.png ou URL com query."""
+    clean_path = str(fname).split("?", 1)[0].rstrip("/")
+    name_only = clean_path.rsplit("/", 1)[-1].rsplit("\\", 1)[-1]
+    m = re.match(r'^[Cc](\d{2})(\d{2})(\d{2})(\d{2})(?:\s*\(\d+\))?\.(?:png|jpe?g)$', name_only, re.I)
     if not m:
         return None, None, None
     yy, mm, dd, hh = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))
+    if not (20 <= yy <= 40) or hh not in (0, 6, 12, 18):
+        return None, None, None
     year = 2000 + yy
     try:
         dt_u = datetime(year, mm, dd, hh, 0, tzinfo=timezone.utc)
@@ -755,13 +759,15 @@ def fetch_and_analyze_cartas_sinoticas(now_utc=None):
             req = urllib.request.Request(p_url, headers=req_hdrs)
             with urllib.request.urlopen(req, context=ctx, timeout=10) as r:
                 html = r.read().decode("utf-8", errors="replace")
-            for u_match in re.findall(r'https?://[^\s"\'<>]*?[Cc]\d{8}\.(?:png|jpg)', html):
-                fn = u_match.split("/")[-1]
-                found_urls["C" + fn[1:]] = u_match
-            for rel_m in re.findall(r'["\']([^"\']*?[Cc]\d{8}\.(?:png|jpg))["\']', html):
+            for u_match in re.findall(r'https?://[^\s"\'<>]*?[Cc]\d{8}\.(?:png|jpe?g)(?:\?[^\s"\'<>]*)?', html, re.I):
+                dt_f, _, _ = _parse_carta_filename(u_match)
+                if dt_f is not None:
+                    found_urls[f"C{dt_f.strftime('%y%m%d%H')}.png"] = u_match
+            for rel_m in re.findall(r'["\']([^"\']*?[Cc]\d{8}\.(?:png|jpe?g)(?:\?[^"\'\s<>]*)?)["\']', html, re.I):
                 full_u = rel_m if rel_m.startswith("http") else "https://www.marinha.mil.br" + (rel_m if rel_m.startswith("/") else "/" + rel_m)
-                fn = full_u.split("/")[-1]
-                found_urls.setdefault("C" + fn[1:], full_u)
+                dt_f, _, _ = _parse_carta_filename(full_u)
+                if dt_f is not None:
+                    found_urls.setdefault(f"C{dt_f.strftime('%y%m%d%H')}.png", full_u)
             if found_urls:
                 break
         except urllib.error.HTTPError as he:
@@ -772,24 +778,30 @@ def fetch_and_analyze_cartas_sinoticas(now_utc=None):
             pass
 
     if found_urls:
-        for fn, u in sorted(found_urls.items())[-4:]:
+        ordered_urls = sorted(
+            found_urls.items(),
+            key=lambda kv: _parse_carta_filename(kv[0])[0] or datetime.min.replace(tzinfo=timezone.utc),
+        )
+        for fn, u in ordered_urls[-4:]:
             dest_raw = CARTAS_RAW_DIR / fn
-            if not dest_raw.exists() or dest_raw.stat().st_size < 50000:
-                try:
-                    req_i = urllib.request.Request(u, headers=req_hdrs)
-                    with urllib.request.urlopen(req_i, context=ctx, timeout=15) as ri:
-                        data = ri.read()
-                    if data[:4] == b"\x89PNG" or data[:2] == b"\xff\xd8":
+            try:
+                req_i = urllib.request.Request(u, headers=req_hdrs)
+                with urllib.request.urlopen(req_i, context=ctx, timeout=15) as ri:
+                    data = ri.read()
+                if len(data) >= 50000 and (data[:4] == b"\x89PNG" or data[:2] == b"\xff\xd8"):
+                    if not dest_raw.exists() or len(data) != dest_raw.stat().st_size:
                         dest_raw.write_bytes(data)
-                except urllib.error.HTTPError as he:
-                    if he.code == 403:
-                        portal_blocked_cf = True
-                except Exception:
-                    pass
+            except urllib.error.HTTPError as he:
+                if he.code == 403:
+                    portal_blocked_cf = True
+            except Exception:
+                pass
 
     search_dirs = [
         Path(r"C:\Users\debor\Downloads\previsao"),
+        Path(r"C:\Users\debor\Downloads"),
         Path.home() / "Downloads" / "previsao",
+        Path.home() / "Downloads",
         CARTAS_RAW_DIR,
     ]
     candidates = {}
@@ -804,7 +816,10 @@ def fetch_and_analyze_cartas_sinoticas(now_utc=None):
                 continue
             canonical = f"C{dt_u.strftime('%y%m%d%H')}.png"
             dest_raw = CARTAS_RAW_DIR / canonical
-            if fp.resolve() != dest_raw.resolve() and (not dest_raw.exists() or fp.stat().st_size != dest_raw.stat().st_size):
+            if fp.resolve() != dest_raw.resolve() and (
+                not dest_raw.exists()
+                or (fp.stat().st_size != dest_raw.stat().st_size and fp.stat().st_mtime >= dest_raw.stat().st_mtime)
+            ):
                 try:
                     shutil.copy2(fp, dest_raw)
                 except Exception:

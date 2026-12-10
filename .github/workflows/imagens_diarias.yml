@@ -12,6 +12,11 @@ on:
     - cron: '12 21 * * *'
     - cron: '28 21 * * *'
     - cron: '45 21 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'img/marinha/**'
   workflow_dispatch:
     inputs:
       turno:
