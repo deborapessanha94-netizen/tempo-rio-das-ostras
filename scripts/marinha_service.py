@@ -1335,7 +1335,157 @@ def build_orla_e_tabua_dataset():
         num_part = f" nº {fl['nums']}" if fl["nums"] else ""
         return f"Aviso de {fl['tipo']}{num_part} na Área Delta ({fl['rajadas']})"
 
-    praias_condicoes = [
+    def _deg_to_dir_pt(deg):
+        try:
+            d = float(deg) % 360.0
+            dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"]
+            return dirs[int(round(d / 22.5)) % 16]
+        except Exception:
+            return "E/SE"
+
+    def _fmt_wave_range(lo, hi, note=""):
+        lo_c = max(0.1, round(lo, 1))
+        hi_c = max(lo_c + 0.1, round(hi, 1))
+        base = f"{lo_c:.1f} a {hi_c:.1f} m".replace(".", ",")
+        return f"{base} {note}".strip() if note else base
+
+    def _fetch_open_meteo_marine_3d():
+        url = (
+            "https://marine-api.open-meteo.com/v1/marine?"
+            "latitude=-22.53&longitude=-41.93"
+            "&daily=wave_height_max,wave_direction_dominant,wave_period_max"
+            "&timezone=America%2FSao_Paulo&forecast_days=4"
+        )
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "TempoRioDasOstras/1.0"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            daily = payload.get("daily") or {}
+            times = daily.get("time") or []
+            heights = daily.get("wave_height_max") or []
+            dirs = daily.get("wave_direction_dominant") or []
+            periods = daily.get("wave_period_max") or []
+            by_iso = {}
+            for i, iso_d in enumerate(times):
+                h_val = heights[i] if i < len(heights) else None
+                if h_val is not None:
+                    by_iso[str(iso_d)] = {
+                        "h_max": float(h_val),
+                        "dir_deg": float(dirs[i]) if i < len(dirs) and dirs[i] is not None else 95.0,
+                        "dir_pt": _deg_to_dir_pt(dirs[i]) if i < len(dirs) and dirs[i] is not None else "E",
+                        "period_s": float(periods[i]) if i < len(periods) and periods[i] is not None else 6.5,
+                    }
+            return by_iso
+        except Exception as _me:
+            print(f"[AVISO] Open-Meteo Marine indisponível ({_me}); usando fallback local.")
+            return {}
+
+    marine_by_iso = _fetch_open_meteo_marine_3d()
+    has_multiday_marine = all(dr["data_iso"] in marine_by_iso for dr in dias_rotulos)
+
+    def _build_beach_day(beach_meta, d_key, d_iso, fl):
+        m = marine_by_iso.get(d_iso)
+        if not m:
+            return None
+        h_off = max(0.3, m["h_max"])
+        dir_pt = m["dir_pt"]
+        period_s = m["period_s"]
+        grp = beach_meta["grupo"]
+        if grp == "abrigada":
+            f_lo, f_hi = beach_meta["f_lo"], beach_meta["f_hi"]
+            if fl["mar_grosso"]:
+                f_lo *= 1.35
+                f_hi *= 1.45
+            elif fl["vento_forte"]:
+                f_lo *= 1.25
+                f_hi *= 1.35
+            lo_m = max(0.2, h_off * f_lo)
+            hi_m = max(lo_m + 0.2, h_off * f_hi)
+            if fl["mar_grosso"] or hi_m >= 1.0:
+                estado = "Calmo a Moderado"
+                badge = "warning"
+            elif hi_m >= 0.7:
+                estado = "Calmo"
+                badge = "success"
+            else:
+                estado = "Mar Muito Calmo"
+                badge = "success"
+            detalhe = f"Enseada abrigada de swell ({dir_pt}, {period_s:.1f}s) · {_orla_alert_txt(fl)}"
+            return {
+                "estado": estado,
+                "ondas": _fmt_wave_range(lo_m, hi_m),
+                "badge": badge,
+                "detalhe": detalhe,
+                "lo_m": round(lo_m, 2),
+                "hi_m": round(hi_m, 2),
+                "periodo_s": round(period_s, 1),
+                "direcao": dir_pt,
+            }
+        elif grp in ("semicerrada", "foz"):
+            f_lo, f_hi = beach_meta["f_lo"], beach_meta["f_hi"]
+            if fl["mar_grosso"]:
+                f_lo *= 1.35
+                f_hi *= 1.45
+            elif fl["vento_forte"]:
+                f_lo *= 1.2
+                f_hi *= 1.3
+            lo_m = max(0.3, h_off * f_lo)
+            hi_m = max(lo_m + 0.2, h_off * f_hi)
+            is_foz = grp == "foz"
+            if fl["mar_grosso"] or fl["vento_forte"]:
+                estado = "Agitado / Correnteza" if is_foz else "Moderado (Vento Costeiro)"
+                badge = "danger" if (is_foz and fl["mar_grosso"]) else "warning"
+            elif hi_m >= 0.9:
+                estado = "Moderado / Correnteza" if is_foz else "Calmo a Moderado"
+                badge = "warning" if is_foz else "success"
+            else:
+                estado = "Moderado" if is_foz else "Calmo"
+                badge = "warning" if is_foz else "success"
+            base_det = "Confluência fluvial sob troca de marés" if is_foz else f"Swell {dir_pt} ({period_s:.1f}s) na orla"
+            detalhe = f"{base_det} · {_orla_alert_txt(fl)}"
+            return {
+                "estado": estado,
+                "ondas": _fmt_wave_range(lo_m, hi_m),
+                "badge": badge,
+                "detalhe": detalhe,
+                "lo_m": round(lo_m, 2),
+                "hi_m": round(hi_m, 2),
+                "periodo_s": round(period_s, 1),
+                "direcao": dir_pt,
+            }
+        else:
+            f_lo, f_hi = beach_meta["f_lo"], beach_meta["f_hi"]
+            if fl["mar_grosso"]:
+                f_lo = max(f_lo, 1.4)
+                f_hi = max(f_hi, 2.0)
+            elif fl["vento_forte"]:
+                f_lo *= 1.15
+                f_hi *= 1.25
+            lo_m = max(0.4, h_off * f_lo)
+            hi_m = max(lo_m + 0.3, h_off * f_hi)
+            if fl["mar_grosso"] or hi_m >= 1.8:
+                estado = "Agitado (Mar Grosso)" if fl["mar_grosso"] else "Agitado"
+                badge = "danger" if fl["mar_grosso"] else "warning"
+            elif fl["vento_forte"] or hi_m >= 1.2:
+                estado = "Moderado a Agitado"
+                badge = "warning"
+            else:
+                estado = "Moderado" if hi_m >= 0.9 else "Calmo a Moderado"
+                badge = "success"
+            largo_note = f" ({fl['ondas']} ao largo)" if fl["mar_grosso"] else ""
+            detalhe = f"Swell de {dir_pt} ({period_s:.1f}s) · {_orla_alert_txt(fl)}"
+            return {
+                "estado": estado,
+                "ondas": _fmt_wave_range(lo_m, hi_m, largo_note),
+                "badge": badge,
+                "detalhe": detalhe,
+                "lo_m": round(lo_m, 2),
+                "hi_m": round(hi_m, 2),
+                "periodo_s": round(period_s, 1),
+                "direcao": dir_pt,
+            }
+
+    static_fallback = [
         {
             'nome': 'Praia de Costazul',
             'tipo_orla': 'Mar Aberto com Arrebentação',
@@ -1528,16 +1678,79 @@ def build_orla_e_tabua_dataset():
         }
     ]
 
+    BEACH_PROFILES = {
+        "Praia de Costazul": {"grupo": "oceanica", "f_lo": 0.90, "f_hi": 1.30},
+        "Praia do Centro": {"grupo": "semicerrada", "f_lo": 0.45, "f_hi": 0.72},
+        "Praia da Tartaruga": {"grupo": "abrigada", "f_lo": 0.28, "f_hi": 0.48},
+        "Praia do Bosque": {"grupo": "abrigada", "f_lo": 0.30, "f_hi": 0.50},
+        "Praia da Joana": {"grupo": "abrigada", "f_lo": 0.36, "f_hi": 0.58},
+        "Praia do Remanso": {"grupo": "abrigada", "f_lo": 0.35, "f_hi": 0.56},
+        "Praia da Areia Negra": {"grupo": "abrigada", "f_lo": 0.34, "f_hi": 0.55},
+        "Praia do Mar do Norte": {"grupo": "oceanica", "f_lo": 0.95, "f_hi": 1.40},
+        "Praia do Cemitério": {"grupo": "abrigada", "f_lo": 0.28, "f_hi": 0.46},
+        "Boca da Barra": {"grupo": "foz", "f_lo": 0.55, "f_hi": 0.85},
+        "Praia Virgem / Itapebussus": {"grupo": "oceanica", "f_lo": 0.88, "f_hi": 1.25},
+    }
+
+    flags_by_key = {"d0": fl_d0, "d1": fl_d1, "d2": fl_d2}
+    praias_condicoes = []
+    for base_row in static_fallback:
+        p_name = base_row["nome"]
+        prof = BEACH_PROFILES.get(p_name, {"grupo": "abrigada", "f_lo": 0.35, "f_hi": 0.55})
+        dias_built = {}
+        for dr in dias_rotulos:
+            dk = dr["key"]
+            dynamic_day = _build_beach_day(prof, dk, dr["data_iso"], flags_by_key[dk])
+            dias_built[dk] = dynamic_day if dynamic_day else base_row["dias"][dk]
+        praias_condicoes.append({
+            "nome": p_name,
+            "tipo_orla": base_row["tipo_orla"],
+            "perfil": base_row["perfil"],
+            "grupo": prof["grupo"],
+            "dias": dias_built,
+        })
+
+    # Resumo por dia calculado diretamente das linhas da tabela para manter 100% de consistencia
+    resumo_dias = {}
+    for dr in dias_rotulos:
+        dk = dr["key"]
+        abr_rows = [p["dias"][dk] for p in praias_condicoes if p["grupo"] == "abrigada"]
+        ocn_rows = [p["dias"][dk] for p in praias_condicoes if p["grupo"] == "oceanica"]
+        def _range_from_rows(rows, fallback_txt):
+            los = [r.get("lo_m") for r in rows if r.get("lo_m") is not None]
+            his = [r.get("hi_m") for r in rows if r.get("hi_m") is not None]
+            if los and his:
+                return _fmt_wave_range(min(los), max(his))
+            return rows[0]["ondas"] if rows else fallback_txt
+        abrigadas_faixa = _range_from_rows(abr_rows, "0,3 a 0,6 m")
+        oceanicas_faixa = _range_from_rows(ocn_rows, "1,0 a 1,4 m")
+        m_info = marine_by_iso.get(dr["data_iso"]) or {}
+        resumo_dias[dk] = {
+            "abrigadas_ondas": abrigadas_faixa,
+            "oceanicas_ondas": oceanicas_faixa,
+            "swell_offshore_m": m_info.get("h_max"),
+            "direcao_predominante": m_info.get("dir_pt"),
+            "periodo_s": m_info.get("period_s"),
+        }
+
+    mar_ondas_d0 = resumo_dias["d0"]["oceanicas_ondas"] if has_multiday_marine else marinha_info.get("mar_ondas", "1,2 a 1,6 m")
+    if marinha_info.get("aviso_ativo"):
+        mar_ondas_d0 = marinha_info.get("mar_ondas", mar_ondas_d0)
+
     orla_dataset = {
+        "atualizacao": (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%S-03:00"),
+        "possui_previsao_por_dia": has_multiday_marine,
+        "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)" if has_multiday_marine else "Marinha do Brasil (CHM / SMM - Área Delta)",
         "status_geral": mar_status_txt,
         "badge": mar_badge,
         "badge_tipo": mar_badge_tipo,
         "aviso_ativo": marinha_info.get("aviso_ativo", False),
         "aviso_numero": marinha_aviso_num,
         "aviso_tipo": marinha_info.get("tipo", "NORMALIDADE"),
-        "mar_ondas": marinha_info.get("mar_ondas", "1,2 a 1,6 m"),
+        "mar_ondas": mar_ondas_d0,
+        "resumo_dias": resumo_dias,
         "fonte_marinha": "Marinha do Brasil (CHM / SMM - Área Delta)",
-        "fonte_balneabilidade": "INEA - Instituto Estadual do Ambiente (Boletim nº 20)",
+        "fonte_balneabilidade": "INEA - Instituto Estadual do Ambiente",
         "nota_rodape": "Em dias de aviso da Marinha, respeite as bandeiras de sinalização dos Guarda-Vidas do Corpo de Bombeiros (193).",
         "dias_rotulos": dias_rotulos,
         "praias_condicoes": praias_condicoes,

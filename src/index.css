@@ -334,3 +334,31 @@ html.dark .dark\:text-\[\#E5E5E5\]\/70,
 html.dark .dark\:text-\[\#E5E5E5\]\/75 {
   color: rgba(203, 213, 225, 0.84);
 }
+
+/* === WCAG AA/AAA CONTRASTE (LARANJA SOBRE CLARO E SOBRE AZUL-MARINHO) + LEGIBILIDADE MOBILE 360-390PX === */
+/* Laranja sobre fundo claro: escurece de #FF8244 (2.56:1) para #C2410C (5.18:1 AA) mantendo fundo/badges escuros nítidos */
+html:not(.dark) main .text-\[\#FF8244\]:not(.bg-\[\#14213D\] *):not(.from-\[\#14213D\] *):not(.bg-\[\#FF8244\]) {
+  color: #C2410C !important;
+}
+html:not(.dark) nav .text-\[\#FF8244\]:not(.bg-\[\#14213D\] *) {
+  color: #C2410C !important;
+}
+
+/* Laranja sobre fundo escuro / azul-marinho (#14213D / #0B1324): clareia para #FFA06B (~7.2:1) para máxima leitura */
+html.dark .text-\[\#FF8244\]:not(.bg-\[\#FF8244\]):not(.dark\:bg-\[\#FF8244\]),
+.from-\[\#14213D\] .text-\[\#FF8244\] {
+  color: #FFA06B;
+}
+
+/* Legibilidade mínima em celulares (360-390px): evita microtextos < 10.5px em cartões e tabelas */
+@media (max-width: 639px) {
+  main .text-\[8px\],
+  main .text-\[9px\],
+  main .text-\[10px\] {
+    font-size: 0.6875rem !important; /* 11px */
+    line-height: 1.35 !important;
+  }
+  main table {
+    font-size: 0.75rem !important; /* 12px mínimo em tabelas */
+  }
+}

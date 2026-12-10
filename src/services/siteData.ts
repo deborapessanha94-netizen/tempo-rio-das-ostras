@@ -413,9 +413,57 @@ export interface PraiaCondicao {
   uv_max?: number;
 }
 
+export interface OrlaDiaCondicao {
+  estado: string;
+  ondas: string;
+  badge: string;
+  detalhe: string;
+  lo_m?: number;
+  hi_m?: number;
+  periodo_s?: number;
+  direcao?: string;
+}
+
+export interface OrlaPraiaCondicao {
+  nome: string;
+  tipo_orla: string;
+  perfil: string;
+  grupo?: 'abrigada' | 'oceanica' | 'semicerrada' | 'foz' | string;
+  dias: Record<string, OrlaDiaCondicao>;
+}
+
 export interface OrlaDataset {
   atualizacao: string;
+  possui_previsao_por_dia?: boolean;
+  fonte_ondas_diarias?: string;
+  status_geral?: string;
+  badge?: string;
+  badge_tipo?: string;
+  aviso_ativo?: boolean;
+  aviso_numero?: string | null;
+  aviso_tipo?: string;
+  mar_ondas?: string;
+  resumo_dias?: Record<
+    string,
+    {
+      abrigadas_ondas: string;
+      oceanicas_ondas: string;
+      swell_offshore_m?: number | null;
+      direcao_predominante?: string | null;
+      periodo_s?: number | null;
+    }
+  >;
   fonte_marinha?: string;
+  fonte_balneabilidade?: string;
+  nota_rodape?: string;
+  dias_rotulos?: Array<{
+    key: string;
+    rotulo: string;
+    data_iso: string;
+    data_br: string;
+    dia_semana: string;
+  }>;
+  praias_condicoes?: OrlaPraiaCondicao[];
   praias: PraiaCondicao[];
   boletim_ondas?: {
     altura_significativa_m: number;
@@ -462,6 +510,9 @@ export interface BalneabilidadeDataset {
   portal_conectado?: boolean;
   seirhi_conectado?: boolean;
   powerbi_conectado?: boolean;
+  atualizado_em?: string;
+  ultima_sincronizacao_utc?: string;
+  ultima_sincronizacao_brt?: string;
   pontos: BalneabilidadePonto[];
 }
 
@@ -663,6 +714,8 @@ export interface DailyImageCard {
   largura: number;
   altura: number;
   tamanho_bytes?: number;
+  thumb_rel?: string;
+  thumb_bytes?: number;
   texto_resumo?: string;
   paragrafos?: string[];
   arquivo_rel: string;
@@ -862,7 +915,88 @@ export async function fetchBasinRiversLive(): Promise<{
   return { ineaCheias, ineaMacaeOstras };
 }
 
-export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean } = {}) {
+const SWR_CACHE_KEY = 'meteo_ostras_swr_snapshot_v1';
+
+export function readCachedSiteSnapshot(): Record<string, any> | null {
+  try {
+    const raw = window.localStorage.getItem(SWR_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    // Ignora cache muito antigo (> 12h) apenas na leitura inicial? Não: mantém para paint imediato e SWR atualiza logo em seguida.
+    return parsed.data || null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeCachedSiteSnapshot(payload: Record<string, any>): void {
+  try {
+    const compactHistorico = payload.historico
+      ? {
+          ano: payload.historico.ano,
+          atualizacao: payload.historico.atualizacao,
+          atualizacao_iso: payload.historico.atualizacao_iso,
+          resumo_mensal: payload.historico.resumo_mensal,
+          resumo_diario: Array.isArray(payload.historico.resumo_diario)
+            ? payload.historico.resumo_diario.slice(-31)
+            : [],
+        }
+      : null;
+    const compactMeta = payload.boletimMeta
+      ? {
+          ...payload.boletimMeta,
+          vime_inmet: undefined,
+        }
+      : null;
+    const compactWind = payload.windRose
+      ? {
+          ...payload.windRose,
+          serie_diaria: Array.isArray(payload.windRose.serie_diaria)
+            ? payload.windRose.serie_diaria.slice(-14)
+            : [],
+        }
+      : null;
+    const compactOpenMeteo = payload.openMeteo
+      ? {
+          current: payload.openMeteo.current,
+          daily: payload.openMeteo.daily,
+          hourly: payload.openMeteo.hourly
+            ? {
+                time: payload.openMeteo.hourly.time?.slice(0, 48) || [],
+                temperature_2m: payload.openMeteo.hourly.temperature_2m?.slice(0, 48) || [],
+                precipitation_probability: payload.openMeteo.hourly.precipitation_probability?.slice(0, 48) || [],
+                precipitation: payload.openMeteo.hourly.precipitation?.slice(0, 48) || [],
+                surface_pressure: payload.openMeteo.hourly.surface_pressure?.slice(0, 48) || [],
+                relative_humidity_2m: payload.openMeteo.hourly.relative_humidity_2m?.slice(0, 48) || [],
+                wind_speed_10m: payload.openMeteo.hourly.wind_speed_10m?.slice(0, 48) || [],
+                wind_direction_10m: payload.openMeteo.hourly.wind_direction_10m?.slice(0, 48) || [],
+                apparent_temperature: payload.openMeteo.hourly.apparent_temperature?.slice(0, 48) || [],
+                wind_gusts_10m: payload.openMeteo.hourly.wind_gusts_10m?.slice(0, 48) || [],
+              }
+            : undefined,
+        }
+      : null;
+    const toStore = {
+      savedAt: Date.now(),
+      data: {
+        ...payload,
+        boletimOficial: Array.isArray(payload.boletimOficial) ? payload.boletimOficial.slice(0, 16) : [],
+        boletimMeta: compactMeta,
+        windRose: compactWind,
+        openMeteo: compactOpenMeteo,
+        historico: compactHistorico,
+      },
+    };
+    window.localStorage.setItem(SWR_CACHE_KEY, JSON.stringify(toStore));
+  } catch {
+    // quota excedida ou modo privado — ignora silenciosamente
+  }
+}
+
+export async function loadAllLiveSiteData(
+  options: { forceFullHistory?: boolean; onFastBaseReady?: (partial: Record<string, any>) => void } = {}
+) {
   const ts = Date.now();
   const getAccFreshnessMs = (item: AcumuladosDataset) =>
     Math.max(
@@ -870,6 +1004,41 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
       parseBrOrIsoMs(item.atualizacao),
       parseBrOrIsoMs(item.estacao_rio_jundia?.ultima_leitura)
     );
+
+  // Dispara carga rápida local (<200ms) dos JSONs estáticos essenciais antes de esperar APIs externas/histórico grande
+  let fastDispatched = false;
+  if (typeof options.onFastBaseReady === 'function') {
+    Promise.all([
+      fetchJsonSafe<AcumuladosDataset>(`${SITE_BASE}/data/acumulados_estacoes.json?t=${ts}`, 2500),
+      fetchJsonSafe<BoletimMetadata>(`${SITE_BASE}/data/boletim_metadata.json?t=${ts}`, 2500),
+      fetchJsonSafe<BoletimTurnoRow[]>(`${SITE_BASE}/data/boletim_oficial.json?t=${ts}`, 2500),
+      fetchJsonSafe<OrlaDataset>(`${SITE_BASE}/data/orla_condicoes.json?t=${ts}`, 2500),
+      fetchJsonSafe<MarinhaAvisos>(`${SITE_BASE}/data/marinha_avisos.json?t=${ts}`, 2500),
+      fetchJsonSafe<InmetAviso[]>(`${SITE_BASE}/data/inmet_avisos.json?t=${ts}`, 2500),
+      fetchJsonSafe<TabuaMares>(`${SITE_BASE}/data/tabua_mares.json?t=${ts}`, 2500),
+      fetchJsonSafe<BalneabilidadeDataset>(`${SITE_BASE}/data/balneabilidade.json?t=${ts}`, 2500),
+      fetchJsonSafe<HeatIndicesDataset>(`${SITE_BASE}/data/heat_indices.json?t=${ts}`, 2500),
+      fetchJsonSafe<WindRoseDataset>(`${SITE_BASE}/data/wind_rose.json?t=${ts}`, 2500),
+    ]).then(([fAcc, fMeta, fOfic, fOrla, fMar, fInm, fMare, fBaln, fHeat, fWind]) => {
+      if (fastDispatched) return;
+      fastDispatched = true;
+      if (fAcc || fMeta || fOrla) {
+        options.onFastBaseReady?.({
+          acumulados: fAcc,
+          boletimMeta: fMeta,
+          boletimOficial: fOfic,
+          orla: fOrla,
+          marinhaAvisos: fMar,
+          inmetAvisos: fInm,
+          tabuaMares: fMare,
+          balneabilidade: fBaln,
+          heatIndices: fHeat,
+          windRose: fWind,
+        });
+      }
+    }).catch(() => {});
+  }
+
   const acumuladosLivePromise = fetchLatestRepoJson<AcumuladosDataset>(
     'data/acumulados_estacoes.json',
     getAccFreshnessMs
@@ -932,7 +1101,7 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
       parseIsoMs(item.atualizacao)
     ),
     fetchLatestRepoJson<BalneabilidadeDataset>('data/balneabilidade.json', (item) =>
-      parseIsoMs(item.data_coleta_iso || item.data_boletim)
+      Math.max(parseIsoMs(item.atualizado_em), parseIsoMs(item.data_coleta_iso || item.data_boletim))
     ),
     fetchLatestRepoJson<TabuaMares>('data/tabua_mares.json', (item) =>
       parseIsoMs(item.atualizado_em || item.data)
@@ -958,6 +1127,8 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
     fetchJsonSafe<Array<Record<string, any>>>('https://www.cptec.inpe.br/api/forecast-input-next-days?city=Rio%20das%20Ostras,%20RJ', 4500),
   ]);
 
+  fastDispatched = true;
+
   const reconciled = reconcileLiveRainConsensus({
     boletimMeta: metaOficial.boletimMeta,
     boletimOficial: metaOficial.boletimOficial,
@@ -978,7 +1149,7 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
     liveGlobalNwp
   );
 
-  return {
+  const finalResult = {
     acumulados,
     boletimOficial: reconciled.boletimOficial,
     boletimMeta: reconciled.boletimMeta,
@@ -995,6 +1166,8 @@ export async function loadAllLiveSiteData(options: { forceFullHistory?: boolean 
     imagensDiarias,
     openMeteo: harmonizedOpenMeteo,
   };
+  writeCachedSiteSnapshot(finalResult);
+  return finalResult;
 }
 
 export function degToCompass(deg: number): string {

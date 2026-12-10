@@ -37,6 +37,14 @@ function buildImageUrl(card: DailyImageCard, dataset: DailyImagesDataset | null)
   return ver ? `${base}/${rel}?v=${encodeURIComponent(ver)}` : `${base}/${rel}`;
 }
 
+function buildThumbUrl(card: DailyImageCard, dataset: DailyImagesDataset | null): string {
+  if (!card.thumb_rel) return buildImageUrl(card, dataset);
+  const base = (dataset?._assetBaseUrl || SITE_BASE).replace(/\/+$/, '');
+  const rel = card.thumb_rel.replace(/^\/+/, '');
+  const ver = dataset?.atualizado_em_utc || dataset?.slot_key || '';
+  return ver ? `${base}/${rel}?v=${encodeURIComponent(ver)}` : `${base}/${rel}`;
+}
+
 function getCardBadge(card: DailyImageCard): { label: string; cls: string } {
   const fmtSuffix =
     card.formato === 'post' ? 'Feed 4:5' : card.formato === 'cartao' ? 'Cartão Horizontal' : 'Story 9:16 · 6K';
@@ -368,6 +376,11 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
             </h2>
           </div>
 
+          <div className="w-full rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] px-3.5 py-2.5 text-xs text-slate-700 dark:text-[#E5E5E5]/90 leading-relaxed mb-1">
+            <strong className="text-[#C2410C] dark:text-[#FFA06B]">O que isso significa para você hoje:</strong>{' '}
+            aqui estão os cartões oficiais prontos para compartilhar no WhatsApp/Instagram. A prévia carrega leve (~200 KB) e o download mantém o PNG 6K original em máxima definição.
+          </div>
+
           <div className="flex flex-wrap items-center gap-1.5">
             {[
               { id: 'pacote-atual', label: `Todas (${allCards.length})` },
@@ -420,8 +433,8 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
 
         {visibleCards.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
-            {visibleCards.map((card) => {
-              const imgUrl = buildImageUrl(card, data);
+            {visibleCards.map((card, cardIdx) => {
+              const thumbUrl = buildThumbUrl(card, data);
               const badge = getCardBadge(card);
               const aspectCls = getPreviewAspectClass(card);
 
@@ -458,10 +471,11 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                       title="Clique para ampliar em tela cheia (6K)"
                     >
                       <img
-                        src={imgUrl}
+                        src={thumbUrl}
                         alt={card.titulo}
                         className={`w-full ${aspectCls} transition-transform duration-300 group-hover:scale-[1.015]`}
-                        loading="lazy"
+                        loading={cardIdx < 3 ? 'eager' : 'lazy'}
+                        decoding="async"
                       />
                       <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 text-white text-[11px] font-semibold backdrop-blur-xs opacity-85 group-hover:opacity-100 transition">
                         <Maximize2 className="w-3 h-3 text-[#FF8244]" />

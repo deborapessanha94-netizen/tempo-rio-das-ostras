@@ -3088,8 +3088,11 @@ def run_auto_bulletin_pipeline():
         elif dia_rajada >= 56.0:
             badge = "ALERTA / VENTO ALTO"
             badge_tipo = "danger"
-        elif dia_chuva >= 70.0 or tem_alerta_card or dia_rajada >= 41.0:
+        elif dia_chuva >= 70.0 or tem_alerta_card:
             badge = "AVISO / ATENÇÃO"
+            badge_tipo = "warning"
+        elif dia_rajada >= 41.0:
+            badge = "ATENÇÃO / RAJADAS"
             badge_tipo = "warning"
         elif dia_chuva >= 20.0:
             badge = "OBSERVAÇÃO"
@@ -3127,6 +3130,8 @@ def run_auto_bulletin_pipeline():
             sub_desc = day_turnos[2]['tempo_desc'] if len(day_turnos) > 2 else res_txt
         if d.get('wmo') in (95, 96, 99) and 'trovoad' not in sub_desc.lower() and not tem_alerta_card and not inmet_forecast.get(d['date_br']):
             sub_desc = "Pancadas de Chuva com Trovoadas Isoladas"
+        if badge in ("ATENÇÃO / RAJADAS", "ALERTA / VENTO ALTO") and 'rajad' not in sub_desc.lower() and 'vento' not in sub_desc.lower():
+            sub_desc = f"{sub_desc} · Rajadas até {dia_rajada:.0f} km/h"
 
         sens_vals = [r.get('sensacao_termica', round((r['temp_min'] + r['temp_max']) / 2)) for r in day_turnos]
         sens_min = min(sens_vals) if sens_vals else int(round(d['t_min']))

@@ -61,6 +61,7 @@ export interface RainSourceDayBreakdown {
   observado_hoje_media_mm?: number | null;
   observado_hoje_max_mm?: number | null;
   restante_previsto_hoje_mm?: number | null;
+  restante_modelos_globais_mm?: number | null;
 }
 
 export interface ProbabilisticRainStats {
@@ -881,6 +882,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     }
 
     let restantePrevistoHoje: number | null = null;
+    let remConsensus = 0;
     if (dIdx === 0) {
       const curH = brtClockNow.dateIso === dateIso ? brtClockNow.hour : 0;
       const fracCurH = brtClockNow.dateIso === dateIso ? Math.max(0, (60 - brtClockNow.minute) / 60) : 1;
@@ -974,7 +976,6 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
         remQ75 = remConsensus;
       }
 
-      restantePrevistoHoje = remConsensus;
       if (obsHoje.mediaMm > 0) {
         p50 = Math.max(p50, obsHoje.mediaMm + remConsensus);
         p25 = Math.max(p25, obsHoje.mediaMm + 0.35 * remConsensus);
@@ -985,6 +986,9 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
 
     p25 = round1(Math.min(p25, p50));
     p50 = round1(Math.max(0, p50));
+    if (dIdx === 0) {
+      restantePrevistoHoje = round1(Math.max(0, p50 - obsHoje.mediaMm));
+    }
     p75 = round1(Math.max(p50, alertP75Floor, p75));
     p90 = round1(Math.max(p75, p90));
 
@@ -1117,6 +1121,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       observado_hoje_media_mm: dIdx === 0 ? obsHoje.mediaMm : null,
       observado_hoje_max_mm: dIdx === 0 ? obsHoje.maxMm : null,
       restante_previsto_hoje_mm: dIdx === 0 ? restantePrevistoHoje : null,
+      restante_modelos_globais_mm: dIdx === 0 ? round1(remConsensus) : null,
     };
 
     const card = meta.dias_resumo?.[dIdx];
@@ -1139,8 +1144,11 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       } else if (dayGust >= 56) {
         card.badge = 'ALERTA / VENTO ALTO';
         card.badge_tipo = 'danger';
-      } else if (p50 >= 70 || Boolean(activeAlert) || dayGust >= 41) {
+      } else if (p50 >= 70 || Boolean(activeAlert)) {
         card.badge = 'AVISO / ATENÇÃO';
+        card.badge_tipo = 'warning';
+      } else if (dayGust >= 41) {
+        card.badge = 'ATENÇÃO / RAJADAS';
         card.badge_tipo = 'warning';
       } else if (p50 >= 20) {
         card.badge = 'OBSERVAÇÃO';

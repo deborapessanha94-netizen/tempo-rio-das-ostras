@@ -39,6 +39,8 @@ function annularWedgePath(
   ].join(' ');
 }
 
+export const MIN_WIND_SAMPLES = 30;
+
 export const WindRoseChart: React.FC<WindRoseChartProps> = ({
   distribution,
   binsMeta = SPEED_BINS_WIND_ROSE,
@@ -85,6 +87,39 @@ export const WindRoseChart: React.FC<WindRoseChartProps> = ({
     vecDeg !== null && distribution.total_amostras > 0
       ? rInnerBase + Math.max(18, ((distribution.persistencia_pct || 0) / 100) * (rOuterMax - rInnerBase) * 0.88)
       : 0;
+
+  if ((distribution?.total_amostras || 0) < MIN_WIND_SAMPLES) {
+    return (
+      <div className="space-y-3">
+        {(title || subtitle) && (
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            {title && (
+              <h3 className="text-sm sm:text-base font-display font-semibold text-[#14213D] dark:text-white">
+                {title}
+              </h3>
+            )}
+            {subtitle && (
+              <span className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/70">
+                {subtitle}
+              </span>
+            )}
+          </div>
+        )}
+        <div className="rounded-xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/35 p-6 text-center space-y-2">
+          <div className="font-display text-base font-bold text-[#14213D] dark:text-white">
+            Amostra insuficiente no momento
+          </div>
+          <p className="text-xs text-slate-600 dark:text-[#E5E5E5]/85 max-w-md mx-auto leading-relaxed">
+            A Rosa dos Ventos requer no mínimo <strong>{MIN_WIND_SAMPLES} registros</strong> de direção e velocidade para calcular percentuais sem distorção estatística (atual:{' '}
+            <strong>{distribution?.total_amostras || 0}</strong> de {MIN_WIND_SAMPLES} leituras neste recorte).
+          </p>
+          <p className="text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/70">
+            Selecione &quot;Últimas 24h&quot; ou &quot;Últimos 7 dias&quot; acima para visualizar a distribuição consolidada.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3">

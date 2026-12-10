@@ -478,12 +478,41 @@ def main():
     # SINCRONIZAÇÃO SEGURA EM img/imagens_diarias/ (mantém persistentes + limpa inativos)
     # --------------------------------------------------------------------------
     SITE_IMG_DIR.mkdir(parents=True, exist_ok=True)
+    SITE_THUMBS_DIR = SITE_IMG_DIR / "thumbs"
+    SITE_THUMBS_DIR.mkdir(parents=True, exist_ok=True)
     for web_name, src_path in staged_copies:
         shutil.copy2(src_path, SITE_IMG_DIR / web_name)
+
+    def _ensure_webp_thumb(png_path: Path):
+        thumb_name = f"{png_path.stem}.webp"
+        thumb_path = SITE_THUMBS_DIR / thumb_name
+        try:
+            need_gen = (
+                not thumb_path.exists()
+                or thumb_path.stat().st_mtime < png_path.stat().st_mtime
+                or thumb_path.stat().st_size > 290 * 1024
+            )
+            if need_gen:
+                from PIL import Image as _PilImage
+                with _PilImage.open(png_path) as im:
+                    rgb = im.convert("RGB")
+                    max_w = 880
+                    if rgb.width > max_w:
+                        new_h = max(1, int(round(rgb.height * (max_w / float(rgb.width)))))
+                        rgb = rgb.resize((max_w, new_h), _PilImage.Resampling.LANCZOS)
+                    for q in (80, 70, 60, 48):
+                        rgb.save(thumb_path, format="WEBP", quality=q, method=6)
+                        if thumb_path.stat().st_size <= 260 * 1024:
+                            break
+            return f"img/imagens_diarias/thumbs/{thumb_name}", thumb_path.stat().st_size
+        except Exception as _te:
+            print(f"[AVISO] Falha ao gerar thumb WebP de {png_path.name}: {_te}")
+            return None, None
 
     ordered_groups = ["diario_06_18", "semanal_domingo", "balneabilidade", "mensal_elnino", "institucionais"]
     cards_manifest = []
     active_web_names = set()
+    active_thumb_names = set()
     for gname in ordered_groups:
         for item in cards_by_group.get(gname, []):
             rel = item.get("arquivo_rel") or ""
@@ -491,12 +520,21 @@ def main():
             if dest_path.exists():
                 c_out = dict(item)
                 c_out["tamanho_bytes"] = dest_path.stat().st_size
+                thumb_rel, thumb_bytes = _ensure_webp_thumb(dest_path)
+                if thumb_rel:
+                    c_out["thumb_rel"] = thumb_rel
+                    if thumb_bytes is not None:
+                        c_out["thumb_bytes"] = thumb_bytes
+                    active_thumb_names.add(Path(thumb_rel).name)
                 cards_manifest.append(c_out)
                 active_web_names.add(dest_path.name)
 
     for existing_png in SITE_IMG_DIR.glob("*.png"):
         if existing_png.name not in active_web_names:
             existing_png.unlink()
+    for existing_webp in SITE_THUMBS_DIR.glob("*.webp"):
+        if existing_webp.name not in active_thumb_names:
+            existing_webp.unlink()
 
     now_utc = datetime.now(timezone.utc)
     now_brt_done = now_utc - timedelta(hours=3)

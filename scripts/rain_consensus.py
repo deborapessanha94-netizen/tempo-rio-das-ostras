@@ -570,11 +570,12 @@ def compute_daily_rain_consensus(
             rem_consensus = round(esperanca_modelos * frac_day_rem, 1)
             rem_q75 = rem_consensus
 
-        restante_previsto_hoje = rem_consensus
         if obs_media_d0 > 0:
             consensus_mm = max(consensus_mm, obs_media_d0 + rem_consensus)
 
     consensus_day_mm = round(max(0.0, consensus_mm), 1)
+    if day_idx == 0:
+        restante_previsto_hoje = round(max(0.0, consensus_day_mm - obs_media_d0), 1)
     p25_val = round(min(consensus_day_mm, _weighted_quantile(model_pairs, 0.25)), 1)
     if day_idx == 0 and obs_media_d0 > 0:
         p25_val = round(min(consensus_day_mm, max(p25_val, obs_media_d0 + 0.35 * rem_consensus)), 1)
@@ -796,5 +797,6 @@ def compute_daily_rain_consensus(
             "observado_hoje_media_mm": obs_today_info.get("media_mm") if day_idx == 0 else None,
             "observado_hoje_max_mm": obs_today_info.get("max_mm") if day_idx == 0 else None,
             "restante_previsto_hoje_mm": restante_previsto_hoje if day_idx == 0 else None,
+            "restante_modelos_globais_mm": rem_consensus if day_idx == 0 else None,
         },
     }
