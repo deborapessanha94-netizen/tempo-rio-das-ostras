@@ -5,6 +5,7 @@ import {
   ArrowDown,
   ArrowDownToLine,
   ArrowUp,
+  BookOpen,
   Calendar,
   CalendarClock,
   Check,
@@ -134,7 +135,7 @@ import { HeatStationsMap } from './components/HeatStationsMap';
 import { MIN_WIND_SAMPLES, WindRoseChart } from './components/WindRoseChart';
 import { DailyImagesSection } from './components/DailyImagesSection';
 
-type SectionTab = 'previsao' | 'chuva' | 'rio' | 'orla' | 'alertas' | 'calor' | 'vento' | 'boletim' | 'imagens' | 'panorama';
+type SectionTab = 'previsao' | 'chuva' | 'rio' | 'orla' | 'alertas' | 'calor' | 'vento' | 'boletim' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
 
 const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -148,6 +149,7 @@ const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ cl
   { id: 'boletim', label: 'Boletim 16 Turnos', icon: CalendarClock },
   { id: 'imagens', label: 'Imagens Diárias', icon: Images },
   { id: 'panorama', label: 'Panorama Mensal', icon: Film },
+  { id: 'glossario', label: 'Glossário', icon: BookOpen },
 ];
 
 const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabel?: string }[]> = {
@@ -216,6 +218,11 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
     { id: 'feed', label: 'Carrossel Feed (4:5)', shortLabel: 'Feed' },
     { id: 'stories', label: 'Stories / Reels (9:16)', shortLabel: 'Stories' },
     { id: 'legenda', label: 'Legenda Formatada', shortLabel: 'Legenda' },
+  ],
+  glossario: [
+    { id: 'all', label: 'Glossário Completo', shortLabel: 'Ver Tudo' },
+    { id: 'siglas', label: 'Siglas & Termos Técnicos', shortLabel: 'Siglas' },
+    { id: 'escalas', label: 'Escalas (Rio, Vento, Calor)', shortLabel: 'Escalas' },
   ],
 };
 
@@ -446,7 +453,7 @@ export default function App() {
     try {
       const p = new URLSearchParams(window.location.search);
       const t = p.get('tab') as SectionTab;
-      if (t && ['previsao', 'chuva', 'rio', 'orla', 'alertas', 'calor', 'vento', 'boletim', 'imagens', 'panorama'].includes(t)) return t;
+      if (t && ['previsao', 'chuva', 'rio', 'orla', 'alertas', 'calor', 'vento', 'boletim', 'imagens', 'panorama', 'glossario'].includes(t)) return t;
     } catch {}
     return 'previsao';
   });
@@ -462,6 +469,7 @@ export default function App() {
       boletim: 'turnos',
       imagens: 'pacote-atual',
       panorama: 'video',
+      glossario: 'all',
     };
     try {
       const p = new URLSearchParams(window.location.search);
@@ -2334,22 +2342,6 @@ export default function App() {
                   </div>
                 );
               })}
-            </div>
-            <div className="pt-2 mt-2 border-t border-[#E5E5E5] dark:border-[#233354]">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  document.getElementById('glossario-termos')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-[#E5E5E5]/85 hover:bg-slate-100 dark:hover:bg-[#0B1324] hover:text-[#14213D] dark:hover:text-white cursor-pointer transition-colors"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Info className="w-3.5 h-3.5 text-[#FF8244]" />
-                  <span>Glossário (PLANCON, ZCAS...)</span>
-                </span>
-                <ChevronDown className="w-3.5 h-3.5 -rotate-90 opacity-50" />
-              </button>
             </div>
           </nav>
         </aside>
@@ -11742,91 +11734,142 @@ export default function App() {
             )}
           </div>
         )}
+
+        {/* ================= ABA: GLOSSÁRIO ================= */}
+        {activeTab === 'glossario' && (
+          <div className="space-y-6">
+            {showSub('siglas') && (
+              <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-5">
+                <div className="pb-4 border-b border-[#E5E5E5] dark:border-[#233354] space-y-2">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/60">
+                    Educação Climática · Defesa Civil · INMET · Marinha · INEA
+                  </div>
+                  <h1 className="font-display text-2xl font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
+                    <BookOpen className="w-6 h-6 text-[#FF8244] shrink-0" />
+                    Glossário — Entenda as Siglas e Termos do Portal
+                  </h1>
+                  <p className="text-xs text-slate-700 dark:text-[#E5E5E5]/90 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg px-3 py-2 leading-relaxed">
+                    <strong className="text-[#C2410C] dark:text-[#FFA06B]">O que isso significa para você hoje:</strong>{' '}
+                    sempre que aparecer uma sigla técnica nos alertas, boletins ou gráficos, consulte aqui o significado direto em português simples.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                  {[
+                    {
+                      sigla: 'PLANCON',
+                      titulo: 'Plano de Contingência Municipal',
+                      desc: 'Manual oficial de ação da Defesa Civil de Rio das Ostras. Define níveis de risco de chuva, vento e rio para acionar equipes e alertar moradores.',
+                    },
+                    {
+                      sigla: 'EHF',
+                      titulo: 'Fator de Excesso de Calor',
+                      desc: 'Índice do Ministério da Saúde que compara o calor dos últimos 3 dias com a média histórica. Indica se há onda de calor prejudicial à saúde.',
+                    },
+                    {
+                      sigla: 'IC / NC1–NC5',
+                      titulo: 'Índice de Calor & Níveis de Calor',
+                      desc: 'Mede quanto o corpo sente de calor somando temperatura + umidade (Rothfusz/NOAA). Vai de NC1 (confortável) até NC5 (calor extremo).',
+                    },
+                    {
+                      sigla: 'ZCAS',
+                      titulo: 'Zona de Convergência do Atlântico Sul',
+                      desc: 'Corredor persistente de nuvens carregadas que liga a Amazônia ao Sudeste por vários dias seguidos, causando chuva contínua e volumosa.',
+                    },
+                    {
+                      sigla: 'ASAS',
+                      titulo: 'Alta Subtropical do Atlântico Sul',
+                      desc: 'Sistema de alta pressão sobre o oceano que, quando avança sobre o RJ, traz tempo firme, sol forte, ventos de nordeste e baixa chance de chuva.',
+                    },
+                    {
+                      sigla: 'Cota & Calha',
+                      titulo: 'Nível do Rio & Capacidade do Canal',
+                      desc: 'Cota é a altura da água na régua do Rio Jundiá (em metros). Calha é o canal do rio: 100% da calha (2,84 m) significa que o rio atinge o nível de transbordo.',
+                    },
+                    {
+                      sigla: 'Teto (P90)',
+                      titulo: 'Cenário Máximo Isolado',
+                      desc: 'Indica até quanto pode chover localmente em um núcleo forte de tempestade (90% dos modelos e cenários ficam abaixo desse valor).',
+                    },
+                    {
+                      sigla: 'Swell',
+                      titulo: 'Ondulação Oceânica Distante',
+                      desc: 'Ondas geradas por sistemas distantes no oceano que viajam até a costa de Rio das Ostras e elevam o mar nas praias abertas (Costazul, Virgem, Mar do Norte).',
+                    },
+                    {
+                      sigla: 'CONAMA 274/2000',
+                      titulo: 'Critério de Balneabilidade',
+                      desc: 'Resolução federal usada pelo INEA para testar água do mar (Enterococos) e classificar cada praia como Própria ou Imprópria para banho.',
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.sigla}
+                      className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2"
+                    >
+                      <span className="inline-block px-2.5 py-0.5 rounded font-mono font-bold text-[11px] bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000]">
+                        {item.sigla}
+                      </span>
+                      <div className="font-semibold text-sm text-[#14213D] dark:text-white leading-snug">
+                        {item.titulo}
+                      </div>
+                      <p className="text-xs text-slate-600 dark:text-[#E5E5E5]/85 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {showSub('escalas') && (
+              <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-5">
+                <div className="pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
+                  <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white">
+                    Escalas Práticas de Referência (Quando se Preocupar)
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-0.5">
+                    Referências diretas utilizadas no monitoramento de chuva, rajadas de vento e nível do Rio Jundiá.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                  <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2">
+                    <div className="font-semibold text-sm text-[#14213D] dark:text-white">Cotas do Rio Jundiá (INEA)</div>
+                    <ul className="space-y-1.5 text-slate-600 dark:text-[#E5E5E5]/85 font-mono text-[11.5px]">
+                      <li>• ≤ 1,50 m: Normal / Estável</li>
+                      <li>• 1,51 a 1,98 m: Vigilância (sem risco imediato)</li>
+                      <li>• 1,99 m: Cota de Atenção</li>
+                      <li>• 2,27 m: Cota de Alerta</li>
+                      <li>• 2,84 m: Transbordo (100% da calha)</li>
+                    </ul>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2">
+                    <div className="font-semibold text-sm text-[#14213D] dark:text-white">Chuva &amp; Vento (PLANCON)</div>
+                    <ul className="space-y-1.5 text-slate-600 dark:text-[#E5E5E5]/85 font-mono text-[11.5px]">
+                      <li>• Chuva &lt; 20 mm/24h: Baixo impacto</li>
+                      <li>• Chuva 20 a 69 mm/24h: Atenção (alagamentos pontuais)</li>
+                      <li>• Chuva ≥ 70 mm/24h: Aviso / Alerta</li>
+                      <li>• Rajadas ≤ 40 km/h: Risco baixo</li>
+                      <li>• Rajadas ≥ 56 km/h: Vento alto / Risco de quedas</li>
+                    </ul>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2">
+                    <div className="font-semibold text-sm text-[#14213D] dark:text-white">Índice de Calor (COR-Rio)</div>
+                    <ul className="space-y-1.5 text-slate-600 dark:text-[#E5E5E5]/85 font-mono text-[11.5px]">
+                      <li>• NC1 (&lt; 27 °C): Conforto Térmico</li>
+                      <li>• NC2 (27 a 35,9 °C): Calor Moderado / Cuidado</li>
+                      <li>• NC3 (36 a 39,9 °C): Calor Alto (p/ 3+ dias seguidos)</li>
+                      <li>• NC4 (40 a 43,9 °C): Calor Muito Alto</li>
+                      <li>• NC5 (≥ 44 °C): Calor Extremo</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            )}
+          </div>
+        )}
         </main>
       </div>
-
-      {/* Glossário Fixo e Visível de Termos Técnicos */}
-      <section
-        id="glossario-termos"
-        aria-label="Glossário simplificado de termos meteorológicos"
-        className="max-w-[1440px] w-full mx-auto px-3 sm:px-8 pt-4"
-      >
-        <div className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-2xl p-5 sm:p-7 space-y-4 shadow-2xs">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5E5E5] dark:border-[#233354]">
-            <div>
-              <h2 className="font-display text-base sm:text-lg font-bold text-[#14213D] dark:text-white flex items-center gap-2">
-                <Info className="w-4 h-4 text-[#FF8244] shrink-0" />
-                Glossário Simplificado — Entenda as Siglas do Portal
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-0.5">
-                Tradução em linguagem simples dos principais termos usados pela Defesa Civil, INMET, Marinha e INEA.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            {[
-              {
-                sigla: 'PLANCON',
-                titulo: 'Plano de Contingência Municipal',
-                desc: 'Manual oficial de ação da Defesa Civil de Rio das Ostras. Define níveis de risco de chuva, vento e rio para acionar equipes e alertar moradores.',
-              },
-              {
-                sigla: 'EHF',
-                titulo: 'Fator de Excesso de Calor',
-                desc: 'Índice do Ministério da Saúde que compara o calor dos últimos 3 dias com a média histórica. Indica se há onda de calor prejudicial à saúde.',
-              },
-              {
-                sigla: 'IC / NC1–NC5',
-                titulo: 'Índice de Calor & Níveis de Calor',
-                desc: 'Mede quanto o corpo sente de calor somando temperatura + umidade. Vai de NC1 (confortável) até NC5 (calor extremo — risco à saúde).',
-              },
-              {
-                sigla: 'ZCAS',
-                titulo: 'Zona de Convergência do Atlântico Sul',
-                desc: 'Um corredor persistente de nuvens carregadas que liga a Amazônia ao Sudeste por vários dias seguidos, causando chuva contínua e volumosa.',
-              },
-              {
-                sigla: 'ASAS',
-                titulo: 'Alta Subtropical do Atlântico Sul',
-                desc: 'Sistema de alta pressão no oceano que, quando avança sobre o RJ, traz céu aberto, sol forte, ventos de nordeste e menos chuva.',
-              },
-              {
-                sigla: 'Cota & Calha',
-                titulo: 'Nível do Rio & Capacidade',
-                desc: 'Cota é a altura da água na régua do Rio Jundiá (em metros). Calha é o canal do rio: 100% da calha (2,84 m) significa que o rio atinge o nível de transbordo.',
-              },
-              {
-                sigla: 'Teto (P90)',
-                titulo: 'Cenário Máximo Isolado',
-                desc: 'Em vez de esconder extremos, mostra até quanto pode chover em um núcleo forte localizado (90% dos cenários ficam abaixo desse valor).',
-              },
-              {
-                sigla: 'Swell',
-                titulo: 'Ondulação Oceânica Distante',
-                desc: 'Ondas geradas por tempestades no oceano que viajam até a costa de Rio das Ostras e aumentam a agitação nas praias de mar aberto (Costazul, Virgem, Mar do Norte).',
-              },
-            ].map((item) => (
-              <div
-                key={item.sigla}
-                className="p-3.5 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2 py-0.5 rounded font-mono font-bold text-[11px] bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000]">
-                    {item.sigla}
-                  </span>
-                </div>
-                <div className="font-semibold text-[#14213D] dark:text-white leading-snug">
-                  {item.titulo}
-                </div>
-                <p className="text-[11.5px] text-slate-600 dark:text-[#E5E5E5]/80 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Footer */}
       <footer className="border-t border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] mt-12">
