@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "10/12/2026 às 01:11h BRT",
-  "atualizacao_utc": "2026-12-10T04:11:43.232006+00:00",
+  "atualizacao_brt": "10/12/2026 às 01:23h BRT",
+  "atualizacao_utc": "2026-12-10T04:23:48.111167+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 4,
   "avisos_ativos": [],
@@ -136,7 +136,111 @@
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_1.png",
       "analise": {
-        "erro": "Pillow indisponível"
+        "versao_analise": 2,
+        "dimensoes": "1500x2219",
+        "frente_fria_pixels_se": 412,
+        "frente_fria_pixels_rj_delta": 61,
+        "frente_fria_dist_rj_km": 322.0,
+        "frente_fria_na_area_delta": true,
+        "frente_fria_no_sudeste": true,
+        "frente_fria_alcance_lat": -20.7,
+        "frente_fria_alcance_lon": -39.6,
+        "baixas_ou_frente_quente_se_px": 0,
+        "frentes_oclusas_sul_px": 5369,
+        "zcit_ativa": true,
+        "altas": [
+          {
+            "hpa": null,
+            "lat": 17.2,
+            "lon": -43.3
+          },
+          {
+            "hpa": null,
+            "lat": -30.0,
+            "lon": -82.6
+          },
+          {
+            "hpa": 1022,
+            "lat": -34.4,
+            "lon": -45.5
+          },
+          {
+            "hpa": null,
+            "lat": -34.5,
+            "lon": -3.6
+          }
+        ],
+        "baixas": [
+          {
+            "hpa": 1002,
+            "lat": -20.4,
+            "lon": -62.2
+          },
+          {
+            "hpa": 1002,
+            "lat": -29.5,
+            "lon": -66.4
+          },
+          {
+            "hpa": 990,
+            "lat": -45.9,
+            "lon": -18.9
+          },
+          {
+            "hpa": 1002,
+            "lat": -46.9,
+            "lon": -79.1
+          },
+          {
+            "hpa": 1002,
+            "lat": -48.6,
+            "lon": -69.7
+          },
+          {
+            "hpa": 990,
+            "lat": -60.2,
+            "lon": -51.2
+          },
+          {
+            "hpa": 958,
+            "lat": -63.9,
+            "lon": -15.1
+          }
+        ],
+        "alta_dominante": {
+          "hpa": 1022,
+          "lat": -34.4,
+          "lon": -45.5
+        },
+        "baixa_continental_hpa": [
+          1002
+        ],
+        "ciclones_frontais": [
+          {
+            "hpa": 990,
+            "lat": -45.9,
+            "lon": -18.9
+          }
+        ],
+        "ciclones_sul_profundos": [
+          {
+            "hpa": 958,
+            "lat": -63.9,
+            "lon": -15.1
+          },
+          {
+            "hpa": 990,
+            "lat": -45.9,
+            "lon": -18.9
+          },
+          {
+            "hpa": 990,
+            "lat": -60.2,
+            "lon": -51.2
+          }
+        ],
+        "classificacao_sinotica": "Frente Fria na Área Delta / Litoral RJ",
+        "resumo_tecnico": "Frente fria atuando sobre/próximo ao litoral do RJ e Área Delta (~322 km de Rio das Ostras) conectada a ciclone extratropical (990 hPa)."
       }
     },
     {
@@ -151,7 +255,127 @@
       "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
       "imagem_local": "img/marinha/carta_sinotica_2.png",
       "analise": {
-        "erro": "Pillow indisponível"
+        "versao_analise": 2,
+        "dimensoes": "1500x2219",
+        "frente_fria_pixels_se": 0,
+        "frente_fria_pixels_rj_delta": 0,
+        "frente_fria_dist_rj_km": 1374.0,
+        "frente_fria_na_area_delta": false,
+        "frente_fria_no_sudeste": false,
+        "frente_fria_alcance_lat": -18.3,
+        "frente_fria_alcance_lon": -29.8,
+        "baixas_ou_frente_quente_se_px": 0,
+        "frentes_oclusas_sul_px": 8887,
+        "zcit_ativa": true,
+        "altas": [
+          {
+            "hpa": null,
+            "lat": 16.2,
+            "lon": -36.6
+          },
+          {
+            "hpa": null,
+            "lat": -25.2,
+            "lon": -85.1
+          },
+          {
+            "hpa": 1022,
+            "lat": -26.1,
+            "lon": -40.4
+          },
+          {
+            "hpa": null,
+            "lat": -28.1,
+            "lon": -5.1
+          }
+        ],
+        "baixas": [
+          {
+            "hpa": 1006,
+            "lat": 10.9,
+            "lon": -75.8
+          },
+          {
+            "hpa": null,
+            "lat": 8.6,
+            "lon": -88.5
+          },
+          {
+            "hpa": null,
+            "lat": 8.6,
+            "lon": -6.3
+          },
+          {
+            "hpa": 1006,
+            "lat": -4.5,
+            "lon": -62.8
+          },
+          {
+            "hpa": 1006,
+            "lat": -16.1,
+            "lon": -60.2
+          },
+          {
+            "hpa": 1002,
+            "lat": -27.4,
+            "lon": -64.2
+          },
+          {
+            "hpa": 986,
+            "lat": -45.1,
+            "lon": -26.3
+          },
+          {
+            "hpa": null,
+            "lat": -47.5,
+            "lon": -67.4
+          },
+          {
+            "hpa": null,
+            "lat": -54.4,
+            "lon": -2.5
+          },
+          {
+            "hpa": null,
+            "lat": -58.4,
+            "lon": -66.4
+          },
+          {
+            "hpa": 950,
+            "lat": -60.7,
+            "lon": -18.4
+          }
+        ],
+        "alta_dominante": {
+          "hpa": 1022,
+          "lat": -26.1,
+          "lon": -40.4
+        },
+        "baixa_continental_hpa": [
+          1002,
+          1006
+        ],
+        "ciclones_frontais": [
+          {
+            "hpa": 986,
+            "lat": -45.1,
+            "lon": -26.3
+          }
+        ],
+        "ciclones_sul_profundos": [
+          {
+            "hpa": 950,
+            "lat": -60.7,
+            "lon": -18.4
+          },
+          {
+            "hpa": 986,
+            "lat": -45.1,
+            "lon": -26.3
+          }
+        ],
+        "classificacao_sinotica": "Alta Subtropical do Atlântico Sul (1022 hPa)",
+        "resumo_tecnico": "Alta Subtropical (ASAS (1022 hPa)) atuando sobre o Atlântico a sudeste/leste da costa; frente fria ~1374 km no oceano/sul."
       }
     }
   ],
@@ -161,10 +385,10 @@
     "portal_url": "https://www.marinha.mil.br/chm/cartassinoticas",
     "portal_status": "cloudflare_challenge_block",
     "portal_bloqueado_cloudflare": true,
-    "frente_fria_ativa_rj_delta": false,
-    "frente_fria_no_sudeste": false,
-    "frente_fria_dist_atual_km": null,
-    "frente_fria_dist_anterior_km": null,
-    "evolucao_sinotica": "Cartas Sinóticas da Marinha (06/12 00 UTC e 09/12 00 UTC):"
+    "frente_fria_ativa_rj_delta": true,
+    "frente_fria_no_sudeste": true,
+    "frente_fria_dist_atual_km": 322.0,
+    "frente_fria_dist_anterior_km": 1374.0,
+    "evolucao_sinotica": "Comparativo das 2 últimas Cartas Sinóticas da Marinha (06/12 00 UTC → 09/12 00 UTC): avanço frontal significativo de ~1052 km em direção ao RJ (frente fria passou de ~1374 km para ~322 km de Rio das Ostras). Frente fria atuando sobre/próximo ao litoral do RJ e Área Delta (~322 km de Rio das Ostras) conectada a ciclone extratropical (990 hPa)."
   }
 }

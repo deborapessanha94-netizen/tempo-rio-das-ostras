@@ -4,22 +4,22 @@
   "sala_situacao": "Sala de Situação INEA",
   "titulo": "Boletim Hidrometeorológico Oficial",
   "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-  "data_coleta": "2026-12-10 01:00:00 BRT",
+  "data_coleta": "2026-12-10 01:22:18 BRT",
   "publicado_em": "09/12/2026 às 06h30",
   "boletim_desatualizado": false,
   "fonte_pdf_sha256": "9fb18daa5e0edfac",
   "pdf_bytes": 618516,
   "bulletin_info": {
     "disponivel": true,
-    "arquivo": "BoletimHidrometeorologico_09-12-2026.pdf",
-    "data_boletim": "09/12/2026",
-    "label": "Boletim Hidrometeorológico 09/12/2026",
-    "url_pdf": "https://alertadecheias.inea.rj.gov.br/alertadecheias/boletim/BoletimHidrometeorologico_09-12-2026.pdf",
+    "arquivo": "BoletimHidrometeorologico_10-12-2026.pdf",
+    "data_boletim": "10/12/2026",
+    "label": "Boletim Hidrometeorológico 10/12/2026",
+    "url_pdf": "https://alertadecheias.inea.rj.gov.br/alertadecheias/boletim/BoletimHidrometeorologico_10-12-2026.pdf",
     "fonte_pagina": "https://alertadecheias.inea.rj.gov.br/analise.php"
   },
   "previsao_rh8": {
     "hoje": {
-      "data": "09/12/2026",
+      "data": "10/12/2026",
       "intensidade": "Chuva Muito Fraca / Isolada com Raios",
       "faixa_chuva_mm": "0 a 1 mm",
       "faixa_municipio_mm": "0 a 1 mm",
@@ -39,7 +39,7 @@
       "extraido_pdf": true
     },
     "amanha": {
-      "data": "10/12/2026",
+      "data": "11/12/2026",
       "intensidade": "Chuva Fraca com Pancadas Isoladas com Raios",
       "faixa_chuva_mm": "1 a 10 mm",
       "faixa_municipio_mm": "1 a 10 mm",
@@ -51,9 +51,9 @@
       "chuva_referencia_mm": 3.2,
       "tem_raios_icone": true,
       "tem_chuva_icone": true,
-      "temp_max": null,
+      "temp_max": 34,
       "temp_min": 20,
-      "condicao": "Na quinta-feira, as condições do tempo no estado do Rio de Janeiro serão influenciadas por áreas de instabilidade em altos e médios níveis da atmosfera somadas a disponibilidade de calor e umidade. Ao longo do dia, o céu irá variar entre parcialmente nublado e nublado e, a partir da tarde, há previsão de isoladas de chuva, podendo vir pancadas acompanhada por raios, para todas as regiões hidrográficas do estado. Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados. As temperaturas estarão em elevação.",
+      "condicao": "Na quinta-feira, as condições do tempo no estado do Rio de Janeiro serão influenciadas por áreas de instabilidade em altos e médios níveis da atmosfera somadas a disponibilidade de calor e umidade. Ao longo do dia, o céu irá variar entre parcialmente nublado e nublado e, a partir da tarde, há previsão de pancadas isoladas de chuva, podendo vir acompanhada por raios, para todas as regiões hidrográficas do estado. Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados. As temperaturas estarão em elevação.",
       "comportamento_rios": "Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados.",
       "modelo_meteorologico": "COSMO / INMET adaptado pela Sala de Situação INEA",
       "extraido_pdf": true
