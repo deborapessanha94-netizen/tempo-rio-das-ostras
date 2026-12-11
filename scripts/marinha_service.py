@@ -742,9 +742,22 @@ def fetch_and_analyze_cartas_sinoticas(now_utc=None):
     CARTAS_RAW_DIR.mkdir(parents=True, exist_ok=True)
 
     portal_blocked_cf = False
-    portal_url = "https://www.marinha.mil.br/chm/cartassinoticas"
+    portal_url = "https://www.marinha.mil.br/chm/dados-do-smm-cartas-sinoticas/cartas-sinoticas"
+    portal_legacy = "https://www.marinha.mil.br/chm/cartassinoticas"
     portal_alt = "https://www.marinha.mil.br/chm/servico-meteorologico-marinho/cartas-sinoticas"
     found_urls = {}
+    cached_analyses_by_file = {}
+    cached_marinha_path = DATA_DIR / "marinha_avisos.json"
+    if cached_marinha_path.exists():
+        try:
+            prev_payload = json.loads(cached_marinha_path.read_text(encoding="utf-8"))
+            for prev_c in (prev_payload.get("cartas_sinoticas") or []):
+                fn_prev = str(prev_c.get("arquivo") or "").strip()
+                an_prev = prev_c.get("analise")
+                if fn_prev and isinstance(an_prev, dict) and not an_prev.get("erro"):
+                    cached_analyses_by_file[fn_prev] = an_prev
+        except Exception:
+            pass
 
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
@@ -754,7 +767,7 @@ def fetch_and_analyze_cartas_sinoticas(now_utc=None):
         "Cache-Control": "no-cache",
     }
 
-    for p_url in (portal_alt, portal_url):
+    for p_url in (portal_url, portal_alt, portal_legacy):
         try:
             req = urllib.request.Request(p_url, headers=req_hdrs)
             with urllib.request.urlopen(req, context=ctx, timeout=10) as r:
@@ -848,6 +861,10 @@ def fetch_and_analyze_cartas_sinoticas(now_utc=None):
         except Exception:
             pass
         analise = _analyze_carta_sinotica_png(out_path if out_path.exists() else src_p)
+        if (not analise or analise.get("erro")) and canonical in cached_analyses_by_file:
+            analise = cached_analyses_by_file[canonical]
+        elif analise and analise.get("erro"):
+            analise = None
         ym_folder = dt_u.strftime("%Y-%m")
         direct_url = found_urls.get(canonical) or f"https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/{ym_folder}/{canonical}"
         cartas_out.append({
@@ -870,19 +887,49 @@ def fetch_and_analyze_cartas_sinoticas(now_utc=None):
             {"ordem": 2, "mais_recente": False, "horario": "12 UTC", "url": portal_url, "portal_url": portal_url, "imagem_local": None, "analise": None},
         ]
 
+    age_hours = None
+    emitida_raw = cartas_out[0].get("emitida_em_utc")
+    if emitida_raw:
+        try:
+            emit_dt = datetime.fromisoformat(str(emitida_raw).replace("Z", "+00:00"))
+            age_hours = round(max(0.0, (now_u - emit_dt).total_seconds() / 3600.0), 1)
+        except Exception:
+            age_hours = None
+
+    if portal_blocked_cf:
+        print(
+            "[MARINHA CHM] Cartas sinóticas (00HMG/12HMG) bloqueadas no portal CHM por verificação anti-bot Cloudflare (HTTP 403); usando último cache disponível."
+        )
+
+    c0_analise = cartas_out[0].get("analise") if isinstance(cartas_out[0].get("analise"), dict) and not (cartas_out[0].get("analise") or {}).get("erro") else {}
+    c1_analise = cartas_out[1].get("analise") if len(cartas_out) > 1 and isinstance(cartas_out[1].get("analise"), dict) and not (cartas_out[1].get("analise") or {}).get("erro") else {}
+    frente_rj = bool(c0_analise.get("frente_fria_na_area_delta"))
+    is_stale_cycle = bool(age_hours is not None and age_hours > 20.0)
+    is_stale_24h = bool(age_hours is not None and age_hours > 24.0)
+
     resumo = {
         "disponivel": any(bool(c.get("imagem_local")) for c in cartas_out),
         "total_cartas": sum(1 for c in cartas_out if c.get("imagem_local")),
         "portal_url": portal_url,
         "portal_status": "cloudflare_challenge_block" if portal_blocked_cf else ("ok" if found_urls else "local_sync"),
         "portal_bloqueado_cloudflare": portal_blocked_cf,
-        "frente_fria_ativa_rj_delta": bool((cartas_out[0].get("analise") or {}).get("frente_fria_na_area_delta")),
-        "frente_fria_no_sudeste": bool((cartas_out[0].get("analise") or {}).get("frente_fria_no_sudeste")),
-        "frente_fria_dist_atual_km": (cartas_out[0].get("analise") or {}).get("frente_fria_dist_rj_km"),
-        "frente_fria_dist_anterior_km": (cartas_out[1].get("analise") or {}).get("frente_fria_dist_rj_km") if len(cartas_out) > 1 else None,
+        "ciclos_esperados_utc": ["00HMG (00 UTC)", "12HMG (12 UTC)"],
+        "carta_atual_arquivo": cartas_out[0].get("arquivo"),
+        "carta_atual_horario": cartas_out[0].get("horario"),
+        "carta_atual_emitida_utc": emitida_raw,
+        "idade_horas": age_hours,
+        "desatualizada": is_stale_cycle,
+        "desatualizada_24h": is_stale_24h,
+        "frente_fria_ativa_rj_delta": frente_rj,
+        "frente_fria_recente_rj_delta": bool(frente_rj and age_hours is not None and age_hours <= 30.0),
+        "frente_fria_no_sudeste": bool(c0_analise.get("frente_fria_no_sudeste")),
+        "frente_fria_dist_atual_km": c0_analise.get("frente_fria_dist_rj_km"),
+        "frente_fria_dist_anterior_km": c1_analise.get("frente_fria_dist_rj_km") if c1_analise else None,
+
+
         "evolucao_sinotica": "",
     }
-    if len(cartas_out) >= 2 and cartas_out[0].get("analise") and cartas_out[1].get("analise"):
+    if len(cartas_out) >= 2 and c0_analise and c1_analise:
         a1 = cartas_out[0]["analise"]
         a2 = cartas_out[1]["analise"]
         d1 = a1.get("frente_fria_dist_rj_km")
@@ -903,8 +950,10 @@ def fetch_and_analyze_cartas_sinoticas(now_utc=None):
             ).strip()
         else:
             resumo["evolucao_sinotica"] = f"Cartas Sinóticas da Marinha ({c2} e {c1}): {a1.get('resumo_tecnico', a1.get('classificacao_sinotica', ''))}".strip()
-    elif cartas_out[0].get("analise"):
-        resumo["evolucao_sinotica"] = f"Carta Sinótica da Marinha ({cartas_out[0].get('horario', '')}): {cartas_out[0]['analise'].get('resumo_tecnico', '')}".strip()
+    elif c0_analise:
+        resumo["evolucao_sinotica"] = f"Carta Sinótica em cache ({cartas_out[0].get('horario', '')}): {c0_analise.get('resumo_tecnico', '')}".strip()
+
+
 
     return cartas_out, resumo
 
@@ -938,8 +987,8 @@ def fetch_marinha_avisos():
         "avisos_ativos": [],
         "todos_avisos": [],
         "cartas_sinoticas": [
-            {"horario": "00 UTC", "url": "https://www.marinha.mil.br/chm/cartassinoticas"},
-            {"horario": "12 UTC", "url": "https://www.marinha.mil.br/chm/cartassinoticas"}
+            {"horario": "00 UTC", "url": "https://www.marinha.mil.br/chm/dados-do-smm-cartas-sinoticas/cartas-sinoticas"},
+            {"horario": "12 UTC", "url": "https://www.marinha.mil.br/chm/dados-do-smm-cartas-sinoticas/cartas-sinoticas"}
         ]
     }
 

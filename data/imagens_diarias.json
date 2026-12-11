@@ -5,9 +5,9 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "10/12/2026 às 23:20 BRT",
-  "atualizado_em_utc": "2026-12-11T02:20:12Z",
-  "boletim_emissao": "10/12/2026 às 22:36h",
+  "atualizado_em_brt": "10/12/2026 às 23:52 BRT",
+  "atualizado_em_utc": "2026-12-11T02:52:45Z",
+  "boletim_emissao": "10/12/2026 às 23:48h",
   "data_alvo_iso": "2026-12-11",
   "data_alvo_br": "11/12/2026",
   "dia_semana": "Sexta-feira",
@@ -30,7 +30,10 @@
     "sensacao_termica_alerta": true,
     "semanal_gerado": true,
     "balneabilidade_boletim": "Boletim nº 20 · 24/11/2026",
-    "carta_sinotica_ref": "Carta Sinótica CHM - 00HMG 2026-12-09"
+    "carta_sinotica_ref": "Carta Sinótica CHM - 00HMG 2026-12-09",
+    "carta_sinotica_bloqueada_cf": true,
+    "carta_sinotica_desatualizada": true,
+    "carta_sinotica_emitida_utc": "2026-12-09T00:00:00+00:00"
   },
   "cards": [
     {
@@ -45,11 +48,11 @@
       "data_iso": "2026-12-11",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Nesta sexta-feira, o afastamento da frente fria para o oceano e a entrada de uma massa de ar mais firme mudam aos poucos a direção dos ventos, reduzindo a instabilidade com aberturas de sol e recuperação gradual das temperaturas. Há previsão de chuva fraca, com possibilidade de pancadas pontuais e trovoadas. As temperaturas variam entre mínima de 22°C ao amanhecer e máxima de 33°C à tarde em rápida elevação. Na região rural, oscilam entre 20°C e 31°C. A umidade relativa do ar oscila entre 50% no período da tarde e 95% na madrugada. Os ventos estarão fracos, com rajadas de até 18 km/h. O mar estará moderado a agitado.",
+      "texto_resumo": "Nesta sexta-feira, um sistema de alta pressão antes da mudança no tempo traz ar mais quente, predomínio de sol entre poucas nuvens e calor forte. Há previsão de chuva fraca, com possibilidade de pancadas pontuais e trovoadas. As temperaturas variam entre mínima de 22°C ao amanhecer e máxima de 31°C à tarde em rápida elevação. Na região rural, oscilam entre 20°C e 29°C. A umidade relativa do ar oscila entre 50% no período da tarde e 95% na madrugada. Os ventos estarão fracos, com rajadas de até 18 km/h. O mar estará moderado a agitado.",
       "paragrafos": [
-        "Nesta sexta-feira, o afastamento da frente fria para o oceano e a entrada de uma massa de ar mais firme mudam aos poucos a direção dos ventos, reduzindo a instabilidade com aberturas de sol e recuperação gradual das temperaturas.",
+        "Nesta sexta-feira, um sistema de alta pressão antes da mudança no tempo traz ar mais quente, predomínio de sol entre poucas nuvens e calor forte.",
         "Há previsão de chuva fraca, com possibilidade de pancadas pontuais e trovoadas.",
-        "As temperaturas variam entre mínima de 22°C ao amanhecer e máxima de 33°C à tarde em rápida elevação. Na região rural, oscilam entre 20°C e 31°C.",
+        "As temperaturas variam entre mínima de 22°C ao amanhecer e máxima de 31°C à tarde em rápida elevação. Na região rural, oscilam entre 20°C e 29°C.",
         "A umidade relativa do ar oscila entre 50% no período da tarde e 95% na madrugada.",
         "Os ventos estarão fracos, com rajadas de até 18 km/h.",
         "O mar estará moderado a agitado."
@@ -57,9 +60,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/diario_atual.png",
-      "tamanho_bytes": 730788,
+      "tamanho_bytes": 713157,
       "thumb_rel": "img/imagens_diarias/thumbs/diario_atual.webp",
-      "thumb_bytes": 116916
+      "thumb_bytes": 110956
     },
     {
       "id": "sensacao_termica",
@@ -72,11 +75,11 @@
       "download_filename": "SENSACAO_TERMICA_11_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e sensação térmica de até 40ºC. Na sexta-feira 11/12/2026 as temperaturas podem chegar em até 33ºC ao longo da tarde, com sensação de 40ºC. Já na sábado 12/12/2026 as temperaturas alcançam 32ºC ao longo da tarde com sensação de 37ºC. E na domingo 13/12/2026 as temperaturas alcançam 27ºC ao longo da tarde com sensação de 37ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e sensação térmica de até 40ºC. Na sexta-feira 11/12/2026 as temperaturas podem chegar em até 31ºC ao longo da tarde, com sensação de 40ºC. Já na sábado 12/12/2026 as temperaturas alcançam 31ºC ao longo da tarde com sensação de 37ºC. E na domingo 13/12/2026 as temperaturas alcançam 28ºC ao longo da tarde com sensação de 37ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 600223,
+      "tamanho_bytes": 601111,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_post.webp",
-      "thumb_bytes": 99352
+      "thumb_bytes": 99314
     },
     {
       "id": "vento_forte",
@@ -118,7 +121,7 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "titulo": "Carta Sinótica CHM - 00HMG 2026-12-09",
-      "subtitulo": "Carta Sinótica oficial da Marinha (CHM) · Slide 1/2 (6K)",
+      "subtitulo": "⚠ Última em cache (09/12/2026 00HMG) · Coleta automática 00HMG/12HMG bloqueada no portal CHM (Cloudflare)",
       "fonte": "CHM (Marinha do Brasil)",
       "download_filename": "CARTA_SINOTICA_01_09_12_2026.png",
       "largura": 3375,
@@ -135,7 +138,7 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "titulo": "Carta Sinótica CHM - 00HMG 2026-12-09 — Detalhamento",
-      "subtitulo": "Leitura sinótica dos sistemas e reflexo na costa · Slide 2/2 (6K)",
+      "subtitulo": "⚠ Análise da última carta em cache (09/12/2026 00HMG) · Portal CHM bloqueado (Cloudflare)",
       "fonte": "CHM (Marinha do Brasil)",
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_09_12_2026.png",
       "largura": 3375,
@@ -157,11 +160,11 @@
       "download_filename": "PANORAMA_SEMANAL_11_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Sexta-feira 11/12: Céu parcialmente nublado com sol com probabilidade de chuva fraca, com possibilidade de pancadas pontuais e trovoadas e ventos fracos a moderados, com rajadas de até 22 km/h. | Sábado 12/12: Céu nublado a parcialmente nublado com probabilidade de pancadas de chuva moderada a forte, com risco de tempestade, raios e granizo isolado e ventos fracos, com rajadas muito fortes de até 67 km/h. | Domingo 13/12: Céu nublado a parcialmente nublado com probabilidade de chuva fraca, com possibilidade de pancadas pontuais e trovoadas e ventos fracos a moderados, com rajadas de até 23 km/h. | Segunda-feira 14/12: Céu nublado a parcialmente nublado com probabilidade de chuvisco ou chuva muito fraca e passageira e ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Terça-feira 15/12: Céu parcialmente nublado com sol com probabilidade de chuva fraca e ventos fracos, com rajadas moderadas de até 32 km/h. | Quarta-feira 16/12: Céu nublado a parcialmente nublado com probabilidade de chuva moderada, com possibilidade de pancadas pontuais e trovoadas e ventos fracos a moderados, com rajadas de até 28 km/h.",
+      "texto_resumo": "Sábado 12/12: Céu nublado a parcialmente nublado com probabilidade de pancadas de chuva moderada a forte, com risco de tempestade, raios e granizo isolado e ventos fracos, com rajadas moderadas de até 40 km/h. | Domingo 13/12: Céu nublado a parcialmente nublado com probabilidade de chuva fraca, com possibilidade de pancadas pontuais e trovoadas e ventos fracos a moderados, com rajadas de até 24 km/h. | Segunda-feira 14/12: Céu nublado a parcialmente nublado com probabilidade de chuva fraca, com possibilidade de pancadas pontuais e trovoadas e ventos fracos, com rajadas moderadas de até 35 km/h. | Terça-feira 15/12: Céu parcialmente nublado com sol com probabilidade de chuva fraca, com possibilidade de pancadas pontuais e trovoadas e ventos fracos a moderados, com rajadas de até 27 km/h. | Quarta-feira 16/12: Céu nublado a encoberto com probabilidade de chuva moderada, com possibilidade de pancadas pontuais e trovoadas e ventos fracos a moderados, com rajadas de até 25 km/h. | Quinta-feira 17/12: Céu nublado a encoberto com probabilidade de chuva moderada e intermitente e ventos fracos a moderados, com rajadas de até 27 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 783022,
+      "tamanho_bytes": 756965,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 143222
+      "thumb_bytes": 137596
     },
     {
       "id": "post_sinotica_01",
@@ -169,16 +172,16 @@
       "grupo": "semanal_domingo",
       "formato": "post",
       "titulo": "Sinótica — Configuração Regional",
-      "subtitulo": "Válido de: 09/12/2026 até 16/12/2026 · Post Carrossel 4:5 (3375×4219)",
+      "subtitulo": "Válido de: 10/12/2026 até 17/12/2026 · Post Carrossel 4:5 (3375×4219)",
       "fonte": "INMET, ECMWF, GFS, CHM & INEA",
       "download_filename": "CARROSSEL_01_SINOTICA_11_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 09/12 (Quarta-feira) a 16/12 (Quarta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Comparativo das 2 últimas Cartas Sinóticas da Marinha (06/12 00 UTC → 09/12 00 UTC): avanço frontal significativo de ~1052 km em direção ao RJ (frente fria passou de ~1374 km para ~322 km de Rio das Ostras). Frente fria atuando sobre/próximo ao litoral do RJ e Área Delta (~322 km de Rio das Ostras) conectada a ciclone extratropical (990 hPa). Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 28°C na quarta-feira (09/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em chuva fraca (2.2 mm (P50) • P25–P90: 0.0–2.2 mm (65%)) (sem avisos meteorológicos vigentes).",
+      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 10/12 (Quinta-feira) a 17/12 (Quinta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 32°C na quinta-feira (10/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 0.4–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56653 do INMET).",
       "arquivo_rel": "img/imagens_diarias/post_sinotica_01.png",
-      "tamanho_bytes": 778139,
+      "tamanho_bytes": 651335,
       "thumb_rel": "img/imagens_diarias/thumbs/post_sinotica_01.webp",
-      "thumb_bytes": 142076
+      "thumb_bytes": 118228
     },
     {
       "id": "post_termodinamica_02",
@@ -186,16 +189,16 @@
       "grupo": "semanal_domingo",
       "formato": "post",
       "titulo": "Termodinâmica & Rio Jundiá",
-      "subtitulo": "Válido de: 09/12/2026 até 16/12/2026 · Post Carrossel 4:5 (3375×4219)",
+      "subtitulo": "Válido de: 10/12/2026 até 17/12/2026 · Post Carrossel 4:5 (3375×4219)",
       "fonte": "INMET, ECMWF, GFS, CHM & INEA",
       "download_filename": "CARROSSEL_02_TERMODINAMICA_11_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 55 a 60 mm, CAPE 100 a 250 J/kg, Índice K 40 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 67 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,62 m (Status: Vigilância, ocupação de calha em 57% e ampla margem de segurança de 1,22 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 60 a 80 mm, CAPE 1000 a 1500 J/kg, Índice K 40 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 40 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Nível 2 para Chuva Intensa e Nível 1 para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,56 m (Status: Vigilância, ocupação de calha em 55% e ampla margem de segurança de 1,28 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 753370,
+      "tamanho_bytes": 746606,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 137862
+      "thumb_bytes": 138038
     },
     {
       "id": "post_modelagem_03",
@@ -203,16 +206,16 @@
       "grupo": "semanal_domingo",
       "formato": "post",
       "titulo": "Modelagem Numérica & Orla",
-      "subtitulo": "Válido de: 09/12/2026 até 16/12/2026 · Post Carrossel 4:5 (3375×4219)",
+      "subtitulo": "Válido de: 10/12/2026 até 17/12/2026 · Post Carrossel 4:5 (3375×4219)",
       "fonte": "INMET, ECMWF, GFS, CHM & INEA",
       "download_filename": "CARROSSEL_03_MODELAGEM_11_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na quinta-feira (10/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (20°C a 34°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 0.0–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56653 do INMET). Na sexta-feira (11/12), o ingresso da alta pressão migratória na retaguarda do sistema frontal reduz gradualmente a nebulosidade (2.4 mm (P50) • P25–P90: 0.7–6.1 mm (90%), sem avisos meteorológicos vigentes), abrindo caminho para o domínio da Alta Subtropical do Atlântico Sul (ASAS) no sábado (12/12) com predomínio de sol e rápida elevação térmica (10.0 mm (P50) • Faixa 2.0–50.0 mm • Até 50 mm (Alerta INMET), sob Alerta Amarelo de Tempestade nº 56659 do INMET). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.7 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na sexta-feira (11/12) atua o regime de escoamento pré-frontal quente (borda da asas), determinando contenção/declínio de temperatura (22°C a 31°C) e precipitação estimada em chuva fraca (3.9 mm (P50) • P25–P90: 1.0–35.0 mm (95%)) (sem avisos meteorológicos vigentes). No sábado (12/12) e no domingo (13/12), o padrão de aproximação / passagem de frente fria mantém variação de nuvens e chuva prevista de 11.2 mm (P50) • Faixa 8.9–50.0 mm • Até 50 mm (Alerta INMET) (sob Alerta Amarelo de Tempestade nº 56668 do INMET) e 3.6 mm (P50) • P25–P90: 0.6–8.9 mm (65%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.7 a 0.8 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
       "arquivo_rel": "img/imagens_diarias/post_modelagem_03.png",
-      "tamanho_bytes": 833995,
+      "tamanho_bytes": 756984,
       "thumb_rel": "img/imagens_diarias/thumbs/post_modelagem_03.webp",
-      "thumb_bytes": 148882
+      "thumb_bytes": 127758
     },
     {
       "id": "balneabilidade_story",
@@ -227,9 +230,9 @@
       "altura": 6000,
       "texto_resumo": "Boletim INEA nº 20 (24/11/2026): 8 praias próprias para banho em Rio das Ostras — Tartarugas, Bosque, Cemitério, Joana, Areias Negras, Remanso, Costazul, Mar do Norte.",
       "arquivo_rel": "img/imagens_diarias/balneabilidade_story.png",
-      "tamanho_bytes": 868775,
+      "tamanho_bytes": 867251,
       "thumb_rel": "img/imagens_diarias/thumbs/balneabilidade_story.webp",
-      "thumb_bytes": 56524
+      "thumb_bytes": 56234
     },
     {
       "id": "balneabilidade_post",
@@ -244,9 +247,9 @@
       "altura": 4219,
       "texto_resumo": "Boletim INEA nº 20 (24/11/2026): 8 praias próprias para banho em Rio das Ostras — Tartarugas, Bosque, Cemitério, Joana, Areias Negras, Remanso, Costazul, Mar do Norte.",
       "arquivo_rel": "img/imagens_diarias/balneabilidade_post.png",
-      "tamanho_bytes": 683516,
+      "tamanho_bytes": 683452,
       "thumb_rel": "img/imagens_diarias/thumbs/balneabilidade_post.webp",
-      "thumb_bytes": 38564
+      "thumb_bytes": 38494
     },
     {
       "id": "elnino_mensal",

@@ -592,6 +592,9 @@ def main():
             "semanal_gerado": any(c.get("grupo") == "semanal_domingo" for c in cards_manifest),
             "balneabilidade_boletim": baln_label,
             "carta_sinotica_ref": next((c.get("titulo", "") for c in cards_manifest if c.get("id") == "carta_sinotica_01"), ""),
+            "carta_sinotica_bloqueada_cf": bool((marinha_data.get("cartas_sinoticas_resumo") or {}).get("portal_bloqueado_cloudflare")),
+            "carta_sinotica_desatualizada": bool((marinha_data.get("cartas_sinoticas_resumo") or {}).get("desatualizada")),
+            "carta_sinotica_emitida_utc": (marinha_data.get("cartas_sinoticas_resumo") or {}).get("carta_atual_emitida_utc") or ((marinha_data.get("cartas_sinoticas") or [{}])[0].get("emitida_em_utc") or ""),
         },
         "cards": cards_manifest,
     }

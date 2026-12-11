@@ -1037,7 +1037,12 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     const vimeVort500 = vimeDia?.vort500_min !== undefined && vimeDia?.vort500_min !== null ? Number(vimeDia.vort500_min) : null;
     const cptecIntNivel = prevFontes.cptec_chuva_intensa_nivel !== undefined && prevFontes.cptec_chuva_intensa_nivel !== null ? Number(prevFontes.cptec_chuva_intensa_nivel) : 0;
     const cptecSevNivel = prevFontes.cptec_tempo_severo_nivel !== undefined && prevFontes.cptec_tempo_severo_nivel !== null ? Number(prevFontes.cptec_tempo_severo_nivel) : 0;
-    const marinhaFrenteRj = Boolean((meta as any).cartas_sinoticas_marinha?.frente_fria_ativa_rj_delta || (multi as any)?.cartas_sinoticas_marinha?.frente_fria_ativa_rj_delta);
+    const mcWrap: any = (meta as any).cartas_sinoticas_marinha || (multi as any)?.cartas_sinoticas_marinha || {};
+    const mcResumo: any = mcWrap.resumo || mcWrap || {};
+    const mcEmitIso: string = String(mcResumo.carta_atual_emitida_utc || mcWrap.cartas?.[0]?.emitida_em_utc || '');
+    const mcEmitMs: number = mcEmitIso ? Date.parse(mcEmitIso) : NaN;
+    const mcRecent: boolean = Number.isFinite(mcEmitMs) ? ((Date.now() - mcEmitMs) <= 30 * 3600_000) : !mcResumo.desatualizada_24h;
+    const marinhaFrenteRj = Boolean(mcRecent && (mcResumo.frente_fria_recente_rj_delta ?? mcResumo.frente_fria_ativa_rj_delta));
     if (vimeK !== null && vimeK >= 35) probPct += 6;
     else if (vimeK !== null && vimeK >= 30) probPct += 3;
     if (vimeVort500 !== null && vimeVort500 <= -1.5) probPct += 4;

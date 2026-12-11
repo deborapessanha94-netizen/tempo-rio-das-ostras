@@ -715,6 +715,32 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    res_marinha = (marinha_data or {}).get("cartas_sinoticas_resumo") or {}
+    is_cf_blocked = bool(res_marinha.get("portal_bloqueado_cloudflare"))
+    is_stale_chart = bool(res_marinha.get("desatualizada"))
+    emit_raw = c0.get("emitida_em_utc") or res_marinha.get("carta_atual_emitida_utc")
+    if emit_raw and not is_stale_chart:
+        try:
+            emit_dt = datetime.fromisoformat(str(emit_raw).replace("Z", "+00:00"))
+            is_stale_chart = ((datetime.now(timezone.utc) - emit_dt).total_seconds() > 20 * 3600)
+        except Exception:
+            pass
+    if is_stale_chart:
+        slide1_sub = (
+            f"⚠ Última em cache ({data_carta} {hh}HMG) · Coleta automática 00HMG/12HMG bloqueada no portal CHM (Cloudflare)"
+            if is_cf_blocked
+            else f"⚠ Última em cache ({data_carta} {hh}HMG) · Aguardando atualização CHM"
+        )
+        slide2_sub = (
+            f"⚠ Análise da última carta em cache ({data_carta} {hh}HMG) · Portal CHM bloqueado (Cloudflare)"
+            if is_cf_blocked
+            else f"⚠ Análise da carta em cache ({data_carta} {hh}HMG) · Aguardando atualização CHM"
+        )
+    else:
+        slide1_sub = "Carta Sinótica oficial da Marinha (CHM) · Slide 1/2 (6K)"
+        slide2_sub = "Leitura sinótica dos sistemas e reflexo na costa · Slide 2/2 (6K)"
     cards_out = []
 
     # CARD 1: CARTA SINÓTICA 01 (imagem oficial CHM em 6K)
@@ -743,7 +769,7 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
                 "grupo": "diario_06_18",
                 "formato": "story",
                 "titulo": f"{header_label}",
-                "subtitulo": "Carta Sinótica oficial da Marinha (CHM) · Slide 1/2 (6K)",
+                "subtitulo": slide1_sub,
                 "fonte": "CHM (Marinha do Brasil)",
                 "download_filename": f"CARTA_SINOTICA_01_{safe_date}.png",
                 "largura": STORY_W,
@@ -949,7 +975,7 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
                 "grupo": "diario_06_18",
                 "formato": "story",
                 "titulo": f"{header_label} — Detalhamento",
-                "subtitulo": "Leitura sinótica dos sistemas e reflexo na costa · Slide 2/2 (6K)",
+                "subtitulo": slide2_sub,
                 "fonte": "CHM (Marinha do Brasil)",
                 "download_filename": f"CARTA_SINOTICA_DETALHAMENTO_{safe_date}.png",
                 "largura": STORY_W,

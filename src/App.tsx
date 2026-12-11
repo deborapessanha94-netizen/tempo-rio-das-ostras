@@ -2019,6 +2019,21 @@ export default function App() {
     return { ...fresh, shortClock };
   }, [acumulados?.atualizacao, boletimMeta?.emissao_iso, boletimMeta?.emissao, nowClockMs]);
 
+  const cartasFreshness = useMemo(
+    () =>
+      formatSourceFreshness(
+        marinhaAvisos?.cartas_sinoticas_resumo?.carta_atual_emitida_utc || marinhaAvisos?.cartas_sinoticas?.[0]?.emitida_em_utc,
+        'Marinha CHM (00HMG / 12HMG)',
+        nowClockMs
+      ),
+    [marinhaAvisos?.cartas_sinoticas_resumo?.carta_atual_emitida_utc, marinhaAvisos?.cartas_sinoticas, nowClockMs]
+  );
+  const cartasStale = Boolean(
+    marinhaAvisos?.cartas_sinoticas_resumo?.desatualizada ||
+      (cartasFreshness.ageHours > 20 && Boolean(marinhaAvisos?.cartas_sinoticas?.[0]?.emitida_em_utc))
+  );
+  const cartasCFBlocked = Boolean(marinhaAvisos?.cartas_sinoticas_resumo?.portal_bloqueado_cloudflare);
+
   const rioFreshness = useMemo(
     () => formatSourceFreshness(rj?.ultima_leitura, 'INEA Alerta de Cheias (2241036)', nowClockMs),
     [rj?.ultima_leitura, nowClockMs]
@@ -7409,7 +7424,12 @@ export default function App() {
                       <div className="text-slate-600 dark:text-[#E5E5E5]/80">{marinhaAvisos.validade}</div>
                     </div>
                     {marinhaAvisos.cartas_sinoticas && (
-                      <div className="flex items-center gap-2 font-mono">
+                      <div className="flex flex-wrap items-center gap-2 font-mono">
+                        {cartasStale && (
+                          <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35 text-[10px]">
+                            ⚠ Cache {cartasFreshness.ageLabel} (CHM bloqueado p/ 00HMG/12HMG)
+                          </span>
+                        )}
                         {marinhaAvisos.cartas_sinoticas.map((c) => (
                           <a
                             key={c.horario}
@@ -7976,8 +7996,15 @@ export default function App() {
                           <details className="group rounded-xl border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#0B1324] p-3 text-xs">
                             <summary className="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 font-semibold text-[#14213D] dark:text-white list-none [&::-webkit-details-marker]:hidden">
                               <span className="flex items-center gap-2">
-                                Cartas Sinóticas da Marinha ({marinhaAvisos.cartas_sinoticas.length} últimas postadas)
-                                {marinhaAvisos.cartas_sinoticas_resumo?.frente_fria_ativa_rj_delta && (
+                                {cartasStale
+                                  ? `Cartas Sinóticas da Marinha (cache: ${marinhaAvisos.cartas_sinoticas[0]?.horario || '—'})`
+                                  : `Cartas Sinóticas da Marinha (${marinhaAvisos.cartas_sinoticas.length} últimas postadas)`}
+                                {cartasStale && (
+                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35">
+                                    ⚠ Desatualizada ({cartasFreshness.ageLabel} · ciclos 00HMG/12HMG bloqueados)
+                                  </span>
+                                )}
+                                {marinhaAvisos.cartas_sinoticas_resumo?.frente_fria_ativa_rj_delta && !cartasStale && (
                                   <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
                                     Frente Fria RJ/Delta ({marinhaAvisos.cartas_sinoticas_resumo.frente_fria_dist_atual_km ?? '--'} km)
                                   </span>
@@ -7994,7 +8021,17 @@ export default function App() {
                               )}
                               {marinhaAvisos.cartas_sinoticas_resumo?.portal_bloqueado_cloudflare && (
                                 <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                                  Obs.: portal CHM protegido por desafio anti-bot; exibição sincronizada localmente a partir das duas últimas cartas postadas.
+                                  {cartasStale
+                                    ? `⚠ Portal CHM da Marinha (cartas-sinoticas) exige verificação anti-bot Cloudflare (HTTP 403), bloqueando a coleta automática dos ciclos de 00HMG e 12HMG. Exibindo o último cache (${marinhaAvisos.cartas_sinoticas[0]?.horario || '—'} · ${cartasFreshness.ageLabel}).`
+                                    : 'Portal CHM protegido por desafio anti-bot (Cloudflare); exibição sincronizada localmente a partir das duas últimas cartas.'}{' '}
+                                  <a
+                                    href={marinhaAvisos.cartas_sinoticas_resumo?.portal_url || 'https://www.marinha.mil.br/chm/dados-do-smm-cartas-sinoticas/cartas-sinoticas'}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="underline text-[#FF8244] hover:opacity-80"
+                                  >
+                                    Abrir portal CHM ↗
+                                  </a>
                                 </p>
                               )}
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

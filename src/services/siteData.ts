@@ -373,6 +373,14 @@ export interface MarinhaAvisos {
     portal_url?: string;
     portal_status?: string;
     portal_bloqueado_cloudflare?: boolean;
+    ciclos_esperados_utc?: string[];
+    carta_atual_arquivo?: string;
+    carta_atual_horario?: string;
+    carta_atual_emitida_utc?: string;
+    idade_horas?: number | null;
+    desatualizada?: boolean;
+    desatualizada_24h?: boolean;
+    frente_fria_recente_rj_delta?: boolean;
     fonte_observada?: string;
     frente_fria_ativa_rj_delta?: boolean;
     frente_fria_no_sudeste?: boolean;
@@ -383,6 +391,9 @@ export interface MarinhaAvisos {
   cartas_sinoticas?: Array<{
     data_carta?: string;
     imagem_local?: string;
+    hora_utc?: string;
+    emitida_em_utc?: string;
+    portal_url?: string;
     arquivo?: string;
     mais_recente?: boolean;
     analise?: {
@@ -748,6 +759,9 @@ export interface DailyImagesDataset {
     semanal_gerado?: boolean;
     balneabilidade_boletim?: string;
     carta_sinotica_ref?: string;
+    carta_sinotica_bloqueada_cf?: boolean;
+    carta_sinotica_desatualizada?: boolean;
+    carta_sinotica_emitida_utc?: string;
   };
   cards: DailyImageCard[];
   _assetBaseUrl?: string;

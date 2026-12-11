@@ -72,6 +72,27 @@ WMO_MAP = {
     96: ("Tempestade com Granizo", "cloud-lightning", "Tempestade severa com trovoadas")
 }
 
+def _is_marinha_carta_recente(m_data, now_dt, max_hours=30.0):
+    """Retorna True somente se a última carta sinótica em cache não estiver defasada além de max_hours."""
+    if not isinstance(m_data, dict):
+        return False
+    res = m_data.get('cartas_sinoticas_resumo') or {}
+    emit_s = str(res.get('carta_atual_emitida_utc') or ((m_data.get('cartas_sinoticas') or [{}])[0]).get('emitida_em_utc') or '').strip()
+    if emit_s:
+        try:
+            emit_dt = datetime.fromisoformat(emit_s.replace('Z', '+00:00'))
+            return ((now_dt.astimezone(timezone.utc) - emit_dt).total_seconds() <= float(max_hours) * 3600.0)
+        except Exception:
+            pass
+    idade_h = res.get('idade_horas')
+    if idade_h is not None:
+        try:
+            return float(idade_h) <= float(max_hours)
+        except Exception:
+            pass
+    return not bool(res.get('desatualizada_24h'))
+
+
 def calc_sensacao_termica(temp_c, ur_pct, wind_kmh=0.0):
     """
     Calcula a Sensação Térmica segundo normas da OMM / NOAA:
@@ -2670,7 +2691,8 @@ def run_auto_bulletin_pipeline():
             ('ciclôn' in mar_text or 'ciclon' in mar_text) and (marinha_d or tem_aviso_marinha)
             or any('ciclone' in n.get('titulo', '').lower() for n in inmet_noticias_data.get('noticias', []))
         )
-        mar_carta_frontal_hoje = (dia_idx == 0 and bool(mar_cartas_res.get('frente_fria_ativa_rj_delta')))
+        mar_carta_recente_flag = _is_marinha_carta_recente(m_data, now_dt)
+        mar_carta_frontal_hoje = (dia_idx == 0 and mar_carta_recente_flag and bool(mar_cartas_res.get('frente_fria_recente_rj_delta', mar_cartas_res.get('frente_fria_ativa_rj_delta'))))
         vime_cavado_ativo = (vime_vort is not None and float(vime_vort) <= -6.5) or ('baixa pressão' in vime_press_sys.lower())
 
         # Classificação sinótica hierárquica baseada nos campos dinâmicos, Cartas Sinóticas da Marinha e boletins oficiais
@@ -2959,7 +2981,8 @@ def run_auto_bulletin_pipeline():
     sys2 = sistemas_8dias.get(2, {})
     sys3 = sistemas_8dias.get(3, sys2)
     mar_cartas_syn = (m_data.get('cartas_sinoticas_resumo') or {}) if isinstance(m_data, dict) else {}
-    mar_evol_txt = str(mar_cartas_syn.get('evolucao_sinotica') or '').strip()
+    mar_carta_recente_syn = _is_marinha_carta_recente(m_data, now_dt)
+    mar_evol_txt = str(mar_cartas_syn.get('evolucao_sinotica') or '').strip() if mar_carta_recente_syn else ''
     mar_carta_clause = f" {mar_evol_txt}" if mar_evol_txt else ""
     nc_prob_syn = official_extractions.get('cptec_probabilistico_nowcast') or {}
     nc_ci_24 = ((nc_prob_syn.get('chuva_intensa') or {}).get('24h') or {}).get('rotulo')
@@ -2976,7 +2999,7 @@ def run_auto_bulletin_pipeline():
     tem_frente_fria = (
         'frente fria' in inea_cond_all
         or 'pós-frontal' in inea_cond_all
-        or bool(mar_cartas_syn.get('frente_fria_ativa_rj_delta'))
+        or (mar_carta_recente_syn and bool(mar_cartas_syn.get('frente_fria_recente_rj_delta', mar_cartas_syn.get('frente_fria_ativa_rj_delta'))))
         or sys0.get('codigo') in ('frente_fria', 'pos_frontal')
         or sys1.get('codigo') in ('frente_fria', 'pos_frontal')
         or any('frente fria' in n.get('titulo', '').lower() or 'ciclone' in n.get('titulo', '').lower() for n in inmet_noticias_data.get('noticias', []))

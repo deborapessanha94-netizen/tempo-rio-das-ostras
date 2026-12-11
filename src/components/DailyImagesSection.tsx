@@ -458,7 +458,15 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                       {card.titulo}
                     </h3>
                     {card.subtitulo && (
-                      <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70">{card.subtitulo}</p>
+                      <p
+                        className={`text-xs ${
+                          card.categoria === 'carta_sinotica' && (sf?.carta_sinotica_desatualizada || card.subtitulo.startsWith('⚠'))
+                            ? 'text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-lg px-2.5 py-1.5 font-medium'
+                            : 'text-slate-500 dark:text-[#E5E5E5]/70'
+                        }`}
+                      >
+                        {card.subtitulo}
+                      </p>
                     )}
                   </div>
 
@@ -581,6 +589,18 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                 {calorAtivo ? 'alerta de calor (IC ≥ 32°C) ativo' : 'conforto térmico (não emitido)'}
               </span>
             </span>
+
+            {sf?.carta_sinotica_gerada && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className={`w-2 h-2 rounded-full ${sf.carta_sinotica_desatualizada || sf.carta_sinotica_bloqueada_cf ? 'bg-amber-500' : 'bg-indigo-500'}`} />
+                <span>
+                  <strong>Carta Sinótica CHM (00HMG/12HMG):</strong>{' '}
+                  {sf.carta_sinotica_desatualizada || sf.carta_sinotica_bloqueada_cf
+                    ? `${(sf.carta_sinotica_ref || 'cache').replace('Carta Sinótica CHM - ', '')} (bloqueio Cloudflare CHM p/ coleta automática)`
+                    : (sf.carta_sinotica_ref || 'atualizada').replace('Carta Sinótica CHM - ', '')}
+                </span>
+              </span>
+            )}
 
             {sf?.balneabilidade_boletim && (
               <span className="inline-flex items-center gap-1.5">
