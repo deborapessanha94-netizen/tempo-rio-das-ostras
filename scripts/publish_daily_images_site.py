@@ -286,7 +286,9 @@ def main():
     try:
         import marinha_service as ms
         fresh_cartas, fresh_resumo = ms.fetch_and_analyze_cartas_sinoticas(slot["now_utc"])
-        if fresh_cartas and (fresh_cartas[0].get("imagem_local") or "").endswith("carta_sinotica_1.png"):
+        existing_emit = str((((marinha_data or {}).get("cartas_sinoticas") or [{}])[0]).get("emitida_em_utc") or "")
+        fresh_emit = str((fresh_cartas[0].get("emitida_em_utc") or "")) if fresh_cartas else ""
+        if fresh_cartas and (fresh_cartas[0].get("imagem_local") or "").endswith("carta_sinotica_1.png") and (fresh_emit >= existing_emit):
             marinha_data = dict(marinha_data or {})
             marinha_data["cartas_sinoticas"] = fresh_cartas
             marinha_data["cartas_sinoticas_resumo"] = fresh_resumo

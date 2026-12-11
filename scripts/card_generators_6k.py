@@ -698,6 +698,17 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
     img_rel = c0.get("imagem_local") or "img/marinha/carta_sinotica_1.png"
     carta_img_path = BASE_DIR / img_rel
     if not carta_img_path.exists():
+        try:
+            site_img_url = f"https://deborapessanha94-netizen.github.io/tempo-rio-das-ostras/{str(img_rel).lstrip('/')}"
+            req_c = urllib.request.Request(site_img_url, headers={"User-Agent": "Mozilla/5.0", "Cache-Control": "no-cache"})
+            with urllib.request.urlopen(req_c, context=g6k.SSL_CTX, timeout=15) as rc:
+                raw_img = rc.read()
+            if len(raw_img) >= 50000:
+                carta_img_path.parent.mkdir(parents=True, exist_ok=True)
+                carta_img_path.write_bytes(raw_img)
+        except Exception:
+            pass
+    if not carta_img_path.exists():
         return [], []
 
     data_carta = str(c0.get("data_carta") or "")

@@ -144,20 +144,72 @@ def target_date_brt(target_override=None):
     return (now_brt + timedelta(days=1)).date()
 
 
-def load_data_json_prefer_local(rel_path, remote_url, prefer_local=True, timeout=15):
-    """Lê JSON local em data/ quando disponível e atualizado; senão consulta a URL remota."""
-    local_path = BASE_DIR / rel_path
-    if prefer_local and local_path.exists():
+def _extract_json_freshness_ts(payload):
+    if not isinstance(payload, dict):
+        return 0.0
+    try:
+        ep = payload.get("generation_epoch_ms")
+        if ep:
+            return float(ep) / 1000.0
+    except Exception:
+        pass
+    for key in ("emissao_iso", "atualizacao_utc", "atualizado_em_utc", "atualizado_em", "atualizacao", "gerado_em"):
+        val = payload.get(key)
+        if isinstance(val, str) and val.strip():
+            s = val.strip()
+            try:
+                _brt = timezone(timedelta(hours=-3))
+                if "T" in s:
+                    dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=_brt)
+                    return dt.timestamp()
+                if re.match(r"^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}", s):
+                    dt = datetime.strptime(s[:16], "%Y-%m-%d %H:%M").replace(tzinfo=_brt)
+                    return dt.timestamp()
+            except Exception:
+                pass
+    cs_res = payload.get("cartas_sinoticas_resumo")
+    if isinstance(cs_res, dict) and cs_res.get("carta_atual_emitida_utc"):
         try:
-            return json.loads(local_path.read_text(encoding="utf-8"))
+            return datetime.fromisoformat(str(cs_res["carta_atual_emitida_utc"]).replace("Z", "+00:00")).timestamp()
         except Exception:
             pass
+    return 0.0
+
+
+def load_data_json_prefer_local(rel_path, remote_url, prefer_local=True, timeout=15):
+    """Lê JSON local em data/ ou do site publicado, priorizando sempre o payload mais recente."""
+    local_path = BASE_DIR / rel_path
+    local_data = None
+    if local_path.exists():
+        try:
+            local_data = json.loads(local_path.read_text(encoding="utf-8"))
+        except Exception:
+            local_data = None
+    if not remote_url:
+        if local_data is not None:
+            return local_data
+        raise FileNotFoundError(rel_path)
+
+    remote_data = None
     try:
-        return fetch_json(remote_url, timeout=timeout)
+        sep = "&" if "?" in remote_url else "?"
+        remote_data = fetch_json(f"{remote_url}{sep}cb={int(datetime.now(timezone.utc).timestamp())}", timeout=timeout)
     except Exception:
-        if local_path.exists():
-            return json.loads(local_path.read_text(encoding="utf-8"))
-        raise
+        remote_data = None
+
+    if local_data is not None and remote_data is not None:
+        ts_loc = _extract_json_freshness_ts(local_data)
+        ts_rem = _extract_json_freshness_ts(remote_data)
+        if ts_rem > ts_loc + 60.0:
+            return remote_data
+        return local_data if prefer_local else remote_data
+    if local_data is not None:
+        return local_data
+    if remote_data is not None:
+        return remote_data
+    raise RuntimeError(f"Nao foi possivel carregar {rel_path} nem {remote_url}")
 
 
 def fetch_json(url, timeout=15):

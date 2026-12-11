@@ -3720,6 +3720,9 @@ def run_auto_bulletin_pipeline():
     with open(meta_path, 'w', encoding='utf-8') as f:
         json.dump(metadata, f, ensure_ascii=False, indent=2)
     print(f"   [METADADOS] Salvo boletim_metadata.json com sucesso ({periodo_str})")
+    if "--fast" in sys.argv:
+        print(">> [Auto-Bulletin] Modo rápido (--fast): PDFs e planilhas históricas pulados.")
+        return True
 
     # Gera automaticamente os PDFs oficiais (Boletim Operacional e Informativo à População)
     try:
@@ -3746,4 +3749,16 @@ def run_auto_bulletin_pipeline():
     return True
 
 if __name__ == "__main__":
+    _stale_arg = next((a for a in sys.argv if a.startswith("--if-stale-min=")), None)
+    if _stale_arg and "--force" not in sys.argv:
+        try:
+            _limit_s = float(_stale_arg.split("=", 1)[1]) * 60.0
+            _meta_p = DATA_DIR / "boletim_metadata.json"
+            if _meta_p.exists():
+                _ep = json.loads(_meta_p.read_text(encoding="utf-8")).get("generation_epoch_ms")
+                if _ep and (now_brt().timestamp() - float(_ep) / 1000.0) < _limit_s:
+                    print(f">> [Auto-Bulletin] Boletim já atualizado (< {_stale_arg.split('=', 1)[1]} min); pulando.")
+                    sys.exit(0)
+        except Exception:
+            pass
     run_auto_bulletin_pipeline()
