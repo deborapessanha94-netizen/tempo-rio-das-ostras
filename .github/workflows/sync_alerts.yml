@@ -48,7 +48,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json data/acumulados_estacoes.json data/inea_cheias.json data/inea_macae_ostras.json data/inea_jundia_10d.json data/boletim_metadata.json
+          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json data/acumulados_estacoes.json data/inea_cheias.json data/inea_macae_ostras.json data/inea_jundia_10d.json data/boletim_metadata.json img/marinha/
           if ! git diff --cached --quiet; then
             git commit -m "chore(alerts): sincronizacao rapida Rio Jundia, Marinha e INMET [skip ci]"
             for attempt in 1 2 3; do

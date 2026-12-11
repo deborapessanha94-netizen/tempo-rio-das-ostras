@@ -4370,7 +4370,7 @@ export default function App() {
                     )}
                   </div>
                   <p className="text-xs text-slate-600 dark:text-[#E5E5E5]/80 mt-1.5 leading-relaxed">
-                    Diagnóstico sinótico e termodinâmico da troposfera, modelagem numérica de mesoescala (ECMWF/GFS/COSMO), hidrometeorologia da Bacia do Rio Jundiá e oceanografia costeira (Carta Sinótica CHM 12Z)
+                    Diagnóstico sinótico e termodinâmico da troposfera, modelagem numérica de mesoescala (ECMWF/GFS/COSMO), hidrometeorologia da Bacia do Rio Jundiá e oceanografia costeira (Análise Sinótica INMET 00Z/12Z)
                   </p>
                 </div>
 
@@ -7438,7 +7438,7 @@ export default function App() {
                             rel="noreferrer"
                             className="px-2.5 py-1 rounded border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] hover:border-[#FF8244] text-[#14213D] dark:text-[#E5E5E5] transition-colors"
                           >
-                            Carta {c.horario}
+                            Carta {c.fonte ? `${c.fonte} ` : ''}{c.horario}
                           </a>
                         ))}
                       </div>
@@ -7985,7 +7985,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] hover:border-[#FF8244] text-[#14213D] dark:text-[#E5E5E5] transition-colors"
                                 >
-                                  Carta {c.horario} <ExternalLink className="w-3 h-3 text-[#FF8244]" />
+                                  Carta {c.fonte ? `${c.fonte} ` : ''}{c.horario} <ExternalLink className="w-3 h-3 text-[#FF8244]" />
                                 </a>
                               ))}
                             </div>
@@ -7997,8 +7997,8 @@ export default function App() {
                             <summary className="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 font-semibold text-[#14213D] dark:text-white list-none [&::-webkit-details-marker]:hidden">
                               <span className="flex items-center gap-2">
                                 {cartasStale
-                                  ? `Cartas Sinóticas da Marinha (cache: ${marinhaAvisos.cartas_sinoticas[0]?.horario || '—'})`
-                                  : `Cartas Sinóticas da Marinha (${marinhaAvisos.cartas_sinoticas.length} últimas postadas)`}
+                                  ? `Cartas Sinóticas (${marinhaAvisos.cartas_sinoticas[0]?.fonte || 'INMET'} · cache: ${marinhaAvisos.cartas_sinoticas[0]?.horario || '—'})`
+                                  : `Cartas Sinóticas Oficiais — ${marinhaAvisos.cartas_sinoticas[0]?.fonte || 'INMET'} (${marinhaAvisos.cartas_sinoticas.length} últimas · 00HMG/12HMG)`}
                                 {cartasStale && (
                                   <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35">
                                     ⚠ Desatualizada ({cartasFreshness.ageLabel} · ciclos 00HMG/12HMG bloqueados)
@@ -8017,6 +8017,19 @@ export default function App() {
                               {marinhaAvisos.cartas_sinoticas_resumo?.evolucao_sinotica && (
                                 <p className="text-[11px] leading-relaxed text-slate-600 dark:text-[#E5E5E5]/85">
                                   {marinhaAvisos.cartas_sinoticas_resumo.evolucao_sinotica}
+                                </p>
+                              )}
+                              {marinhaAvisos.cartas_sinoticas_resumo?.portal_url && !marinhaAvisos.cartas_sinoticas_resumo?.portal_bloqueado_cloudflare && (
+                                <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                                  Fonte oficial: {marinhaAvisos.cartas_sinoticas_resumo.fonte_cartas || 'INMET (Análise Sinótica Oficial)'} ·{' '}
+                                  <a
+                                    href={marinhaAvisos.cartas_sinoticas_resumo.portal_url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="underline text-[#FF8244] hover:opacity-80"
+                                  >
+                                    Abrir INMET AnaliseSituacaoAtual ↗
+                                  </a>
                                 </p>
                               )}
                               {marinhaAvisos.cartas_sinoticas_resumo?.portal_bloqueado_cloudflare && (
@@ -8051,11 +8064,21 @@ export default function App() {
                                       <a href={`${SITE_BASE}/${c.imagem_local}`} target="_blank" rel="noreferrer" className="block overflow-hidden rounded border border-[#E5E5E5] dark:border-[#233354] cursor-zoom-in">
                                         <img
                                           src={`${SITE_BASE}/${c.imagem_local}`}
-                                          alt={`Carta Sinótica Marinha ${c.data_carta || ''} ${c.horario}`}
+                                          alt={`Carta Sinótica ${c.fonte || 'INMET'} ${c.data_carta || ''} ${c.horario}`}
                                           loading="lazy"
                                           className="w-full h-56 object-contain bg-white"
                                         />
                                       </a>
+                                    )}
+                                    {c.analise?.descricao_oficial && (
+                                      <details className="text-[10px] text-slate-500 dark:text-[#E5E5E5]/70">
+                                        <summary className="cursor-pointer font-mono text-[#FF8244] hover:underline">
+                                          Ler análise sinótica oficial ({c.analise.responsavel || c.fonte || 'INMET'})
+                                        </summary>
+                                        <p className="mt-1.5 leading-relaxed text-justify text-slate-600 dark:text-[#E5E5E5]/80">
+                                          {c.analise.descricao_oficial}
+                                        </p>
+                                      </details>
                                     )}
                                     {c.analise?.resumo_tecnico && (
                                       <p className="text-[10.5px] leading-snug text-slate-600 dark:text-[#E5E5E5]/80">

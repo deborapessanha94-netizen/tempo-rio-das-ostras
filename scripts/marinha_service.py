@@ -733,6 +733,16 @@ def _analyze_carta_sinotica_png(img_path):
 
 
 def fetch_and_analyze_cartas_sinoticas(now_utc=None):
+    """Coleta e analisa sempre as 2 últimas Cartas Sinóticas oficiais (INMET AnaliseSituacaoAtual — 00HMG / 12HMG)."""
+    try:
+        try:
+            from scripts.inmet_carta_service import fetch_and_analyze_inmet_cartas
+        except ImportError:
+            from inmet_carta_service import fetch_and_analyze_inmet_cartas
+        return fetch_and_analyze_inmet_cartas(now_utc)
+    except Exception as e_inmet:
+        print(f"[INMET SINÓTICA] Aviso ao importar coletor INMET ({e_inmet}); usando fallback legado.")
+    # Fallback CHM legado abaixo caso o coletor INMET falhe no import
     """Coleta e analisa sempre as 2 últimas Cartas Sinóticas da Marinha (CHM)."""
     import shutil
     import urllib.error
@@ -987,8 +997,8 @@ def fetch_marinha_avisos():
         "avisos_ativos": [],
         "todos_avisos": [],
         "cartas_sinoticas": [
-            {"horario": "00 UTC", "url": "https://www.marinha.mil.br/chm/dados-do-smm-cartas-sinoticas/cartas-sinoticas"},
-            {"horario": "12 UTC", "url": "https://www.marinha.mil.br/chm/dados-do-smm-cartas-sinoticas/cartas-sinoticas"}
+            {"horario": "00 UTC", "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual"},
+            {"horario": "12 UTC", "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual"}
         ]
     }
 

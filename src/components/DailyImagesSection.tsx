@@ -594,7 +594,7 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
               <span className="inline-flex items-center gap-1.5">
                 <span className={`w-2 h-2 rounded-full ${sf.carta_sinotica_desatualizada || sf.carta_sinotica_bloqueada_cf ? 'bg-amber-500' : 'bg-indigo-500'}`} />
                 <span>
-                  <strong>Carta Sinótica CHM (00HMG/12HMG):</strong>{' '}
+                  <strong>Carta Sinótica {sf.carta_sinotica_fonte || 'INMET'} (00HMG/12HMG):</strong>{' '}
                   {sf.carta_sinotica_desatualizada || sf.carta_sinotica_bloqueada_cf
                     ? `${(sf.carta_sinotica_ref || 'cache').replace('Carta Sinótica CHM - ', '')} (bloqueio Cloudflare CHM p/ coleta automática)`
                     : (sf.carta_sinotica_ref || 'atualizada').replace('Carta Sinótica CHM - ', '')}

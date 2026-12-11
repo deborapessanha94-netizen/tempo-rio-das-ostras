@@ -372,6 +372,8 @@ export interface MarinhaAvisos {
     total_cartas?: number;
     portal_url?: string;
     portal_status?: string;
+    responsavel?: string;
+    fonte_cartas?: string;
     portal_bloqueado_cloudflare?: boolean;
     ciclos_esperados_utc?: string[];
     carta_atual_arquivo?: string;
@@ -390,6 +392,8 @@ export interface MarinhaAvisos {
   };
   cartas_sinoticas?: Array<{
     data_carta?: string;
+    fonte?: string;
+    responsavel?: string;
     imagem_local?: string;
     hora_utc?: string;
     emitida_em_utc?: string;
@@ -407,6 +411,10 @@ export interface MarinhaAvisos {
       frente_fria_alcance_lon?: number | null;
       classificacao_sinotica?: string;
       resumo_tecnico?: string;
+      descricao_oficial?: string;
+      responsavel?: string;
+      fonte_carta?: string;
+      cavado_litoral_rj?: boolean;
     };
     horario: string;
     url: string;
@@ -759,6 +767,7 @@ export interface DailyImagesDataset {
     semanal_gerado?: boolean;
     balneabilidade_boletim?: string;
     carta_sinotica_ref?: string;
+    carta_sinotica_fonte?: string;
     carta_sinotica_bloqueada_cf?: boolean;
     carta_sinotica_desatualizada?: boolean;
     carta_sinotica_emitida_utc?: string;

@@ -1,0 +1,444 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Coletor e Analisador Oficial de Cartas Sinóticas do INMET
+Fonte: https://tempo.inmet.gov.br/AnaliseSituacaoAtual
+Endpoints oficiais abertos:
+  - Textos/horários das análises (00 UTC e 12 UTC): https://apiprevmet3.inmet.gov.br/analises
+  - Imagens PNG das cartas sinóticas AS: https://apicommet.inmet.gov.br/ANALISE/AS/analise/{YYYY-MM-DD}/{HH}:00
+"""
+
+import base64
+import struct
+import json
+import math
+import re
+import shutil
+import ssl
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+IMG_MARINHA_DIR = BASE_DIR / "img" / "marinha"
+CARTAS_RAW_DIR = IMG_MARINHA_DIR / "cartas_raw"
+
+INMET_PORTAL_URL = "https://tempo.inmet.gov.br/AnaliseSituacaoAtual"
+INMET_ANALISES_URL = "https://apiprevmet3.inmet.gov.br/analises"
+INMET_CARTA_IMG_TMPL = "https://apicommet.inmet.gov.br/ANALISE/AS/analise/{date_iso}/{hh}:00"
+
+RO_LAT = -22.5269
+RO_LON = -41.9450
+
+
+def _haversine_km(lat1, lon1, lat2, lon2):
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2.0) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2.0) ** 2
+    return round(2.0 * r * math.asin(min(1.0, math.sqrt(a))), 1)
+
+
+def _extract_coord_and_hpa(text):
+    """Extrai coordenadas (lat, lon) e pressão (hPa) válidas de um trecho da análise do INMET."""
+    lat_val, lon_val = None, None
+    coord_str = None
+    m_c = re.search(r"(\d{1,2})\s*°\s*([NSns])\s*/\s*(\d{1,3})\s*°?\s*([WEOweo])", text)
+    if m_c:
+        la = float(m_c.group(1))
+        if m_c.group(2).upper() == "S":
+            la = -la
+        lo = float(m_c.group(3))
+        if m_c.group(4).upper() in ("W", "O"):
+            lo = -lo
+        lat_val, lon_val = la, lo
+        coord_str = f"{m_c.group(1)}°{m_c.group(2).upper()}/{m_c.group(3)}°{m_c.group(4).upper()}"
+
+    hpa_val = None
+    for m_p in re.finditer(r"(\d{2,4})\s*hPa", text, re.I):
+        v = int(m_p.group(1))
+        if 1 <= v <= 45 and ("asas" in text.lower() or "anticiclone" in text.lower() or "alta" in text.lower()):
+            v = 1000 + v
+        if 930 <= v <= 1050:
+            hpa_val = v
+            break
+    return lat_val, lon_val, coord_str, hpa_val
+
+
+def _parse_inmet_analise_descricao(descricao, responsavel, dt_u, img_size=(900, 999)):
+    """Extrai sistemas sinóticos estruturados e impacto em Rio das Ostras a partir da análise oficial do INMET."""
+    desc = " ".join(str(descricao or "").split())
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", desc) if s.strip()]
+
+    zcit_faixa = None
+    m_zcit = re.search(
+        r"Zona de Converg[êe]ncia Intertropical\s*\(ZCIT\)\s*atua[^.]*?entre\s*([^.]+?sobre o Oceano Atl[âa]ntico|[^.]+?\b[NS])",
+        desc,
+        re.I,
+    )
+    if m_zcit:
+        zcit_faixa = m_zcit.group(1).strip().rstrip(".,;")
+
+    bch_info = None
+    asas_info = None
+    asps_info = None
+    ciclones_sul = []
+    cavado_rj = False
+    cavado_se = False
+    cavado_rj_sentence = ""
+    frente_rj_delta = False
+    frente_se = False
+    frente_sentence_rj = ""
+    frente_sul_sentence = ""
+    pos_frontal_sentence = ""
+    cavados_interior = []
+    alta_inibidora = None
+
+    for s in sentences:
+        sl = s.lower()
+        lat_v, lon_v, coord_s, hpa_v = _extract_coord_and_hpa(s)
+
+        if "baixa do chaco" in sl or "(bch)" in sl:
+            bch_info = {"coord": coord_s, "lat": lat_v, "lon": lon_v, "hpa": hpa_v, "texto": s}
+
+        if "anticiclone subtropical do atl" in sl or "(asas)" in sl:
+            asas_info = {"coord": coord_s, "lat": lat_v, "lon": lon_v, "hpa": hpa_v, "texto": s}
+        if "anticiclone subtropical do pac" in sl or "(asps)" in sl:
+            asps_info = {"coord": coord_s, "lat": lat_v, "lon": lon_v, "hpa": hpa_v, "texto": s}
+
+        if ("pós-frontal" in sl or "pos-frontal" in sl) and ("anticiclone" in sl or "crista" in sl):
+            pos_frontal_sentence = s
+
+        if "sistema de alta press" in sl and ("inibir" in sl or "espirito santo" in sl or "espírito santo" in sl or "minas gerais" in sl):
+            alta_inibidora = {"coord": coord_s, "lat": lat_v, "lon": lon_v, "hpa": hpa_v, "texto": s}
+
+        mentions_rj = ("rio de janeiro" in sl) or ("região dos lagos" in sl) or ("área delta" in sl) or ("area delta" in sl)
+        mentions_se_region = bool(re.search(r"(?<!\ba\s)(?<!\bao\s)\bsudeste\b", sl)) and ("rio grande do sul" not in sl)
+        mentions_se = mentions_rj or ("são paulo" in sl) or ("espírito santo" in sl) or ("espírito santo" in sl) or mentions_se_region
+
+        if "cavado" in sl:
+            if mentions_rj:
+                cavado_rj = True
+                cavado_se = True
+                cavado_rj_sentence = s
+            elif mentions_se and ("atlântico" in sl or "atlantico" in sl or "costa" in sl):
+                cavado_se = True
+                if not cavado_rj_sentence:
+                    cavado_rj_sentence = s
+            elif any(st in sl for st in ("minas gerais", "bahia", "tocantins", "goiás", "goias", "pernambuco", "alagoas", "paraíba")):
+                cavados_interior.append(s)
+
+        is_frontal_sent = any(k in sl for k in ("frente fria", "onda frontal", "ramo frio", "sistema frontal"))
+        if is_frontal_sent and "pacífico" not in sl and "pacifico" not in sl:
+            dist_km = _haversine_km(RO_LAT, RO_LON, lat_v, lon_v) if (lat_v is not None and lon_v is not None and -68 <= lon_v <= -15) else None
+            # Evita falso positivo se a frase só diz que o sistema se afastou para longe (>1200 km)
+            is_afastado = ("afastad" in sl) and (dist_km is None or dist_km > 900)
+            if mentions_rj and not is_afastado:
+                frente_rj_delta = True
+                frente_se = True
+                frente_sentence_rj = s
+            elif mentions_se and not is_afastado and any(w in sl for w in ("são paulo", "litoral", "região sudeste", "sudeste do brasil")):
+                frente_se = True
+                if not frente_sentence_rj:
+                    frente_sentence_rj = s
+            elif any(w in sl for w in ("rio grande do sul", "uruguai", "atlântico", "atlantico", "extremo sul", "gaúcho", "gaucho")):
+                frente_sul_sentence = s
+            if lat_v is not None and lon_v is not None and -68 <= lon_v <= -15:
+                ciclones_sul.append({
+                    "coord": coord_s,
+                    "lat": lat_v,
+                    "lon": lon_v,
+                    "hpa": hpa_v,
+                    "dist_rj_km": dist_km,
+                    "texto": s,
+                })
+
+    # Distância estimada do sistema frontal mais próximo de Rio das Ostras
+    dist_rj_km = None
+    if frente_rj_delta:
+        dists = [c["dist_rj_km"] for c in ciclones_sul if c.get("dist_rj_km") is not None]
+        dist_rj_km = min(dists) if dists else 180.0
+    elif frente_se:
+        dists = [c["dist_rj_km"] for c in ciclones_sul if c.get("dist_rj_km") is not None]
+        dist_rj_km = min(dists) if dists else 450.0
+    elif ciclones_sul:
+        dists = [c["dist_rj_km"] for c in ciclones_sul if c.get("dist_rj_km") is not None]
+        if dists:
+            dist_rj_km = min(dists)
+
+    dt_lbl = dt_u.strftime("%d/%m/%Y")
+    hh_z = f"{dt_u.hour:02d}Z"
+
+    # Classificação sinótica e resumo técnico objetivo
+    if frente_rj_delta:
+        classif = "Frente Fria sobre o litoral do RJ (INMET)"
+        resumo_tec = f"Análise INMET ({dt_lbl} {hh_z}): sistema frontal atuando no litoral fluminense, organizando nuvens de chuva e mudança de vento."
+    elif cavado_rj:
+        extra_sul = f" Frente/ciclone no Sul a ~{int(round(dist_rj_km))} km." if dist_rj_km else ""
+        classif = "Cavado costeiro no litoral do RJ/Sudeste (INMET)"
+        resumo_tec = f"Análise INMET ({dt_lbl} {hh_z}): cavado invertido ao largo da costa do RJ/SE favorece nuvens e instabilidades.{extra_sul}"
+    elif frente_se:
+        km_s = f" (~{int(round(dist_rj_km))} km)" if dist_rj_km else ""
+        classif = f"Frente Fria avançando pelo Sudeste{km_s} (INMET)"
+        resumo_tec = f"Análise INMET ({dt_lbl} {hh_z}): aproximação frontal no Sudeste{km_s} modulando o fluxo pré-frontal no RJ."
+    else:
+        asas_p = f" ({asas_info['hpa']} hPa)" if (asas_info and asas_info.get("hpa")) else ""
+        classif = f"ASAS{asas_p} / Circulação Marítima (INMET)"
+        extra_sul = f" Sistema frontal restrito ao Sul (~{int(round(dist_rj_km))} km)." if dist_rj_km else ""
+        resumo_tec = f"Análise INMET ({dt_lbl} {hh_z}): predomínio de circulação anticiclônica (ASAS{asas_p}) sem frente fria sobre o RJ.{extra_sul}"
+
+    altas_list = []
+    if asas_info:
+        altas_list.append({"hpa": asas_info.get("hpa"), "lat": asas_info.get("lat"), "lon": asas_info.get("lon"), "nome": "ASAS"})
+    if alta_inibidora:
+        altas_list.append({"hpa": alta_inibidora.get("hpa"), "lat": alta_inibidora.get("lat"), "lon": alta_inibidora.get("lon"), "nome": "Alta MG/BA/ES"})
+
+    baixas_list = []
+    if bch_info:
+        baixas_list.append({"hpa": bch_info.get("hpa"), "lat": bch_info.get("lat"), "lon": bch_info.get("lon"), "nome": "Baixa do Chaco (BCH)"})
+    for c in ciclones_sul:
+        baixas_list.append({"hpa": c.get("hpa"), "lat": c.get("lat"), "lon": c.get("lon"), "nome": "Ciclone Frontal"})
+
+    return {
+        "versao_analise": 3,
+        "fonte_carta": "INMET (Análise Sinótica Oficial)",
+        "responsavel": responsavel,
+        "descricao_oficial": desc,
+        "dimensoes": f"{img_size[0]}x{img_size[1]}",
+        "frente_fria_pixels_se": None,
+        "frente_fria_pixels_rj_delta": None,
+        "frente_fria_dist_rj_km": dist_rj_km,
+        "frente_fria_na_area_delta": frente_rj_delta,
+        "frente_fria_no_sudeste": frente_se,
+        "cavado_litoral_rj": cavado_rj,
+        "cavado_sudeste": cavado_se,
+        "cavado_rj_texto": cavado_rj_sentence,
+        "frente_rj_texto": frente_sentence_rj,
+        "frente_sul_texto": frente_sul_sentence,
+        "pos_frontal_texto": pos_frontal_sentence,
+        "zcit_ativa": bool(zcit_faixa or ("zcit" in desc.lower())),
+        "zcit_faixa": zcit_faixa or "03°N a 07°N no Atlântico",
+        "altas": altas_list,
+        "baixas": baixas_list,
+        "alta_dominante": altas_list[0] if altas_list else None,
+        "alta_inibidora": alta_inibidora,
+        "bch_info": bch_info,
+        "asas_info": asas_info,
+        "asps_info": asps_info,
+        "baixa_continental_hpa": [bch_info["hpa"]] if (bch_info and bch_info.get("hpa")) else [],
+        "ciclones_frontais": ciclones_sul,
+        "ciclones_sul_profundos": [c for c in ciclones_sul if (c.get("hpa") or 1010) <= 1000],
+        "cavados_interior_texto": cavados_interior,
+        "classificacao_sinotica": classif,
+        "resumo_tecnico": resumo_tec,
+    }
+
+
+def _build_inmet_resumo(cartas_out, now_u, online_ok, err_msg=None):
+    age_hours = None
+    emitida_raw = cartas_out[0].get("emitida_em_utc") if cartas_out else None
+    if emitida_raw:
+        try:
+            emit_dt = datetime.fromisoformat(str(emitida_raw).replace("Z", "+00:00"))
+            age_hours = round(max(0.0, (now_u - emit_dt).total_seconds() / 3600.0), 1)
+        except Exception:
+            age_hours = None
+
+    c0_an = (cartas_out[0].get("analise") or {}) if cartas_out else {}
+    c1_an = (cartas_out[1].get("analise") or {}) if len(cartas_out) > 1 else {}
+    frente_rj = bool(c0_an.get("frente_fria_na_area_delta"))
+    cavado_rj = bool(c0_an.get("cavado_litoral_rj"))
+    is_stale_cycle = bool(age_hours is not None and age_hours > 20.0)
+    is_stale_24h = bool(age_hours is not None and age_hours > 24.0)
+
+    c1_h = cartas_out[0].get("horario", "") if cartas_out else ""
+    c2_h = cartas_out[1].get("horario", "") if len(cartas_out) > 1 else ""
+    d1 = c0_an.get("frente_fria_dist_rj_km")
+    d2 = c1_an.get("frente_fria_dist_rj_km")
+
+    evol_txt = ""
+    if c0_an and c1_an and d1 is not None and d2 is not None and d2 - d1 >= 150:
+        evol_txt = (
+            f"Comparativo das 2 últimas Cartas Sinóticas do INMET ({c2_h} → {c1_h}): "
+            f"sistema frontal avançou ~{int(round(d2 - d1))} km em direção ao Sudeste (de ~{int(round(d2))} km para ~{int(round(d1))} km). "
+            f"{c0_an.get('resumo_tecnico', '')}"
+        ).strip()
+    elif c0_an and c1_an and d1 is not None and d2 is not None and d1 - d2 >= 150:
+        evol_txt = (
+            f"Comparativo das 2 últimas Cartas Sinóticas do INMET ({c2_h} → {c1_h}): "
+            f"sistema frontal se deslocou para longe da costa (~{int(round(d2))} km → ~{int(round(d1))} km). "
+            f"{c0_an.get('resumo_tecnico', '')}"
+        ).strip()
+    elif c0_an:
+        evol_txt = str(c0_an.get("resumo_tecnico") or "").strip()
+
+    return {
+        "disponivel": any(bool(c.get("imagem_local")) for c in cartas_out),
+        "total_cartas": sum(1 for c in cartas_out if c.get("imagem_local")),
+        "fonte_cartas": "INMET (Análise Sinótica Oficial)",
+        "portal_url": INMET_PORTAL_URL,
+        "portal_status": "ok" if online_ok else ("cache_fallback" if cartas_out else "unavailable"),
+        "portal_bloqueado_cloudflare": False,
+        "erro_coleta": err_msg,
+        "responsavel": c0_an.get("responsavel"),
+        "ciclos_esperados_utc": ["00HMG (00 UTC)", "12HMG (12 UTC)"],
+        "carta_atual_arquivo": cartas_out[0].get("arquivo") if cartas_out else None,
+        "carta_atual_horario": c1_h or None,
+        "carta_atual_emitida_utc": emitida_raw,
+        "idade_horas": age_hours,
+        "desatualizada": is_stale_cycle,
+        "desatualizada_24h": is_stale_24h,
+        "frente_fria_ativa_rj_delta": frente_rj,
+        "frente_fria_recente_rj_delta": bool(frente_rj and age_hours is not None and age_hours <= 30.0),
+        "cavado_litoral_rj": cavado_rj,
+        "frente_fria_no_sudeste": bool(c0_an.get("frente_fria_no_sudeste")),
+        "frente_fria_dist_atual_km": d1,
+        "frente_fria_dist_anterior_km": d2,
+        "evolucao_sinotica": evol_txt,
+    }
+
+
+def _png_size(raw_bytes):
+    if len(raw_bytes) >= 24 and raw_bytes[:8] == b"\x89PNG\r\n\x1a\n" and raw_bytes[12:16] == b"IHDR":
+        return struct.unpack(">II", raw_bytes[16:24])
+    return (900, 999)
+
+
+def fetch_and_analyze_inmet_cartas(now_utc=None):
+    """Coleta e analisa as 2 últimas Cartas Sinóticas oficiais (00 UTC / 12 UTC) do INMET."""
+
+    now_u = now_utc or datetime.now(timezone.utc)
+    IMG_MARINHA_DIR.mkdir(parents=True, exist_ok=True)
+    CARTAS_RAW_DIR.mkdir(parents=True, exist_ok=True)
+
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    req_hdrs = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "Cache-Control": "no-cache",
+    }
+
+    parsed_runs = []
+    err_msg = None
+    try:
+        cb = int(now_u.timestamp())
+        req = urllib.request.Request(f"{INMET_ANALISES_URL}?_cb={cb}", headers=req_hdrs)
+        with urllib.request.urlopen(req, context=ctx, timeout=18) as resp:
+            items = json.loads(resp.read().decode("utf-8", errors="replace"))
+        for it in (items if isinstance(items, list) else []):
+            date_iso = str(it.get("data") or "").split("T")[0].strip()
+            hh_raw = str(it.get("hora") or "").strip().zfill(2)
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_iso) or not hh_raw.isdigit():
+                continue
+            dt_u = datetime.strptime(f"{date_iso} {hh_raw}", "%Y-%m-%d %H").replace(tzinfo=timezone.utc)
+            parsed_runs.append({
+                "dt_u": dt_u,
+                "date_iso": date_iso,
+                "hh": hh_raw,
+                "responsavel": str(it.get("responsavel") or "Equipe INMET").strip(),
+                "descricao": str(it.get("descricao") or "").strip(),
+            })
+        parsed_runs.sort(key=lambda x: x["dt_u"], reverse=True)
+    except Exception as e:
+        err_msg = str(e)
+
+    cartas_out = []
+    keep_names = set()
+    for run in parsed_runs[:4]:
+        if len(cartas_out) >= 2:
+            break
+        dt_u = run["dt_u"]
+        hh = run["hh"]
+        canonical = f"INMET_{dt_u.strftime('%Y%m%d%H')}.png"
+        raw_path = CARTAS_RAW_DIR / canonical
+        img_url = INMET_CARTA_IMG_TMPL.format(date_iso=run["date_iso"], hh=hh)
+
+        raw_bytes = None
+        if raw_path.exists() and raw_path.stat().st_size >= 30000:
+            raw_bytes = raw_path.read_bytes()
+        else:
+            try:
+                ri = urllib.request.Request(img_url, headers=req_hdrs)
+                with urllib.request.urlopen(ri, context=ctx, timeout=20) as res_i:
+                    payload = json.loads(res_i.read().decode("utf-8", errors="replace"))
+                if isinstance(payload, list) and payload and payload[0].get("base64"):
+                    b64 = str(payload[0]["base64"]).split(",", 1)[-1]
+                    dec = base64.b64decode(b64)
+                    if len(dec) >= 30000:
+                        raw_path.write_bytes(dec)
+                        raw_bytes = dec
+            except Exception as ei:
+                err_msg = err_msg or str(ei)
+
+        if not raw_bytes:
+            continue
+
+        idx = len(cartas_out) + 1
+        out_name = f"carta_sinotica_{idx}.png"
+        out_path = IMG_MARINHA_DIR / out_name
+        shutil.copy2(raw_path, out_path)
+        keep_names.add(canonical)
+
+        sz = _png_size(raw_bytes)
+
+        analise = _parse_inmet_analise_descricao(run["descricao"], run["responsavel"], dt_u, img_size=sz)
+        hh_str = f"{hh} UTC"
+        cartas_out.append({
+            "ordem": idx,
+            "mais_recente": (idx == 1),
+            "fonte": "INMET",
+            "arquivo": canonical,
+            "data_carta": dt_u.strftime("%d/%m/%Y"),
+            "horario": f"{dt_u.strftime('%d/%m')} {hh_str}",
+            "hora_utc": hh_str,
+            "emitida_em_utc": dt_u.isoformat(),
+            "responsavel": run["responsavel"],
+            "url": INMET_PORTAL_URL,
+            "api_imagem_url": img_url,
+            "portal_url": INMET_PORTAL_URL,
+            "imagem_local": f"img/marinha/{out_name}",
+            "analise": analise,
+        })
+
+    if keep_names and CARTAS_RAW_DIR.exists():
+        # Mantém até as 4 cartas INMET mais recentes em cartas_raw/ e remove C26... antigos da Marinha se houver substituição completa
+        inmet_raws = sorted(CARTAS_RAW_DIR.glob("INMET_*.png"), reverse=True)
+        allowed = {p.name for p in inmet_raws[:6]}
+        for fp in CARTAS_RAW_DIR.iterdir():
+            if fp.is_file() and fp.name not in allowed:
+                try:
+                    fp.unlink()
+                except Exception:
+                    pass
+
+    if cartas_out:
+        resumo = _build_inmet_resumo(cartas_out, now_u, online_ok=True, err_msg=err_msg)
+        print(f"[INMET SINÓTICA] Sincronizadas {len(cartas_out)} carta(s) oficiais ({cartas_out[0]['horario']} · {cartas_out[0]['responsavel']}).")
+        return cartas_out, resumo
+
+    # Fallback para cache local se a API do INMET oscilar momentaneamente
+    cache_path = DATA_DIR / "marinha_avisos.json"
+    if cache_path.exists():
+        try:
+            prev = json.loads(cache_path.read_text(encoding="utf-8"))
+            prev_cartas = [c for c in (prev.get("cartas_sinoticas") or []) if c.get("imagem_local")]
+            if prev_cartas:
+                resumo = _build_inmet_resumo(prev_cartas, now_u, online_ok=False, err_msg=err_msg)
+                print(f"[INMET SINÓTICA] API indisponível ({err_msg}); preservando cache ({prev_cartas[0].get('horario')}).")
+                return prev_cartas, resumo
+        except Exception:
+            pass
+
+    return [], _build_inmet_resumo([], now_u, online_ok=False, err_msg=err_msg)
+
+
+if __name__ == "__main__":
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    cs, res = fetch_and_analyze_inmet_cartas()
+    print("RESUMO:", json.dumps(res, ensure_ascii=False, indent=2))
+    if cs:
+        print("C0 ANALISE:", json.dumps(cs[0]["analise"], ensure_ascii=False, indent=2))

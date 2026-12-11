@@ -690,6 +690,118 @@ def _ensure_carta_analysis(carta_meta, img_path):
     return analise
 
 
+def _build_inmet_detalhamento_paragraphs(analise, dt_lbl, hh, marinha_data, orla_data):
+    """Constrói 5 parágrafos estruturados no modelo DETALHAMENTO a partir da análise oficial do INMET."""
+    resp = str(analise.get("responsavel") or "").strip()
+    resp_s = f" (análise de {resp})" if resp else ""
+    frente_delta = bool(analise.get("frente_fria_na_area_delta"))
+    cavado_rj = bool(analise.get("cavado_litoral_rj"))
+    frente_se = bool(analise.get("frente_fria_no_sudeste"))
+    frente_km = analise.get("frente_fria_dist_rj_km")
+    asas = analise.get("asas_info") or {}
+    bch = analise.get("bch_info") or {}
+    alta_in = analise.get("alta_inibidora") or {}
+    cyc_list = list(analise.get("ciclones_frontais") or [])
+    cav_int = list(analise.get("cavados_interior_texto") or [])
+    zcit_on = bool(analise.get("zcit_ativa"))
+    zcit_faixa = str(analise.get("zcit_faixa") or "03°N a 07°N sobre o Atlântico").strip()
+
+    if frente_delta:
+        para1 = (
+            f"Na carta sinótica oficial do INMET de **{dt_lbl}, {hh}Z**{resp_s}, o sistema que comanda o tempo em Rio das Ostras e na Área Delta "
+            "é uma @@frente fria sobre o litoral do Rio de Janeiro@@, conectada a uma baixa pressão frontal sobre o Atlântico Sul."
+        )
+        para2 = (
+            "A atuação frontal quebra o bloqueio atmosférico, aumenta a nebulosidade e organiza **pancadas de chuva e trovoadas**, "
+            "com queda gradual das temperaturas. No mar, os ventos giram para o quadrante **S/SE**, moderados a fortes, deixando o "
+            "**mar mais agitado** e reduzindo temporariamente a ressurgência costeira."
+        )
+    elif cavado_rj:
+        extra_sul = f", enquanto a frente fria mais ativa atua ao sul (~{int(round(frente_km))} km)." if frente_km else "."
+        para1 = (
+            f"Na carta sinótica oficial do INMET de **{dt_lbl}, {hh}Z**{resp_s}, o litoral entre o Sul e @@Rio de Janeiro e Espírito Santo "
+            f"sofre influência de um cavado invertido sobre o Atlântico@@{extra_sul}"
+        )
+        para2 = (
+            "Esse cavado costeiro favorece o levantamento do ar e a formação de nuvens carregadas, mantendo o tempo abafado com "
+            "chance de **pancadas isoladas de chuva e trovoadas entre a tarde e a noite**. No mar, os ventos sopram de **NE/E**, "
+            "fracos a moderados, com mar calmo a moderado na orla."
+        )
+    elif frente_se:
+        km_s = f" (~{int(round(frente_km))} km)" if frente_km else ""
+        para1 = (
+            f"Na carta sinótica oficial do INMET de **{dt_lbl}, {hh}Z**{resp_s}, o destaque sinótico é a "
+            f"@@aproximação de uma frente fria pelo Sudeste@@{km_s}, já modulando o escoamento pré-frontal sobre o litoral fluminense."
+        )
+        para2 = (
+            "Esse padrão favorece ventos pré-frontais de **N/NW**, elevando calor e abafamento antes da virada do tempo, com **aumento de nuvens** "
+            "e risco de pancadas isoladas entre tarde e noite. No mar, o escoamento ainda predomina de NE/N antes do giro para sul."
+        )
+    else:
+        asas_p = f" ({asas['hpa']} hPa)" if asas.get("hpa") else ""
+        asas_c = f" centrada em {asas['coord']}" if asas.get("coord") else " sobre o Atlântico Sul"
+        para1 = (
+            f"Na carta sinótica oficial do INMET de **{dt_lbl}, {hh}Z**{resp_s}, o sistema que comanda o tempo em Rio das Ostras é a "
+            f"@@Alta Subtropical do Atlântico Sul{asas_p}@@,{asas_c}."
+        )
+        para2 = (
+            "A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo **céu claro a parcialmente nublado, calor e brisa marítima à tarde**. "
+            "No mar, predomina vento de **NE/E, fraco a moderado**, com mar calmo a moderado e condição favorável à ressurgência."
+        )
+
+    p3_parts = []
+    if asas.get("coord") or asas.get("hpa"):
+        ah = f" ({asas['hpa']} hPa)" if asas.get("hpa") else ""
+        ac = f" em torno de {asas['coord']}" if asas.get("coord") else ""
+        p3_parts.append(f"No Atlântico Sul, a **ASAS{ah}** posiciona-se{ac}")
+    if alta_in.get("hpa"):
+        p3_parts.append(f"uma alta secundária ({alta_in['hpa']} hPa em {alta_in.get('coord') or 'MG/BA'}) inibe nuvens entre MG, sul da BA e norte do ES")
+    if cav_int:
+        p3_parts.append("cavados invertidos atuam entre o interior do Sudeste/Centro-Oeste/Nordeste concentrando calor e umidade")
+    p3_head = "; ".join(p3_parts) + "." if p3_parts else "Ao redor do país, áreas de alta pressão no oceano contrastam com cavados sobre o continente aquecido."
+    if zcit_on:
+        p3_head += f" Mais ao norte, a **ZCIT** atua entre {zcit_faixa}, sem impacto direto no Rio de Janeiro."
+    para3 = p3_head
+
+    bch_hpa = f", {bch['hpa']} hPa" if bch.get("hpa") else ""
+    bch_c = f" centrada em {bch['coord']}" if bch.get("coord") else " sobre o interior sul-americano"
+    para4 = (
+        f"No continente, a **Baixa do Chaco (BCH{bch_hpa})**{bch_c} conecta-se a áreas de cavado pelo oeste da América do Sul, "
+        "reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste."
+    )
+
+    cyc0 = cyc_list[0] if cyc_list else None
+    if cyc0 and cyc0.get("coord"):
+        hpa_c = f", {cyc0['hpa']} hPa" if cyc0.get("hpa") else ""
+        km_c = f", a ~{int(round(cyc0['dist_rj_km']))} km de Rio das Ostras" if cyc0.get("dist_rj_km") else ""
+        swell_intro = (
+            f"Mais ao sul, o sistema frontal com ciclone no Atlântico ({cyc0['coord']}{hpa_c}{km_c}) segue afastado "
+            "e não atinge diretamente a cidade agora, mas o **swell (ondulação de S/SE)** gerado por ele pode chegar à costa em 2 a 4 dias."
+        )
+    elif frente_km and frente_km > 700:
+        swell_intro = (
+            f"Os sistemas frontais e ciclones do Atlântico Sul estão afastados (~{int(round(frente_km))} km) e não afetam diretamente a cidade agora, "
+            "podendo gerar **swell (ondulação de S/SE)** para a costa entre 2 e 4 dias."
+        )
+    else:
+        swell_intro = (
+            "Sobre o Atlântico Sul em médias e altas latitudes, ciclones oceânicos seguem gerando **swell (ondulação de S/SE)** "
+            "com possível reflexo em séries mais espaçadas na costa entre 2 e 4 dias."
+        )
+    try:
+        dt_chart = datetime.strptime(dt_lbl, "%d/%m/%Y").date() if "/" in dt_lbl else None
+    except Exception:
+        dt_chart = None
+    is_recent = bool(dt_chart and abs(((datetime.now(timezone.utc) - timedelta(hours=3)).date() - dt_chart).days) <= 1)
+    if is_recent and (marinha_data or {}).get("aviso_ativo"):
+        mar_ond = (orla_data or {}).get("mar_ondas") or "ondas elevadas"
+        swell_intro += f" Há aviso vigente da Marinha ({(marinha_data or {}).get('tipo') or 'Mau Tempo'}) na Área Delta ({mar_ond})."
+    elif is_recent:
+        swell_intro += " No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta."
+    para5 = swell_intro
+    return [para1, para2, para3, para4, para5]
+
+
 def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, orla_data, out_dir):
     cartas = list((marinha_data or {}).get("cartas_sinoticas") or [])
     if not cartas:
@@ -721,7 +833,10 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
     else:
         iso_part = data_carta
 
-    header_label = f"Carta Sinótica CHM - {hh}HMG {iso_part}".strip()
+    is_inmet = str(c0.get("fonte") or (c0.get("analise") or {}).get("fonte_carta") or "").upper().startswith("INMET") or str(c0.get("arquivo") or "").startswith("INMET_")
+    fonte_tag = "INMET" if is_inmet else "CHM"
+    fonte_label = "INMET (Análise Sinótica Oficial)" if is_inmet else "CHM (Marinha do Brasil)"
+    header_label = f"Carta Sinótica {fonte_tag} - {hh}HMG {iso_part}".strip()
     safe_date = (data_carta or datetime.now().strftime("%d/%m/%Y")).replace("/", "_")
 
     out_dir = Path(out_dir)
@@ -750,8 +865,16 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
             else f"⚠ Análise da carta em cache ({data_carta} {hh}HMG) · Aguardando atualização CHM"
         )
     else:
-        slide1_sub = "Carta Sinótica oficial da Marinha (CHM) · Slide 1/2 (6K)"
-        slide2_sub = "Leitura sinótica dos sistemas e reflexo na costa · Slide 2/2 (6K)"
+        slide1_sub = (
+            "Carta Sinótica oficial do INMET (AnaliseSituacaoAtual) · Slide 1/2 (6K)"
+            if is_inmet
+            else "Carta Sinótica oficial da Marinha (CHM) · Slide 1/2 (6K)"
+        )
+        slide2_sub = (
+            "Análise sinótica oficial do INMET e reflexo na costa · Slide 2/2 (6K)"
+            if is_inmet
+            else "Leitura sinótica dos sistemas e reflexo na costa · Slide 2/2 (6K)"
+        )
     cards_out = []
 
     # CARD 1: CARTA SINÓTICA 01 (imagem oficial CHM em 6K)
@@ -781,11 +904,15 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
                 "formato": "story",
                 "titulo": f"{header_label}",
                 "subtitulo": slide1_sub,
-                "fonte": "CHM (Marinha do Brasil)",
+                "fonte": fonte_label,
                 "download_filename": f"CARTA_SINOTICA_01_{safe_date}.png",
                 "largura": STORY_W,
                 "altura": STORY_H,
-                "texto_resumo": f"{header_label} — Carta de pressão ao nível do mar oficial da Marinha do Brasil (METAREA V).",
+                "texto_resumo": (
+                    f"{header_label} — Carta sinótica de superfície oficial do INMET (AnaliseSituacaoAtual)."
+                    if is_inmet
+                    else f"{header_label} — Carta de pressão ao nível do mar oficial da Marinha do Brasil (METAREA V)."
+                ),
             },
         )
     )
@@ -957,7 +1084,11 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
     f_t2 = ImageFont.truetype(FONT_BOLD, 102)
     _draw_centered_multiline(d2, STORY_W, 1300, [header_label, "DETALHAMENTO"], f_t2, BLUE, line_mult=1.35)
 
-    paras_det = [para1, para2, para3, para4, para5]
+    paras_det = (
+        _build_inmet_detalhamento_paragraphs(analise, dt_lbl, hh, marinha_data, orla_data)
+        if is_inmet
+        else [para1, para2, para3, para4, para5]
+    )
     _draw_rich_paragraphs_block(
         d2,
         paras_det,
@@ -987,7 +1118,7 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
                 "formato": "story",
                 "titulo": f"{header_label} — Detalhamento",
                 "subtitulo": slide2_sub,
-                "fonte": "CHM (Marinha do Brasil)",
+                "fonte": fonte_label,
                 "download_filename": f"CARTA_SINOTICA_DETALHAMENTO_{safe_date}.png",
                 "largura": STORY_W,
                 "altura": STORY_H,
