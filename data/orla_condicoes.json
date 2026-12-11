@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2026-12-11T10:34:14-03:00",
+  "atualizacao": "2026-12-11T10:36:15-03:00",
   "possui_previsao_por_dia": true,
   "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)",
   "status_geral": "Sem avisos de mau tempo vigentes na orla",
@@ -24,7 +24,7 @@
       "direcao_predominante": "E",
       "periodo_s": 6.75
     },
-    "d1": {
+    "d2": {
       "abrigadas_ondas": "0,2 a 0,4 m",
       "oceanicas_ondas": "0,5 a 0,8 m",
       "swell_offshore_m": 0.58,
@@ -427,7 +427,7 @@
           "periodo_s": 6.8,
           "direcao": "E"
         },
-        "d1": {
+        "d2": {
           "estado": "Moderado",
           "ondas": "0,3 a 0,5 m",
           "badge": "warning",
