@@ -4,9 +4,9 @@ on:
   schedule:
     # Coleta completa off-peak (evita filas :00/:30 e throttling do GitHub Actions)
     - cron: '17 0,2,4,6,10,12,14,16,18,22 * * *'
-    # Pre-coleta 05:44 e 17:44 BRT + recuperacao imediata de imagens as 05:56 e 17:56 BRT
+    # Pre-coleta 05:44 e 17:44 BRT + recuperacao de imagens as 06:07 e 18:07 BRT (sem colidir com 05:51/17:51)
     - cron: '44 8,20 * * *'
-    - cron: '56 8,20 * * *'
+    - cron: '7 9,21 * * *'
     # Rodadas INMET COSMO e boletins operacionais em minutos livres
     - cron: '8 0,10,12,20 * * *'
   workflow_dispatch:
