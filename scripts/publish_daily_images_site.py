@@ -73,22 +73,30 @@ def resolve_slot(turno_arg="auto"):
     elif turno_arg == "noite":
         eff_turno = "noite"
     else:
-        eff_turno = "noite" if (now_brt.hour >= 18 or now_brt.hour < 5) else "manha"
+        # Manhã: 06:00..17:59 BRT | Noite (edição do dia seguinte): 18:00..05:59 BRT
+        eff_turno = "noite" if (now_brt.hour >= 18 or now_brt.hour < 6) else "manha"
 
     if eff_turno == "manha":
         horario_prog = "06:00"
         slot_suffix = "06h"
+        slot_date = now_brt.date()
         target_date = now_brt.date()
         turno_titulo = "Edição Manhã (06:00) · Hoje"
         proxima_atualizacao = "Hoje às 18:00 BRT (Edição de Amanhã)"
     else:
         horario_prog = "18:00"
         slot_suffix = "18h"
-        target_date = (now_brt + timedelta(days=1)).date()
+        # Se a recuperação da noite ocorrer após 00:00 (00:00..05:59 BRT), mantém a data-base do turno das 18h da véspera e alvo = hoje
+        if now_brt.hour < 6:
+            slot_date = (now_brt - timedelta(days=1)).date()
+            target_date = now_brt.date()
+        else:
+            slot_date = now_brt.date()
+            target_date = (now_brt + timedelta(days=1)).date()
         turno_titulo = "Edição Noite (18:00) · Amanhã"
         proxima_atualizacao = "Amanhã às 06:00 BRT (Edição de Hoje)"
 
-    slot_key = f"{now_brt.date().isoformat()}_{slot_suffix}"
+    slot_key = f"{slot_date.isoformat()}_{slot_suffix}"
     return {
         "now_utc": now_utc,
         "now_brt": now_brt,
@@ -138,7 +146,22 @@ def compute_carta_key():
     c0_sig = ""
     if c0_path.exists():
         c0_sig = hashlib.sha256(c0_path.read_bytes()).hexdigest()[:8]
-    return f"{c0_arq}_{c0_sig}".strip("_")
+
+    # Inclui alertas oficiais vigentes p/ Rio das Ostras e Área Delta para regenerar automaticamente caso surja novo aviso
+    inm_local = load_local_json("data/inmet_avisos.json")
+    inm_ids = sorted(
+        str(a.get("id") or a.get("aviso_id") or "")
+        for a in (inm_local if isinstance(inm_local, list) else [])
+        if isinstance(a, dict) and a.get("eh_direto_ostras") is True
+    )
+    mar_nums = sorted(
+        str(a.get("numero") or "")
+        for a in ((mar_local or {}).get("avisos_ativos") or [])
+        if isinstance(a, dict) and a.get("eh_area_delta") is not False and a.get("numero")
+    )
+    alert_sig = hashlib.sha256(f"i:{','.join(inm_ids)}|m:{','.join(mar_nums)}".encode("utf-8")).hexdigest()[:6]
+    base_k = f"{c0_arq}_{c0_sig}".strip("_")
+    return f"{base_k}_{alert_sig}" if base_k else alert_sig
 
 
 def compute_group_needs(old_manifest, slot, baln_data, force=False, skip_guard=False):

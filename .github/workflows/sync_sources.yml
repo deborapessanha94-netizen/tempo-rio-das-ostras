@@ -70,11 +70,21 @@ jobs:
           python scripts/collector.py --skip-auto-bulletin || true
           python scripts/auto_bulletin.py
 
+      - name: Verificar e Recuperar Imagens Diárias 6K (Caso Janela 06h/18h Tenha Atrasado)
+        id: img_guard
+        run: |
+          python scripts/publish_daily_images_site.py --check-guard-only --turno=auto
+
+      - name: Gerar Imagens Diárias Pendentes (Auto-Recuperação)
+        if: steps.img_guard.outputs.should_run == 'true'
+        run: |
+          python scripts/publish_daily_images_site.py --turno=auto || true
+
       - name: Salvar Dados e Boletins Atualizados no Repositório
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/ img/
+          git add -A data/ docs/ img/
           if ! git diff --cached --quiet; then
             git commit -m "chore(auto-sync): atualizacao 24/7 em nuvem a cada 5 min [skip ci]"
             git push origin main || (git fetch origin main && git merge -X theirs origin/main -m "merge auto-sync [skip ci]" && git push origin main)
