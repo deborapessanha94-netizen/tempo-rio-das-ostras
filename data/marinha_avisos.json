@@ -15,38 +15,12 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "10/12/2026 às 17:00h BRT",
-  "atualizacao_utc": "2026-12-10T20:00:57.022453+00:00",
+  "atualizacao_brt": "10/12/2026 às 22:27h BRT",
+  "atualizacao_utc": "2026-12-11T01:27:17.151215+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-  "total_avisos_brasil": 4,
+  "total_avisos_brasil": 2,
   "avisos_ativos": [],
   "todos_avisos": [
-    {
-      "numero": "851/2026",
-      "tipo": "VENTO FORTE",
-      "area_grupo": "Área Alfa",
-      "areas_abrangidas": [
-        "Área Alfa",
-        "Área Charlie"
-      ],
-      "area": "Área Alfa — Costeira (Chuí/RS e Imbituba/SC)",
-      "eh_area_delta": false,
-      "forca": "NE/N FORÇA 7 COM RAJADAS FORÇA 8",
-      "rajadas": "62 a 74 km/h (Força 7/8)",
-      "mar_ondas": "2,0 a 2,5 m (Agitado)",
-      "ondas": "2,0 a 2,5 m (Agitado)",
-      "emissao": "1300Z - TER - 08/DEZ/2026",
-      "inicio_utc": "2026-12-09T12:00:00Z",
-      "fim_utc": "2026-12-11T00:00:00Z",
-      "inicio_br": "09/12 às 09:00h",
-      "fim_br": "10/12 às 21:00h",
-      "status_vigencia": "Em Vigor",
-      "periodo": "De 09/12 às 09:00h até 10/12 às 21:00h",
-      "validade": "Aviso nº 851/2026 válido até 10/12 às 21:00h",
-      "restricao": "Atenção a pescadores, navegantes e banhistas: NE/N FORÇA 7 COM RAJADAS FORÇA 8 (62 a 74 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
-      "texto": "AVISO NR 851/2026 AVISO DE VENTO FORTE EMITIDO ÀS 1300Z - TER - 08/DEZ/2026 ÁREA COSTEIRA ENTRE CHUÍ/RS E IMBITUBA/SC ATÉ 300MN DA COSTA A PARTIR DE 091200Z. VENTO NE/N FORÇA 7 COM RAJADAS FORÇA 8. VÁLIDO ATÉ 110000Z.",
-      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
-    },
     {
       "numero": "850/2026",
       "tipo": "MAR GROSSO",
@@ -70,31 +44,6 @@
       "validade": "Aviso nº 850/2026 válido até 11/12 às 09:00h",
       "restricao": "Mar agitado com ondas de SW/SE 3,0 a 4,0 m (Mar Grosso) e força 4-5 beaufort. Evite navegação de pequeno porte.",
       "texto": "AVISO NR 850/2026 AVISO DE MAR GROSSO EMITIDO ÀS 1300Z - TER - 08/DEZ/2026 ÁREA OCEÂNICA ENTRE 34S052.5W, 29S048W, 31S043W E 36S048W A PARTIR DE 100000Z. ONDAS DE SW/SE 3.0/4.0 METROS. VÁLIDO ATÉ 111200Z.",
-      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
-    },
-    {
-      "numero": "852/2026",
-      "tipo": "VENTO FORTE",
-      "area_grupo": "Área Bravo",
-      "areas_abrangidas": [
-        "Área Bravo"
-      ],
-      "area": "Área Bravo (Setor Oceânico)",
-      "eh_area_delta": false,
-      "forca": "NE/N FORÇA 7 COM RAJADAS FORÇA 8",
-      "rajadas": "62 a 74 km/h (Força 7/8)",
-      "mar_ondas": "2,0 a 2,5 m (Agitado)",
-      "ondas": "2,0 a 2,5 m (Agitado)",
-      "emissao": "1200Z - QUA - 09/DEZ/2026",
-      "inicio_utc": "2026-12-10T00:00:00Z",
-      "fim_utc": "2026-12-11T00:00:00Z",
-      "inicio_br": "09/12 às 21:00h",
-      "fim_br": "10/12 às 21:00h",
-      "status_vigencia": "Em Vigor",
-      "periodo": "De 09/12 às 21:00h até 10/12 às 21:00h",
-      "validade": "Aviso nº 852/2026 válido até 10/12 às 21:00h",
-      "restricao": "Atenção a pescadores, navegantes e banhistas: NE/N FORÇA 7 COM RAJADAS FORÇA 8 (62 a 74 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
-      "texto": "AVISO NR 852/2026 AVISO DE VENTO FORTE EMITIDO ÀS 1200Z - QUA - 09/DEZ/2026 ÁREA OCEÂNICA ENTRE 28.5S048.5W, 26.5S045W, 26S038W E 31S043W A PARTIR DE 100000Z. VENTO NE/N FORÇA 7 COM RAJADAS FORÇA 8. VÁLIDO ATÉ 110000Z.",
       "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
     },
     {
