@@ -52,6 +52,110 @@
       "ordem": 1,
       "mais_recente": true,
       "fonte": "INMET",
+      "arquivo": "INMET_2026121112.png",
+      "data_carta": "11/12/2026",
+      "horario": "11/12 12 UTC",
+      "hora_utc": "12 UTC",
+      "emitida_em_utc": "2026-12-11T12:00:00+00:00",
+      "responsavel": "Wendell Fialho",
+      "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
+      "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-11/12:00",
+      "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
+      "imagem_local": "img/marinha/carta_sinotica_1.png",
+      "analise": {
+        "versao_analise": 3,
+        "fonte_carta": "INMET (Análise Sinótica Oficial)",
+        "responsavel": "Wendell Fialho",
+        "descricao_oficial": "Na análise da carta sinótica de superfície, observa-se que a Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 3°N e 7°N sobre o Oceano Atlântico. No Oceano Pacífico, a ZCIT atua entre 1°N e 7°N. Nota-se também a presença de um cavado invertido próximo ao litoral do Peru, sobre o Oceano Pacífico. Cavados invertidos podem ser observados sobre o Atlântico, nas proximidades da costa dos estados de Alagoas, Pernambuco e Paraíba, bem como sobre áreas entre o norte de Minas Gerais e o oeste da Bahia. Observa-se a presença de um cavado atuando no continente, cujo eixo se estende sobre o norte da Argentina, o sul do Paraguai e o oeste do Rio Grande do Sul, onde se conecta à Baixa do Chaco (BCH), centrada em torno de 22°S/61°W, com núcleo de 1008 hPa. Ambos os sistemas favorecem o levantamento ao longo de toda a área. Nota-se também um sistema frontal cujo ciclone está centrado sobre o Atlântico, em torno de 39°S/41°W. Ao norte desse sistema, observa-se a presença de um cavado na costa do Rio de Janeiro e do Espírito Santo. Na costa da Argentina, observa-se a atuação de uma crista na retaguarda do sistema frontal localizado no Atlântico. No extremo sul do Atlântico Sul, nota-se a presença de um cavado associado à presença de um ciclone em aproximadamente 60°S/35°W. No Oceano Pacífico, nota-se a presença de uma frente fria cujo ciclone, de 1003 hPa, está centrado em torno de 34°S/80°W. Ainda sobre o Pacífico, ao norte dessa frente fria, observa-se a atuação de um anticiclone centrado em 20°S/87°W, com núcleo de 1014 hPa. O Anticiclone Subtropical do Atlântico Sul (ASAS) apresenta seu núcleo posicionado em torno de 33°S/21°W, com pressão central de 1022 hPa. Já o Anticiclone Subtropical do Pacífico Sul (ASPS) atua praticamente em forma de crista.",
+        "dimensoes": "900x999",
+        "frente_fria_pixels_se": null,
+        "frente_fria_pixels_rj_delta": null,
+        "frente_fria_dist_rj_km": 1833.9,
+        "frente_fria_na_area_delta": false,
+        "frente_fria_no_sudeste": false,
+        "cavado_litoral_rj": true,
+        "cavado_sudeste": true,
+        "cavado_rj_texto": "Ao norte desse sistema, observa-se a presença de um cavado na costa do Rio de Janeiro e do Espírito Santo.",
+        "frente_rj_texto": "",
+        "frente_sul_texto": "Na costa da Argentina, observa-se a atuação de uma crista na retaguarda do sistema frontal localizado no Atlântico.",
+        "pos_frontal_texto": "",
+        "zcit_ativa": true,
+        "zcit_faixa": "3°N e 7°N sobre o Oceano Atlântico",
+        "altas": [
+          {
+            "hpa": 1022,
+            "lat": -33.0,
+            "lon": -21.0,
+            "nome": "ASAS"
+          }
+        ],
+        "baixas": [
+          {
+            "hpa": 1008,
+            "lat": -22.0,
+            "lon": -61.0,
+            "nome": "Baixa do Chaco (BCH)"
+          },
+          {
+            "hpa": null,
+            "lat": -39.0,
+            "lon": -41.0,
+            "nome": "Ciclone Frontal"
+          }
+        ],
+        "alta_dominante": {
+          "hpa": 1022,
+          "lat": -33.0,
+          "lon": -21.0,
+          "nome": "ASAS"
+        },
+        "alta_inibidora": null,
+        "bch_info": {
+          "coord": "22°S/61°W",
+          "lat": -22.0,
+          "lon": -61.0,
+          "hpa": 1008,
+          "texto": "Observa-se a presença de um cavado atuando no continente, cujo eixo se estende sobre o norte da Argentina, o sul do Paraguai e o oeste do Rio Grande do Sul, onde se conecta à Baixa do Chaco (BCH), centrada em torno de 22°S/61°W, com núcleo de 1008 hPa."
+        },
+        "asas_info": {
+          "coord": "33°S/21°W",
+          "lat": -33.0,
+          "lon": -21.0,
+          "hpa": 1022,
+          "texto": "O Anticiclone Subtropical do Atlântico Sul (ASAS) apresenta seu núcleo posicionado em torno de 33°S/21°W, com pressão central de 1022 hPa."
+        },
+        "asps_info": {
+          "coord": null,
+          "lat": null,
+          "lon": null,
+          "hpa": null,
+          "texto": "Já o Anticiclone Subtropical do Pacífico Sul (ASPS) atua praticamente em forma de crista."
+        },
+        "baixa_continental_hpa": [
+          1008
+        ],
+        "ciclones_frontais": [
+          {
+            "coord": "39°S/41°W",
+            "lat": -39.0,
+            "lon": -41.0,
+            "hpa": null,
+            "dist_rj_km": 1833.9,
+            "texto": "Nota-se também um sistema frontal cujo ciclone está centrado sobre o Atlântico, em torno de 39°S/41°W."
+          }
+        ],
+        "ciclones_sul_profundos": [],
+        "cavados_interior_texto": [
+          "Cavados invertidos podem ser observados sobre o Atlântico, nas proximidades da costa dos estados de Alagoas, Pernambuco e Paraíba, bem como sobre áreas entre o norte de Minas Gerais e o oeste da Bahia."
+        ],
+        "classificacao_sinotica": "Cavado costeiro no litoral do RJ/Sudeste (INMET)",
+        "resumo_tecnico": "Análise INMET (11/12/2026 12Z): cavado invertido ao largo da costa do RJ/SE favorece nuvens e instabilidades. Frente/ciclone no Sul a ~1834 km."
+      }
+    },
+    {
+      "ordem": 2,
+      "mais_recente": false,
+      "fonte": "INMET",
       "arquivo": "INMET_2026121100.png",
       "data_carta": "11/12/2026",
       "horario": "11/12 00 UTC",
@@ -61,7 +165,7 @@
       "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
       "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-11/00:00",
       "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
-      "imagem_local": "img/marinha/carta_sinotica_1.png",
+      "imagem_local": "img/marinha/carta_sinotica_2.png",
       "analise": {
         "versao_analise": 3,
         "fonte_carta": "INMET (Análise Sinótica Oficial)",
@@ -151,129 +255,6 @@
         "classificacao_sinotica": "Cavado costeiro no litoral do RJ/Sudeste (INMET)",
         "resumo_tecnico": "Análise INMET (11/12/2026 00Z): cavado invertido ao largo da costa do RJ/SE favorece nuvens e instabilidades. Frente/ciclone no Sul a ~1815 km."
       }
-    },
-    {
-      "ordem": 2,
-      "mais_recente": false,
-      "fonte": "INMET",
-      "arquivo": "INMET_2026121012.png",
-      "data_carta": "10/12/2026",
-      "horario": "10/12 12 UTC",
-      "hora_utc": "12 UTC",
-      "emitida_em_utc": "2026-12-10T12:00:00+00:00",
-      "responsavel": "Hugo Ramos",
-      "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
-      "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-10/12:00",
-      "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
-      "imagem_local": "img/marinha/carta_sinotica_2.png",
-      "analise": {
-        "versao_analise": 3,
-        "fonte_carta": "INMET (Análise Sinótica Oficial)",
-        "responsavel": "Hugo Ramos",
-        "descricao_oficial": "Na análise da carta sinótica de superfície, observa-se que a Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 04°N e 05°N sobre o Oceano Atlântico e entre 03°N e 06°N sobre o Oceano Pacífico. No extremo sul do Brasil, destaca-se a presença de uma frente fria, associada a um ciclone centrado em 36°S/53°W, com pressão central de 993 hPa. Uma segunda frente fria encontra-se posicionada sobre o Oceano Pacífico, associada a um ciclone localizado em 33°S/91°W, com pressão central de 1008 hPa. A Baixa do Chaco (BCH) está posicionada em torno de 22°S/61°W, com pressão central de 1006 hPa, de onde se estende um cavado em direção a noroeste, alcançando o interior da Bolívia. Observa-se também a atuação de um sistema de alta pressão centrado em 16°S/41°W, com pressão central de 1017 hPa, que contribui para inibir a formação de nebulosidade entre o nordeste de Minas Gerais, o extremo sul da Bahia e o norte do Espírito Santo. Além disso, identificam-se outros dois sistemas de alta pressão: o primeiro apresenta núcleo centrado em 51°S/64°W, com pressão central de 1011 hPa, no extremo sul do continente, enquanto o segundo está centrado em 42°S/91°W, com pressão central de 1015 hPa. Ao sul de 40°S, no extremo sul do continente, observa-se a atuação de cavados. O Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado em 24°S/82°W, com pressão central de 1015 hPa. Por sua vez, o Anticiclone Subtropical do Atlântico Sul (ASAS) está centrado em 24°S/82°W, com pressão central de 1025 hPa.",
-        "dimensoes": "900x999",
-        "frente_fria_pixels_se": null,
-        "frente_fria_pixels_rj_delta": null,
-        "frente_fria_dist_rj_km": 1839.4,
-        "frente_fria_na_area_delta": false,
-        "frente_fria_no_sudeste": false,
-        "cavado_litoral_rj": false,
-        "cavado_sudeste": false,
-        "cavado_rj_texto": "",
-        "frente_rj_texto": "",
-        "frente_sul_texto": "No extremo sul do Brasil, destaca-se a presença de uma frente fria, associada a um ciclone centrado em 36°S/53°W, com pressão central de 993 hPa.",
-        "pos_frontal_texto": "",
-        "zcit_ativa": true,
-        "zcit_faixa": "04°N e 05°N sobre o Oceano Atlântico",
-        "altas": [
-          {
-            "hpa": 1025,
-            "lat": -24.0,
-            "lon": -82.0,
-            "nome": "ASAS"
-          },
-          {
-            "hpa": 1017,
-            "lat": -16.0,
-            "lon": -41.0,
-            "nome": "Alta MG/BA/ES"
-          }
-        ],
-        "baixas": [
-          {
-            "hpa": 1006,
-            "lat": -22.0,
-            "lon": -61.0,
-            "nome": "Baixa do Chaco (BCH)"
-          },
-          {
-            "hpa": 993,
-            "lat": -36.0,
-            "lon": -53.0,
-            "nome": "Ciclone Frontal"
-          }
-        ],
-        "alta_dominante": {
-          "hpa": 1025,
-          "lat": -24.0,
-          "lon": -82.0,
-          "nome": "ASAS"
-        },
-        "alta_inibidora": {
-          "coord": "16°S/41°W",
-          "lat": -16.0,
-          "lon": -41.0,
-          "hpa": 1017,
-          "texto": "Observa-se também a atuação de um sistema de alta pressão centrado em 16°S/41°W, com pressão central de 1017 hPa, que contribui para inibir a formação de nebulosidade entre o nordeste de Minas Gerais, o extremo sul da Bahia e o norte do Espírito Santo."
-        },
-        "bch_info": {
-          "coord": "22°S/61°W",
-          "lat": -22.0,
-          "lon": -61.0,
-          "hpa": 1006,
-          "texto": "A Baixa do Chaco (BCH) está posicionada em torno de 22°S/61°W, com pressão central de 1006 hPa, de onde se estende um cavado em direção a noroeste, alcançando o interior da Bolívia."
-        },
-        "asas_info": {
-          "coord": "24°S/82°W",
-          "lat": -24.0,
-          "lon": -82.0,
-          "hpa": 1025,
-          "texto": "Por sua vez, o Anticiclone Subtropical do Atlântico Sul (ASAS) está centrado em 24°S/82°W, com pressão central de 1025 hPa."
-        },
-        "asps_info": {
-          "coord": "24°S/82°W",
-          "lat": -24.0,
-          "lon": -82.0,
-          "hpa": 1015,
-          "texto": "O Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado em 24°S/82°W, com pressão central de 1015 hPa."
-        },
-        "baixa_continental_hpa": [
-          1006
-        ],
-        "ciclones_frontais": [
-          {
-            "coord": "36°S/53°W",
-            "lat": -36.0,
-            "lon": -53.0,
-            "hpa": 993,
-            "dist_rj_km": 1839.4,
-            "texto": "No extremo sul do Brasil, destaca-se a presença de uma frente fria, associada a um ciclone centrado em 36°S/53°W, com pressão central de 993 hPa."
-          }
-        ],
-        "ciclones_sul_profundos": [
-          {
-            "coord": "36°S/53°W",
-            "lat": -36.0,
-            "lon": -53.0,
-            "hpa": 993,
-            "dist_rj_km": 1839.4,
-            "texto": "No extremo sul do Brasil, destaca-se a presença de uma frente fria, associada a um ciclone centrado em 36°S/53°W, com pressão central de 993 hPa."
-          }
-        ],
-        "cavados_interior_texto": [],
-        "classificacao_sinotica": "ASAS (1025 hPa) / Circulação Marítima (INMET)",
-        "resumo_tecnico": "Análise INMET (10/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1025 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~1839 km)."
-      }
     }
   ],
   "cartas_sinoticas_resumo": {
@@ -284,23 +265,23 @@
     "portal_status": "ok",
     "portal_bloqueado_cloudflare": false,
     "erro_coleta": null,
-    "responsavel": "Olivio Neto",
+    "responsavel": "Wendell Fialho",
     "ciclos_esperados_utc": [
       "00HMG (00 UTC)",
       "12HMG (12 UTC)"
     ],
-    "carta_atual_arquivo": "INMET_2026121100.png",
-    "carta_atual_horario": "11/12 00 UTC",
-    "carta_atual_emitida_utc": "2026-12-11T00:00:00+00:00",
-    "idade_horas": 15.0,
+    "carta_atual_arquivo": "INMET_2026121112.png",
+    "carta_atual_horario": "11/12 12 UTC",
+    "carta_atual_emitida_utc": "2026-12-11T12:00:00+00:00",
+    "idade_horas": 5.6,
     "desatualizada": false,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
     "frente_fria_recente_rj_delta": false,
     "cavado_litoral_rj": true,
     "frente_fria_no_sudeste": false,
-    "frente_fria_dist_atual_km": 1815.0,
-    "frente_fria_dist_anterior_km": 1839.4,
-    "evolucao_sinotica": "Análise INMET (11/12/2026 00Z): cavado invertido ao largo da costa do RJ/SE favorece nuvens e instabilidades. Frente/ciclone no Sul a ~1815 km."
+    "frente_fria_dist_atual_km": 1833.9,
+    "frente_fria_dist_anterior_km": 1815.0,
+    "evolucao_sinotica": "Análise INMET (11/12/2026 12Z): cavado invertido ao largo da costa do RJ/SE favorece nuvens e instabilidades. Frente/ciclone no Sul a ~1834 km."
   }
 }

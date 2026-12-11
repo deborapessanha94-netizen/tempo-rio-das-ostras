@@ -1408,31 +1408,151 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
 # ==============================================================================
 # 6. DOMINGO: PANORAMA SEMANAL (STORIES 6K) + CARROSSEL TÉCNICO 3 SLIDES (POST 4:5)
 # ==============================================================================
-def _summarize_day_for_weekly(dia_resumo):
+def _extract_weekly_temp_label(dia_resumo):
+    pil = dia_resumo.get("pilares") or {}
+    t_val = str((pil.get("temp") or {}).get("val") or "")
+    m = re.search(r"(-?\d+)\s*°?\s*(?:[Cº])?\s*a\s*(-?\d+)\s*°?\s*(?:[Cº])?", t_val, re.I)
+    if m:
+        tmin, tmax = int(m.group(1)), int(m.group(2))
+        if tmin > tmax:
+            tmin, tmax = tmax, tmin
+        return f"{tmin}°C a {tmax}°C", tmin, tmax
+
+    inspec = dia_resumo.get("inspecao_tempo_severo") or {}
+    t_ins = inspec.get("temperatura") or {}
+    if t_ins.get("minima") is not None and t_ins.get("maxima") is not None:
+        tmin = int(round(float(t_ins["minima"])))
+        tmax = int(round(float(t_ins["maxima"])))
+        return f"{tmin}°C a {tmax}°C", tmin, tmax
+
     inf = dia_resumo.get("informe_populacao") or []
-    p0 = (inf[0] if len(inf) > 0 else "").lower()
-    p_rain = g6k.build_rain_paragraph(inf[1] if len(inf) > 1 else "", dia_resumo)
+    inf2 = str(inf[2] if len(inf) > 2 else "")
+    m2 = re.search(r"m[íi]nima\s+de\s+(-?\d+)\s*°?\s*C?.*?m[áa]xima(?:\s+contida)?\s+de\s+(-?\d+)", inf2, re.I)
+    if m2:
+        tmin, tmax = int(m2.group(1)), int(m2.group(2))
+        return f"{tmin}°C a {tmax}°C", tmin, tmax
+    return "", None, None
+
+
+def _extract_weekly_rain_stats(dia_resumo, prev_dia=None):
+    rain_mm = None
+    rain_prob = None
+    if isinstance(prev_dia, dict):
+        if prev_dia.get("chuva_media_modelos_mm") is not None:
+            try:
+                rain_mm = float(prev_dia["chuva_media_modelos_mm"])
+            except Exception:
+                rain_mm = None
+        prob_raw = (prev_dia.get("probabilistico") or {}).get("probabilidade_pct")
+        if prob_raw is None:
+            prob_raw = prev_dia.get("chuva_prob_pct")
+        if prob_raw is not None:
+            try:
+                rain_prob = int(round(float(prob_raw)))
+            except Exception:
+                rain_prob = None
+
+    chuva_val = str(((dia_resumo.get("pilares") or {}).get("chuva") or {}).get("val") or "")
+    if rain_mm is None:
+        m_mm = re.search(r"(\d+(?:[.,]\d+)?)\s*mm", chuva_val, re.I)
+        if m_mm:
+            rain_mm = float(m_mm.group(1).replace(",", "."))
+    if rain_prob is None:
+        m_pr = re.search(r"(\d+)\s*%", chuva_val)
+        if m_pr:
+            rain_prob = int(m_pr.group(1))
+    return rain_mm, rain_prob
+
+
+def _summarize_day_for_weekly(dia_resumo, prev_dia=None):
+    inf = dia_resumo.get("informe_populacao") or []
+    p0_raw = str(inf[0] if len(inf) > 0 else "").strip()
+    p1_raw = str(inf[1] if len(inf) > 1 else "").strip()
+    p0 = p0_raw.lower()
+    p1 = p1_raw.lower()
+
+    sub_raw = str(dia_resumo.get("subtitulo") or "").strip()
+    sub_clean = re.sub(r"\s*\(Alerta INMET[^)]*\)\s*", "", sub_raw, flags=re.I).strip()
+    sub_low = sub_clean.lower()
+    alerta_id = dia_resumo.get("alerta_inmet_id")
+
+    temp_lbl, _tmin, tmax = _extract_weekly_temp_label(dia_resumo)
+    rain_mm, rain_prob = _extract_weekly_rain_stats(dia_resumo, prev_dia=prev_dia)
     p_wind = g6k.build_wind_paragraph(inf[4] if len(inf) > 4 else "", dia_resumo)
+    wind_sentence = re.sub(r"^Os ventos estarão\s+", "Ventos ", p_wind, flags=re.I).strip()
+    if not wind_sentence.endswith("."):
+        wind_sentence += "."
 
-    # Descritor de céu acessível
-    ceu_val = str(((dia_resumo.get("pilares") or {}).get("ceu") or {}).get("val") or "").lower()
-    if "aberto" in p0 or "sol" in ceu_val and "nublado" not in ceu_val:
-        ceu_txt = "Céu aberto com poucas nuvens"
-    elif "aberturas de sol" in p0 or "parcial" in ceu_val or "sol entre" in p0:
-        ceu_txt = "Céu parcialmente nublado com sol"
-    elif "encoberto" in p0 or "muitas nuvens" in p0:
-        ceu_txt = "Céu nublado a encoberto"
-    else:
+    # 1. Panorama de céu e temperatura fiel ao portal (com fronteira de palavra em \bsol\b)
+    has_sub_sol = bool(re.search(r"\bsol\b", sub_low)) and "nublado" not in sub_low and "muitas nuvens" not in sub_low
+    if "forte aquecimento diurno" in p0 or "aquecimento pré-frontal" in p0:
+        ceu_txt = "Sol entre nuvens e calor intenso" if (tmax is not None and tmax >= 34) else "Sol entre nuvens e aquecimento diurno"
+    elif "aberturas de sol" in p0 or "parcialmente nublado" in sub_low:
+        ceu_txt = "Parcialmente nublado com aberturas de sol"
+    elif "céu aberto" in p0 or "predomínio de sol" in p0 or has_sub_sol:
+        ceu_txt = "Sol com poucas nuvens"
+    elif "muitas nuvens" in sub_low or "nebulosidade variável" in p0:
+        ceu_txt = "Muitas nuvens e alívio térmico" if "alívio térmico" in p0 else "Muitas nuvens e nebulosidade variável"
+    elif "encoberto" in p0:
+        ceu_txt = "Céu nublado a encoberto com declínio térmico" if "declínio térmico" in p0 else "Céu nublado a encoberto"
+    elif "nublado" in p0:
         ceu_txt = "Céu nublado a parcialmente nublado"
-
-    if p_rain.startswith("Não há"):
-        rain_part = "baixíssima probabilidade de chuva"
+    elif sub_clean:
+        ceu_txt = sub_clean
     else:
-        rain_clean = re.sub(r"^Há previsão de\s+", "", p_rain, flags=re.I).rstrip(".")
-        rain_part = f"probabilidade de {rain_clean}"
+        ceu_txt = "Nebulosidade variável"
 
-    wind_clean = re.sub(r"^Os ventos estarão\s+", "ventos ", p_wind, flags=re.I).rstrip(".")
-    return f"{ceu_txt} com {rain_part} e {wind_clean}."
+    # 2. Descrição da chuva fiel ao portal (preservando consenso mm, % e alerta INMET)
+    stat_parts = []
+    if rain_mm is not None:
+        stat_parts.append(f"{_fmt_num_pt(rain_mm, 1)} mm")
+    if rain_prob is not None:
+        stat_parts.append(f"{int(round(rain_prob))}%")
+    if alerta_id:
+        stat_parts.append(f"Alerta INMET nº {alerta_id}")
+    stats_sfx = f" ({' · '.join(stat_parts)})" if stat_parts else ""
+
+    rain_clean = re.sub(r"^Previsão de\s+", "", p1_raw, flags=re.I).strip()
+    rain_clean = re.sub(r"\s*\(consenso[^)]*\)", "", rain_clean, flags=re.I)
+    rain_clean = re.sub(r"\s*\(m[eé]dia[^)]*\)", "", rain_clean, flags=re.I)
+    rain_clean = re.sub(r"\s*sustentada pela umidade oceânica", "", rain_clean, flags=re.I)
+    rain_clean = re.sub(r"\s*\(com maior intensidade[^)]*\)", "", rain_clean, flags=re.I)
+    rain_clean = re.sub(r"\bchuva pós-frontal,?\s*(?:com\s+)?", "chuva ", rain_clean, flags=re.I)
+    rain_clean = re.sub(r"\bchuva\s+chuva\b", "chuva", rain_clean, flags=re.I)
+    rain_clean = rain_clean.replace("(com possibilidade de pancadas pontuais e trovoadas)", "(chance de pancadas pontuais e trovoadas)")
+    rain_clean = re.sub(r"\s{2,}", " ", rain_clean).strip().rstrip(".")
+
+    is_dry_signal = (
+        rain_mm is not None
+        and rain_mm < 0.3
+        and not alerta_id
+        and ("sem chuva" in p1 or "sem previsão de chuva" in p1 or "tempo seco" in p1)
+    )
+    if is_dry_signal or not rain_clean:
+        if rain_mm is not None and rain_mm < 0.3 and not alerta_id:
+            if rain_prob is not None and rain_prob >= 25:
+                cond_txt = f"baixa chance de chuva rápida{stats_sfx}"
+            else:
+                cond_txt = f"tempo firme e sem previsão de chuva{stats_sfx}"
+        elif sub_clean:
+            cond_txt = f"{sub_clean[0].lower()}{sub_clean[1:]}{stats_sfx}"
+        else:
+            cond_txt = f"sem previsão de chuva significativa{stats_sfx}"
+    else:
+        if "trovoad" in sub_low and not re.search(r"trovoad|tempestad|raios", rain_clean, re.I):
+            rain_clean = re.sub(
+                r"\s+(entre a|ao longo|a partir|no período|pela manhã|à tarde|à noite|de madrugada)",
+                r" (com trovoadas isoladas) \1",
+                rain_clean,
+                count=1,
+                flags=re.I,
+            )
+            if "trovoad" not in rain_clean.lower():
+                rain_clean = f"{rain_clean} (com trovoadas isoladas)"
+        cond_txt = f"{rain_clean[0].lower()}{rain_clean[1:]}{stats_sfx}"
+
+    body = f"{ceu_txt}; {cond_txt}. {wind_sentence}"
+    return temp_lbl, body
 
 
 def generate_semanal_story(blue_tpl_path, boletim_meta, start_date, out_dir):
@@ -1446,6 +1566,12 @@ def generate_semanal_story(blue_tpl_path, boletim_meta, start_date, out_dir):
     else:
         selected = upcoming[:6] if len(upcoming) >= 6 else dias[:6]
 
+    prev_map = {
+        str(p.get("data_iso") or ""): p
+        for p in ((boletim_meta or {}).get("analise_precipitacao_multifonte") or {}).get("previsto_por_dia") or []
+        if isinstance(p, dict) and p.get("data_iso")
+    }
+
     im = Image.open(blue_tpl_path).convert("RGB")
     draw = ImageDraw.Draw(im)
     f_title = ImageFont.truetype(FONT_REG, 134)
@@ -1453,7 +1579,7 @@ def generate_semanal_story(blue_tpl_path, boletim_meta, start_date, out_dir):
 
     x_left, x_right = 200, STORY_W - 200
     max_w = x_right - x_left
-    avail_top, avail_bot = 1640, 5200
+    avail_top, avail_bot = 1620, 5220
     avail_h = avail_bot - avail_top
 
     entries = []
@@ -1462,32 +1588,45 @@ def generate_semanal_story(blue_tpl_path, boletim_meta, start_date, out_dir):
         d_sem = inspec.get("dia_semana") or str(d.get("dia") or "Dia").split("•")[0].strip().capitalize()
         d_br = inspec.get("data_br") or ""
         short_br = d_br[:5] if len(d_br) >= 5 else d_br
-        entries.append((f"{d_sem} {short_br}".strip(), _summarize_day_for_weekly(d)))
+        head = f"{d_sem} {short_br}".strip()
+        temp_lbl, body = _summarize_day_for_weekly(d, prev_dia=prev_map.get(str(d.get("data_iso") or "")))
+        entries.append((head, temp_lbl, body))
 
     best = None
-    for fs in range(100, 68, -2):
+    for fs in range(96, 62, -2):
         f_h = ImageFont.truetype(FONT_BOLD, fs)
         f_b = ImageFont.truetype(FONT_REG, fs)
+        fonts = {"reg": f_b, "bold": f_h}
         sp = f_b.getlength(" ")
-        lh = int(fs * 1.32)
-        block_gap = int(fs * 0.85)
+        lh = int(fs * 1.30)
+        head_gap = int(fs * 0.14)
+        block_gap = int(fs * 0.78)
         rendered = []
         tot_h = 0
-        for idx, (head, body) in enumerate(entries):
-            words = g6k.wrap_words([( [(w, WHITE, f_b, f_b.getlength(w))], f_b.getlength(w) ) for w in body.split()], max_w, sp)
-            rendered.append((head, words))
-            tot_h += lh + len(words) * lh + (block_gap if idx < len(entries) - 1 else 0)
-        if tot_h <= avail_h or fs == 70:
-            best = (fs, f_h, f_b, sp, lh, block_gap, rendered, tot_h)
+        for idx, (head, temp_lbl, body) in enumerate(entries):
+            head_rich = f"**{head}**  ·  @@{temp_lbl}@@" if temp_lbl else f"**{head}**"
+            head_lines = g6k.wrap_words(_parse_rich_words(head_rich, fonts, WHITE, bold_color=WHITE, orange_color=ORANGE), max_w, sp)
+            body_lines = g6k.wrap_words(_parse_rich_words(body, fonts, WHITE, bold_color=WHITE, orange_color=ORANGE), max_w, sp)
+            rendered.append((head_lines, body_lines))
+            tot_h += len(head_lines) * lh + head_gap + len(body_lines) * lh + (block_gap if idx < len(entries) - 1 else 0)
+        if tot_h <= avail_h or fs <= 64:
+            best = (fs, f_h, f_b, sp, lh, head_gap, block_gap, rendered, tot_h)
             break
 
-    fs, f_h, f_b, sp, lh, block_gap, rendered, tot_h = best
+    fs, f_h, f_b, sp, lh, head_gap, block_gap, rendered, tot_h = best
     y_off = f_b.getbbox("M")[1]
     cur_y = avail_top + max(0, (avail_h - tot_h) // 2)
-    for idx, (head, wlines) in enumerate(rendered):
-        draw.text((x_left, cur_y - y_off), head, font=f_h, fill=WHITE)
-        cur_y += lh
-        for line_words, is_last in wlines:
+    for idx, (head_lines, body_lines) in enumerate(rendered):
+        for line_words, _is_last in head_lines:
+            cx = float(x_left)
+            for w_segs, _ in line_words:
+                for sub, col, f_o, sw in w_segs:
+                    draw.text((int(round(cx)), cur_y - y_off), sub, font=f_o, fill=col)
+                    cx += sw
+                cx += sp
+            cur_y += lh
+        cur_y += head_gap
+        for line_words, is_last in body_lines:
             if is_last or len(line_words) == 1:
                 cx = float(x_left)
                 for w_segs, _ in line_words:
@@ -1520,12 +1659,14 @@ def generate_semanal_story(blue_tpl_path, boletim_meta, start_date, out_dir):
         "grupo": "semanal_domingo",
         "formato": "story",
         "titulo": "Panorama Semanal (Próximos 6 Dias)",
-        "subtitulo": "Atualização semanal aos domingos · Stories 6K",
+        "subtitulo": "Sincronizado com a previsão do portal · Stories 6K",
         "fonte": "INMET, CPTEC, CHM, CEMADEN e INEA",
         "download_filename": f"PANORAMA_SEMANAL_{safe_date}.png",
         "largura": STORY_W,
         "altura": STORY_H,
-        "texto_resumo": " | ".join(f"{h}: {b}" for h, b in entries),
+        "texto_resumo": " | ".join(
+            f"{h} ({t}): {b}" if t else f"{h}: {b}" for h, t, b in entries
+        ),
     }
 
 

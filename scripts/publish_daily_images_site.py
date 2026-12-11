@@ -8,9 +8,9 @@ Organiza 5 grupos persistentes no portal (data/imagens_diarias.json + img/imagen
                        Alertas Marinha, Acumulados 24h, Carta Sinótica (2 slides),
                        Registro de Ventos (diário — pico da rede) e Sensação Térmica 4:5
                        (condicional IC >= 32°C / nível >= 2 nos próximos 3 dias).
-  2. semanal_domingo — Atualizado aos Domingos (ou na carga inicial): Panorama Semanal
-                       (Stories 6K) + Carrossel Técnico 3 slides 4:5 (Sinótica,
-                       Termodinâmica, Modelagem).
+  2. semanal_domingo — Sincronizado com a previsão semanal do portal (regerado
+                       automaticamente sempre que dias_resumo/alertas ou domingos mudam):
+                       Panorama Semanal (Stories 6K) + Carrossel Técnico 3 slides 4:5.
   3. balneabilidade  — Atualizado automaticamente sempre que data/balneabilidade.json
                        receber novo boletim INEA/SEIRHI (Stories 6K + Feed 4:5).
   4. mensal_elnino   — Atualizado 1x por mês (ou na carga inicial) com ONI/NOAA CPC
@@ -41,6 +41,7 @@ SITE_IMG_DIR = BASE_DIR / "img" / "imagens_diarias"
 SCRIPTS_DIR = Path(__file__).resolve().parent
 
 INSTITUCIONAL_VERSION = "inst_v1_clean"
+SEMANAL_VERSION = "sem_v2"
 
 
 def _configure_stdio():
@@ -164,11 +165,56 @@ def compute_carta_key():
     return f"{base_k}_{alert_sig}" if base_k else alert_sig
 
 
-def compute_group_needs(old_manifest, slot, baln_data, force=False, skip_guard=False):
+def compute_semanal_key(slot, boletim_meta):
+    dias = list((boletim_meta or {}).get("dias_resumo") or [])
+    semanal_ref = slot["now_brt"].date() if slot["now_brt"].weekday() == 6 else slot["target_date"]
+    start_iso = semanal_ref.isoformat()
+    if not dias:
+        return f"{SEMANAL_VERSION}_{start_iso}_empty"
+    upcoming = [d for d in dias if str(d.get("data_iso") or "") >= start_iso]
+    if len(upcoming) >= 7:
+        selected = upcoming[1:7]
+    else:
+        selected = upcoming[:6] if len(upcoming) >= 6 else dias[:6]
+
+    prev_map = {
+        str(p.get("data_iso") or ""): p
+        for p in ((boletim_meta or {}).get("analise_precipitacao_multifonte") or {}).get("previsto_por_dia") or []
+        if isinstance(p, dict) and p.get("data_iso")
+    }
+    snap = []
+    for d in selected:
+        iso = str(d.get("data_iso") or "")
+        pil = d.get("pilares") or {}
+        pv = prev_map.get(iso) or {}
+        snap.append(
+            {
+                "iso": iso,
+                "sub": d.get("subtitulo"),
+                "badge": d.get("badge"),
+                "int": d.get("intensidade_chuva"),
+                "aid": d.get("alerta_inmet_id"),
+                "temp": (pil.get("temp") or {}).get("val"),
+                "chuva": (pil.get("chuva") or {}).get("val"),
+                "vento": (pil.get("vento") or {}).get("val"),
+                "inf": (d.get("informe_populacao") or [])[:2],
+                "pmm": pv.get("chuva_media_modelos_mm"),
+                "pprob": pv.get("chuva_prob_pct"),
+            }
+        )
+    raw_sig = json.dumps(
+        {"days": snap, "sinopse": str((boletim_meta or {}).get("sinopse_geral") or "")[:400]},
+        ensure_ascii=False,
+        sort_keys=True,
+    )
+    digest = hashlib.sha256(raw_sig.encode("utf-8")).hexdigest()[:12]
+    return f"{SEMANAL_VERSION}_{start_iso}_{digest}"
+
+
+def compute_group_needs(old_manifest, slot, baln_data, boletim_data=None, force=False, skip_guard=False):
     old_keys = (old_manifest or {}).get("grupos_chaves") or {}
     old_cards = list((old_manifest or {}).get("cards") or [])
     now_brt = slot["now_brt"]
-    is_sunday = now_brt.weekday() == 6
 
     def group_files_ok(grupo_name):
         g_cards = [c for c in old_cards if c.get("grupo") == grupo_name]
@@ -178,7 +224,7 @@ def compute_group_needs(old_manifest, slot, baln_data, force=False, skip_guard=F
 
     carta_k = compute_carta_key()
     diario_key = f"{slot['slot_key']}_{carta_k}" if carta_k else slot["slot_key"]
-    semanal_target_key = f"domingo_{now_brt.date().isoformat()}" if is_sunday else str(old_keys.get("semanal_domingo") or f"init_{now_brt.date().isoformat()}")
+    semanal_target_key = compute_semanal_key(slot, boletim_data if boletim_data is not None else load_local_json("data/boletim_metadata.json"))
     baln_key = compute_balneabilidade_key(baln_data)
     mensal_key = now_brt.strftime("%Y-%m")
     inst_key = INSTITUCIONAL_VERSION
@@ -192,8 +238,8 @@ def compute_group_needs(old_manifest, slot, baln_data, force=False, skip_guard=F
     )
     need_semanal = (
         force
+        or old_keys.get("semanal_domingo") != semanal_target_key
         or not group_files_ok("semanal_domingo")
-        or (is_sunday and old_keys.get("semanal_domingo") != semanal_target_key)
     )
     need_baln = (
         force
@@ -244,7 +290,8 @@ def main():
 
     old_manifest = load_local_json("data/imagens_diarias.json")
     baln_local = load_local_json("data/balneabilidade.json")
-    plan = compute_group_needs(old_manifest, slot, baln_local, force=force, skip_guard=skip_guard)
+    boletim_local = load_local_json("data/boletim_metadata.json")
+    plan = compute_group_needs(old_manifest, slot, baln_local, boletim_data=boletim_local, force=force, skip_guard=skip_guard)
     needs = plan["needs"]
     any_needed = any(needs.values())
 
@@ -299,6 +346,8 @@ def main():
             carta_k_new = compute_carta_key()
             if carta_k_new:
                 plan["keys"]["diario_06_18"] = f"{slot['slot_key']}_{carta_k_new}"
+                if (old_manifest or {}).get("grupos_chaves", {}).get("diario_06_18") != plan["keys"]["diario_06_18"]:
+                    needs["diario_06_18"] = True
     except Exception as exc_cs:
         print(f"[AVISO] Sincronia local de Carta Sinótica: {exc_cs}")
     orla_data = gen.load_data_json_prefer_local(
@@ -327,8 +376,11 @@ def main():
         prefer_local=True,
     ) or baln_local
 
-    # Recalcula balneabilidade key caso prefer_local tenha trazido cópia atualizada
+    # Recalcula chaves caso prefer_local tenha trazido cópia atualizada
     plan["keys"]["balneabilidade"] = compute_balneabilidade_key(baln_data)
+    plan["keys"]["semanal_domingo"] = compute_semanal_key(slot, boletim_meta)
+    if (old_manifest or {}).get("grupos_chaves", {}).get("semanal_domingo") != plan["keys"]["semanal_domingo"]:
+        needs["semanal_domingo"] = True
 
     target_date = slot["target_date"]
     now_brt = slot["now_brt"]
