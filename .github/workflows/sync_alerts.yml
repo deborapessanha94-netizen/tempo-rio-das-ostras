@@ -2,7 +2,7 @@ name: Sincronização Rápida em Nuvem (Rio Jundiá, Marinha CHM & INMET)
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
   push:
     branches:

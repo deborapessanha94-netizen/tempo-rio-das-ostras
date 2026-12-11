@@ -2,14 +2,13 @@ name: Sincronização e Previsão Meteorológica Oficial 24/7 (A cada 5 minutos 
 
 on:
   schedule:
-    # Atualização contínua em nuvem a cada 5 minutos (mesmo com computador desligado)
-    - cron: '*/30 * * * *'
-    # Janelas exatas 15 min antes das edicoes 06h e 18h BRT de Imagens Diarias
-    - cron: '45 8,20 * * *'
-    # Rodadas Oficiais de Previsão Numérica do INMET COSMO 7x7km (00:00 UTC e 12:00 UTC)
-    - cron: '0 0,12 * * *'
-    # Horários Oficiais dos Boletins Operacionais (07:00 e 17:00 BRT -> 10:00 e 20:00 UTC)
-    - cron: '0 10,20 * * *'
+    # Coleta completa off-peak (evita filas :00/:30 e throttling do GitHub Actions)
+    - cron: '17 0,2,4,6,10,12,14,16,18,22 * * *'
+    # Pre-coleta 05:44 e 17:44 BRT + recuperacao imediata de imagens as 05:56 e 17:56 BRT
+    - cron: '44 8,20 * * *'
+    - cron: '56 8,20 * * *'
+    # Rodadas INMET COSMO e boletins operacionais em minutos livres
+    - cron: '8 0,10,12,20 * * *'
   workflow_dispatch:
   push:
     branches:

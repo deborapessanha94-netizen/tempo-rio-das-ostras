@@ -41,7 +41,7 @@ SITE_IMG_DIR = BASE_DIR / "img" / "imagens_diarias"
 SCRIPTS_DIR = Path(__file__).resolve().parent
 
 INSTITUCIONAL_VERSION = "inst_v1_clean"
-SEMANAL_VERSION = "sem_v2"
+SEMANAL_VERSION = "sem_v3"
 
 
 def _configure_stdio():
@@ -69,13 +69,15 @@ def parse_args():
 def resolve_slot(turno_arg="auto"):
     now_utc = datetime.now(timezone.utc)
     now_brt = now_utc - timedelta(hours=3)
+    brt_mins = now_brt.hour * 60 + now_brt.minute
     if turno_arg == "manha":
         eff_turno = "manha"
     elif turno_arg == "noite":
         eff_turno = "noite"
     else:
-        # Manhã: 06:00..17:59 BRT | Noite (edição do dia seguinte): 18:00..05:59 BRT
-        eff_turno = "noite" if (now_brt.hour >= 18 or now_brt.hour < 6) else "manha"
+        # Janela com antecipação de 10 min p/ absorver atrasos do agendador:
+        # Manhã (06:00 BRT): 05:50..17:49 BRT | Noite (18:00 BRT · Amanhã): 17:50..05:49 BRT
+        eff_turno = "noite" if (brt_mins >= 17 * 60 + 50 or brt_mins < 5 * 60 + 50) else "manha"
 
     if eff_turno == "manha":
         horario_prog = "06:00"
@@ -87,8 +89,8 @@ def resolve_slot(turno_arg="auto"):
     else:
         horario_prog = "18:00"
         slot_suffix = "18h"
-        # Se a recuperação da noite ocorrer após 00:00 (00:00..05:59 BRT), mantém a data-base do turno das 18h da véspera e alvo = hoje
-        if now_brt.hour < 6:
+        # Se a recuperação da noite ocorrer após 00:00 (00:00..05:49 BRT), mantém a data-base do turno das 18h da véspera e alvo = hoje
+        if brt_mins < 5 * 60 + 50:
             slot_date = (now_brt - timedelta(days=1)).date()
             target_date = now_brt.date()
         else:
@@ -165,6 +167,32 @@ def compute_carta_key():
     return f"{base_k}_{alert_sig}" if base_k else alert_sig
 
 
+def compute_diario_key(slot, boletim_meta, carta_k=None):
+    target_iso = slot["target_date"].isoformat()
+    dias = list((boletim_meta or {}).get("dias_resumo") or [])
+    d_alvo = next((d for d in dias if str(d.get("data_iso") or "").startswith(target_iso)), None)
+    sig_part = ""
+    if isinstance(d_alvo, dict):
+        pil = d_alvo.get("pilares") or {}
+        snap = {
+            "iso": d_alvo.get("data_iso"),
+            "sub": d_alvo.get("subtitulo"),
+            "badge": d_alvo.get("badge"),
+            "int": d_alvo.get("intensidade_chuva"),
+            "temp": (pil.get("temp") or {}).get("val"),
+            "chuva": (pil.get("chuva") or {}).get("val"),
+            "vento": (pil.get("vento") or {}).get("val"),
+            "inf": (d_alvo.get("informe_populacao") or [])[:6],
+        }
+        sig_part = hashlib.sha256(json.dumps(snap, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:8]
+    parts = [slot["slot_key"]]
+    if carta_k:
+        parts.append(carta_k)
+    if sig_part:
+        parts.append(sig_part)
+    return "_".join(parts)
+
+
 def compute_semanal_key(slot, boletim_meta):
     dias = list((boletim_meta or {}).get("dias_resumo") or [])
     semanal_ref = slot["now_brt"].date() if slot["now_brt"].weekday() == 6 else slot["target_date"]
@@ -222,9 +250,10 @@ def compute_group_needs(old_manifest, slot, baln_data, boletim_data=None, force=
             return False
         return all((BASE_DIR / c["arquivo_rel"]).exists() for c in g_cards if c.get("arquivo_rel"))
 
+    boletim_ref = boletim_data if boletim_data is not None else load_local_json("data/boletim_metadata.json")
     carta_k = compute_carta_key()
-    diario_key = f"{slot['slot_key']}_{carta_k}" if carta_k else slot["slot_key"]
-    semanal_target_key = compute_semanal_key(slot, boletim_data if boletim_data is not None else load_local_json("data/boletim_metadata.json"))
+    diario_key = compute_diario_key(slot, boletim_ref, carta_k)
+    semanal_target_key = compute_semanal_key(slot, boletim_ref)
     baln_key = compute_balneabilidade_key(baln_data)
     mensal_key = now_brt.strftime("%Y-%m")
     inst_key = INSTITUCIONAL_VERSION
@@ -345,7 +374,7 @@ def main():
             )
             carta_k_new = compute_carta_key()
             if carta_k_new:
-                plan["keys"]["diario_06_18"] = f"{slot['slot_key']}_{carta_k_new}"
+                plan["keys"]["diario_06_18"] = compute_diario_key(slot, boletim_meta, carta_k_new)
                 if (old_manifest or {}).get("grupos_chaves", {}).get("diario_06_18") != plan["keys"]["diario_06_18"]:
                     needs["diario_06_18"] = True
     except Exception as exc_cs:
@@ -378,6 +407,9 @@ def main():
 
     # Recalcula chaves caso prefer_local tenha trazido cópia atualizada
     plan["keys"]["balneabilidade"] = compute_balneabilidade_key(baln_data)
+    plan["keys"]["diario_06_18"] = compute_diario_key(slot, boletim_meta, compute_carta_key())
+    if (old_manifest or {}).get("grupos_chaves", {}).get("diario_06_18") != plan["keys"]["diario_06_18"]:
+        needs["diario_06_18"] = True
     plan["keys"]["semanal_domingo"] = compute_semanal_key(slot, boletim_meta)
     if (old_manifest or {}).get("grupos_chaves", {}).get("semanal_domingo") != plan["keys"]["semanal_domingo"]:
         needs["semanal_domingo"] = True

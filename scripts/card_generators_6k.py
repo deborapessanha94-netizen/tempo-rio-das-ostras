@@ -1517,8 +1517,10 @@ def _summarize_day_for_weekly(dia_resumo, prev_dia=None):
     rain_clean = re.sub(r"\s*\(m[eé]dia[^)]*\)", "", rain_clean, flags=re.I)
     rain_clean = re.sub(r"\s*sustentada pela umidade oceânica", "", rain_clean, flags=re.I)
     rain_clean = re.sub(r"\s*\(com maior intensidade[^)]*\)", "", rain_clean, flags=re.I)
-    rain_clean = re.sub(r"\bchuva pós-frontal,?\s*(?:com\s+)?", "chuva ", rain_clean, flags=re.I)
-    rain_clean = re.sub(r"\bchuva\s+chuva\b", "chuva", rain_clean, flags=re.I)
+    rain_clean = re.sub(r"\bchuva\s+p[oó]s-frontal,?\s+com\s+(?=(?:chuva|pancadas|garoa|chuvisco)\b)", "", rain_clean, flags=re.I)
+    rain_clean = re.sub(r"\bchuva\s+p[oó]s-frontal,?\s*(?:com\s+)?", "chuva ", rain_clean, flags=re.I)
+    rain_clean = re.sub(r"\bchuva\s+(?:chuva|pancadas de chuva)\b", lambda m: "pancadas de chuva" if "pancadas" in m.group(0).lower() else "chuva", rain_clean, flags=re.I)
+    rain_clean = re.sub(r"\bou\s+chuvisco\s+e\s+passageira\b", "ou chuvisco passageiro", rain_clean, flags=re.I)
     rain_clean = rain_clean.replace("(com possibilidade de pancadas pontuais e trovoadas)", "(chance de pancadas pontuais e trovoadas)")
     rain_clean = re.sub(r"\s{2,}", " ", rain_clean).strip().rstrip(".")
 
