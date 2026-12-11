@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "11/12 (Sexta-feira) a 18/12 (Sexta-feira)",
-  "emissao": "11/12/2026 às 11:10h",
-  "emissao_iso": "2026-12-11T11:10:54-03:00",
-  "generation_epoch_ms": 1796998254346,
+  "emissao": "11/12/2026 às 11:26h",
+  "emissao_iso": "2026-12-11T11:26:52-03:00",
+  "generation_epoch_ms": 1796999212783,
   "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.54 m. Tempo sem alertas severos do INMET para hoje. Para Sábado (12/12), Segunda-feira (14/12), Terça-feira (15/12), há Alerta Amarelo de Tempestade do INMET (nº 56668 e nº 56682 e nº 56679) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 24.9 mm (e 71.6 mm nos 8 dias), com máxima alcançando 37°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA PROGRAMADO (Sábado, Segunda-feira) • VIGILÂNCIA PREVENTIVA",
     "status_geral_cor": "warning",
     "tem_alerta_severo": true,
     "tem_alerta_hoje": false,
-    "atualizacao_hora": "11/12/2026 às 11:12h",
+    "atualizacao_hora": "11/12/2026 às 11:31h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -587,9 +587,9 @@
     "sintese_tecnica_precisao": "Hoje em condição regular (7.7 mm estimados e rajadas Até 18 km/h). Vigilância preventiva ativada para Sábado, Segunda-feira devido a aviso meteorológico programado."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "11/12/2026 às 11:10h",
-    "emissao_iso": "2026-12-11T11:10:54-03:00",
-    "generation_epoch_ms": 1796998254346,
+    "emissao": "11/12/2026 às 11:26h",
+    "emissao_iso": "2026-12-11T11:26:52-03:00",
+    "generation_epoch_ms": 1796999212783,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
       "media_mm": 0.0,
@@ -3507,8 +3507,8 @@
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-11T14:12:17Z",
-      "captura_brt": "2026-12-11 11:12",
+      "captura_utc": "2026-12-11T14:31:35Z",
+      "captura_brt": "2026-12-11 11:31",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -3521,7 +3521,7 @@
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-11T11:12:17-03:00",
+      "atualizado_em": "2026-12-11T11:31:35-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -3630,7 +3630,7 @@
       },
       "extremos_multimodel": {
         "tmax_diario_c": {
-          "2026-12-11": 28.5,
+          "2026-12-11": 29.5,
           "2026-12-12": 27.6,
           "2026-12-13": 27.6
         },
@@ -3673,7 +3673,7 @@
         "carta_atual_arquivo": "INMET_2026121100.png",
         "carta_atual_horario": "11/12 00 UTC",
         "carta_atual_emitida_utc": "2026-12-11T00:00:00+00:00",
-        "idade_horas": 14.2,
+        "idade_horas": 14.5,
         "desatualizada": false,
         "desatualizada_24h": false,
         "frente_fria_ativa_rj_delta": false,
@@ -3919,7 +3919,8 @@
       "estagio": "Vigilância",
       "estagio_indice": 0,
       "atualizado_em": "2026-12-11T11:12:16-03:00",
-      "url": "https://radartool.inea.rj.gov.br/radar-tool/"
+      "url": "https://radartool.inea.rj.gov.br/radar-tool/",
+      "cached_fallback": true
     },
     "hourly_modelos_hoje": {
       "data_iso": "2026-12-11",
@@ -5356,7 +5357,7 @@
         "chuva_1h": 0.0,
         "chuva_24h": 0.0,
         "chuva_96h": 3.4,
-        "leitura": "2026-12-11 10:10:00"
+        "leitura": "2026-12-11 11:10:00"
       },
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
@@ -5486,7 +5487,7 @@
           "cptec_tempo_severo": "Tempestades",
           "cptec_tempo_severo_nivel": 0.5,
           "cptec_prob_50mm_7d_pct": 5,
-          "cptec_tmax_ext_c": 28.5,
+          "cptec_tmax_ext_c": 29.5,
           "cptec_tmin_ext_c": 21.5,
           "cptec_ur_min_ext_pct": 69,
           "inmet_resumo": "Muitas nuvens com pancadas de chuva isoladas / Nublado com pancadas de chuva e trovoadas isoladas",
@@ -5506,7 +5507,7 @@
           "observado_hoje_media_mm": 0.0,
           "observado_hoje_max_mm": 0.0,
           "restante_previsto_hoje_mm": 7.7,
-          "restante_modelos_globais_mm": 6.6
+          "restante_modelos_globais_mm": 6.5
         }
       },
       {
@@ -8167,7 +8168,7 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-11T11:11:17.112469"
+    "atualizado_em": "2026-12-11T14:27:41.012069"
   },
   "vime_inmet": {
     "vime_schema_version": 4,
@@ -11079,8 +11080,8 @@
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-11T14:12:17Z",
-    "captura_brt": "2026-12-11 11:12",
+    "captura_utc": "2026-12-11T14:31:35Z",
+    "captura_brt": "2026-12-11 11:31",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -11092,8 +11093,8 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "11/12/2026 11:12",
-    "atualizacao_iso": "2026-12-11T11:12:37.448824-03:00",
+    "atualizacao_brt": "11/12/2026 11:32",
+    "atualizacao_iso": "2026-12-11T11:32:00.757024-03:00",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
       "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-11&modo=ehf",
@@ -11101,10 +11102,10 @@
       "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
     },
     "agora": {
-      "ic_rede_c": 40.0,
-      "temp_rede_c": 33.1,
-      "ur_rede_pct": 62,
-      "sensacao_rede_c": 38.6,
+      "ic_rede_c": 41.2,
+      "temp_rede_c": 33.5,
+      "ur_rede_pct": 61,
+      "sensacao_rede_c": 39.1,
       "faixa_instantanea": {
         "faixa": "Muito Alto · COR (40–44°C)",
         "cor": "#DC2626"
@@ -11134,52 +11135,52 @@
         {
           "codigo": "IRIODA6",
           "nome": "Escola Jacinto (Costazul)",
-          "temp_c": 33.6,
-          "ur_pct": 63,
-          "sensacao_c": 39.7,
-          "ic_c": 42.3,
-          "ic_max_hoje": 42.4,
-          "hora_ic_max_hoje": "10:34",
-          "temp_max_hoje": 34.5,
-          "hora_temp_max_hoje": "10:34",
-          "temp_pico_ic_hoje": 34.4,
-          "ur_pico_ic_hoje": 58,
+          "temp_c": 34.5,
+          "ur_pct": 58,
+          "sensacao_c": 40.6,
+          "ic_c": 42.7,
+          "ic_max_hoje": 42.9,
+          "hora_ic_max_hoje": "10:44",
+          "temp_max_hoje": 34.6,
+          "hora_temp_max_hoje": "10:39",
+          "temp_pico_ic_hoje": 34.1,
+          "ur_pico_ic_hoje": 61,
           "faixa_pico_hoje": "Muito Alto · COR (40–44°C)",
           "cor_pico_hoje": "#DC2626",
           "faixa": "Muito Alto · COR (40–44°C)",
           "cor_hex": "#DC2626",
-          "ultima_leitura": "2026-12-11 10:48:22",
+          "ultima_leitura": "2026-12-11 11:23:34",
           "lat": -22.527074,
           "lon": -41.957646
         },
         {
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
-          "temp_c": 29.2,
-          "ur_pct": 74,
-          "sensacao_c": 33.9,
-          "ic_c": 34.0,
-          "ic_max_hoje": 35.0,
-          "hora_ic_max_hoje": "10:29",
-          "temp_max_hoje": 29.7,
-          "hora_temp_max_hoje": "10:29",
-          "temp_pico_ic_hoje": 29.7,
-          "ur_pico_ic_hoje": 73,
+          "temp_c": 30.4,
+          "ur_pct": 69,
+          "sensacao_c": 35.3,
+          "ic_c": 35.8,
+          "ic_max_hoje": 35.8,
+          "hora_ic_max_hoje": "11:23",
+          "temp_max_hoje": 30.4,
+          "hora_temp_max_hoje": "11:23",
+          "temp_pico_ic_hoje": 30.4,
+          "ur_pico_ic_hoje": 69,
           "faixa_pico_hoje": "Cuidado Extremo (32–36°C)",
           "cor_pico_hoje": "#F97316",
           "faixa": "Cuidado Extremo (32–36°C)",
           "cor_hex": "#F97316",
-          "ultima_leitura": "2026-12-11 10:48:20",
+          "ultima_leitura": "2026-12-11 11:23:42",
           "lat": -22.531291,
           "lon": -41.957444
         },
         {
           "codigo": "IRIODA16",
           "nome": "Cantagalo / Extensão do Bosque",
-          "temp_c": 36.4,
-          "ur_pct": 49,
-          "sensacao_c": 42.1,
-          "ic_c": 43.7,
+          "temp_c": 35.7,
+          "ur_pct": 56,
+          "sensacao_c": 41.3,
+          "ic_c": 45.1,
           "ic_max_hoje": 47.2,
           "hora_ic_max_hoje": "10:19",
           "temp_max_hoje": 38.2,
@@ -11188,9 +11189,9 @@
           "ur_pico_ic_hoje": 47,
           "faixa_pico_hoje": "Extremo · COR (> 44°C)",
           "cor_pico_hoje": "#991B1B",
-          "faixa": "Muito Alto · COR (40–44°C)",
-          "cor_hex": "#DC2626",
-          "ultima_leitura": "2026-12-11 10:48:23",
+          "faixa": "Extremo · COR (> 44°C)",
+          "cor_hex": "#991B1B",
+          "ultima_leitura": "2026-12-11 11:23:46",
           "lat": -22.440357,
           "lon": -41.953913
         }
@@ -12131,7 +12132,7 @@
           }
         ]
       },
-      "captura_brt": "2026-12-11 11:12"
+      "captura_brt": "2026-12-11 11:31"
     },
     "previsao_8dias_calor": [
       {
@@ -12410,7 +12411,8 @@
     "estagio": "Vigilância",
     "estagio_indice": 0,
     "atualizado_em": "2026-12-11T11:12:16-03:00",
-    "url": "https://radartool.inea.rj.gov.br/radar-tool/"
+    "url": "https://radartool.inea.rj.gov.br/radar-tool/",
+    "cached_fallback": true
   },
   "inea_boletim_hidrometeorologico": {
     "orgao": "Instituto Estadual do Ambiente - INEA",
@@ -12418,7 +12420,7 @@
     "sala_situacao": "Sala de Situação INEA",
     "titulo": "Boletim Hidrometeorológico Oficial",
     "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-    "data_coleta": "2026-12-11 11:11:31 BRT",
+    "data_coleta": "2026-12-11 11:28:45 BRT",
     "publicado_em": "11/12/2026 às 06h30",
     "boletim_desatualizado": false,
     "fonte_pdf_sha256": "78867e02e26504f4",
@@ -12476,260 +12478,9 @@
     "contato_sala_situacao": "(21) 2334-9307",
     "url_oficial": "https://alertadecheias.inea.rj.gov.br/analise.php"
   },
-  "inea_macae_ostras": {
-    "fonte": "INEA - Sistema de Alerta de Cheias",
-    "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-    "atualizacao": "11/12/2026 11:11",
-    "bacia": "Rios Macaé e das Ostras",
-    "alerta_macae": {
-      "tem_elevacao_fora_limite": false,
-      "maior_nivel": "NORMAL",
-      "qtd_estacoes_elevadas": 0,
-      "estacoes_afetadas": [],
-      "resumo_texto": "Todas as estações de rios em Macaé operam dentro dos limites normais de segurança (Vigilância)."
-    },
-    "alerta_friburgo_cabeceiras": {
-      "tem_elevacao": false,
-      "estacoes_afetadas": []
-    },
-    "estacoes_rio_das_ostras": [
-      {
-        "municipio": "Rio das Ostras",
-        "curso_agua": "rio Jundiá",
-        "estacao": "Jundiá",
-        "tendencia": "Estável",
-        "leitura": "11/12/2026 11:00",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "codigo": "2241036",
-        "nivel_atual_m": "1.54",
-        "nivel_15min_m": "1.54",
-        "cota_atencao": "1.99 m",
-        "cota_alerta": "2.27 m",
-        "cota_transborda": "2.84 m",
-        "porcentagem_calha": 54,
-        "chuva_24h_mm": "0.0",
-        "chuva_96h_mm": "2.2",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
-      }
-    ],
-    "todas_estacoes": [
-      {
-        "municipio": "Rio das Ostras",
-        "curso_agua": "rio Jundiá",
-        "estacao": "Jundiá",
-        "tendencia": "Estável",
-        "leitura": "11/12/2026 11:00",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "codigo": "2241036",
-        "nivel_atual_m": "1.54",
-        "nivel_15min_m": "1.54",
-        "cota_atencao": "1.99 m",
-        "cota_alerta": "2.27 m",
-        "cota_transborda": "2.84 m",
-        "porcentagem_calha": 54,
-        "chuva_24h_mm": "0.0",
-        "chuva_96h_mm": "2.2",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio São Pedro",
-        "estacao": "São Pedro",
-        "codigo": "2241031",
-        "tendencia": "Subindo",
-        "leitura": "11/12/2026 11:00",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "0.84",
-        "nivel_15min_m": "0.83",
-        "cota_atencao": "1.69 m",
-        "cota_alerta": "1.93 m",
-        "cota_transborda": "2.41 m",
-        "porcentagem_calha": 35,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "2.4",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103120.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Macaé",
-        "estacao": "Macaé de Cima",
-        "codigo": "BE706772",
-        "tendencia": "Estável",
-        "leitura": "11/12/2026 10:15",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "0.48",
-        "nivel_15min_m": "0.48",
-        "cota_atencao": "3.86 m",
-        "cota_alerta": "4.42 m",
-        "cota_transborda": "5.52 m",
-        "porcentagem_calha": 9,
-        "chuva_24h_mm": "0.2",
-        "chuva_96h_mm": "6",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70677220.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Bonito",
-        "estacao": "Piller",
-        "codigo": "BE707404",
-        "tendencia": "Estável",
-        "leitura": "11/12/2026 10:15",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "0.74",
-        "nivel_15min_m": "0.74",
-        "cota_atencao": "2.03 m",
-        "cota_alerta": "2.32 m",
-        "cota_transborda": "2.90 m",
-        "porcentagem_calha": 26,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "7.6",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70740420.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio São Pedro",
-        "estacao": "Glicério",
-        "codigo": "221342030",
-        "tendencia": "Estável",
-        "leitura": "13/11/2026 07:15",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "-",
-        "nivel_15min_m": "-",
-        "cota_atencao": "3.43 m",
-        "cota_alerta": "3.92 m",
-        "cota_transborda": "4.90 m",
-        "porcentagem_calha": null,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "0",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/22134203020.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio Sana",
-        "estacao": "Barra do Sana",
-        "codigo": "BE708480",
-        "tendencia": "Estável",
-        "leitura": "11/12/2026 10:00",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "1.37",
-        "nivel_15min_m": "1.37",
-        "cota_atencao": "2.62 m",
-        "cota_alerta": "2.99 m",
-        "cota_transborda": "3.74 m",
-        "porcentagem_calha": 37,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "0.4",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "Lagoa Imboassica",
-        "estacao": "Lagoa de Imboassica",
-        "codigo": "BE711318",
-        "tendencia": "Estável",
-        "leitura": "11/12/2026 09:15",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "1.11",
-        "nivel_15min_m": "1.11",
-        "cota_atencao": "1.12 m",
-        "cota_alerta": "1.28 m",
-        "cota_transborda": "1.60 m",
-        "porcentagem_calha": 69,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "2.8",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71131820.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Macaé",
-        "estacao": "São Romão",
-        "codigo": "BE712682",
-        "tendencia": "Estável",
-        "leitura": "11/12/2026 09:00",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "0.85",
-        "nivel_15min_m": "0.85",
-        "cota_atencao": "2.04 m",
-        "cota_alerta": "2.34 m",
-        "cota_transborda": "2.92 m",
-        "porcentagem_calha": 29,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "0.8",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71268220.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Macaé",
-        "estacao": "Galdinópolis",
-        "codigo": "BE7135F4",
-        "tendencia": "Subindo",
-        "leitura": "11/12/2026 09:00",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "0.69",
-        "nivel_15min_m": "0.68",
-        "cota_atencao": "1.90 m",
-        "cota_alerta": "2.18 m",
-        "cota_transborda": "2.72 m",
-        "porcentagem_calha": 25,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "4.6",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE7135F420.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio Macaé",
-        "estacao": "Ponte do Baião",
-        "codigo": "BE715012",
-        "tendencia": "Estável",
-        "leitura": "11/12/2026 10:00",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "nivel_atual_m": "1.94",
-        "nivel_15min_m": "1.94",
-        "cota_atencao": "3.09 m",
-        "cota_alerta": "3.54 m",
-        "cota_transborda": "4.42 m",
-        "porcentagem_calha": 44,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "0.4",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71501220.html"
-      }
-    ]
-  },
+  "inea_macae_ostras": null,
   "orla_condicoes": {
-    "atualizacao": "2026-12-11T11:11:40-03:00",
+    "atualizacao": "2026-12-11T11:30:20-03:00",
     "possui_previsao_por_dia": true,
     "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)",
     "status_geral": "Sem avisos de mau tempo vigentes na orla",
@@ -13352,7 +13103,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-11 00z",
-    "atualizacao": "11/12/2026 11:11",
+    "atualizacao": "11/12/2026 11:27",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -13438,7 +13189,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "11/12/2025",
-    "atualizacao": "11/12/2026 11:11",
+    "atualizacao": "11/12/2026 11:28",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/11-12-2025-previsao-de-riscos-geo-hidrologicos-2",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -13616,7 +13367,7 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-11T11:11:39.193705",
+    "atualizado_em": "2026-12-11T14:30:19.830469",
     "proxima_mare": {
       "tipo": "PREAMAR",
       "hora": "16:34",
@@ -13954,7 +13705,7 @@
     },
     "extremos_multimodel": {
       "tmax_diario_c": {
-        "2026-12-11": 28.5,
+        "2026-12-11": 29.5,
         "2026-12-12": 27.6,
         "2026-12-13": 27.6
       },
