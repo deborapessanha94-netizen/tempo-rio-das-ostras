@@ -135,7 +135,7 @@ import { HeatStationsMap } from './components/HeatStationsMap';
 import { MIN_WIND_SAMPLES, WindRoseChart } from './components/WindRoseChart';
 import { DailyImagesSection } from './components/DailyImagesSection';
 
-type SectionTab = 'previsao' | 'chuva' | 'rio' | 'orla' | 'alertas' | 'calor' | 'vento' | 'boletim' | 'imagens' | 'panorama' | 'glossario';
+type SectionTab = 'previsao' | 'chuva' | 'rio' | 'orla' | 'alertas' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
 
 const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -146,7 +146,8 @@ const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ cl
   { id: 'alertas', label: 'Alertas & Sinótico', icon: ShieldAlert },
   { id: 'calor', label: 'Índices de Calor', icon: Flame },
   { id: 'vento', label: 'Rosa dos Ventos', icon: Compass },
-  { id: 'boletim', label: 'Boletim 16 Turnos', icon: CalendarClock },
+  { id: 'meteogramas', label: 'Meteogramas & Cartas', icon: Activity },
+  { id: 'telefones', label: 'Telefones Úteis', icon: Phone },
   { id: 'imagens', label: 'Imagens Diárias', icon: Images },
   { id: 'panorama', label: 'Panorama Mensal', icon: Film },
   { id: 'glossario', label: 'Glossário', icon: BookOpen },
@@ -200,11 +201,16 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
     { id: 'quadrantes', label: 'Interpretação Costeira & Critérios', shortLabel: 'Critérios' },
     { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
   ],
-  boletim: [
-    { id: 'turnos', label: 'Previsão Operacional 16 Turnos', shortLabel: '16 Turnos' },
-    { id: 'meteogramas', label: 'Meteogramas Numéricos', shortLabel: 'Meteogramas' },
-    { id: 'telefones', label: 'Telefones Úteis & Pronta Resposta', shortLabel: 'Telefones' },
-    { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
+  meteogramas: [
+    { id: 'cptec', label: 'Meteograma CPTEC (3866)', shortLabel: 'CPTEC' },
+    { id: 'inmet', label: 'Meteograma INMET (COSMO)', shortLabel: 'INMET' },
+    { id: 'wwatch', label: 'WaveWatch III Ondas', shortLabel: 'Ondas' },
+    { id: 'carta_inmet', label: 'Carta Sinótica INMET', shortLabel: 'Carta INMET' },
+  ],
+  telefones: [
+    { id: 'emergencias', label: 'Central de Emergências 24h', shortLabel: 'Emergências' },
+    { id: 'fontes', label: 'Fontes Oficiais Consultadas', shortLabel: 'Fontes' },
+    { id: 'all', label: 'Ver Tudo', shortLabel: 'Ver Tudo' },
   ],
   imagens: [
     { id: 'pacote-atual', label: 'Todas Prontas (Acervo Completo)', shortLabel: 'Todas' },
@@ -452,8 +458,13 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<SectionTab>(() => {
     try {
       const p = new URLSearchParams(window.location.search);
-      const t = p.get('tab') as SectionTab;
-      if (t && ['previsao', 'chuva', 'rio', 'orla', 'alertas', 'calor', 'vento', 'boletim', 'imagens', 'panorama', 'glossario'].includes(t)) return t;
+      const rawTab = p.get('tab');
+      const rawSub = p.get('sub');
+      if (rawTab === 'boletim') {
+        return rawSub === 'telefones' ? 'telefones' : 'meteogramas';
+      }
+      const t = rawTab as SectionTab;
+      if (t && ['previsao', 'chuva', 'rio', 'orla', 'alertas', 'calor', 'vento', 'meteogramas', 'telefones', 'imagens', 'panorama', 'glossario'].includes(t)) return t;
     } catch {}
     return 'previsao';
   });
@@ -466,16 +477,27 @@ export default function App() {
       alertas: 'avisos',
       calor: 'agora',
       vento: 'rosa',
-      boletim: 'turnos',
+      meteogramas: 'cptec',
+      telefones: 'all',
       imagens: 'pacote-atual',
       panorama: 'video',
       glossario: 'all',
     };
     try {
       const p = new URLSearchParams(window.location.search);
+      const rawTab = p.get('tab');
       const s = p.get('sub');
-      const t = (p.get('tab') as SectionTab) || 'previsao';
-      if (s) defaults[t] = s;
+      const m = p.get('meteo');
+      if (m && ['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(m)) {
+        defaults.meteogramas = m;
+      }
+      if (rawTab === 'boletim') {
+        if (s === 'telefones') defaults.telefones = 'all';
+        else if (s && ['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(s)) defaults.meteogramas = s;
+      } else {
+        const t = (rawTab as SectionTab) || 'previsao';
+        if (s && t in defaults) defaults[t] = s;
+      }
     } catch {}
     return defaults;
   });
@@ -777,8 +799,6 @@ export default function App() {
     strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
   }, [forecastDayIdx]);
 
-  const [selectedBoletimDate, setSelectedBoletimDate] = useState<string>('');
-  const [showFullBoletimTable, setShowFullBoletimTable] = useState<boolean>(false);
   const [meteoView, setMeteoView] = useState<'cptec' | 'inmet' | 'wwatch' | 'carta_inmet'>(() => {
     try {
       const p = new URLSearchParams(window.location.search);
@@ -934,12 +954,6 @@ export default function App() {
       }
       if (res.boletimOficial) {
         setBoletimOficial(res.boletimOficial);
-        if (
-          res.boletimOficial.length > 0 &&
-          (!selectedBoletimDate || !res.boletimOficial.some((r) => r.data_iso === selectedBoletimDate))
-        ) {
-          setSelectedBoletimDate(res.boletimOficial[0].data_iso);
-        }
       }
       if (res.boletimMeta) setBoletimMeta(res.boletimMeta);
       if (res.inmetAvisos) setInmetAvisos(res.inmetAvisos);
@@ -1219,19 +1233,6 @@ export default function App() {
       pctImproprias: total > 0 ? Math.round((improprias.length / total) * 100) : 0,
     };
   }, [balneabilidade]);
-
-  const boletimDates = useMemo(() => {
-    const map = new Map<string, string>();
-    boletimOficial.forEach((row) => {
-      if (!map.has(row.data_iso)) map.set(row.data_iso, row.dia_semana);
-    });
-    return Array.from(map.entries()).map(([data_iso, dia_semana]) => ({ data_iso, dia_semana }));
-  }, [boletimOficial]);
-
-  const activeBoletimShifts = useMemo(() => {
-    const target = selectedBoletimDate || boletimDates[0]?.data_iso || '';
-    return boletimOficial.filter((r) => r.data_iso === target);
-  }, [boletimOficial, selectedBoletimDate, boletimDates]);
 
   const handleDownloadStationsCsv = () => {
     const headers = [
@@ -10276,489 +10277,15 @@ export default function App() {
           );
         })()}
 
-        {/* ================= ABA 6: BOLETIM 16 TURNOS ================= */}
-        {activeTab === 'boletim' && (
+        {/* ================= ABA 6: METEOGRAMAS & CARTAS SINÓTICAS ================= */}
+        {activeTab === 'meteogramas' && (
           <div className="space-y-8">
-            {showSub('turnos') && (
-              <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
-                  <div>
-                    <h1 className="font-display text-2xl font-semibold text-[#14213D] dark:text-white">
-                      Precipitação por Turno Operacional
-                    </h1>
-                    <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-1">
-                      Distribuição por turnos do dia · {pageFreshness.text}
-                    </p>
-                    <p className="mt-2 text-xs text-slate-700 dark:text-[#E5E5E5]/90 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg px-3 py-2">
-                      <strong className="text-[#C2410C] dark:text-[#FFA06B]">O que isso significa para você hoje:</strong>{' '}
-                      o boletim compara modelos meteorológicos nacionais e globais por período (madrugada, manhã, tarde e noite) para indicar os horários com mais chance de chuva ou vento forte.
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    {boletimMeta?.analise_precipitacao_multifonte?.acumulado_3dias_media !== undefined && (
-                      <span className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/80">
-                        Total 3D: <strong className="text-[#14213D] dark:text-white tabular-nums">{boletimMeta.analise_precipitacao_multifonte.acumulado_3dias_media.toFixed(1)} mm</strong>
-                      </span>
-                    )}
-                    {boletimMeta?.analise_precipitacao_multifonte?.acumulado_semana_media !== undefined && (
-                      <span className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/80">
-                        Semana: <strong className="text-[#FF8244] tabular-nums">{boletimMeta.analise_precipitacao_multifonte.acumulado_semana_media.toFixed(1)} mm</strong>
-                      </span>
-                    )}
-                    <button
-                      onClick={() => setShowFullBoletimTable((v) => !v)}
-                      className="px-3.5 py-2 text-xs font-medium rounded-lg border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] text-[#14213D] dark:text-[#E5E5E5] cursor-pointer transition-colors"
-                    >
-                      {showFullBoletimTable ? 'Ver Cards por Dia' : 'Ver Tabela Completa dos Turnos'}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Projeção Diária de Precipitação (Hoje + 7 Dias) — Layout Desembolado em Mini-Cards */}
-                {(() => {
-                  const multifonte = (boletimMeta as any)?.analise_precipitacao_multifonte;
-                  if (!multifonte) return null;
-
-                  let dias: { label: string; data?: string; val: number; prob?: number; p25?: number; p90?: number }[] = [];
-                  if (Array.isArray(multifonte.previsto_por_dia) && multifonte.previsto_por_dia.length > 0) {
-                    dias = multifonte.previsto_por_dia.map((p: any, i: number) => ({
-                      label: p.dia_semana ? p.dia_semana.slice(0, 3) : `Dia ${i + 1}`,
-                      data: p.data_br ? p.data_br.slice(0, 5) : '',
-                      val: Number(p.chuva_media_modelos_mm ?? 0),
-                      prob: p.probabilistico?.probabilidade_pct ?? p.chuva_prob_pct,
-                      p25: p.probabilistico?.p25_mm ?? p.chuva_p25_mm,
-                      p90: p.probabilistico?.p90_teto_mm ?? p.chuva_p90_teto_mm,
-                    }));
-                  } else if (typeof multifonte.acumulado_semana_formula === 'string') {
-                    const regex = /(\d+(?:\.\d+)?)\s*mm\s*\(([^)]+)\)/g;
-                    let match;
-                    while ((match = regex.exec(multifonte.acumulado_semana_formula)) !== null) {
-                      dias.push({ label: match[2].trim(), val: parseFloat(match[1]) });
-                    }
-                  }
-
-                  if (dias.length === 0) return null;
-
-                  const totalVal =
-                    typeof multifonte.acumulado_semana_media === 'number'
-                      ? multifonte.acumulado_semana_media
-                      : dias.reduce((acc, d) => acc + d.val, 0);
-
-                  return (
-                    <div className="p-4 rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] space-y-3 shadow-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-[#E5E5E5] dark:border-[#233354]">
-                        <div className="flex items-center gap-2">
-                          <CloudRain className="w-4 h-4 text-[#FF8244] shrink-0" />
-                          <div>
-                            <h3 className="font-semibold text-xs text-[#14213D] dark:text-white">
-                              Previsão Diária de Chuva — Hoje + 7 Dias
-                            </h3>
-                            <p className="text-[10px] text-slate-500 dark:text-[#E5E5E5]/70">
-                              Cálculo probabilístico híbrido: fontes oficiais brasileiras (INMET COSMO/VIME · CPTEC WRF/Prob · INEA RH-VIII) + Globais (ECMWF 9km · GFS · ICON)
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2 font-mono text-xs">
-                          {multifonte.acumulado_3dias_media !== undefined && (
-                            <span className="hidden sm:inline-flex px-2.5 py-1 rounded-md text-[11px] bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/80">
-                              Total 3 Dias: <strong className="ml-1 text-[#14213D] dark:text-white">{Number(multifonte.acumulado_3dias_media).toFixed(1)} mm</strong>
-                            </span>
-                          )}
-                          <span className="px-3 py-1 rounded-md font-bold bg-[#FF8244]/10 dark:bg-[#FF8244]/15 text-[#FF8244] border border-[#FF8244]/40">
-                            Total 7 Dias: {totalVal.toFixed(1)} mm
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Grade dos 8 dias clicável para inspeção das fontes */}
-                      <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
-                        {dias.map((d, idx) => {
-                          const rcPlancon = classifyRainPlancon(d.val);
-                          const isChuvaExpressiva = d.val >= 20;
-                          const isSelected = selectedRainSourceDayIdx === idx;
-                          return (
-                            <button
-                              type="button"
-                              key={idx}
-                              onClick={() => setSelectedRainSourceDayIdx(idx)}
-                              className={`p-2 rounded-lg border text-center flex flex-col justify-between items-center transition-all cursor-pointer bg-[#F7F8FA] dark:bg-[#0B1324] ${
-                                isSelected
-                                  ? 'ring-2 ring-[#FF8244] border-[#FF8244] text-[#14213D] dark:text-white shadow-sm'
-                                  : isChuvaExpressiva
-                                  ? 'border-[#FF8244]/50 text-[#14213D] dark:text-white shadow-2xs hover:border-[#FF8244]'
-                                  : 'border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5] hover:border-[#FF8244]/60'
-                              }`}
-                            >
-                              <span className="text-[11px] font-semibold text-slate-600 dark:text-[#E5E5E5]/80">
-                                {d.label}
-                              </span>
-                              {d.data && (
-                                <span className="text-[9px] font-mono text-slate-400 dark:text-[#E5E5E5]/60">
-                                  {d.data}
-                                </span>
-                              )}
-                              <div className="my-1">
-                                <span
-                                  className={`font-mono text-sm font-bold tabular-nums ${
-                                    isChuvaExpressiva
-                                      ? 'text-[#FF8244]'
-                                      : d.val > 0
-                                      ? 'text-[#14213D] dark:text-white'
-                                      : 'text-slate-400'
-                                  }`}
-                                >
-                                  {d.val.toFixed(1)}
-                                </span>
-                                <span className="text-[9px] font-mono text-slate-400 ml-0.5">mm</span>
-                              </div>
-                              {d.prob !== undefined && (
-                                <span className="text-[8.5px] font-mono font-semibold text-slate-500 dark:text-[#E5E5E5]/75">
-                                  Prob {d.prob}%
-                                </span>
-                              )}
-                              {d.p25 !== undefined && d.p90 !== undefined && (
-                                <span className="text-[8px] font-mono text-slate-400 dark:text-[#E5E5E5]/60">
-                                  {Number(d.p25).toFixed(1)}–{Number(d.p90).toFixed(1)}
-                                </span>
-                              )}
-                              {d.val >= 70 ? (
-                                <span
-                                  className="px-1 py-0.5 rounded text-[8px] font-bold bg-red-500/15 text-red-500 mt-0.5"
-                                  title={rcPlancon.regra}
-                                >
-                                  {rcPlancon.curto}
-                                </span>
-                              ) : d.val >= 20 ? (
-                                <span
-                                  className="px-1 py-0.5 rounded text-[8px] font-bold bg-[#FF8244]/15 text-[#FF8244] mt-0.5"
-                                  title={rcPlancon.regra}
-                                >
-                                  {rcPlancon.curto}
-                                </span>
-                              ) : d.val >= 0.2 ? (
-                                <span
-                                  className="text-[8px] text-slate-500 dark:text-[#E5E5E5]/70 font-medium mt-0.5"
-                                  title={rcPlancon.regra}
-                                >
-                                  {rcPlancon.curto}
-                                </span>
-                              ) : (
-                                <span className="text-[8px] text-slate-400 mt-0.5" title={rcPlancon.regra}>
-                                  Seco
-                                </span>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {/* Cálculo Probabilístico & Comparativo 100% Fontes Oficiais Brasileiras */}
-                      {(() => {
-                        const selDia = multifonte.previsto_por_dia?.[selectedRainSourceDayIdx] || multifonte.previsto_por_dia?.[0];
-                        if (!selDia?.fontes) return null;
-                        const fn = selDia.fontes;
-                        const prob = selDia.probabilistico || {};
-                        const liveStatus = multifonte.fontes_ao_vivo_status;
-                        const p25 = Number(prob.p25_mm ?? selDia.chuva_p25_mm ?? 0);
-                        const p50 = Number(prob.p50_mm ?? selDia.chuva_media_modelos_mm ?? 0);
-                        const p75 = Number(prob.p75_mm ?? selDia.chuva_p75_mm ?? p50);
-                        const p90 = Number(prob.p90_teto_mm ?? selDia.chuva_p90_teto_mm ?? selDia.chuva_pico_convectivo_mm ?? p75);
-                        const probPct = prob.probabilidade_pct ?? selDia.chuva_prob_pct ?? '--';
-                        const radarEst = fn.inea_radartool_estagio || multifonte.inea_radartool?.estagio || '--';
-                        return (
-                          <div className="p-3.5 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-3 text-[11px]">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-semibold text-[#14213D] dark:text-white">
-                                Cálculo Probabilístico (Oficiais BR + ECMWF / GFS / ICON) — {selDia.dia_semana} ({selDia.data_br})
-                              </span>
-                              <span className="font-mono text-[10px] text-slate-500 dark:text-[#E5E5E5]/70">
-                                {liveStatus?.atualizado_em_brt
-                                  ? `Reanálise ao vivo: ${liveStatus.atualizado_em_brt} (${liveStatus.fontes_respondedoras?.length || 0} fontes ativas)`
-                                  : `Emissão: ${boletimMeta?.emissao || '--'}`}
-                              </span>
-                            </div>
-
-                            {/* Quantis Probabilísticos */}
-                            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono">
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">Mín. Provável (P25)</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white">{p25.toFixed(1)} mm</div>
-                              </div>
-                              <div className="p-2 rounded bg-[#FF8244]/10 dark:bg-[#FF8244]/15 border border-[#FF8244]/40">
-                                <div className="text-[9px] uppercase text-[#FF8244] font-bold">Consenso (P50)</div>
-                                <div className="font-bold text-[#14213D] dark:text-white">{p50.toFixed(1)} mm</div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">Cenário Alto (P75)</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white">{p75.toFixed(1)} mm</div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">Teto Prob. (P90)</div>
-                                <div className="font-semibold text-[#FF8244]">{p90.toFixed(1)} mm</div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">Prob. Chuva</div>
-                                <div className="font-bold text-[#14213D] dark:text-white">
-                                  {probPct}% {prob.qtd_fontes_numericas ? `(${prob.qtd_fontes_numericas} f.)` : ''}
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Detalhamento Completo: 12 Blocos (Fontes Brasileiras + Globais ECMWF/GFS/ICON) */}
-                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 font-mono">
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">INMET COSMO 7×7km</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug">
-                                  {fn.inmet_cosmo_meteograma_mm !== null && fn.inmet_cosmo_meteograma_mm !== undefined
-                                    ? `${Number(fn.inmet_cosmo_meteograma_mm).toFixed(1)} mm`
-                                    : '—'}
-                                  {fn.inmet_cosmo_rodada ? ` (${fn.inmet_cosmo_rodada})` : ''}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">INMET VIME (2.8 / 7km)</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug">
-                                  {fn.inmet_vime_cosmo28_faixa ? `2.8: ${fn.inmet_vime_cosmo28_faixa}` : ''}
-                                  {fn.inmet_vime_cosmo28_faixa && fn.inmet_vime_cosmo7_faixa ? ' · ' : ''}
-                                  {fn.inmet_vime_cosmo7_faixa ? `7km: ${fn.inmet_vime_cosmo7_faixa}` : (!fn.inmet_vime_cosmo28_faixa ? '—' : '')}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">INMET 3304524 / Avisos</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug">
-                                  {fn.inmet_aviso_id ? `Aviso nº ${fn.inmet_aviso_id}` : (fn.inmet_resumo || 'Sem aviso / variável')}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">CPTEC WRF (3866)</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug">
-                                  {fn.cptec_wrf_mm !== null && fn.cptec_wrf_mm !== undefined ? `${Number(fn.cptec_wrf_mm).toFixed(1)} mm` : '—'}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">CPTEC Multimodel / Mun.</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug">
-                                  {fn.cptec_multimodel_mm !== null && fn.cptec_multimodel_mm !== undefined ? `${Number(fn.cptec_multimodel_mm).toFixed(1)} mm` : '—'}
-                                  {(fn.cptec_municipal_prob_pct ?? fn.cptec_multimodel_prob_pct) !== null && (fn.cptec_municipal_prob_pct ?? fn.cptec_multimodel_prob_pct) !== undefined ? ` · ${fn.cptec_municipal_prob_pct ?? fn.cptec_multimodel_prob_pct}%` : ''}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">CPTEC Mapa P≥5mm</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug">
-                                  {fn.cptec_prob_p05_pct !== null && fn.cptec_prob_p05_pct !== undefined ? `${fn.cptec_prob_p05_pct}%` : 'Disponível D+0 a D+2'}
-                                  {fn.cptec_chuva_intensa ? ` · ${fn.cptec_chuva_intensa}` : ''}
-                                  {fn.cptec_tempo_severo && fn.cptec_tempo_severo_nivel && fn.cptec_tempo_severo_nivel > 0 ? ` · Sev. ${fn.cptec_tempo_severo}` : ''}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">INEA Cheias &amp; RadarTool</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug">
-                                  {fn.inea_faixa_municipio_mm || fn.inea_faixa_bacia_mm || 'Boletim INEA apenas D+0/D+1'} · Radar: {radarEst === '--' ? 'Indisp.' : radarEst}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">ECMWF IFS (9 km)</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug" title="Modelo europeu ECMWF IFS">
-                                  {fn.ecmwf_ifs_mm !== null && fn.ecmwf_ifs_mm !== undefined ? `${Number(fn.ecmwf_ifs_mm).toFixed(1)} mm` : '—'}
-                                  {fn.ecmwf_ifs_prob_pct !== null && fn.ecmwf_ifs_prob_pct !== undefined ? ` (${fn.ecmwf_ifs_prob_pct}%)` : ''}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">NOAA GFS (Global)</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug" title="Modelo norte-americano NOAA GFS">
-                                  {fn.gfs_mm !== null && fn.gfs_mm !== undefined ? `${Number(fn.gfs_mm).toFixed(1)} mm` : '—'}
-                                  {fn.gfs_prob_pct !== null && fn.gfs_prob_pct !== undefined ? ` (${fn.gfs_prob_pct}%)` : ''}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">DWD ICON (13 km)</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white break-words leading-snug" title="Modelo alemão DWD ICON">
-                                  {fn.icon_mm !== null && fn.icon_mm !== undefined ? `${Number(fn.icon_mm).toFixed(1)} mm` : '—'}
-                                  {fn.icon_prob_pct !== null && fn.icon_prob_pct !== undefined ? ` (${fn.icon_prob_pct}%)` : ''}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">VIME PWAT / CAPE</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white" title={`PWAT ${fn.vime_dia?.pwat_faixa || fn.inmet_vime_pwat_faixa || '--'} | CAPE ${fn.vime_dia?.cape_faixa || fn.inmet_vime_cape_faixa || '--'}`}>
-                                  PW {fn.vime_dia?.pwat_faixa || fn.inmet_vime_pwat_faixa || '--'} · CAPE {fn.vime_dia?.cape_faixa || fn.inmet_vime_cape_faixa || '--'}
-                                </div>
-                              </div>
-                              <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                                <div className="text-[9px] uppercase text-slate-400">Obs. Hoje (Estações)</div>
-                                <div className="font-semibold text-[#14213D] dark:text-white">
-                                  {fn.observado_hoje_media_mm !== null && fn.observado_hoje_media_mm !== undefined
-                                    ? `${Number(fn.observado_hoje_media_mm).toFixed(1)} mm (máx ${Number(fn.observado_hoje_max_mm ?? 0).toFixed(1)})`
-                                    : 'Dia futuro'}
-                                </div>
-                              </div>
-                            </div>
-                            {(() => {
-                              const vd: Record<string, any> | null = fn.vime_dia || (boletimMeta as any)?.vime_inmet?.daily_vime_vars?.[selDia.data_iso] || null;
-                              if (!vd) return null;
-                              const ur850Txt = vd.ur850_max_pct !== undefined && vd.ur850_max_pct !== null
-                                ? (Number(vd.ur850_max_pct) <= 35 ? '< 50%' : `${vd.ur850_max_pct}%`)
-                                : '--';
-                              const rajVimeTxt = vd.rajada_max_kmh && Number(vd.rajada_max_kmh) >= 50.4
-                                ? `${Number(vd.rajada_max_kmh).toFixed(0)} km/h`
-                                : '< 50 km/h (<14 m/s)';
-                              return (
-                                <div className="mt-2 pt-2 border-t border-[#E5E5E5] dark:border-[#233354]">
-                                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                                    Variáveis Atmosféricas Extraídas do INMET VIME ({vd.fonte_termica || 'COSMO'} · 0h–174h · {vd.parametros_lidos || '--'} vars)
-                                  </div>
-                                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">
-                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
-                                      <span className="text-slate-400 block text-[9px]">Índice K / Cisalhamento</span>
-                                      <span className="font-semibold text-[#14213D] dark:text-white">
-                                        K {vd.k_index_max ?? '--'} · Cisal {vd.cisal_250_500_max_ms ?? '--'} m/s{vd.jato200_max_ms ? ` · Jato ${vd.jato200_max_ms}` : ''}
-                                      </span>
-                                    </div>
-                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
-                                      <span className="text-slate-400 block text-[9px]">Vento 10m / Corr. &amp; Vort. 500</span>
-                                      <span className="font-semibold text-[#14213D] dark:text-white">
-                                        V10m {vd.vento10m_media_kmh ?? '--'}–{vd.vento10m_max_kmh ?? '--'} km/h · Vort {vd.vort500_min ?? '--'}
-                                      </span>
-                                    </div>
-                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
-                                      <span className="text-slate-400 block text-[9px]">PNMM / Geopotencial (SE)</span>
-                                      <span className="font-semibold text-[#14213D] dark:text-white">
-                                        {vd.pressao_sistema_se || 'Monitoramento sinótico'}
-                                      </span>
-                                    </div>
-                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
-                                      <span className="text-slate-400 block text-[9px]">Acum. 24h / 7d &amp; Ext. CPTEC</span>
-                                      <span className="font-semibold text-[#14213D] dark:text-white">
-                                        24h {vd.prec24h_cosmo7_peak_mm ?? vd.prec24h_cosmo7_mm ?? '--'}mm{vd.prec7d_acum_mm ? ` · 7d ${vd.prec7d_acum_mm}mm` : ''}
-                                        {(fn.cptec_tmin_ext_c != null || fn.cptec_tmax_ext_c != null) ? ` · Ext. CPTEC ${safeDisplayNumber(fn.cptec_tmin_ext_c)}–${safeDisplayNumber(fn.cptec_tmax_ext_c, '°C')}` : ''}
-                                      </span>
-                                    </div>
-                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
-                                      <span className="text-slate-400 block text-[9px]">Temp. 2m / UR 2m (VIME)</span>
-                                      <span className="font-semibold text-[#14213D] dark:text-white">
-                                        {vd.temp_min_c ?? '--'}–{vd.temp_max_c ?? '--'}°C · {vd.ur_min_pct ?? '--'}–{vd.ur_max_pct ?? '--'}%
-                                      </span>
-                                    </div>
-                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
-                                      <span className="text-slate-400 block text-[9px]">Chuva 1h / 6h & Rajada VIME</span>
-                                      <span className="font-semibold text-[#14213D] dark:text-white">
-                                        {vd.prec1h_sum_mm !== undefined ? `1h: ${vd.prec1h_sum_mm}mm · ` : ''}{vd.prec6h_sum_mm !== undefined ? `6h: ${vd.prec6h_sum_mm}mm · ` : ''}{rajVimeTxt}
-                                      </span>
-                                    </div>
-                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
-                                      <span className="text-slate-400 block text-[9px]">CAPE / Showalter / Total Totals</span>
-                                      <span className="font-semibold text-[#14213D] dark:text-white">
-                                        {vd.cape_max_jkg ?? '--'} J/kg · Kshow {vd.showalter_min ?? '--'} · TT {vd.total_totals_max ?? '--'}
-                                      </span>
-                                    </div>
-                                    <div className="p-1.5 rounded bg-white/70 dark:bg-[#14213D]/70 border border-[#E5E5E5] dark:border-[#233354]">
-                                      <span className="text-slate-400 block text-[9px]">Nuvens / Ômega 850 / UR 850</span>
-                                      <span className="font-semibold text-[#14213D] dark:text-white">
-                                        Nuv {vd.nuvem_total_media_pct ?? '--'}% · Ω {vd.omega850_min_pas ?? '--'} · UR850 {ur850Txt}
-                                      </span>
-                                    </div>
-                                  </div>
-                                </div>
-                              );
-                            })()}
-                          </div>
-                        );
-                      })()}
-                    </div>
-                  );
-                })()}
-
-                {!showFullBoletimTable ? (
-                  <>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1 p-1 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg">
-                      {boletimDates.map((d) => (
-                        <button
-                          key={d.data_iso}
-                          onClick={() => setSelectedBoletimDate(d.data_iso)}
-                          className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap cursor-pointer transition-colors ${
-                            (selectedBoletimDate || boletimDates[0]?.data_iso) === d.data_iso
-                              ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
-                              : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
-                          }`}
-                        >
-                          {formatDateBr(d.data_iso)} · {d.dia_semana}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                      {activeBoletimShifts.map((s) => (
-                        <div
-                          key={`${s.data_iso}-${s.turno}`}
-                          className="p-5 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2.5"
-                        >
-                          <div className="flex items-baseline justify-between">
-                            <span className="font-semibold text-sm text-[#14213D] dark:text-white">{s.turno}</span>
-                            <span className="font-mono text-xs text-slate-500 dark:text-[#E5E5E5]/65">
-                              {s.temp_min}° – {s.temp_max}°C
-                            </span>
-                          </div>
-                          <div className="font-mono text-2xl font-semibold text-[#FF8244] tabular-nums">
-                            {s.chuva_media.toFixed(1)} <span className="text-xs font-normal text-slate-500">mm</span>
-                          </div>
-                          <div className="text-xs text-slate-600 dark:text-[#E5E5E5]/80 space-y-0.5 font-mono">
-                            <div>Prob: {s.chuva_prob ?? '--'}% · {s.taxa_horaria_txt || ''}</div>
-                            <div>Vento: {s.vento_dir} {s.vento_vel_media} km/h (Raj. {s.rajada_max})</div>
-                            <div>Umid: {s.umid_min}–{s.umid_max}% · {s.pressao_hpa} hPa</div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <div className="space-y-1">
-                    <div className="sm:hidden text-[11px] font-mono text-[#C2410C] dark:text-[#FFA06B] text-right">
-                      → Deslize a tabela para o lado
-                    </div>
-                    <div className="overflow-x-auto rounded-lg border border-[#E5E5E5]/60 dark:border-[#233354]/60">
-                    <table className="w-full min-w-[680px] text-left border-collapse text-xs">
-                      <thead>
-                        <tr className="border-b border-[#E5E5E5] dark:border-[#233354] text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/65">
-                          <th className="py-2.5 pr-3 font-medium">Data</th>
-                          <th className="py-2.5 px-3 font-medium">Turno</th>
-                          <th className="py-2.5 px-3 font-medium text-right">Temp (°C)</th>
-                          <th className="py-2.5 px-3 font-medium text-right">Chuva</th>
-                          <th className="py-2.5 px-3 font-medium text-right">Vento / Raj.</th>
-                          <th className="py-2.5 px-3 font-medium text-right">Umidade</th>
-                          <th className="py-2.5 pl-3 font-medium text-right">Pressão</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#E5E5E5] dark:divide-[#233354] font-mono">
-                        {boletimOficial.map((row) => (
-                          <tr key={`${row.data_iso}-${row.turno}`} className="hover:bg-[#F7F8FA] dark:hover:bg-[#0B1324]/60 transition-colors">
-                            <td className="py-2.5 pr-3 align-top text-slate-600 dark:text-[#E5E5E5]/80 whitespace-nowrap">{formatDateBr(row.data_iso)}</td>
-                            <td className="py-2.5 px-3 align-top font-sans font-medium text-[#14213D] dark:text-white whitespace-nowrap">{row.turno}</td>
-                            <td className="py-2.5 px-3 align-top text-right tabular-nums whitespace-nowrap">{row.temp_min}–{row.temp_max}°</td>
-                            <td className="py-2.5 px-3 align-top text-right text-[#FF8244] font-semibold tabular-nums whitespace-nowrap">
-                              {row.chuva_media.toFixed(1)} mm ({row.chuva_prob ?? 0}%)
-                            </td>
-                            <td className="py-2.5 px-3 align-top text-right tabular-nums whitespace-nowrap">{row.vento_dir} {row.vento_vel_media}/{row.rajada_max}</td>
-                            <td className="py-2.5 px-3 align-top text-right tabular-nums whitespace-nowrap">{row.umid_min}–{row.umid_max}%</td>
-                            <td className="py-2.5 pl-3 align-top text-right tabular-nums whitespace-nowrap">{row.pressao_hpa} hPa</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                    </div>
-                  </div>
-                )}
-
-
-              </section>
-            )}
-
-            {showSub('meteogramas') && (
-              <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-5">
+            <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
                   <div>
-                    <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white">
-                      Meteogramas Numéricos Oficiais (CPTEC / INMET)
-                    </h2>
+                    <h1 className="font-display text-2xl font-semibold text-[#14213D] dark:text-white">
+                      Meteogramas Numéricos &amp; Carta Sinótica (CPTEC / INMET)
+                    </h1>
                     <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-0.5">
                       Séries temporais e modelagem numérica de alta resolução para Rio das Ostras (CPTEC 3866 / INMET 3304524).
                     </p>
@@ -10772,9 +10299,12 @@ export default function App() {
                     ].map((m) => (
                       <button
                         key={m.id}
-                        onClick={() => setMeteoView(m.id as 'cptec' | 'inmet' | 'wwatch' | 'carta_inmet')}
+                        onClick={() => {
+                          setMeteoView(m.id as 'cptec' | 'inmet' | 'wwatch' | 'carta_inmet');
+                          setSubForTab('meteogramas', m.id);
+                        }}
                         className={`px-3 py-1 text-xs font-medium rounded-md cursor-pointer transition-colors ${
-                          meteoView === m.id
+                          (['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === m.id
                             ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
                             : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
                         }`}
@@ -10785,7 +10315,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {meteoView === 'cptec' && (
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'cptec' && (
                   <div className="space-y-4">
                     <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col md:flex-row md:items-center justify-between gap-3">
                       <div>
@@ -10843,7 +10373,7 @@ export default function App() {
                   </div>
                 )}
 
-                {meteoView === 'cptec' && (() => {
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'cptec' && (() => {
                   const cptecInfo = (boletimMeta as any)?.analise_precipitacao_multifonte?.cptec_wrf_prob_info;
                   const nowc = cptecInfo?.probabilistico_nowcast;
                   const ext = cptecInfo?.extremos_multimodel;
@@ -10889,7 +10419,7 @@ export default function App() {
                   );
                 })()}
 
-                {meteoView === 'inmet' && (
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'inmet' && (
                   <div className="space-y-4">
                     <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col md:flex-row md:items-center justify-between gap-3">
                       <div>
@@ -10947,7 +10477,7 @@ export default function App() {
                   </div>
                 )}
 
-                {meteoView === 'carta_inmet' && (() => {
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'carta_inmet' && (() => {
                   const cartasList = marinhaAvisos?.cartas_sinoticas || [];
                   const carta0 = cartasList[0];
                   const carta1 = cartasList[1];
@@ -11051,7 +10581,7 @@ export default function App() {
                   );
                 })()}
 
-                {meteoView === 'wwatch' && (
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'wwatch' && (
                   <div className="space-y-4">
                     <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col md:flex-row md:items-center justify-between gap-3">
                       <div>
@@ -11108,72 +10638,74 @@ export default function App() {
                     </div>
                   </div>
                 )}
+            </section>
+          </div>
+        )}
+
+        {/* ================= ABA 7: TELEFONES ÚTEIS & PRONTA RESPOSTA ================= */}
+        {activeTab === 'telefones' && (
+          <div className="space-y-6">
+            {showSub('emergencias') && (
+              <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-4">
+                <div className="pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
+                  <h1 className="font-display text-2xl font-semibold text-[#14213D] dark:text-white">
+                    Telefones Úteis &amp; Pronta Resposta — Central de Emergências
+                  </h1>
+                  <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-1">
+                    Atendimento 24 horas gratuito para ocorrências em Rio das Ostras.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {CENTRAL_EMERGENCIAS.map((item) => (
+                    <div
+                      key={item.telefone}
+                      className="p-4 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex items-center justify-between gap-4"
+                    >
+                      <div>
+                        <div className="text-sm font-medium text-[#14213D] dark:text-white">{item.orgao}</div>
+                        <div className="text-xs text-slate-500 dark:text-[#E5E5E5]/70">{item.detalhe}</div>
+                      </div>
+                      <a
+                        href={`tel:${item.telefone}`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] font-mono text-sm font-semibold text-[#14213D] dark:text-white transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#FF8244]" />
+                        {item.telefone}
+                      </a>
+                    </div>
+                  ))}
+                </div>
               </section>
             )}
 
-            {showSub('telefones') && (
-              <section className="space-y-6">
-                <div className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-4">
-                  <div className="pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
-                    <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white">
-                      Telefones Úteis & Pronta Resposta — Central de Emergências
-                    </h2>
-                    <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-0.5">
-                      Atendimento 24 horas gratuito para ocorrências em Rio das Ostras.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {CENTRAL_EMERGENCIAS.map((item) => (
-                      <div
-                        key={item.telefone}
-                        className="p-4 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex items-center justify-between gap-4"
-                      >
-                        <div>
-                          <div className="text-sm font-medium text-[#14213D] dark:text-white">{item.orgao}</div>
-                          <div className="text-xs text-slate-500 dark:text-[#E5E5E5]/70">{item.detalhe}</div>
-                        </div>
-                        <a
-                          href={`tel:${item.telefone}`}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] font-mono text-sm font-semibold text-[#14213D] dark:text-white transition-colors"
-                        >
-                          <Phone className="w-3.5 h-3.5 text-[#FF8244]" />
-                          {item.telefone}
-                        </a>
-                      </div>
-                    ))}
-                  </div>
+            {showSub('fontes') && boletimMeta?.fontes_oficiais_consultadas && boletimMeta.fontes_oficiais_consultadas.length > 0 && (
+              <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-4">
+                <div className="pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
+                  <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white">
+                    Fontes Oficiais Consultadas ({boletimMeta.fontes_oficiais_consultadas.length} Portais &amp; APIs)
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-0.5">
+                    Acesso direto aos órgãos públicos e sistemas de telemetria integrados ao portal
+                  </p>
                 </div>
-
-                {boletimMeta?.fontes_oficiais_consultadas && boletimMeta.fontes_oficiais_consultadas.length > 0 && (
-                  <div className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-6 sm:p-8 space-y-4">
-                    <div className="pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
-                      <h3 className="font-display text-base font-semibold text-[#14213D] dark:text-white">
-                        Fontes Oficiais Consultadas ({boletimMeta.fontes_oficiais_consultadas.length} Portais & APIs)
-                      </h3>
-                      <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-0.5">
-                        Acesso direto aos órgãos públicos e sistemas de telemetria integrados ao portal
-                      </p>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                      {boletimMeta.fontes_oficiais_consultadas.map((f) => (
-                        <a
-                          key={f.nome}
-                          href={f.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="p-3 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] transition-colors flex flex-col justify-between gap-1.5"
-                        >
-                          <div className="font-semibold text-[#14213D] dark:text-white leading-snug">{f.nome}</div>
-                          <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
-                            <span>{f.tipo}</span>
-                            <ExternalLink className="w-3 h-3 text-[#FF8244] shrink-0" />
-                          </div>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                  {boletimMeta.fontes_oficiais_consultadas.map((f) => (
+                    <a
+                      key={f.nome}
+                      href={f.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-3 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] hover:border-[#FF8244] transition-colors flex flex-col justify-between gap-1.5"
+                    >
+                      <div className="font-semibold text-[#14213D] dark:text-white leading-snug">{f.nome}</div>
+                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
+                        <span>{f.tipo}</span>
+                        <ExternalLink className="w-3 h-3 text-[#FF8244] shrink-0" />
+                      </div>
+                    </a>
+                  ))}
+                </div>
               </section>
             )}
           </div>
