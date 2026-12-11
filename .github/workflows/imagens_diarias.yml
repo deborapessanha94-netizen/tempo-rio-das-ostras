@@ -22,6 +22,8 @@ on:
     paths:
       - 'img/marinha/**'
       - 'data/balneabilidade.json'
+  repository_dispatch:
+    types: [gerar-imagens-6k]
   workflow_dispatch:
     inputs:
       turno:
