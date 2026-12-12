@@ -38,6 +38,7 @@ jobs:
 
       - name: Coletar Alertas Vigentes & Telemetria Rio Jundiá (INEA + Marinha + INMET)
         env:
+          PYTHONPATH: ${{ github.workspace }}
           INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
         run: |
           python scripts/sync_jundia_fast.py || true

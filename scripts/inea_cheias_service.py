@@ -73,15 +73,24 @@ def _now_brt():
     return datetime.now(BRT)
 
 
+def _open_inea_url(url, headers=None, timeout=14):
+    try:
+        from scripts.sync_data import _open_url_resilient
+        return _open_url_resilient(url, headers=headers, timeout=timeout)
+    except ImportError:
+        try:
+            from sync_data import _open_url_resilient
+            return _open_url_resilient(url, headers=headers, timeout=timeout)
+        except ImportError:
+            req = urllib.request.Request(url, headers=headers or {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+            return urllib.request.urlopen(req, context=SSL_CTX, timeout=timeout)
+
+
 def fetch_latest_bulletin_info():
     """Varre a página analise.php do Alerta de Cheias e localiza o boletim diário mais recente."""
     for url in INEA_ANALISE_URLS:
         try:
-            req = urllib.request.Request(
-                url,
-                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
-            )
-            with urllib.request.urlopen(req, context=SSL_CTX, timeout=14) as response:
+            with _open_inea_url(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}, timeout=14) as response:
                 raw_bytes = response.read()
                 try:
                     html = raw_bytes.decode("utf-8")
@@ -109,7 +118,7 @@ def fetch_latest_bulletin_info():
     today_br = _now_brt().strftime("%d/%m/%Y")
     today_file = _now_brt().strftime("%d-%m-%Y")
     return {
-        "disponivel": True,
+        "disponivel": False,
         "arquivo": f"BoletimHidrometeorologico_{today_file}.pdf",
         "data_boletim": today_br,
         "label": f"Boletim Hidrometeorológico {today_br}",
@@ -126,15 +135,15 @@ def download_bulletin_pdf(pdf_url, target_path):
     for _attempt in range(2):
         for u in urls_to_try:
             try:
-                req = urllib.request.Request(
+                with _open_inea_url(
                     u,
                     headers={
                         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
                         "Referer": "https://alertadecheias.inea.rj.gov.br/analise.php",
                         "Cache-Control": "no-cache",
                     },
-                )
-                with urllib.request.urlopen(req, context=SSL_CTX, timeout=22) as response:
+                    timeout=20,
+                ) as response:
                     pdf_bytes = response.read()
                     if len(pdf_bytes) > 5000 and pdf_bytes[:4] == b"%PDF":
                         os.makedirs(os.path.dirname(target_path), exist_ok=True)
@@ -523,13 +532,15 @@ def get_hydro_forecast_summary():
         parsed = parse_inea_bulletin_pdf(OUTPUT_PDF, d0_str)
 
     if not parsed:
-        # Se o mesmo PDF já tiver sido parseado antes com sucesso, reaproveita sem inventar texto
+        # Se o portal INEA oscilar (ou mesmo PDF já estiver extraído), preserva o último boletim válido em disco
         if os.path.exists(OUTPUT_JSON):
             try:
                 prev = json.loads(Path(OUTPUT_JSON).read_text(encoding="utf-8"))
-                if prev.get("fonte_pdf_sha256") == pdf_sha and prev.get("previsao_rh8", {}).get("hoje", {}).get("extraido_pdf"):
-                    prev["data_coleta"] = now.strftime("%Y-%m-%d %H:%M:%S BRT")
-                    prev["bulletin_info"] = info
+                if prev.get("previsao_rh8", {}).get("hoje", {}).get("extraido_pdf"):
+                    same_pdf = bool(pdf_sha and prev.get("fonte_pdf_sha256") == pdf_sha)
+                    if same_pdf:
+                        prev["bulletin_info"] = info
+                    prev["ultima_tentativa_coleta"] = now.strftime("%Y-%m-%d %H:%M:%S BRT")
                     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
                         json.dump(prev, f, ensure_ascii=False, indent=2)
                     return prev

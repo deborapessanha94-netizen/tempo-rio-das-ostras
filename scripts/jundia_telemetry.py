@@ -583,11 +583,11 @@ def fetch_jundia_realtime(data_dir=None, save_10d=False):
         return _fetch_jundia_macae_php()
 
     def _run_combr_10d():
-        raw_10d = _fetch_json("https://alertadecheias.com.br/stations/2241036/10d", timeout=6)
+        raw_10d = _fetch_json("https://alertadecheias.com.br/stations/2241036/10d", timeout=2)
         return _parse_combr_10d(raw_10d, d_dir, save_10d=False)
 
     def _run_combr_full():
-        full_json = _fetch_json("https://alertadecheias.com.br/stations/2241036/full", timeout=5)
+        full_json = _fetch_json("https://alertadecheias.com.br/stations/2241036/full", timeout=2)
         if not (isinstance(full_json, dict) and full_json.get("NIVEL_UTIMO") is not None):
             return None, None
         nv_now = _safe_float(full_json.get("NIVEL_UTIMO"))
@@ -636,15 +636,23 @@ def fetch_jundia_realtime(data_dir=None, save_10d=False):
         ("combr_10d", 1, _run_combr_10d),
         ("combr_full", 0, _run_combr_full),
     ]
+    combr_errs = []
     with ThreadPoolExecutor(max_workers=5) as pool:
         futs = [(tag, prio, pool.submit(fn)) for tag, prio, fn in tasks]
         for tag, prio, fut in futs:
             try:
-                res_obj, dt_obj = fut.result(timeout=12)
+                wait_s = 3 if tag.startswith("combr") else 12
+                res_obj, dt_obj = fut.result(timeout=wait_s)
                 if res_obj and dt_obj:
                     candidates.append((tag, prio, dt_obj, res_obj))
             except Exception as e:
-                print(f"[Jundiá Realtime] Aviso {tag}: {e}")
+                if tag.startswith("combr"):
+                    combr_errs.append((tag, e))
+                else:
+                    print(f"[Jundiá Realtime] Aviso {tag}: {e}")
+    if not candidates and combr_errs:
+        for tag, e in combr_errs:
+            print(f"[Jundiá Realtime] Aviso {tag}: {e}")
 
     result = None
     if candidates:

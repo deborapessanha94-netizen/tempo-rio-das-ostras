@@ -248,17 +248,32 @@ def build_ensemble_wind_hourly(om_hourly, global_nwp_models, mm_slots):
         ens_hourly['apparent_temperature'] = a_out
     return ens_hourly, perfil_vento
 
-def fetch_json(url, timeout=12, retries=3):
+def fetch_json(url, timeout=14, retries=4):
+    import ssl as _ssl
+    import time as _time
+    import urllib.error as _uerr
+    ctx = _ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = _ssl.CERT_NONE
     headers = {'User-Agent': 'MeteoRioDasOstras/2.0 (@tempoemriodasostras; contato@tempo-riodasostras.com.br)'}
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=timeout) as res:
+            with urllib.request.urlopen(req, context=ctx, timeout=timeout) as res:
                 return json.loads(res.read().decode('utf-8'))
+        except _uerr.HTTPError as e:
+            if attempt < retries - 1:
+                ra = e.headers.get("Retry-After") if e.headers else None
+                try:
+                    wait_s = min(45.0, float(ra)) if ra else (6.0 * (2 ** attempt) if e.code in (429, 502, 503, 504) else 2.5)
+                except Exception:
+                    wait_s = 6.0 * (2 ** attempt)
+                _time.sleep(wait_s)
+            else:
+                raise e
         except Exception as e:
             if attempt < retries - 1:
-                import time
-                time.sleep(2)
+                _time.sleep(2.5 * (attempt + 1))
             else:
                 raise e
 
@@ -321,8 +336,11 @@ def fetch_inea_cheias():
     # 2. Consulta tabela geral regional
     try:
         url = "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php"
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
-        with urllib.request.urlopen(req, timeout=10) as res:
+        try:
+            from scripts.sync_data import _open_url_resilient
+        except ImportError:
+            from sync_data import _open_url_resilient
+        with _open_url_resilient(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=12) as res:
             raw_bytes = res.read()
             try:
                 html_doc = raw_bytes.decode('utf-8')
@@ -444,8 +462,11 @@ def fetch_inea_macae_ostras():
         from sync_data import INEA_TREND_MAP, resolve_inea_cotas_ref, normalize_inea_station_link
 
     try:
-        req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        try:
+            from scripts.sync_data import _open_url_resilient
+        except ImportError:
+            from sync_data import _open_url_resilient
+        with _open_url_resilient(url, headers=headers, timeout=12) as resp:
             raw_b = resp.read()
             try:
                 html = raw_b.decode('utf-8')
@@ -1542,17 +1563,47 @@ def run_auto_bulletin_pipeline():
         "&hourly=wave_height,wave_direction,wave_period&forecast_days=8&timezone=America%2FSao_Paulo"
     )
 
+    om_cache_path = DATA_DIR / "open_meteo_cache.json"
+    marine_cache_path = DATA_DIR / "open_meteo_marine_cache.json"
+    om = None
     try:
         om = fetch_json(url_om)
+        try:
+            om_cache_path.write_text(json.dumps({"cached_at_epoch": now_dt.timestamp(), "payload": om}, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
     except Exception as e:
-        print(f"[ERRO] Falha ao carregar Open-Meteo: {e}")
-        return False
+        print(f"[AVISO] Open-Meteo indisponível nesta chamada ({e}) — tentando cache local/NWP global...")
+        if om_cache_path.exists():
+            try:
+                c_obj = json.loads(om_cache_path.read_text(encoding="utf-8"))
+                age_h = (now_dt.timestamp() - float(c_obj.get("cached_at_epoch") or 0)) / 3600.0
+                if age_h <= 48.0 and isinstance(c_obj.get("payload"), dict) and c_obj["payload"].get("daily"):
+                    om = c_obj["payload"]
+                    print(f"[CACHE] Usando data/open_meteo_cache.json ({age_h:.1f}h de idade).")
+            except Exception:
+                om = None
+        if om is None:
+            print(f"[ERRO] Falha ao carregar Open-Meteo sem cache disponível: {e}")
+            return False
 
     try:
         marine = fetch_json(url_marine)
+        try:
+            marine_cache_path.write_text(json.dumps({"cached_at_epoch": now_dt.timestamp(), "payload": marine}, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
     except Exception as e:
-        print(f"[AVISO] Falha ao carregar Marine API (usando estimativa): {e}")
         marine = None
+        if marine_cache_path.exists():
+            try:
+                mc_obj = json.loads(marine_cache_path.read_text(encoding="utf-8"))
+                if (now_dt.timestamp() - float(mc_obj.get("cached_at_epoch") or 0)) / 3600.0 <= 48.0:
+                    marine = mc_obj.get("payload")
+            except Exception:
+                marine = None
+        if marine is None:
+            print(f"[AVISO] Falha ao carregar Marine API (usando estimativa): {e}")
 
     # Busca INEA, INMET Avisos, Previsão INMET, Meteograma Dinâmico INMET e CPTEC/INPE
     inea_stations = fetch_inea_cheias()

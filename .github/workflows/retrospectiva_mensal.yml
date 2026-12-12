@@ -2,8 +2,9 @@ name: Retrospectiva Mensal do Clima Oficial (Todo dia 01 às 06:00 BRT)
 
 on:
   schedule:
-    # 06:00 BRT (Horário de Brasília, UTC-3) = 09:00 UTC todo dia 01 de cada mês
-    - cron: '0 9 1 * *'
+    # 06:18 BRT dia 01 + backup 08:23 BRT dia 02 (minutos off-peak)
+    - cron: '18 9 1 * *'
+    - cron: '23 11 2 * *'
   workflow_dispatch:
     inputs:
       mes_ano:
@@ -30,7 +31,7 @@ jobs:
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.13'
 
       - name: Instalar Dependências e FFmpeg
         run: |

@@ -942,9 +942,9 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
 
     def _describe_high(a_obj):
         if not a_obj:
-            return "Alta Subtropical do Atlântico Sul"
+            return ("Alta Subtropical do Atlântico Sul", "no oceano a sudeste da costa")
         hpa_s = f" ({a_obj['hpa']} hPa)" if a_obj.get("hpa") else ""
-        lat_a, lon_a = float(a_obj.get("lat", -30.0)), float(a_obj.get("lon", -35.0))
+        lat_a = float(a_obj["lat"]) if a_obj.get("lat") is not None else -30.0; lon_a = float(a_obj["lon"]) if a_obj.get("lon") is not None else -35.0
         if lat_a <= -30.0 and lon_a <= -38.0:
             pos_s = "no oceano ao largo da costa Sul"
         elif lon_a >= -25.0:
@@ -998,8 +998,8 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
 
     # Parágrafo 3: demais sistemas presentes NA CARTA (Altas A pós-frontal/ASAS, baixas/instabilidade interior, ZCIT)
     other_highs = sorted(
-        [a for a in altas if -44.0 <= a["lat"] <= -12.0 and a.get("hpa")],
-        key=lambda x: x["lon"],
+        [a for a in altas if a.get("lat") is not None and -44.0 <= float(a["lat"]) <= -12.0 and a.get("hpa")],
+        key=lambda x: float(x["lon"]) if x.get("lon") is not None else 0.0,
     )
     highs_notes = []
     if frente_delta or frente_se:
@@ -1016,7 +1016,7 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
                     "regulam o gradiente de pressão e impulsionam o transporte de umidade marítima em direção à costa."
                 )
     else:
-        interior_lows = [b for b in baixas if -26.0 <= b["lat"] <= -4.0 and -66.0 <= b["lon"] <= -45.0 and b.get("hpa")]
+        interior_lows = [b for b in baixas if b.get("lat") is not None and b.get("lon") is not None and -26.0 <= float(b["lat"]) <= -4.0 and -66.0 <= float(b["lon"]) <= -45.0 and b.get("hpa")]
         if interior_lows:
             il_rng = _fmt_hpa_range([b["hpa"] for b in interior_lows])
             highs_notes.append(

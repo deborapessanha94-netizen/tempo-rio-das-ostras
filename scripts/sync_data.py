@@ -5,6 +5,7 @@ Extrai dados oficiais em tempo real e salva em data/*.json para disponibilizaÃ§Ã
 mesmo com o computador pessoal desligado.
 """
 
+import urllib.parse
 import urllib.request
 import ssl
 import json
@@ -312,22 +313,44 @@ def sync_inmet_alerts():
     except Exception as e:
         print(f"Aviso ao sincronizar avisos INMET: {e}")
 
+def _build_inea_proxy_url(target_url: str) -> str | None:
+    proxy_base = os.environ.get("INEA_PROXY_URL", "").strip()
+    if not proxy_base:
+        return None
+    quoted = urllib.parse.quote(target_url, safe="")
+    if "{url}" in proxy_base:
+        return proxy_base.replace("{url}", quoted)
+    sep = "&url=" if "?" in proxy_base else "?url="
+    return f"{proxy_base}{sep}{quoted}"
+
+
 def _open_url_resilient(url, headers=None, timeout=14):
-    """Abre URL oficial do INEA com SSL fallback e tentativa HTTP se HTTPS falhar."""
+    """Abre URL oficial (inclusive INEA) com fallback HTTP, proxy brasileiro (INEA_PROXY_URL) e SSL tolerante."""
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
+    is_inea = "inea.rj.gov.br" in url
+    proxy_url = _build_inea_proxy_url(url) if is_inea else None
+
     candidates = [url]
     if url.startswith("https://alertadecheias.inea.rj.gov.br/"):
         candidates.append("http://" + url[len("https://"):])
+    if proxy_url:
+        candidates.append(proxy_url)
+
     last_err = None
     for cand in candidates:
+        is_proxy = bool(proxy_url and cand == proxy_url)
+        eff_timeout = timeout if (is_proxy or not proxy_url) else min(timeout, 9)
         try:
-            req = urllib.request.Request(cand, headers=headers or {})
-            return urllib.request.urlopen(req, context=ctx, timeout=timeout)
-        except Exception as exc:
-            last_err = exc
-    raise last_err if last_err else RuntimeError(f"Falha ao abrir {url}")
+            req = urllib.request.Request(
+                cand,
+                headers=headers or {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'},
+            )
+            return urllib.request.urlopen(req, context=ctx, timeout=eff_timeout)
+        except Exception as e:
+            last_err = e
+    raise last_err
 
 
 def sync_inea_cheias():

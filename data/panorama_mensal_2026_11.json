@@ -1,0 +1,92 @@
+{
+  "mes_nome": "Novembro",
+  "ano": 2026,
+  "ano_mes": "2026-11",
+  "gerado_em": "12/12/2026 08:26:53",
+  "resumo": {
+    "ano_mes": "2026-11",
+    "ano": 2026,
+    "mes_num": 11,
+    "mes_nome": "Novembro",
+    "rotulo_mes": "Novembro/2026 (30 dias)",
+    "dias_registrados": 30,
+    "dias_com_chuva": 25,
+    "chuva_total_media_mm": 208.3,
+    "chuva_maior_estacao_mm": 291.3,
+    "chuva_maior_estacao_nome": "Rocha Leão / REBIO União",
+    "estacoes_totais_mes": {
+      "IRIODA17": 145.3,
+      "IRIODA6": 25.4,
+      "IRIODA16": 266.4,
+      "IRIODA15": 291.3,
+      "ICASIM5": 122.2,
+      "PCD18789": 169.6
+    },
+    "dia_mais_chuvoso": "16/11/2026 (23.8 mm na média / 40.9 mm máx)",
+    "vento_vel_media_kmh": 17.7,
+    "vento_vel_max_kmh": 65.5,
+    "vento_dir_predominante": "ONO",
+    "vento_rajada_max_kmh": 73.4,
+    "vento_rajada_max_detalhe": "73.4 km/h em 07/11/2026 às 17:00 (Praia da Tartaruga)",
+    "temp_min_c": 17.6,
+    "temp_max_c": 34.0,
+    "sistema_atuante_mes": "Sistemas atuantes em Novembro/2026 (30 dias): Alta Subtropical do Atlântico Sul (ASAS) (9 dias); Cavado Costeiro / Instabilidade Local (8 dias); Passagem de Frente Fria / Sistema Frontal (7 dias); Cavado Costeiro / Convergência de Umidade (5 dias); Circulação Marítima Pós-Frontal (SE/S) (1 dia).",
+    "caracteristicas_mes": "Resumo de Novembro/2026 (30 dias): Chuva acumulada média na rede de 208.3 mm em 25 dias com chuva (Acumulados nas estações: Praia da Tartaruga: 145.3 mm | Costazul (Escola Jacinto): 25.4 mm | Cantagalo / Extensão do Bosque: 266.4 mm | Rocha Leão / REBIO União: 291.3 mm | Praiamar / Divisa Sul: 122.2 mm | Palmital (PCD 18789): 169.6 mm) | Dia mais chuvoso: 16/11/2026 (23.8 mm na média / 40.9 mm máx) | Vento médio mensal: 17.7 km/h, velocidade máxima sustentada: 65.5 km/h (07/11/2026), direção predominante: ONO e rajada máxima do mês: 73.4 km/h em 07/11/2026 às 17:00 (Praia da Tartaruga) | Extremos térmicos no mês: mínima de 17.6°C e máxima de 34.0°C."
+  },
+  "ranking": [
+    {
+      "id": "IRIODA15",
+      "nome": "Rocha Leão / REBIO União",
+      "regiao": "Região Rural",
+      "badge": "Região Rural",
+      "val_mm": 291.3,
+      "pos": 1,
+      "bar_pct": 100
+    },
+    {
+      "id": "IRIODA16",
+      "nome": "Cantagalo / Bosque",
+      "regiao": "Região Central",
+      "badge": "Região Central",
+      "val_mm": 266.4,
+      "pos": 2,
+      "bar_pct": 91
+    },
+    {
+      "id": "PCD18789",
+      "nome": "Palmital (PCD 18789)",
+      "regiao": "Região Rural",
+      "badge": "Região Rural",
+      "val_mm": 169.6,
+      "pos": 3,
+      "bar_pct": 58
+    },
+    {
+      "id": "IRIODA17",
+      "nome": "Praia da Tartaruga",
+      "regiao": "Orla / Sede",
+      "badge": "Orla / Sede",
+      "val_mm": 145.3,
+      "pos": 4,
+      "bar_pct": 50
+    },
+    {
+      "id": "ICASIM5",
+      "nome": "Praiamar / Divisa Sul",
+      "regiao": "Divisa Sul",
+      "badge": "Divisa Sul",
+      "val_mm": 122.2,
+      "pos": 5,
+      "bar_pct": 42
+    },
+    {
+      "id": "IRIODA6",
+      "nome": "Costazul (Escola Jacinto)",
+      "regiao": "Orla Central",
+      "badge": "Orla Central",
+      "val_mm": 25.4,
+      "pos": 6,
+      "bar_pct": 15
+    }
+  ]
+}

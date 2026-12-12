@@ -402,6 +402,20 @@ def compute_and_save_heat_indices(
                 hourly_om = (json.loads(r.read().decode("utf-8"))).get("hourly", {})
         except Exception:
             hourly_om = {}
+            om_cache = data_path / "open_meteo_cache.json"
+            if om_cache.exists():
+                try:
+                    c_obj = json.loads(om_cache.read_text(encoding="utf-8"))
+                    hourly_om = ((c_obj.get("payload") or {}).get("hourly")) or {}
+                except Exception:
+                    hourly_om = {}
+            om_cache = data_path / "open_meteo_cache.json"
+            if om_cache.exists():
+                try:
+                    c_obj = json.loads(om_cache.read_text(encoding="utf-8"))
+                    hourly_om = ((c_obj.get("payload") or {}).get("hourly")) or {}
+                except Exception:
+                    hourly_om = {}
 
     # Organiza série horária por dia ISO
     times = (hourly_om or {}).get("time") or []

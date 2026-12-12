@@ -9,6 +9,7 @@ import datetime
 import gzip
 import json
 import os
+import re
 import urllib.request
 from pathlib import Path
 
@@ -322,6 +323,26 @@ def sync_powerbi_balneabilidade(data_dir=None):
     }
 
     out_path = data_dir / "balneabilidade.json"
+    if out_path.exists():
+        try:
+            prev_data = json.loads(out_path.read_text(encoding="utf-8"))
+            prev_iso = str(prev_data.get("data_coleta_iso") or "").strip()
+            new_iso = str(output.get("data_coleta_iso") or "").strip()
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", prev_iso) and re.match(r"^\d{4}-\d{2}-\d{2}$", new_iso) and prev_iso > new_iso:
+                print(
+                    f"AVISO: Power BI INEA defasado ({output['data_boletim_curta']}) frente ao boletim PDF oficial "
+                    f"({prev_data.get('data_boletim_curta') or prev_iso}) — mantendo dados mais recentes."
+                )
+                return prev_data
+            if prev_iso == new_iso:
+                if prev_data.get("url_boletim_pdf"):
+                    output["url_boletim_pdf"] = prev_data["url_boletim_pdf"]
+                if prev_data.get("pagina_boletim_pdf"):
+                    output["pagina_boletim_pdf"] = prev_data["pagina_boletim_pdf"]
+                output["data_amostragem"] = output["data_boletim_curta"]
+        except Exception:
+            pass
+
     out_path.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"OK: balneabilidade.json sincronizado via Power BI INEA ({proprias_cnt}/{len(pontos)} próprias • coleta {output['data_boletim_curta']})")
     return output

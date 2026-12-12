@@ -236,12 +236,12 @@ const LOGO_LIGHT = './img/logo-dark-text.png';
 const LOGO_DARK = './img/logo-transparent.png';
 
 const PANORAMA_SLIDES = [
-  { title: 'Abertura Oficial • Os 3 Grandes Números', file: 'lamina_01_abertura_outubro_2026.png' },
-  { title: 'Volume Total de Chuva e Pico do Mês', file: 'lamina_02_volume_chuva_outubro_2026.png' },
-  { title: 'Ranking de Chuva por Bairro / Estação', file: 'lamina_03_ranking_estacoes_outubro_2026.png' },
-  { title: 'Ventos e Extremos Térmicos', file: 'lamina_04_ventos_extremos_termicos_outubro_2026.png' },
-  { title: 'O Que Comandou o Tempo (Sistemas)', file: 'lamina_05_sistemas_meteorologicos_outubro_2026.png' },
-  { title: 'Encerramento Oficial e Chamada de Ação', file: 'lamina_06_encerramento_oficial_outubro_2026.png' },
+  { title: 'Abertura Oficial • Os 3 Grandes Números', file: 'lamina_01_abertura.png' },
+  { title: 'Volume Total de Chuva e Pico do Mês', file: 'lamina_02_volume_chuva.png' },
+  { title: 'Ranking de Chuva por Bairro / Estação', file: 'lamina_03_ranking_estacoes.png' },
+  { title: 'Ventos e Extremos Térmicos', file: 'lamina_04_ventos_extremos_termicos.png' },
+  { title: 'O Que Comandou o Tempo (Sistemas)', file: 'lamina_05_sistemas_meteorologicos.png' },
+  { title: 'Encerramento Oficial e Chamada de Ação', file: 'lamina_06_encerramento_oficial.png' },
 ];
 
 function formatDateBr(iso: string): string {
@@ -7628,7 +7628,7 @@ export default function App() {
                         <strong className="text-rose-700 dark:text-rose-400">Vermelho:</strong> Imprópria / Não recomendada
                       </span>
                     </div>
-                    <span>Fonte: Boletim Oficial de Balneabilidade do Estado do RJ — Página 13</span>
+                    <span>Fonte: Boletim Oficial de Balneabilidade do Estado do RJ — Página {balneabilidade?.pagina_boletim_pdf || 13}</span>
                   </div>
                 </div>
 

@@ -39,15 +39,28 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 WUNDERGROUND_API_KEY = "ff90f212a6984a7390f212a698ea73cc"
 
 def fetch_url(url, timeout=12, is_json=False):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, context=SSL_CTX, timeout=timeout) as res:
-        content = res.read()
-        if is_json:
-            return json.loads(content.decode('utf-8'))
+    if "inea.rj.gov.br" in url:
         try:
-            return content.decode('utf-8')
-        except UnicodeDecodeError:
-            return content.decode('latin1', errors='replace')
+            try:
+                from scripts.sync_data import _open_url_resilient
+            except ImportError:
+                from sync_data import _open_url_resilient
+            with _open_url_resilient(url, headers=HEADERS, timeout=timeout) as res:
+                content = res.read()
+        except ImportError:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, context=SSL_CTX, timeout=timeout) as res:
+                content = res.read()
+    else:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, context=SSL_CTX, timeout=timeout) as res:
+            content = res.read()
+    if is_json:
+        return json.loads(content.decode('utf-8'))
+    try:
+        return content.decode('utf-8')
+    except UnicodeDecodeError:
+        return content.decode('latin1', errors='replace')
 
 def safe_float(val, default=0.0):
     if val is None:

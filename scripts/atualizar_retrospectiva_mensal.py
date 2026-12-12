@@ -672,6 +672,7 @@ def render_all_slides_and_video(summary):
                 cmd = [
                     browser_bin,
                     "--headless=new",
+                    "--no-sandbox",
                     "--disable-gpu",
                     f"--window-size={width},{height}",
                     "--virtual-time-budget=2000",
@@ -696,10 +697,10 @@ def render_all_slides_and_video(summary):
         with open(concat_txt, "w", encoding="utf-8") as f:
             for idx in range(1, 7):
                 p = (STORIES_DIR / slide_names[idx - 1]).resolve()
-                f.write(f"file '{str(p).replace('\\', '/')}'\n")
+                f.write(f"file '{p.as_posix()}'\n")
                 f.write("duration 7.8\n")
             last_p = (STORIES_DIR / slide_names[-1]).resolve()
-            f.write(f"file '{str(last_p).replace('\\', '/')}'\n")
+            f.write(f"file '{last_p.as_posix()}'\n")
 
         cmd_ff = [
             ffmpeg_bin,

@@ -515,6 +515,7 @@ export interface BalneabilidadeDataset {
   url_boletim_pdf?: string;
   url_seirhi?: string;
   boletim_numero?: number;
+  pagina_boletim_pdf?: number;
   data_amostragem?: string;
   data_coleta_iso?: string;
   data_coleta_br?: string;

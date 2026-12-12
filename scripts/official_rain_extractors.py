@@ -71,10 +71,32 @@ VIME_CAPE_BINS = [
 ]
 
 
-def _fetch_bytes(url, headers=None, timeout=14):
-    req = urllib.request.Request(url, headers=headers or HEADERS)
-    with urllib.request.urlopen(req, context=SSL_CTX, timeout=timeout) as r:
-        return r.read()
+def _fetch_bytes(url, headers=None, timeout=14, retries=3):
+    import urllib.error as _uerr
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=headers or HEADERS)
+            with urllib.request.urlopen(req, context=SSL_CTX, timeout=timeout) as r:
+                return r.read()
+        except _uerr.HTTPError as e:
+            last_err = e
+            if attempt < retries - 1 and e.code in (429, 502, 503, 504):
+                ra = e.headers.get("Retry-After") if e.headers else None
+                try:
+                    wait_s = min(35.0, float(ra)) if ra else (4.0 * (2 ** attempt))
+                except Exception:
+                    wait_s = 4.0 * (2 ** attempt)
+                time.sleep(wait_s)
+            else:
+                raise
+        except Exception as e:
+            last_err = e
+            if attempt < retries - 1:
+                time.sleep(1.5 * (attempt + 1))
+            else:
+                raise
+    raise last_err
 
 
 def _fetch_json(url, headers=None, timeout=14):
