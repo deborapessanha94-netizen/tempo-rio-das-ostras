@@ -1,10 +1,10 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "12/12 (Sábado) a 19/12 (Sábado)",
-  "emissao": "12/12/2026 às 08:42h",
-  "emissao_iso": "2026-12-12T08:42:20-03:00",
-  "generation_epoch_ms": 1797075740869,
-  "informe_alerta": "ESTADO DE ATENÇÃO para o Rio Jundiá (nível atual 2.02 m). Alerta Amarelo de Tempestade do INMET (nº 56668) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Segunda-feira (14/12) e Terça-feira (15/12), há Alerta Amarelo de Tempestade do INMET (nº 56682 e nº 56679) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 26.8 mm (e 86.3 mm nos 8 dias), com máxima alcançando 37°C.",
+  "emissao": "12/12/2026 às 08:22h",
+  "emissao_iso": "2026-12-12T08:22:40-03:00",
+  "generation_epoch_ms": 1797075425915,
+  "informe_alerta": "ESTADO DE ATENÇÃO para o Rio Jundiá (nível atual 2.02 m). Alerta Amarelo de Tempestade do INMET (nº 56668) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Segunda-feira (14/12) e Terça-feira (15/12), há Alerta Amarelo de Tempestade do INMET (nº 56682 e nº 56679) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 26.8 mm (e 94.2 mm nos 8 dias), com máxima alcançando 37°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
@@ -6489,9 +6489,9 @@
     {
       "tipo": "hidrologico",
       "titulo": "Rio Jundiá (INEA)",
-      "status": "Atenção",
+      "status": "ATENÇÃO",
       "badge": "warning",
-      "detalhe": "Cota: 2.02 m (Calha a 2,84 m)",
+      "detalhe": "Cota: 2,02 m (71% da calha • Transbordo: 2,84 m)",
       "impacto": "Calha em vazante contínua com escoamento normalizado. Sem risco imediato de transbordamento."
     },
     {
@@ -13739,7 +13739,7 @@
       "risco_sab": "ATENÇÃO",
       "risco_dom": "NORMAL",
       "risco_seg": "NORMAL",
-      "impactos": "Monitoramento da calha do Rio Jundiá (2.02 m); calha em regime seguro de vazante contínua com escoamento livre.",
+      "impactos": "Monitoramento da calha do Rio Jundiá (2,02 m); calha em regime seguro de vazante contínua com escoamento livre.",
       "acoes": "Monitoramento contínuo das áreas ribeirinhas e prontidão técnica preventiva."
     },
     {
