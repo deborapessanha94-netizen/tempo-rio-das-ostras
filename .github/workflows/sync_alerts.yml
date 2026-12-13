@@ -9,9 +9,12 @@ on:
       - main
     paths:
       - 'scripts/marinha_service.py'
+      - 'scripts/inmet_carta_service.py'
       - 'scripts/sync_data.py'
       - 'scripts/jundia_telemetry.py'
       - 'scripts/sync_jundia_fast.py'
+      - 'scripts/publish_daily_images_site.py'
+      - 'scripts/card_generators_6k.py'
       - '.github/workflows/sync_alerts.yml'
 
 concurrency:
@@ -24,7 +27,7 @@ permissions:
 jobs:
   sync-alerts:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout do Repositório
         uses: actions/checkout@v4
@@ -45,13 +48,34 @@ jobs:
           python scripts/marinha_service.py || true
           python scripts/sync_data.py --alerts-only || true
 
-      - name: Publicar Alertas e Telemetria Atualizados no Repositório
+      - name: Verificar Mudança em Carta Sinótica, Alertas ou Turno
+        id: img_guard
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python scripts/publish_daily_images_site.py --check-guard-only --turno=auto
+
+      - name: Instalar Dependências Gráficas (Somente se Novo Card for Necessário)
+        if: steps.img_guard.outputs.should_run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow numpy matplotlib pypdf pypdfium2 || true
+
+      - name: Regerar Cards 6K Atualizados (Carta Sinótica / Alertas / Turno)
+        if: steps.img_guard.outputs.should_run == 'true'
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
+        run: |
+          python scripts/publish_daily_images_site.py --turno=auto || true
+
+      - name: Publicar Alertas, Cartas, Cards 6K e Telemetria no Repositório
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json data/acumulados_estacoes.json data/inea_cheias.json data/inea_macae_ostras.json data/inea_jundia_10d.json data/boletim_metadata.json img/marinha/
+          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json data/acumulados_estacoes.json data/inea_cheias.json data/inea_macae_ostras.json data/inea_jundia_10d.json data/boletim_metadata.json data/imagens_diarias.json img/marinha/ img/imagens_diarias/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(alerts): sincronizacao rapida Rio Jundia, Marinha e INMET [skip ci]"
+            git commit -m "chore(alerts): sincronizacao rapida Rio Jundia, Marinha, INMET e Cards 6K [skip ci]"
             for attempt in 1 2 3; do
               if git push origin main; then
                 exit 0
