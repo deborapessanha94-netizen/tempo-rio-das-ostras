@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "14/12/2026 às 06:28 BRT",
-  "atualizado_em_utc": "2026-12-14T09:28:27Z",
-  "boletim_emissao": "13/12/2026 às 22:59h",
+  "atualizado_em_brt": "14/12/2026 às 07:10 BRT",
+  "atualizado_em_utc": "2026-12-14T10:10:28Z",
+  "boletim_emissao": "14/12/2026 às 07:05h",
   "data_alvo_iso": "2026-12-14",
   "data_alvo_br": "14/12/2026",
   "dia_semana": "Segunda-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 17,
   "grupos_chaves": {
-    "diario_06_18": "2026-12-14_06h_INMET_2026121300.png_51bfa2c5_63cc52_1987e695",
-    "semanal_domingo": "sem_v3_2026-12-14_94a8ad1ec64f",
+    "diario_06_18": "2026-12-14_06h_INMET_2026121300.png_51bfa2c5_63cc52_5ce23344",
+    "semanal_domingo": "sem_v3_2026-12-14_8aac835b3029",
     "balneabilidade": "b_2026-12-08_ab5352cda3fe",
     "mensal_elnino": "2026-12",
     "institucionais": "inst_v1_clean"
@@ -87,17 +87,17 @@
       "categoria": "vento",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Registro de Ventos — IRIODA17 - Praia da Tartaruga",
-      "subtitulo": "Maior pico hoje: rajada de 11,2 km/h · Stories 6K",
+      "titulo": "Registro de Ventos — IRIODA6 - Escola Jacinto (Costazul)",
+      "subtitulo": "Maior pico hoje: rajada de 14,8 km/h · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
       "download_filename": "VENTOS_14_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: vento de 9,4 km/h e rajada máxima de 11,2 km/h.",
+      "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): vento de 9,7 km/h e rajada máxima de 14,8 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 421304,
+      "tamanho_bytes": 448734,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 49080
+      "thumb_bytes": 50490
     },
     {
       "id": "acumulados_24h",
@@ -112,9 +112,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,3 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2233164,
+      "tamanho_bytes": 2233457,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 92870
+      "thumb_bytes": 92914
     },
     {
       "id": "carta_sinotica_01",
@@ -161,11 +161,11 @@
       "download_filename": "PANORAMA_SEMANAL_14_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Terça-feira 15/12 (23°C a 35°C): Sol com poucas nuvens; chuva muito fraca ou chuvisco passageiro principalmente pela manhã (0,4 mm · 62%). Ventos fracos, com rajadas moderadas de até 36 km/h. | Quarta-feira 16/12 (21°C a 33°C): Muitas nuvens e nebulosidade variável; chuva moderada (chance de pancadas pontuais e trovoadas) concentrada no período da noite (24,4 mm · 100%). Ventos fracos, com rajadas moderadas a fortes de até 47 km/h. | Quinta-feira 17/12 (23°C a 27°C): Muitas nuvens e nebulosidade variável; chuva moderada e intermitente entre a tarde e a noite (18,2 mm · 96%). Ventos fracos, com rajadas de até 16 km/h. | Sexta-feira 18/12 (23°C a 27°C): Céu nublado a parcialmente nublado; chuva fraca entre madrugada e tarde (5,0 mm · 64%). Ventos fracos a moderados, com rajadas de até 21 km/h. | Sábado 19/12 (23°C a 30°C): Parcialmente nublado com aberturas de sol; chuva fraca (chance de pancadas pontuais e trovoadas) entre a tarde e a noite (2,3 mm · 70%). Ventos fracos a moderados, com rajadas de até 26 km/h. | Domingo 20/12 (23°C a 31°C): Parcialmente nublado com aberturas de sol; chuva muito fraca ou chuvisco passageiro durante a madrugada (0,7 mm · 59%). Ventos fracos, com rajadas moderadas de até 31 km/h.",
+      "texto_resumo": "Terça-feira 15/12 (23°C a 35°C): Sol com poucas nuvens; chuva muito fraca ou chuvisco passageiro principalmente pela manhã (0,3 mm · 62%). Ventos fracos, com rajadas moderadas de até 36 km/h. | Quarta-feira 16/12 (21°C a 33°C): Muitas nuvens e nebulosidade variável; chuva moderada (chance de pancadas pontuais e trovoadas) concentrada no período da noite (21,8 mm · 100%). Ventos fracos, com rajadas moderadas a fortes de até 47 km/h. | Quinta-feira 17/12 (23°C a 27°C): Muitas nuvens e nebulosidade variável; chuva moderada e intermitente entre a tarde e a noite (17,8 mm · 100%). Ventos fracos, com rajadas de até 16 km/h. | Sexta-feira 18/12 (23°C a 27°C): Céu nublado a parcialmente nublado; chuva fraca entre madrugada e tarde (5,4 mm · 80%). Ventos fracos a moderados, com rajadas de até 21 km/h. | Sábado 19/12 (23°C a 30°C): Parcialmente nublado com aberturas de sol; chuva fraca (chance de pancadas pontuais e trovoadas) entre a tarde e a noite (2,3 mm · 92%). Ventos fracos a moderados, com rajadas de até 26 km/h. | Domingo 20/12 (23°C a 31°C): Parcialmente nublado com aberturas de sol; chuva muito fraca ou chuvisco passageiro durante a madrugada (0,7 mm · 80%). Ventos fracos, com rajadas moderadas de até 31 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 954500,
+      "tamanho_bytes": 953695,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 152706
+      "thumb_bytes": 152446
     },
     {
       "id": "post_sinotica_01",
@@ -212,11 +212,11 @@
       "download_filename": "CARROSSEL_03_MODELAGEM_14_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na terça-feira (15/12) atua o regime de escoamento pré-frontal quente (borda da asas), determinando contenção/declínio de temperatura (23°C a 35°C) e precipitação estimada em chuva muito fraca ou chuvisco (0.4 mm (P50) • P25–P90: 0.0–1.4 mm (62%)) (sem avisos meteorológicos vigentes). Na quarta-feira (16/12) e na quinta-feira (17/12), o padrão de aproximação / passagem de frente fria mantém variação de nuvens e chuva prevista de 24.4 mm (P50) • P25–P90: 9.2–60.0 mm (100%) (sem avisos meteorológicos vigentes) e 18.2 mm (P50) • P25–P90: 12.6–30.7 mm (96%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.6 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na terça-feira (15/12) atua o regime de escoamento pré-frontal quente (borda da asas), determinando contenção/declínio de temperatura (23°C a 35°C) e precipitação estimada em chuva muito fraca ou chuvisco (0.3 mm (P50) • P25–P90: 0.0–1.4 mm (62%)) (sem avisos meteorológicos vigentes). Na quarta-feira (16/12) e na quinta-feira (17/12), o padrão de aproximação / passagem de frente fria mantém variação de nuvens e chuva prevista de 21.8 mm (P50) • P25–P90: 7.6–60.0 mm (100%) (sem avisos meteorológicos vigentes) e 17.8 mm (P50) • P25–P90: 10.1–30.7 mm (100%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.6 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
       "arquivo_rel": "img/imagens_diarias/post_modelagem_03.png",
-      "tamanho_bytes": 768642,
+      "tamanho_bytes": 769869,
       "thumb_rel": "img/imagens_diarias/thumbs/post_modelagem_03.webp",
-      "thumb_bytes": 127218
+      "thumb_bytes": 127042
     },
     {
       "id": "balneabilidade_story",
