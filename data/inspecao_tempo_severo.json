@@ -7,6 +7,66 @@
   "cidade": "Rio das Ostras - RJ",
   "dias_inspecionados": [
     {
+      "data_iso": "2026-12-13",
+      "data_br": "13/12/2026",
+      "dia_semana": "Domingo",
+      "alerta_ativo": false,
+      "alerta_rotulo": "Sem alertas severos vigentes",
+      "alerta_id": null,
+      "alerta_cor": null,
+      "alerta_riscos": null,
+      "granizo": false,
+      "granizo_detalhe": "Sem previsão de granizo.",
+      "chuva": {
+        "media_continua_modelos_mm": 2.2,
+        "teto_tempestade_alerta_mm": 10.0,
+        "faixa_completa_txt": "2.2 mm",
+        "taxa_horaria_pico": "< 5 mm/h",
+        "janela_critica_horaria": "00:00 às 24:00h",
+        "distribuicao_geografica": {
+          "orla_costeira": {
+            "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
+            "volume_estimado": "1.7 a 2.4 mm",
+            "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
+          },
+          "centro_urbano": {
+            "regiao": "Centro Urbano & Baixadas",
+            "volume_estimado": "2.2 a 10.0 mm",
+            "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
+          },
+          "regiao_rural": {
+            "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
+            "volume_estimado": "2.8 a 3.3 mm",
+            "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
+          }
+        },
+        "hidrologia_jundia": {
+          "cota_atual_m": "1.76",
+          "cota_transbordo_m": "2.84",
+          "margem_segura_m": "1.08 m",
+          "status": "VIGILÂNCIA",
+          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento.",
+          "tendencia": "Estável",
+          "ultima_leitura": "13/12/2026 10:45",
+          "ocupacao_calha_pct": 62
+        }
+      },
+      "vento": {
+        "rajada_faixa": "Até 26 km/h",
+        "rajada_pico_modelado_kmh": 26.0,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 14:00)",
+        "direcao_pico": "Sudeste (SE)",
+        "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
+        "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
+        "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
+      },
+      "instrucoes_seguranca": [
+        "Em caso de rajadas de vento intensas, não se abrigue sob árvores nem estacione veículos próximos a torres de transmissão e outdoors.",
+        "Evite utilizar aparelhos elétricos conectados à tomada durante tempestades com incidência de descargas atmosféricas.",
+        "Em caso de emergência ou alagamentos pontuais, acione a Defesa Civil Municipal pelo telefone 199 ou o Corpo de Bombeiros pelo 193."
+      ]
+    },
+    {
       "data_iso": "2026-12-14",
       "data_br": "14/12/2026",
       "dia_semana": "Segunda-feira",
@@ -44,8 +104,11 @@
           "cota_atual_m": "1.76",
           "cota_transbordo_m": "2.84",
           "margem_segura_m": "1.08 m",
-          "status": "Vigilância",
-          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
+          "status": "VIGILÂNCIA",
+          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento.",
+          "tendencia": "Estável",
+          "ultima_leitura": "13/12/2026 10:45",
+          "ocupacao_calha_pct": 62
         }
       },
       "vento": {
@@ -101,8 +164,11 @@
           "cota_atual_m": "1.76",
           "cota_transbordo_m": "2.84",
           "margem_segura_m": "1.08 m",
-          "status": "Vigilância",
-          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
+          "status": "VIGILÂNCIA",
+          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento.",
+          "tendencia": "Estável",
+          "ultima_leitura": "13/12/2026 10:45",
+          "ocupacao_calha_pct": 62
         }
       },
       "vento": {
@@ -158,8 +224,11 @@
           "cota_atual_m": "1.76",
           "cota_transbordo_m": "2.84",
           "margem_segura_m": "1.08 m",
-          "status": "Vigilância",
-          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
+          "status": "VIGILÂNCIA",
+          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento.",
+          "tendencia": "Estável",
+          "ultima_leitura": "13/12/2026 10:45",
+          "ocupacao_calha_pct": 62
         }
       },
       "vento": {
@@ -215,8 +284,11 @@
           "cota_atual_m": "1.76",
           "cota_transbordo_m": "2.84",
           "margem_segura_m": "1.08 m",
-          "status": "Vigilância",
-          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
+          "status": "VIGILÂNCIA",
+          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento.",
+          "tendencia": "Estável",
+          "ultima_leitura": "13/12/2026 10:45",
+          "ocupacao_calha_pct": 62
         }
       },
       "vento": {
@@ -272,8 +344,11 @@
           "cota_atual_m": "1.76",
           "cota_transbordo_m": "2.84",
           "margem_segura_m": "1.08 m",
-          "status": "Vigilância",
-          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
+          "status": "VIGILÂNCIA",
+          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento.",
+          "tendencia": "Estável",
+          "ultima_leitura": "13/12/2026 10:45",
+          "ocupacao_calha_pct": 62
         }
       },
       "vento": {
@@ -329,8 +404,11 @@
           "cota_atual_m": "1.76",
           "cota_transbordo_m": "2.84",
           "margem_segura_m": "1.08 m",
-          "status": "Vigilância",
-          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
+          "status": "VIGILÂNCIA",
+          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento.",
+          "tendencia": "Estável",
+          "ultima_leitura": "13/12/2026 10:45",
+          "ocupacao_calha_pct": 62
         }
       },
       "vento": {
@@ -386,8 +464,11 @@
           "cota_atual_m": "1.76",
           "cota_transbordo_m": "2.84",
           "margem_segura_m": "1.08 m",
-          "status": "Vigilância",
-          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
+          "status": "VIGILÂNCIA",
+          "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento.",
+          "tendencia": "Estável",
+          "ultima_leitura": "13/12/2026 10:45",
+          "ocupacao_calha_pct": 62
         }
       },
       "vento": {
