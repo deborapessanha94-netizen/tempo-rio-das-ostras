@@ -658,10 +658,18 @@ interface WuStationCache {
   tempMinHoje: number | null;
   horaTempMinHoje: string | null;
   tempMediaHoje: number | null;
+  sensacaoMaxHoje: number | null;
+  horaSensacaoMaxHoje: string | null;
+  sensacaoMinHoje: number | null;
+  horaSensacaoMinHoje: string | null;
   tempMax24h: number | null;
   horaTempMax24h: string | null;
   tempMin24h: number | null;
   horaTempMin24h: string | null;
+  sensacaoMax24h: number | null;
+  horaSensacaoMax24h: string | null;
+  sensacaoMin24h: number | null;
+  horaSensacaoMin24h: string | null;
   tempCurvaHoje: StationTempCurvePoint[];
   tempUltimos7d: StationDailyTempExtreme[];
   icMaxHoje: number | null;
@@ -684,6 +692,32 @@ function validTempC(val: unknown): number | null {
   return n;
 }
 
+function validSensC(val: unknown): number | null {
+  const n = round1(val);
+  if (n === null || n < 5.0 || n > 65.0) return null;
+  return n;
+}
+
+function extractBucketSensHiLo(mr: any, tHi: number | null, tLo: number | null, urPair: number | null) {
+  let sHi = validSensC(
+    tHi !== null && tHi <= 15.0 && mr?.windchillHigh !== undefined && mr?.windchillHigh !== null
+      ? mr.windchillHigh
+      : mr?.heatindexHigh ?? mr?.heatindexAvg ?? mr?.heatIndex
+  );
+  if (sHi === null && tHi !== null) {
+    sHi = validSensC(tHi >= 20.0 && urPair !== null ? computeRothfuszHeatIndexC(tHi, urPair) : tHi);
+  }
+  let sLo = validSensC(
+    tLo !== null && tLo <= 15.0 && mr?.windchillLow !== undefined && mr?.windchillLow !== null
+      ? mr.windchillLow
+      : mr?.heatindexLow ?? mr?.heatindexAvg ?? mr?.heatIndex
+  );
+  if (sLo === null && tLo !== null) {
+    sLo = validSensC(tLo >= 20.0 && urPair !== null ? computeRothfuszHeatIndexC(tLo, urPair) : tLo);
+  }
+  return { sHi, sLo };
+}
+
 function buildTemp24hAnd7dFromHist(
   sortedHist: any[],
   todayIso: string,
@@ -691,13 +725,33 @@ function buildTemp24hAnd7dFromHist(
   todayMax: number | null,
   horaTodayMax: string | null,
   todayMin: number | null,
-  horaTodayMin: string | null
+  horaTodayMin: string | null,
+  todaySensMax: number | null = null,
+  horaTodaySensMax: string | null = null,
+  todaySensMin: number | null = null,
+  horaTodaySensMin: string | null = null
 ) {
   let tempMax24h: number | null = todayMax;
   let horaTempMax24h: string | null = horaTodayMax;
   let tempMin24h: number | null = todayMin;
   let horaTempMin24h: string | null = horaTodayMin;
-  const byDay: Record<string, { max: number | null; hMax: string | null; min: number | null; hMin: string | null }> = {};
+  let sensacaoMax24h: number | null = todaySensMax;
+  let horaSensacaoMax24h: string | null = horaTodaySensMax;
+  let sensacaoMin24h: number | null = todaySensMin;
+  let horaSensacaoMin24h: string | null = horaTodaySensMin;
+  const byDay: Record<
+    string,
+    {
+      max: number | null;
+      hMax: string | null;
+      min: number | null;
+      hMin: string | null;
+      sMax: number | null;
+      hSMax: string | null;
+      sMin: number | null;
+      hSMin: string | null;
+    }
+  > = {};
 
   const cutoff24 = refMs - 24 * 3600 * 1000;
   for (const h of sortedHist) {
@@ -706,6 +760,9 @@ function buildTemp24hAnd7dFromHist(
     const hm = h?.metric || {};
     const tHi = validTempC(hm.tempHigh ?? hm.tempAvg ?? hm.temp);
     const tLo = validTempC(hm.tempLow ?? hm.tempAvg ?? hm.temp);
+    const urRaw = h?.humidityAvg ?? h?.humidity;
+    const urNum = urRaw !== undefined && urRaw !== null && Number.isFinite(Number(urRaw)) ? Math.round(Number(urRaw)) : null;
+    const { sHi, sLo } = extractBucketSensHiLo(hm, tHi, tLo, urNum);
 
     if (tStr.length >= 16) {
       const dStr = tStr.slice(0, 10);
@@ -721,9 +778,26 @@ function buildTemp24hAnd7dFromHist(
           tempMin24h = tLo;
           horaTempMin24h = lbl24;
         }
+        if (sHi !== null && (sensacaoMax24h === null || sHi > sensacaoMax24h)) {
+          sensacaoMax24h = sHi;
+          horaSensacaoMax24h = lbl24;
+        }
+        if (sLo !== null && (sensacaoMin24h === null || sLo < sensacaoMin24h)) {
+          sensacaoMin24h = sLo;
+          horaSensacaoMin24h = lbl24;
+        }
       }
 
-      const rec = (byDay[dStr] = byDay[dStr] || { max: null, hMax: null, min: null, hMin: null });
+      const rec = (byDay[dStr] = byDay[dStr] || {
+        max: null,
+        hMax: null,
+        min: null,
+        hMin: null,
+        sMax: null,
+        hSMax: null,
+        sMin: null,
+        hSMin: null,
+      });
       if (tHi !== null && (rec.max === null || tHi > rec.max)) {
         rec.max = tHi;
         rec.hMax = hhmm;
@@ -732,11 +806,28 @@ function buildTemp24hAnd7dFromHist(
         rec.min = tLo;
         rec.hMin = hhmm;
       }
+      if (sHi !== null && (rec.sMax === null || sHi > rec.sMax)) {
+        rec.sMax = sHi;
+        rec.hSMax = hhmm;
+      }
+      if (sLo !== null && (rec.sMin === null || sLo < rec.sMin)) {
+        rec.sMin = sLo;
+        rec.hSMin = hhmm;
+      }
     }
   }
 
   if (todayMax !== null || todayMin !== null) {
-    const recToday = (byDay[todayIso] = byDay[todayIso] || { max: null, hMax: null, min: null, hMin: null });
+    const recToday = (byDay[todayIso] = byDay[todayIso] || {
+      max: null,
+      hMax: null,
+      min: null,
+      hMin: null,
+      sMax: null,
+      hSMax: null,
+      sMin: null,
+      hSMin: null,
+    });
     if (todayMax !== null) {
       recToday.max = todayMax;
       recToday.hMax = horaTodayMax || recToday.hMax || '--:--';
@@ -744,6 +835,14 @@ function buildTemp24hAnd7dFromHist(
     if (todayMin !== null) {
       recToday.min = todayMin;
       recToday.hMin = horaTodayMin || recToday.hMin || '--:--';
+    }
+    if (todaySensMax !== null) {
+      recToday.sMax = todaySensMax;
+      recToday.hSMax = horaTodaySensMax || recToday.hSMax || '--:--';
+    }
+    if (todaySensMin !== null) {
+      recToday.sMin = todaySensMin;
+      recToday.hSMin = horaTodaySensMin || recToday.hSMin || '--:--';
     }
   }
 
@@ -760,11 +859,25 @@ function buildTemp24hAnd7dFromHist(
         hora_max: r.hMax || '--:--',
         temp_min: r.min,
         hora_min: r.hMin || '--:--',
+        sensacao_max: r.sMax,
+        hora_sens_max: r.hSMax || '--:--',
+        sensacao_min: r.sMin,
+        hora_sens_min: r.hSMin || '--:--',
       };
     })
     .filter((x): x is StationDailyTempExtreme => x !== null);
 
-  return { tempMax24h, horaTempMax24h, tempMin24h, horaTempMin24h, tempUltimos7d };
+  return {
+    tempMax24h,
+    horaTempMax24h,
+    tempMin24h,
+    horaTempMin24h,
+    sensacaoMax24h,
+    horaSensacaoMax24h,
+    sensacaoMin24h,
+    horaSensacaoMin24h,
+    tempUltimos7d,
+  };
 }
 
 const wuCache: Record<string, WuStationCache> = {};
@@ -1212,6 +1325,10 @@ async function fetchWuStationLive(
     let offHoraTempMaxHoje: string | null = null;
     let offTempMinHoje: number | null = null;
     let offHoraTempMinHoje: string | null = null;
+    let offSensMaxHoje: number | null = null;
+    let offHoraSensMaxHoje: string | null = null;
+    let offSensMinHoje: number | null = null;
+    let offHoraSensMinHoje: string | null = null;
     let offTempMediaHoje: number | null = null;
     let offTempCurvaHoje: StationTempCurvePoint[] = [];
 
@@ -1235,6 +1352,17 @@ async function fetchWuStationLive(
         if (tLo !== null && (offTempMinHoje === null || tLo < offTempMinHoje)) {
           offTempMinHoje = tLo;
           offHoraTempMinHoje = tStr.length >= 16 ? tStr.slice(11, 16) : null;
+        }
+        const urOffRaw = rec?.humidityAvg ?? rec?.humidity;
+        const urOff = urOffRaw !== undefined && urOffRaw !== null && Number.isFinite(Number(urOffRaw)) ? Math.round(Number(urOffRaw)) : null;
+        const { sHi: sHiOff, sLo: sLoOff } = extractBucketSensHiLo(mr, tHi, tLo, urOff);
+        if (sHiOff !== null && (offSensMaxHoje === null || sHiOff > offSensMaxHoje)) {
+          offSensMaxHoje = sHiOff;
+          offHoraSensMaxHoje = tStr.length >= 16 ? tStr.slice(11, 16) : null;
+        }
+        if (sLoOff !== null && (offSensMinHoje === null || sLoOff < offSensMinHoje)) {
+          offSensMinHoje = sLoOff;
+          offHoraSensMinHoje = tStr.length >= 16 ? tStr.slice(11, 16) : null;
         }
         if (tAvg !== null) {
           sumOff += tAvg;
@@ -1312,7 +1440,11 @@ async function fetchWuStationLive(
       offTempMaxHoje,
       offHoraTempMaxHoje,
       offTempMinHoje,
-      offHoraTempMinHoje
+      offHoraTempMinHoje,
+      offSensMaxHoje,
+      offHoraSensMaxHoje,
+      offSensMinHoje,
+      offHoraSensMinHoje
     );
 
     return {
@@ -1333,10 +1465,18 @@ async function fetchWuStationLive(
       temp_min_hoje: offTempMinHoje,
       hora_temp_min_hoje: offHoraTempMinHoje,
       temp_media_hoje: offTempMediaHoje,
+      sensacao_max_hoje: offSensMaxHoje,
+      hora_sensacao_max_hoje: offHoraSensMaxHoje,
+      sensacao_min_hoje: offSensMinHoje,
+      hora_sensacao_min_hoje: offHoraSensMinHoje,
       temp_max_24h: offHistTemp.tempMax24h,
       hora_temp_max_24h: offHistTemp.horaTempMax24h,
       temp_min_24h: offHistTemp.tempMin24h,
       hora_temp_min_24h: offHistTemp.horaTempMin24h,
+      sensacao_max_24h: offHistTemp.sensacaoMax24h,
+      hora_sensacao_max_24h: offHistTemp.horaSensacaoMax24h,
+      sensacao_min_24h: offHistTemp.sensacaoMin24h,
+      hora_sensacao_min_24h: offHistTemp.horaSensacaoMin24h,
       temp_curva_hoje: offTempCurvaHoje,
       temp_ultimos_7d: offHistTemp.tempUltimos7d,
       ic_max_hoje: null,
@@ -1422,10 +1562,18 @@ async function fetchWuStationLive(
   let tempMinHoje: number | null = canUseQuickWindow ? prev.tempMinHoje : null;
   let horaTempMinHoje: string | null = canUseQuickWindow ? prev.horaTempMinHoje : null;
   let tempMediaHoje: number | null = canUseQuickWindow ? prev.tempMediaHoje : null;
+  let sensacaoMaxHoje: number | null = canUseQuickWindow ? prev.sensacaoMaxHoje : null;
+  let horaSensacaoMaxHoje: string | null = canUseQuickWindow ? prev.horaSensacaoMaxHoje : null;
+  let sensacaoMinHoje: number | null = canUseQuickWindow ? prev.sensacaoMinHoje : null;
+  let horaSensacaoMinHoje: string | null = canUseQuickWindow ? prev.horaSensacaoMinHoje : null;
   let tempMax24h: number | null = canUseQuickWindow ? prev.tempMax24h : null;
   let horaTempMax24h: string | null = canUseQuickWindow ? prev.horaTempMax24h : null;
   let tempMin24h: number | null = canUseQuickWindow ? prev.tempMin24h : null;
   let horaTempMin24h: string | null = canUseQuickWindow ? prev.horaTempMin24h : null;
+  let sensacaoMax24h: number | null = canUseQuickWindow ? prev.sensacaoMax24h : null;
+  let horaSensacaoMax24h: string | null = canUseQuickWindow ? prev.horaSensacaoMax24h : null;
+  let sensacaoMin24h: number | null = canUseQuickWindow ? prev.sensacaoMin24h : null;
+  let horaSensacaoMin24h: string | null = canUseQuickWindow ? prev.horaSensacaoMin24h : null;
   let tempCurvaHoje: StationTempCurvePoint[] = canUseQuickWindow && Array.isArray(prev?.tempCurvaHoje) ? [...prev.tempCurvaHoje] : [];
   let tempUltimos7d: StationDailyTempExtreme[] = canUseQuickWindow && Array.isArray(prev?.tempUltimos7d) ? [...prev.tempUltimos7d] : [];
   let icMaxHoje: number | null = canUseQuickWindow ? prev.icMaxHoje : null;
@@ -1595,6 +1743,15 @@ async function fetchWuStationLive(
             urPicoIcHoje = ur5Pair;
           }
         }
+        const { sHi: s5Hi, sLo: s5Lo } = extractBucketSensHiLo(mr, t5Hi, t5Lo, ur5Pair);
+        if (s5Hi !== null && (sensacaoMaxHoje === null || s5Hi > sensacaoMaxHoje)) {
+          sensacaoMaxHoje = s5Hi;
+          horaSensacaoMaxHoje = tStr.length >= 16 ? tStr.slice(11, 16) : null;
+        }
+        if (s5Lo !== null && (sensacaoMinHoje === null || s5Lo < sensacaoMinHoje)) {
+          sensacaoMinHoje = s5Lo;
+          horaSensacaoMinHoje = tStr.length >= 16 ? tStr.slice(11, 16) : null;
+        }
       }
 
       if (cntTHoje > 0) tempMediaHoje = round1(sumTHoje / cntTHoje);
@@ -1680,18 +1837,30 @@ async function fetchWuStationLive(
         tempMaxHoje,
         horaTempMaxHoje,
         tempMinHoje,
-        horaTempMinHoje
+        horaTempMinHoje,
+        sensacaoMaxHoje,
+        horaSensacaoMaxHoje,
+        sensacaoMinHoje,
+        horaSensacaoMinHoje
       );
       tempMax24h = histTemp.tempMax24h;
       horaTempMax24h = histTemp.horaTempMax24h;
       tempMin24h = histTemp.tempMin24h;
       horaTempMin24h = histTemp.horaTempMin24h;
+      sensacaoMax24h = histTemp.sensacaoMax24h;
+      horaSensacaoMax24h = histTemp.horaSensacaoMax24h;
+      sensacaoMin24h = histTemp.sensacaoMin24h;
+      horaSensacaoMin24h = histTemp.horaSensacaoMin24h;
       tempUltimos7d = histTemp.tempUltimos7d;
     } else {
       tempMax24h = tempMaxHoje;
       horaTempMax24h = horaTempMaxHoje;
       tempMin24h = tempMinHoje;
       horaTempMin24h = horaTempMinHoje;
+      sensacaoMax24h = sensacaoMaxHoje;
+      horaSensacaoMax24h = horaSensacaoMaxHoje;
+      sensacaoMin24h = sensacaoMinHoje;
+      horaSensacaoMin24h = horaSensacaoMinHoje;
       if (tempMaxHoje !== null && tempMinHoje !== null) {
         tempUltimos7d = [{
           data_iso: todayIso,
@@ -1700,6 +1869,10 @@ async function fetchWuStationLive(
           hora_max: horaTempMaxHoje || '--:--',
           temp_min: tempMinHoje,
           hora_min: horaTempMinHoje || '--:--',
+          sensacao_max: sensacaoMaxHoje,
+          hora_sens_max: horaSensacaoMaxHoje || '--:--',
+          sensacao_min: sensacaoMinHoje,
+          hora_sens_min: horaSensacaoMinHoje || '--:--',
         }];
       }
     }
@@ -1943,6 +2116,23 @@ async function fetchWuStationLive(
     tempMin24h = tempMinHoje;
     horaTempMin24h = horaTempMinHoje;
   }
+  const validCurrSens = validSensC(sensacaoAtual);
+  if (validCurrSens !== null && (sensacaoMaxHoje === null || validCurrSens > sensacaoMaxHoje)) {
+    sensacaoMaxHoje = validCurrSens;
+    horaSensacaoMaxHoje = currHhmm;
+  }
+  if (validCurrSens !== null && (sensacaoMinHoje === null || validCurrSens < sensacaoMinHoje)) {
+    sensacaoMinHoje = validCurrSens;
+    horaSensacaoMinHoje = currHhmm;
+  }
+  if (sensacaoMaxHoje !== null && (sensacaoMax24h === null || sensacaoMaxHoje >= sensacaoMax24h)) {
+    sensacaoMax24h = sensacaoMaxHoje;
+    horaSensacaoMax24h = horaSensacaoMaxHoje;
+  }
+  if (sensacaoMinHoje !== null && (sensacaoMin24h === null || sensacaoMinHoje <= sensacaoMin24h)) {
+    sensacaoMin24h = sensacaoMinHoje;
+    horaSensacaoMin24h = horaSensacaoMinHoje;
+  }
   if (tempMaxHoje !== null && tempMinHoje !== null) {
     const idxTd = tempUltimos7d.findIndex((d) => d.data_iso === todayIso);
     const tdObj: StationDailyTempExtreme = {
@@ -1952,6 +2142,10 @@ async function fetchWuStationLive(
       hora_max: horaTempMaxHoje || '--:--',
       temp_min: tempMinHoje,
       hora_min: horaTempMinHoje || '--:--',
+      sensacao_max: sensacaoMaxHoje,
+      hora_sens_max: horaSensacaoMaxHoje || '--:--',
+      sensacao_min: sensacaoMinHoje,
+      hora_sens_min: horaSensacaoMinHoje || '--:--',
     };
     if (idxTd >= 0) tempUltimos7d[idxTd] = tdObj;
     else tempUltimos7d = [tdObj, ...tempUltimos7d].slice(0, 7);
@@ -2015,10 +2209,18 @@ async function fetchWuStationLive(
     tempMinHoje,
     horaTempMinHoje,
     tempMediaHoje,
+    sensacaoMaxHoje,
+    horaSensacaoMaxHoje,
+    sensacaoMinHoje,
+    horaSensacaoMinHoje,
     tempMax24h,
     horaTempMax24h,
     tempMin24h,
     horaTempMin24h,
+    sensacaoMax24h,
+    horaSensacaoMax24h,
+    sensacaoMin24h,
+    horaSensacaoMin24h,
     tempCurvaHoje,
     tempUltimos7d,
     icMaxHoje,
@@ -2064,10 +2266,18 @@ async function fetchWuStationLive(
     temp_min_hoje: tempMinHoje,
     hora_temp_min_hoje: horaTempMinHoje,
     temp_media_hoje: tempMediaHoje,
+    sensacao_max_hoje: sensacaoMaxHoje,
+    hora_sensacao_max_hoje: horaSensacaoMaxHoje,
+    sensacao_min_hoje: sensacaoMinHoje,
+    hora_sensacao_min_hoje: horaSensacaoMinHoje,
     temp_max_24h: tempMax24h,
     hora_temp_max_24h: horaTempMax24h,
     temp_min_24h: tempMin24h,
     hora_temp_min_24h: horaTempMin24h,
+    sensacao_max_24h: sensacaoMax24h,
+    hora_sensacao_max_24h: horaSensacaoMax24h,
+    sensacao_min_24h: sensacaoMin24h,
+    hora_sensacao_min_24h: horaSensacaoMin24h,
     temp_curva_hoje: tempCurvaHoje,
     temp_ultimos_7d: tempUltimos7d,
     ic_max_hoje: icMaxHoje,
@@ -2254,10 +2464,18 @@ function buildStationSkeleton(meta: StationSeedMeta): EstacaoPluvio {
     temp_min_hoje: null,
     hora_temp_min_hoje: null,
     temp_media_hoje: null,
+    sensacao_max_hoje: null,
+    hora_sensacao_max_hoje: null,
+    sensacao_min_hoje: null,
+    hora_sensacao_min_hoje: null,
     temp_max_24h: null,
     hora_temp_max_24h: null,
     temp_min_24h: null,
     hora_temp_min_24h: null,
+    sensacao_max_24h: null,
+    hora_sensacao_max_24h: null,
+    sensacao_min_24h: null,
+    hora_sensacao_min_24h: null,
     temp_curva_hoje: [],
     temp_ultimos_7d: [],
     ic_max_hoje: null,

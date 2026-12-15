@@ -33,6 +33,10 @@ export interface StationDailyTempExtreme {
   hora_max: string;
   temp_min: number;
   hora_min: string;
+  sensacao_max?: number | null;
+  hora_sens_max?: string | null;
+  sensacao_min?: number | null;
+  hora_sens_min?: string | null;
 }
 
 export interface EstacaoPluvio {
@@ -56,10 +60,18 @@ export interface EstacaoPluvio {
   temp_min_hoje?: number | null;
   hora_temp_min_hoje?: string | null;
   temp_media_hoje?: number | null;
+  sensacao_max_hoje?: number | null;
+  hora_sensacao_max_hoje?: string | null;
+  sensacao_min_hoje?: number | null;
+  hora_sensacao_min_hoje?: string | null;
   temp_max_24h?: number | null;
   hora_temp_max_24h?: string | null;
   temp_min_24h?: number | null;
   hora_temp_min_24h?: string | null;
+  sensacao_max_24h?: number | null;
+  hora_sensacao_max_24h?: string | null;
+  sensacao_min_24h?: number | null;
+  hora_sensacao_min_24h?: string | null;
   temp_curva_hoje?: StationTempCurvePoint[];
   temp_ultimos_7d?: StationDailyTempExtreme[];
   ic_max_hoje?: number | null;

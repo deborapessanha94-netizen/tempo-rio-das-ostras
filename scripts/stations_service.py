@@ -311,10 +311,18 @@ def collect_stations_network():
             "temp_min_hoje": None,
             "hora_temp_min_hoje": None,
             "temp_media_hoje": None,
+            "sensacao_max_hoje": None,
+            "hora_sensacao_max_hoje": None,
+            "sensacao_min_hoje": None,
+            "hora_sensacao_min_hoje": None,
             "temp_max_24h": None,
             "hora_temp_max_24h": None,
             "temp_min_24h": None,
             "hora_temp_min_24h": None,
+            "sensacao_max_24h": None,
+            "hora_sensacao_max_24h": None,
+            "sensacao_min_24h": None,
+            "hora_sensacao_min_24h": None,
             "temp_curva_hoje": [],
             "temp_ultimos_7d": [],
             "ic_max_hoje": None,
@@ -475,6 +483,10 @@ def collect_stations_network():
                 max_t_hhmm = None
                 min_t_val = None
                 min_t_hhmm = None
+                max_s_val = None
+                max_s_hhmm = None
+                min_s_val = None
+                min_s_hhmm = None
                 sum_t_hoje = 0.0
                 cnt_t_hoje = 0
                 today_temp_by_hr = {}
@@ -549,6 +561,39 @@ def collect_stations_network():
                             temp_at_max_ic = round(t5_pair, 1)
                             ur_at_max_ic = ur5_pair
 
+                    # Sensação térmica máxima e mínima do dia (alinhada a heatIndex / windChill da estação)
+                    s5_hi_raw = (
+                        m_o.get("windchillHigh")
+                        if (t5_hi is not None and t5_hi <= 15.0 and m_o.get("windchillHigh") is not None)
+                        else (
+                            m_o.get("heatindexHigh")
+                            if m_o.get("heatindexHigh") is not None
+                            else (m_o.get("heatindexAvg") if m_o.get("heatindexAvg") is not None else m_o.get("heatIndex"))
+                        )
+                    )
+                    s5_hi = safe_float(s5_hi_raw, None)
+                    if s5_hi is None and t5_hi is not None:
+                        s5_hi = compute_heat_index_c(t5_hi, ur5_pair) if (t5_hi >= 20.0 and ur5_pair is not None) else t5_hi
+                    if s5_hi is not None and 5.0 <= s5_hi <= 65.0 and (max_s_val is None or s5_hi > max_s_val):
+                        max_s_val = round(s5_hi, 1)
+                        max_s_hhmm = t_str[11:16]
+
+                    s5_lo_raw = (
+                        m_o.get("windchillLow")
+                        if (t5_lo is not None and t5_lo <= 15.0 and m_o.get("windchillLow") is not None)
+                        else (
+                            m_o.get("heatindexLow")
+                            if m_o.get("heatindexLow") is not None
+                            else (m_o.get("heatindexAvg") if m_o.get("heatindexAvg") is not None else m_o.get("heatIndex"))
+                        )
+                    )
+                    s5_lo = safe_float(s5_lo_raw, None)
+                    if s5_lo is None and t5_lo is not None:
+                        s5_lo = compute_heat_index_c(t5_lo, ur5_pair) if (t5_lo >= 20.0 and ur5_pair is not None) else t5_lo
+                    if s5_lo is not None and 5.0 <= s5_lo <= 65.0 and (min_s_val is None or s5_lo < min_s_val):
+                        min_s_val = round(s5_lo, 1)
+                        min_s_hhmm = t_str[11:16]
+
                 # Se a observação em tempo real já acumulou mais chuva após o último bloco de 5 min
                 if curr_obs_dt is not None and curr_precip_today > prev_tot_5m:
                     today_5m_buckets.append((curr_obs_dt, curr_precip_today - prev_tot_5m))
@@ -597,6 +642,12 @@ def collect_stations_network():
                 if min_t_val is not None:
                     entry["temp_min_hoje"] = min_t_val
                     entry["hora_temp_min_hoje"] = min_t_hhmm
+                if max_s_val is not None:
+                    entry["sensacao_max_hoje"] = max_s_val
+                    entry["hora_sensacao_max_hoje"] = max_s_hhmm
+                if min_s_val is not None:
+                    entry["sensacao_min_hoje"] = min_s_val
+                    entry["hora_sensacao_min_hoje"] = min_s_hhmm
                 if cnt_t_hoje > 0:
                     entry["temp_media_hoje"] = round(sum_t_hoje / cnt_t_hoje, 1)
                 if today_temp_by_hr:
@@ -628,6 +679,13 @@ def collect_stations_network():
             if entry["temp_min_hoje"] is None or entry["temp_atual"] < entry["temp_min_hoje"]:
                 entry["temp_min_hoje"] = entry["temp_atual"]
                 entry["hora_temp_min_hoje"] = curr_hhmm
+        if entry["sensacao_atual"] is not None and 5.0 <= entry["sensacao_atual"] <= 65.0:
+            if entry["sensacao_max_hoje"] is None or entry["sensacao_atual"] > entry["sensacao_max_hoje"]:
+                entry["sensacao_max_hoje"] = entry["sensacao_atual"]
+                entry["hora_sensacao_max_hoje"] = curr_hhmm
+            if entry["sensacao_min_hoje"] is None or entry["sensacao_atual"] < entry["sensacao_min_hoje"]:
+                entry["sensacao_min_hoje"] = entry["sensacao_atual"]
+                entry["hora_sensacao_min_hoje"] = curr_hhmm
         if entry["temp_atual"] is not None and entry["umidade_atual"] is not None:
             curr_ic_now = compute_heat_index_c(entry["temp_atual"], entry["umidade_atual"])
             if curr_ic_now is not None and (entry["ic_max_hoje"] is None or curr_ic_now > entry["ic_max_hoje"]):
@@ -723,6 +781,8 @@ def collect_stations_network():
 
                         t24_max, t24_max_lbl = None, None
                         t24_min, t24_min_lbl = None, None
+                        s24_max, s24_max_lbl = None, None
+                        s24_min, s24_min_lbl = None, None
                         for o in obs_24h:
                             ts_o = o.get("obsTimeLocal", "")
                             m_o = o.get("metric", {}) or {}
@@ -731,20 +791,42 @@ def collect_stations_network():
                             lbl_o = hh_o if d_o == today_iso else f"{d_o[8:10]}/{d_o[5:7]} {hh_o}"
                             t_hi_o = safe_float(m_o.get("tempHigh") if m_o.get("tempHigh") is not None else m_o.get("tempAvg"), None)
                             t_lo_o = safe_float(m_o.get("tempLow") if m_o.get("tempLow") is not None else m_o.get("tempAvg"), None)
+                            s_hi_o = safe_float(
+                                m_o.get("windchillHigh") if (t_hi_o is not None and t_hi_o <= 15.0 and m_o.get("windchillHigh") is not None)
+                                else (m_o.get("heatindexHigh") if m_o.get("heatindexHigh") is not None else m_o.get("heatindexAvg")),
+                                None,
+                            )
+                            s_lo_o = safe_float(
+                                m_o.get("windchillLow") if (t_lo_o is not None and t_lo_o <= 15.0 and m_o.get("windchillLow") is not None)
+                                else (m_o.get("heatindexLow") if m_o.get("heatindexLow") is not None else m_o.get("heatindexAvg")),
+                                None,
+                            )
                             if t_hi_o is not None and 5.0 <= t_hi_o <= 55.0 and (t24_max is None or t_hi_o > t24_max):
                                 t24_max = round(t_hi_o, 1)
                                 t24_max_lbl = lbl_o
                             if t_lo_o is not None and 5.0 <= t_lo_o <= 55.0 and (t24_min is None or t_lo_o < t24_min):
                                 t24_min = round(t_lo_o, 1)
                                 t24_min_lbl = lbl_o
+                            if s_hi_o is not None and 5.0 <= s_hi_o <= 65.0 and (s24_max is None or s_hi_o > s24_max):
+                                s24_max = round(s_hi_o, 1)
+                                s24_max_lbl = lbl_o
+                            if s_lo_o is not None and 5.0 <= s_lo_o <= 65.0 and (s24_min is None or s_lo_o < s24_min):
+                                s24_min = round(s_lo_o, 1)
+                                s24_min_lbl = lbl_o
                         if t24_max is not None:
                             entry["temp_max_24h"] = t24_max
                             entry["hora_temp_max_24h"] = t24_max_lbl
                         if t24_min is not None:
                             entry["temp_min_24h"] = t24_min
                             entry["hora_temp_min_24h"] = t24_min_lbl
+                        if s24_max is not None:
+                            entry["sensacao_max_24h"] = s24_max
+                            entry["hora_sensacao_max_24h"] = s24_max_lbl
+                        if s24_min is not None:
+                            entry["sensacao_min_24h"] = s24_min
+                            entry["hora_sensacao_min_24h"] = s24_min_lbl
 
-                    # Histórico térmico dos últimos 7 dias (máxima, mínima e horários por dia)
+                    # Histórico térmico dos últimos 7 dias (temperatura e sensação máx/mín + horários por dia)
                     by_day_temp = {}
                     for o in sorted_obs:
                         ts_o = o.get("obsTimeLocal", "")
@@ -755,22 +837,50 @@ def collect_stations_network():
                         m_o = o.get("metric", {}) or {}
                         t_hi_o = safe_float(m_o.get("tempHigh") if m_o.get("tempHigh") is not None else m_o.get("tempAvg"), None)
                         t_lo_o = safe_float(m_o.get("tempLow") if m_o.get("tempLow") is not None else m_o.get("tempAvg"), None)
-                        rec_d = by_day_temp.setdefault(d_o, {"max": None, "h_max": None, "min": None, "h_min": None})
+                        s_hi_o = safe_float(
+                            m_o.get("windchillHigh") if (t_hi_o is not None and t_hi_o <= 15.0 and m_o.get("windchillHigh") is not None)
+                            else (m_o.get("heatindexHigh") if m_o.get("heatindexHigh") is not None else m_o.get("heatindexAvg")),
+                            None,
+                        )
+                        s_lo_o = safe_float(
+                            m_o.get("windchillLow") if (t_lo_o is not None and t_lo_o <= 15.0 and m_o.get("windchillLow") is not None)
+                            else (m_o.get("heatindexLow") if m_o.get("heatindexLow") is not None else m_o.get("heatindexAvg")),
+                            None,
+                        )
+                        rec_d = by_day_temp.setdefault(
+                            d_o,
+                            {"max": None, "h_max": None, "min": None, "h_min": None, "s_max": None, "h_smax": None, "s_min": None, "h_smin": None},
+                        )
                         if t_hi_o is not None and 5.0 <= t_hi_o <= 55.0 and (rec_d["max"] is None or t_hi_o > rec_d["max"]):
                             rec_d["max"] = round(t_hi_o, 1)
                             rec_d["h_max"] = hh_o
                         if t_lo_o is not None and 5.0 <= t_lo_o <= 55.0 and (rec_d["min"] is None or t_lo_o < rec_d["min"]):
                             rec_d["min"] = round(t_lo_o, 1)
                             rec_d["h_min"] = hh_o
+                        if s_hi_o is not None and 5.0 <= s_hi_o <= 65.0 and (rec_d["s_max"] is None or s_hi_o > rec_d["s_max"]):
+                            rec_d["s_max"] = round(s_hi_o, 1)
+                            rec_d["h_smax"] = hh_o
+                        if s_lo_o is not None and 5.0 <= s_lo_o <= 65.0 and (rec_d["s_min"] is None or s_lo_o < rec_d["s_min"]):
+                            rec_d["s_min"] = round(s_lo_o, 1)
+                            rec_d["h_smin"] = hh_o
 
                     if entry["temp_max_hoje"] is not None or entry["temp_min_hoje"] is not None:
-                        rec_td = by_day_temp.setdefault(today_iso, {"max": None, "h_max": None, "min": None, "h_min": None})
+                        rec_td = by_day_temp.setdefault(
+                            today_iso,
+                            {"max": None, "h_max": None, "min": None, "h_min": None, "s_max": None, "h_smax": None, "s_min": None, "h_smin": None},
+                        )
                         if entry["temp_max_hoje"] is not None:
                             rec_td["max"] = entry["temp_max_hoje"]
                             rec_td["h_max"] = entry["hora_temp_max_hoje"] or rec_td["h_max"] or "--:--"
                         if entry["temp_min_hoje"] is not None:
                             rec_td["min"] = entry["temp_min_hoje"]
                             rec_td["h_min"] = entry["hora_temp_min_hoje"] or rec_td["h_min"] or "--:--"
+                        if entry["sensacao_max_hoje"] is not None:
+                            rec_td["s_max"] = entry["sensacao_max_hoje"]
+                            rec_td["h_smax"] = entry["hora_sensacao_max_hoje"] or rec_td["h_smax"] or "--:--"
+                        if entry["sensacao_min_hoje"] is not None:
+                            rec_td["s_min"] = entry["sensacao_min_hoje"]
+                            rec_td["h_smin"] = entry["hora_sensacao_min_hoje"] or rec_td["h_smin"] or "--:--"
 
                     hist_7d_list = []
                     for d_iso_k in sorted(by_day_temp.keys(), reverse=True)[:7]:
@@ -783,6 +893,10 @@ def collect_stations_network():
                                 "hora_max": rd["h_max"] or "--:--",
                                 "temp_min": rd["min"],
                                 "hora_min": rd["h_min"] or "--:--",
+                                "sensacao_max": rd["s_max"],
+                                "hora_sens_max": rd["h_smax"] or "--:--",
+                                "sensacao_min": rd["s_min"],
+                                "hora_sens_min": rd["h_smin"] or "--:--",
                             })
                     entry["temp_ultimos_7d"] = hist_7d_list
                 except Exception:
@@ -798,6 +912,14 @@ def collect_stations_network():
             if entry["temp_min_24h"] is None or entry["temp_min_hoje"] <= entry["temp_min_24h"]:
                 entry["temp_min_24h"] = entry["temp_min_hoje"]
                 entry["hora_temp_min_24h"] = entry["hora_temp_min_hoje"]
+        if entry["sensacao_max_hoje"] is not None:
+            if entry["sensacao_max_24h"] is None or entry["sensacao_max_hoje"] >= entry["sensacao_max_24h"]:
+                entry["sensacao_max_24h"] = entry["sensacao_max_hoje"]
+                entry["hora_sensacao_max_24h"] = entry["hora_sensacao_max_hoje"]
+        if entry["sensacao_min_hoje"] is not None:
+            if entry["sensacao_min_24h"] is None or entry["sensacao_min_hoje"] <= entry["sensacao_min_24h"]:
+                entry["sensacao_min_24h"] = entry["sensacao_min_hoje"]
+                entry["hora_sensacao_min_24h"] = entry["hora_sensacao_min_hoje"]
         if not entry["temp_ultimos_7d"] and entry["temp_max_hoje"] is not None and entry["temp_min_hoje"] is not None:
             entry["temp_ultimos_7d"] = [{
                 "data_iso": today_iso,
@@ -806,6 +928,10 @@ def collect_stations_network():
                 "hora_max": entry["hora_temp_max_hoje"] or "--:--",
                 "temp_min": entry["temp_min_hoje"],
                 "hora_min": entry["hora_temp_min_hoje"] or "--:--",
+                "sensacao_max": entry["sensacao_max_hoje"],
+                "hora_sens_max": entry["hora_sensacao_max_hoje"] or "--:--",
+                "sensacao_min": entry["sensacao_min_hoje"],
+                "hora_sens_min": entry["hora_sensacao_min_hoje"] or "--:--",
             }]
         if entry["vento_max_hoje"] is not None:
             if entry["vento_max_24h"] is None or entry["vento_max_hoje"] > entry["vento_max_24h"]:

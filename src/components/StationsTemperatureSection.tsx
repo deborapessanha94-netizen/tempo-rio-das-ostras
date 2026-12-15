@@ -21,7 +21,7 @@ interface StationsTemperatureSectionProps {
   isDark?: boolean;
 }
 
-type SortKey = 'default' | 'max_desc' | 'min_asc' | 'atual_desc' | 'amp_desc';
+type SortKey = 'default' | 'max_desc' | 'min_asc' | 'sens_max_desc' | 'atual_desc' | 'amp_desc';
 
 function fmtTemp(val?: number | null): string {
   if (val === null || val === undefined || !Number.isFinite(Number(val))) return '—';
@@ -99,7 +99,7 @@ function StationTempSparkline({
   return (
     <div className="pt-1">
       <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-[#E5E5E5]/60 mb-1">
-        <span>Curva horária de hoje</span>
+        <span>Curva horária de temperatura hoje</span>
         <span>{points.length}h registradas</span>
       </div>
       <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-[72px] overflow-visible" role="img" aria-label="Evolução da temperatura hoje">
@@ -151,12 +151,28 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
       const tMax = st.temp_max_hoje != null && Number.isFinite(Number(st.temp_max_hoje)) ? Number(st.temp_max_hoje) : null;
       const tMin = st.temp_min_hoje != null && Number.isFinite(Number(st.temp_min_hoje)) ? Number(st.temp_min_hoje) : null;
       const tNow = st.temp_atual != null && Number.isFinite(Number(st.temp_atual)) ? Number(st.temp_atual) : null;
+      const sMax =
+        st.sensacao_max_hoje != null && Number.isFinite(Number(st.sensacao_max_hoje))
+          ? Number(st.sensacao_max_hoje)
+          : st.ic_max_hoje != null && Number.isFinite(Number(st.ic_max_hoje))
+            ? Number(st.ic_max_hoje)
+            : null;
+      const sMaxHora = st.sensacao_max_hoje != null ? st.hora_sensacao_max_hoje : st.hora_ic_max_hoje;
+      const sMin =
+        st.sensacao_min_hoje != null && Number.isFinite(Number(st.sensacao_min_hoje))
+          ? Number(st.sensacao_min_hoje)
+          : null;
+      const sMinHora = st.hora_sensacao_min_hoje;
       const amplitude = tMax !== null && tMin !== null ? Math.round((tMax - tMin) * 10) / 10 : null;
       return {
         ...st,
         _tMax: tMax,
         _tMin: tMin,
         _tNow: tNow,
+        _sMax: sMax,
+        _sMaxHora: sMaxHora,
+        _sMin: sMin,
+        _sMinHora: sMinHora,
         _amp: amplitude,
       };
     });
@@ -178,13 +194,13 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
     };
 
     arr.sort((a, b) => {
-      // Estações com algum registro de hoje vêm antes das sem dados
       const aHas = a._tMax !== null || a._tMin !== null || a._tNow !== null ? 1 : 0;
       const bHas = b._tMax !== null || b._tMin !== null || b._tNow !== null ? 1 : 0;
       if (aHas !== bHas) return bHas - aHas;
 
       if (sortKey === 'max_desc') return numDesc(a._tMax, b._tMax) || numDesc(a._tNow, b._tNow);
       if (sortKey === 'min_asc') return numAsc(a._tMin, b._tMin) || numAsc(a._tNow, b._tNow);
+      if (sortKey === 'sens_max_desc') return numDesc(a._sMax, b._sMax) || numDesc(a._tMax, b._tMax);
       if (sortKey === 'atual_desc') return numDesc(a._tNow, b._tNow) || numDesc(a._tMax, b._tMax);
       if (sortKey === 'amp_desc') return numDesc(a._amp, b._amp) || numDesc(a._tMax, b._tMax);
       return Number(Boolean(b.online)) - Number(Boolean(a.online));
@@ -192,10 +208,12 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
     return arr;
   }, [thermalStations, sortKey]);
 
-  // KPIs consolidados da rede hoje
+  // KPIs consolidados da rede hoje (Temperatura + Sensação)
   const networkSummary = useMemo(() => {
     let highest: { val: number; hora: string; estacao: string; codigo: string; bairro: string } | null = null;
     let lowest: { val: number; hora: string; estacao: string; codigo: string; bairro: string } | null = null;
+    let highestSens: { val: number; hora: string; estacao: string; codigo: string; bairro: string } | null = null;
+    let lowestSens: { val: number; hora: string; estacao: string; codigo: string; bairro: string } | null = null;
     let biggestAmp: { val: number; estacao: string; min: number; max: number } | null = null;
     const nowVals: number[] = [];
     let onlineCount = 0;
@@ -225,6 +243,24 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
           bairro,
         };
       }
+      if (st._sMax !== null && (highestSens === null || st._sMax > highestSens.val)) {
+        highestSens = {
+          val: st._sMax,
+          hora: fmtTime(st._sMaxHora),
+          estacao: label,
+          codigo: st.codigo,
+          bairro,
+        };
+      }
+      if (st._sMin !== null && (lowestSens === null || st._sMin < lowestSens.val)) {
+        lowestSens = {
+          val: st._sMin,
+          hora: fmtTime(st._sMinHora),
+          estacao: label,
+          codigo: st.codigo,
+          bairro,
+        };
+      }
       if (st._amp !== null && st._tMin !== null && st._tMax !== null && (biggestAmp === null || st._amp > biggestAmp.val)) {
         biggestAmp = { val: st._amp, estacao: label, min: st._tMin, max: st._tMax };
       }
@@ -235,7 +271,17 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
     const networkSpan =
       highest && lowest ? Math.round((highest.val - lowest.val) * 10) / 10 : null;
 
-    return { highest, lowest, biggestAmp, avgNow, networkSpan, onlineCount, totalThermal: thermalStations.length };
+    return {
+      highest,
+      lowest,
+      highestSens,
+      lowestSens,
+      biggestAmp,
+      avgNow,
+      networkSpan,
+      onlineCount,
+      totalThermal: thermalStations.length,
+    };
   }, [thermalStations]);
 
   // Histórico dos últimos 7 dias consolidado por estação ou filtrado
@@ -249,6 +295,10 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
       hora_min: string;
       temp_max: number;
       hora_max: string;
+      sens_min: number | null;
+      hora_sens_min: string;
+      sens_max: number | null;
+      hora_sens_max: string;
       amplitude: number;
     }> = [];
 
@@ -266,6 +316,10 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
           hora_min: fmtTime(d.hora_min),
           temp_max: Number(d.temp_max),
           hora_max: fmtTime(d.hora_max),
+          sens_min: d.sensacao_min != null ? Number(d.sensacao_min) : null,
+          hora_sens_min: fmtTime(d.hora_sens_min),
+          sens_max: d.sensacao_max != null ? Number(d.sensacao_max) : null,
+          hora_sens_max: fmtTime(d.hora_sens_max),
           amplitude: Math.round((Number(d.temp_max) - Number(d.temp_min)) * 10) / 10,
         });
       }
@@ -283,10 +337,10 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
           <div className="min-w-0">
             <h1 className="font-display text-2xl font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
               <Thermometer className="w-6 h-6 text-[#FF8244] shrink-0" />
-              Temperaturas por Estação — Maiores, Menores &amp; Horários
+              Temperaturas &amp; Sensação por Estação — Maiores, Menores &amp; Horários
             </h1>
             <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-1">
-              Extremos térmicos registrados hoje (00:00 até agora), últimas 24h e histórico de 7 dias nas estações meteorológicas de Rio das Ostras ·{' '}
+              Extremos de temperatura e sensação térmica registrados hoje (00:00 até agora), últimas 24h e histórico de 7 dias em Rio das Ostras ·{' '}
               {freshnessText || 'Atualização contínua em tempo real'}
             </p>
           </div>
@@ -298,13 +352,13 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
           </div>
         </div>
 
-        {/* 4 KPIs de Destaque Hoje */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {/* 6 KPIs de Destaque Hoje (Temperatura + Sensação + Amplitude + Média) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {/* Maior Temperatura Hoje */}
           <div className="p-4 rounded-xl bg-gradient-to-br from-[#FFF4ED] to-white dark:from-[#2B1712] dark:to-[#0B1324] border border-[#FDBA74]/70 dark:border-[#FF8244]/40 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wide text-[#C2410C] dark:text-[#FFA06B] font-semibold">
               <span className="inline-flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5" /> Maior Hoje
+                <ArrowUp className="w-3.5 h-3.5" /> Maior Temp. Hoje
               </span>
               {networkSummary.highest && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FF8244]/15 text-[#9A3412] dark:text-[#FFAD85] text-[10px]">
@@ -324,7 +378,7 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
           <div className="p-4 rounded-xl bg-gradient-to-br from-[#F0F9FF] to-white dark:from-[#0C223B] dark:to-[#0B1324] border border-[#7DD3FC]/70 dark:border-[#38BDF8]/35 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wide text-[#0369A1] dark:text-[#38BDF8] font-semibold">
               <span className="inline-flex items-center gap-1">
-                <Snowflake className="w-3.5 h-3.5" /> Menor Hoje
+                <ArrowDown className="w-3.5 h-3.5" /> Menor Temp. Hoje
               </span>
               {networkSummary.lowest && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 text-[#0369A1] dark:text-[#7DD3FC] text-[10px]">
@@ -337,6 +391,46 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
             </div>
             <div className="text-xs text-slate-700 dark:text-[#E5E5E5]/85 font-medium truncate" title={networkSummary.lowest?.estacao}>
               {networkSummary.lowest ? `${networkSummary.lowest.estacao} (${networkSummary.lowest.codigo})` : 'Aguardando leitura'}
+            </div>
+          </div>
+
+          {/* Maior Sensação Hoje */}
+          <div className="p-4 rounded-xl bg-gradient-to-br from-[#FEF2F2] to-white dark:from-[#2F1115] dark:to-[#0B1324] border border-[#FCA5A5]/80 dark:border-red-500/40 space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wide text-[#B91C1C] dark:text-[#FCA5A5] font-semibold">
+              <span className="inline-flex items-center gap-1">
+                <Flame className="w-3.5 h-3.5" /> Maior Sensação Hoje
+              </span>
+              {networkSummary.highestSens && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-500/15 text-[#991B1B] dark:text-[#FCA5A5] text-[10px]">
+                  <Clock className="w-3 h-3" /> {networkSummary.highestSens.hora}
+                </span>
+              )}
+            </div>
+            <div className="font-display text-3xl font-bold text-[#B91C1C] dark:text-[#F87171] tabular-nums">
+              {fmtTemp(networkSummary.highestSens?.val)}
+            </div>
+            <div className="text-xs text-slate-700 dark:text-[#E5E5E5]/85 font-medium truncate" title={networkSummary.highestSens?.estacao}>
+              {networkSummary.highestSens ? `${networkSummary.highestSens.estacao} (${networkSummary.highestSens.codigo})` : 'Aguardando leitura'}
+            </div>
+          </div>
+
+          {/* Menor Sensação Hoje */}
+          <div className="p-4 rounded-xl bg-gradient-to-br from-[#ECFEFF] to-white dark:from-[#0C2630] dark:to-[#0B1324] border border-[#67E8F9]/75 dark:border-cyan-500/35 space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wide text-[#0E7490] dark:text-[#67E8F9] font-semibold">
+              <span className="inline-flex items-center gap-1">
+                <Snowflake className="w-3.5 h-3.5" /> Menor Sensação Hoje
+              </span>
+              {networkSummary.lowestSens && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-500/15 text-[#0E7490] dark:text-[#67E8F9] text-[10px]">
+                  <Clock className="w-3 h-3" /> {networkSummary.lowestSens.hora}
+                </span>
+              )}
+            </div>
+            <div className="font-display text-3xl font-bold text-[#0E7490] dark:text-[#22D3EE] tabular-nums">
+              {fmtTemp(networkSummary.lowestSens?.val)}
+            </div>
+            <div className="text-xs text-slate-700 dark:text-[#E5E5E5]/85 font-medium truncate" title={networkSummary.lowestSens?.estacao}>
+              {networkSummary.lowestSens ? `${networkSummary.lowestSens.estacao} (${networkSummary.lowestSens.codigo})` : 'Aguardando leitura'}
             </div>
           </div>
 
@@ -381,7 +475,7 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
             <div>
               <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
                 <Thermometer className="w-5 h-5 text-[#FF8244]" />
-                Extremos de Hoje por Estação (Maiores, Menores e Horários)
+                Extremos de Hoje por Estação (Temperatura &amp; Sensação)
               </h2>
               <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
                 Horários em tempo real no fuso de Brasília (BRT), extraídos dos pacotes de 5 minutos e leituras instantâneas.
@@ -393,6 +487,7 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
               {(
                 [
                   ['max_desc', 'Maior Máxima'],
+                  ['sens_max_desc', 'Maior Sensação'],
                   ['min_asc', 'Menor Mínima'],
                   ['atual_desc', 'Mais Quente Agora'],
                   ['amp_desc', 'Maior Amplitude'],
@@ -418,8 +513,8 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
             {sortedStations.map((st) => {
               const isNetworkMax = networkSummary.highest?.codigo === st.codigo && st._tMax !== null;
               const isNetworkMin = networkSummary.lowest?.codigo === st.codigo && st._tMin !== null;
+              const isNetworkSensMax = networkSummary.highestSens?.codigo === st.codigo && st._sMax !== null;
 
-              // Posição relativa da temperatura atual na barra Mín -> Máx
               let markerPct: number | null = null;
               if (st._tNow !== null && st._tMin !== null && st._tMax !== null) {
                 const diff = st._tMax - st._tMin;
@@ -469,16 +564,21 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                     </div>
 
                     {/* Badges de Recorde na Rede Hoje */}
-                    {(isNetworkMax || isNetworkMin) && (
+                    {(isNetworkMax || isNetworkMin || isNetworkSensMax) && (
                       <div className="flex flex-wrap gap-1.5 pt-0.5">
                         {isNetworkMax && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#FF8244]/15 text-[#C2410C] dark:text-[#FFAD85] border border-[#FF8244]/40">
-                            <Flame className="w-3 h-3" /> Maior máxima da rede hoje
+                            <ArrowUp className="w-3 h-3" /> Maior máxima hoje
+                          </span>
+                        )}
+                        {isNetworkSensMax && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-red-500/15 text-[#B91C1C] dark:text-[#FCA5A5] border border-red-500/35">
+                            <Flame className="w-3 h-3" /> Maior sensação hoje
                           </span>
                         )}
                         {isNetworkMin && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-500/15 text-[#0369A1] dark:text-[#7DD3FC] border border-sky-500/35">
-                            <Snowflake className="w-3 h-3" /> Menor mínima da rede hoje
+                            <Snowflake className="w-3 h-3" /> Menor mínima hoje
                           </span>
                         )}
                       </div>
@@ -512,12 +612,11 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                     </div>
                   </div>
 
-                  {/* Blocos Lado a Lado: MENOR HOJE e MAIOR HOJE com Horários */}
+                  {/* Blocos Lado a Lado: MENOR TEMP. HOJE e MAIOR TEMP. HOJE */}
                   <div className="grid grid-cols-2 gap-2.5">
-                    {/* MENOR */}
                     <div className="p-3 rounded-lg bg-sky-50/90 dark:bg-[#0D2137] border border-sky-200/80 dark:border-sky-500/30 space-y-1">
                       <div className="text-[10px] font-mono uppercase font-bold text-[#0369A1] dark:text-[#7DD3FC] flex items-center gap-1">
-                        <ArrowDown className="w-3 h-3" /> Menor Hoje
+                        <ArrowDown className="w-3 h-3" /> Menor Temp.
                       </div>
                       <div className="font-display text-xl font-bold text-[#0369A1] dark:text-[#38BDF8] tabular-nums leading-none">
                         {fmtTemp(st._tMin)}
@@ -528,10 +627,9 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                       </div>
                     </div>
 
-                    {/* MAIOR */}
                     <div className="p-3 rounded-lg bg-orange-50/90 dark:bg-[#2A1812] border border-orange-200/80 dark:border-[#FF8244]/35 space-y-1">
                       <div className="text-[10px] font-mono uppercase font-bold text-[#C2410C] dark:text-[#FFAD85] flex items-center gap-1">
-                        <ArrowUp className="w-3 h-3" /> Maior Hoje
+                        <ArrowUp className="w-3 h-3" /> Maior Temp.
                       </div>
                       <div className="font-display text-xl font-bold text-[#C2410C] dark:text-[#FF8244] tabular-nums leading-none">
                         {fmtTemp(st._tMax)}
@@ -539,6 +637,35 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                       <div className="text-[11px] font-mono text-slate-600 dark:text-[#E5E5E5]/80 flex items-center gap-1 pt-0.5">
                         <Clock className="w-3 h-3 text-[#EA580C] dark:text-[#FF8244] shrink-0" />
                         <span>{st._tMax !== null ? `às ${fmtTime(st.hora_temp_max_hoje)}` : 'Sem registro'}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Blocos Lado a Lado: MENOR SENSAÇÃO HOJE e MAIOR SENSAÇÃO HOJE */}
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="p-3 rounded-lg bg-cyan-50/85 dark:bg-[#0B242D] border border-cyan-200/80 dark:border-cyan-500/30 space-y-1">
+                      <div className="text-[10px] font-mono uppercase font-bold text-[#0E7490] dark:text-[#67E8F9] flex items-center gap-1">
+                        <Snowflake className="w-3 h-3" /> Menor Sensação
+                      </div>
+                      <div className="font-display text-xl font-bold text-[#0E7490] dark:text-[#22D3EE] tabular-nums leading-none">
+                        {fmtTemp(st._sMin)}
+                      </div>
+                      <div className="text-[11px] font-mono text-slate-600 dark:text-[#E5E5E5]/80 flex items-center gap-1 pt-0.5">
+                        <Clock className="w-3 h-3 text-cyan-600 dark:text-cyan-400 shrink-0" />
+                        <span>{st._sMin !== null ? `às ${fmtTime(st._sMinHora)}` : 'Sem registro'}</span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-lg bg-red-50/85 dark:bg-[#2D1215] border border-red-200/80 dark:border-red-500/35 space-y-1">
+                      <div className="text-[10px] font-mono uppercase font-bold text-[#B91C1C] dark:text-[#FCA5A5] flex items-center gap-1">
+                        <Flame className="w-3 h-3" /> Maior Sensação
+                      </div>
+                      <div className="font-display text-xl font-bold text-[#B91C1C] dark:text-[#F87171] tabular-nums leading-none">
+                        {fmtTemp(st._sMax)}
+                      </div>
+                      <div className="text-[11px] font-mono text-slate-600 dark:text-[#E5E5E5]/80 flex items-center gap-1 pt-0.5">
+                        <Clock className="w-3 h-3 text-red-600 dark:text-red-400 shrink-0" />
+                        <span>{st._sMax !== null ? `às ${fmtTime(st._sMaxHora)}` : 'Sem registro'}</span>
                       </div>
                     </div>
                   </div>
@@ -570,19 +697,31 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                     </div>
                   </div>
 
-                  {/* Extremos 24h */}
-                  {(st.temp_min_24h != null || st.temp_max_24h != null) && (
-                    <div className="px-2.5 py-1.5 rounded-lg bg-white/80 dark:bg-[#14213D]/80 border border-[#E5E5E5] dark:border-[#233354] text-[10.5px] font-mono text-slate-600 dark:text-[#E5E5E5]/75 flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="font-semibold text-[#14213D] dark:text-white">Últ. 24h:</span>
-                      <span>
-                        Mín <strong className="text-[#0369A1] dark:text-[#38BDF8]">{fmtTemp(st.temp_min_24h)}</strong>
-                        {st.hora_temp_min_24h ? ` (${st.hora_temp_min_24h})` : ''}
-                      </span>
-                      <span>·</span>
-                      <span>
-                        Máx <strong className="text-[#C2410C] dark:text-[#FF8244]">{fmtTemp(st.temp_max_24h)}</strong>
-                        {st.hora_temp_max_24h ? ` (${st.hora_temp_max_24h})` : ''}
-                      </span>
+                  {/* Extremos 24h (Temp e Sensação) */}
+                  {(st.temp_min_24h != null || st.temp_max_24h != null || st.sensacao_max_24h != null) && (
+                    <div className="px-2.5 py-1.5 rounded-lg bg-white/80 dark:bg-[#14213D]/80 border border-[#E5E5E5] dark:border-[#233354] text-[10.5px] font-mono text-slate-600 dark:text-[#E5E5E5]/75 space-y-1">
+                      {(st.temp_min_24h != null || st.temp_max_24h != null) && (
+                        <div className="flex flex-wrap items-center justify-between gap-1">
+                          <span className="font-semibold text-[#14213D] dark:text-white">Temp. 24h:</span>
+                          <span>
+                            Mín <strong className="text-[#0369A1] dark:text-[#38BDF8]">{fmtTemp(st.temp_min_24h)}</strong>
+                            {st.hora_temp_min_24h ? ` (${st.hora_temp_min_24h})` : ''} · Máx{' '}
+                            <strong className="text-[#C2410C] dark:text-[#FF8244]">{fmtTemp(st.temp_max_24h)}</strong>
+                            {st.hora_temp_max_24h ? ` (${st.hora_temp_max_24h})` : ''}
+                          </span>
+                        </div>
+                      )}
+                      {(st.sensacao_min_24h != null || st.sensacao_max_24h != null) && (
+                        <div className="flex flex-wrap items-center justify-between gap-1 pt-0.5 border-t border-[#E5E5E5]/70 dark:border-[#233354]">
+                          <span className="font-semibold text-[#14213D] dark:text-white">Sens. 24h:</span>
+                          <span>
+                            Mín <strong className="text-[#0E7490] dark:text-[#22D3EE]">{fmtTemp(st.sensacao_min_24h)}</strong>
+                            {st.hora_sensacao_min_24h ? ` (${st.hora_sensacao_min_24h})` : ''} · Máx{' '}
+                            <strong className="text-[#B91C1C] dark:text-[#F87171]">{fmtTemp(st.sensacao_max_24h)}</strong>
+                            {st.hora_sensacao_max_24h ? ` (${st.hora_sensacao_max_24h})` : ''}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -612,10 +751,10 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
           <div>
             <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
               <Activity className="w-5 h-5 text-[#FF8244]" />
-              Tabela Comparativa de Temperaturas &amp; Horários
+              Tabela Comparativa — Temperatura &amp; Sensação Térmica
             </h2>
             <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
-              Comparação direta das temperaturas atuais, mínimas e máximas de hoje (com horário exato) e extremos das últimas 24 horas.
+              Comparação direta das temperaturas e sensações térmicas atuais, mínimas e máximas de hoje (com horário exato) em cada estação.
             </p>
           </div>
 
@@ -625,12 +764,13 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                 <tr className="bg-[#F7F8FA] dark:bg-[#0B1324] border-b border-[#E5E5E5] dark:border-[#233354] font-mono text-[10.5px] uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/70">
                   <th className="py-2.5 px-3">Estação</th>
                   <th className="py-2.5 px-3">Status</th>
-                  <th className="py-2.5 px-3 text-right">Agora</th>
-                  <th className="py-2.5 px-3 text-right">Menor Hoje (Hora)</th>
-                  <th className="py-2.5 px-3 text-right">Maior Hoje (Hora)</th>
+                  <th className="py-2.5 px-3 text-right">Agora (Sens.)</th>
+                  <th className="py-2.5 px-3 text-right">Menor Temp.</th>
+                  <th className="py-2.5 px-3 text-right">Maior Temp.</th>
+                  <th className="py-2.5 px-3 text-right">Menor Sensação</th>
+                  <th className="py-2.5 px-3 text-right">Maior Sensação</th>
                   <th className="py-2.5 px-3 text-right">Amplitude</th>
-                  <th className="py-2.5 px-3 text-right">Média Hoje</th>
-                  <th className="py-2.5 px-3 text-right">Últimas 24h (Mín / Máx)</th>
+                  <th className="py-2.5 px-3 text-right">Média</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5E5] dark:divide-[#233354]">
@@ -657,8 +797,13 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                         {st.online ? 'Online' : 'Offline'}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono font-bold text-[#14213D] dark:text-white tabular-nums whitespace-nowrap">
-                      {st.online ? fmtTemp(st._tNow) : '—'}
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                      <span className="font-bold text-[#14213D] dark:text-white">{st.online ? fmtTemp(st._tNow) : '—'}</span>
+                      {st.online && st.sensacao_atual != null && (
+                        <span className="block text-[10px] text-[#C2410C] dark:text-[#FFA06B]">
+                          Sens. {fmtTemp(st.sensacao_atual)}
+                        </span>
+                      )}
                     </td>
                     <td className="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
                       <span className="font-bold text-[#0369A1] dark:text-[#38BDF8]">{fmtTemp(st._tMin)}</span>
@@ -676,27 +821,27 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                         </span>
                       )}
                     </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                      <span className="font-bold text-[#0E7490] dark:text-[#22D3EE]">{fmtTemp(st._sMin)}</span>
+                      {st._sMin !== null && (
+                        <span className="block text-[10px] text-slate-500 dark:text-[#E5E5E5]/65">
+                          às {fmtTime(st._sMinHora)}
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                      <span className="font-bold text-[#B91C1C] dark:text-[#F87171]">{fmtTemp(st._sMax)}</span>
+                      {st._sMax !== null && (
+                        <span className="block text-[10px] text-slate-500 dark:text-[#E5E5E5]/65">
+                          às {fmtTime(st._sMaxHora)}
+                        </span>
+                      )}
+                    </td>
                     <td className="py-2.5 px-3 text-right font-mono font-semibold text-[#14213D] dark:text-white tabular-nums whitespace-nowrap">
                       {st._amp !== null ? `${st._amp.toFixed(1).replace('.', ',')}°C` : '—'}
                     </td>
                     <td className="py-2.5 px-3 text-right font-mono text-slate-700 dark:text-[#E5E5E5]/85 tabular-nums whitespace-nowrap">
                       {fmtTemp(st.temp_media_hoje)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono text-[11px] tabular-nums whitespace-nowrap">
-                      {st.temp_min_24h != null || st.temp_max_24h != null ? (
-                        <div className="space-y-0.5">
-                          <div>
-                            <span className="text-[#0369A1] dark:text-[#38BDF8] font-semibold">{fmtTemp(st.temp_min_24h)}</span>
-                            <span className="text-slate-400"> / </span>
-                            <span className="text-[#C2410C] dark:text-[#FF8244] font-semibold">{fmtTemp(st.temp_max_24h)}</span>
-                          </div>
-                          <div className="text-[10px] text-slate-500 dark:text-[#E5E5E5]/60">
-                            {st.hora_temp_min_24h || '--'} · {st.hora_temp_max_24h || '--'}
-                          </div>
-                        </div>
-                      ) : (
-                        <span className="text-slate-400">—</span>
-                      )}
                     </td>
                   </tr>
                 ))}
@@ -713,10 +858,10 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
             <div>
               <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-[#FF8244]" />
-                Histórico de 7 Dias — Maiores &amp; Menores por Estação
+                Histórico de 7 Dias — Temperatura &amp; Sensação por Estação
               </h2>
               <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
-                Registros diários com horário de ocorrência da mínima e da máxima em cada estação ativa nos últimos 7 dias.
+                Registros diários com horário de ocorrência das mínimas e máximas de temperatura e sensação térmica em cada estação.
               </p>
             </div>
           </div>
@@ -757,8 +902,10 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                   <tr className="bg-[#F7F8FA] dark:bg-[#0B1324] border-b border-[#E5E5E5] dark:border-[#233354] font-mono text-[10.5px] uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/70">
                     <th className="py-2.5 px-3">Data</th>
                     <th className="py-2.5 px-3">Estação</th>
-                    <th className="py-2.5 px-3 text-right">Menor (Horário)</th>
-                    <th className="py-2.5 px-3 text-right">Maior (Horário)</th>
+                    <th className="py-2.5 px-3 text-right">Menor Temp.</th>
+                    <th className="py-2.5 px-3 text-right">Maior Temp.</th>
+                    <th className="py-2.5 px-3 text-right">Menor Sensação</th>
+                    <th className="py-2.5 px-3 text-right">Maior Sensação</th>
                     <th className="py-2.5 px-3 text-right">Amplitude</th>
                   </tr>
                 </thead>
@@ -782,6 +929,18 @@ export const StationsTemperatureSection: React.FC<StationsTemperatureSectionProp
                       <td className="py-2 px-3 text-right font-mono tabular-nums whitespace-nowrap">
                         <span className="font-bold text-[#C2410C] dark:text-[#FF8244]">{fmtTemp(row.temp_max)}</span>
                         <span className="text-[10.5px] text-slate-500 dark:text-[#E5E5E5]/65 ml-1.5">({row.hora_max})</span>
+                      </td>
+                      <td className="py-2 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                        <span className="font-bold text-[#0E7490] dark:text-[#22D3EE]">{fmtTemp(row.sens_min)}</span>
+                        {row.sens_min !== null && (
+                          <span className="text-[10.5px] text-slate-500 dark:text-[#E5E5E5]/65 ml-1.5">({row.hora_sens_min})</span>
+                        )}
+                      </td>
+                      <td className="py-2 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                        <span className="font-bold text-[#B91C1C] dark:text-[#F87171]">{fmtTemp(row.sens_max)}</span>
+                        {row.sens_max !== null && (
+                          <span className="text-[10.5px] text-slate-500 dark:text-[#E5E5E5]/65 ml-1.5">({row.hora_sens_max})</span>
+                        )}
                       </td>
                       <td className="py-2 px-3 text-right font-mono font-semibold text-[#14213D] dark:text-white tabular-nums whitespace-nowrap">
                         {row.amplitude.toFixed(1).replace('.', ',')}°C
