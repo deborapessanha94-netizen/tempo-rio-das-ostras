@@ -131,7 +131,6 @@ import { classifyRainPlancon, classifyWindPlancon, isIneaBoletimFreshForDate,
 } from './services/liveRainConsensus';
 import { SocialExportModal } from './components/SocialExportModal';
 import { PwaInstallModal } from './components/PwaInstallModal';
-import { HeatStationsMap } from './components/HeatStationsMap';
 import { MIN_WIND_SAMPLES, WindRoseChart } from './components/WindRoseChart';
 import { DailyImagesSection } from './components/DailyImagesSection';
 
@@ -8952,7 +8951,6 @@ export default function App() {
                       </div>
                     )}
 
-                    <HeatStationsMap stations={liveHeat.agora.estacoes_tempo_real} isDark={isDark} />
 
                     {liveHeat.agora.estacoes_tempo_real.length > 0 ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
