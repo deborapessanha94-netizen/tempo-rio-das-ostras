@@ -3067,13 +3067,34 @@ def run_auto_bulletin_pipeline():
             f"a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, "
             f"promovendo convecção profunda com precipitação diária prevista em {d0_faixa} ({d0_aviso_str})."
         )
+        inea_h_syn = inea_rh8_syn.get('hoje') or {}
+        inea_a_syn = inea_rh8_syn.get('amanha') or {}
+        inea_max_syn = max(float(inea_h_syn.get('chuva_max_mm') or 0.0), float(inea_a_syn.get('chuva_max_mm') or 0.0))
+        inea_faixa_syn = inea_a_syn.get('faixa_municipio_mm') or inea_h_syn.get('faixa_municipio_mm') or 'chuva isolada'
+        alerts_desc_syn = ' e '.join(dict.fromkeys(str(a.get('descricao', 'Chuvas Intensas')) for a in direct_alerts_sorted)) or 'Tempestade'
+        max_chuva_janela = max([float(x.get('chuva_tot') or 0.0) for x in dias_3] or [0.0])
+        if inea_max_syn >= 15.0:
+            inea_inmet_clause = (
+                f"O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) "
+                f"e os Alertas Oficiais de {alerts_desc_syn} do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados."
+            )
+        elif direct_alerts_sorted:
+            tend_conv_txt = "que se intensificam nos próximos dias" if max_chuva_janela >= 20.0 else "e pontuais"
+            inea_inmet_clause = (
+                f"O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) "
+                f"projeta chuva de {inea_faixa_syn} no curto prazo com elevações pontuais nos rios monitorados, enquanto os Alertas Oficiais de {alerts_desc_syn} "
+                f"do INMET sinalizam risco de pancadas convectivas localizadas {tend_conv_txt}."
+            )
+        else:
+            inea_inmet_clause = (
+                f"O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) "
+                f"indica chuva de {inea_faixa_syn}, com previsão de elevações pontuais apenas nos rios monitorados."
+            )
         p2 = (
             f"O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível "
             f"(PWAT VIME {(d0.get('fontes_chuva') or {}).get('inmet_vime_pwat_faixa') or '--'}, CAPE {(d0.get('fontes_chuva') or {}).get('inmet_vime_cape_faixa') or '--'}{k_txt0} — analisados de 24h a 174h) "
             f"sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e "
-            f"rajadas de vento convectivas (até {max_rajada_geral:.0f} km/h na orla marítima).{cptec_nc_clause} O Boletim Hidrometeorológico "
-            f"Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais "
-            f"de {' e '.join(dict.fromkeys(str(a.get('descricao', 'Chuvas Intensas')) for a in direct_alerts_sorted)) or 'Tempestade'} do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. {jundia_frase_sinopse}"
+            f"rajadas de vento convectivas (até {max_rajada_geral:.0f} km/h na orla marítima).{cptec_nc_clause} {inea_inmet_clause} {jundia_frase_sinopse}"
         )
         d1_desc_sinopse = (
             "consolida-se a atuação do sistema pós-frontal na retaguarda da frente fria com transporte constante de umidade oceânica"

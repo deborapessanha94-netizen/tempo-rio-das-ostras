@@ -598,7 +598,7 @@ def build_wind_paragraph(raw_p5, dia_resumo):
 
 
 _EXPLICIT_RAIN_INTENSITY_RE = re.compile(
-    r"\b(?:chuvisco|garoa|muito\s+fraca|fraca(?:\s+a\s+moderada)?|moderada(?:\s+a\s+forte)?|muito\s+forte|fort[ií]ssima|forte)\b",
+    r"\b(?:chuvisco|garoa|muito\s+fracas?|fracas?(?:\s+a\s+moderadas?)?|moderadas?(?:\s+a\s+(?:fortes?|intensas?))?|muito\s+fortes?|fort[ií]ssimas?|fortes?)\b",
     re.I,
 )
 
@@ -608,7 +608,8 @@ def _infer_rain_intensity_label(dia_resumo, raw_low=""):
     Infere o rótulo explícito de intensidade da chuva (chuvisco, fraca, fraca a moderada,
     moderada, moderada a forte, forte ou fortíssima) a partir dos dados oficiais do portal
     (intensidade_chuva, média de consenso, taxa horária de pico e severidade de alerta).
-    Garante que o card azul da Previsão Diária NUNCA omita a intensidade da chuva.
+    Garante que o card azul da Previsão Diária NUNCA omita a intensidade da chuva e nunca
+    exagere o volume numérico previsto (ex.: consenso de 5 mm não vira moderada a forte).
     """
     int_chuva = (dia_resumo.get("intensidade_chuva") or "").lower()
     inspecao = dia_resumo.get("inspecao_tempo_severo") or {}
@@ -616,16 +617,25 @@ def _infer_rain_intensity_label(dia_resumo, raw_low=""):
     alerta_cor = (dia_resumo.get("alerta_inmet_cor") or inspecao.get("alerta_cor") or "").lower()
     taxa_pico = (chuva_info.get("taxa_horaria_pico") or "").lower()
 
-    # Tenta ler média diária em mm
-    media_mm = 0.0
-    try:
-        media_mm = float(chuva_info.get("media_continua_modelos_mm") or 0.0)
-    except Exception:
-        media_mm = 0.0
-    if media_mm <= 0.0 and raw_low:
+    # Tenta ler média diária em mm com múltiplos fallbacks para evitar dessincronia com o portal
+    media_mm = None
+    raw_media = chuva_info.get("media_continua_modelos_mm")
+    if raw_media is not None:
+        try:
+            media_mm = float(raw_media)
+        except Exception:
+            media_mm = None
+    if media_mm is None:
+        pilar_chuva = str(((dia_resumo.get("pilares") or {}).get("chuva") or {}).get("val") or "")
+        m_pil = re.search(r"(\d+(?:[.,]\d+)?)\s*mm\b", pilar_chuva, re.I)
+        if m_pil:
+            media_mm = float(m_pil.group(1).replace(",", "."))
+    if media_mm is None and raw_low:
         m_mm = re.search(r"consenso(?:\s+p50)?\s+de\s+(\d+(?:[.,]\d+)?)\s*mm", raw_low, re.I)
         if m_mm:
             media_mm = float(m_mm.group(1).replace(",", "."))
+    has_numeric_mm = media_mm is not None
+    media_mm = float(media_mm or 0.0)
 
     teto_mm = 0.0
     try:
@@ -653,25 +663,36 @@ def _infer_rain_intensity_label(dia_resumo, raw_low=""):
     if "fraca" in int_chuva:
         return "fraca"
 
-    # 2. Severidade por alerta INMET / taxa horária / volume diário (quando intensidade_chuva é genérica, ex.: "Tempestade / Pancadas" ou "Chuvas Intensas / Pancadas")
-    if "vermelho" in alerta_cor or "grande perigo" in alerta_cor or media_mm >= 80.0:
-        return "fortíssima"
-    if "laranja" in alerta_cor or "30 a 60" in taxa_pico or media_mm >= 50.0:
-        return "forte"
-    if (
+    # 2. Severidade coerente com o volume numérico previsto (P50) e alertas INMET vigentes
+    has_alert_signal = (
         "amarelo" in alerta_cor
+        or "laranja" in alerta_cor
+        or "vermelho" in alerta_cor
         or "20 a 30" in taxa_pico
+        or "30 a 60" in taxa_pico
         or "tempestad" in int_chuva
         or "intens" in int_chuva
         or teto_mm >= 40.0
-        or media_mm >= 25.0
+    )
+    if ("vermelho" in alerta_cor or "grande perigo" in alerta_cor) and (media_mm >= 30.0 or not has_numeric_mm):
+        return "fortíssima"
+    if media_mm >= 80.0:
+        return "fortíssima"
+    if ("laranja" in alerta_cor or "30 a 60" in taxa_pico) and (media_mm >= 25.0 or not has_numeric_mm):
+        return "forte"
+    if media_mm >= 50.0 or (media_mm >= 35.0 and has_alert_signal):
+        return "forte"
+    if (
+        media_mm >= 25.0
+        or (media_mm >= 20.0 and has_alert_signal)
+        or (("laranja" in alerta_cor or "30 a 60" in taxa_pico) and media_mm >= 12.0)
     ):
-        return "forte" if media_mm >= 35.0 else "moderada a forte"
-    if media_mm >= 15.0:
+        return "moderada a forte"
+    if media_mm >= 15.0 or (media_mm >= 10.0 and has_alert_signal):
         return "moderada"
     if media_mm >= 6.0:
         return "fraca a moderada"
-    if media_mm >= 1.2:
+    if media_mm >= 1.2 or has_alert_signal:
         return "fraca"
     return "chuvisco"
 

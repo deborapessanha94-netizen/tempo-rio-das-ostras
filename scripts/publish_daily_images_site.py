@@ -42,6 +42,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 
 INSTITUCIONAL_VERSION = "inst_v1_clean"
 SEMANAL_VERSION = "sem_v3"
+DIARIO_VERSION = "dia_v2"
 
 
 def _configure_stdio():
@@ -185,7 +186,7 @@ def compute_diario_key(slot, boletim_meta, carta_k=None):
             "inf": (d_alvo.get("informe_populacao") or [])[:6],
         }
         sig_part = hashlib.sha256(json.dumps(snap, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:8]
-    parts = [slot["slot_key"]]
+    parts = [DIARIO_VERSION, slot["slot_key"]]
     if carta_k:
         parts.append(carta_k)
     if sig_part:
