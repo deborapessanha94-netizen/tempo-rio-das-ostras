@@ -42,7 +42,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 
 INSTITUCIONAL_VERSION = "inst_v1_clean"
 SEMANAL_VERSION = "sem_v3"
-DIARIO_VERSION = "dia_v2"
+DIARIO_VERSION = "dia_v3"
 
 
 def _configure_stdio():
@@ -107,6 +107,8 @@ def resolve_slot(turno_arg="auto"):
         "turno": eff_turno,
         "horario_programado": horario_prog,
         "slot_key": slot_key,
+        "slot_date": slot_date,
+        "next_day_date": slot_date + timedelta(days=1),
         "target_date": target_date,
         "turno_titulo": turno_titulo,
         "proxima_atualizacao": proxima_atualizacao,
@@ -168,14 +170,21 @@ def compute_carta_key():
     return f"{base_k}_{alert_sig}" if base_k else alert_sig
 
 
-def compute_diario_key(slot, boletim_meta, carta_k=None):
+def compute_diario_key(slot, boletim_meta, carta_k=None, heat_data=None):
     target_iso = slot["target_date"].isoformat()
+    next_iso = (slot.get("next_day_date") or (slot["now_brt"].date() + timedelta(days=1))).isoformat()
     dias = list((boletim_meta or {}).get("dias_resumo") or [])
     d_alvo = next((d for d in dias if str(d.get("data_iso") or "").startswith(target_iso)), None)
+    h_ref = heat_data if heat_data is not None else load_local_json("data/heat_indices.json")
+    h_next = next(
+        (d for d in list((h_ref or {}).get("previsao_8dias_calor") or []) if str(d.get("data_iso") or "").startswith(next_iso)),
+        None,
+    )
     sig_part = ""
+    snap = {}
     if isinstance(d_alvo, dict):
         pil = d_alvo.get("pilares") or {}
-        snap = {
+        snap["diario"] = {
             "iso": d_alvo.get("data_iso"),
             "sub": d_alvo.get("subtitulo"),
             "badge": d_alvo.get("badge"),
@@ -185,6 +194,17 @@ def compute_diario_key(slot, boletim_meta, carta_k=None):
             "vento": (pil.get("vento") or {}).get("val"),
             "inf": (d_alvo.get("informe_populacao") or [])[:6],
         }
+    if isinstance(h_next, dict):
+        snap["sens_amanha"] = {
+            "iso": next_iso,
+            "tmin": h_next.get("t_min_c"),
+            "tmax": h_next.get("t_max_c"),
+            "icmax": h_next.get("ic_max_c"),
+            "icmin": h_next.get("ic_min_c"),
+            "hpico": h_next.get("hora_pico_ic"),
+            "cor": h_next.get("cor_nivel"),
+        }
+    if snap:
         sig_part = hashlib.sha256(json.dumps(snap, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:8]
     parts = [DIARIO_VERSION, slot["slot_key"]]
     if carta_k:
@@ -481,7 +501,17 @@ def main():
                 staged_copies.append((wn, Path(p)))
                 g1.append(_norm_card_meta(meta, wn, "diario_06_18", "story"))
 
-        # 1D. Atenção - Sensação Térmica (Post 4:5 Branco — condicional IC >= 32°C / NC >= 2)
+        # 1D. Temperatura & Sensação Térmica do Dia Seguinte (Story 6K Branco — sempre gerado nos turnos 06h e 18h)
+        next_day_date = slot.get("next_day_date") or (now_brt.date() + timedelta(days=1))
+        p_sens_am, m_sens_am = cg.generate_sensacao_termica_amanha_card(
+            white_tpl, heat_data, boletim_meta, next_day_date, stage_dir
+        )
+        if p_sens_am and Path(p_sens_am).exists():
+            wn = Path(p_sens_am).name
+            staged_copies.append((wn, Path(p_sens_am)))
+            g1.append(_norm_card_meta(m_sens_am, wn, "diario_06_18", "story"))
+
+        # 1D-bis. Atenção - Sensação Térmica 3 Dias (Post 4:5 Branco — condicional IC >= 32°C / NC >= 2)
         p_calor, m_calor = cg.generate_sensacao_termica_post(white_tpl, heat_data, target_date, stage_dir)
         if p_calor and Path(p_calor).exists():
             wn = Path(p_calor).name

@@ -1222,6 +1222,332 @@ def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_d
     }
 
 
+
+
+# ==============================================================================
+# 4B. TEMPERATURA & SENSAÇÃO TÉRMICA DO DIA SEGUINTE — STORY 6K (DIÁRIO 06h/18h)
+# ==============================================================================
+def _hex_to_rgb(hex_str, fallback=(255, 130, 68)):
+    s = str(hex_str or "").strip().lstrip("#")
+    if len(s) == 6:
+        try:
+            return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
+        except Exception:
+            pass
+    return fallback
+
+
+def generate_sensacao_termica_amanha_card(white_tpl_path, heat_data, boletim_meta, next_date, out_dir):
+    """
+    Gera o card diário (Story 6K 3375x6000 · Modelo Branco) com Temperatura e
+    Sensação Térmica previstas para o DIA SEGUINTE (sempre atualizado nos horários
+    oficiais das previsões 06h e 18h BRT).
+    """
+    alvo_iso = next_date.isoformat()
+    previsao_calor = list((heat_data or {}).get("previsao_8dias_calor") or [])
+    h_day = next((d for d in previsao_calor if str(d.get("data_iso") or "").startswith(alvo_iso)), None)
+
+    dias_resumo = list((boletim_meta or {}).get("dias_resumo") or [])
+    b_day = next((d for d in dias_resumo if str(d.get("data_iso") or "").startswith(alvo_iso)), None)
+
+    if h_day is None and b_day is None:
+        return None, None
+
+    data_br = (h_day or {}).get("data_br") or next_date.strftime("%d/%m/%Y")
+    wname_lc = WEEKDAYS_PT[next_date.weekday()]
+    wname_cap = wname_lc[0].upper() + wname_lc[1:]
+
+    # Temperatura mínima e máxima previstas
+    t_min = None
+    t_max = None
+    if h_day is not None:
+        if h_day.get("t_min_c") is not None:
+            t_min = int(round(float(h_day["t_min_c"])))
+        if h_day.get("t_max_c") is not None:
+            t_max = int(round(float(h_day["t_max_c"])))
+
+    if (t_min is None or t_max is None) and b_day is not None:
+        temp_pil = str(((b_day.get("pilares") or {}).get("temp") or {}).get("val") or "")
+        m_t = re.findall(r"(\d+(?:[.,]\d+)?)", temp_pil)
+        if len(m_t) >= 2:
+            if t_min is None:
+                t_min = int(round(float(m_t[0].replace(",", "."))))
+            if t_max is None:
+                t_max = int(round(float(m_t[1].replace(",", "."))))
+
+    if t_min is None:
+        t_min = 20
+    if t_max is None:
+        t_max = max(t_min + 4, 28)
+
+    # Faixa rural (se presente no informe da população)
+    rural_txt = ""
+    if b_day is not None:
+        inf_list = b_day.get("informe_populacao") or []
+        p_temp = inf_list[2] if len(inf_list) > 2 else ""
+        m_rur = re.search(r"regi[aã]o\s+rural,\s*oscilam\s+entre\s+(\d+°C\s*e\s*\d+°C)", str(p_temp), re.I)
+        if m_rur:
+            rural_txt = f"Região rural: {m_rur.group(1)}"
+
+    # Umidade relativa prevista
+    umid_txt = "--"
+    if b_day is not None:
+        u_pil = str(((b_day.get("pilares") or {}).get("umid") or {}).get("val") or "").strip()
+        if u_pil:
+            umid_txt = u_pil
+
+    # Sensação térmica / Índice de Calor (NOAA/COR-Rio)
+    ic_max = None
+    ic_min = None
+    hora_pico = "13:00"
+    horas_ge_36 = 0
+    cor_nivel = "NC1"
+    cor_nome = "Calor 1 — Normalidade"
+    faixa_pico = "Conforto Térmico"
+    faixa_cor_hex = "#10B981"
+
+    if h_day is not None:
+        if h_day.get("ic_max_c") is not None:
+            ic_max = int(round(float(h_day["ic_max_c"])))
+        if h_day.get("ic_min_c") is not None:
+            ic_min = int(round(float(h_day["ic_min_c"])))
+        if h_day.get("hora_pico_ic"):
+            hora_pico = str(h_day["hora_pico_ic"]).strip()
+        horas_ge_36 = int(h_day.get("horas_ge_36") or 0)
+        cor_nivel = str(h_day.get("cor_nivel") or "NC1").strip()
+        cor_nome = str(h_day.get("cor_nome") or "Calor 1 — Normalidade").strip()
+        faixa_pico = str(h_day.get("faixa_pico") or "Conforto Térmico").strip()
+        faixa_cor_hex = str(h_day.get("faixa_pico_cor") or "#10B981").strip()
+
+    if ic_max is None:
+        ic_max = int(round(float((b_day or {}).get("sensacao_max") or t_max)))
+    if ic_min is None:
+        ic_min = int(round(float((b_day or {}).get("sensacao_min") or t_min)))
+
+    # Esquema de cor dinâmico conforme severidade térmica
+    if ic_max >= 44:
+        heat_accent = (185, 28, 28)       # Vermelho escuro
+        heat_bg = (254, 242, 242)
+        heat_border = (248, 113, 113)
+        status_title = "CALOR EXTREMO"
+    elif ic_max >= 40:
+        heat_accent = (220, 38, 38)       # Vermelho vivo
+        heat_bg = (254, 242, 242)
+        heat_border = (252, 165, 165)
+        status_title = "CALOR MUITO ALTO"
+    elif ic_max >= 36:
+        heat_accent = (217, 78, 20)       # Laranja intenso
+        heat_bg = (255, 244, 237)
+        heat_border = (253, 186, 116)
+        status_title = "CALOR ALTO · ATENÇÃO"
+    elif ic_max >= 32:
+        heat_accent = (234, 88, 12)       # Laranja
+        heat_bg = (255, 247, 237)
+        heat_border = (253, 186, 116)
+        status_title = "CUIDADO COM O CALOR"
+    else:
+        heat_accent = (3, 105, 161)       # Azul ameno
+        heat_bg = (240, 249, 255)
+        heat_border = (125, 211, 252)
+        status_title = "CONFORTO TÉRMICO"
+
+    # Textos narrativos e recomendações adaptados ao nível de calor
+    if ic_max >= 40:
+        p1 = (
+            f"Para **{wname_lc} ({data_br})**, a previsão indica calor intenso e forte abafamento, "
+            f"com temperaturas entre **{t_min}°C** e **{t_max}°C** e sensação térmica podendo atingir "
+            f"@@{ic_max}°C@@ por volta das **{hora_pico}h**."
+        )
+        p2 = (
+            "**Recomendações:** Redobre a hidratação ao longo do dia, evite exposição solar e "
+            "exercícios físicos ao ar livre entre 11:00h e 15:00h, use protetor solar e roupas "
+            "leves, com atenção especial a crianças, idosos e animais."
+        )
+    elif ic_max >= 32:
+        p1 = (
+            f"Para **{wname_lc} ({data_br})**, os termômetros oscilam entre mínima de **{t_min}°C** "
+            f"e máxima de **{t_max}°C**, com sensação térmica chegando a @@{ic_max}°C@@ no período "
+            f"mais quente (pico previsto por volta das **{hora_pico}h**)."
+        )
+        p2 = (
+            "**Recomendações:** Beba bastante água, dê preferência a roupas leves, use protetor "
+            "solar adequado e evite esforço físico intenso sob sol forte entre 11:00h e 15:00h."
+        )
+    else:
+        p1 = (
+            f"Para **{wname_lc} ({data_br})**, o cenário é de temperaturas mais amenas em Rio das "
+            f"Ostras, variando entre mínima de **{t_min}°C** ao amanhecer e máxima de **{t_max}°C** "
+            f"à tarde, com sensação térmica máxima em torno de @@{ic_max}°C@@ (por volta das **{hora_pico}h**)."
+        )
+        p2 = (
+            "**Recomendações:** Dia em condição de conforto térmico, sem alerta de calor extremo. "
+            "Mantenha hidratação regular e proteção solar nos horários de maior incidência de sol."
+        )
+
+    im = _build_story_white_blank_template(
+        white_tpl_path,
+        with_footer=True,
+        footer_line1="Fontes: INMET, CPTEC e NOAA (Rothfusz)",
+    )
+    draw = ImageDraw.Draw(im)
+
+    # Fontes
+    f_pill = ImageFont.truetype(FONT_SANS_BOLD, 64)
+    f_title = ImageFont.truetype(FONT_BOLD, 134)
+    f_sub = ImageFont.truetype(FONT_SANS, 66)
+    f_card_lbl = ImageFont.truetype(FONT_SANS_BOLD, 62)
+    f_hero_big = ImageFont.truetype(FONT_SANS_BOLD, 240)
+    f_hero_mid = ImageFont.truetype(FONT_SANS_BOLD, 185)
+    f_card_sub = ImageFont.truetype(FONT_SANS_BOLD, 60)
+    f_card_note = ImageFont.truetype(FONT_SANS, 52)
+    f_banner_badge = ImageFont.truetype(FONT_SANS_BOLD, 56)
+    f_banner_txt = ImageFont.truetype(FONT_SANS_BOLD, 62)
+    f_banner_sub = ImageFont.truetype(FONT_SANS, 52)
+    f_kpi_lbl = ImageFont.truetype(FONT_SANS_BOLD, 48)
+    f_kpi_val = ImageFont.truetype(FONT_SANS_BOLD, 82)
+
+    # 1. Cabeçalho: Pill + Data do Dia Seguinte + Subtítulo
+    pill_txt = "TEMPERATURA & SENSAÇÃO TÉRMICA"
+    pw = int(f_pill.getlength(pill_txt)) + 130
+    px0 = (STORY_W - pw) // 2
+    draw.rounded_rectangle([px0, 1285, px0 + pw, 1405], radius=60, fill=BG_BLUE)
+    _draw_centered_multiline(draw, STORY_W, 1312, [pill_txt], f_pill, WHITE)
+
+    _draw_centered_multiline(draw, STORY_W, 1455, [f"{wname_cap} {data_br}"], f_title, BLUE)
+    _draw_centered_multiline(draw, STORY_W, 1630, ["Previsão para o dia seguinte · Rio das Ostras (RJ)"], f_sub, (95, 112, 138))
+
+    # 2. Dois cards principais lado a lado: TEMPERATURA (esq) e SENSAÇÃO TÉRMICA (dir)
+    margin_x = 170
+    gap_x = 85
+    card_w = (STORY_W - 2 * margin_x - gap_x) // 2
+    top_cards = 1790
+    bot_cards = 2900
+
+    # Card Esquerdo — Temperatura
+    lx0, lx1 = margin_x, margin_x + card_w
+    draw.rounded_rectangle([lx0, top_cards, lx1, bot_cards], radius=56, fill=(241, 247, 254), outline=(147, 197, 253), width=7)
+    l_cx = (lx0 + lx1) // 2
+    lbl_t = "TEMPERATURA"
+    draw.text((int(l_cx - f_card_lbl.getlength(lbl_t) / 2), top_cards + 78), lbl_t, font=f_card_lbl, fill=BLUE)
+
+    # Valor principal da temperatura (Máxima + Mínima)
+    tmax_str = f"{t_max}°C"
+    draw.text((int(l_cx - f_hero_big.getlength(tmax_str) / 2), top_cards + 235), tmax_str, font=f_hero_big, fill=BG_BLUE)
+    sub_tmax = "MÁXIMA PREVISTA"
+    draw.text((int(l_cx - f_card_note.getlength(sub_tmax) / 2), top_cards + 520), sub_tmax, font=f_card_note, fill=(90, 110, 140))
+
+    # Pill interna com Mínima
+    min_pill_txt = f"Mínima: {t_min}°C"
+    mpw = int(f_card_sub.getlength(min_pill_txt)) + 120
+    draw.rounded_rectangle([l_cx - mpw // 2, top_cards + 650, l_cx + mpw // 2, top_cards + 775], radius=40, fill=WHITE, outline=(147, 197, 253), width=5)
+    draw.text((int(l_cx - f_card_sub.getlength(min_pill_txt) / 2), top_cards + 678), min_pill_txt, font=f_card_sub, fill=(3, 105, 161))
+
+    foot_l = rural_txt if rural_txt else "Mín. ao amanhecer · Máx. à tarde"
+    draw.text((int(l_cx - f_card_note.getlength(foot_l) / 2), top_cards + 850), foot_l, font=f_card_note, fill=(85, 102, 128))
+
+    # Card Direito — Sensação Térmica
+    rx0, rx1 = lx1 + gap_x, STORY_W - margin_x
+    draw.rounded_rectangle([rx0, top_cards, rx1, bot_cards], radius=56, fill=heat_bg, outline=heat_border, width=7)
+    r_cx = (rx0 + rx1) // 2
+    lbl_s = "SENSAÇÃO TÉRMICA"
+    draw.text((int(r_cx - f_card_lbl.getlength(lbl_s) / 2), top_cards + 78), lbl_s, font=f_card_lbl, fill=heat_accent)
+
+    ic_str = f"{ic_max}°C"
+    draw.text((int(r_cx - f_hero_big.getlength(ic_str) / 2), top_cards + 235), ic_str, font=f_hero_big, fill=heat_accent)
+    sub_ic = "PICO DE SENSAÇÃO"
+    draw.text((int(r_cx - f_card_note.getlength(sub_ic) / 2), top_cards + 520), sub_ic, font=f_card_note, fill=(130, 75, 58) if ic_max >= 32 else (70, 105, 130))
+
+    min_ic_txt = f"Mínima: {ic_min}°C"
+    miw = int(f_card_sub.getlength(min_ic_txt)) + 120
+    draw.rounded_rectangle([r_cx - miw // 2, top_cards + 650, r_cx + miw // 2, top_cards + 775], radius=40, fill=WHITE, outline=heat_border, width=5)
+    draw.text((int(r_cx - f_card_sub.getlength(min_ic_txt) / 2), top_cards + 678), min_ic_txt, font=f_card_sub, fill=heat_accent)
+
+    foot_r = f"Pico previsto por volta das {hora_pico}h"
+    draw.text((int(r_cx - f_card_note.getlength(foot_r) / 2), top_cards + 850), foot_r, font=f_card_note, fill=(110, 75, 65) if ic_max >= 32 else (75, 100, 125))
+
+    # 3. Faixa de Classificação Térmica (COR-Rio / NOAA)
+    ban_top = 2990
+    ban_bot = 3420
+    draw.rounded_rectangle([margin_x, ban_top, STORY_W - margin_x, ban_bot], radius=48, fill=heat_bg, outline=heat_border, width=6)
+
+    badge_str = f"{status_title}  ·  {cor_nivel}"
+    bw = int(f_banner_badge.getlength(badge_str)) + 110
+    bx0 = (STORY_W - bw) // 2
+    draw.rounded_rectangle([bx0, ban_top + 52, bx0 + bw, ban_top + 158], radius=50, fill=heat_accent)
+    _draw_centered_multiline(draw, STORY_W, ban_top + 74, [badge_str], f_banner_badge, WHITE)
+
+    faixa_clean = faixa_pico.replace("·", "•")
+    _draw_centered_multiline(draw, STORY_W, ban_top + 195, [f"Faixa de pico: {faixa_clean}"], f_banner_txt, BG_BLUE)
+    extra_dur = f"Projeção de {horas_ge_36} hora(s) com sensação igual ou acima de 36°C" if horas_ge_36 > 0 else cor_nome
+    _draw_centered_multiline(draw, STORY_W, ban_top + 292, [extra_dur], f_banner_sub, (85, 102, 128))
+
+    # 4. Três indicadores compactos: Horário de Pico | Umidade do Ar | Duração / Nível COR
+    kpi_top = 3510
+    kpi_bot = 3870
+    kpi_gap = 65
+    kpi_w = (STORY_W - 2 * margin_x - 2 * kpi_gap) // 3
+    kpi_items = [
+        ("HORÁRIO DE PICO", f"~{hora_pico}h", heat_accent),
+        ("UMIDADE DO AR", umid_txt, BLUE),
+        ("HORAS ≥ 36°C" if horas_ge_36 > 0 else "PROTOCOLO COR", f"{horas_ge_36}h" if horas_ge_36 > 0 else cor_nivel, BG_BLUE),
+    ]
+    for idx_k, (k_lbl, k_val, k_col) in enumerate(kpi_items):
+        kx0 = margin_x + idx_k * (kpi_w + kpi_gap)
+        kx1 = kx0 + kpi_w
+        k_cx = (kx0 + kx1) // 2
+        draw.rounded_rectangle([kx0, kpi_top, kx1, kpi_bot], radius=42, fill=(247, 249, 252), outline=(210, 222, 238), width=5)
+        draw.text((int(k_cx - f_kpi_lbl.getlength(k_lbl) / 2), kpi_top + 68), k_lbl, font=f_kpi_lbl, fill=(95, 112, 138))
+        # Reduz fonte levemente se texto for longo (ex: "50% a 100%")
+        f_val_use = f_kpi_val if f_kpi_val.getlength(k_val) <= (kpi_w - 70) else ImageFont.truetype(FONT_SANS_BOLD, 68)
+        draw.text((int(k_cx - f_val_use.getlength(k_val) / 2), kpi_top + 178), k_val, font=f_val_use, fill=k_col)
+
+    # 5. Bloco de Resumo & Recomendações
+    box_top = 3965
+    box_bot = 5280
+    draw.rounded_rectangle([margin_x, box_top, STORY_W - margin_x, box_bot], radius=52, fill=(247, 249, 252), outline=(210, 222, 238), width=5)
+
+    _draw_rich_paragraphs_block(
+        draw,
+        [p1, p2],
+        x_left=margin_x + 95,
+        x_right=STORY_W - margin_x - 95,
+        avail_top=box_top + 70,
+        avail_bot=box_bot - 70,
+        base_color=BG_BLUE,
+        bold_color=BLUE,
+        orange_color=heat_accent,
+        fs_range=(88, 62, -2),
+        line_mult=1.38,
+        para_mult=0.95,
+        justify=True,
+        center_vertical=True,
+    )
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    safe_date = next_date.strftime("%d_%m_%Y")
+    out_path = out_dir / "sensacao_termica_amanha_story.png"
+    im.save(out_path, format="PNG", optimize=False)
+
+    resumo_clean = " ".join(p.replace("**", "").replace("@@", "") for p in [p1, p2])
+    return out_path, {
+        "id": "sensacao_termica_amanha",
+        "categoria": "calor",
+        "grupo": "diario_06_18",
+        "formato": "story",
+        "titulo": f"Temperatura & Sensação Térmica — {wname_cap} {data_br}",
+        "subtitulo": f"Previsão para amanhã · {t_min}°C a {t_max}°C · Sensação até {ic_max}°C · Story 6K",
+        "fonte": "INMET, CPTEC e NOAA (Rothfusz)",
+        "data_br": data_br,
+        "dia_semana": wname_cap,
+        "data_iso": alvo_iso,
+        "download_filename": f"SENSACAO_TERMICA_AMANHA_{safe_date}.png",
+        "largura": STORY_W,
+        "altura": STORY_H,
+        "texto_resumo": resumo_clean,
+    }
+
+
 # ==============================================================================
 # 5. BALNEABILIDADE — STORIES 6K (3375x6000) + POST 4:5 (3375x4219)
 # ==============================================================================
