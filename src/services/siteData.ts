@@ -19,6 +19,22 @@ export type { HeatIndicesDataset, WindRoseDataset, WindSampleRaw };
 
 export const SITE_BASE = '.';
 
+export interface StationTempCurvePoint {
+  hora: string;
+  temp: number;
+  temp_max?: number;
+  temp_min?: number;
+}
+
+export interface StationDailyTempExtreme {
+  data_iso: string;
+  data_br: string;
+  temp_max: number;
+  hora_max: string;
+  temp_min: number;
+  hora_min: string;
+}
+
 export interface EstacaoPluvio {
   codigo: string;
   nome: string;
@@ -37,6 +53,15 @@ export interface EstacaoPluvio {
   umidade_atual?: number | null;
   temp_max_hoje?: number | null;
   hora_temp_max_hoje?: string | null;
+  temp_min_hoje?: number | null;
+  hora_temp_min_hoje?: string | null;
+  temp_media_hoje?: number | null;
+  temp_max_24h?: number | null;
+  hora_temp_max_24h?: string | null;
+  temp_min_24h?: number | null;
+  hora_temp_min_24h?: string | null;
+  temp_curva_hoje?: StationTempCurvePoint[];
+  temp_ultimos_7d?: StationDailyTempExtreme[];
   ic_max_hoje?: number | null;
   hora_ic_max_hoje?: string | null;
   temp_pico_ic_hoje?: number | null;

@@ -133,13 +133,15 @@ import { SocialExportModal } from './components/SocialExportModal';
 import { PwaInstallModal } from './components/PwaInstallModal';
 import { MIN_WIND_SAMPLES, WindRoseChart } from './components/WindRoseChart';
 import { DailyImagesSection } from './components/DailyImagesSection';
+import { StationsTemperatureSection } from './components/StationsTemperatureSection';
 
-type SectionTab = 'previsao' | 'chuva' | 'rio' | 'orla' | 'alertas' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
+type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
 
 const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'previsao', label: 'Previsão & Tempo', icon: CloudSun },
   { id: 'chuva', label: 'Acumulados Chuva', icon: CloudRain },
+  { id: 'temperaturas', label: 'Temperaturas', icon: Thermometer },
   { id: 'rio', label: 'Nível do Rio', icon: Waves },
   { id: 'orla', label: 'Orla & Praias', icon: Umbrella },
   { id: 'alertas', label: 'Alertas & Sinótico', icon: ShieldAlert },
@@ -168,6 +170,12 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
     { id: 'tabela', label: 'Tabela Comparativa', shortLabel: 'Tabela' },
     { id: 'planilha', label: 'Histórico em Planilha', shortLabel: 'Planilha' },
     { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
+  ],
+  temperaturas: [
+    { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
+    { id: 'hoje', label: 'Extremos de Hoje por Estação', shortLabel: 'Hoje' },
+    { id: 'comparativo', label: 'Tabela Comparativa', shortLabel: 'Tabela' },
+    { id: 'historico-7d', label: 'Últimos 7 Dias por Estação', shortLabel: '7 Dias' },
   ],
   rio: [
     { id: 'cota', label: 'Cota Atual & Calha do Rio', shortLabel: 'Cota Atual' },
@@ -463,7 +471,7 @@ export default function App() {
         return rawSub === 'telefones' ? 'telefones' : 'meteogramas';
       }
       const t = rawTab as SectionTab;
-      if (t && ['previsao', 'chuva', 'rio', 'orla', 'alertas', 'calor', 'vento', 'meteogramas', 'telefones', 'imagens', 'panorama', 'glossario'].includes(t)) return t;
+      if (t && ['previsao', 'chuva', 'temperaturas', 'rio', 'orla', 'alertas', 'calor', 'vento', 'meteogramas', 'telefones', 'imagens', 'panorama', 'glossario'].includes(t)) return t;
     } catch {}
     return 'previsao';
   });
@@ -471,6 +479,7 @@ export default function App() {
     const defaults: Record<SectionTab, string> = {
       previsao: 'tempo-agora',
       chuva: 'resumo',
+      temperaturas: 'all',
       rio: 'cota',
       orla: 'mar',
       alertas: 'avisos',
@@ -8548,6 +8557,16 @@ export default function App() {
               </section>
             )}
           </div>
+        )}
+
+        {/* ================= ABA TEMPERATURAS POR ESTAÇÃO ================= */}
+        {activeTab === 'temperaturas' && (
+          <StationsTemperatureSection
+            estacoes={acumulados?.estacoes ?? []}
+            activeSub={activeSub.temperaturas || 'all'}
+            freshnessText={pageFreshness.text}
+            isDark={isDark}
+          />
         )}
 
         {/* ================= ABA 5.5: ÍNDICES DE CALOR (COR-RIO + CLIMA SAÚDE MS + SES-RJ) ================= */}
