@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "15/12 (Terça-feira) a 22/12 (Terça-feira)",
-  "emissao": "15/12/2026 às 04:43h",
-  "emissao_iso": "2026-12-15T04:43:05-03:00",
-  "generation_epoch_ms": 1797320585758,
+  "emissao": "15/12/2026 às 04:54h",
+  "emissao_iso": "2026-12-15T04:54:10-03:00",
+  "generation_epoch_ms": 1797321250213,
   "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.61 m. Alerta Amarelo de Tempestade do INMET (nº 56707) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Quarta-feira (16/12) e Quinta-feira (17/12), há Alerta Amarelo de Tempestade e Chuvas Intensas do INMET (nº 56709 e nº 56710) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 47.1 mm (e 68.4 mm nos 8 dias), com máxima alcançando 34°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
     "tem_alerta_severo": true,
     "tem_alerta_hoje": true,
-    "atualizacao_hora": "15/12/2026 às 04:47h",
+    "atualizacao_hora": "15/12/2026 às 04:58h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -587,9 +587,9 @@
     "sintese_tecnica_precisao": "Atenção para Alerta Amarelo de Tempestade nº 56707 na janela 12:00 às 24:00h: média contínua estimada em 5.0 mm com teto convectivo de até 50 mm e rajadas de 40 a 60 km/h."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "15/12/2026 às 04:43h",
-    "emissao_iso": "2026-12-15T04:43:05-03:00",
-    "generation_epoch_ms": 1797320585758,
+    "emissao": "15/12/2026 às 04:54h",
+    "emissao_iso": "2026-12-15T04:54:10-03:00",
+    "generation_epoch_ms": 1797321250213,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
       "media_mm": 0.0,
@@ -3466,8 +3466,8 @@
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-15T07:46:53Z",
-      "captura_brt": "2026-12-15 04:46",
+      "captura_utc": "2026-12-15T07:58:01Z",
+      "captura_brt": "2026-12-15 04:58",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -3480,7 +3480,7 @@
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-15T04:46:53-03:00",
+      "atualizado_em": "2026-12-15T04:58:01-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -3631,7 +3631,7 @@
         "carta_atual_arquivo": "INMET_2026121412.png",
         "carta_atual_horario": "14/12 12 UTC",
         "carta_atual_emitida_utc": "2026-12-14T12:00:00+00:00",
-        "idade_horas": 19.8,
+        "idade_horas": 19.9,
         "desatualizada": false,
         "desatualizada_24h": false,
         "frente_fria_ativa_rj_delta": false,
@@ -8041,7 +8041,7 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-15T07:44:19.623980"
+    "atualizado_em": "2026-12-15T07:55:22.646265"
   },
   "vime_inmet": {
     "vime_schema_version": 4,
@@ -10912,8 +10912,8 @@
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-15T07:46:53Z",
-    "captura_brt": "2026-12-15 04:46",
+    "captura_utc": "2026-12-15T07:58:01Z",
+    "captura_brt": "2026-12-15 04:58",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -10925,8 +10925,8 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "15/12/2026 04:47",
-    "atualizacao_iso": "2026-12-15T04:47:14.723659-03:00",
+    "atualizacao_brt": "15/12/2026 04:58",
+    "atualizacao_iso": "2026-12-15T04:58:24.089725-03:00",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
       "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-15&modo=ehf",
@@ -10937,7 +10937,7 @@
       "ic_rede_c": 26.1,
       "temp_rede_c": 25.2,
       "ur_rede_pct": 95,
-      "sensacao_rede_c": 31.1,
+      "sensacao_rede_c": 30.8,
       "faixa_instantanea": {
         "faixa": "Conforto Térmico (< 27°C)",
         "cor": "#10B981"
@@ -10969,7 +10969,7 @@
           "nome": "Escola Jacinto (Costazul)",
           "temp_c": 25.2,
           "ur_pct": 97,
-          "sensacao_c": 31.2,
+          "sensacao_c": 31.4,
           "ic_c": 26.0,
           "ic_max_hoje": 29.6,
           "hora_ic_max_hoje": "00:04",
@@ -10981,7 +10981,7 @@
           "cor_pico_hoje": "#CA8A04",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-15 04:41:19",
+          "ultima_leitura": "2026-12-15 04:52:31",
           "lat": -22.527074,
           "lon": -41.957646
         },
@@ -10990,7 +10990,7 @@
           "nome": "Praia da Tartaruga",
           "temp_c": 25.3,
           "ur_pct": 93,
-          "sensacao_c": 31.0,
+          "sensacao_c": 30.1,
           "ic_c": 26.3,
           "ic_max_hoje": 29.8,
           "hora_ic_max_hoje": "00:04",
@@ -11002,7 +11002,7 @@
           "cor_pico_hoje": "#CA8A04",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-15 04:41:21",
+          "ultima_leitura": "2026-12-15 04:52:15",
           "lat": -22.531291,
           "lon": -41.957444
         }
@@ -11066,10 +11066,10 @@
         "ehf85": 2.473768804944033,
         "tmean_30d": null,
         "tmax_pico_p75": 31.05,
-        "tmax": 34.5,
-        "tmean": 29.45,
-        "tmin": 24.4,
-        "ehf": 0.16316717700396344,
+        "tmax": 34.3,
+        "tmean": 29.099999999999998,
+        "tmin": 23.9,
+        "ehf": 0,
         "classification": "Normal",
         "regime": "operacional",
         "estadoDoDia": "com-linha",
@@ -11080,8 +11080,8 @@
         "ehf": 0.16316717700396344,
         "classification": "Normal",
         "tmax": 34.5,
-        "tmean": 29.45,
-        "tmin": 24.4,
+        "tmean": 29.099999999999998,
+        "tmin": 23.9,
         "tmax_pico_p75": 33.62449262977996
       },
       "risco": {
@@ -11092,9 +11092,9 @@
         "classification": "Normal",
         "classification_alerta": "Normal",
         "tmax_pico_p75": 33.62449262977996,
-        "h_norm": 0.028188453932748738,
+        "h_norm": 0,
         "vulnerabilidade": 0.404930874064933,
-        "risco_combinado": 0.21655966399884086,
+        "risco_combinado": 0.2024654370324665,
         "risco_classe": "Normal"
       },
       "weekly": [
@@ -11166,25 +11166,25 @@
         },
         {
           "date": "2026-12-15",
-          "ehf": 0.16316717700396344,
+          "ehf": 0,
           "classification": "Normal",
           "regime": "operacional",
           "isToday": true,
           "isForecast": true,
-          "tmax": 34.5,
-          "tmean": 29.45,
-          "tmin": 24.4
+          "tmax": 34.3,
+          "tmean": 29.099999999999998,
+          "tmin": 23.9
         },
         {
           "date": "2026-12-16",
-          "ehf": 0.09951444966650275,
+          "ehf": 0,
           "classification": "Normal",
           "regime": "operacional",
           "isToday": false,
           "isForecast": true,
-          "tmax": 36.9,
-          "tmean": 30.75,
-          "tmin": 24.6
+          "tmax": 33.2,
+          "tmean": 28.700000000000003,
+          "tmin": 24.2
         },
         {
           "date": "2026-12-17",
@@ -11193,9 +11193,9 @@
           "regime": "operacional",
           "isToday": false,
           "isForecast": true,
-          "tmax": 29.2,
-          "tmean": 26.25,
-          "tmin": 23.3
+          "tmax": 30,
+          "tmean": 27,
+          "tmin": 24
         },
         {
           "date": "2026-12-18",
@@ -11204,20 +11204,20 @@
           "regime": "operacional",
           "isToday": false,
           "isForecast": true,
-          "tmax": 28.2,
-          "tmean": 25.549999999999997,
-          "tmin": 22.9
+          "tmax": 27.9,
+          "tmean": 25.799999999999997,
+          "tmin": 23.7
         },
         {
           "date": "2026-12-19",
-          "ehf": null,
-          "classification": null,
-          "regime": null,
+          "ehf": 0,
+          "classification": "Normal",
+          "regime": "operacional",
           "isToday": false,
           "isForecast": true,
-          "tmax": null,
-          "tmean": null,
-          "tmin": null
+          "tmax": 30.9,
+          "tmean": 27.25,
+          "tmin": 23.6
         }
       ],
       "series_30d": [
@@ -11856,14 +11856,14 @@
           "nm_mun": "Rio das Ostras",
           "sigla_uf": "RJ",
           "data": "2026-12-15",
-          "tmean": 29.45,
-          "tmin": 24.4,
-          "tmax": 34.5,
-          "t3d_prev": 28.833333333333332,
-          "ehi_sig": 0.04941963967813123,
-          "ehi_accl": 3.3016666666666694,
-          "ehf": 0.16316717700396344,
-          "ratio": 0.028188453932748738,
+          "tmean": 29.099999999999998,
+          "tmin": 23.9,
+          "tmax": 34.3,
+          "t3d_prev": 28.03333333333333,
+          "ehi_sig": -0.7505803603218695,
+          "ehi_accl": 2.513333333333332,
+          "ehf": 0,
+          "ratio": 0,
           "classification": "Normal",
           "classification_alerta": "Normal",
           "tmax_pico_p75": 33.62449262977996,
@@ -11944,7 +11944,7 @@
           }
         ]
       },
-      "captura_brt": "2026-12-15 04:47"
+      "captura_brt": "2026-12-15 04:58"
     },
     "previsao_8dias_calor": [
       {
@@ -12289,11 +12289,11 @@
     },
     "contato_sala_situacao": "(21) 2334-9307",
     "url_oficial": "https://alertadecheias.inea.rj.gov.br/analise.php",
-    "ultima_tentativa_coleta": "2026-12-15 04:45:25 BRT"
+    "ultima_tentativa_coleta": "2026-12-15 04:56:30 BRT"
   },
   "inea_macae_ostras": null,
   "orla_condicoes": {
-    "atualizacao": "2026-12-15T04:45:27-03:00",
+    "atualizacao": "2026-12-15T04:56:33-03:00",
     "possui_previsao_por_dia": true,
     "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)",
     "status_geral": "Sem avisos de mau tempo vigentes na orla",
@@ -12916,7 +12916,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-14 00z",
-    "atualizacao": "15/12/2026 04:44",
+    "atualizacao": "15/12/2026 04:55",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -13002,7 +13002,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "15/12/2026",
-    "atualizacao": "15/12/2026 04:44",
+    "atualizacao": "15/12/2026 04:55",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/15-12-2026-previsao-de-riscos-geo-hidrologicos",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -13180,7 +13180,7 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-15T07:45:27.561454",
+    "atualizado_em": "2026-12-15T07:56:33.067434",
     "proxima_mare": {
       "tipo": "BAIXA-MAR",
       "hora": "13:43",
