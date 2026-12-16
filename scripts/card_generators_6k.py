@@ -504,10 +504,41 @@ body {{
 
 
 # ==============================================================================
-# 2. REGISTRO DE VENTOS (PICO DIÁRIO DA REDE) — STORIES 6K
+# 2. REGISTRO DE VENTOS (MAIOR VENTO & MAIOR RAJADA DA REDE) — STORIES 6K
 # ==============================================================================
+def _wrap_text_lines(text, font, max_w, max_lines=2):
+    words = str(text or "").split()
+    lines = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if font.getlength(cand) <= max_w or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines[:max_lines]
+
+
+def _fmt_hora_vento(raw_h):
+    s = str(raw_h or "").strip()
+    if not s:
+        return ""
+    if re.fullmatch(r"\d{2}:\d{2}", s):
+        return f"às {s}"
+    m = re.search(r"(\d{2}:\d{2})", s)
+    if m:
+        return f"às {m.group(1)}"
+    return s[:16]
+
+
 def generate_vento_forte_card(blue_tpl_path, acumulados_data, wind_rose_data, out_dir, min_threshold_kmh=0.0):
-    best = None
+    best_vento = None
+    best_rajada = None
+    active_stations = []
+
     for s in (acumulados_data or {}).get("estacoes") or []:
         v_now = s.get("vento_atual")
         v_max = s.get("vento_max_hoje")
@@ -517,20 +548,35 @@ def generate_vento_forte_card(blue_tpl_path, acumulados_data, wind_rose_data, ou
             continue
         vento_eff = max(float(v_now or 0), float(v_max or 0))
         rajada_eff = max(float(g_now or 0), float(g_max or 0), vento_eff)
-        peak = max(vento_eff, rajada_eff)
-        if peak >= min_threshold_kmh:
-            if best is None or peak > best["peak"]:
-                best = {
-                    "codigo": str(s.get("codigo") or "").strip(),
-                    "nome": str(s.get("nome_curto") or s.get("nome") or "Estação Municipal").strip(),
-                    "vento": vento_eff,
-                    "rajada": rajada_eff,
-                    "hora": s.get("hora_rajada_max_hoje") or s.get("hora_vento_max_hoje") or s.get("ultima_leitura") or "",
-                    "peak": peak,
-                }
+        codigo = str(s.get("codigo") or "").strip()
+        nome = str(s.get("nome_curto") or s.get("nome") or "Estação Municipal").strip()
+        hora_v = s.get("hora_vento_max_hoje") or s.get("ultima_leitura") or ""
+        hora_r = s.get("hora_rajada_max_hoje") or s.get("hora_vento_max_hoje") or s.get("ultima_leitura") or ""
+
+        rec = {
+            "codigo": codigo,
+            "nome": nome,
+            "vento": vento_eff,
+            "rajada": rajada_eff,
+            "hora_vento": hora_v,
+            "hora_rajada": hora_r,
+            "peak": max(vento_eff, rajada_eff),
+        }
+        active_stations.append(rec)
+
+        if vento_eff >= min_threshold_kmh:
+            if best_vento is None or vento_eff > best_vento["vento"] or (
+                vento_eff == best_vento["vento"] and rajada_eff > best_vento["rajada"]
+            ):
+                best_vento = rec
+        if rajada_eff >= min_threshold_kmh:
+            if best_rajada is None or rajada_eff > best_rajada["rajada"] or (
+                rajada_eff == best_rajada["rajada"] and vento_eff > best_rajada["vento"]
+            ):
+                best_rajada = rec
 
     # Fallback em wind_rose.json se necessário
-    if best is None and wind_rose_data:
+    if best_vento is None and best_rajada is None and wind_rose_data:
         wr_stations = wind_rose_data.get("estacoes") or (wind_rose_data.get("rede") or {}).get("estacoes") or []
         for st in wr_stations:
             raw_vals = [
@@ -557,21 +603,29 @@ def generate_vento_forte_card(blue_tpl_path, acumulados_data, wind_rose_data, ou
                 or st.get("rajada_max_kmh")
                 or v_val
             )
-            peak = max(v_val, r_val)
-            if peak >= min_threshold_kmh and (best is None or peak > best["peak"]):
-                best = {
-                    "codigo": str(st.get("codigo") or "").strip(),
-                    "nome": str(st.get("nome") or "Rede Municipal").strip(),
-                    "vento": v_val,
-                    "rajada": r_val,
-                    "hora": "",
-                    "peak": peak,
-                }
+            rec = {
+                "codigo": str(st.get("codigo") or "").strip(),
+                "nome": str(st.get("nome") or "Rede Municipal").strip(),
+                "vento": v_val,
+                "rajada": r_val,
+                "hora_vento": "",
+                "hora_rajada": "",
+                "peak": max(v_val, r_val),
+            }
+            if v_val >= min_threshold_kmh and (best_vento is None or v_val > best_vento["vento"]):
+                best_vento = rec
+            if r_val >= min_threshold_kmh and (best_rajada is None or r_val > best_rajada["rajada"]):
+                best_rajada = rec
 
-    if best is None:
+    if best_vento is None and best_rajada is None:
         return None, None
+    if best_vento is None:
+        best_vento = best_rajada
+    if best_rajada is None:
+        best_rajada = best_vento
 
-    is_forte = best["peak"] >= 40.0
+    peak_global = max(best_vento["vento"], best_rajada["rajada"])
+    is_forte = peak_global >= 40.0
     banner_l2 = "VENTOS FORTES" if is_forte else "VENTOS DO DIA"
 
     # Banner 3x crisp no estilo STORIES/VENTO.png
@@ -593,72 +647,135 @@ body {{ width: 880px; height: 150px; background: #283964; font-family: 'DejaVu S
 
     im = _build_story_blue_custom_footer(blue_tpl_path, footer_line1="Fonte: Estações Meteorológicas do Município")
     ban = Image.open(banner_png).convert("RGB").resize((2640, 450), Image.Resampling.LANCZOS)
-    im.paste(ban, (335, 1620))
+    im.paste(ban, (335, 1600))
 
     draw = ImageDraw.Draw(im)
+    now_brt_dt = datetime.now(timezone.utc) - timedelta(hours=3)
+    date_header = f"{now_brt_dt.strftime('%d/%m/%Y')} · Atualizado às {now_brt_dt.strftime('%H:%M')} BRT"
+
+    f_date = ImageFont.truetype(FONT_REG, 82)
+    f_lbl = ImageFont.truetype(FONT_SANS_BOLD, 92)
+    f_val = ImageFont.truetype(FONT_BOLD, 210)
+    f_st = ImageFont.truetype(FONT_REG, 118)
+    f_sub = ImageFont.truetype(FONT_REG, 82)
     f_big = ImageFont.truetype(FONT_REG, 178)
-    f_sub = ImageFont.truetype(FONT_REG, 84)
-    st_label = f"{best['codigo']} - {best['nome']}" if best["codigo"] else best["nome"]
 
     x_left, x_right = 385, 3020
-    # Quebra título da estação em no máximo 2 linhas se longo
-    words_st = st_label.split()
-    st_lines = []
-    cur = ""
-    for w in words_st:
-        cand = f"{cur} {w}".strip()
-        if f_big.getlength(cand) <= (x_right - x_left) or not cur:
-            cur = cand
-        else:
-            st_lines.append(cur)
-            cur = w
-    if cur:
-        st_lines.append(cur)
+    max_w = x_right - x_left
+    CYAN_ACCENT = (58, 214, 218)
+    MUTED_ICE = (203, 213, 225)
+    DIV_LINE = (82, 108, 156)
 
-    cur_y = 2470
-    for ln in st_lines[:2]:
-        bb = f_big.getbbox(ln)
-        draw.text((x_left - bb[0], cur_y - bb[1]), ln, font=f_big, fill=WHITE)
-        cur_y += int(178 * 1.32)
+    # Data logo abaixo do banner
+    bb_d = f_date.getbbox(date_header)
+    draw.text((x_left - bb_d[0], 2130 - bb_d[1]), date_header, font=f_date, fill=MUTED_ICE)
 
-    cur_y += 140
-    v_str = f"Vento: {_fmt_num_pt(best['vento'], 1)} km/h"
-    bb = f_big.getbbox(v_str)
-    draw.text((x_left - bb[0], cur_y - bb[1]), v_str, font=f_big, fill=WHITE)
-    cur_y += int(178 * 1.32) + 120
+    st_v_label = f"{best_vento['codigo']} - {best_vento['nome']}" if best_vento["codigo"] else best_vento["nome"]
+    st_r_label = f"{best_rajada['codigo']} - {best_rajada['nome']}" if best_rajada["codigo"] else best_rajada["nome"]
+    same_station = (best_vento["codigo"] and best_vento["codigo"] == best_rajada["codigo"]) or (st_v_label == st_r_label)
 
-    r_str = f"Rajada: {_fmt_num_pt(best['rajada'], 1)} km/h"
-    bb = f_big.getbbox(r_str)
-    draw.text((x_left - bb[0], cur_y - bb[1]), r_str, font=f_big, fill=ORANGE)
+    hv_txt = _fmt_hora_vento(best_vento["hora_vento"])
+    hr_txt = _fmt_hora_vento(best_rajada["hora_rajada"])
 
-    if best["hora"]:
-        raw_h = str(best["hora"]).strip()
-        hora_lbl = f"Pico observado hoje às {raw_h}" if re.fullmatch(r"\d{2}:\d{2}", raw_h) else f"Registro observado em: {raw_h[:16]}"
-        bb_h = f_sub.getbbox(hora_lbl)
-        draw.text((x_left - bb_h[0], cur_y + 290 - bb_h[1]), hora_lbl, font=f_sub, fill=(203, 213, 225))
+    if same_station:
+        cur_y = 2470
+        for ln in _wrap_text_lines(st_r_label, f_big, max_w, max_lines=2):
+            bb = f_big.getbbox(ln)
+            draw.text((x_left - bb[0], cur_y - bb[1]), ln, font=f_big, fill=WHITE)
+            cur_y += int(178 * 1.32)
+
+        cur_y += 140
+        v_str = f"Maior Vento: {_fmt_num_pt(best_vento['vento'], 1)} km/h"
+        bb = f_big.getbbox(v_str)
+        draw.text((x_left - bb[0], cur_y - bb[1]), v_str, font=f_big, fill=WHITE)
+        if hv_txt:
+            bb_h = f_sub.getbbox(f"Pico observado hoje {hv_txt}")
+            draw.text((x_left - bb_h[0], cur_y + 235 - bb_h[1]), f"Pico observado hoje {hv_txt}", font=f_sub, fill=MUTED_ICE)
+            cur_y += 120
+        cur_y += int(178 * 1.32) + 120
+
+        r_str = f"Maior Rajada: {_fmt_num_pt(best_rajada['rajada'], 1)} km/h"
+        bb = f_big.getbbox(r_str)
+        draw.text((x_left - bb[0], cur_y - bb[1]), r_str, font=f_big, fill=ORANGE)
+        if hr_txt:
+            bb_h = f_sub.getbbox(f"Pico observado hoje {hr_txt}")
+            draw.text((x_left - bb_h[0], cur_y + 235 - bb_h[1]), f"Pico observado hoje {hr_txt}", font=f_sub, fill=MUTED_ICE)
+    else:
+        # Bloco 1: MAIOR VENTO
+        cur_y = 2440
+        lbl1 = "MAIOR VENTO SUSTENTADO"
+        bb = f_lbl.getbbox(lbl1)
+        draw.text((x_left - bb[0], cur_y - bb[1]), lbl1, font=f_lbl, fill=CYAN_ACCENT)
+        cur_y += 135
+
+        v_val_str = f"{_fmt_num_pt(best_vento['vento'], 1)} km/h"
+        bb = f_val.getbbox(v_val_str)
+        draw.text((x_left - bb[0], cur_y - bb[1]), v_val_str, font=f_val, fill=WHITE)
+        cur_y += 265
+
+        for ln in _wrap_text_lines(st_v_label, f_st, max_w, max_lines=2):
+            bb = f_st.getbbox(ln)
+            draw.text((x_left - bb[0], cur_y - bb[1]), ln, font=f_st, fill=WHITE)
+            cur_y += int(118 * 1.32)
+
+        if hv_txt:
+            sub1 = f"Registrado hoje {hv_txt}"
+            bb = f_sub.getbbox(sub1)
+            draw.text((x_left - bb[0], cur_y + 18 - bb[1]), sub1, font=f_sub, fill=MUTED_ICE)
+            cur_y += 125
+
+        # Divisor sutil entre Maior Vento e Maior Rajada
+        cur_y += 110
+        draw.line([(x_left, cur_y), (x_right, cur_y)], fill=DIV_LINE, width=4)
+        cur_y += 150
+
+        # Bloco 2: MAIOR RAJADA
+        lbl2 = "MAIOR RAJADA DE VENTO"
+        bb = f_lbl.getbbox(lbl2)
+        draw.text((x_left - bb[0], cur_y - bb[1]), lbl2, font=f_lbl, fill=ORANGE)
+        cur_y += 135
+
+        r_val_str = f"{_fmt_num_pt(best_rajada['rajada'], 1)} km/h"
+        bb = f_val.getbbox(r_val_str)
+        draw.text((x_left - bb[0], cur_y - bb[1]), r_val_str, font=f_val, fill=ORANGE)
+        cur_y += 265
+
+        for ln in _wrap_text_lines(st_r_label, f_st, max_w, max_lines=2):
+            bb = f_st.getbbox(ln)
+            draw.text((x_left - bb[0], cur_y - bb[1]), ln, font=f_st, fill=WHITE)
+            cur_y += int(118 * 1.32)
+
+        if hr_txt:
+            sub2 = f"Registrada hoje {hr_txt}"
+            bb = f_sub.getbbox(sub2)
+            draw.text((x_left - bb[0], cur_y + 18 - bb[1]), sub2, font=f_sub, fill=MUTED_ICE)
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    now_br = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%d_%m_%Y")
+    now_br = now_brt_dt.strftime("%d_%m_%Y")
     out_path = out_dir / "vento_forte_story.png"
     im.save(out_path, format="PNG", optimize=False)
 
-    if is_forte:
+    if same_station:
         resumo_txt = (
-            f"Registro de Ventos Fortes em {st_label}: vento de {_fmt_num_pt(best['vento'], 1)} km/h "
-            f"e rajada de {_fmt_num_pt(best['rajada'], 1)} km/h."
+            f"Maior registro de vento do dia em {st_r_label}: maior vento de {_fmt_num_pt(best_vento['vento'], 1)} km/h "
+            f"e maior rajada de {_fmt_num_pt(best_rajada['rajada'], 1)} km/h."
         )
-        card_title = f"Registro de Ventos Fortes — {st_label}"
-        card_sub = f"Rajada máxima de {_fmt_num_pt(best['rajada'], 1)} km/h (≥ 40 km/h) · Stories 6K"
-        dl_name = f"VENTOS_FORTES_{now_br}.png"
+        card_title = f"Registro de {'Ventos Fortes' if is_forte else 'Ventos'} — {st_r_label}"
+        card_sub = f"Maior vento: {_fmt_num_pt(best_vento['vento'], 1)} km/h · Maior rajada: {_fmt_num_pt(best_rajada['rajada'], 1)} km/h · Stories 6K"
     else:
         resumo_txt = (
-            f"Maior registro de vento do dia em {st_label}: vento de {_fmt_num_pt(best['vento'], 1)} km/h "
-            f"e rajada máxima de {_fmt_num_pt(best['rajada'], 1)} km/h."
+            f"Maiores registros de vento hoje na rede: maior vento de {_fmt_num_pt(best_vento['vento'], 1)} km/h "
+            f"({st_v_label}{(' ' + hv_txt) if hv_txt else ''}) e maior rajada de {_fmt_num_pt(best_rajada['rajada'], 1)} km/h "
+            f"({st_r_label}{(' ' + hr_txt) if hr_txt else ''})."
         )
-        card_title = f"Registro de Ventos — {st_label}"
-        card_sub = f"Maior pico hoje: rajada de {_fmt_num_pt(best['rajada'], 1)} km/h · Stories 6K"
-        dl_name = f"VENTOS_{now_br}.png"
+        card_title = f"Registro de {'Ventos Fortes' if is_forte else 'Ventos do Dia'} — Rede Municipal"
+        card_sub = (
+            f"Maior vento: {_fmt_num_pt(best_vento['vento'], 1)} km/h ({best_vento['codigo']}) · "
+            f"Maior rajada: {_fmt_num_pt(best_rajada['rajada'], 1)} km/h ({best_rajada['codigo']}) · Stories 6K"
+        )
+
+    dl_name = f"{'VENTOS_FORTES' if is_forte else 'VENTOS'}_{now_br}.png"
 
     return out_path, {
         "id": "vento_forte",
@@ -673,7 +790,6 @@ body {{ width: 880px; height: 150px; background: #283964; font-family: 'DejaVu S
         "altura": STORY_H,
         "texto_resumo": resumo_txt,
     }
-
 
 # ==============================================================================
 # 3. CARTA SINÓTICA 01 + DETALHAMENTO — STORIES 6K

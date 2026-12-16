@@ -42,7 +42,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 
 INSTITUCIONAL_VERSION = "inst_v1_clean"
 SEMANAL_VERSION = "sem_v3"
-DIARIO_VERSION = "dia_v5"
+DIARIO_VERSION = "dia_v6"
 
 
 def _configure_stdio():
@@ -204,6 +204,19 @@ def compute_diario_key(slot, boletim_meta, carta_k=None, heat_data=None):
             "hpico": h_next.get("hora_pico_ic"),
             "cor": h_next.get("cor_nivel"),
         }
+    acum_ref = load_local_json("data/acumulados_estacoes.json")
+    best_v_sig = ("", 0)
+    best_r_sig = ("", 0)
+    for st_a in (acum_ref or {}).get("estacoes") or []:
+        cod_a = str(st_a.get("codigo") or "")
+        ve_a = max(float(st_a.get("vento_atual") or 0), float(st_a.get("vento_max_hoje") or 0))
+        re_a = max(float(st_a.get("rajada_atual") or 0), float(st_a.get("rajada_max_hoje") or 0), ve_a)
+        if int(round(ve_a)) > best_v_sig[1]:
+            best_v_sig = (cod_a, int(round(ve_a)))
+        if int(round(re_a)) > best_r_sig[1]:
+            best_r_sig = (cod_a, int(round(re_a)))
+    if best_v_sig[1] > 0 or best_r_sig[1] > 0:
+        snap["vento_pico"] = {"v": list(best_v_sig), "r": list(best_r_sig)}
     if snap:
         sig_part = hashlib.sha256(json.dumps(snap, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:8]
     parts = [DIARIO_VERSION, slot["slot_key"]]

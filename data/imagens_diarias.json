@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "16/12/2026 às 14:24 BRT",
-  "atualizado_em_utc": "2026-12-16T17:24:22Z",
+  "atualizado_em_brt": "16/12/2026 às 14:41 BRT",
+  "atualizado_em_utc": "2026-12-16T17:41:24Z",
   "boletim_emissao": "16/12/2026 às 14:18h",
   "data_alvo_iso": "2026-12-16",
   "data_alvo_br": "16/12/2026",
@@ -14,7 +14,7 @@
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 21,
   "grupos_chaves": {
-    "diario_06_18": "dia_v5_2026-12-16_06h_INMET_2026121600.png_1b0be6ea_0309bc_1b893de5",
+    "diario_06_18": "dia_v6_2026-12-16_06h_INMET_2026121612.png_8f884b49_0309bc_bcabc77e",
     "semanal_domingo": "sem_v3_2026-12-16_db01bcf40a21",
     "balneabilidade": "b_2026-12-08_ab5352cda3fe",
     "mensal_elnino": "2026-12",
@@ -30,11 +30,11 @@
     "sensacao_termica_alerta": true,
     "semanal_gerado": true,
     "balneabilidade_boletim": "Boletim nº  · 08/12/2026",
-    "carta_sinotica_ref": "Carta Sinótica INMET - 00HMG 2026-12-16",
+    "carta_sinotica_ref": "Carta Sinótica INMET - 12HMG 2026-12-16",
     "carta_sinotica_fonte": "INMET",
     "carta_sinotica_bloqueada_cf": false,
     "carta_sinotica_desatualizada": false,
-    "carta_sinotica_emitida_utc": "2026-12-16T00:00:00+00:00"
+    "carta_sinotica_emitida_utc": "2026-12-16T12:00:00+00:00"
   },
   "cards": [
     {
@@ -61,9 +61,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/diario_atual.png",
-      "tamanho_bytes": 705040,
+      "tamanho_bytes": 688882,
       "thumb_rel": "img/imagens_diarias/thumbs/diario_atual.webp",
-      "thumb_bytes": 111580
+      "thumb_bytes": 111492
     },
     {
       "id": "inmet_56728",
@@ -80,9 +80,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2921724,
+      "tamanho_bytes": 3016560,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 85610
+      "thumb_bytes": 85678
     },
     {
       "id": "inmet_56727",
@@ -99,9 +99,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_2.png",
-      "tamanho_bytes": 2650835,
+      "tamanho_bytes": 2764517,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_2.webp",
-      "thumb_bytes": 78170
+      "thumb_bytes": 78232
     },
     {
       "id": "marinha_860_15_12_2026",
@@ -117,9 +117,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/marinha_atual_1.png",
-      "tamanho_bytes": 1184589,
+      "tamanho_bytes": 1200899,
       "thumb_rel": "img/imagens_diarias/thumbs/marinha_atual_1.webp",
-      "thumb_bytes": 86424
+      "thumb_bytes": 86376
     },
     {
       "id": "sensacao_termica_amanha",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Na quinta-feira 17/12/2026, o cenário será de temperaturas mais amenas em Rio das Ostras, com sensação térmica máxima em torno de 27ºC. As temperaturas variam entre mínima de 19ºC ao amanhecer e máxima de 27ºC ao longo da tarde. Na região rural, oscilam entre 17ºC e 25ºC. A sensação térmica oscila entre mínima de 24ºC nas primeiras horas do dia e máxima de 27ºC por volta das 11:00h, com umidade relativa do ar entre 84% e 100%. Recomendações: Dia em condição de conforto térmico, sem alerta de calor extremo. Manter hidratação regular e proteção solar nos horários de maior incidência de sol.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 738300,
+      "tamanho_bytes": 721626,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 124366
+      "thumb_bytes": 124188
     },
     {
       "id": "sensacao_termica",
@@ -154,26 +154,26 @@
       "altura": 4219,
       "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e sensação térmica de até 43ºC. Na quarta-feira 16/12/2026 as temperaturas podem chegar em até 30ºC ao longo da tarde, com sensação de 43ºC. Já na quinta-feira 17/12/2026 as temperaturas alcançam 27ºC ao longo da tarde com sensação de 27ºC. E na sexta-feira 18/12/2026 as temperaturas alcançam 29ºC ao longo da tarde com sensação de 30ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 614358,
+      "tamanho_bytes": 601848,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_post.webp",
-      "thumb_bytes": 97922
+      "thumb_bytes": 97794
     },
     {
       "id": "vento_forte",
       "categoria": "vento",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Registro de Ventos — ICASIM5 - Barra de São João / Praiamar",
-      "subtitulo": "Maior pico hoje: rajada de 31,3 km/h · Stories 6K",
+      "titulo": "Registro de Ventos do Dia — Rede Municipal",
+      "subtitulo": "Maior vento: 22,3 km/h (IRIODA17) · Maior rajada: 31,3 km/h (ICASIM5) · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
       "download_filename": "VENTOS_16_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Maior registro de vento do dia em ICASIM5 - Barra de São João / Praiamar: vento de 4,7 km/h e rajada máxima de 31,3 km/h.",
+      "texto_resumo": "Maiores registros de vento hoje na rede: maior vento de 22,3 km/h (IRIODA17 - Praia da Tartaruga às 14:19) e maior rajada de 31,3 km/h (ICASIM5 - Barra de São João / Praiamar às 11:24).",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 431585,
+      "tamanho_bytes": 473108,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 51214
+      "thumb_bytes": 59998
     },
     {
       "id": "acumulados_24h",
@@ -186,45 +186,45 @@
       "download_filename": "ACUMULADOS_CHUVA_24H_16_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 1,8 mm e pico de 7,6 mm entre 7 pontos monitorados.",
+      "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 3,0 mm e pico de 7,6 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2227664,
+      "tamanho_bytes": 2207120,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 94014
+      "thumb_bytes": 88662
     },
     {
       "id": "carta_sinotica_01",
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica INMET - 00HMG 2026-12-16",
+      "titulo": "Carta Sinótica INMET - 12HMG 2026-12-16",
       "subtitulo": "Carta Sinótica oficial do INMET (AnaliseSituacaoAtual) · Slide 1/2 (6K)",
       "fonte": "INMET (Análise Sinótica Oficial)",
       "download_filename": "CARTA_SINOTICA_01_16_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Carta Sinótica INMET - 00HMG 2026-12-16 — Carta sinótica de superfície oficial do INMET (AnaliseSituacaoAtual).",
+      "texto_resumo": "Carta Sinótica INMET - 12HMG 2026-12-16 — Carta sinótica de superfície oficial do INMET (AnaliseSituacaoAtual).",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_01.png",
-      "tamanho_bytes": 5544560,
+      "tamanho_bytes": 5702590,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_01.webp",
-      "thumb_bytes": 166974
+      "thumb_bytes": 171560
     },
     {
       "id": "carta_sinotica_detalhamento",
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica INMET - 00HMG 2026-12-16 — Detalhamento",
+      "titulo": "Carta Sinótica INMET - 12HMG 2026-12-16 — Detalhamento",
       "subtitulo": "Análise sinótica oficial do INMET e reflexo na costa · Slide 2/2 (6K)",
       "fonte": "INMET (Análise Sinótica Oficial)",
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_16_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 16/12/2026, 00Z (análise de Mercio Aranha), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1020 hPa), centrada em 33°S/20°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1020 hPa) posiciona-se em torno de 33°S/20°W. Mais ao norte, a ZCIT atua entre 4°N e 7°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Mais ao sul, o sistema frontal com ciclone no Atlântico (39°S/43°W, 998 hPa, a ~1834 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. Há aviso vigente da Marinha (VENTO FORTE) na Área Delta (2,0 a 2,5 m (Agitado)).",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 16/12/2026, 12Z (análise de Roni Guedes), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. cavados invertidos atuam entre o interior do Sudeste/Centro-Oeste/Nordeste concentrando calor e umidade. Mais ao norte, a ZCIT atua entre 4°N e 7°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Mais ao sul, o sistema frontal com ciclone no Atlântico (39°S/40°W, 996 hPa, a ~1841 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. Há aviso vigente da Marinha (VENTO FORTE) na Área Delta (2,0 a 2,5 m (Agitado)).",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 947025,
+      "tamanho_bytes": 900065,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 166258
+      "thumb_bytes": 169698
     },
     {
       "id": "semanal_story",
