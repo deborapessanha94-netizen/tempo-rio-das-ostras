@@ -1,7 +1,7 @@
-const CACHE_NAME = 'meteo-ostras-v353';
+const CACHE_NAME = 'meteo-ostras-v354';
 const STATIC_ASSETS = [
   './index.html',
-  './assets/index-CZk5g3GV.js',
+  './assets/index-DFu7RSO5.js',
   './assets/index-CyGYqQkc.css',
   './img/logo-dark-text.png',
   './img/logo-transparent.png',

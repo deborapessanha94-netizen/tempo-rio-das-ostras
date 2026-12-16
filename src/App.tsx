@@ -461,6 +461,12 @@ function formatForecastDayChipMeta(diaStr: string) {
   return { chipLabel, shortWeek, shortDate, isToday, isTomorrow };
 }
 
+const VALID_SECTION_TABS: SectionTab[] = [
+  'previsao', 'chuva', 'temperaturas', 'rio', 'orla', 'alertas', 'calor', 'vento',
+  'meteogramas', 'telefones', 'imagens', 'panorama', 'glossario',
+];
+const ACTIVE_VIEW_SESSION_KEY = 'meteo_ostras_active_view_v1';
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<SectionTab>(() => {
     try {
@@ -471,7 +477,14 @@ export default function App() {
         return rawSub === 'telefones' ? 'telefones' : 'meteogramas';
       }
       const t = rawTab as SectionTab;
-      if (t && ['previsao', 'chuva', 'temperaturas', 'rio', 'orla', 'alertas', 'calor', 'vento', 'meteogramas', 'telefones', 'imagens', 'panorama', 'glossario'].includes(t)) return t;
+      if (t && VALID_SECTION_TABS.includes(t)) return t;
+      const savedRaw = sessionStorage.getItem(ACTIVE_VIEW_SESSION_KEY);
+      if (savedRaw) {
+        const saved = JSON.parse(savedRaw);
+        if (saved?.tab && VALID_SECTION_TABS.includes(saved.tab)) {
+          return saved.tab as SectionTab;
+        }
+      }
     } catch {}
     return 'previsao';
   });
@@ -491,6 +504,18 @@ export default function App() {
       panorama: 'video',
       glossario: 'all',
     };
+    try {
+      const savedRaw = sessionStorage.getItem(ACTIVE_VIEW_SESSION_KEY);
+      if (savedRaw) {
+        const saved = JSON.parse(savedRaw);
+        const st = saved?.tab as SectionTab;
+        const ss = typeof saved?.sub === 'string' ? saved.sub : '';
+        if (st && st in defaults && ss) {
+          const validSubs = TAB_SUBSECTIONS[st]?.map((item) => item.id) || [];
+          if (validSubs.includes(ss)) defaults[st] = ss;
+        }
+      }
+    } catch {}
     try {
       const p = new URLSearchParams(window.location.search);
       const rawTab = p.get('tab');
@@ -829,6 +854,36 @@ export default function App() {
   const setSubForTab = (tab: SectionTab, subId: string) => {
     setActiveSub((prev) => ({ ...prev, [tab]: subId }));
   };
+
+  // Mantém a aba e subaba atuais na URL e no sessionStorage para que F5/recarregar permaneça na mesma aba
+  useEffect(() => {
+    const currentSub = activeSub[activeTab];
+    try {
+      sessionStorage.setItem(
+        ACTIVE_VIEW_SESSION_KEY,
+        JSON.stringify({ tab: activeTab, sub: currentSub })
+      );
+    } catch {}
+    try {
+      const url = new URL(window.location.href);
+      if (activeTab === 'previsao' && currentSub === 'tempo-agora') {
+        url.searchParams.delete('tab');
+        url.searchParams.delete('sub');
+      } else {
+        url.searchParams.set('tab', activeTab);
+        if (currentSub) {
+          url.searchParams.set('sub', currentSub);
+        } else {
+          url.searchParams.delete('sub');
+        }
+      }
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      const curUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (nextUrl !== curUrl) {
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch {}
+  }, [activeTab, activeSub]);
 
   const acumuladosRef = useRef<AcumuladosDataset | null>(null);
   const lastLiveSyncMsRef = useRef<number>(0);
