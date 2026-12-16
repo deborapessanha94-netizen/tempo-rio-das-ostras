@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "15/12/2026 às 20:49 BRT",
-  "atualizado_em_utc": "2026-12-15T23:49:00Z",
+  "atualizado_em_brt": "15/12/2026 às 21:07 BRT",
+  "atualizado_em_utc": "2026-12-16T00:07:08Z",
   "boletim_emissao": "15/12/2026 às 20:41h",
   "data_alvo_iso": "2026-12-16",
   "data_alvo_br": "16/12/2026",
@@ -14,7 +14,7 @@
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 21,
   "grupos_chaves": {
-    "diario_06_18": "dia_v4_2026-12-15_18h_INMET_2026121512.png_aee39fb8_3eb1fc_db039cee",
+    "diario_06_18": "dia_v5_2026-12-15_18h_INMET_2026121512.png_aee39fb8_3eb1fc_db039cee",
     "semanal_domingo": "sem_v3_2026-12-16_e81abf8ad01f",
     "balneabilidade": "b_2026-12-08_ab5352cda3fe",
     "mensal_elnino": "2026-12",
@@ -49,10 +49,10 @@
       "data_iso": "2026-12-16",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Nesta quarta-feira, a aproximação e a passagem de uma frente fria ligada a um ciclone em alto-mar mudam a direção dos ventos e aumentam a umidade, organizando áreas de instabilidade com céu nublado e pancadas de chuva acompanhadas de raios e trovoadas. Há previsão de pancadas fortes com risco de tempestade, raios, rajadas e granizo. As temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 33°C à tarde em rápida elevação. Na região rural, oscilam entre 22°C e 31°C. A umidade relativa do ar oscila entre 60% no período da tarde e 100% na madrugada. Os ventos estarão fracos, com rajadas muito fortes de até 60 km/h. O mar estará moderado a agitado.",
+      "texto_resumo": "Nesta quarta-feira, a aproximação e a passagem de uma frente fria ligada a um ciclone em alto-mar mudam a direção dos ventos e aumentam a umidade, organizando áreas de instabilidade com céu nublado e pancadas de chuva acompanhadas de raios e trovoadas. Há previsão de pancadas de chuva moderada a forte, com risco de tempestade, raios, rajadas e granizo. As temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 33°C à tarde em rápida elevação. Na região rural, oscilam entre 22°C e 31°C. A umidade relativa do ar oscila entre 60% no período da tarde e 100% na madrugada. Os ventos estarão fracos, com rajadas muito fortes de até 60 km/h. O mar estará moderado a agitado.",
       "paragrafos": [
         "Nesta quarta-feira, a aproximação e a passagem de uma frente fria ligada a um ciclone em alto-mar mudam a direção dos ventos e aumentam a umidade, organizando áreas de instabilidade com céu nublado e pancadas de chuva acompanhadas de raios e trovoadas.",
-        "Há previsão de pancadas fortes com risco de tempestade, raios, rajadas e granizo.",
+        "Há previsão de pancadas de chuva moderada a forte, com risco de tempestade, raios, rajadas e granizo.",
         "As temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 33°C à tarde em rápida elevação. Na região rural, oscilam entre 22°C e 31°C.",
         "A umidade relativa do ar oscila entre 60% no período da tarde e 100% na madrugada.",
         "Os ventos estarão fracos, com rajadas muito fortes de até 60 km/h.",
@@ -61,9 +61,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/diario_atual.png",
-      "tamanho_bytes": 738147,
+      "tamanho_bytes": 694701,
       "thumb_rel": "img/imagens_diarias/thumbs/diario_atual.webp",
-      "thumb_bytes": 117908
+      "thumb_bytes": 115544
     },
     {
       "id": "inmet_56722",
@@ -80,9 +80,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2936856,
+      "tamanho_bytes": 2936860,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 84480
+      "thumb_bytes": 84464
     },
     {
       "id": "inmet_56716",
@@ -99,9 +99,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_2.png",
-      "tamanho_bytes": 2808550,
+      "tamanho_bytes": 2808565,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_2.webp",
-      "thumb_bytes": 79106
+      "thumb_bytes": 79080
     },
     {
       "id": "marinha_860_15_12_2026",

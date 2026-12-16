@@ -643,18 +643,18 @@ def _infer_rain_intensity_label(dia_resumo, raw_low=""):
     except Exception:
         teto_mm = 0.0
 
-    # 1. Rótulos já explícitos em intensidade_chuva
+    # 1. Rótulos já explícitos em intensidade_chuva (calibrados com volume numérico em mm e alerta)
     if "fortíssima" in int_chuva or "fortissima" in int_chuva or "extrema" in int_chuva or "severa" in int_chuva:
         return "fortíssima"
     if "muito forte" in int_chuva:
         return "forte a fortíssima"
     if "moderada a forte" in int_chuva:
         return "moderada a forte"
-    if "forte" in int_chuva:
+    if "forte" in int_chuva and (not has_numeric_mm or media_mm >= 25.0):
         return "forte"
     if "fraca a moderada" in int_chuva:
         return "fraca a moderada"
-    if "moderada" in int_chuva:
+    if "moderada" in int_chuva and not (("laranja" in alerta_cor or "30 a 60" in taxa_pico) and media_mm >= 12.0):
         return "moderada"
     if "chuvisco" in int_chuva or "garoa" in int_chuva:
         return "chuvisco"
@@ -791,6 +791,15 @@ def build_rain_paragraph(raw_p2, dia_resumo):
         txt = re.sub(r"\bchuva extrema\s*/\s*muito forte\b", "chuva fortíssima", txt, flags=re.I)
         txt = re.sub(r"\bchuva significativa a forte\b", "chuva forte", txt, flags=re.I)
         txt = re.sub(r"\bchuva muito fraca ou chuvisco e\b", "chuvisco ou chuva muito fraca e", txt, flags=re.I)
+        if re.search(r"\bpancadas\s+fortes\b", txt, flags=re.I):
+            lbl_pf = _infer_rain_intensity_label(dia_resumo, raw_low=raw_low)
+            txt = re.sub(
+                r"\bpancadas\s+fortes(\s+com\b)?",
+                lambda m: f"pancadas de chuva {lbl_pf}" + (f",{m.group(1)}" if m.group(1) else ""),
+                txt,
+                count=1,
+                flags=re.I,
+            )
 
         # 7. Garante SEMPRE intensidade explícita (chuvisco, fraca, moderada, forte, fortíssima)
         txt = _ensure_explicit_rain_intensity(txt, dia_resumo, raw_low=raw_low)

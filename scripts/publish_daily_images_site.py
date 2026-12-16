@@ -42,7 +42,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 
 INSTITUCIONAL_VERSION = "inst_v1_clean"
 SEMANAL_VERSION = "sem_v3"
-DIARIO_VERSION = "dia_v4"
+DIARIO_VERSION = "dia_v5"
 
 
 def _configure_stdio():
