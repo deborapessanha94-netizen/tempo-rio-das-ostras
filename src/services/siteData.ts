@@ -1278,3 +1278,89 @@ export function wmoToPtBr(code: number): { desc: string; icon: string } {
       return { desc: 'Instável', icon: 'cloud-sun' };
   }
 }
+export interface RindatJanelaMetric {
+  id: string;
+  layer: string;
+  label: string;
+  cor_hex: string;
+  cobertura_15km_pct: number;
+  cobertura_30km_pct: number;
+  cobertura_50km_pct: number;
+  cobertura_100km_pct: number;
+  ativa_15km: boolean;
+  ativa_30km: boolean;
+  ativa_50km: boolean;
+  mais_proximo_km: number | null;
+  mais_proximo_dir: string | null;
+  mais_proximo_ref: string | null;
+}
+
+export interface RindatMunicipioMetric {
+  nome: string;
+  regiao: string;
+  lat: number;
+  lon: number;
+  dist_ro_km: number;
+  direcao_ro: string;
+  cobertura_15min_pct: number;
+  cobertura_60min_pct: number;
+  intensidade: string;
+  intensidade_nivel: number;
+  status: string;
+}
+
+export interface RindatFocoProximo {
+  dist_km: number;
+  direcao: string;
+  azimute: number;
+  lat: number;
+  lon: number;
+  janela: string;
+  referencia: string;
+}
+
+export interface RindatRaiosDataset {
+  fonte: string;
+  instituicoes: string[];
+  portal_url: string;
+  tms_base_url: string;
+  timestamp_endpoint: string;
+  rindat_atualizacao: string;
+  coletado_em_brt: string;
+  coletado_em_utc: string;
+  online: boolean;
+  erro_coleta?: string | null;
+  centro_referencia: { nome: string; lat: number; lon: number };
+  nivel_risco: 'NORMAL' | 'OBSERVAÇÃO' | 'ATENÇÃO' | 'ALTO' | string;
+  nivel_titulo: string;
+  nivel_descricao: string;
+  tendencia_50km: string;
+  intensidade_15km: string;
+  intensidade_30km: string;
+  intensidade_50km: string;
+  intensidade_100km: string;
+  resumo_raios: {
+    cobertura_15min_15km_pct: number;
+    cobertura_15min_30km_pct: number;
+    cobertura_15min_50km_pct: number;
+    cobertura_15min_100km_pct: number;
+    cobertura_60min_15km_pct: number;
+    cobertura_60min_30km_pct: number;
+    cobertura_60min_50km_pct: number;
+    cobertura_60min_100km_pct: number;
+  };
+  foco_mais_proximo_15min: RindatFocoProximo | null;
+  foco_mais_proximo_60min: RindatFocoProximo | null;
+  janelas: RindatJanelaMetric[];
+  municipios_entorno: RindatMunicipioMetric[];
+  tiles_lidos?: number;
+  tiles_erro?: number;
+}
+
+export async function fetchRindatRaiosLive(): Promise<RindatRaiosDataset | null> {
+  return fetchLatestRepoJson<RindatRaiosDataset>(
+    'data/rindat_raios.json',
+    (item) => parseIsoMs(item.coletado_em_utc),
+    15000
+  );
+}

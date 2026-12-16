@@ -63,6 +63,8 @@ import {
   HeatIndicesDataset,
   OpenMeteoData,
   OrlaDataset,
+  RindatRaiosDataset,
+  fetchRindatRaiosLive,
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
@@ -134,8 +136,9 @@ import { PwaInstallModal } from './components/PwaInstallModal';
 import { MIN_WIND_SAMPLES, WindRoseChart } from './components/WindRoseChart';
 import { DailyImagesSection } from './components/DailyImagesSection';
 import { StationsTemperatureSection } from './components/StationsTemperatureSection';
+import { LightningRindatSection } from './components/LightningRindatSection';
 
-type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
+type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
 
 const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -145,6 +148,7 @@ const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ cl
   { id: 'rio', label: 'Nível do Rio', icon: Waves },
   { id: 'orla', label: 'Orla & Praias', icon: Umbrella },
   { id: 'alertas', label: 'Alertas & Sinótico', icon: ShieldAlert },
+  { id: 'raios', label: 'Atividade de Raios', icon: Zap },
   { id: 'calor', label: 'Índices de Calor', icon: Flame },
   { id: 'vento', label: 'Rosa dos Ventos', icon: Compass },
   { id: 'meteogramas', label: 'Meteogramas & Cartas', icon: Activity },
@@ -193,6 +197,12 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
     { id: 'avisos', label: 'Alertas Meteorológicos Vigentes', shortLabel: 'Alertas' },
     { id: 'cemaden', label: 'Riscos Geo-Hidrológicos (CEMADEN)', shortLabel: 'CEMADEN' },
     { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
+  ],
+  raios: [
+    { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
+    { id: 'mapa', label: 'Mapa Ao Vivo (RINDAT)', shortLabel: 'Mapa RINDAT' },
+    { id: 'proximidade', label: 'Proximidade & Municípios', shortLabel: 'Proximidade' },
+    { id: 'seguranca', label: 'Segurança & Rede RINDAT', shortLabel: 'Segurança' },
   ],
   calor: [
     { id: 'agora', label: 'Nível COR & Estações Agora (Tempo Real)', shortLabel: 'Agora' },
@@ -462,7 +472,7 @@ function formatForecastDayChipMeta(diaStr: string) {
 }
 
 const VALID_SECTION_TABS: SectionTab[] = [
-  'previsao', 'chuva', 'temperaturas', 'rio', 'orla', 'alertas', 'calor', 'vento',
+  'previsao', 'chuva', 'temperaturas', 'rio', 'orla', 'alertas', 'raios', 'calor', 'vento',
   'meteogramas', 'telefones', 'imagens', 'panorama', 'glossario',
 ];
 const ACTIVE_VIEW_SESSION_KEY = 'meteo_ostras_active_view_v1';
@@ -496,6 +506,7 @@ export default function App() {
       rio: 'cota',
       orla: 'mar',
       alertas: 'avisos',
+      raios: 'all',
       calor: 'agora',
       vento: 'rosa',
       meteogramas: 'cptec',
@@ -547,6 +558,7 @@ export default function App() {
     return false;
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [rindatRaios, setRindatRaios] = useState<RindatRaiosDataset | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
@@ -892,6 +904,14 @@ export default function App() {
   useEffect(() => {
     acumuladosRef.current = acumulados;
   }, [acumulados]);
+
+  useEffect(() => {
+    let alive = true;
+    fetchRindatRaiosLive().then((res) => {
+      if (alive && res) setRindatRaios(res);
+    }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   const [syncingMarinha, setSyncingMarinha] = useState(false);
   const [lastAlertsSyncBrt, setLastAlertsSyncBrt] = useState<string | null>(null);
@@ -8620,6 +8640,15 @@ export default function App() {
             estacoes={acumulados?.estacoes ?? []}
             activeSub={activeSub.temperaturas || 'all'}
             freshnessText={pageFreshness.text}
+            isDark={isDark}
+          />
+        )}
+
+        {/* ================= ABA ATIVIDADE DE RAIOS (RINDAT) ================= */}
+        {activeTab === 'raios' && (
+          <LightningRindatSection
+            initialData={rindatRaios}
+            activeSub={activeSub.raios || 'all'}
             isDark={isDark}
           />
         )}
