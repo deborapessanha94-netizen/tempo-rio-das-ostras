@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2026-12-16 06:57:58",
+  "atualizacao": "2026-12-16 08:56:34",
   "total_estacoes": 8,
   "total_pluviometricas": 7,
   "total_hidrologicas": 1,
@@ -31,14 +31,14 @@
     "chuva_36h": null,
     "chuva_48h": null,
     "chuva_96h": null,
-    "nivel_rio": "1.51 m",
+    "nivel_rio": "1.50 m",
     "cota_transbordo": "2.84 m",
     "cota_atencao": "1.99 m",
     "cota_alerta": "2.27 m",
     "alerta_maximo_pct": 53.0,
     "status_rio": "VIGILÂNCIA",
     "tendencia_rio": "Estável",
-    "ultima_leitura": "16/12/2026 06:30",
+    "ultima_leitura": "16/12/2026 08:30",
     "online": true,
     "chuva_hoje": 0.0,
     "inicio_chuva_hoje": null,
@@ -48,50 +48,6 @@
     "chuva_pluvio_96h": 0.0,
     "chuva_pluvio_30d": 84.0,
     "historico_recente": [
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 84.4,
-        "datetime_brt": "2026-12-14T07:00:00-03:00",
-        "nivel": 1.69
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 84.2,
-        "datetime_brt": "2026-12-14T07:30:00-03:00",
-        "nivel": 1.68
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 84.2,
-        "datetime_brt": "2026-12-14T08:00:00-03:00",
-        "nivel": 1.68
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 84.2,
-        "datetime_brt": "2026-12-14T08:30:00-03:00",
-        "nivel": 1.68
-      },
       {
         "chuva": 0.0,
         "chuva_15min": 0.0,
@@ -1103,6 +1059,50 @@
         "chuva_30d": 84.0,
         "datetime_brt": "2026-12-16T06:30:00-03:00",
         "nivel": 1.51
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 0.0,
+        "chuva_30d": 84.0,
+        "datetime_brt": "2026-12-16T07:00:00-03:00",
+        "nivel": 1.51
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 0.0,
+        "chuva_30d": 84.0,
+        "datetime_brt": "2026-12-16T07:30:00-03:00",
+        "nivel": 1.51
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 0.0,
+        "chuva_30d": 84.0,
+        "datetime_brt": "2026-12-16T08:00:00-03:00",
+        "nivel": 1.5
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 0.0,
+        "chuva_30d": 84.0,
+        "datetime_brt": "2026-12-16T08:30:00-03:00",
+        "nivel": 1.5
       }
     ],
     "ranking": null
@@ -1868,7 +1868,7 @@
     "media_chuva_24h": 0.0,
     "maior_acumulado_24h": 0.0,
     "maior_estacao_nome": "Sem registro de chuva",
-    "rio_jundia_cota": "1.51 m",
+    "rio_jundia_cota": "1.50 m",
     "rio_jundia_status": "VIGILÂNCIA",
     "rio_jundia_pct": 53.0,
     "rio_jundia_tendencia": "Estável",
@@ -2654,14 +2654,14 @@
       "chuva_36h": null,
       "chuva_48h": null,
       "chuva_96h": null,
-      "nivel_rio": "1.51 m",
+      "nivel_rio": "1.50 m",
       "cota_transbordo": "2.84 m",
       "cota_atencao": "1.99 m",
       "cota_alerta": "2.27 m",
       "alerta_maximo_pct": 53.0,
       "status_rio": "VIGILÂNCIA",
       "tendencia_rio": "Estável",
-      "ultima_leitura": "16/12/2026 06:30",
+      "ultima_leitura": "16/12/2026 08:30",
       "online": true,
       "chuva_hoje": 0.0,
       "inicio_chuva_hoje": null,
@@ -2671,50 +2671,6 @@
       "chuva_pluvio_96h": 0.0,
       "chuva_pluvio_30d": 84.0,
       "historico_recente": [
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 84.4,
-          "datetime_brt": "2026-12-14T07:00:00-03:00",
-          "nivel": 1.69
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 84.2,
-          "datetime_brt": "2026-12-14T07:30:00-03:00",
-          "nivel": 1.68
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 84.2,
-          "datetime_brt": "2026-12-14T08:00:00-03:00",
-          "nivel": 1.68
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 84.2,
-          "datetime_brt": "2026-12-14T08:30:00-03:00",
-          "nivel": 1.68
-        },
         {
           "chuva": 0.0,
           "chuva_15min": 0.0,
@@ -3726,6 +3682,50 @@
           "chuva_30d": 84.0,
           "datetime_brt": "2026-12-16T06:30:00-03:00",
           "nivel": 1.51
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 0.0,
+          "chuva_30d": 84.0,
+          "datetime_brt": "2026-12-16T07:00:00-03:00",
+          "nivel": 1.51
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 0.0,
+          "chuva_30d": 84.0,
+          "datetime_brt": "2026-12-16T07:30:00-03:00",
+          "nivel": 1.51
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 0.0,
+          "chuva_30d": 84.0,
+          "datetime_brt": "2026-12-16T08:00:00-03:00",
+          "nivel": 1.5
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 0.0,
+          "chuva_30d": 84.0,
+          "datetime_brt": "2026-12-16T08:30:00-03:00",
+          "nivel": 1.5
         }
       ],
       "ranking": null
