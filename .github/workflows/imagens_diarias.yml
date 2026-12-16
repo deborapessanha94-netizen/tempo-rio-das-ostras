@@ -9,6 +9,15 @@ on:
     - cron: '37 9 * * *'
     - cron: '11 10 * * *'
     - cron: '43 10 * * *'
+    # Janela Carta Sinótica INMET 00 UTC (publicada entre ~08h e ~11h30 BRT = 11:00..14:30 UTC)
+    - cron: '23 11 * * *'
+    - cron: '29 12 * * *'
+    - cron: '37 13 * * *'
+    - cron: '41 14 * * *'
+    # Janela Carta Sinótica INMET 12 UTC (publicada entre ~14h e ~17h BRT = 17:00..20:00 UTC)
+    - cron: '23 17 * * *'
+    - cron: '29 18 * * *'
+    - cron: '37 19 * * *'
     # Janela 18:00 BRT (libera às 17:50 BRT = 20:50 UTC) em minutos off-peak para chegar antes de 18:05
     - cron: '51 20 * * *'
     - cron: '4 21 * * *'
@@ -63,7 +72,14 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Guarda Idempotente de Slot (06:00 / 18:00 BRT)
+      - name: Sincronizar Cartas Sinóticas INMET Antes do Guard (Leve, Stdlib)
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
+        run: |
+          python scripts/inmet_carta_service.py --update-json || true
+
+      - name: Guarda Idempotente de Slot (06:00 / 18:00 BRT e Nova Carta Sinótica)
         id: guard
         env:
           EVENT_NAME: ${{ github.event_name }}

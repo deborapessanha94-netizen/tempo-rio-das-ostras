@@ -9,12 +9,16 @@ Endpoints oficiais abertos:
 """
 
 import base64
-import struct
 import json
 import math
+import os
 import re
 import shutil
+import socket
 import ssl
+import struct
+import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -306,6 +310,56 @@ def _png_size(raw_bytes):
     return (900, 999)
 
 
+def _fetch_inmet_json_resilient(url, ctx, headers, timeout=22, retries=3):
+    """Consulta JSON da API do INMET com preferencia IPv4, retentativas e fallback de proxy."""
+    candidates = [url]
+    proxy_base = os.environ.get("INEA_PROXY_URL", "").strip()
+    if proxy_base:
+        quoted = urllib.parse.quote(url, safe="")
+        p_url = proxy_base.replace("{url}", quoted) if "{url}" in proxy_base else f"{proxy_base}{'&url=' if '?' in proxy_base else '?url='}{quoted}"
+        candidates.append(p_url)
+
+    orig_getaddrinfo = socket.getaddrinfo
+
+    def _ipv4_first_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        res = orig_getaddrinfo(host, port, family, type, proto, flags)
+        v4 = [r for r in res if r[0] == socket.AF_INET]
+        return v4 if v4 else res
+
+    last_err = None
+    for cand in candidates:
+        for attempt in range(retries):
+            try:
+                socket.getaddrinfo = _ipv4_first_getaddrinfo
+                req = urllib.request.Request(cand, headers=headers)
+                with urllib.request.urlopen(req, context=ctx, timeout=timeout) as resp:
+                    return json.loads(resp.read().decode("utf-8", errors="replace"))
+            except Exception as exc:
+                last_err = exc
+                if attempt + 1 < retries:
+                    time.sleep(2.0 * (attempt + 1))
+            finally:
+                socket.getaddrinfo = orig_getaddrinfo
+    raise last_err if last_err else RuntimeError("Falha ao consultar API do INMET")
+
+
+def _build_direct_cycle_candidates(now_u):
+    """Fallback de ciclos esperados (00 UTC / 12 UTC) caso /analises oscile."""
+    base_h = 12 if now_u.hour >= 12 else 0
+    latest = now_u.replace(hour=base_h, minute=0, second=0, microsecond=0)
+    runs = []
+    for k in range(4):
+        dt_u = latest - timedelta(hours=12 * k)
+        runs.append({
+            "dt_u": dt_u,
+            "date_iso": dt_u.strftime("%Y-%m-%d"),
+            "hh": f"{dt_u.hour:02d}",
+            "responsavel": "Equipe INMET",
+            "descricao": "",
+        })
+    return runs
+
+
 def fetch_and_analyze_inmet_cartas(now_utc=None):
     """Coleta e analisa as 2 últimas Cartas Sinóticas oficiais (00 UTC / 12 UTC) do INMET."""
 
@@ -317,17 +371,17 @@ def fetch_and_analyze_inmet_cartas(now_utc=None):
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
     req_hdrs = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
         "Cache-Control": "no-cache",
+        "Connection": "close",
     }
 
     parsed_runs = []
     err_msg = None
     try:
         cb = int(now_u.timestamp())
-        req = urllib.request.Request(f"{INMET_ANALISES_URL}?_cb={cb}", headers=req_hdrs)
-        with urllib.request.urlopen(req, context=ctx, timeout=18) as resp:
-            items = json.loads(resp.read().decode("utf-8", errors="replace"))
+        items = _fetch_inmet_json_resilient(f"{INMET_ANALISES_URL}?_cb={cb}", ctx, req_hdrs, timeout=22, retries=3)
         for it in (items if isinstance(items, list) else []):
             date_iso = str(it.get("data") or "").split("T")[0].strip()
             hh_raw = str(it.get("hora") or "").strip().zfill(2)
@@ -345,6 +399,10 @@ def fetch_and_analyze_inmet_cartas(now_utc=None):
     except Exception as e:
         err_msg = str(e)
 
+    # Se /analises falhou momentaneamente, sonda diretamente a API de imagens apicommet nos últimos ciclos
+    if not parsed_runs:
+        parsed_runs = _build_direct_cycle_candidates(now_u)
+
     cartas_out = []
     keep_names = set()
     for run in parsed_runs[:4]:
@@ -361,9 +419,7 @@ def fetch_and_analyze_inmet_cartas(now_utc=None):
             raw_bytes = raw_path.read_bytes()
         else:
             try:
-                ri = urllib.request.Request(img_url, headers=req_hdrs)
-                with urllib.request.urlopen(ri, context=ctx, timeout=20) as res_i:
-                    payload = json.loads(res_i.read().decode("utf-8", errors="replace"))
+                payload = _fetch_inmet_json_resilient(img_url, ctx, req_hdrs, timeout=24, retries=3)
                 if isinstance(payload, list) and payload and payload[0].get("base64"):
                     b64 = str(payload[0]["base64"]).split(",", 1)[-1]
                     dec = base64.b64decode(b64)
@@ -435,10 +491,39 @@ def fetch_and_analyze_inmet_cartas(now_utc=None):
     return [], _build_inmet_resumo([], now_u, online_ok=False, err_msg=err_msg)
 
 
+def sync_inmet_cartas_into_marinha_json(now_utc=None):
+    """Atualiza cartas_sinoticas em data/marinha_avisos.json preservando os demais campos."""
+    cartas_out, resumo = fetch_and_analyze_inmet_cartas(now_utc)
+    mar_path = DATA_DIR / "marinha_avisos.json"
+    if not cartas_out or not mar_path.exists():
+        return False, cartas_out, resumo
+    try:
+        mar_data = json.loads(mar_path.read_text(encoding="utf-8"))
+    except Exception:
+        mar_data = {}
+    existing_emit = str((((mar_data or {}).get("cartas_sinoticas") or [{}])[0]).get("emitida_em_utc") or "")
+    fresh_emit = str(cartas_out[0].get("emitida_em_utc") or "")
+    if fresh_emit and existing_emit and fresh_emit < existing_emit:
+        print(f"[INMET SINÓTICA] Mantendo carta mais recente já publicada ({existing_emit} > {fresh_emit}).")
+        return False, cartas_out, resumo
+    changed = (
+        fresh_emit != existing_emit
+        or str((mar_data.get("cartas_sinoticas_resumo") or {}).get("portal_status") or "") != str(resumo.get("portal_status") or "")
+    )
+    mar_data["cartas_sinoticas"] = cartas_out
+    mar_data["cartas_sinoticas_resumo"] = resumo
+    mar_path.write_text(json.dumps(mar_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return changed, cartas_out, resumo
+
+
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    cs, res = fetch_and_analyze_inmet_cartas()
-    print("RESUMO:", json.dumps(res, ensure_ascii=False, indent=2))
-    if cs:
-        print("C0 ANALISE:", json.dumps(cs[0]["analise"], ensure_ascii=False, indent=2))
+    if "--update-json" in sys.argv:
+        changed, cs, res = sync_inmet_cartas_into_marinha_json()
+        print(f"[INMET SINÓTICA] --update-json concluído (changed={changed}, carta={res.get('carta_atual_horario')}, status={res.get('portal_status')}).")
+    else:
+        cs, res = fetch_and_analyze_inmet_cartas()
+        print("RESUMO:", json.dumps(res, ensure_ascii=False, indent=2))
+        if cs:
+            print("C0 ANALISE:", json.dumps(cs[0]["analise"], ensure_ascii=False, indent=2))

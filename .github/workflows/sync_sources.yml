@@ -43,7 +43,7 @@ jobs:
           python scripts/marinha_service.py || true
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json
+          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json img/marinha/
           if ! git diff --cached --quiet; then
             git commit -m "chore(marinha): sincronizacao prioritaria de avisos CHM [skip ci]"
             git push origin main || (git fetch origin main && git merge -X theirs origin/main -m "merge marinha sync [skip ci]" && git push origin main)
@@ -72,9 +72,13 @@ jobs:
           python scripts/collector.py --skip-auto-bulletin || true
           python scripts/auto_bulletin.py
 
-      - name: Verificar e Recuperar Imagens Diárias 6K (Caso Janela 06h/18h Tenha Atrasado)
+      - name: Verificar e Recuperar Imagens Diárias 6K (Caso Janela 06h/18h ou Carta Sinótica Tenha Mudado)
         id: img_guard
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
         run: |
+          python scripts/inmet_carta_service.py --update-json || true
           python scripts/publish_daily_images_site.py --check-guard-only --turno=auto
 
       - name: Gerar Imagens Diárias Pendentes (Auto-Recuperação)
