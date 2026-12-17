@@ -1973,6 +1973,76 @@ def run_auto_bulletin_pipeline():
         day_curve_max = max(day_temps_curve_24h) if day_temps_curve_24h else float(day_t_max)
         day_curve_span = max(0.8, day_curve_max - day_curve_min)
 
+        # 4. Consenso Oficial de Umidade Relativa 2m (INMET 3304524 + VIME COSMO 2.8km/7km + Open-Meteo)
+        inm_ur_mins, inm_ur_maxs = [], []
+        if has_inmet_turns:
+            for _tk in ('manha', 'tarde', 'noite'):
+                _tsub = inmet_dia.get(_tk) or {}
+                try:
+                    _v = float(_tsub.get('umidade_min'))
+                    if 15.0 <= _v <= 100.0: inm_ur_mins.append(_v)
+                except: pass
+                try:
+                    _v = float(_tsub.get('umidade_max'))
+                    if 15.0 <= _v <= 100.0: inm_ur_maxs.append(_v)
+                except: pass
+        elif isinstance(inmet_dia, dict) and inmet_dia:
+            try:
+                _v = float(inmet_dia.get('umidade_min'))
+                if 15.0 <= _v <= 100.0: inm_ur_mins.append(_v)
+            except: pass
+            try:
+                _v = float(inmet_dia.get('umidade_max'))
+                if 15.0 <= _v <= 100.0: inm_ur_maxs.append(_v)
+            except: pass
+        u_min_inmet_day = min(inm_ur_mins) if inm_ur_mins else None
+        u_max_inmet_day = max(inm_ur_maxs) if inm_ur_maxs else None
+
+        # VIME/INMET: combina COSMO 2.8km (SE-RJ/UR2m) e COSMO 7km (SE/UR2mV10m) quando disponíveis
+        _vime_obj = official_extractions.get('inmet_vime') or {}
+        _v28_ur = [
+            float(v['ur_pct']) for k, v in (_vime_obj.get('hourly_cosmo28_vars') or {}).items()
+            if str(k).startswith(day_date_iso) and isinstance(v, dict) and v.get('ur_pct') is not None and 15.0 <= float(v['ur_pct']) <= 100.0
+        ]
+        _v7_ur = [
+            float(v['ur_pct']) for k, v in (_vime_obj.get('hourly_vime_vars') or {}).items()
+            if str(k).startswith(day_date_iso) and isinstance(v, dict) and v.get('ur_pct') is not None and 15.0 <= float(v['ur_pct']) <= 100.0
+        ]
+        if len(_v28_ur) >= 12 and _v7_ur:
+            v_ur_min_day = 0.65 * min(_v28_ur) + 0.35 * min(_v7_ur)
+            v_ur_max_day = 0.65 * max(_v28_ur) + 0.35 * max(_v7_ur)
+        elif len(_v28_ur) >= 12:
+            v_ur_min_day, v_ur_max_day = min(_v28_ur), max(_v28_ur)
+        elif _v7_ur:
+            v_ur_min_day, v_ur_max_day = min(_v7_ur), max(_v7_ur)
+        else:
+            v_ur_min_day = float(v_umin) if (v_umin is not None and 15.0 <= float(v_umin) <= 100.0) else None
+            v_ur_max_day = float(v_umax) if (v_umax is not None and 15.0 <= float(v_umax) <= 100.0) else None
+
+        # Open-Meteo (curva horária real 24h de relative_humidity_2m)
+        day_ur_curve_24h = [
+            float(u) for u in hourly['relative_humidity_2m'][day_idx * 24:(day_idx + 1) * 24]
+            if u is not None and 15.0 <= float(u) <= 100.0
+        ]
+        om_ur_min_day = min(day_ur_curve_24h) if day_ur_curve_24h else None
+        om_ur_max_day = max(day_ur_curve_24h) if day_ur_curve_24h else None
+
+        _ur_lo_parts, _ur_hi_parts = [], []
+        if u_min_inmet_day is not None: _ur_lo_parts.append((u_min_inmet_day, 0.45))
+        if v_ur_min_day is not None:    _ur_lo_parts.append((v_ur_min_day, 0.30))
+        if om_ur_min_day is not None:   _ur_lo_parts.append((om_ur_min_day, 0.25))
+        if u_max_inmet_day is not None: _ur_hi_parts.append((u_max_inmet_day, 0.45))
+        if v_ur_max_day is not None:    _ur_hi_parts.append((v_ur_max_day, 0.30))
+        if om_ur_max_day is not None:   _ur_hi_parts.append((om_ur_max_day, 0.25))
+
+        day_u_min = round(sum(v * w for v, w in _ur_lo_parts) / sum(w for _, w in _ur_lo_parts)) if _ur_lo_parts else 65
+        day_u_max = round(sum(v * w for v, w in _ur_hi_parts) / sum(w for _, w in _ur_hi_parts)) if _ur_hi_parts else 95
+        day_u_min = max(20, min(98, int(day_u_min)))
+        day_u_max = max(min(100, day_u_min + 2), min(100, int(day_u_max)))
+        day_ur_curve_min = om_ur_min_day if om_ur_min_day is not None else float(day_u_min)
+        day_ur_curve_max = om_ur_max_day if om_ur_max_day is not None else float(day_u_max)
+        day_ur_curve_span = max(1.0, day_ur_curve_max - day_ur_curve_min)
+
         dias_3.append({
             'date_iso': day_date_iso,
             'date_br': dt_br_format,
@@ -2100,37 +2170,28 @@ def run_auto_bulletin_pipeline():
                     t_min = day_t_min + 2
                     t_max = max(day_t_min + 3, day_t_max - 3)
 
-            # Umidade consensual oficial (INMET + CPTEC Municipal/Extremos + VIME COSMO)
-            # Filtra valores zerados/sentinela (< 15% ou > 100%) frequentemente retornados por APIs externas
+            # Umidade por turno projetada sobre o consenso oficial diário (INMET 3304524 + VIME COSMO 2.8km/7km + Open-Meteo)
             umids_valid = [float(x) for x in (umids or []) if x is not None and 15.0 <= float(x) <= 100.0]
-            multi_ur_valid = [float(x) for x in (multi_ur or []) if x is not None and 15.0 <= float(x) <= 100.0]
-            u_min, u_max = None, None
-            if inmet_sub.get('umidade_min') and inmet_sub.get('umidade_max'):
-                try:
-                    _u_inm_min = int(inmet_sub.get('umidade_min'))
-                    _u_inm_max = int(inmet_sub.get('umidade_max'))
-                    if 15 <= _u_inm_min <= 100 and 15 <= _u_inm_max <= 100 and _u_inm_min <= _u_inm_max:
-                        u_min, u_max = _u_inm_min, _u_inm_max
-                except:
-                    pass
-            if u_min is None or u_max is None:
-                if multi_ur_valid:
-                    u_min = round(min(multi_ur_valid))
-                    u_max = round(max(multi_ur_valid))
-                elif umids_valid:
-                    u_min = round(min(umids_valid))
-                    u_max = round(max(umids_valid))
+            if umids_valid and day_ur_curve_24h:
+                u_norm_lo = (min(umids_valid) - day_ur_curve_min) / day_ur_curve_span
+                u_norm_hi = (max(umids_valid) - day_ur_curve_min) / day_ur_curve_span
+                u_min = round(day_u_min + u_norm_lo * (day_u_max - day_u_min))
+                u_max = round(day_u_min + u_norm_hi * (day_u_max - day_u_min))
+                u_min = max(day_u_min, min(day_u_max, u_min))
+                u_max = max(min(day_u_max, max(u_max, u_min + 2)), u_min)
+            else:
+                if turno_nome == 'Tarde':
+                    u_min = day_u_min
+                    u_max = min(day_u_max, day_u_min + max(6, round((day_u_max - day_u_min) * 0.45)))
+                elif turno_nome == 'Madrugada':
+                    u_max = day_u_max
+                    u_min = max(day_u_min, day_u_max - max(5, round((day_u_max - day_u_min) * 0.30)))
+                elif turno_nome == 'Manhã':
+                    u_min = max(day_u_min, round(day_u_min + (day_u_max - day_u_min) * 0.25))
+                    u_max = min(day_u_max, round(day_u_min + (day_u_max - day_u_min) * 0.85))
                 else:
-                    u_min, u_max = 65, 95
-
-            if umid_cptec is not None and 15.0 <= float(umid_cptec) <= 100.0 and turno_nome == 'Tarde':
-                u_min = round(0.75 * u_min + 0.25 * float(umid_cptec))
-            if cptec_ur_ext is not None and 15.0 <= float(cptec_ur_ext) <= 100.0 and turno_nome == 'Tarde':
-                u_min = round(0.75 * u_min + 0.25 * float(cptec_ur_ext))
-            if v_umin is not None and 15.0 <= float(v_umin) <= 100.0 and turno_nome == 'Tarde':
-                u_min = round(0.75 * u_min + 0.25 * float(v_umin))
-            if v_umax is not None and 15.0 <= float(v_umax) <= 100.0 and turno_nome in ('Madrugada', 'Manhã', 'Noite'):
-                u_max = min(99, max(u_min + 2, round(0.75 * u_max + 0.25 * float(v_umax))))
+                    u_min = max(day_u_min, round(day_u_min + (day_u_max - day_u_min) * 0.35))
+                    u_max = day_u_max
             u_min = max(20, min(98, int(u_min)))
             u_max = max(min(100, u_min + 2), min(100, int(u_max)))
 
