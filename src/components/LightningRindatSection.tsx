@@ -11,6 +11,8 @@ import {
   Layers,
   Activity,
   Navigation,
+  Clock,
+  Calendar,
 } from 'lucide-react';
 import type { RindatRaiosDataset } from '../services/siteData';
 import { fetchRindatRaiosLive } from '../services/siteData';
@@ -98,14 +100,12 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
     }
   }, []);
 
-  // Carrega dados frescos ao abrir a aba e renova a cada 5 minutos
   useEffect(() => {
     fetchLiveTimestampAndData();
     const timer = window.setInterval(fetchLiveTimestampAndData, 5 * 60 * 1000);
     return () => window.clearInterval(timer);
   }, [fetchLiveTimestampAndData]);
 
-  // Inicializa o mapa Leaflet quando o container estiver montado
   useEffect(() => {
     if (!showSub('mapa')) return;
     const container = mapContainerRef.current;
@@ -127,7 +127,6 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
     overlayGroupRef.current = overlayGroup;
     ringsGroupRef.current = ringsGroup;
 
-    // Garante cálculo correto de viewport em abas dinâmicas
     const t = window.setTimeout(() => map.invalidateSize(), 180);
 
     return () => {
@@ -140,7 +139,6 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
     };
   }, [activeSub]);
 
-  // Atualiza mapa base (OSM ou Satélite ESRI — mesmos mapas oficiais do portal RINDAT)
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -169,7 +167,6 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
     baseLayerRef.current = layer;
   }, [baseMode, activeSub]);
 
-  // Atualiza camadas TMS ao vivo da RINDAT (raios0060..0015, raio_interpolado, contorno)
   useEffect(() => {
     const group = overlayGroupRef.current;
     if (!group) return;
@@ -214,13 +211,11 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
     }
   }, [showIntervals, showInterpolated, showBoundaries, tileCacheBust, activeSub]);
 
-  // Atualiza marcador de Rio das Ostras e anéis de distância (15, 30 e 50 km)
   useEffect(() => {
     const rGroup = ringsGroupRef.current;
     if (!rGroup) return;
     rGroup.clearLayers();
 
-    // Marcador central de Rio das Ostras
     L.circleMarker(RO_CENTER, {
       radius: 6,
       color: '#FFFFFF',
@@ -233,9 +228,9 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
 
     if (showRings) {
       const rings = [
-        { radius: 15000, label: '15 km', color: '#FF8244', dash: '5 5', weight: 1.8 },
-        { radius: 30000, label: '30 km', color: '#14213D', dash: '6 6', weight: 1.4 },
-        { radius: 50000, label: '50 km', color: '#14213D', dash: '3 7', weight: 1.2 },
+        { radius: 15000, color: '#FF8244', dash: '5 5', weight: 1.8 },
+        { radius: 30000, color: '#14213D', dash: '6 6', weight: 1.4 },
+        { radius: 50000, color: '#14213D', dash: '3 7', weight: 1.2 },
       ];
       for (const ring of rings) {
         L.circle(RO_CENTER, {
@@ -273,6 +268,9 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
   const nivelRisco = data?.nivel_risco || 'NORMAL';
   const isHighRisk = nivelRisco === 'ALTO' || nivelRisco === 'ATENÇÃO';
   const nearest = data?.foco_mais_proximo_15min || data?.foco_mais_proximo_60min || null;
+  const resumoHoje = data?.resumo_hoje;
+  const historicoHoje = data?.historico_hoje || [];
+  const historico7d = data?.historico_7d || [];
 
   return (
     <div className="min-w-0 space-y-6">
@@ -285,7 +283,7 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
               Atividade de Raios — Monitoramento RINDAT
             </h1>
             <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/75 mt-1">
-              Descargas atmosféricas em tempo real extraídas da rede oficial{' '}
+              Descargas atmosféricas em tempo real e histórico diário extraídos da rede oficial{' '}
               <strong className="text-[#14213D] dark:text-white">RINDAT</strong> (SIMEPAR · CEMIG · FURNAS · INPE/ELAT) para Rio das Ostras e entorno.
             </p>
           </div>
@@ -312,13 +310,13 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
           </div>
         </div>
 
-        {/* 4 KPIs Consolidados */}
+        {/* 4 KPIs Consolidados (Agora + Pico de Hoje) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {/* Nível Operacional */}
+          {/* Nível Agora (Última Hora) */}
           <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/70">
               <span className="inline-flex items-center gap-1 font-semibold text-[#14213D] dark:text-white">
-                <ShieldAlert className="w-3.5 h-3.5 text-[#FF8244]" /> Nível Elétrico
+                <ShieldAlert className="w-3.5 h-3.5 text-[#FF8244]" /> Agora (1h)
               </span>
               <span className="text-[10.5px]">{data?.tendencia_50km || '—'}</span>
             </div>
@@ -332,45 +330,53 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
             <div className="text-xs text-slate-600 dark:text-[#E5E5E5]/75 truncate" title={data?.nivel_titulo}>
               {nearest
                 ? `Mais próximo: ${fmtKm(nearest.dist_km)} (${nearest.direcao} · ${nearest.referencia})`
-                : 'Sem núcleos próximos na última hora'}
+                : 'Sem núcleos na última hora'}
             </div>
           </div>
 
-          {/* Intensidade RINDAT */}
+          {/* Pico de Hoje em Rio das Ostras (15 km) */}
           <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/70">
               <span className="inline-flex items-center gap-1 font-semibold text-[#14213D] dark:text-white">
-                <Zap className="w-3.5 h-3.5 text-[#FF8244]" /> Intensidade (15 km)
+                <Zap className="w-3.5 h-3.5 text-[#FF8244]" /> Pico Hoje (15 km)
               </span>
+              {resumoHoje?.hora_pico_15km && (
+                <span className="text-[10.5px] shrink-0">às {resumoHoje.hora_pico_15km}</span>
+              )}
             </div>
             <div
-              className={`font-display text-2xl sm:text-3xl font-bold ${
-                data?.intensidade_15km === 'Forte' || data?.intensidade_15km === 'Moderada'
-                  ? 'text-[#FF8244]'
-                  : 'text-[#14213D] dark:text-white'
+              className={`font-display text-2xl sm:text-3xl font-bold tabular-nums ${
+                resumoHoje?.teve_atividade_municipio_15km ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'
               }`}
             >
-              {data?.intensidade_15km || '—'}
+              {resumoHoje ? fmtPct(resumoHoje.pico_cobertura_15km_pct) : fmtPct(data?.resumo_raios?.cobertura_15min_15km_pct)}
             </div>
-            <div className="text-xs text-slate-600 dark:text-[#E5E5E5]/75">
-              Raio de 50 km: <strong className="text-[#14213D] dark:text-white">{data?.intensidade_50km || '—'}</strong>
+            <div className="text-xs text-slate-600 dark:text-[#E5E5E5]/75 font-mono">
+              Intensidade:{' '}
+              <strong className="text-[#14213D] dark:text-white">
+                {resumoHoje?.pico_intensidade_15km || data?.intensidade_15km || '—'}
+              </strong>
+              {resumoHoje?.pico_nivel ? ` · ${resumoHoje.pico_nivel}` : ''}
             </div>
           </div>
 
-          {/* Cobertura Ativa 15 min / 60 min */}
+          {/* Foco Mais Próximo Registrado Hoje */}
           <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/70">
               <span className="inline-flex items-center gap-1 font-semibold text-[#14213D] dark:text-white">
-                <Activity className="w-3.5 h-3.5 text-[#FF8244]" /> Área Ativa (15 min)
+                <Activity className="w-3.5 h-3.5 text-[#FF8244]" /> Mais Próximo Hoje
               </span>
-              <span className="text-[10.5px]">raio 15 km</span>
+              {resumoHoje?.menor_distancia_hora && (
+                <span className="text-[10.5px] shrink-0">às {resumoHoje.menor_distancia_hora}</span>
+              )}
             </div>
             <div className="font-display text-2xl sm:text-3xl font-bold text-[#14213D] dark:text-white tabular-nums">
-              {fmtPct(data?.resumo_raios?.cobertura_15min_15km_pct)}
+              {resumoHoje?.menor_distancia_km != null ? fmtKm(resumoHoje.menor_distancia_km) : '—'}
             </div>
-            <div className="text-xs text-slate-600 dark:text-[#E5E5E5]/75 font-mono">
-              50 km: <strong className="text-[#14213D] dark:text-white">{fmtPct(data?.resumo_raios?.cobertura_15min_50km_pct)}</strong> · 1h:{' '}
-              <strong className="text-[#14213D] dark:text-white">{fmtPct(data?.resumo_raios?.cobertura_60min_50km_pct)}</strong>
+            <div className="text-xs text-slate-600 dark:text-[#E5E5E5]/75 truncate">
+              {resumoHoje?.menor_distancia_ref
+                ? `${resumoHoje.menor_distancia_dir || '—'} · ${resumoHoje.menor_distancia_ref}`
+                : 'Sem aproximação registrada hoje'}
             </div>
           </div>
 
@@ -389,32 +395,225 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
               {liveRindatTs || data?.rindat_atualizacao || 'Sincronizando...'}
             </div>
             <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/65">
-              Painel analítico: {data?.coletado_em_brt || '—'} BRT
+              {resumoHoje?.primeiro_registro_ativo
+                ? `Janela ativa hoje: ${resumoHoje.primeiro_registro_ativo}–${resumoHoje.ultimo_registro_ativo} BRT`
+                : `Coleta analítica: ${data?.coletado_em_brt || '—'} BRT`}
             </div>
           </div>
         </div>
 
-        {/* Diagnóstico textual objetivo */}
-        {data?.nivel_titulo && (
-          <div className="px-4 py-3 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-wrap items-start justify-between gap-3">
-            <div className="space-y-0.5 min-w-0">
-              <div className="text-xs font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
+        {/* Faixa de Resumo do Dia em Rio das Ostras */}
+        {resumoHoje && (
+          <div className="px-4 py-3 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${
-                    isHighRisk ? 'bg-[#FF8244]' : 'bg-emerald-500'
+                    resumoHoje.teve_atividade_municipio_15km ? 'bg-[#FF8244]' : 'bg-emerald-500'
                   }`}
                 />
-                <span>{data.nivel_titulo}</span>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-[#E5E5E5]/75 leading-relaxed">
-                {data.nivel_descricao}
-              </p>
+                {resumoHoje.teve_atividade_municipio_15km
+                  ? `Atividade de raios registrada hoje (${resumoHoje.data_br}) em Rio das Ostras`
+                  : resumoHoje.teve_atividade_hoje
+                    ? `Atividade elétrica registrada hoje (${resumoHoje.data_br}) na região de entorno (até 50 km)`
+                    : `Sem registro de descargas elétricas hoje (${resumoHoje.data_br}) em Rio das Ostras`}
+              </span>
+              <span className="font-mono text-[11px] text-slate-500 dark:text-[#E5E5E5]/65">
+                {resumoHoje.leituras_com_raios}/{resumoHoje.total_leituras} capturas RINDAT com raios hoje
+              </span>
             </div>
+            <p className="text-xs text-slate-600 dark:text-[#E5E5E5]/75 leading-relaxed">
+              {resumoHoje.teve_atividade_municipio_15km ? (
+                <>
+                  Pico no município (raio 15 km): <strong className="text-[#FF8244]">{fmtPct(resumoHoje.pico_cobertura_15km_pct)}</strong>{' '}
+                  {resumoHoje.hora_pico_15km ? `às ${resumoHoje.hora_pico_15km}` : ''} · Intensidade máxima{' '}
+                  <strong className="text-[#14213D] dark:text-white">{resumoHoje.pico_intensidade_15km}</strong> · Raio 50 km chegou a{' '}
+                  <strong className="text-[#14213D] dark:text-white">{fmtPct(resumoHoje.pico_cobertura_50km_pct)}</strong>
+                  {resumoHoje.hora_pico_50km ? ` às ${resumoHoje.hora_pico_50km}` : ''}.{' '}
+                  {nivelRisco === 'NORMAL' ? 'No momento (última hora), a atividade já se dissipou sobre o município.' : data?.nivel_descricao}
+                </>
+              ) : (
+                data?.nivel_descricao
+              )}
+            </p>
           </div>
         )}
       </section>
 
-      {/* SEÇÃO 1: Mapa Ao Vivo RINDAT */}
+      {/* SEÇÃO 1: Registros de Hoje (Linha do Tempo RINDAT) & Histórico de 7 Dias */}
+      {showSub('historico') && (
+        <section className="min-w-0 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-4 sm:p-6 space-y-6">
+          <div className="space-y-3">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
+                <Clock className="w-5 h-5 text-[#FF8244]" />
+                Registros de Raios Hoje em Rio das Ostras ({resumoHoje?.data_br || 'Hoje'})
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
+                Como o mapa aberto da RINDAT exibe apenas os últimos 60 minutos, o portal arquiva automaticamente cada leitura RINDAT ao longo do dia para manter o registro completo da tempestade elétrica.
+              </p>
+            </div>
+
+            {historicoHoje.length > 0 ? (
+              <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] dark:border-[#233354]">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-[#F7F8FA] dark:bg-[#0B1324] border-b border-[#E5E5E5] dark:border-[#233354] font-mono text-[10.5px] uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/70">
+                      <th className="py-2.5 px-3">Horário RINDAT</th>
+                      <th className="py-2.5 px-3">Nível</th>
+                      <th className="py-2.5 px-3">Intensidade (15 km)</th>
+                      <th className="py-2.5 px-3 text-right">Área 15 km (15m)</th>
+                      <th className="py-2.5 px-3 text-right">Área 50 km (15m)</th>
+                      <th className="py-2.5 px-3 text-right">Foco Mais Próximo</th>
+                      <th className="py-2.5 px-3">Municípios Ativos (15 min)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E5E5E5] dark:divide-[#233354]">
+                    {[...historicoHoje].reverse().map((pt) => {
+                      const activePt = pt.cobertura_15min_15km_pct > 0 || pt.nivel_risco === 'ALTO' || pt.nivel_risco === 'ATENÇÃO';
+                      return (
+                        <tr key={`${pt.data_iso}-${pt.hora_brt}`} className="hover:bg-[#F7F8FA]/80 dark:hover:bg-[#0B1324]/60 transition-colors">
+                          <td className="py-2.5 px-3 font-mono font-semibold text-[#14213D] dark:text-white whitespace-nowrap">
+                            {pt.hora_brt} BRT
+                          </td>
+                          <td className="py-2.5 px-3 font-mono whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1.5">
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full ${activePt ? 'bg-[#FF8244]' : 'bg-emerald-500'}`}
+                              />
+                              <strong className={activePt ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'}>
+                                {pt.nivel_risco}
+                              </strong>
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-3 font-mono whitespace-nowrap">
+                            <span className={pt.intensidade_15km === 'Forte' ? 'font-semibold text-[#FF8244]' : 'text-[#14213D] dark:text-white'}>
+                              {pt.intensidade_15km}
+                            </span>
+                          </td>
+                          <td
+                            className={`py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap font-semibold ${
+                              pt.cobertura_15min_15km_pct > 0 ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'
+                            }`}
+                          >
+                            {fmtPct(pt.cobertura_15min_15km_pct)}
+                          </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap text-[#14213D] dark:text-white">
+                            {fmtPct(pt.cobertura_15min_50km_pct)}
+                          </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap text-slate-600 dark:text-[#E5E5E5]/80">
+                            {pt.mais_proximo_km !== null
+                              ? `${fmtKm(pt.mais_proximo_km)} (${pt.mais_proximo_dir || '—'} · ${pt.mais_proximo_ref || ''})`
+                              : 'Sem registro'}
+                          </td>
+                          <td className="py-2.5 px-3 text-[11px] text-slate-600 dark:text-[#E5E5E5]/75">
+                            {pt.municipios_ativos_15min && pt.municipios_ativos_15min.length > 0
+                              ? pt.municipios_ativos_15min.join(', ')
+                              : '—'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="p-5 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-center text-xs text-slate-500 dark:text-[#E5E5E5]/70">
+                Aguardando a primeira leitura consolidada da RINDAT hoje.
+              </div>
+            )}
+          </div>
+
+          {/* Histórico Diário (Últimos 7 Dias) */}
+          {historico7d.length > 0 && (
+            <div className="space-y-3 pt-2 border-t border-[#E5E5E5] dark:border-[#233354]">
+              <div>
+                <h3 className="font-display text-base font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
+                  <Calendar className="w-4 h-4 text-[#FF8244]" />
+                  Histórico Diário — Últimos 7 Dias (RINDAT)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
+                  Resumo consolidado por dia dos picos de atividade elétrica observados pela RINDAT em Rio das Ostras.
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-xl border border-[#E5E5E5] dark:border-[#233354]">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-[#F7F8FA] dark:bg-[#0B1324] border-b border-[#E5E5E5] dark:border-[#233354] font-mono text-[10.5px] uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/70">
+                      <th className="py-2.5 px-3">Data</th>
+                      <th className="py-2.5 px-3">Ocorrência (RO 15 km)</th>
+                      <th className="py-2.5 px-3">Pico / Intensidade</th>
+                      <th className="py-2.5 px-3 text-right">Pico 15 km</th>
+                      <th className="py-2.5 px-3 text-right">Pico 50 km</th>
+                      <th className="py-2.5 px-3 text-right">Menor Distância</th>
+                      <th className="py-2.5 px-3 text-right">Janela Ativa</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E5E5E5] dark:divide-[#233354] font-mono">
+                    {historico7d.map((day) => (
+                      <tr key={day.data_iso} className="hover:bg-[#F7F8FA]/80 dark:hover:bg-[#0B1324]/60 transition-colors">
+                        <td className="py-2 px-3 font-semibold text-[#14213D] dark:text-white whitespace-nowrap">
+                          {day.data_br}
+                        </td>
+                        <td className="py-2 px-3 whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1.5">
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                day.teve_atividade_municipio_15km ? 'bg-[#FF8244]' : 'bg-emerald-500'
+                              }`}
+                            />
+                            <span className={day.teve_atividade_municipio_15km ? 'font-semibold text-[#FF8244]' : 'text-slate-600 dark:text-[#E5E5E5]/75'}>
+                              {day.teve_atividade_municipio_15km
+                                ? 'Sim (Raios em RO)'
+                                : day.teve_atividade_hoje
+                                  ? 'Entorno (até 50 km)'
+                                  : 'Sem registros'}
+                            </span>
+                          </span>
+                        </td>
+                        <td className="py-2 px-3 whitespace-nowrap text-[#14213D] dark:text-white">
+                          <strong>{day.pico_nivel}</strong> · {day.pico_intensidade_15km}
+                        </td>
+                        <td className="py-2 px-3 text-right tabular-nums whitespace-nowrap">
+                          <strong className={day.pico_cobertura_15km_pct > 0 ? 'text-[#FF8244]' : 'text-[#14213D] dark:text-white'}>
+                            {fmtPct(day.pico_cobertura_15km_pct)}
+                          </strong>
+                          {day.hora_pico_15km && (
+                            <span className="text-[10.5px] text-slate-500 dark:text-[#E5E5E5]/60 ml-1">
+                              ({day.hora_pico_15km})
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-2 px-3 text-right tabular-nums whitespace-nowrap text-[#14213D] dark:text-white">
+                          <strong>{fmtPct(day.pico_cobertura_50km_pct)}</strong>
+                          {day.hora_pico_50km && (
+                            <span className="text-[10.5px] text-slate-500 dark:text-[#E5E5E5]/60 ml-1">
+                              ({day.hora_pico_50km})
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-2 px-3 text-right tabular-nums whitespace-nowrap text-slate-600 dark:text-[#E5E5E5]/80">
+                          {day.menor_distancia_km !== null
+                            ? `${fmtKm(day.menor_distancia_km)} (${day.menor_distancia_hora || '--'})`
+                            : '—'}
+                        </td>
+                        <td className="py-2 px-3 text-right whitespace-nowrap text-slate-600 dark:text-[#E5E5E5]/80">
+                          {day.primeiro_registro_ativo
+                            ? `${day.primeiro_registro_ativo}–${day.ultimo_registro_ativo}`
+                            : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* SEÇÃO 2: Mapa Ao Vivo RINDAT */}
       {showSub('mapa') && (
         <section className="min-w-0 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -424,12 +623,11 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
                 Mapa de Descargas Atmosféricas em Tempo Real (RINDAT)
               </h2>
               <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
-                Camadas TMS oficiais da RINDAT sobrepostas a Rio das Ostras com anéis de distância de 15 km, 30 km e 50 km.
+                Camadas TMS oficiais da RINDAT (última hora) sobrepostas a Rio das Ostras com anéis de distância de 15 km, 30 km e 50 km.
                 {focusedCity ? ` · Foco atual: ${focusedCity}` : ''}
               </p>
             </div>
 
-            {/* Presets de Foco */}
             <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
               {(
                 [
@@ -454,7 +652,6 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
             </div>
           </div>
 
-          {/* Barra de Controles de Camadas e Mapa Base */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-xs font-mono">
             <div className="flex flex-wrap items-center gap-3">
               <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#14213D] dark:text-white">
@@ -521,7 +718,6 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
             </div>
           </div>
 
-          {/* Container Leaflet */}
           <div className="relative rounded-xl overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-[#F7F8FA] dark:bg-[#0B1324]">
             <style>{`
               .rindat-map-wrap .leaflet-container { font-family: inherit; z-index: 1; }
@@ -533,7 +729,6 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
             />
           </div>
 
-          {/* Legenda Oficial RINDAT — Limpa e Alinhada */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 px-4 py-3 rounded-lg bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-[11px] font-mono">
             <div className="space-y-1.5">
               <div className="uppercase tracking-wide text-slate-500 dark:text-[#E5E5E5]/65 font-semibold">
@@ -582,18 +777,17 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
         </section>
       )}
 
-      {/* SEÇÃO 2: Proximidade por Janela & Panorama Regional */}
+      {/* SEÇÃO 3: Proximidade por Janela (Última Hora) & Panorama Regional */}
       {showSub('proximidade') && (
         <section className="min-w-0 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-4 sm:p-6 space-y-6">
-          {/* Evolução nas 4 janelas da última hora */}
           <div className="space-y-3">
             <div>
               <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
                 <Navigation className="w-5 h-5 text-[#FF8244]" />
-                Evolução da Última Hora por Raio de Distância
+                Última Hora por Raio de Distância (Tempo Real)
               </h2>
               <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
-                Percentual de cobertura espacial com descargas ativas nas grades oficiais da RINDAT em torno de Rio das Ostras.
+                Percentual de cobertura espacial com descargas ativas nas grades oficiais da RINDAT nos últimos 60 minutos.
               </p>
             </div>
 
@@ -649,12 +843,11 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
             </div>
           </div>
 
-          {/* Panorama por Município do Entorno */}
           <div className="space-y-3 pt-2 border-t border-[#E5E5E5] dark:border-[#233354]">
             <div>
               <h3 className="font-display text-base font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#FF8244]" />
-                Panorama Regional — Municípios do Entorno (Raio 15 km de cada sede)
+                Panorama Regional — Municípios do Entorno (Última Hora · Raio 15 km)
               </h3>
               <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-0.5">
                 Clique em qualquer município para centralizar o mapa RINDAT sobre a localidade.
@@ -742,7 +935,7 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
         </section>
       )}
 
-      {/* SEÇÃO 3: Orientações de Segurança & Sobre a RINDAT */}
+      {/* SEÇÃO 4: Orientações de Segurança & Sobre a RINDAT */}
       {showSub('seguranca') && (
         <section className="min-w-0 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white flex items-center gap-2">
@@ -780,7 +973,7 @@ export const LightningRindatSection: React.FC<LightningRindatSectionProps> = ({
                   A <strong>RINDAT (Rede Integrada Nacional de Detecção de Descargas Atmosféricas)</strong> monitora descargas elétricas nuvem-solo em tempo real por sensores distribuídos no Centro-Sul, Sudeste e parte do Nordeste/Centro-Oeste do Brasil, integrando dados do <strong>SIMEPAR</strong>, <strong>CEMIG</strong>, <strong>FURNAS</strong> e <strong>INPE / ELAT</strong>.
                 </p>
                 <p className="text-slate-600 dark:text-[#E5E5E5]/80">
-                  O mapa acima carrega diretamente as camadas oficiais da RINDAT (intervalos de 15, 30, 45 e 60 minutos e campo interpolado de intensidade), com atualização automática contínua.
+                  O mapa carrega diretamente as camadas ao vivo da RINDAT (última hora), enquanto nosso portal registra automaticamente cada captura ao longo do dia para manter o histórico diário e de 7 dias sempre visível.
                 </p>
               </div>
               <div className="pt-2 border-t border-[#E5E5E5] dark:border-[#233354] flex items-center justify-between text-[11px] font-mono">

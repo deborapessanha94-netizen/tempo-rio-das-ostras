@@ -200,6 +200,7 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
   ],
   raios: [
     { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
+    { id: 'historico', label: 'Registros de Hoje & 7 Dias', shortLabel: 'Hoje & 7d' },
     { id: 'mapa', label: 'Mapa Ao Vivo (RINDAT)', shortLabel: 'Mapa RINDAT' },
     { id: 'proximidade', label: 'Proximidade & Municípios', shortLabel: 'Proximidade' },
     { id: 'seguranca', label: 'Segurança & Rede RINDAT', shortLabel: 'Segurança' },

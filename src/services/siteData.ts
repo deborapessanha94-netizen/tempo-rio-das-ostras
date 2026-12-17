@@ -1355,6 +1355,49 @@ export interface RindatRaiosDataset {
   municipios_entorno: RindatMunicipioMetric[];
   tiles_lidos?: number;
   tiles_erro?: number;
+  resumo_hoje?: RindatResumoDia;
+  historico_hoje?: RindatHistoricoPonto[];
+  historico_7d?: RindatResumoDia[];
+}
+
+export interface RindatHistoricoPonto {
+  data_iso: string;
+  data_br: string;
+  hora_brt: string;
+  rindat_atualizacao: string;
+  nivel_risco: string;
+  intensidade_15km: string;
+  intensidade_50km: string;
+  cobertura_15min_15km_pct: number;
+  cobertura_15min_50km_pct: number;
+  cobertura_60min_15km_pct: number;
+  cobertura_60min_50km_pct: number;
+  mais_proximo_km: number | null;
+  mais_proximo_dir: string | null;
+  mais_proximo_ref: string | null;
+  municipios_ativos_15min?: string[];
+}
+
+export interface RindatResumoDia {
+  data_iso: string;
+  data_br: string;
+  teve_atividade_hoje: boolean;
+  teve_atividade_municipio_15km: boolean;
+  pico_nivel: string;
+  pico_intensidade_15km: string;
+  pico_intensidade_50km: string;
+  pico_cobertura_15km_pct: number;
+  hora_pico_15km: string | null;
+  pico_cobertura_50km_pct: number;
+  hora_pico_50km: string | null;
+  menor_distancia_km: number | null;
+  menor_distancia_dir: string | null;
+  menor_distancia_ref: string | null;
+  menor_distancia_hora: string | null;
+  primeiro_registro_ativo: string | null;
+  ultimo_registro_ativo: string | null;
+  total_leituras: number;
+  leituras_com_raios: number;
 }
 
 export async function fetchRindatRaiosLive(): Promise<RindatRaiosDataset | null> {
