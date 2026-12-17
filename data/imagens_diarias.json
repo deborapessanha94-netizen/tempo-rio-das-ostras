@@ -1,12 +1,12 @@
 {
   "versao": 2,
-  "slot_key": "2026-12-16_18h",
-  "turno": "noite",
-  "turno_titulo": "Edição Noite (18:00) · Amanhã",
-  "horario_programado": "18:00",
-  "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "17/12/2026 às 03:01 BRT",
-  "atualizado_em_utc": "2026-12-17T06:01:35Z",
+  "slot_key": "2026-12-17_06h",
+  "turno": "manha",
+  "turno_titulo": "Edição Manhã (06:00) · Hoje",
+  "horario_programado": "06:00",
+  "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
+  "atualizado_em_brt": "17/12/2026 às 07:16 BRT",
+  "atualizado_em_utc": "2026-12-17T10:16:39Z",
   "boletim_emissao": "17/12/2026 às 02:56h",
   "data_alvo_iso": "2026-12-17",
   "data_alvo_br": "17/12/2026",
@@ -14,7 +14,7 @@
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 20,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-16_18h_INMET_2026121612.png_8f884b49_f49760_2ad65f9b",
+    "diario_06_18": "dia_v6_2026-12-17_06h_INMET_2026121612.png_8f884b49_f49760_f55fb9c0",
     "semanal_domingo": "sem_v3_2026-12-17_4571309f1cc6",
     "balneabilidade": "b_2026-12-08_ab5352cda3fe",
     "mensal_elnino": "2026-12",
@@ -33,7 +33,7 @@
     "carta_sinotica_ref": "Carta Sinótica INMET - 12HMG 2026-12-16",
     "carta_sinotica_fonte": "INMET",
     "carta_sinotica_bloqueada_cf": false,
-    "carta_sinotica_desatualizada": false,
+    "carta_sinotica_desatualizada": true,
     "carta_sinotica_emitida_utc": "2026-12-16T12:00:00+00:00"
   },
   "cards": [
@@ -80,9 +80,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2770564,
+      "tamanho_bytes": 3108498,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 81680
+      "thumb_bytes": 90284
     },
     {
       "id": "inmet_56729",
@@ -99,29 +99,29 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_2.png",
-      "tamanho_bytes": 2627726,
+      "tamanho_bytes": 3117215,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_2.webp",
-      "thumb_bytes": 77570
+      "thumb_bytes": 92264
     },
     {
       "id": "sensacao_termica_amanha",
       "categoria": "calor",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Sensação Térmica — Quinta-feira 17/12/2026 (até 31ºC)",
-      "subtitulo": "Temperatura (19ºC a 27ºC) e sensação térmica do dia seguinte · Story 6K",
+      "titulo": "Sensação Térmica — Sexta-feira 18/12/2026 (até 30ºC)",
+      "subtitulo": "Temperatura (18ºC a 28ºC) e sensação térmica do dia seguinte · Story 6K",
       "fonte": "INMET e CPTEC",
-      "data_br": "17/12/2026",
-      "dia_semana": "Quinta-feira",
-      "data_iso": "2026-12-17",
-      "download_filename": "SENSACAO_TERMICA_AMANHA_17_12_2026.png",
+      "data_br": "18/12/2026",
+      "dia_semana": "Sexta-feira",
+      "data_iso": "2026-12-18",
+      "download_filename": "SENSACAO_TERMICA_AMANHA_18_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na quinta-feira 17/12/2026, o cenário será de temperaturas mais amenas em Rio das Ostras, com sensação térmica máxima em torno de 31ºC. As temperaturas variam entre mínima de 19ºC ao amanhecer e máxima de 27ºC ao longo da tarde. Na região rural, oscilam entre 17ºC e 25ºC. A sensação térmica oscila entre mínima de 24ºC nas primeiras horas do dia e máxima de 31ºC por volta das 11:00h, com umidade relativa do ar entre 80% e 95%. Recomendações: Dia em condição de conforto térmico, sem alerta de calor extremo. Manter hidratação regular e proteção solar nos horários de maior incidência de sol.",
+      "texto_resumo": "Na sexta-feira 18/12/2026, o cenário será de temperaturas mais amenas em Rio das Ostras, com sensação térmica máxima em torno de 30ºC. As temperaturas variam entre mínima de 18ºC ao amanhecer e máxima de 28ºC ao longo da tarde. Na região rural, oscilam entre 16ºC e 26ºC. A sensação térmica oscila entre mínima de 24ºC nas primeiras horas do dia e máxima de 30ºC por volta das 13:00h, com umidade relativa do ar entre 80% e 100%. Recomendações: Dia em condição de conforto térmico, sem alerta de calor extremo. Manter hidratação regular e proteção solar nos horários de maior incidência de sol.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 740916,
+      "tamanho_bytes": 748475,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 124308
+      "thumb_bytes": 124572
     },
     {
       "id": "sensacao_termica",
@@ -153,9 +153,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 19,4 km/h e maior rajada de 23,8 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 487734,
+      "tamanho_bytes": 486107,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57468
+      "thumb_bytes": 57408
     },
     {
       "id": "acumulados_24h",
@@ -170,9 +170,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 4,5 mm e pico de 10,7 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2225515,
+      "tamanho_bytes": 2229554,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 93020
+      "thumb_bytes": 93038
     },
     {
       "id": "carta_sinotica_01",
@@ -180,7 +180,7 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "titulo": "Carta Sinótica INMET - 12HMG 2026-12-16",
-      "subtitulo": "Carta Sinótica oficial do INMET (AnaliseSituacaoAtual) · Slide 1/2 (6K)",
+      "subtitulo": "⚠ Última em cache (16/12/2026 12HMG) · Aguardando atualização CHM",
       "fonte": "INMET (Análise Sinótica Oficial)",
       "download_filename": "CARTA_SINOTICA_01_16_12_2026.png",
       "largura": 3375,
@@ -197,16 +197,16 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "titulo": "Carta Sinótica INMET - 12HMG 2026-12-16 — Detalhamento",
-      "subtitulo": "Análise sinótica oficial do INMET e reflexo na costa · Slide 2/2 (6K)",
+      "subtitulo": "⚠ Análise da carta em cache (16/12/2026 12HMG) · Aguardando atualização CHM",
       "fonte": "INMET (Análise Sinótica Oficial)",
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_16_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 16/12/2026, 12Z (análise de Roni Guedes), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. cavados invertidos atuam entre o interior do Sudeste/Centro-Oeste/Nordeste concentrando calor e umidade. Mais ao norte, a ZCIT atua entre 4°N e 7°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Mais ao sul, o sistema frontal com ciclone no Atlântico (39°S/40°W, 996 hPa, a ~1841 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 16/12/2026, 12Z (análise de Equipe INMET), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. Ao redor do país, áreas de alta pressão no oceano contrastam com cavados sobre o continente aquecido. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Sobre o Atlântico Sul em médias e altas latitudes, ciclones oceânicos seguem gerando swell (ondulação de S/SE) com possível reflexo em séries mais espaçadas na costa entre 2 e 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 916182,
+      "tamanho_bytes": 867900,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 169060
+      "thumb_bytes": 155814
     },
     {
       "id": "semanal_story",
