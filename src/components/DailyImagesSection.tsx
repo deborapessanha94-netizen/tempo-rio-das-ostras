@@ -12,6 +12,7 @@ import {
   Share2,
   ShieldCheck,
   Sparkles,
+  ExternalLink,
   X,
 } from 'lucide-react';
 import { DailyImageCard, DailyImagesDataset, SITE_BASE } from '../services/siteData';
@@ -130,6 +131,59 @@ function resolveCardGroup(card: DailyImageCard): string {
   if (card.categoria === 'mensal') return 'mensal_elnino';
   if (card.categoria === 'institucional') return 'institucionais';
   return 'diario_06_18';
+}
+
+interface ImageLinkHotspot {
+  url: string;
+  label: string;
+  topPct: number;
+  heightPct: number;
+  leftPct: number;
+  widthPct: number;
+}
+
+function getCardInteractiveLink(card: DailyImageCard): ImageLinkHotspot | null {
+  const urlMatch = (card.texto_resumo || '').match(/https?:\/\/[^\s]+/);
+  if (card.id === 'canal_whatsapp_story') {
+    return {
+      url: urlMatch ? urlMatch[0] : 'https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I',
+      label: 'Abrir Canal Oficial no WhatsApp',
+      topPct: 84.8,
+      heightPct: 3.0,
+      leftPct: 23.8,
+      widthPct: 52.4,
+    };
+  }
+  if (card.id === 'canal_whatsapp_post') {
+    return {
+      url: urlMatch ? urlMatch[0] : 'https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I',
+      label: 'Abrir Canal Oficial no WhatsApp',
+      topPct: 85.7,
+      heightPct: 3.8,
+      leftPct: 27.1,
+      widthPct: 45.8,
+    };
+  }
+  return null;
+}
+
+function renderResumoWithLinks(text: string): React.ReactNode {
+  const parts = text.split(/(https?:\/\/[^\s]+)/g);
+  return parts.map((part, idx) =>
+    /^https?:\/\//.test(part) ? (
+      <a
+        key={idx}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#FF8244] font-semibold underline hover:opacity-80 break-all"
+      >
+        {part}
+      </a>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
 }
 
 export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
@@ -471,32 +525,57 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                   </div>
 
                   {/* Preview Fiel ao Formato Nativo (9:16 Story, 4:5 Post ou Horizontal Cartão) */}
-                  <div className="px-4">
-                    <button
-                      type="button"
-                      onClick={() => setZoomCard(card)}
-                      className="group relative w-full rounded-xl overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-[#283964] cursor-zoom-in block shadow-xs"
-                      title="Clique para ampliar em tela cheia (6K)"
-                    >
-                      <img
-                        src={thumbUrl}
-                        alt={card.titulo}
-                        className={`w-full ${aspectCls} transition-transform duration-300 group-hover:scale-[1.015]`}
-                        loading={cardIdx < 3 ? 'eager' : 'lazy'}
-                        decoding="async"
-                      />
-                      <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 text-white text-[11px] font-semibold backdrop-blur-xs opacity-85 group-hover:opacity-100 transition">
-                        <Maximize2 className="w-3 h-3 text-[#FF8244]" />
-                        Ampliar 6K
-                      </span>
-                    </button>
-                  </div>
+                  {(() => {
+                    const hotspot = getCardInteractiveLink(card);
+                    return (
+                      <div className="px-4">
+                        <div className="group relative w-full rounded-xl overflow-hidden border border-[#E5E5E5] dark:border-[#233354] bg-[#283964] shadow-xs">
+                          <button
+                            type="button"
+                            onClick={() => setZoomCard(card)}
+                            className="w-full cursor-zoom-in block"
+                            title="Clique para ampliar em tela cheia (6K)"
+                          >
+                            <img
+                              src={thumbUrl}
+                              alt={card.titulo}
+                              className={`w-full ${aspectCls} transition-transform duration-300 group-hover:scale-[1.01]`}
+                              loading={cardIdx < 3 ? 'eager' : 'lazy'}
+                              decoding="async"
+                            />
+                            <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 text-white text-[11px] font-semibold backdrop-blur-xs opacity-85 group-hover:opacity-100 transition">
+                              <Maximize2 className="w-3 h-3 text-[#FF8244]" />
+                              Ampliar 6K
+                            </span>
+                          </button>
+
+                          {hotspot && (
+                            <a
+                              href={hotspot.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              title={hotspot.label}
+                              aria-label={hotspot.label}
+                              style={{
+                                top: `${hotspot.topPct}%`,
+                                height: `${hotspot.heightPct}%`,
+                                left: `${hotspot.leftPct}%`,
+                                width: `${hotspot.widthPct}%`,
+                              }}
+                              className="absolute z-10 rounded-lg cursor-pointer ring-1 ring-transparent hover:ring-[#25D366] hover:bg-[#25D366]/15 transition-all"
+                            />
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {/* Ações & Texto Base */}
                   <div className="p-4 space-y-3">
                     {card.texto_resumo && (
                       <div className="text-[11px] text-slate-600 dark:text-[#E5E5E5]/75 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-3 space-y-2">
-                        <p className="line-clamp-3 leading-relaxed">{card.texto_resumo}</p>
+                        <p className="line-clamp-3 leading-relaxed">{renderResumoWithLinks(card.texto_resumo)}</p>
                         <button
                           type="button"
                           onClick={() => handleCopyResumo(card)}
@@ -547,6 +626,22 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
                         <Share2 className="w-3.5 h-3.5 text-[#FF8244]" />
                         <span>Enviar</span>
                       </button>
+
+                      {(() => {
+                        const hotspot = getCardInteractiveLink(card);
+                        if (!hotspot) return null;
+                        return (
+                          <a
+                            href={hotspot.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#14213D] text-[#14213D] dark:text-white border border-[#25D366]/60 hover:border-[#25D366] hover:text-[#15803D] dark:hover:text-[#4ADE80] transition"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5 text-[#25D366]" />
+                            <span>Abrir Canal Oficial no WhatsApp</span>
+                          </a>
+                        );
+                      })()}
                     </div>
                   </div>
                 </article>
@@ -650,12 +745,37 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
             </div>
           </div>
 
-          <img
-            src={buildImageUrl(zoomCard, data)}
-            alt={zoomCard.titulo}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[85vh] w-auto max-w-full rounded-xl shadow-2xl border border-white/15 object-contain"
-          />
+          {(() => {
+            const hotspot = getCardInteractiveLink(zoomCard);
+            return (
+              <div
+                className="relative inline-block max-h-[85vh] max-w-full"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <img
+                  src={buildImageUrl(zoomCard, data)}
+                  alt={zoomCard.titulo}
+                  className="max-h-[85vh] w-auto max-w-full rounded-xl shadow-2xl border border-white/15 object-contain block"
+                />
+                {hotspot && (
+                  <a
+                    href={hotspot.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={hotspot.label}
+                    aria-label={hotspot.label}
+                    style={{
+                      top: `${hotspot.topPct}%`,
+                      height: `${hotspot.heightPct}%`,
+                      left: `${hotspot.leftPct}%`,
+                      width: `${hotspot.widthPct}%`,
+                    }}
+                    className="absolute z-10 rounded-xl cursor-pointer ring-2 ring-transparent hover:ring-[#25D366] hover:bg-[#25D366]/15 transition-all"
+                  />
+                )}
+              </div>
+            );
+          })()}
         </div>
       )}
     </div>
