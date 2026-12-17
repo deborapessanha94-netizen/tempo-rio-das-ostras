@@ -64,3 +64,17 @@ Sempre que houver **aviso meteorológico ativo ou programado** emitido pelos ór
   - Oceano / Chuva: `#0284c7` (Azul Céu)
   - Bordas / Divisórias: `#cbd5e1` / `#e2e8f0`
 - Tipografia mobile de alta legibilidade, respeitando espaçamento negativo e sem poluição visual.
+
+---
+
+## 4. Conferência Obrigatória de Umidade e Temperaturas (Fontes Oficiais)
+
+Em **toda atualização do site, boletins, PDFs e cards 6K**, é obrigatório conferir e manter coerentes os valores de **Umidade Relativa (2m)** e **Temperaturas Mínima/Máxima (2m)** com estas fontes oficiais:
+- **INMET Previsão Municipal (Rio das Ostras — IBGE `3304524`):** `https://previsao.inmet.gov.br/3304524` (API `apiprevmet3.inmet.gov.br/previsao/3304524`).
+- **INMET VIME (Região Sudeste — `COSMO 2.8x2.8 km` e `COSMO 7x7 km`):** `https://vime.inmet.gov.br/SE` — mapas oficiais **Umidade Relativa em 2m (`UR2m` / `UR2mV10m`)** e **Temperatura em 2m (`T2m` / `T2mPress` / `TempMinimaV10m` / `TempMaximaV10m`)**.
+- **Open-Meteo (`relative_humidity_2m` e `temperature_2m`)** e **CPTEC Municipal (`id 3866`)**.
+
+### Regras de Sanidade Obrigatórias
+1. **Umidade Relativa (2m):** consenso ponderado entre **INMET `3304524` (45%) + VIME `COSMO 2.8/7 km` (30%) + Open-Meteo (25%)**, sempre descartando valores zerados ou inválidos (`< 15%` ou `> 100%`, como o `"umidade": 0` da API do CPTEC).
+2. **Temperaturas (2m):** consenso ponderado entre **INMET `3304524` (35%) + VIME `COSMO 2.8/7 km` (25%) + CPTEC municipal (20%) + Open-Meteo (20%)**, sem usar `min()` isolado nem pixels grosseiros de mapas nacionais que distorcem Rio das Ostras pela Região Serrana.
+3. **Verificação antes de publicar:** sempre checar a coerência dos valores finais de temperatura e umidade em `data/boletim_metadata.json` e nos cards 6K (`diario_atual.png` e `sensacao_termica_amanha_story.png`) contra as fontes acima antes de confirmar a atualização.
