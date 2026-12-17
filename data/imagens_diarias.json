@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "17/12/2026 às 13:42 BRT",
-  "atualizado_em_utc": "2026-12-17T16:42:51Z",
-  "boletim_emissao": "17/12/2026 às 13:37h",
+  "atualizado_em_brt": "17/12/2026 às 16:41 BRT",
+  "atualizado_em_utc": "2026-12-17T19:41:43Z",
+  "boletim_emissao": "17/12/2026 às 16:37h",
   "data_alvo_iso": "2026-12-17",
   "data_alvo_br": "17/12/2026",
   "dia_semana": "Quinta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 22,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-17_06h_INMET_2026121700.png_2aaacafd_f6e0eb_8aeab402",
-    "semanal_domingo": "sem_v3_2026-12-17_da6afd1294c1",
+    "diario_06_18": "dia_v6_2026-12-17_06h_INMET_2026121712.png_edcf6b2d_f6e0eb_06d96b75",
+    "semanal_domingo": "sem_v3_2026-12-17_ee3005225e4f",
     "balneabilidade": "b_2026-12-08_ab5352cda3fe",
     "mensal_elnino": "2026-12",
     "institucionais": "inst_v4_whatsapp"
@@ -30,11 +30,11 @@
     "sensacao_termica_alerta": true,
     "semanal_gerado": true,
     "balneabilidade_boletim": "Boletim nº  · 08/12/2026",
-    "carta_sinotica_ref": "Carta Sinótica INMET - 00HMG 2026-12-17",
+    "carta_sinotica_ref": "Carta Sinótica INMET - 12HMG 2026-12-17",
     "carta_sinotica_fonte": "INMET",
     "carta_sinotica_bloqueada_cf": false,
     "carta_sinotica_desatualizada": false,
-    "carta_sinotica_emitida_utc": "2026-12-17T00:00:00+00:00"
+    "carta_sinotica_emitida_utc": "2026-12-17T12:00:00+00:00"
   },
   "cards": [
     {
@@ -49,21 +49,21 @@
       "data_iso": "2026-12-17",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Nesta quinta-feira, o ar mais frio que fica após a passagem da frente fria mantém ventos constantes vindos do sul trazendo umidade do mar, com predomínio de céu nublado a encoberto, chuva frequente e queda nas temperaturas. Há previsão de pancadas de chuva moderada a forte, com risco de tempestade, raios, rajadas e granizo. As temperaturas ficam em queda, variando entre mínima de 19°C ao amanhecer e máxima de 25°C à tarde. Na região rural, oscilam entre 17°C e 23°C. A umidade relativa do ar oscila entre 31% no período da tarde e 96% na madrugada. Os ventos estarão fracos, com rajadas muito fortes de até 60 km/h. O mar estará calmo a moderado.",
+      "texto_resumo": "Nesta quinta-feira, o ar mais frio que fica após a passagem da frente fria mantém ventos constantes vindos do sul trazendo umidade do mar, com predomínio de céu nublado a encoberto, chuva frequente e queda nas temperaturas. Há previsão de pancadas de chuva moderada a forte, com risco de tempestade, raios, rajadas e granizo. As temperaturas ficam em queda, variando entre mínima de 19°C ao amanhecer e máxima de 26°C à tarde. Na região rural, oscilam entre 17°C e 24°C. A umidade relativa do ar oscila entre 31% no período da tarde e 95% na madrugada. Os ventos estarão fracos, com rajadas muito fortes de até 60 km/h. O mar estará calmo a moderado.",
       "paragrafos": [
         "Nesta quinta-feira, o ar mais frio que fica após a passagem da frente fria mantém ventos constantes vindos do sul trazendo umidade do mar, com predomínio de céu nublado a encoberto, chuva frequente e queda nas temperaturas.",
         "Há previsão de pancadas de chuva moderada a forte, com risco de tempestade, raios, rajadas e granizo.",
-        "As temperaturas ficam em queda, variando entre mínima de 19°C ao amanhecer e máxima de 25°C à tarde. Na região rural, oscilam entre 17°C e 23°C.",
-        "A umidade relativa do ar oscila entre 31% no período da tarde e 96% na madrugada.",
+        "As temperaturas ficam em queda, variando entre mínima de 19°C ao amanhecer e máxima de 26°C à tarde. Na região rural, oscilam entre 17°C e 24°C.",
+        "A umidade relativa do ar oscila entre 31% no período da tarde e 95% na madrugada.",
         "Os ventos estarão fracos, com rajadas muito fortes de até 60 km/h.",
         "O mar estará calmo a moderado."
       ],
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/diario_atual.png",
-      "tamanho_bytes": 725172,
+      "tamanho_bytes": 711507,
       "thumb_rel": "img/imagens_diarias/thumbs/diario_atual.webp",
-      "thumb_bytes": 112850
+      "thumb_bytes": 115000
     },
     {
       "id": "inmet_56739",
@@ -80,9 +80,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2629376,
+      "tamanho_bytes": 2744278,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 79362
+      "thumb_bytes": 79174
     },
     {
       "id": "inmet_56729",
@@ -99,16 +99,16 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_2.png",
-      "tamanho_bytes": 2627714,
+      "tamanho_bytes": 2742566,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_2.webp",
-      "thumb_bytes": 77582
+      "thumb_bytes": 77522
     },
     {
       "id": "sensacao_termica_amanha",
       "categoria": "calor",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Sensação Térmica — Sexta-feira 18/12/2026 (até 32ºC)",
+      "titulo": "Sensação Térmica — Sexta-feira 18/12/2026 (até 31ºC)",
       "subtitulo": "Temperatura (19ºC a 27ºC) e sensação térmica do dia seguinte · Story 6K",
       "fonte": "INMET e CPTEC",
       "data_br": "18/12/2026",
@@ -117,28 +117,28 @@
       "download_filename": "SENSACAO_TERMICA_AMANHA_18_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "A sexta-feira 18/12/2026 será marcada por calor e abafamento em Rio das Ostras, com temperaturas elevadas e sensação térmica de até 32ºC. As temperaturas variam entre mínima de 19ºC ao amanhecer e máxima de 27ºC ao longo da tarde. Na região rural, oscilam entre 17ºC e 25ºC. A sensação térmica oscila entre mínima de 23ºC nas primeiras horas do dia e máxima de 32ºC por volta das 13:00h, com umidade relativa do ar entre 32% e 100%. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "Na sexta-feira 18/12/2026, o cenário será de temperaturas mais amenas em Rio das Ostras, com sensação térmica máxima em torno de 31ºC. As temperaturas variam entre mínima de 19ºC ao amanhecer e máxima de 27ºC ao longo da tarde. Na região rural, oscilam entre 17ºC e 25ºC. A sensação térmica oscila entre mínima de 22ºC nas primeiras horas do dia e máxima de 31ºC por volta das 13:00h, com umidade relativa do ar entre 31% e 100%. Recomendações: Dia em condição de conforto térmico, sem alerta de calor extremo. Manter hidratação regular e proteção solar nos horários de maior incidência de sol.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 762225,
+      "tamanho_bytes": 721247,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 126858
+      "thumb_bytes": 124044
     },
     {
       "id": "sensacao_termica",
       "categoria": "calor",
       "grupo": "diario_06_18",
       "formato": "post",
-      "titulo": "Atenção - Sensação Térmica (até 39ºC)",
+      "titulo": "Atenção - Sensação Térmica (até 42ºC)",
       "subtitulo": "Projeção de Índice de Calor para os próximos 3 dias · Post 4:5",
       "fonte": "INMET e CPTEC",
       "download_filename": "SENSACAO_TERMICA_17_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e sensação térmica de até 39ºC. Na quinta-feira 17/12/2026 as temperaturas podem chegar em até 25ºC ao longo da tarde, com sensação de 35ºC. Já na sexta-feira 18/12/2026 as temperaturas alcançam 27ºC ao longo da tarde com sensação de 32ºC. E na sábado 19/12/2026 as temperaturas alcançam 32ºC ao longo da tarde com sensação de 39ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e sensação térmica de até 42ºC. Na quinta-feira 17/12/2026 as temperaturas podem chegar em até 26ºC ao longo da tarde, com sensação de 35ºC. Já na sexta-feira 18/12/2026 as temperaturas alcançam 27ºC ao longo da tarde com sensação de 31ºC. E na sábado 19/12/2026 as temperaturas alcançam 32ºC ao longo da tarde com sensação de 42ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 627184,
+      "tamanho_bytes": 618347,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_post.webp",
-      "thumb_bytes": 100762
+      "thumb_bytes": 100024
     },
     {
       "id": "vento_forte",
@@ -153,9 +153,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 36,0 km/h e maior rajada de 38,5 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 490885,
+      "tamanho_bytes": 480813,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57572
+      "thumb_bytes": 57382
     },
     {
       "id": "acumulados_24h",
@@ -168,45 +168,45 @@
       "download_filename": "ACUMULADOS_CHUVA_24H_17_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 4,4 mm e pico de 13,5 mm entre 7 pontos monitorados.",
+      "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 2,9 mm e pico de 6,1 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2224927,
+      "tamanho_bytes": 2201370,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 93040
+      "thumb_bytes": 88454
     },
     {
       "id": "carta_sinotica_01",
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica INMET - 00HMG 2026-12-17",
+      "titulo": "Carta Sinótica INMET - 12HMG 2026-12-17",
       "subtitulo": "Carta Sinótica oficial do INMET (AnaliseSituacaoAtual) · Slide 1/2 (6K)",
       "fonte": "INMET (Análise Sinótica Oficial)",
       "download_filename": "CARTA_SINOTICA_01_17_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Carta Sinótica INMET - 00HMG 2026-12-17 — Carta sinótica de superfície oficial do INMET (AnaliseSituacaoAtual).",
+      "texto_resumo": "Carta Sinótica INMET - 12HMG 2026-12-17 — Carta sinótica de superfície oficial do INMET (AnaliseSituacaoAtual).",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_01.png",
-      "tamanho_bytes": 5648421,
+      "tamanho_bytes": 5614017,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_01.webp",
-      "thumb_bytes": 166192
+      "thumb_bytes": 169944
     },
     {
       "id": "carta_sinotica_detalhamento",
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica INMET - 00HMG 2026-12-17 — Detalhamento",
+      "titulo": "Carta Sinótica INMET - 12HMG 2026-12-17 — Detalhamento",
       "subtitulo": "Análise sinótica oficial do INMET e reflexo na costa · Slide 2/2 (6K)",
       "fonte": "INMET (Análise Sinótica Oficial)",
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_17_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 17/12/2026, 00Z (análise de Mercio Aranha), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. Ao redor do país, áreas de alta pressão no oceano contrastam com cavados sobre o continente aquecido. Mais ao norte, a ZCIT atua entre 5°N e 7°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Mais ao sul, o sistema frontal com ciclone no Atlântico (40°S/33°W, 996 hPa, a ~2118 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 17/12/2026, 12Z (análise de Ana Wilke), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1016 hPa), centrada em 16°S/22°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1016 hPa) posiciona-se em torno de 16°S/22°W. Mais ao norte, a ZCIT atua entre 2°N e 0° sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Sobre o Atlântico Sul em médias e altas latitudes, ciclones oceânicos seguem gerando swell (ondulação de S/SE) com possível reflexo em séries mais espaçadas na costa entre 2 e 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 915314,
+      "tamanho_bytes": 899134,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 166852
+      "thumb_bytes": 160638
     },
     {
       "id": "semanal_story",
@@ -219,11 +219,11 @@
       "download_filename": "PANORAMA_SEMANAL_17_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Sexta-feira 18/12 (19°C a 27°C): Sol entre nuvens e aquecimento diurno; pancadas de chuva com risco de tempestade, raios e granizo isolado entre madrugada e tarde (5,0 mm · 80% · Alerta INMET nº 56748). Ventos fracos, com rajadas moderadas de até 40 km/h. | Sábado 19/12 (21°C a 32°C): Sol entre nuvens e aquecimento diurno; pancadas de chuva com risco de tempestade, raios e granizo isolado ao longo do dia (10,0 mm · 80% · Alerta INMET nº 56742). Ventos fracos, com rajadas moderadas de até 40 km/h. | Domingo 20/12 (24°C a 33°C): Sol com poucas nuvens; chuva fraca (chance de pancadas pontuais e trovoadas) entre a tarde e a noite (2,6 mm · 65%). Ventos fracos a moderados, com rajadas de até 24 km/h. | Segunda-feira 21/12 (25°C a 30°C): Muitas nuvens e nebulosidade variável; chuva fraca (chance de pancadas pontuais e trovoadas) entre madrugada e tarde (5,7 mm · 58%). Ventos fracos a moderados, com rajadas de até 20 km/h. | Terça-feira 22/12 (24°C a 33°C): Parcialmente nublado com aberturas de sol; chuva muito fraca ou chuvisco passageiro a partir da tarde (0,5 mm · 48%). Ventos fracos a moderados, com rajadas de até 28 km/h. | Quarta-feira 23/12 (24°C a 33°C): Nublado · Rajadas até 56 km/h; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,4 mm · 53%). Ventos fracos, com rajadas muito fortes de até 56 km/h.",
+      "texto_resumo": "Sexta-feira 18/12 (19°C a 27°C): Sol entre nuvens e aquecimento diurno; pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (5,0 mm · 80% · Alerta INMET nº 56748). Ventos fracos, com rajadas moderadas de até 40 km/h. | Sábado 19/12 (21°C a 32°C): Sol entre nuvens e aquecimento diurno; pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (10,0 mm · 80% · Alerta INMET nº 56742). Ventos fracos, com rajadas moderadas de até 40 km/h. | Domingo 20/12 (24°C a 35°C): Sol com poucas nuvens; chuva fraca (chance de pancadas pontuais e trovoadas) entre a tarde e a noite (2,2 mm · 65%). Ventos fracos a moderados, com rajadas de até 26 km/h. | Segunda-feira 21/12 (25°C a 32°C): Muitas nuvens e nebulosidade variável; chuva fraca (chance de pancadas pontuais e trovoadas) a partir da tarde (5,7 mm · 63%). Ventos fracos, com rajadas de até 17 km/h. | Terça-feira 22/12 (24°C a 33°C): Parcialmente nublado com aberturas de sol; chuva muito fraca ou chuvisco passageiro entre madrugada e tarde (0,9 mm · 48%). Ventos fracos a moderados, com rajadas de até 23 km/h. | Quarta-feira 23/12 (24°C a 34°C): Sol com poucas nuvens; chuva muito fraca ou chuvisco passageiro entre a tarde e a noite (0,9 mm · 54%). Ventos fracos a moderados, com rajadas de até 21 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 992125,
+      "tamanho_bytes": 960819,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 162578
+      "thumb_bytes": 162690
     },
     {
       "id": "post_sinotica_01",
@@ -236,11 +236,11 @@
       "download_filename": "CARROSSEL_01_SINOTICA_17_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 17/12 (Quinta-feira) a 24/12 (Quinta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Comparativo das 2 últimas Cartas Sinóticas do INMET (16/12 12 UTC → 17/12 00 UTC): sistema frontal se deslocou para longe da costa (~1841 km → ~2118 km). Análise INMET (17/12/2026 00Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~2118 km). Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 25°C na quinta-feira (17/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas fortes com risco de tempestade, raios, rajadas e granizo (18.0 mm (P50) • Faixa 9.2–100.0 mm • Até 100 mm (Alerta INMET)) (sob Alerta Laranja de Tempestade nº 56739 do INMET e Alerta Amarelo de Tempestade nº 56729 do INMET).",
+      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 17/12 (Quinta-feira) a 24/12 (Quinta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1016 hPa)) sem frente fria sobre o RJ. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 26°C na quinta-feira (17/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas fortes com risco de tempestade, raios, rajadas e granizo (18.0 mm (P50) • Faixa 6.5–100.0 mm • Até 100 mm (Alerta INMET)) (sob Alerta Laranja de Tempestade nº 56739 do INMET e Alerta Amarelo de Tempestade nº 56729 do INMET).",
       "arquivo_rel": "img/imagens_diarias/post_sinotica_01.png",
-      "tamanho_bytes": 849932,
+      "tamanho_bytes": 742467,
       "thumb_rel": "img/imagens_diarias/thumbs/post_sinotica_01.webp",
-      "thumb_bytes": 151916
+      "thumb_bytes": 133970
     },
     {
       "id": "post_termodinamica_02",
@@ -253,11 +253,11 @@
       "download_filename": "CARROSSEL_02_TERMODINAMICA_17_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 60 a 80 mm, CAPE 250 a 500 J/kg, Índice K 40 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 60 km/h na orla marítima). O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,71 m (Status: Vigilância, ocupação de calha em 60% e ampla margem de segurança de 1,13 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 60 a 80 mm, CAPE 250 a 500 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 60 km/h na orla marítima). O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,67 m (Status: Vigilância, ocupação de calha em 59% e ampla margem de segurança de 1,17 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 718691,
+      "tamanho_bytes": 701670,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 125730
+      "thumb_bytes": 125940
     },
     {
       "id": "post_modelagem_03",
@@ -270,11 +270,11 @@
       "download_filename": "CARROSSEL_03_MODELAGEM_17_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na sexta-feira (18/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (19°C a 27°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (5.0 mm (P50) • Faixa 0.6–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56748 do INMET). No sábado (19/12) e no domingo (20/12), o padrão de cavado em médios níveis / convecção úmida mantém variação de nuvens e chuva prevista de 10.0 mm (P50) • Faixa 0.9–50.0 mm • Até 50 mm (Alerta INMET) (sob Alerta Amarelo de Tempestade nº 56742 do INMET) e 2.6 mm (P50) • P25–P90: 0.7–10.0 mm (65%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.7 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na sexta-feira (18/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (19°C a 27°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (5.0 mm (P50) • Faixa 0.6–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56748 do INMET). No sábado (19/12) e no domingo (20/12), o padrão de cavado em médios níveis / convecção úmida mantém variação de nuvens e chuva prevista de 10.0 mm (P50) • Faixa 1.6–50.0 mm • Até 50 mm (Alerta INMET) (sob Alerta Amarelo de Tempestade nº 56742 do INMET) e 2.2 mm (P50) • P25–P90: 0.7–5.2 mm (65%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.7 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
       "arquivo_rel": "img/imagens_diarias/post_modelagem_03.png",
-      "tamanho_bytes": 819568,
+      "tamanho_bytes": 800564,
       "thumb_rel": "img/imagens_diarias/thumbs/post_modelagem_03.webp",
-      "thumb_bytes": 136010
+      "thumb_bytes": 135764
     },
     {
       "id": "balneabilidade_story",
