@@ -1899,35 +1899,46 @@ def run_auto_bulletin_pipeline():
         v_rj_kmh = vime_day.get('rajada_max_kmh')
         v_w10_kmh = vime_day.get('vento10m_max_kmh')
 
-        # 3. Consenso Térmico Oficial (INMET + CPTEC Municipal/Extremos + VIME COSMO 2.8km/7km)
-        t_mins = []
-        if t_min_inmet is not None: t_mins.append(float(t_min_inmet))
-        if t_min_cptec is not None: t_mins.append(float(t_min_cptec))
-        if cptec_tn_ext is not None: t_mins.append(float(cptec_tn_ext))
-        if not t_mins:
-            t_mins.append(float(om['daily']['temperature_2m_min'][day_idx]))
-        if vt_min is not None:
-            if len(t_mins) == 1 and t_min_inmet is None and t_min_cptec is None:
-                day_t_min = round(0.70 * t_mins[0] + 0.30 * float(vt_min))
-            else:
-                if float(vt_min) <= min(t_mins) + 1.5:
-                    t_mins.append(float(vt_min))
-                day_t_min = round(min(t_mins))
+        # 3. Consenso Térmico Oficial (INMET 3304524 + VIME COSMO 2.8km/7km T2m + CPTEC Municipal + Open-Meteo)
+        # Combina VIME COSMO 2.8km (SE-RJ/T2m) e COSMO 7km (SE/T2mPress) evitando distorção de mapa nacional grosseiro
+        _vime_t_obj = official_extractions.get('inmet_vime') or {}
+        _v28_t = [
+            float(v['temp_c']) for k, v in (_vime_t_obj.get('hourly_cosmo28_vars') or {}).items()
+            if str(k).startswith(day_date_iso) and isinstance(v, dict) and v.get('temp_c') is not None
+        ]
+        _v7_t = [
+            float(v['t2m_c']) for k, v in (_vime_t_obj.get('hourly_vime_vars') or {}).items()
+            if str(k).startswith(day_date_iso) and isinstance(v, dict) and v.get('t2m_c') is not None
+        ]
+        if len(_v28_t) >= 12 and _v7_t:
+            v_tmin_cons = 0.65 * min(_v28_t) + 0.35 * min(_v7_t)
+            v_tmax_cons = 0.65 * max(_v28_t) + 0.35 * max(_v7_t)
+        elif len(_v28_t) >= 12:
+            v_tmin_cons, v_tmax_cons = min(_v28_t), max(_v28_t)
+        elif _v7_t:
+            v_tmin_cons, v_tmax_cons = min(_v7_t), max(_v7_t)
         else:
-            day_t_min = round(min(t_mins))
+            v_tmin_cons = float(vt_min) if vt_min is not None else None
+            v_tmax_cons = float(vt_max) if vt_max is not None else None
 
-        t_maxs = []
-        if t_max_inmet is not None: t_maxs.append(float(t_max_inmet))
-        if t_max_cptec is not None: t_maxs.append(float(t_max_cptec))
-        if cptec_tx_ext is not None: t_maxs.append(float(cptec_tx_ext))
-        if not t_maxs: t_maxs.append(float(om['daily']['temperature_2m_max'][day_idx]))
-        
-        # Média consensual das máximas entre INMET, CPTEC (Municipal + Mapas Extremos) e VIME COSMO
-        if len(t_maxs) >= 2:
-            base_max = sum(t_maxs) / len(t_maxs)
-            day_t_max = round(0.78 * base_max + 0.22 * float(vt_max)) if vt_max is not None else round(base_max)
-        else:
-            day_t_max = round(0.75 * t_maxs[0] + 0.25 * float(vt_max)) if vt_max is not None else round(t_maxs[0])
+        om_tmin_day = float(om['daily']['temperature_2m_min'][day_idx])
+        om_tmax_day = float(om['daily']['temperature_2m_max'][day_idx])
+
+        _tmin_parts, _tmax_parts = [], []
+        if t_min_inmet is not None: _tmin_parts.append((float(t_min_inmet), 0.35))
+        if v_tmin_cons is not None: _tmin_parts.append((v_tmin_cons, 0.25))
+        if t_min_cptec is not None: _tmin_parts.append((float(t_min_cptec), 0.20))
+        _tmin_parts.append((om_tmin_day, 0.20))
+
+        if t_max_inmet is not None: _tmax_parts.append((float(t_max_inmet), 0.35))
+        if v_tmax_cons is not None: _tmax_parts.append((v_tmax_cons, 0.25))
+        if t_max_cptec is not None: _tmax_parts.append((float(t_max_cptec), 0.20))
+        _tmax_parts.append((om_tmax_day, 0.20))
+
+        day_t_min = round(sum(v * w for v, w in _tmin_parts) / sum(w for _, w in _tmin_parts))
+        day_t_max = round(sum(v * w for v, w in _tmax_parts) / sum(w for _, w in _tmax_parts))
+        if day_t_max < day_t_min + 2:
+            day_t_max = day_t_min + 2
 
         day_alerts = get_day_alerts(day_date_iso)
         tem_alerta_inmet_dia = len(day_alerts) > 0
