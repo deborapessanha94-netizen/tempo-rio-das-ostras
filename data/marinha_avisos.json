@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "17/12/2026 às 10:07h BRT",
-  "atualizacao_utc": "2026-12-17T13:07:41.968366+00:00",
+  "atualizacao_brt": "17/12/2026 às 12:21h BRT",
+  "atualizacao_utc": "2026-12-17T15:21:58.568261+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 0,
   "avisos_ativos": [],
@@ -40,7 +40,7 @@
         "versao_analise": 3,
         "fonte_carta": "INMET (Análise Sinótica Oficial)",
         "responsavel": "Mercio Aranha",
-        "descricao_oficial": "Na análise da carta sinótica de superfície, observa-se que a Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 5°N e 7°N sobre o Oceano Atlântico. Sobre o Oceano Pacífico, a ZCIT posiciona-se entre 0°N e 1°N. Observa-se também a presença de cavados invertidos próximos ao litoral do Peru e do Chile, sobre o Oceano Pacífico. No Oceano Atlântico, identifica-se um cavado a leste da Região Sul do Brasil. Nota-se, ainda, a presença de um cavado sobre o continente, localizado na costa da Argentina, e de outros mais ao norte, sobre a região centro-norte do país. Nota-se um centro de baixa pressão sobre o Atlântico,a leste da Região Sudeste do Brasil, próximo ao litoral do Rio de janeiro e do Espírito Santo, com pressão central de 1011 hPa. Observa-se também um sistema frontal avançando sobre o Oceano Atlântico, a leste de 40°W, associada a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W. Ainda sobre o Oceano Atlântico, verifica-se o avanço de outros dois sistemas frontais, posicionados a sul de 45°S, onde avança um ramo frio até o norte da Província de Santa Cruz, na Argentina. O Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado em torno de 24°S/90°W, com pressão central de 1016 hPa. O Anticiclone Subtropical do Atlântico Sul (ASAS), está centrado a leste de 20°W, fora do domínio desta carta sinótica.",
+        "descricao_oficial": "Na análise da carta sinótica de superfície, observa-se que a Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 5°N e 7°N sobre o Oceano Atlântico. Sobre o Oceano Pacífico, esse sistema posiciona-se entre 0°N e 1°N. Observa-se, ainda, a presença de cavados invertidos próximos à costa do Peru e do Chile, sobre o Oceano Pacífico. No Oceano Atlântico, identifica-se um cavado a leste da Região Sul do Brasil, com eixo centrado aproximadamente em 40°W. Sobre o continente sul-americano, também são observados cavados, um deles localizado próximo à costa da Argentina e outros posicionados mais ao norte, sobre o setor centro-norte do país. Sobre o Oceano Atlântico, a leste da Região Sudeste do Brasil, nas proximidades do litoral do Rio de Janeiro e do Espírito Santo, identifica-se um centro de baixa pressão, com pressão central de 1011 hPa. Sobre o setor leste da Região Sul do Brasil, observa-se uma área de alta pressão, com núcleo de 1014 hPa. No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W. Ainda sobre o Oceano Atlântico, verifica-se a presença de outros dois sistemas frontais, posicionados ao sul de 45°S. Um desses sistemas apresenta um ramo frontal frio que se estende em direção ao norte da província de Santa Cruz, na Argentina. O Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado em torno de 24°S/90°W, com pressão central de 1016 hPa. Por sua vez, o Anticiclone Subtropical do Atlântico Sul (ASAS) apresenta seu centro posicionado a leste de 20°W, permanecendo fora do domínio geográfico desta carta sinótica.",
         "dimensoes": "900x999",
         "frente_fria_pixels_se": null,
         "frente_fria_pixels_rj_delta": null,
@@ -51,7 +51,7 @@
         "cavado_sudeste": false,
         "cavado_rj_texto": "",
         "frente_rj_texto": "",
-        "frente_sul_texto": "Ainda sobre o Oceano Atlântico, verifica-se o avanço de outros dois sistemas frontais, posicionados a sul de 45°S, onde avança um ramo frio até o norte da Província de Santa Cruz, na Argentina.",
+        "frente_sul_texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W.",
         "pos_frontal_texto": "",
         "zcit_ativa": true,
         "zcit_faixa": "5°N e 7°N sobre o Oceano Atlântico",
@@ -84,7 +84,7 @@
           "lat": null,
           "lon": null,
           "hpa": null,
-          "texto": "O Anticiclone Subtropical do Atlântico Sul (ASAS), está centrado a leste de 20°W, fora do domínio desta carta sinótica."
+          "texto": "Por sua vez, o Anticiclone Subtropical do Atlântico Sul (ASAS) apresenta seu centro posicionado a leste de 20°W, permanecendo fora do domínio geográfico desta carta sinótica."
         },
         "asps_info": {
           "coord": "24°S/90°W",
@@ -101,7 +101,7 @@
             "lon": -33.0,
             "hpa": 996,
             "dist_rj_km": 2117.9,
-            "texto": "Observa-se também um sistema frontal avançando sobre o Oceano Atlântico, a leste de 40°W, associada a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W."
+            "texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W."
           }
         ],
         "ciclones_sul_profundos": [
@@ -111,7 +111,7 @@
             "lon": -33.0,
             "hpa": 996,
             "dist_rj_km": 2117.9,
-            "texto": "Observa-se também um sistema frontal avançando sobre o Oceano Atlântico, a leste de 40°W, associada a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W."
+            "texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W."
           }
         ],
         "cavados_interior_texto": [],
@@ -235,7 +235,7 @@
     "carta_atual_arquivo": "INMET_2026121700.png",
     "carta_atual_horario": "17/12 00 UTC",
     "carta_atual_emitida_utc": "2026-12-17T00:00:00+00:00",
-    "idade_horas": 13.2,
+    "idade_horas": 15.4,
     "desatualizada": false,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
