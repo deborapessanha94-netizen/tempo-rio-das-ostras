@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "16/12/2026 22:48",
-  "atualizacao_iso": "2026-12-16T22:48:47.652168-03:00",
+  "atualizacao_brt": "16/12/2026 23:01",
+  "atualizacao_iso": "2026-12-16T23:01:27.773926-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-16&modo=ehf",
@@ -8,10 +8,10 @@
     "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
   },
   "agora": {
-    "ic_rede_c": 27.3,
-    "temp_rede_c": 25.7,
+    "ic_rede_c": 27.2,
+    "temp_rede_c": 25.6,
     "ur_rede_pct": 90,
-    "sensacao_rede_c": 29.9,
+    "sensacao_rede_c": 29.7,
     "faixa_instantanea": {
       "faixa": "Cuidado (27–32°C)",
       "cor": "#CA8A04"
@@ -43,7 +43,7 @@
         "nome": "Escola Jacinto (Costazul)",
         "temp_c": 25.6,
         "ur_pct": 92,
-        "sensacao_c": 30.6,
+        "sensacao_c": 30.8,
         "ic_c": 27.1,
         "ic_max_hoje": 43.3,
         "hora_ic_max_hoje": "10:19",
@@ -55,17 +55,17 @@
         "cor_pico_hoje": "#DC2626",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-16 22:42:31",
+        "ultima_leitura": "2026-12-16 22:55:31",
         "lat": -22.527074,
         "lon": -41.957646
       },
       {
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
-        "temp_c": 25.8,
-        "ur_pct": 89,
-        "sensacao_c": 29.2,
-        "ic_c": 27.5,
+        "temp_c": 25.7,
+        "ur_pct": 88,
+        "sensacao_c": 28.6,
+        "ic_c": 27.3,
         "ic_max_hoje": 38.8,
         "hora_ic_max_hoje": "08:29",
         "temp_max_hoje": 31.4,
@@ -76,7 +76,7 @@
         "cor_pico_hoje": "#EA580C",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-16 22:42:33",
+        "ultima_leitura": "2026-12-16 22:55:26",
         "lat": -22.531291,
         "lon": -41.957444
       }
@@ -1017,7 +1017,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-16 22:48"
+    "captura_brt": "2026-12-16 23:01"
   },
   "previsao_8dias_calor": [
     {

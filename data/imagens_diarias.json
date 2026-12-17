@@ -5,16 +5,16 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "16/12/2026 às 22:50 BRT",
-  "atualizado_em_utc": "2026-12-17T01:50:11Z",
-  "boletim_emissao": "16/12/2026 às 22:44h",
+  "atualizado_em_brt": "16/12/2026 às 23:02 BRT",
+  "atualizado_em_utc": "2026-12-17T02:02:19Z",
+  "boletim_emissao": "16/12/2026 às 22:57h",
   "data_alvo_iso": "2026-12-17",
   "data_alvo_br": "17/12/2026",
   "dia_semana": "Quinta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 20,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-16_18h_INMET_2026121612.png_8f884b49_dc7f71_2a30119f",
+    "diario_06_18": "dia_v6_2026-12-16_18h_INMET_2026121612.png_8f884b49_dc7f71_eeeab8b1",
     "semanal_domingo": "sem_v3_2026-12-17_29ba0285131e",
     "balneabilidade": "b_2026-12-08_ab5352cda3fe",
     "mensal_elnino": "2026-12",
@@ -49,9 +49,9 @@
       "data_iso": "2026-12-17",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Nesta quinta-feira, o ar mais frio que fica após a passagem da frente fria ligada a um ciclone em alto-mar mantém ventos constantes vindos do sul trazendo umidade do mar, com predomínio de céu nublado a encoberto, chuva frequente e queda nas temperaturas. Há previsão de chuvas intensas em forma de pancadas de chuva moderada a forte, com raios e rajadas. As temperaturas ficam em queda, variando entre mínima de 19°C ao amanhecer e máxima de 27°C à tarde. Na região rural, oscilam entre 17°C e 25°C. A umidade relativa do ar oscila entre 83% no período da tarde e 100% na madrugada. Os ventos estarão fracos, com rajadas muito fortes de até 60 km/h. O mar estará moderado a agitado.",
+      "texto_resumo": "Nesta quinta-feira, o ar mais frio que fica após a passagem da frente fria mantém ventos constantes vindos do sul trazendo umidade do mar, com predomínio de céu nublado a encoberto, chuva frequente e queda nas temperaturas. Há previsão de chuvas intensas em forma de pancadas de chuva moderada a forte, com raios e rajadas. As temperaturas ficam em queda, variando entre mínima de 19°C ao amanhecer e máxima de 27°C à tarde. Na região rural, oscilam entre 17°C e 25°C. A umidade relativa do ar oscila entre 83% no período da tarde e 100% na madrugada. Os ventos estarão fracos, com rajadas muito fortes de até 60 km/h. O mar estará moderado a agitado.",
       "paragrafos": [
-        "Nesta quinta-feira, o ar mais frio que fica após a passagem da frente fria ligada a um ciclone em alto-mar mantém ventos constantes vindos do sul trazendo umidade do mar, com predomínio de céu nublado a encoberto, chuva frequente e queda nas temperaturas.",
+        "Nesta quinta-feira, o ar mais frio que fica após a passagem da frente fria mantém ventos constantes vindos do sul trazendo umidade do mar, com predomínio de céu nublado a encoberto, chuva frequente e queda nas temperaturas.",
         "Há previsão de chuvas intensas em forma de pancadas de chuva moderada a forte, com raios e rajadas.",
         "As temperaturas ficam em queda, variando entre mínima de 19°C ao amanhecer e máxima de 27°C à tarde. Na região rural, oscilam entre 17°C e 25°C.",
         "A umidade relativa do ar oscila entre 83% no período da tarde e 100% na madrugada.",
@@ -61,9 +61,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/diario_atual.png",
-      "tamanho_bytes": 704979,
+      "tamanho_bytes": 711013,
       "thumb_rel": "img/imagens_diarias/thumbs/diario_atual.webp",
-      "thumb_bytes": 111544
+      "thumb_bytes": 111398
     },
     {
       "id": "inmet_56731",
@@ -80,9 +80,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2770507,
+      "tamanho_bytes": 2770570,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 81586
+      "thumb_bytes": 81680
     },
     {
       "id": "inmet_56729",
@@ -99,9 +99,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_2.png",
-      "tamanho_bytes": 2627668,
+      "tamanho_bytes": 2627812,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_2.webp",
-      "thumb_bytes": 77540
+      "thumb_bytes": 77556
     },
     {
       "id": "sensacao_termica_amanha",
@@ -153,9 +153,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 23,0 km/h e maior rajada de 33,1 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 483707,
+      "tamanho_bytes": 484063,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57310
+      "thumb_bytes": 57336
     },
     {
       "id": "acumulados_24h",
@@ -170,9 +170,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 4,5 mm e pico de 10,7 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2231118,
+      "tamanho_bytes": 2234081,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 93132
+      "thumb_bytes": 93640
     },
     {
       "id": "carta_sinotica_01",
