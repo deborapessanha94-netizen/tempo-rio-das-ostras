@@ -40,7 +40,7 @@ MANIFEST_PATH = DATA_DIR / "imagens_diarias.json"
 SITE_IMG_DIR = BASE_DIR / "img" / "imagens_diarias"
 SCRIPTS_DIR = Path(__file__).resolve().parent
 
-INSTITUCIONAL_VERSION = "inst_v1_clean"
+INSTITUCIONAL_VERSION = "inst_v3_whatsapp"
 SEMANAL_VERSION = "sem_v3"
 DIARIO_VERSION = "dia_v6"
 

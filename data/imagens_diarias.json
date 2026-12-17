@@ -5,20 +5,20 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "17/12/2026 às 07:16 BRT",
-  "atualizado_em_utc": "2026-12-17T10:16:39Z",
+  "atualizado_em_brt": "17/12/2026 às 09:24 BRT",
+  "atualizado_em_utc": "2026-12-17T12:24:48Z",
   "boletim_emissao": "17/12/2026 às 02:56h",
   "data_alvo_iso": "2026-12-17",
   "data_alvo_br": "17/12/2026",
   "dia_semana": "Quinta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
-  "total_imagens": 20,
+  "total_imagens": 22,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-17_06h_INMET_2026121612.png_8f884b49_f49760_f55fb9c0",
+    "diario_06_18": "dia_v6_2026-12-17_06h_INMET_2026121700.png_2aaacafd_f49760_f55fb9c0",
     "semanal_domingo": "sem_v3_2026-12-17_4571309f1cc6",
     "balneabilidade": "b_2026-12-08_ab5352cda3fe",
     "mensal_elnino": "2026-12",
-    "institucionais": "inst_v1_clean"
+    "institucionais": "inst_v3_whatsapp"
   },
   "status_fontes": {
     "diario_gerado": true,
@@ -30,11 +30,11 @@
     "sensacao_termica_alerta": true,
     "semanal_gerado": true,
     "balneabilidade_boletim": "Boletim nº  · 08/12/2026",
-    "carta_sinotica_ref": "Carta Sinótica INMET - 12HMG 2026-12-16",
+    "carta_sinotica_ref": "Carta Sinótica INMET - 00HMG 2026-12-17",
     "carta_sinotica_fonte": "INMET",
     "carta_sinotica_bloqueada_cf": false,
-    "carta_sinotica_desatualizada": true,
-    "carta_sinotica_emitida_utc": "2026-12-16T12:00:00+00:00"
+    "carta_sinotica_desatualizada": false,
+    "carta_sinotica_emitida_utc": "2026-12-17T00:00:00+00:00"
   },
   "cards": [
     {
@@ -61,28 +61,28 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/diario_atual.png",
-      "tamanho_bytes": 711547,
+      "tamanho_bytes": 693521,
       "thumb_rel": "img/imagens_diarias/thumbs/diario_atual.webp",
-      "thumb_bytes": 111088
+      "thumb_bytes": 111138
     },
     {
-      "id": "inmet_56731",
+      "id": "inmet_56739",
       "categoria": "inmet",
-      "titulo": "Alerta INMET — Chuvas intensas (Perigo)",
-      "subtitulo": "Início: 17/12/2026 00:01 · Válido até 17/12/2026 23:59",
+      "titulo": "Alerta INMET — Tempestades (Perigo)",
+      "subtitulo": "Início: 17/12/2026 08:50 · Válido até 17/12/2026 23:59",
       "fonte": "INMET - Avisos",
       "severidade": "Perigo",
-      "aviso_codigo": "56731",
-      "download_filename": "INMET_56731_17_12_2026.png",
+      "aviso_codigo": "56739",
+      "download_filename": "INMET_56739_17_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "INMET publica aviso (alerta laranja) de chuvas intensas iniciando em: 17/12/2026 00:01. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h). Válido até 17/12/2026 23:59.",
+      "texto_resumo": "INMET publica aviso (alerta laranja) de tempestades iniciando em: 17/12/2026 08:50. Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Válido até 17/12/2026 23:59.",
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 3108498,
+      "tamanho_bytes": 2744320,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 90284
+      "thumb_bytes": 79158
     },
     {
       "id": "inmet_56729",
@@ -99,9 +99,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_2.png",
-      "tamanho_bytes": 3117215,
+      "tamanho_bytes": 2742581,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_2.webp",
-      "thumb_bytes": 92264
+      "thumb_bytes": 77502
     },
     {
       "id": "sensacao_termica_amanha",
@@ -119,9 +119,9 @@
       "altura": 6000,
       "texto_resumo": "Na sexta-feira 18/12/2026, o cenário será de temperaturas mais amenas em Rio das Ostras, com sensação térmica máxima em torno de 30ºC. As temperaturas variam entre mínima de 18ºC ao amanhecer e máxima de 28ºC ao longo da tarde. Na região rural, oscilam entre 16ºC e 26ºC. A sensação térmica oscila entre mínima de 24ºC nas primeiras horas do dia e máxima de 30ºC por volta das 13:00h, com umidade relativa do ar entre 80% e 100%. Recomendações: Dia em condição de conforto térmico, sem alerta de calor extremo. Manter hidratação regular e proteção solar nos horários de maior incidência de sol.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 748475,
+      "tamanho_bytes": 731263,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 124572
+      "thumb_bytes": 124610
     },
     {
       "id": "sensacao_termica",
@@ -136,9 +136,9 @@
       "altura": 4219,
       "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e sensação térmica de até 42ºC. Na quinta-feira 17/12/2026 as temperaturas podem chegar em até 27ºC ao longo da tarde, com sensação de 31ºC. Já na sexta-feira 18/12/2026 as temperaturas alcançam 28ºC ao longo da tarde com sensação de 30ºC. E na sábado 19/12/2026 as temperaturas alcançam 32ºC ao longo da tarde com sensação de 42ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 625243,
+      "tamanho_bytes": 619636,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_post.webp",
-      "thumb_bytes": 99818
+      "thumb_bytes": 99842
     },
     {
       "id": "vento_forte",
@@ -153,9 +153,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 19,4 km/h e maior rajada de 23,8 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 486107,
+      "tamanho_bytes": 478923,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57408
+      "thumb_bytes": 57424
     },
     {
       "id": "acumulados_24h",
@@ -170,43 +170,43 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 4,5 mm e pico de 10,7 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2229554,
+      "tamanho_bytes": 2212458,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 93038
+      "thumb_bytes": 88600
     },
     {
       "id": "carta_sinotica_01",
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica INMET - 12HMG 2026-12-16",
-      "subtitulo": "⚠ Última em cache (16/12/2026 12HMG) · Aguardando atualização CHM",
+      "titulo": "Carta Sinótica INMET - 00HMG 2026-12-17",
+      "subtitulo": "Carta Sinótica oficial do INMET (AnaliseSituacaoAtual) · Slide 1/2 (6K)",
       "fonte": "INMET (Análise Sinótica Oficial)",
-      "download_filename": "CARTA_SINOTICA_01_16_12_2026.png",
+      "download_filename": "CARTA_SINOTICA_01_17_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Carta Sinótica INMET - 12HMG 2026-12-16 — Carta sinótica de superfície oficial do INMET (AnaliseSituacaoAtual).",
+      "texto_resumo": "Carta Sinótica INMET - 00HMG 2026-12-17 — Carta sinótica de superfície oficial do INMET (AnaliseSituacaoAtual).",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_01.png",
-      "tamanho_bytes": 5817603,
+      "tamanho_bytes": 5536869,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_01.webp",
-      "thumb_bytes": 171914
+      "thumb_bytes": 166230
     },
     {
       "id": "carta_sinotica_detalhamento",
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica INMET - 12HMG 2026-12-16 — Detalhamento",
-      "subtitulo": "⚠ Análise da carta em cache (16/12/2026 12HMG) · Aguardando atualização CHM",
+      "titulo": "Carta Sinótica INMET - 00HMG 2026-12-17 — Detalhamento",
+      "subtitulo": "Análise sinótica oficial do INMET e reflexo na costa · Slide 2/2 (6K)",
       "fonte": "INMET (Análise Sinótica Oficial)",
-      "download_filename": "CARTA_SINOTICA_DETALHAMENTO_16_12_2026.png",
+      "download_filename": "CARTA_SINOTICA_DETALHAMENTO_17_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 16/12/2026, 12Z (análise de Equipe INMET), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. Ao redor do país, áreas de alta pressão no oceano contrastam com cavados sobre o continente aquecido. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Sobre o Atlântico Sul em médias e altas latitudes, ciclones oceânicos seguem gerando swell (ondulação de S/SE) com possível reflexo em séries mais espaçadas na costa entre 2 e 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 17/12/2026, 00Z (análise de Mercio Aranha), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. Ao redor do país, áreas de alta pressão no oceano contrastam com cavados sobre o continente aquecido. Mais ao norte, a ZCIT atua entre 5°N e 7°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Mais ao sul, o sistema frontal com ciclone no Atlântico (40°S/33°W, 996 hPa, a ~2118 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 867900,
+      "tamanho_bytes": 891596,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 155814
+      "thumb_bytes": 166914
     },
     {
       "id": "semanal_story",
@@ -326,6 +326,40 @@
       "tamanho_bytes": 578814,
       "thumb_rel": "img/imagens_diarias/thumbs/elnino_post.webp",
       "thumb_bytes": 92446
+    },
+    {
+      "id": "canal_whatsapp_story",
+      "categoria": "institucional",
+      "grupo": "institucionais",
+      "formato": "story",
+      "titulo": "Canal Oficial no WhatsApp (Stories)",
+      "subtitulo": "QR Code oficial do canal + convite moderno · Stories 9:16 (3375×6000)",
+      "fonte": "TEMPO em Rio das Ostras · WhatsApp",
+      "download_filename": "CANAL_WHATSAPP_STORY.png",
+      "largura": 3375,
+      "altura": 6000,
+      "texto_resumo": "Siga o canal oficial TEMPO em Rio das Ostras no WhatsApp e receba alertas, previsão diária e monitoramento em tempo real: https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I",
+      "arquivo_rel": "img/imagens_diarias/story_canal_whatsapp.png",
+      "tamanho_bytes": 3067421,
+      "thumb_rel": "img/imagens_diarias/thumbs/story_canal_whatsapp.webp",
+      "thumb_bytes": 67404
+    },
+    {
+      "id": "canal_whatsapp_post",
+      "categoria": "institucional",
+      "grupo": "institucionais",
+      "formato": "post",
+      "titulo": "Canal Oficial no WhatsApp (Feed 4:5)",
+      "subtitulo": "QR Code oficial do canal + convite moderno · Post 4:5 (3375×4219)",
+      "fonte": "TEMPO em Rio das Ostras · WhatsApp",
+      "download_filename": "CANAL_WHATSAPP_POST.png",
+      "largura": 3375,
+      "altura": 4219,
+      "texto_resumo": "Siga o canal oficial TEMPO em Rio das Ostras no WhatsApp e receba alertas, previsão diária e monitoramento em tempo real: https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I",
+      "arquivo_rel": "img/imagens_diarias/post_canal_whatsapp.png",
+      "tamanho_bytes": 3423964,
+      "thumb_rel": "img/imagens_diarias/thumbs/post_canal_whatsapp.webp",
+      "thumb_bytes": 52836
     },
     {
       "id": "encerramento_azul",

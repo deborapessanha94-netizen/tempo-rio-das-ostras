@@ -2215,10 +2215,373 @@ def generate_el_nino_post(blue_tpl_path, now_brt, out_dir):
 # ==============================================================================
 # 8. INSTITUCIONAIS & SLIDES FINAIS ("CURTE, COMENTA E COMPARTILHA" / CARTÃO)
 # ==============================================================================
+WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I"
+WHATSAPP_CHANNEL_SHORT = "whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I"
+# Matriz QR verificada (33x33, EC=M) para https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I
+WHATSAPP_QR_MATRIX = [
+    "111111100001001001111101001111111",
+    "100000100111000110101010001000001",
+    "101110101101101010011111101011101",
+    "101110101011000000110010001011101",
+    "101110101000101110101101001011101",
+    "100000101011000001101100101000001",
+    "111111101010101010101010101111111",
+    "000000001001100010000111100000000",
+    "101111100011110001000010001111100",
+    "111010000001011001110111001101110",
+    "011100101000011101001010100010110",
+    "001000010110010111101100000011110",
+    "000001111011001010011010010001001",
+    "001110001010110101110111001001111",
+    "110001111010111110101100011010010",
+    "001110010101100100100100011011100",
+    "101001110101001101010010010110001",
+    "010011000000001010111111011101111",
+    "110110111111001110101100010110100",
+    "111110010010101110011100110111101",
+    "110000100010001100110010010111000",
+    "110010000011011110001101100000101",
+    "101111100101100000101100110010010",
+    "101010011101011010000100011001110",
+    "100100110110001001010000111110110",
+    "000000001101101011111100100010111",
+    "111111100000100101001001101010100",
+    "100000101100010011110101100011100",
+    "101110101001111010001110111111000",
+    "101110101100000101101010110011111",
+    "101110101101110111001010001101100",
+    "100000100101010100101101001011100",
+    "111111101010000101000011110100010",
+]
+
+
+def _build_whatsapp_qr_svg(size_px=340, fg="#14213D"):
+    n = len(WHATSAPP_QR_MATRIX)
+    q = 2
+    vb = n + 2 * q
+    rects = []
+    for r, row in enumerate(WHATSAPP_QR_MATRIX):
+        c = 0
+        while c < n:
+            if row[c] == "1":
+                c0 = c
+                while c < n and row[c] == "1":
+                    c += 1
+                rects.append(f'<rect x="{c0 + q}" y="{r + q}" width="{c - c0}" height="1" rx="0.16" />')
+            else:
+                c += 1
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vb} {vb}" '
+        f'width="{size_px}" height="{size_px}" shape-rendering="geometricPrecision">'
+        f'<rect width="{vb}" height="{vb}" fill="#FFFFFF" />'
+        f'<g fill="{fg}">{"".join(rects)}</g></svg>'
+    )
+
+
+def _generate_whatsapp_channel_card(blue_tpl_path, out_dir, formato="story"):
+    is_story = formato == "story"
+    css_w = 1125
+    css_h = 2000 if is_story else 1406
+    target_w = STORY_W if is_story else POST_W
+    target_h = STORY_H if is_story else POST_H
+    qr_px = 410 if is_story else 310
+    qr_svg = _build_whatsapp_qr_svg(size_px=qr_px, fg="#14213D")
+
+    wa_icon_svg = (
+        '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path fill="#25D366" d="M16.01 3C8.84 3 3 8.83 3 16c0 2.52.72 4.98 2.09 7.1L3.7 28.9l5.96-1.56'
+        'A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3Z"/>'
+        '<path fill="#FFFFFF" d="M22.58 19.34c-.36-.18-2.12-1.04-2.45-1.16-.33-.12-.57-.18-.81.18-.24.36'
+        '-.92 1.16-1.13 1.4-.21.24-.42.27-.78.09-.36-.18-1.51-.56-2.88-1.78-1.06-.95-1.78-2.12-1.99-2.48'
+        '-.21-.36-.02-.55.16-.73.16-.16.36-.42.54-.63.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63-.09-.18'
+        '-.81-1.95-1.11-2.67-.29-.7-.59-.61-.81-.62h-.69c-.24 0-.63.09-.96.45-.33.36-1.26 1.23-1.26 3'
+        's1.29 3.48 1.47 3.72c.18.24 2.54 3.88 6.16 5.44.86.37 1.53.59 2.05.76.86.27 1.65.23 2.27.14'
+        '.69-.1 2.12-.87 2.42-1.71.3-.84.3-1.56.21-1.71-.09-.15-.33-.24-.69-.42Z"/></svg>'
+    )
+
+    pad_top = "415px" if is_story else "315px"
+    hero_fs = "62px" if is_story else "58px"
+    sub_fs = "31px" if is_story else "25px"
+    gap_main = "42px" if is_story else "24px"
+    qr_pad = "32px" if is_story else "22px"
+    qr_rad = "34px" if is_story else "28px"
+    card_w = "560px" if is_story else "440px"
+    footer_bot = "72px" if is_story else "42px"
+
+    html = f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"/>
+<style>
+/*ZOOM_RULE*/
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+body {{
+  width: {css_w}px;
+  height: {css_h}px;
+  background: linear-gradient(180deg, #283964 0%, #283964 25%, #203056 62%, #182545 100%);
+  font-family: 'Segoe UI', 'DejaVu Sans', Arial, sans-serif;
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}}
+.glow-orange {{
+  position: absolute;
+  width: 780px;
+  height: 780px;
+  left: 50%;
+  top: {"54%" if is_story else "56%"};
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255,130,68,0.16) 0%, rgba(255,130,68,0.04) 48%, rgba(255,130,68,0) 72%);
+  pointer-events: none;
+}}
+.glow-green {{
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -120px;
+  bottom: 120px;
+  background: radial-gradient(circle, rgba(37,211,102,0.12) 0%, rgba(37,211,102,0) 70%);
+  pointer-events: none;
+}}
+.frame {{
+  position: absolute;
+  inset: 38px;
+  border: 1.5px solid rgba(255,255,255,0.09);
+  border-radius: 36px;
+  pointer-events: none;
+}}
+.content {{
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: {pad_top} 88px {footer_bot} 88px;
+  gap: {gap_main};
+  text-align: center;
+}}
+.divider-top {{
+  width: 760px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+  margin-bottom: {"8px" if is_story else "2px"};
+}}
+.badge {{
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(37,211,102,0.48);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: #F8FAFC;
+}}
+.headline {{
+  font-size: {hero_fs};
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+  color: #FFFFFF;
+  max-width: 980px;
+}}
+.headline .accent {{
+  color: #FF8244;
+  display: block;
+}}
+.subtitle {{
+  font-size: {sub_fs};
+  font-weight: 400;
+  line-height: 1.48;
+  color: rgba(226,232,240,0.88);
+  max-width: 820px;
+}}
+.qr-card {{
+  width: {card_w};
+  background: #FFFFFF;
+  border-radius: {qr_rad};
+  padding: {qr_pad};
+  box-shadow: 0 28px 70px rgba(8, 15, 34, 0.48);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: {"18px" if is_story else "12px"};
+  margin-top: {"8px" if is_story else "2px"};
+}}
+.qr-wrap {{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  overflow: hidden;
+}}
+.qr-meta {{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}}
+.qr-title {{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: {"25px" if is_story else "21px"};
+  font-weight: 800;
+  color: #14213D;
+}}
+.dot-wa {{
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #25D366;
+  display: inline-block;
+}}
+.qr-sub {{
+  font-size: {"20px" if is_story else "17px"};
+  font-weight: 500;
+  color: #475569;
+}}
+.features {{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: nowrap;
+  padding: 16px 30px;
+  border-top: 1px solid rgba(255,255,255,0.14);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  font-size: {"23px" if is_story else "19px"};
+  font-weight: 600;
+  color: #E2E8F0;
+}}
+.feat-sep {{
+  color: #FF8244;
+  font-weight: 800;
+}}
+.link-pill {{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 26px;
+  border-radius: 14px;
+  background: rgba(11,19,36,0.52);
+  border: 1px solid rgba(255,255,255,0.15);
+  font-family: 'DejaVu Sans Mono', Consolas, monospace;
+  font-size: {"21px" if is_story else "18px"};
+  color: #CBD5E1;
+  letter-spacing: 0.2px;
+}}
+.cta-note {{
+  font-size: {"24px" if is_story else "20px"};
+  font-weight: 600;
+  color: #FF8244;
+  margin-top: {"-14px" if is_story else "-8px"};
+}}
+.footer {{
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: {"22px" if is_story else "19px"};
+  color: rgba(203,213,225,0.78);
+  letter-spacing: 0.4px;
+}}
+.footer-bar {{
+  width: 140px;
+  height: 4px;
+  border-radius: 999px;
+  background: #FF8244;
+}}
+</style></head>
+<body>
+  <div class="glow-orange"></div>
+  <div class="glow-green"></div>
+  <div class="frame"></div>
+  <div class="content">
+    <div class="divider-top"></div>
+    <div class="badge">{wa_icon_svg}<span>CANAL OFICIAL NO WHATSAPP</span></div>
+    <div class="headline">
+      O tempo em Rio das Ostras
+      <span class="accent">direto no seu WhatsApp.</span>
+    </div>
+    <div class="subtitle">
+      Alertas oficiais, previsão diária, sensação térmica, chuvas e monitoramento das estações — 100% gratuito e em tempo real.
+    </div>
+    <div class="qr-card">
+      <div class="qr-wrap">{qr_svg}</div>
+      <div class="qr-meta">
+        <div class="qr-title"><span class="dot-wa"></span>TEMPO em Rio das Ostras</div>
+        <div class="qr-sub">Aponte a câmera do celular para entrar</div>
+      </div>
+    </div>
+    {"<div class='cta-note'>ou toque no link do story para seguir agora</div>" if is_story else ""}
+    <div class="features">
+      <span>Alertas INMET &amp; Marinha</span>
+      <span class="feat-sep">·</span>
+      <span>Previsão &amp; Calor</span>
+      <span class="feat-sep">·</span>
+      <span>Raios &amp; Estações</span>
+    </div>
+    <div class="link-pill">{WHATSAPP_CHANNEL_SHORT}</div>
+    <div class="footer">
+      <span>@tempoemriodasostras · Monitoramento Oficial · Rio das Ostras - RJ</span>
+      <div class="footer-bar"></div>
+    </div>
+  </div>
+</body></html>"""
+
+    tmp_png = OUTPUT_DIR / f"_whatsapp_{formato}_3x.png"
+    _render_html_at_scale3(html, css_w, css_h, tmp_png, tag=f"whatsapp_{formato}")
+    im = Image.open(tmp_png).convert("RGB")
+    if im.size != (target_w, target_h):
+        im = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
+
+    # Cola a marca oficial 6K "TEMPO em Rio das Ostras" perfeitamente integrada no topo (#283964)
+    src_b = Image.open(blue_tpl_path).convert("RGB")
+    logo_b = src_b.crop((600, 325, 2745, 1135))
+    lw = 2060 if is_story else 1720
+    lh = int(round(logo_b.height * (lw / logo_b.width)))
+    logo_y = 330 if is_story else 210
+    im.paste(logo_b.resize((lw, lh), Image.Resampling.LANCZOS), ((target_w - lw) // 2, logo_y))
+
+    fname = "story_canal_whatsapp.png" if is_story else "post_canal_whatsapp.png"
+    out_path = Path(out_dir) / fname
+    im.save(out_path, format="PNG", optimize=False)
+
+    meta = {
+        "id": f"canal_whatsapp_{formato}",
+        "categoria": "institucional",
+        "grupo": "institucionais",
+        "formato": formato,
+        "titulo": "Canal Oficial no WhatsApp (Stories)" if is_story else "Canal Oficial no WhatsApp (Feed 4:5)",
+        "subtitulo": (
+            f"QR Code oficial do canal + convite moderno · {'Stories 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}"
+        ),
+        "fonte": "TEMPO em Rio das Ostras · WhatsApp",
+        "download_filename": "CANAL_WHATSAPP_STORY.png" if is_story else "CANAL_WHATSAPP_POST.png",
+        "largura": target_w,
+        "altura": target_h,
+        "texto_resumo": f"Siga o canal oficial TEMPO em Rio das Ostras no WhatsApp e receba alertas, previsão diária e monitoramento em tempo real: {WHATSAPP_CHANNEL_URL}",
+    }
+    return out_path, meta
+
+
 def generate_institutional_cards(blue_tpl_path, white_tpl_path, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     paths, metas = [], []
+
+    # 0. Canal Oficial no WhatsApp (Stories 9:16 + Feed 4:5 — QR Code oficial 6K)
+    for wa_fmt in ("story", "post"):
+        try:
+            p_wa, m_wa = _generate_whatsapp_channel_card(blue_tpl_path, out_dir, formato=wa_fmt)
+            paths.append(p_wa)
+            metas.append(m_wa)
+        except Exception as exc_wa:
+            print(f"[AVISO] Falha ao gerar card WhatsApp ({wa_fmt}): {exc_wa}")
 
     # A. Slide Final Azul ("Curte, comenta e compartilha.")
     im_ca = Image.new("RGB", (POST_W, POST_H), BG_BLUE)
