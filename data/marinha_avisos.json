@@ -15,38 +15,12 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "17/12/2026 às 07:10h BRT",
-  "atualizacao_utc": "2026-12-17T10:10:03.323681+00:00",
+  "atualizacao_brt": "17/12/2026 às 09:36h BRT",
+  "atualizacao_utc": "2026-12-17T12:36:17.431409+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-  "total_avisos_brasil": 1,
+  "total_avisos_brasil": 0,
   "avisos_ativos": [],
-  "todos_avisos": [
-    {
-      "numero": "859/2026",
-      "tipo": "VENTO MUITO FORTE",
-      "area_grupo": "Área Sul Oceânica",
-      "areas_abrangidas": [
-        "Área Sul Oceânica"
-      ],
-      "area": "Área Sul Oceânica (Setor Oceânico)",
-      "eh_area_delta": false,
-      "forca": "FORÇA 8 COM RAJADAS FORÇA 9",
-      "rajadas": "75 a 88 km/h (Força 8/9)",
-      "mar_ondas": "2,0 a 2,5 m (Agitado)",
-      "ondas": "2,0 a 2,5 m (Agitado)",
-      "emissao": "1300Z - SEG - 14/DEZ/2026",
-      "inicio_utc": "2026-12-15T12:00:00Z",
-      "fim_utc": "2026-12-17T12:00:00Z",
-      "inicio_br": "15/12 às 09:00h",
-      "fim_br": "17/12 às 09:00h",
-      "status_vigencia": "Em Vigor",
-      "periodo": "De 15/12 às 09:00h até 17/12 às 09:00h",
-      "validade": "Aviso nº 859/2026 válido até 17/12 às 09:00h",
-      "restricao": "Atenção a pescadores, navegantes e banhistas: FORÇA 8 COM RAJADAS FORÇA 9 (75 a 88 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
-      "texto": "AVISO NR 859/2026 AVISO DE VENTO MUITO FORTE EMITIDO ÀS 1300Z - SEG - 14/DEZ/2026 ÁREA OCEÂNICA ENTRE 36S043W, 32S043W, 32S020W E 36S020W A PARTIR DE 151200Z. VENTO NE/NW RONDANDO PARA W/SW FORÇA 8 COM RAJADAS FORÇA 9. VÁLIDO ATÉ 171200Z.",
-      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
-    }
-  ],
+  "todos_avisos": [],
   "cartas_sinoticas": [
     {
       "ordem": 1,
@@ -261,7 +235,7 @@
     "carta_atual_arquivo": "INMET_2026121700.png",
     "carta_atual_horario": "17/12 00 UTC",
     "carta_atual_emitida_utc": "2026-12-17T00:00:00+00:00",
-    "idade_horas": 12.4,
+    "idade_horas": 12.6,
     "desatualizada": false,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
