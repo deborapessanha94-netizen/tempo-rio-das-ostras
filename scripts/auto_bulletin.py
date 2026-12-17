@@ -1854,7 +1854,10 @@ def run_auto_bulletin_pipeline():
             except: pass
             try: prob_chuva_cptec = float(cptec_hoje.get('probabilidade_chuva'))
             except: pass
-            try: umid_cptec = float(cptec_hoje.get('umidade'))
+            try:
+                _u_raw = float(cptec_hoje.get('umidade'))
+                if 15.0 <= _u_raw <= 100.0:
+                    umid_cptec = _u_raw
             except: pass
             try: uv_cptec = float(cptec_hoje.get('indice_uv'))
             except: pass
@@ -1875,7 +1878,10 @@ def run_auto_bulletin_pipeline():
                 except: pass
                 try: prob_chuva_cptec = float(c_item.get('probabilidade_chuva'))
                 except: pass
-                try: umid_cptec = float(c_item.get('umidade'))
+                try:
+                    _u_raw = float(c_item.get('umidade'))
+                    if 15.0 <= _u_raw <= 100.0:
+                        umid_cptec = _u_raw
                 except: pass
                 try: uv_cptec = float(c_item.get('indice_uv'))
                 except: pass
@@ -2095,28 +2101,38 @@ def run_auto_bulletin_pipeline():
                     t_max = max(day_t_min + 3, day_t_max - 3)
 
             # Umidade consensual oficial (INMET + CPTEC Municipal/Extremos + VIME COSMO)
+            # Filtra valores zerados/sentinela (< 15% ou > 100%) frequentemente retornados por APIs externas
+            umids_valid = [float(x) for x in (umids or []) if x is not None and 15.0 <= float(x) <= 100.0]
+            multi_ur_valid = [float(x) for x in (multi_ur or []) if x is not None and 15.0 <= float(x) <= 100.0]
+            u_min, u_max = None, None
             if inmet_sub.get('umidade_min') and inmet_sub.get('umidade_max'):
                 try:
-                    u_min = int(inmet_sub.get('umidade_min'))
-                    u_max = int(inmet_sub.get('umidade_max'))
+                    _u_inm_min = int(inmet_sub.get('umidade_min'))
+                    _u_inm_max = int(inmet_sub.get('umidade_max'))
+                    if 15 <= _u_inm_min <= 100 and 15 <= _u_inm_max <= 100 and _u_inm_min <= _u_inm_max:
+                        u_min, u_max = _u_inm_min, _u_inm_max
                 except:
-                    u_min = round(min(umids + (multi_ur if multi_ur else [])))
-                    u_max = round(max(umids + (multi_ur if multi_ur else [])))
-            elif multi_ur:
-                u_min = round(min(multi_ur))
-                u_max = round(max(multi_ur))
-            else:
-                u_min = round(min(umids))
-                u_max = round(max(umids))
+                    pass
+            if u_min is None or u_max is None:
+                if multi_ur_valid:
+                    u_min = round(min(multi_ur_valid))
+                    u_max = round(max(multi_ur_valid))
+                elif umids_valid:
+                    u_min = round(min(umids_valid))
+                    u_max = round(max(umids_valid))
+                else:
+                    u_min, u_max = 65, 95
 
-            if umid_cptec is not None and turno_nome == 'Tarde':
-                u_min = min(u_min, round(umid_cptec))
-            if cptec_ur_ext is not None and turno_nome == 'Tarde':
+            if umid_cptec is not None and 15.0 <= float(umid_cptec) <= 100.0 and turno_nome == 'Tarde':
+                u_min = round(0.75 * u_min + 0.25 * float(umid_cptec))
+            if cptec_ur_ext is not None and 15.0 <= float(cptec_ur_ext) <= 100.0 and turno_nome == 'Tarde':
                 u_min = round(0.75 * u_min + 0.25 * float(cptec_ur_ext))
-            if v_umin is not None and turno_nome == 'Tarde':
+            if v_umin is not None and 15.0 <= float(v_umin) <= 100.0 and turno_nome == 'Tarde':
                 u_min = round(0.75 * u_min + 0.25 * float(v_umin))
-            if v_umax is not None and turno_nome in ('Madrugada', 'Manhã', 'Noite'):
+            if v_umax is not None and 15.0 <= float(v_umax) <= 100.0 and turno_nome in ('Madrugada', 'Manhã', 'Noite'):
                 u_max = min(99, max(u_min + 2, round(0.75 * u_max + 0.25 * float(v_umax))))
+            u_min = max(20, min(98, int(u_min)))
+            u_max = max(min(100, u_min + 2), min(100, int(u_max)))
 
             # Pressão atmosférica (PNM calibrada com VIME tend_press & sistema bárico SE)
             if multi_press:
