@@ -2284,11 +2284,12 @@ def _generate_whatsapp_channel_card(blue_tpl_path, out_dir, formato="story"):
     css_h = 2000 if is_story else 1406
     target_w = STORY_W if is_story else POST_W
     target_h = STORY_H if is_story else POST_H
-    qr_px = 410 if is_story else 310
+    qr_px = 450 if is_story else 330
     qr_svg = _build_whatsapp_qr_svg(size_px=qr_px, fg="#14213D")
 
+    wa_sz = 38 if is_story else 32
     wa_icon_svg = (
-        '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        f'<svg viewBox="0 0 32 32" width="{wa_sz}" height="{wa_sz}" fill="none" xmlns="http://www.w3.org/2000/svg">'
         '<path fill="#25D366" d="M16.01 3C8.84 3 3 8.83 3 16c0 2.52.72 4.98 2.09 7.1L3.7 28.9l5.96-1.56'
         'A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3Z"/>'
         '<path fill="#FFFFFF" d="M22.58 19.34c-.36-.18-2.12-1.04-2.45-1.16-.33-.12-.57-.18-.81.18-.24.36'
@@ -2299,14 +2300,15 @@ def _generate_whatsapp_channel_card(blue_tpl_path, out_dir, formato="story"):
         '.69-.1 2.12-.87 2.42-1.71.3-.84.3-1.56.21-1.71-.09-.15-.33-.24-.69-.42Z"/></svg>'
     )
 
-    pad_top = "415px" if is_story else "315px"
-    hero_fs = "62px" if is_story else "58px"
-    sub_fs = "31px" if is_story else "25px"
-    gap_main = "42px" if is_story else "24px"
-    qr_pad = "32px" if is_story else "22px"
+    pad_top = "385px" if is_story else "282px"
+    pad_side = "56px" if is_story else "52px"
+    hero_fs = "72px" if is_story else "64px"
+    sub_fs = "38px" if is_story else "31px"
+    gap_main = "36px" if is_story else "20px"
+    qr_pad = "32px 34px 28px 34px" if is_story else "22px 26px 20px 26px"
     qr_rad = "34px" if is_story else "28px"
-    card_w = "560px" if is_story else "440px"
-    footer_bot = "72px" if is_story else "42px"
+    card_w = "620px" if is_story else "470px"
+    footer_bot = "58px" if is_story else "34px"
 
     html = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"/>
@@ -2316,7 +2318,7 @@ def _generate_whatsapp_channel_card(blue_tpl_path, out_dir, formato="story"):
 body {{
   width: {css_w}px;
   height: {css_h}px;
-  background: linear-gradient(180deg, #283964 0%, #283964 25%, #203056 62%, #182545 100%);
+  background: linear-gradient(180deg, #283964 0%, #283964 24%, #203056 62%, #172444 100%);
   font-family: 'Segoe UI', 'DejaVu Sans', Arial, sans-serif;
   color: #FFFFFF;
   position: relative;
@@ -2324,28 +2326,28 @@ body {{
 }}
 .glow-orange {{
   position: absolute;
-  width: 780px;
-  height: 780px;
+  width: 820px;
+  height: 820px;
   left: 50%;
-  top: {"54%" if is_story else "56%"};
+  top: {"54%" if is_story else "55%"};
   transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(255,130,68,0.16) 0%, rgba(255,130,68,0.04) 48%, rgba(255,130,68,0) 72%);
   pointer-events: none;
 }}
 .glow-green {{
   position: absolute;
-  width: 520px;
-  height: 520px;
-  right: -120px;
-  bottom: 120px;
+  width: 540px;
+  height: 540px;
+  right: -110px;
+  bottom: 100px;
   background: radial-gradient(circle, rgba(37,211,102,0.12) 0%, rgba(37,211,102,0) 70%);
   pointer-events: none;
 }}
 .frame {{
   position: absolute;
-  inset: 38px;
-  border: 1.5px solid rgba(255,255,255,0.09);
-  border-radius: 36px;
+  inset: 30px;
+  border: 1.5px solid rgba(255,255,255,0.10);
+  border-radius: 34px;
   pointer-events: none;
 }}
 .content {{
@@ -2356,36 +2358,35 @@ body {{
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: {pad_top} 88px {footer_bot} 88px;
+  padding: {pad_top} {pad_side} {footer_bot} {pad_side};
   gap: {gap_main};
   text-align: center;
 }}
 .divider-top {{
-  width: 760px;
+  width: 820px;
   height: 2px;
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
-  margin-bottom: {"8px" if is_story else "2px"};
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.48) 50%, rgba(255,255,255,0) 100%);
 }}
 .badge {{
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 13px 28px;
+  gap: 16px;
+  padding: {"15px 34px" if is_story else "12px 28px"};
   border-radius: 999px;
-  background: rgba(255,255,255,0.08);
-  border: 1.5px solid rgba(37,211,102,0.48);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 2.2px;
-  color: #F8FAFC;
+  background: rgba(255,255,255,0.09);
+  border: 2px solid rgba(37,211,102,0.58);
+  font-size: {"29px" if is_story else "25px"};
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #FFFFFF;
 }}
 .headline {{
   font-size: {hero_fs};
-  font-weight: 800;
+  font-weight: 900;
   line-height: 1.12;
   letter-spacing: -0.8px;
   color: #FFFFFF;
-  max-width: 980px;
+  max-width: 1010px;
 }}
 .headline .accent {{
   color: #FF8244;
@@ -2393,91 +2394,93 @@ body {{
 }}
 .subtitle {{
   font-size: {sub_fs};
-  font-weight: 400;
-  line-height: 1.48;
-  color: rgba(226,232,240,0.88);
-  max-width: 820px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: #F1F5F9;
+  max-width: 940px;
 }}
 .qr-card {{
   width: {card_w};
   background: #FFFFFF;
   border-radius: {qr_rad};
   padding: {qr_pad};
-  box-shadow: 0 28px 70px rgba(8, 15, 34, 0.48);
+  box-shadow: 0 28px 72px rgba(8, 15, 34, 0.50);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: {"18px" if is_story else "12px"};
-  margin-top: {"8px" if is_story else "2px"};
 }}
 .qr-wrap {{
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
 }}
 .qr-meta {{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }}
 .qr-title {{
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: {"25px" if is_story else "21px"};
-  font-weight: 800;
+  gap: 12px;
+  font-size: {"34px" if is_story else "27px"};
+  font-weight: 900;
   color: #14213D;
 }}
 .dot-wa {{
-  width: 12px;
-  height: 12px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   background: #25D366;
   display: inline-block;
 }}
 .qr-sub {{
-  font-size: {"20px" if is_story else "17px"};
-  font-weight: 500;
-  color: #475569;
+  font-size: {"27px" if is_story else "22px"};
+  font-weight: 600;
+  color: #334155;
+}}
+.cta-note {{
+  font-size: {"33px" if is_story else "24px"};
+  font-weight: 700;
+  color: #FF8244;
+  margin-top: -8px;
 }}
 .features {{
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: {"22px" if is_story else "18px"};
   flex-wrap: nowrap;
-  padding: 16px 30px;
-  border-top: 1px solid rgba(255,255,255,0.14);
-  border-bottom: 1px solid rgba(255,255,255,0.14);
-  font-size: {"23px" if is_story else "19px"};
-  font-weight: 600;
-  color: #E2E8F0;
+  padding: {"16px 26px" if is_story else "12px 22px"};
+  border-top: 1.5px solid rgba(255,255,255,0.18);
+  border-bottom: 1.5px solid rgba(255,255,255,0.18);
+  font-size: {"29px" if is_story else "24px"};
+  font-weight: 700;
+  color: #F8FAFC;
+  white-space: nowrap;
 }}
 .feat-sep {{
   color: #FF8244;
-  font-weight: 800;
+  font-weight: 900;
 }}
 .link-pill {{
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 26px;
-  border-radius: 14px;
-  background: rgba(11,19,36,0.52);
-  border: 1px solid rgba(255,255,255,0.15);
+  justify-content: center;
+  padding: {"18px 34px" if is_story else "14px 28px"};
+  border-radius: 18px;
+  background: rgba(11,19,36,0.72);
+  border: 2px solid rgba(37,211,102,0.55);
   font-family: 'DejaVu Sans Mono', Consolas, monospace;
-  font-size: {"21px" if is_story else "18px"};
-  color: #CBD5E1;
-  letter-spacing: 0.2px;
-}}
-.cta-note {{
-  font-size: {"24px" if is_story else "20px"};
-  font-weight: 600;
-  color: #FF8244;
-  margin-top: {"-14px" if is_story else "-8px"};
+  font-size: {"28px" if is_story else "24px"};
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
 }}
 .footer {{
   margin-top: auto;
@@ -2485,13 +2488,14 @@ body {{
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  font-size: {"22px" if is_story else "19px"};
-  color: rgba(203,213,225,0.78);
-  letter-spacing: 0.4px;
+  font-size: {"28px" if is_story else "24px"};
+  font-weight: 600;
+  color: rgba(226,232,240,0.88);
+  letter-spacing: 0.3px;
 }}
 .footer-bar {{
-  width: 140px;
-  height: 4px;
+  width: 170px;
+  height: 5px;
   border-radius: 999px;
   background: #FF8244;
 }}
@@ -2504,22 +2508,22 @@ body {{
     <div class="divider-top"></div>
     <div class="badge">{wa_icon_svg}<span>CANAL OFICIAL NO WHATSAPP</span></div>
     <div class="headline">
-      O tempo em Rio das Ostras
+      Tempo em Rio das Ostras
       <span class="accent">direto no seu WhatsApp.</span>
     </div>
     <div class="subtitle">
-      Alertas oficiais, previsão diária, sensação térmica, chuvas e monitoramento das estações — 100% gratuito e em tempo real.
+      Alertas oficiais, previsão diária e monitoramento em tempo real — 100% gratuito.
     </div>
     <div class="qr-card">
       <div class="qr-wrap">{qr_svg}</div>
       <div class="qr-meta">
         <div class="qr-title"><span class="dot-wa"></span>TEMPO em Rio das Ostras</div>
-        <div class="qr-sub">Aponte a câmera do celular para entrar</div>
+        <div class="qr-sub">Aponte a câmera para entrar</div>
       </div>
     </div>
-    {"<div class='cta-note'>ou toque no link do story para seguir agora</div>" if is_story else ""}
+    {"<div class='cta-note'>ou toque no link abaixo para seguir agora</div>" if is_story else ""}
     <div class="features">
-      <span>Alertas INMET &amp; Marinha</span>
+      <span>Alertas INMET</span>
       <span class="feat-sep">·</span>
       <span>Previsão &amp; Calor</span>
       <span class="feat-sep">·</span>
@@ -2527,7 +2531,7 @@ body {{
     </div>
     <div class="link-pill">{WHATSAPP_CHANNEL_SHORT}</div>
     <div class="footer">
-      <span>@tempoemriodasostras · Monitoramento Oficial · Rio das Ostras - RJ</span>
+      <span>@tempoemriodasostras · Rio das Ostras - RJ</span>
       <div class="footer-bar"></div>
     </div>
   </div>
@@ -2539,12 +2543,11 @@ body {{
     if im.size != (target_w, target_h):
         im = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
 
-    # Cola a marca oficial 6K "TEMPO em Rio das Ostras" perfeitamente integrada no topo (#283964)
     src_b = Image.open(blue_tpl_path).convert("RGB")
     logo_b = src_b.crop((600, 325, 2745, 1135))
-    lw = 2060 if is_story else 1720
+    lw = 2040 if is_story else 1660
     lh = int(round(logo_b.height * (lw / logo_b.width)))
-    logo_y = 330 if is_story else 210
+    logo_y = 265 if is_story else 165
     im.paste(logo_b.resize((lw, lh), Image.Resampling.LANCZOS), ((target_w - lw) // 2, logo_y))
 
     fname = "story_canal_whatsapp.png" if is_story else "post_canal_whatsapp.png"
@@ -2567,7 +2570,6 @@ body {{
         "texto_resumo": f"Siga o canal oficial TEMPO em Rio das Ostras no WhatsApp e receba alertas, previsão diária e monitoramento em tempo real: {WHATSAPP_CHANNEL_URL}",
     }
     return out_path, meta
-
 
 def generate_institutional_cards(blue_tpl_path, white_tpl_path, out_dir):
     out_dir = Path(out_dir)

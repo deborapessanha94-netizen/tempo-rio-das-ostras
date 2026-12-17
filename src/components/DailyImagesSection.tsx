@@ -148,20 +148,20 @@ function getCardInteractiveLink(card: DailyImageCard): ImageLinkHotspot | null {
     return {
       url: urlMatch ? urlMatch[0] : 'https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I',
       label: 'Abrir Canal Oficial no WhatsApp',
-      topPct: 84.8,
-      heightPct: 3.0,
-      leftPct: 23.8,
-      widthPct: 52.4,
+      topPct: 85.0,
+      heightPct: 3.8,
+      leftPct: 15.6,
+      widthPct: 68.8,
     };
   }
   if (card.id === 'canal_whatsapp_post') {
     return {
       url: urlMatch ? urlMatch[0] : 'https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I',
       label: 'Abrir Canal Oficial no WhatsApp',
-      topPct: 85.7,
-      heightPct: 3.8,
-      leftPct: 27.1,
-      widthPct: 45.8,
+      topPct: 85.8,
+      heightPct: 4.5,
+      leftPct: 20.5,
+      widthPct: 59.0,
     };
   }
   return null;
