@@ -2,7 +2,7 @@
   "estacao": "2241036",
   "tz": "BRT",
   "fonte": "alertadecheias.com.br/stations/2241036/10d",
-  "atualizado_em": "2026-12-18T18:15:44-03:00",
+  "atualizado_em": "2026-12-18T19:55:30-03:00",
   "total_30d": 96.0,
   "chuva_diaria": {
     "2026-11-04": 0.0,
@@ -52,42 +52,6 @@
     "2026-12-18": 0.2
   },
   "dados": [
-    {
-      "chuva": 0.0,
-      "chuva_15min": 0.0,
-      "chuva_1h": 0.0,
-      "chuva_4h": 0.0,
-      "chuva_24h": 0.0,
-      "chuva_96h": 0.0,
-      "chuva_30d": 82.4,
-      "datai": 202612082130,
-      "datetime_brt": "2026-12-08T21:30:00-03:00",
-      "nivel": 1.7
-    },
-    {
-      "chuva": 0.0,
-      "chuva_15min": 0.0,
-      "chuva_1h": 0.0,
-      "chuva_4h": 0.0,
-      "chuva_24h": 0.0,
-      "chuva_96h": 0.0,
-      "chuva_30d": 82.4,
-      "datai": 202612082200,
-      "datetime_brt": "2026-12-08T22:00:00-03:00",
-      "nivel": 1.7
-    },
-    {
-      "chuva": 0.0,
-      "chuva_15min": 0.0,
-      "chuva_1h": 0.0,
-      "chuva_4h": 0.0,
-      "chuva_24h": 0.0,
-      "chuva_96h": 0.0,
-      "chuva_30d": 82.4,
-      "datai": 202612082230,
-      "datetime_brt": "2026-12-08T22:30:00-03:00",
-      "nivel": 1.7
-    },
     {
       "chuva": 0.0,
       "chuva_15min": 0.0,
@@ -5547,6 +5511,54 @@
       "datai": 202612181730,
       "datetime_brt": "2026-12-18T17:30:00-03:00",
       "nivel": 1.72
+    },
+    {
+      "chuva": 0.0,
+      "chuva_15min": 0.0,
+      "chuva_1h": 0.0,
+      "chuva_4h": 0.0,
+      "chuva_24h": 0.0,
+      "chuva_96h": 0.0,
+      "chuva_30d": 96.0,
+      "datai": 202612181800,
+      "datetime_brt": "2026-12-18T18:00:00-03:00",
+      "nivel": 1.72
+    },
+    {
+      "chuva": 0.0,
+      "chuva_15min": 0.0,
+      "chuva_1h": 0.0,
+      "chuva_4h": 0.0,
+      "chuva_24h": 0.0,
+      "chuva_96h": 0.0,
+      "chuva_30d": 96.0,
+      "datai": 202612181830,
+      "datetime_brt": "2026-12-18T18:30:00-03:00",
+      "nivel": 1.71
+    },
+    {
+      "chuva": 0.0,
+      "chuva_15min": 0.0,
+      "chuva_1h": 0.0,
+      "chuva_4h": 0.0,
+      "chuva_24h": 0.0,
+      "chuva_96h": 0.0,
+      "chuva_30d": 96.0,
+      "datai": 202612181900,
+      "datetime_brt": "2026-12-18T19:00:00-03:00",
+      "nivel": 1.71
+    },
+    {
+      "chuva": 0.0,
+      "chuva_15min": 0.0,
+      "chuva_1h": 0.0,
+      "chuva_4h": 0.0,
+      "chuva_24h": 0.0,
+      "chuva_96h": 0.0,
+      "chuva_30d": 96.0,
+      "datai": 202612181930,
+      "datetime_brt": "2026-12-18T19:30:00-03:00",
+      "nivel": 1.71
     }
   ]
 }
