@@ -17,9 +17,12 @@ on:
       - 'scripts/**'
       - '.github/workflows/**'
 
+# Todos os workflows que publicam na main compartilham esta fila: um por vez,
+# sem cancelar quem já está rodando e sem descartar quem está esperando.
 concurrency:
-  group: sync-meteorology
+  group: tempo-rio-das-ostras-main-writer
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: write
@@ -41,13 +44,7 @@ jobs:
       - name: Sincronização Prioritária Imediata - Avisos da Marinha (CHM / METAREA V)
         run: |
           python scripts/marinha_service.py || true
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json img/marinha/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(marinha): sincronizacao prioritaria de avisos CHM [skip ci]"
-            git push origin main || (git fetch origin main && git merge -X theirs origin/main -m "merge marinha sync [skip ci]" && git push origin main)
-          fi
+          bash scripts/publish_main.sh "chore(marinha): sincronizacao prioritaria de avisos CHM [skip ci]" data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json img/marinha/
 
       - name: Instalar Dependências e OCR (Tesseract PT-BR)
         run: |
@@ -89,10 +86,4 @@ jobs:
 
       - name: Salvar Dados e Boletins Atualizados no Repositório
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A data/ docs/ img/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(auto-sync): atualizacao completa em nuvem [skip ci]"
-            git push origin main || (git fetch origin main && git merge -X theirs origin/main -m "merge auto-sync [skip ci]" && git push origin main)
-          fi
+          bash scripts/publish_main.sh "chore(auto-sync): atualizacao completa em nuvem [skip ci]" data/ docs/ img/

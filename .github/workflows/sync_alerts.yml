@@ -17,9 +17,12 @@ on:
       - 'scripts/card_generators_6k.py'
       - '.github/workflows/sync_alerts.yml'
 
+# Todos os workflows que publicam na main compartilham esta fila: um por vez,
+# sem cancelar quem já está rodando e sem descartar quem está esperando.
 concurrency:
-  group: sync-alerts-fast
-  cancel-in-progress: true
+  group: tempo-rio-das-ostras-main-writer
+  cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: write
@@ -80,16 +83,4 @@ jobs:
 
       - name: Publicar Alertas, Cartas, Cards 6K e Telemetria no Repositório
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json data/acumulados_estacoes.json data/inea_cheias.json data/inea_macae_ostras.json data/inea_jundia_10d.json data/boletim_metadata.json data/imagens_diarias.json data/rindat_raios.json state/rain_alert_20mm_state.json img/marinha/ img/imagens_diarias/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(alerts): sincronizacao rapida Rio Jundia, Marinha, INMET e Cards 6K [skip ci]"
-            for attempt in 1 2 3; do
-              if git push origin main; then
-                exit 0
-              fi
-              git fetch origin main
-              git rebase origin/main -X theirs || (git rebase --abort || true; git merge -X ours origin/main --no-edit)
-            done
-          fi
+          bash scripts/publish_main.sh "chore(alerts): sincronizacao rapida Rio Jundia, Marinha, INMET e Cards 6K [skip ci]" data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json data/acumulados_estacoes.json data/inea_cheias.json data/inea_macae_ostras.json data/inea_jundia_10d.json data/boletim_metadata.json data/imagens_diarias.json data/rindat_raios.json state/rain_alert_20mm_state.json img/marinha/ img/imagens_diarias/

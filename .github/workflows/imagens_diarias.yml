@@ -50,9 +50,12 @@ on:
         default: false
         type: boolean
 
+# Todos os workflows que publicam na main compartilham esta fila: um por vez,
+# sem cancelar quem já está rodando e sem descartar quem está esperando.
 concurrency:
-  group: site-imagens-diarias-6k
+  group: tempo-rio-das-ostras-main-writer
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: write
@@ -146,20 +149,4 @@ jobs:
       - name: Publicar Imagens Diárias e Dados no Repositório
         if: steps.guard.outputs.should_run == 'true'
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A img/imagens_diarias/ data/ img/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(imagens): atualizar cards 6K diarios (${{ steps.guard.outputs.slot_key }}) [skip ci]"
-            for attempt in 1 2 3 4; do
-              if git push origin main; then
-                exit 0
-              fi
-              git reset --hard HEAD
-              git fetch origin main
-              git rebase origin/main -X theirs || (git rebase --abort || true; git merge -X ours origin/main --no-edit)
-            done
-            exit 1
-          else
-            echo "Nenhuma alteração nas imagens diárias para publicar."
-          fi
+          bash scripts/publish_main.sh "chore(imagens): atualizar cards 6K diarios (${{ steps.guard.outputs.slot_key }}) [skip ci]" img/imagens_diarias/ data/ img/
