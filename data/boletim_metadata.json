@@ -3,7 +3,7 @@
   "periodo": "18/12 (Sexta-feira) a 25/12 (Sexta-feira)",
   "emissao": "18/12/2026 às 05:18h",
   "emissao_iso": "2026-12-18T05:18:46-03:00",
-  "generation_epoch_ms": 1797618267798,
+  "generation_epoch_ms": 1797620670960,
   "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.73 m (Status: Vigilância). Alerta Amarelo de Tempestade do INMET (nº 56748) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Sábado (19/12), há Alerta Amarelo de Tempestade do INMET (nº 56742) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 27.5 mm (e 31.2 mm nos 8 dias), com máxima alcançando 35°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
@@ -5066,8 +5066,8 @@
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
         "chuva_1h": 0.0,
-        "chuva_24h": 4.4,
-        "chuva_96h": 14.6,
+        "chuva_24h": 0.0,
+        "chuva_96h": 0.0,
         "nivel_m": "1.73",
         "status": "Vigilância"
       }
@@ -6432,7 +6432,7 @@
       "estacoes": [
         {
           "nome": "Rio Jundiá (INEA)",
-          "valor": "1,73 m (4,4 mm 24h)"
+          "valor": "1,73 m (0,0 mm 24h)"
         },
         {
           "nome": "Palmital (CEMADEN)",
