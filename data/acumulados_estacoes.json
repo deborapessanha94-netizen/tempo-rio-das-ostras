@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2026-12-18 12:39:18",
+  "atualizacao": "2026-12-18 12:53:08",
   "total_estacoes": 8,
   "total_pluviometricas": 7,
   "total_hidrologicas": 1,
@@ -47,7 +47,6 @@
     "chuva_pluvio_24h": 3.2,
     "chuva_pluvio_96h": 18.6,
     "chuva_pluvio_30d": 40.0,
-    "ranking": null,
     "historico_recente": [
       {
         "chuva": 0.0,
@@ -1201,7 +1200,8 @@
         "datetime_brt": "2026-12-17T16:15:00-03:00",
         "nivel": 1.67
       }
-    ]
+    ],
+    "ranking": null
   },
   "estacoes_pluviometricas": [
     {
@@ -1214,13 +1214,13 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA16",
       "lat": -22.440357,
       "lon": -41.953913,
-      "temp_atual": 26.8,
-      "sensacao_atual": 29.8,
+      "temp_atual": 26.5,
+      "sensacao_atual": 29.1,
       "temp_max_hoje": 27.8,
       "hora_temp_max_hoje": "11:24",
       "temp_min_hoje": 21.8,
       "hora_temp_min_hoje": "00:09",
-      "temp_media_hoje": 23.8,
+      "temp_media_hoje": 23.9,
       "sensacao_max_hoje": 32.0,
       "hora_sensacao_max_hoje": "11:24",
       "sensacao_min_hoje": 22.6,
@@ -1308,9 +1308,9 @@
         },
         {
           "hora": "12:00",
-          "temp": 27.5,
+          "temp": 27.1,
           "temp_max": 27.5,
-          "temp_min": 27.4
+          "temp_min": 26.6
         }
       ],
       "temp_ultimos_7d": [
@@ -1379,9 +1379,9 @@
       "hora_ic_max_hoje": "11:24",
       "temp_pico_ic_hoje": 27.7,
       "ur_pico_ic_hoje": 83,
-      "vento_atual": 3.2,
-      "rajada_atual": 9.4,
-      "vento_dir_graus": 346,
+      "vento_atual": 6.1,
+      "rajada_atual": 14.8,
+      "vento_dir_graus": 327,
       "vento_dir_cardinal": "NNO",
       "vento_max_hoje": 12.2,
       "hora_vento_max_hoje": "11:44",
@@ -1389,10 +1389,10 @@
       "hora_rajada_max_hoje": "10:34",
       "vento_max_24h": 12.2,
       "rajada_max_24h": 14.8,
-      "umidade_atual": 86.0,
-      "pressao_atual": 1013.0,
+      "umidade_atual": 87.0,
+      "pressao_atual": 1013.31,
       "uv_atual": 3.0,
-      "radiacao_solar": 347.9,
+      "radiacao_solar": 375.3,
       "chuva_hoje": 0.3,
       "chuva_taxa_atual": 0.0,
       "inicio_chuva_hoje": "00:24",
@@ -1404,7 +1404,7 @@
       "chuva_36h": 24.2,
       "chuva_48h": 24.2,
       "chuva_96h": 24.2,
-      "ultima_leitura": "2026-12-18 12:29:33",
+      "ultima_leitura": "2026-12-18 12:53:00",
       "online": true,
       "ranking": 1,
       "tipo": "pluviometrica",
@@ -1420,13 +1420,13 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA6",
       "lat": -22.527074,
       "lon": -41.957646,
-      "temp_atual": 26.9,
-      "sensacao_atual": 30.3,
+      "temp_atual": 27.1,
+      "sensacao_atual": 31.0,
       "temp_max_hoje": 27.5,
       "hora_temp_max_hoje": "11:39",
       "temp_min_hoje": 21.9,
       "hora_temp_min_hoje": "00:34",
-      "temp_media_hoje": 23.7,
+      "temp_media_hoje": 23.8,
       "sensacao_max_hoje": 31.9,
       "hora_sensacao_max_hoje": "11:39",
       "sensacao_min_hoje": 22.7,
@@ -1515,8 +1515,8 @@
         {
           "hora": "12:00",
           "temp": 26.9,
-          "temp_max": 27.1,
-          "temp_min": 26.7
+          "temp_max": 27.3,
+          "temp_min": 26.6
         }
       ],
       "temp_ultimos_7d": [
@@ -1609,20 +1609,20 @@
       "hora_ic_max_hoje": "11:39",
       "temp_pico_ic_hoje": 27.4,
       "ur_pico_ic_hoje": 86,
-      "vento_atual": 4.7,
-      "rajada_atual": 9.3,
-      "vento_dir_graus": 65,
-      "vento_dir_cardinal": "ENE",
-      "vento_max_hoje": 9.7,
-      "hora_vento_max_hoje": "11:59",
+      "vento_atual": 2.6,
+      "rajada_atual": 7.2,
+      "vento_dir_graus": 84,
+      "vento_dir_cardinal": "L",
+      "vento_max_hoje": 10.8,
+      "hora_vento_max_hoje": "12:24",
       "rajada_max_hoje": 14.8,
       "hora_rajada_max_hoje": "11:49",
       "vento_max_24h": 15.8,
       "rajada_max_24h": 21.9,
-      "umidade_atual": 87.0,
-      "pressao_atual": 1006.23,
+      "umidade_atual": 88.0,
+      "pressao_atual": 1006.33,
       "uv_atual": 3.0,
-      "radiacao_solar": 316.6,
+      "radiacao_solar": 387.0,
       "chuva_hoje": 0.0,
       "chuva_taxa_atual": 0.0,
       "inicio_chuva_hoje": null,
@@ -1634,7 +1634,7 @@
       "chuva_36h": 13.7,
       "chuva_48h": 24.4,
       "chuva_96h": 24.4,
-      "ultima_leitura": "2026-12-18 12:29:45",
+      "ultima_leitura": "2026-12-18 12:52:57",
       "online": true,
       "ranking": 2,
       "tipo": "pluviometrica",
@@ -1780,7 +1780,7 @@
           "hora": "12:00",
           "temp": 25.6,
           "temp_max": 25.7,
-          "temp_min": 25.5
+          "temp_min": 25.4
         }
       ],
       "temp_ultimos_7d": [
@@ -1869,24 +1869,24 @@
           "hora_sens_min": "04:59"
         }
       ],
-      "ic_max_hoje": 27.2,
-      "hora_ic_max_hoje": "12:14",
+      "ic_max_hoje": 27.3,
+      "hora_ic_max_hoje": "12:52",
       "temp_pico_ic_hoje": 25.7,
-      "ur_pico_ic_hoje": 87,
-      "vento_atual": 18.0,
-      "rajada_atual": 22.0,
-      "vento_dir_graus": 151,
-      "vento_dir_cardinal": "SSE",
+      "ur_pico_ic_hoje": 88,
+      "vento_atual": 6.5,
+      "rajada_atual": 20.2,
+      "vento_dir_graus": 185,
+      "vento_dir_cardinal": "S",
       "vento_max_hoje": 18.7,
       "hora_vento_max_hoje": "11:44",
       "rajada_max_hoje": 22.0,
       "hora_rajada_max_hoje": "12:29",
       "vento_max_24h": 36.0,
       "rajada_max_24h": 38.5,
-      "umidade_atual": 87.0,
+      "umidade_atual": 88.0,
       "pressao_atual": 1011.01,
-      "uv_atual": 3.0,
-      "radiacao_solar": 401.8,
+      "uv_atual": 6.0,
+      "radiacao_solar": 689.9,
       "chuva_hoje": 0.0,
       "chuva_taxa_atual": 0.0,
       "inicio_chuva_hoje": null,
@@ -1898,7 +1898,7 @@
       "chuva_36h": 8.2,
       "chuva_48h": 18.1,
       "chuva_96h": 18.1,
-      "ultima_leitura": "2026-12-18 12:29:40",
+      "ultima_leitura": "2026-12-18 12:52:47",
       "online": true,
       "ranking": 4,
       "tipo": "pluviometrica",
@@ -2120,9 +2120,9 @@
     "estacao_referencia": "IRIODA17",
     "nome_estacao": "Praia da Tartaruga (Weather Underground)",
     "url_estacao": "https://www.wunderground.com/dashboard/pws/IRIODA17",
-    "uv": 3.0,
-    "radiacao_solar": 401.8,
-    "hora_leitura": "2026-12-18 12:29:40"
+    "uv": 6.0,
+    "radiacao_solar": 689.9,
+    "hora_leitura": "2026-12-18 12:52:47"
   },
   "resumo": {
     "media_chuva_24h": 7.0,
@@ -2132,7 +2132,7 @@
     "rio_jundia_status": "VIGILÂNCIA",
     "rio_jundia_pct": 59.0,
     "rio_jundia_tendencia": "Estável",
-    "uv_atual": 3.0
+    "uv_atual": 6.0
   },
   "portais_oficiais": {
     "cemaden_mapa": "https://mapainterativo.cemaden.gov.br/",
@@ -2149,13 +2149,13 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA16",
       "lat": -22.440357,
       "lon": -41.953913,
-      "temp_atual": 26.8,
-      "sensacao_atual": 29.8,
+      "temp_atual": 26.5,
+      "sensacao_atual": 29.1,
       "temp_max_hoje": 27.8,
       "hora_temp_max_hoje": "11:24",
       "temp_min_hoje": 21.8,
       "hora_temp_min_hoje": "00:09",
-      "temp_media_hoje": 23.8,
+      "temp_media_hoje": 23.9,
       "sensacao_max_hoje": 32.0,
       "hora_sensacao_max_hoje": "11:24",
       "sensacao_min_hoje": 22.6,
@@ -2243,9 +2243,9 @@
         },
         {
           "hora": "12:00",
-          "temp": 27.5,
+          "temp": 27.1,
           "temp_max": 27.5,
-          "temp_min": 27.4
+          "temp_min": 26.6
         }
       ],
       "temp_ultimos_7d": [
@@ -2314,9 +2314,9 @@
       "hora_ic_max_hoje": "11:24",
       "temp_pico_ic_hoje": 27.7,
       "ur_pico_ic_hoje": 83,
-      "vento_atual": 3.2,
-      "rajada_atual": 9.4,
-      "vento_dir_graus": 346,
+      "vento_atual": 6.1,
+      "rajada_atual": 14.8,
+      "vento_dir_graus": 327,
       "vento_dir_cardinal": "NNO",
       "vento_max_hoje": 12.2,
       "hora_vento_max_hoje": "11:44",
@@ -2324,10 +2324,10 @@
       "hora_rajada_max_hoje": "10:34",
       "vento_max_24h": 12.2,
       "rajada_max_24h": 14.8,
-      "umidade_atual": 86.0,
-      "pressao_atual": 1013.0,
+      "umidade_atual": 87.0,
+      "pressao_atual": 1013.31,
       "uv_atual": 3.0,
-      "radiacao_solar": 347.9,
+      "radiacao_solar": 375.3,
       "chuva_hoje": 0.3,
       "chuva_taxa_atual": 0.0,
       "inicio_chuva_hoje": "00:24",
@@ -2339,7 +2339,7 @@
       "chuva_36h": 24.2,
       "chuva_48h": 24.2,
       "chuva_96h": 24.2,
-      "ultima_leitura": "2026-12-18 12:29:33",
+      "ultima_leitura": "2026-12-18 12:53:00",
       "online": true,
       "ranking": 1,
       "tipo": "pluviometrica",
@@ -2355,13 +2355,13 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA6",
       "lat": -22.527074,
       "lon": -41.957646,
-      "temp_atual": 26.9,
-      "sensacao_atual": 30.3,
+      "temp_atual": 27.1,
+      "sensacao_atual": 31.0,
       "temp_max_hoje": 27.5,
       "hora_temp_max_hoje": "11:39",
       "temp_min_hoje": 21.9,
       "hora_temp_min_hoje": "00:34",
-      "temp_media_hoje": 23.7,
+      "temp_media_hoje": 23.8,
       "sensacao_max_hoje": 31.9,
       "hora_sensacao_max_hoje": "11:39",
       "sensacao_min_hoje": 22.7,
@@ -2450,8 +2450,8 @@
         {
           "hora": "12:00",
           "temp": 26.9,
-          "temp_max": 27.1,
-          "temp_min": 26.7
+          "temp_max": 27.3,
+          "temp_min": 26.6
         }
       ],
       "temp_ultimos_7d": [
@@ -2544,20 +2544,20 @@
       "hora_ic_max_hoje": "11:39",
       "temp_pico_ic_hoje": 27.4,
       "ur_pico_ic_hoje": 86,
-      "vento_atual": 4.7,
-      "rajada_atual": 9.3,
-      "vento_dir_graus": 65,
-      "vento_dir_cardinal": "ENE",
-      "vento_max_hoje": 9.7,
-      "hora_vento_max_hoje": "11:59",
+      "vento_atual": 2.6,
+      "rajada_atual": 7.2,
+      "vento_dir_graus": 84,
+      "vento_dir_cardinal": "L",
+      "vento_max_hoje": 10.8,
+      "hora_vento_max_hoje": "12:24",
       "rajada_max_hoje": 14.8,
       "hora_rajada_max_hoje": "11:49",
       "vento_max_24h": 15.8,
       "rajada_max_24h": 21.9,
-      "umidade_atual": 87.0,
-      "pressao_atual": 1006.23,
+      "umidade_atual": 88.0,
+      "pressao_atual": 1006.33,
       "uv_atual": 3.0,
-      "radiacao_solar": 316.6,
+      "radiacao_solar": 387.0,
       "chuva_hoje": 0.0,
       "chuva_taxa_atual": 0.0,
       "inicio_chuva_hoje": null,
@@ -2569,7 +2569,7 @@
       "chuva_36h": 13.7,
       "chuva_48h": 24.4,
       "chuva_96h": 24.4,
-      "ultima_leitura": "2026-12-18 12:29:45",
+      "ultima_leitura": "2026-12-18 12:52:57",
       "online": true,
       "ranking": 2,
       "tipo": "pluviometrica",
@@ -2715,7 +2715,7 @@
           "hora": "12:00",
           "temp": 25.6,
           "temp_max": 25.7,
-          "temp_min": 25.5
+          "temp_min": 25.4
         }
       ],
       "temp_ultimos_7d": [
@@ -2804,24 +2804,24 @@
           "hora_sens_min": "04:59"
         }
       ],
-      "ic_max_hoje": 27.2,
-      "hora_ic_max_hoje": "12:14",
+      "ic_max_hoje": 27.3,
+      "hora_ic_max_hoje": "12:52",
       "temp_pico_ic_hoje": 25.7,
-      "ur_pico_ic_hoje": 87,
-      "vento_atual": 18.0,
-      "rajada_atual": 22.0,
-      "vento_dir_graus": 151,
-      "vento_dir_cardinal": "SSE",
+      "ur_pico_ic_hoje": 88,
+      "vento_atual": 6.5,
+      "rajada_atual": 20.2,
+      "vento_dir_graus": 185,
+      "vento_dir_cardinal": "S",
       "vento_max_hoje": 18.7,
       "hora_vento_max_hoje": "11:44",
       "rajada_max_hoje": 22.0,
       "hora_rajada_max_hoje": "12:29",
       "vento_max_24h": 36.0,
       "rajada_max_24h": 38.5,
-      "umidade_atual": 87.0,
+      "umidade_atual": 88.0,
       "pressao_atual": 1011.01,
-      "uv_atual": 3.0,
-      "radiacao_solar": 401.8,
+      "uv_atual": 6.0,
+      "radiacao_solar": 689.9,
       "chuva_hoje": 0.0,
       "chuva_taxa_atual": 0.0,
       "inicio_chuva_hoje": null,
@@ -2833,7 +2833,7 @@
       "chuva_36h": 8.2,
       "chuva_48h": 18.1,
       "chuva_96h": 18.1,
-      "ultima_leitura": "2026-12-18 12:29:40",
+      "ultima_leitura": "2026-12-18 12:52:47",
       "online": true,
       "ranking": 4,
       "tipo": "pluviometrica",
@@ -3094,7 +3094,6 @@
       "chuva_pluvio_24h": 3.2,
       "chuva_pluvio_96h": 18.6,
       "chuva_pluvio_30d": 40.0,
-      "ranking": null,
       "historico_recente": [
         {
           "chuva": 0.0,
@@ -4248,7 +4247,8 @@
           "datetime_brt": "2026-12-17T16:15:00-03:00",
           "nivel": 1.67
         }
-      ]
+      ],
+      "ranking": null
     }
   ]
 }
