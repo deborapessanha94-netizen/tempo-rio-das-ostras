@@ -12,9 +12,12 @@ on:
         required: false
         default: ''
 
+# Todos os workflows que publicam na main compartilham esta fila: um por vez,
+# sem cancelar quem já está rodando e sem descartar quem está esperando.
 concurrency:
-  group: panorama-mensal-schedule
+  group: tempo-rio-das-ostras-main-writer
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: write
@@ -50,12 +53,4 @@ jobs:
 
       - name: Salvar Imagens, Vídeo, ZIP e Frontend Atualizados no Repositório
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ img/panorama/ templates/ js/panorama_mensal.js index.html
-          if ! git diff --cached --quiet; then
-            git commit -m "feat(panorama): retrospectiva mensal oficial do clima publicada [skip ci]"
-            git push origin main || (git fetch origin main && git merge -X theirs origin/main -m "merge panorama [skip ci]" && git push origin main)
-          else
-            echo "Nenhuma alteração para publicar."
-          fi
+          bash scripts/publish_main.sh "feat(panorama): retrospectiva mensal oficial do clima publicada [skip ci]" data/ img/panorama/ templates/ js/panorama_mensal.js index.html
