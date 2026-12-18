@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "17/12/2026 21h15min",
-  "coletado_em_brt": "17/12/2026 21:16",
-  "coletado_em_utc": "2026-12-18T00:16:51.641947+00:00",
+  "rindat_atualizacao": "17/12/2026 21h30min",
+  "coletado_em_brt": "17/12/2026 21:30",
+  "coletado_em_utc": "2026-12-18T00:30:58.392777+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -31,20 +31,20 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 0.0,
+    "cobertura_15min_100km_pct": 2.2,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 1.2,
-    "cobertura_60min_100km_pct": 5.0
+    "cobertura_60min_100km_pct": 5.3
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 99.8,
+    "dist_km": 72.6,
     "direcao": "N",
-    "azimute": 359.5,
-    "lat": -21.6293,
-    "lon": -41.954,
+    "azimute": 1.1,
+    "lat": -21.8742,
+    "lon": -41.9321,
     "janela": "Últimos 15 min",
-    "referencia": "Campos dos Goytacazes"
+    "referencia": "Macaé"
   },
   "foco_mais_proximo_60min": {
     "dist_km": 43.8,
@@ -64,6 +64,22 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 2.2,
+      "ativa_15km": false,
+      "ativa_30km": false,
+      "ativa_50km": false,
+      "mais_proximo_km": 72.6,
+      "mais_proximo_dir": "N",
+      "mais_proximo_ref": "Macaé"
+    },
+    {
+      "id": "15_30",
+      "layer": "raios0030",
+      "label": "15 a 30 min atrás",
+      "cor_hex": "#EAB308",
+      "cobertura_15km_pct": 0.0,
+      "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 0.0,
       "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
@@ -73,10 +89,10 @@
       "mais_proximo_ref": "Campos dos Goytacazes"
     },
     {
-      "id": "15_30",
-      "layer": "raios0030",
-      "label": "15 a 30 min atrás",
-      "cor_hex": "#EAB308",
+      "id": "30_45",
+      "layer": "raios0045",
+      "label": "30 a 45 min atrás",
+      "cor_hex": "#16A34A",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 1.2,
@@ -89,10 +105,10 @@
       "mais_proximo_ref": "Macaé"
     },
     {
-      "id": "30_45",
-      "layer": "raios0045",
-      "label": "30 a 45 min atrás",
-      "cor_hex": "#16A34A",
+      "id": "45_60",
+      "layer": "raios0060",
+      "label": "45 a 60 min atrás",
+      "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
@@ -103,22 +119,6 @@
       "mais_proximo_km": 90.7,
       "mais_proximo_dir": "N",
       "mais_proximo_ref": "Campos dos Goytacazes"
-    },
-    {
-      "id": "45_60",
-      "layer": "raios0060",
-      "label": "45 a 60 min atrás",
-      "cor_hex": "#06B6D4",
-      "cobertura_15km_pct": 0.0,
-      "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 2.5,
-      "ativa_15km": false,
-      "ativa_30km": false,
-      "ativa_50km": false,
-      "mais_proximo_km": 68.3,
-      "mais_proximo_dir": "N",
-      "mais_proximo_ref": "Macaé"
     }
   ],
   "municipios_entorno": [
@@ -285,9 +285,9 @@
     "menor_distancia_ref": "Macaé",
     "menor_distancia_hora": "20:30",
     "primeiro_registro_ativo": "21:15",
-    "ultimo_registro_ativo": "21:15",
-    "total_leituras": 11,
-    "leituras_com_raios": 1
+    "ultimo_registro_ativo": "21:30",
+    "total_leituras": 12,
+    "leituras_com_raios": 2
   },
   "historico_hoje": [
     {
@@ -476,6 +476,23 @@
       "mais_proximo_dir": "N",
       "mais_proximo_ref": "Campos dos Goytacazes",
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-17",
+      "data_br": "17/12/2026",
+      "hora_brt": "21:30",
+      "rindat_atualizacao": "17/12/2026 21h30min",
+      "nivel_risco": "OBSERVAÇÃO",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Moderada",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 1.2,
+      "mais_proximo_km": 72.6,
+      "mais_proximo_dir": "N",
+      "mais_proximo_ref": "Macaé",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -496,9 +513,9 @@
       "menor_distancia_ref": "Macaé",
       "menor_distancia_hora": "20:30",
       "primeiro_registro_ativo": "21:15",
-      "ultimo_registro_ativo": "21:15",
-      "total_leituras": 11,
-      "leituras_com_raios": 1
+      "ultimo_registro_ativo": "21:30",
+      "total_leituras": 12,
+      "leituras_com_raios": 2
     },
     {
       "data_iso": "2026-12-16",
