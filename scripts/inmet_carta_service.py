@@ -240,7 +240,7 @@ def _parse_inmet_analise_descricao(descricao, responsavel, dt_u, img_size=(900, 
     }
 
 
-def _build_inmet_resumo(cartas_out, now_u, online_ok, err_msg=None):
+def _build_inmet_resumo(cartas_out, now_u, online_ok, err_msg=None, status_override=None):
     age_hours = None
     emitida_raw = cartas_out[0].get("emitida_em_utc") if cartas_out else None
     if emitida_raw:
@@ -283,7 +283,7 @@ def _build_inmet_resumo(cartas_out, now_u, online_ok, err_msg=None):
         "total_cartas": sum(1 for c in cartas_out if c.get("imagem_local")),
         "fonte_cartas": "INMET (Análise Sinótica Oficial)",
         "portal_url": INMET_PORTAL_URL,
-        "portal_status": "ok" if online_ok else ("cache_fallback" if cartas_out else "unavailable"),
+        "portal_status": status_override or ("ok" if online_ok else ("cache_fallback" if cartas_out else "unavailable")),
         "portal_bloqueado_cloudflare": False,
         "erro_coleta": err_msg,
         "responsavel": c0_an.get("responsavel"),
@@ -310,37 +310,86 @@ def _png_size(raw_bytes):
     return (900, 999)
 
 
-def _fetch_inmet_json_resilient(url, ctx, headers, timeout=22, retries=3):
-    """Consulta JSON da API do INMET com preferencia IPv4, retentativas e fallback de proxy."""
-    candidates = [url]
+def _proxy_url_for(url):
     proxy_base = os.environ.get("INEA_PROXY_URL", "").strip()
-    if proxy_base:
-        quoted = urllib.parse.quote(url, safe="")
-        p_url = proxy_base.replace("{url}", quoted) if "{url}" in proxy_base else f"{proxy_base}{'&url=' if '?' in proxy_base else '?url='}{quoted}"
-        candidates.append(p_url)
+    if not proxy_base:
+        return None
+    quoted = urllib.parse.quote(url, safe="")
+    if "{url}" in proxy_base:
+        return proxy_base.replace("{url}", quoted)
+    sep = "&url=" if "?" in proxy_base else "?url="
+    return f"{proxy_base}{sep}{quoted}"
+
+
+def _fetch_inmet_bytes_resilient(url, ctx, headers, timeout=22, retries=3):
+    """Consulta a API do INMET com retentativas e proxy brasileiro.
+
+    O host de imagens (apicommet) responde 403 para IPs de nuvem
+    (GitHub Actions), entao nele o proxy vai primeiro; nos demais
+    hosts a rota direta vai primeiro e o proxy e o fallback.
+    Os logs mostram apenas host e erro, nunca a URL do proxy.
+    """
+    proxy_url = _proxy_url_for(url)
+    host = urllib.parse.urlparse(url).netloc
+    if "apicommet" in host and proxy_url:
+        candidates = [("proxy", proxy_url), ("direto", url)]
+    elif proxy_url:
+        candidates = [("direto", url), ("proxy", proxy_url)]
+    else:
+        candidates = [("direto", url)]
+        if "apicommet" in host:
+            print(f"[INMET SINÓTICA] INEA_PROXY_URL nao configurado; {host} costuma bloquear IP de nuvem (403).")
 
     orig_getaddrinfo = socket.getaddrinfo
 
-    def _ipv4_first_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
-        res = orig_getaddrinfo(host, port, family, type, proto, flags)
+    def _ipv4_first_getaddrinfo(host_, port, family=0, type=0, proto=0, flags=0):
+        res = orig_getaddrinfo(host_, port, family, type, proto, flags)
         v4 = [r for r in res if r[0] == socket.AF_INET]
         return v4 if v4 else res
 
     last_err = None
-    for cand in candidates:
+    for via, cand in candidates:
         for attempt in range(retries):
             try:
                 socket.getaddrinfo = _ipv4_first_getaddrinfo
                 req = urllib.request.Request(cand, headers=headers)
                 with urllib.request.urlopen(req, context=ctx, timeout=timeout) as resp:
-                    return json.loads(resp.read().decode("utf-8", errors="replace"))
+                    return resp.read()
             except Exception as exc:
                 last_err = exc
+                print(f"[INMET SINÓTICA] Falha via {via} em {host} (tentativa {attempt + 1}/{retries}): {exc}")
                 if attempt + 1 < retries:
                     time.sleep(2.0 * (attempt + 1))
             finally:
                 socket.getaddrinfo = orig_getaddrinfo
     raise last_err if last_err else RuntimeError("Falha ao consultar API do INMET")
+
+
+def _fetch_inmet_json_resilient(url, ctx, headers, timeout=22, retries=3):
+    raw = _fetch_inmet_bytes_resilient(url, ctx, headers, timeout=timeout, retries=retries)
+    return json.loads(raw.decode("utf-8", errors="replace"))
+
+
+def _extract_carta_png(raw):
+    """Aceita a imagem da carta em JSON base64 (lista/dict), data URI ou PNG cru (proxy)."""
+    if not raw:
+        return None
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":
+        return raw if len(raw) >= 30000 else None
+    try:
+        payload = json.loads(raw.decode("utf-8", errors="replace"))
+    except Exception:
+        return None
+    items = payload if isinstance(payload, list) else [payload]
+    for it in items:
+        if isinstance(it, dict) and it.get("base64"):
+            try:
+                dec = base64.b64decode(str(it["base64"]).split(",", 1)[-1])
+            except Exception:
+                continue
+            if len(dec) >= 30000 and dec[:8] == b"\x89PNG\r\n\x1a\n":
+                return dec
+    return None
 
 
 def _build_direct_cycle_candidates(now_u):
@@ -375,6 +424,8 @@ def fetch_and_analyze_inmet_cartas(now_utc=None):
         "Accept": "application/json, text/plain, */*",
         "Cache-Control": "no-cache",
         "Connection": "close",
+        "Referer": INMET_PORTAL_URL,
+        "Origin": "https://tempo.inmet.gov.br",
     }
 
     parsed_runs = []
@@ -419,13 +470,14 @@ def fetch_and_analyze_inmet_cartas(now_utc=None):
             raw_bytes = raw_path.read_bytes()
         else:
             try:
-                payload = _fetch_inmet_json_resilient(img_url, ctx, req_hdrs, timeout=24, retries=3)
-                if isinstance(payload, list) and payload and payload[0].get("base64"):
-                    b64 = str(payload[0]["base64"]).split(",", 1)[-1]
-                    dec = base64.b64decode(b64)
-                    if len(dec) >= 30000:
-                        raw_path.write_bytes(dec)
-                        raw_bytes = dec
+                raw_payload = _fetch_inmet_bytes_resilient(img_url, ctx, req_hdrs, timeout=30, retries=3)
+                dec = _extract_carta_png(raw_payload)
+                if dec:
+                    raw_path.write_bytes(dec)
+                    raw_bytes = dec
+                else:
+                    err_msg = err_msg or f"Resposta sem PNG valido para a carta {run['date_iso']} {hh} UTC"
+                    print(f"[INMET SINÓTICA] {err_msg} ({len(raw_payload or b'')} bytes recebidos).")
             except Exception as ei:
                 err_msg = err_msg or str(ei)
 
@@ -471,7 +523,20 @@ def fetch_and_analyze_inmet_cartas(now_utc=None):
                     pass
 
     if cartas_out:
-        resumo = _build_inmet_resumo(cartas_out, now_u, online_ok=True, err_msg=err_msg)
+        newest_expected = parsed_runs[0]["dt_u"] if parsed_runs else None
+        got_newest = bool(
+            newest_expected
+            and cartas_out[0].get("emitida_em_utc") == newest_expected.isoformat()
+        )
+        status_override = None if got_newest else "degraded_cache"
+        if not got_newest:
+            print(
+                f"[INMET SINÓTICA] Carta mais nova esperada ({newest_expected}) ainda nao obtida; "
+                f"mantendo {cartas_out[0].get('horario')} e tentando de novo na proxima execucao."
+            )
+        resumo = _build_inmet_resumo(
+            cartas_out, now_u, online_ok=got_newest, err_msg=err_msg, status_override=status_override
+        )
         print(f"[INMET SINÓTICA] Sincronizadas {len(cartas_out)} carta(s) oficiais ({cartas_out[0]['horario']} · {cartas_out[0]['responsavel']}).")
         return cartas_out, resumo
 
