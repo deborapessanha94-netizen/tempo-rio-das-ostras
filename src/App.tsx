@@ -2245,8 +2245,8 @@ export default function App() {
           </div>
         )}
 
-        {/* Mobile Active Tab Bar */}
-        <div className="w-full lg:hidden flex items-center justify-between gap-2.5 bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl px-3.5 py-2.5">
+        {/* Mobile Active Tab Bar (sticky para acompanhar a rolagem da página) */}
+        <div className="w-full lg:hidden sticky top-[calc(3.5rem+env(safe-area-inset-top,0px)+0.35rem)] sm:top-[calc(4rem+env(safe-area-inset-top,0px)+0.35rem)] z-[38] flex items-center justify-between gap-2.5 bg-white/95 dark:bg-[#14213D]/95 backdrop-blur-md border border-[#E5E5E5] dark:border-[#233354] rounded-xl px-3.5 py-2.5 shadow-md">
           <div className="flex items-center gap-2 min-w-0">
             <activeTabItem.icon className="w-4 h-4 text-[#FF8244] shrink-0" />
             <div className="truncate">
@@ -2307,7 +2307,7 @@ export default function App() {
         {/* Mobile Drawer Backdrop */}
         {mobileMenuOpen && (
           <div
-            className="fixed inset-0 z-30 bg-black/45 backdrop-blur-[1px] lg:hidden"
+            className="fixed inset-0 z-[36] bg-black/45 backdrop-blur-[1px] lg:hidden"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
@@ -2316,8 +2316,10 @@ export default function App() {
         {/* Vertical Tabs Navigation Sidebar */}
         <aside
           className={`${
-            mobileMenuOpen ? 'block relative z-40' : 'hidden'
-          } lg:block w-full lg:w-72 xl:w-[19rem] shrink-0 lg:sticky lg:top-[5.25rem] lg:self-start`}
+            mobileMenuOpen
+              ? 'fixed inset-x-3 sm:inset-x-8 top-[calc(7.35rem+env(safe-area-inset-top,0px))] sm:top-[calc(7.85rem+env(safe-area-inset-top,0px))] z-[39] max-h-[calc(100dvh-8.5rem-env(safe-area-inset-top,0px))] overflow-y-auto shadow-2xl rounded-2xl'
+              : 'hidden'
+          } lg:block lg:inset-auto lg:z-auto lg:max-h-none lg:overflow-visible lg:shadow-none w-auto lg:w-72 xl:w-[19rem] shrink-0 lg:sticky lg:top-[5.25rem] lg:self-start`}
         >
           <nav
             aria-label="Abas principais do portal"
@@ -2426,6 +2428,9 @@ export default function App() {
                               onClick={() => {
                                 setSubForTab(item.id, sub.id);
                                 setMobileMenuOpen(false);
+                                if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }
                               }}
                               className={`w-full text-left px-3 py-1.5 rounded-md text-xs transition-colors cursor-pointer ${
                                 isSubActive
