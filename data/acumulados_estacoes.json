@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2026-12-18 12:29:49",
+  "atualizacao": "2026-12-18 12:39:18",
   "total_estacoes": 8,
   "total_pluviometricas": 7,
   "total_hidrologicas": 1,
@@ -47,6 +47,7 @@
     "chuva_pluvio_24h": 3.2,
     "chuva_pluvio_96h": 18.6,
     "chuva_pluvio_30d": 40.0,
+    "ranking": null,
     "historico_recente": [
       {
         "chuva": 0.0,
@@ -1200,8 +1201,7 @@
         "datetime_brt": "2026-12-17T16:15:00-03:00",
         "nivel": 1.67
       }
-    ],
-    "ranking": null
+    ]
   },
   "estacoes_pluviometricas": [
     {
@@ -3094,6 +3094,7 @@
       "chuva_pluvio_24h": 3.2,
       "chuva_pluvio_96h": 18.6,
       "chuva_pluvio_30d": 40.0,
+      "ranking": null,
       "historico_recente": [
         {
           "chuva": 0.0,
@@ -4247,8 +4248,7 @@
           "datetime_brt": "2026-12-17T16:15:00-03:00",
           "nivel": 1.67
         }
-      ],
-      "ranking": null
+      ]
     }
   ]
 }
