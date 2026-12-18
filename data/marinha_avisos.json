@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "18/12/2026 às 12:38h BRT",
-  "atualizacao_utc": "2026-12-18T15:38:44.827854+00:00",
+  "atualizacao_brt": "18/12/2026 às 12:42h BRT",
+  "atualizacao_utc": "2026-12-18T15:42:21.271145+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 0,
   "avisos_ativos": [],
@@ -31,7 +31,7 @@
       "horario": "17/12 12 UTC",
       "hora_utc": "12 UTC",
       "emitida_em_utc": "2026-12-17T12:00:00+00:00",
-      "responsavel": "Ana Wilke",
+      "responsavel": "Equipe INMET",
       "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
       "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-17/12:00",
       "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
@@ -39,8 +39,8 @@
       "analise": {
         "versao_analise": 3,
         "fonte_carta": "INMET (Análise Sinótica Oficial)",
-        "responsavel": "Ana Wilke",
-        "descricao_oficial": "Na análise da carta sinótica de superfície, observa-se que a Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 2°N e 0° sobre o Oceano Atlântico. Sobre o Oceano Pacífico, esse sistema posiciona-se entre 0°N e 1°N. Observa-se, ainda, a presença de cavados invertidos próximos à costa do Peru no Oceano Pacífico. Também observa-se um cavado entre o norte da Argentina e oeste do Paraguai. No Oceano Atlântico, identifica-se um cavado a leste da Região Sul do Brasil, entre os paralelos de 30 e 40°W. Ainda, sobre o Oceano Atlântico, a leste da Região Sudeste do Brasil, nas proximidades do litoral do Rio de Janeiro e do Espírito Santo, identifica-se um centro de baixa pressão, com pressão central de 1012 hPa. Sobre o setor leste das Regiões Sul e Sudeste do Brasil, observa-se uma área de alta pressão, com núcleo de 1015 hPa. No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com núcleo fora do domínio da carta. Verifica-se também a presença de outros três sistemas frontais, posicionados ao sul de 30°S, centrados em 40°S/58°W, 47°S/52°W e 57°S/35°W, com núcleos respectivos de 993 hPa, 998 hPa e 969 hPa. Nota-se outro centro de baixa pressão sobre o Oceano Pacífico associado a outro sistema frontal, centrado em 42°S/90°W e núcleo de 999 hPa. O Anticiclone Subtropical do Atlântico Sul (ASAS) encontra-se centrado em 16°S/22°W, com núcleo de 1016 hPa e o Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado fora do domínio desta carta.",
+        "responsavel": "Equipe INMET",
+        "descricao_oficial": "",
         "dimensoes": "900x999",
         "frente_fria_pixels_se": null,
         "frente_fria_pixels_rj_delta": null,
@@ -51,59 +51,83 @@
         "cavado_sudeste": false,
         "cavado_rj_texto": "",
         "frente_rj_texto": "",
-        "frente_sul_texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com núcleo fora do domínio da carta.",
+        "frente_sul_texto": "",
         "pos_frontal_texto": "",
-        "zcit_ativa": true,
-        "zcit_faixa": "2°N e 0° sobre o Oceano Atlântico",
-        "altas": [
-          {
-            "hpa": 1016,
-            "lat": -16.0,
-            "lon": -22.0,
-            "nome": "ASAS"
-          }
-        ],
+        "zcit_ativa": false,
+        "zcit_faixa": "03°N a 07°N no Atlântico",
+        "altas": [],
         "baixas": [],
-        "alta_dominante": {
-          "hpa": 1016,
-          "lat": -16.0,
-          "lon": -22.0,
-          "nome": "ASAS"
-        },
+        "alta_dominante": null,
         "alta_inibidora": null,
         "bch_info": null,
-        "asas_info": {
-          "coord": "16°S/22°W",
-          "lat": -16.0,
-          "lon": -22.0,
-          "hpa": 1016,
-          "texto": "O Anticiclone Subtropical do Atlântico Sul (ASAS) encontra-se centrado em 16°S/22°W, com núcleo de 1016 hPa e o Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado fora do domínio desta carta."
-        },
-        "asps_info": {
-          "coord": "16°S/22°W",
-          "lat": -16.0,
-          "lon": -22.0,
-          "hpa": 1016,
-          "texto": "O Anticiclone Subtropical do Atlântico Sul (ASAS) encontra-se centrado em 16°S/22°W, com núcleo de 1016 hPa e o Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado fora do domínio desta carta."
-        },
+        "asas_info": null,
+        "asps_info": null,
         "baixa_continental_hpa": [],
         "ciclones_frontais": [],
         "ciclones_sul_profundos": [],
         "cavados_interior_texto": [],
-        "classificacao_sinotica": "ASAS (1016 hPa) / Circulação Marítima (INMET)",
-        "resumo_tecnico": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1016 hPa)) sem frente fria sobre o RJ."
+        "classificacao_sinotica": "ASAS / Circulação Marítima (INMET)",
+        "resumo_tecnico": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ."
+      }
+    },
+    {
+      "ordem": 2,
+      "mais_recente": false,
+      "fonte": "INMET",
+      "arquivo": "INMET_2026121700.png",
+      "data_carta": "17/12/2026",
+      "horario": "17/12 00 UTC",
+      "hora_utc": "00 UTC",
+      "emitida_em_utc": "2026-12-17T00:00:00+00:00",
+      "responsavel": "Equipe INMET",
+      "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
+      "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-17/00:00",
+      "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
+      "imagem_local": "img/marinha/carta_sinotica_2.png",
+      "analise": {
+        "versao_analise": 3,
+        "fonte_carta": "INMET (Análise Sinótica Oficial)",
+        "responsavel": "Equipe INMET",
+        "descricao_oficial": "",
+        "dimensoes": "900x999",
+        "frente_fria_pixels_se": null,
+        "frente_fria_pixels_rj_delta": null,
+        "frente_fria_dist_rj_km": null,
+        "frente_fria_na_area_delta": false,
+        "frente_fria_no_sudeste": false,
+        "cavado_litoral_rj": false,
+        "cavado_sudeste": false,
+        "cavado_rj_texto": "",
+        "frente_rj_texto": "",
+        "frente_sul_texto": "",
+        "pos_frontal_texto": "",
+        "zcit_ativa": false,
+        "zcit_faixa": "03°N a 07°N no Atlântico",
+        "altas": [],
+        "baixas": [],
+        "alta_dominante": null,
+        "alta_inibidora": null,
+        "bch_info": null,
+        "asas_info": null,
+        "asps_info": null,
+        "baixa_continental_hpa": [],
+        "ciclones_frontais": [],
+        "ciclones_sul_profundos": [],
+        "cavados_interior_texto": [],
+        "classificacao_sinotica": "ASAS / Circulação Marítima (INMET)",
+        "resumo_tecnico": "Análise INMET (17/12/2026 00Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ."
       }
     }
   ],
   "cartas_sinoticas_resumo": {
     "disponivel": true,
-    "total_cartas": 1,
+    "total_cartas": 2,
     "fonte_cartas": "INMET (Análise Sinótica Oficial)",
     "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
     "portal_status": "degraded_cache",
     "portal_bloqueado_cloudflare": false,
-    "erro_coleta": "HTTP Error 403: Forbidden",
-    "responsavel": "Ana Wilke",
+    "erro_coleta": "<urlopen error timed out>",
+    "responsavel": "Equipe INMET",
     "ciclos_esperados_utc": [
       "00HMG (00 UTC)",
       "12HMG (12 UTC)"
@@ -120,6 +144,6 @@
     "frente_fria_no_sudeste": false,
     "frente_fria_dist_atual_km": null,
     "frente_fria_dist_anterior_km": null,
-    "evolucao_sinotica": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1016 hPa)) sem frente fria sobre o RJ."
+    "evolucao_sinotica": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ."
   }
 }
