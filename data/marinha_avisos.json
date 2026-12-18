@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "17/12/2026 às 20:35h BRT",
-  "atualizacao_utc": "2026-12-17T23:35:37.536670+00:00",
+  "atualizacao_brt": "17/12/2026 às 21:15h BRT",
+  "atualizacao_utc": "2026-12-18T00:15:19.311445+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 0,
   "avisos_ativos": [],
@@ -31,7 +31,7 @@
       "horario": "17/12 12 UTC",
       "hora_utc": "12 UTC",
       "emitida_em_utc": "2026-12-17T12:00:00+00:00",
-      "responsavel": "Equipe INMET",
+      "responsavel": "Ana Wilke",
       "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
       "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-17/12:00",
       "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
@@ -39,8 +39,8 @@
       "analise": {
         "versao_analise": 3,
         "fonte_carta": "INMET (Análise Sinótica Oficial)",
-        "responsavel": "Equipe INMET",
-        "descricao_oficial": "",
+        "responsavel": "Ana Wilke",
+        "descricao_oficial": "Na análise da carta sinótica de superfície, observa-se que a Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 2°N e 0° sobre o Oceano Atlântico. Sobre o Oceano Pacífico, esse sistema posiciona-se entre 0°N e 1°N. Observa-se, ainda, a presença de cavados invertidos próximos à costa do Peru no Oceano Pacífico. Também observa-se um cavado entre o norte da Argentina e oeste do Paraguai. No Oceano Atlântico, identifica-se um cavado a leste da Região Sul do Brasil, entre os paralelos de 30 e 40°W. Ainda, sobre o Oceano Atlântico, a leste da Região Sudeste do Brasil, nas proximidades do litoral do Rio de Janeiro e do Espírito Santo, identifica-se um centro de baixa pressão, com pressão central de 1012 hPa. Sobre o setor leste das Regiões Sul e Sudeste do Brasil, observa-se uma área de alta pressão, com núcleo de 1015 hPa. No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com núcleo fora do domínio da carta. Verifica-se também a presença de outros três sistemas frontais, posicionados ao sul de 30°S, centrados em 40°S/58°W, 47°S/52°W e 57°S/35°W, com núcleos respectivos de 993 hPa, 998 hPa e 969 hPa. Nota-se outro centro de baixa pressão sobre o Oceano Pacífico associado a outro sistema frontal, centrado em 42°S/90°W e núcleo de 999 hPa. O Anticiclone Subtropical do Atlântico Sul (ASAS) encontra-se centrado em 16°S/22°W, com núcleo de 1016 hPa e o Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado fora do domínio desta carta.",
         "dimensoes": "900x999",
         "frente_fria_pixels_se": null,
         "frente_fria_pixels_rj_delta": null,
@@ -51,23 +51,47 @@
         "cavado_sudeste": false,
         "cavado_rj_texto": "",
         "frente_rj_texto": "",
-        "frente_sul_texto": "",
+        "frente_sul_texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com núcleo fora do domínio da carta.",
         "pos_frontal_texto": "",
-        "zcit_ativa": false,
-        "zcit_faixa": "03°N a 07°N no Atlântico",
-        "altas": [],
+        "zcit_ativa": true,
+        "zcit_faixa": "2°N e 0° sobre o Oceano Atlântico",
+        "altas": [
+          {
+            "hpa": 1016,
+            "lat": -16.0,
+            "lon": -22.0,
+            "nome": "ASAS"
+          }
+        ],
         "baixas": [],
-        "alta_dominante": null,
+        "alta_dominante": {
+          "hpa": 1016,
+          "lat": -16.0,
+          "lon": -22.0,
+          "nome": "ASAS"
+        },
         "alta_inibidora": null,
         "bch_info": null,
-        "asas_info": null,
-        "asps_info": null,
+        "asas_info": {
+          "coord": "16°S/22°W",
+          "lat": -16.0,
+          "lon": -22.0,
+          "hpa": 1016,
+          "texto": "O Anticiclone Subtropical do Atlântico Sul (ASAS) encontra-se centrado em 16°S/22°W, com núcleo de 1016 hPa e o Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado fora do domínio desta carta."
+        },
+        "asps_info": {
+          "coord": "16°S/22°W",
+          "lat": -16.0,
+          "lon": -22.0,
+          "hpa": 1016,
+          "texto": "O Anticiclone Subtropical do Atlântico Sul (ASAS) encontra-se centrado em 16°S/22°W, com núcleo de 1016 hPa e o Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado fora do domínio desta carta."
+        },
         "baixa_continental_hpa": [],
         "ciclones_frontais": [],
         "ciclones_sul_profundos": [],
         "cavados_interior_texto": [],
-        "classificacao_sinotica": "ASAS / Circulação Marítima (INMET)",
-        "resumo_tecnico": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ."
+        "classificacao_sinotica": "ASAS (1016 hPa) / Circulação Marítima (INMET)",
+        "resumo_tecnico": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1016 hPa)) sem frente fria sobre o RJ."
       }
     },
     {
@@ -79,7 +103,7 @@
       "horario": "17/12 00 UTC",
       "hora_utc": "00 UTC",
       "emitida_em_utc": "2026-12-17T00:00:00+00:00",
-      "responsavel": "Equipe INMET",
+      "responsavel": "Mercio Aranha",
       "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
       "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-17/00:00",
       "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
@@ -87,35 +111,84 @@
       "analise": {
         "versao_analise": 3,
         "fonte_carta": "INMET (Análise Sinótica Oficial)",
-        "responsavel": "Equipe INMET",
-        "descricao_oficial": "",
+        "responsavel": "Mercio Aranha",
+        "descricao_oficial": "Na análise da carta sinótica de superfície, observa-se que a Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 5°N e 7°N sobre o Oceano Atlântico. Sobre o Oceano Pacífico, esse sistema posiciona-se entre 0°N e 1°N. Observa-se, ainda, a presença de cavados invertidos próximos à costa do Peru e do Chile, sobre o Oceano Pacífico. No Oceano Atlântico, identifica-se um cavado a leste da Região Sul do Brasil, com eixo centrado aproximadamente em 40°W. Sobre o continente sul-americano, também são observados cavados, um deles localizado próximo à costa da Argentina e outros posicionados mais ao norte, sobre o setor centro-norte do país. Sobre o Oceano Atlântico, a leste da Região Sudeste do Brasil, nas proximidades do litoral do Rio de Janeiro e do Espírito Santo, identifica-se um centro de baixa pressão, com pressão central de 1011 hPa. Sobre o setor leste da Região Sul do Brasil, observa-se uma área de alta pressão, com núcleo de 1014 hPa. No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W. Ainda sobre o Oceano Atlântico, verifica-se a presença de outros dois sistemas frontais, posicionados ao sul de 45°S. Um desses sistemas apresenta um ramo frontal frio que se estende em direção ao norte da província de Santa Cruz, na Argentina. O Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado em torno de 24°S/90°W, com pressão central de 1016 hPa. Por sua vez, o Anticiclone Subtropical do Atlântico Sul (ASAS) apresenta seu centro posicionado a leste de 20°W, permanecendo fora do domínio geográfico desta carta sinótica.",
         "dimensoes": "900x999",
         "frente_fria_pixels_se": null,
         "frente_fria_pixels_rj_delta": null,
-        "frente_fria_dist_rj_km": null,
+        "frente_fria_dist_rj_km": 2117.9,
         "frente_fria_na_area_delta": false,
         "frente_fria_no_sudeste": false,
         "cavado_litoral_rj": false,
         "cavado_sudeste": false,
         "cavado_rj_texto": "",
         "frente_rj_texto": "",
-        "frente_sul_texto": "",
+        "frente_sul_texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W.",
         "pos_frontal_texto": "",
-        "zcit_ativa": false,
-        "zcit_faixa": "03°N a 07°N no Atlântico",
-        "altas": [],
-        "baixas": [],
-        "alta_dominante": null,
+        "zcit_ativa": true,
+        "zcit_faixa": "5°N e 7°N sobre o Oceano Atlântico",
+        "altas": [
+          {
+            "hpa": null,
+            "lat": null,
+            "lon": null,
+            "nome": "ASAS"
+          }
+        ],
+        "baixas": [
+          {
+            "hpa": 996,
+            "lat": -40.0,
+            "lon": -33.0,
+            "nome": "Ciclone Frontal"
+          }
+        ],
+        "alta_dominante": {
+          "hpa": null,
+          "lat": null,
+          "lon": null,
+          "nome": "ASAS"
+        },
         "alta_inibidora": null,
         "bch_info": null,
-        "asas_info": null,
-        "asps_info": null,
+        "asas_info": {
+          "coord": null,
+          "lat": null,
+          "lon": null,
+          "hpa": null,
+          "texto": "Por sua vez, o Anticiclone Subtropical do Atlântico Sul (ASAS) apresenta seu centro posicionado a leste de 20°W, permanecendo fora do domínio geográfico desta carta sinótica."
+        },
+        "asps_info": {
+          "coord": "24°S/90°W",
+          "lat": -24.0,
+          "lon": -90.0,
+          "hpa": 1016,
+          "texto": "O Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado em torno de 24°S/90°W, com pressão central de 1016 hPa."
+        },
         "baixa_continental_hpa": [],
-        "ciclones_frontais": [],
-        "ciclones_sul_profundos": [],
+        "ciclones_frontais": [
+          {
+            "coord": "40°S/33°W",
+            "lat": -40.0,
+            "lon": -33.0,
+            "hpa": 996,
+            "dist_rj_km": 2117.9,
+            "texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W."
+          }
+        ],
+        "ciclones_sul_profundos": [
+          {
+            "coord": "40°S/33°W",
+            "lat": -40.0,
+            "lon": -33.0,
+            "hpa": 996,
+            "dist_rj_km": 2117.9,
+            "texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W."
+          }
+        ],
         "cavados_interior_texto": [],
         "classificacao_sinotica": "ASAS / Circulação Marítima (INMET)",
-        "resumo_tecnico": "Análise INMET (17/12/2026 00Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ."
+        "resumo_tecnico": "Análise INMET (17/12/2026 00Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~2118 km)."
       }
     }
   ],
@@ -126,8 +199,8 @@
     "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
     "portal_status": "ok",
     "portal_bloqueado_cloudflare": false,
-    "erro_coleta": "<urlopen error timed out>",
-    "responsavel": "Equipe INMET",
+    "erro_coleta": null,
+    "responsavel": "Ana Wilke",
     "ciclos_esperados_utc": [
       "00HMG (00 UTC)",
       "12HMG (12 UTC)"
@@ -135,7 +208,7 @@
     "carta_atual_arquivo": "INMET_2026121712.png",
     "carta_atual_horario": "17/12 12 UTC",
     "carta_atual_emitida_utc": "2026-12-17T12:00:00+00:00",
-    "idade_horas": 11.6,
+    "idade_horas": 12.3,
     "desatualizada": false,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
@@ -143,7 +216,7 @@
     "cavado_litoral_rj": false,
     "frente_fria_no_sudeste": false,
     "frente_fria_dist_atual_km": null,
-    "frente_fria_dist_anterior_km": null,
-    "evolucao_sinotica": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ."
+    "frente_fria_dist_anterior_km": 2117.9,
+    "evolucao_sinotica": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1016 hPa)) sem frente fria sobre o RJ."
   }
 }
