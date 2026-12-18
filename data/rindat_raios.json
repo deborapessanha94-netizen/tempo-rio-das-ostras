@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "17/12/2026 20h30min",
-  "coletado_em_brt": "17/12/2026 20:38",
-  "coletado_em_utc": "2026-12-17T23:38:09.446538+00:00",
+  "rindat_atualizacao": "17/12/2026 21h15min",
+  "coletado_em_brt": "17/12/2026 21:16",
+  "coletado_em_utc": "2026-12-18T00:16:51.641947+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -19,10 +19,10 @@
     "lat": -22.5269,
     "lon": -41.945
   },
-  "nivel_risco": "NORMAL",
-  "nivel_titulo": "Sem atividade elétrica na última hora (raio de 50 km)",
-  "nivel_descricao": "A rede RINDAT não detectou descargas atmosféricas próximas a Rio das Ostras nos últimos 60 minutos.",
-  "tendencia_50km": "Sem atividade",
+  "nivel_risco": "OBSERVAÇÃO",
+  "nivel_titulo": "Instabilidades elétricas detectadas na região (30 a 50 km)",
+  "nivel_descricao": "Raios registrados na última hora no entorno regional, sem núcleo imediato sobre a área urbana de Rio das Ostras.",
+  "tendencia_50km": "Estável",
   "intensidade_15km": "Sem atividade",
   "intensidade_30km": "Fraca",
   "intensidade_50km": "Moderada",
@@ -31,29 +31,29 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 2.5,
+    "cobertura_15min_100km_pct": 0.0,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
-    "cobertura_60min_50km_pct": 0.0,
-    "cobertura_60min_100km_pct": 4.3
+    "cobertura_60min_50km_pct": 1.2,
+    "cobertura_60min_100km_pct": 5.0
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 68.3,
+    "dist_km": 99.8,
     "direcao": "N",
-    "azimute": 355.4,
-    "lat": -21.915,
-    "lon": -41.998,
+    "azimute": 359.5,
+    "lat": -21.6293,
+    "lon": -41.954,
     "janela": "Últimos 15 min",
-    "referencia": "Macaé"
+    "referencia": "Campos dos Goytacazes"
   },
   "foco_mais_proximo_60min": {
-    "dist_km": 59.8,
-    "direcao": "NNW",
-    "azimute": 341.4,
-    "lat": -22.0169,
-    "lon": -42.1298,
+    "dist_km": 43.8,
+    "direcao": "N",
+    "azimute": 349.8,
+    "lat": -22.1391,
+    "lon": -42.02,
     "janela": "Última hora",
-    "referencia": "Nova Friburgo"
+    "referencia": "Macaé"
   },
   "janelas": [
     {
@@ -64,13 +64,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 2.5,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 68.3,
+      "mais_proximo_km": 99.8,
       "mais_proximo_dir": "N",
-      "mais_proximo_ref": "Macaé"
+      "mais_proximo_ref": "Campos dos Goytacazes"
     },
     {
       "id": "15_30",
@@ -79,14 +79,14 @@
       "cor_hex": "#EAB308",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 0.9,
+      "cobertura_50km_pct": 1.2,
+      "cobertura_100km_pct": 4.1,
       "ativa_15km": false,
       "ativa_30km": false,
-      "ativa_50km": false,
-      "mais_proximo_km": 88.8,
-      "mais_proximo_dir": "NNW",
-      "mais_proximo_ref": "Nova Friburgo"
+      "ativa_50km": true,
+      "mais_proximo_km": 43.8,
+      "mais_proximo_dir": "N",
+      "mais_proximo_ref": "Macaé"
     },
     {
       "id": "30_45",
@@ -96,13 +96,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 1.0,
+      "cobertura_100km_pct": 0.8,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 86.6,
-      "mais_proximo_dir": "NNW",
-      "mais_proximo_ref": "Nova Friburgo"
+      "mais_proximo_km": 90.7,
+      "mais_proximo_dir": "N",
+      "mais_proximo_ref": "Campos dos Goytacazes"
     },
     {
       "id": "45_60",
@@ -112,13 +112,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 2.2,
+      "cobertura_100km_pct": 2.5,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 59.8,
-      "mais_proximo_dir": "NNW",
-      "mais_proximo_ref": "Nova Friburgo"
+      "mais_proximo_km": 68.3,
+      "mais_proximo_dir": "N",
+      "mais_proximo_ref": "Macaé"
     }
   ],
   "municipios_entorno": [
@@ -155,6 +155,19 @@
       "lon": -42.5311,
       "dist_ro_km": 66.1,
       "direcao_ro": "WNW",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Fraca",
+      "intensidade_nivel": 1,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Campos dos Goytacazes",
+      "regiao": "Norte Fluminense",
+      "lat": -21.7545,
+      "lon": -41.3244,
+      "dist_ro_km": 107.1,
+      "direcao_ro": "NE",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
       "intensidade": "Fraca",
@@ -251,19 +264,6 @@
       "intensidade": "Sem atividade",
       "intensidade_nivel": 0,
       "status": "Sem registros"
-    },
-    {
-      "nome": "Campos dos Goytacazes",
-      "regiao": "Norte Fluminense",
-      "lat": -21.7545,
-      "lon": -41.3244,
-      "dist_ro_km": 107.1,
-      "direcao_ro": "NE",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Sem registros"
     }
   ],
   "tiles_lidos": 36,
@@ -271,23 +271,23 @@
   "resumo_hoje": {
     "data_iso": "2026-12-17",
     "data_br": "17/12/2026",
-    "teve_atividade_hoje": false,
+    "teve_atividade_hoje": true,
     "teve_atividade_municipio_15km": false,
-    "pico_nivel": "NORMAL",
+    "pico_nivel": "OBSERVAÇÃO",
     "pico_intensidade_15km": "Sem atividade",
     "pico_intensidade_50km": "Moderada",
     "pico_cobertura_15km_pct": 0.0,
     "hora_pico_15km": null,
-    "pico_cobertura_50km_pct": 0.0,
-    "hora_pico_50km": null,
+    "pico_cobertura_50km_pct": 1.2,
+    "hora_pico_50km": "21:15",
     "menor_distancia_km": 68.3,
     "menor_distancia_dir": "N",
     "menor_distancia_ref": "Macaé",
     "menor_distancia_hora": "20:30",
-    "primeiro_registro_ativo": null,
-    "ultimo_registro_ativo": null,
-    "total_leituras": 10,
-    "leituras_com_raios": 0
+    "primeiro_registro_ativo": "21:15",
+    "ultimo_registro_ativo": "21:15",
+    "total_leituras": 11,
+    "leituras_com_raios": 1
   },
   "historico_hoje": [
     {
@@ -459,29 +459,46 @@
       "mais_proximo_dir": "N",
       "mais_proximo_ref": "Macaé",
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-17",
+      "data_br": "17/12/2026",
+      "hora_brt": "21:15",
+      "rindat_atualizacao": "17/12/2026 21h15min",
+      "nivel_risco": "OBSERVAÇÃO",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Moderada",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 1.2,
+      "mais_proximo_km": 99.8,
+      "mais_proximo_dir": "N",
+      "mais_proximo_ref": "Campos dos Goytacazes",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
     {
       "data_iso": "2026-12-17",
       "data_br": "17/12/2026",
-      "teve_atividade_hoje": false,
+      "teve_atividade_hoje": true,
       "teve_atividade_municipio_15km": false,
-      "pico_nivel": "NORMAL",
+      "pico_nivel": "OBSERVAÇÃO",
       "pico_intensidade_15km": "Sem atividade",
       "pico_intensidade_50km": "Moderada",
       "pico_cobertura_15km_pct": 0.0,
       "hora_pico_15km": null,
-      "pico_cobertura_50km_pct": 0.0,
-      "hora_pico_50km": null,
+      "pico_cobertura_50km_pct": 1.2,
+      "hora_pico_50km": "21:15",
       "menor_distancia_km": 68.3,
       "menor_distancia_dir": "N",
       "menor_distancia_ref": "Macaé",
       "menor_distancia_hora": "20:30",
-      "primeiro_registro_ativo": null,
-      "ultimo_registro_ativo": null,
-      "total_leituras": 10,
-      "leituras_com_raios": 0
+      "primeiro_registro_ativo": "21:15",
+      "ultimo_registro_ativo": "21:15",
+      "total_leituras": 11,
+      "leituras_com_raios": 1
     },
     {
       "data_iso": "2026-12-16",
