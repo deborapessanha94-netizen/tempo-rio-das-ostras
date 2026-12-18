@@ -32,6 +32,10 @@ INMET_PORTAL_URL = "https://tempo.inmet.gov.br/AnaliseSituacaoAtual"
 INMET_ANALISES_URL = "https://apiprevmet3.inmet.gov.br/analises"
 INMET_CARTA_IMG_TMPL = "https://apicommet.inmet.gov.br/ANALISE/AS/analise/{date_iso}/{hh}:00"
 
+# Ultimas tentativas de coleta (via/host/resultado), p/ diagnostico no JSON publicado.
+# Nunca inclui a URL do proxy.
+_FETCH_ATTEMPTS = []
+
 RO_LAT = -22.5269
 RO_LON = -41.9450
 
@@ -286,6 +290,7 @@ def _build_inmet_resumo(cartas_out, now_u, online_ok, err_msg=None, status_overr
         "portal_status": status_override or ("ok" if online_ok else ("cache_fallback" if cartas_out else "unavailable")),
         "portal_bloqueado_cloudflare": False,
         "erro_coleta": err_msg,
+        "tentativas_coleta": _FETCH_ATTEMPTS[-8:],
         "responsavel": c0_an.get("responsavel"),
         "ciclos_esperados_utc": ["00HMG (00 UTC)", "12HMG (12 UTC)"],
         "carta_atual_arquivo": cartas_out[0].get("arquivo") if cartas_out else None,
@@ -339,6 +344,7 @@ def _fetch_inmet_bytes_resilient(url, ctx, headers, timeout=22, retries=3):
         candidates = [("direto", url)]
         if "apicommet" in host:
             print(f"[INMET SINÓTICA] INEA_PROXY_URL nao configurado; {host} costuma bloquear IP de nuvem (403).")
+            _FETCH_ATTEMPTS.append({"via": "proxy", "host": host, "resultado": "INEA_PROXY_URL nao configurado"})
 
     orig_getaddrinfo = socket.getaddrinfo
 
@@ -354,10 +360,13 @@ def _fetch_inmet_bytes_resilient(url, ctx, headers, timeout=22, retries=3):
                 socket.getaddrinfo = _ipv4_first_getaddrinfo
                 req = urllib.request.Request(cand, headers=headers)
                 with urllib.request.urlopen(req, context=ctx, timeout=timeout) as resp:
-                    return resp.read()
+                    body = resp.read()
+                    _FETCH_ATTEMPTS.append({"via": via, "host": host, "resultado": f"ok ({len(body)} bytes)"})
+                    return body
             except Exception as exc:
                 last_err = exc
                 print(f"[INMET SINÓTICA] Falha via {via} em {host} (tentativa {attempt + 1}/{retries}): {exc}")
+                _FETCH_ATTEMPTS.append({"via": via, "host": host, "resultado": str(exc)})
                 if attempt + 1 < retries:
                     time.sleep(2.0 * (attempt + 1))
             finally:
@@ -413,6 +422,7 @@ def fetch_and_analyze_inmet_cartas(now_utc=None):
     """Coleta e analisa as 2 últimas Cartas Sinóticas oficiais (00 UTC / 12 UTC) do INMET."""
 
     now_u = now_utc or datetime.now(timezone.utc)
+    _FETCH_ATTEMPTS.clear()
     IMG_MARINHA_DIR.mkdir(parents=True, exist_ok=True)
     CARTAS_RAW_DIR.mkdir(parents=True, exist_ok=True)
 
