@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "17/12 (Quinta-feira) a 24/12 (Quinta-feira)",
-  "emissao": "17/12/2026 às 20:14h",
-  "emissao_iso": "2026-12-17T20:14:21-03:00",
-  "generation_epoch_ms": 1797549261205,
-  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.66 m. Alerta Amarelo de Tempestade do INMET (nº 56729 e nº 56739) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Sexta-feira (18/12) e Sábado (19/12), há Alerta Amarelo de Tempestade do INMET (nº 56748 e nº 56742) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 35.2 mm (e 44.0 mm nos 8 dias), com máxima alcançando 36°C.",
+  "emissao": "17/12/2026 às 20:47h",
+  "emissao_iso": "2026-12-17T20:47:44-03:00",
+  "generation_epoch_ms": 1797551264974,
+  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.67 m. Alerta Amarelo de Tempestade do INMET (nº 56729 e nº 56739) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Sexta-feira (18/12) e Sábado (19/12), há Alerta Amarelo de Tempestade do INMET (nº 56748 e nº 56742) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 35.2 mm (e 43.5 mm nos 8 dias), com máxima alcançando 36°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
     "tem_alerta_severo": true,
     "tem_alerta_hoje": true,
-    "atualizacao_hora": "17/12/2026 às 20:17h",
+    "atualizacao_hora": "17/12/2026 às 21:07h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -48,9 +48,9 @@
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -105,9 +105,9 @@
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -116,7 +116,7 @@
           "rajada_faixa": "40 a 60 km/h",
           "rajada_pico_modelado_kmh": 33.5,
           "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
-          "direcao_pico": "Leste-Sudeste (ESE)",
+          "direcao_pico": "Leste (E)",
           "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
           "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
           "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -162,9 +162,9 @@
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -173,7 +173,7 @@
           "rajada_faixa": "40 a 60 km/h",
           "rajada_pico_modelado_kmh": 22.9,
           "horario_pico": "Entre 14h e 18h (pico por volta das 12:00)",
-          "direcao_pico": "Leste-Nordeste (ENE)",
+          "direcao_pico": "Leste (E)",
           "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
           "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
           "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -197,7 +197,7 @@
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
           "media_continua_modelos_mm": 2.2,
-          "teto_tempestade_alerta_mm": 5.2,
+          "teto_tempestade_alerta_mm": 3.2,
           "faixa_completa_txt": "2.2 mm",
           "taxa_horaria_pico": "< 5 mm/h",
           "janela_critica_horaria": "00:00 às 24:00h",
@@ -209,7 +209,7 @@
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "2.2 a 5.2 mm",
+              "volume_estimado": "2.2 a 3.2 mm",
               "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
             },
             "regiao_rural": {
@@ -219,9 +219,9 @@
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -253,32 +253,32 @@
         "granizo": false,
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
-          "media_continua_modelos_mm": 5.8,
+          "media_continua_modelos_mm": 6.4,
           "teto_tempestade_alerta_mm": 16.0,
-          "faixa_completa_txt": "5.8 mm",
+          "faixa_completa_txt": "6.4 mm",
           "taxa_horaria_pico": "< 5 mm/h",
           "janela_critica_horaria": "00:00 às 24:00h",
           "distribuicao_geografica": {
             "orla_costeira": {
               "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-              "volume_estimado": "4.3 a 6.4 mm",
+              "volume_estimado": "4.8 a 7.0 mm",
               "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "5.8 a 16.0 mm",
+              "volume_estimado": "6.4 a 16.0 mm",
               "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
             },
             "regiao_rural": {
               "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-              "volume_estimado": "7.2 a 8.7 mm",
+              "volume_estimado": "8.0 a 9.6 mm",
               "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -310,32 +310,32 @@
         "granizo": false,
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
-          "media_continua_modelos_mm": 0.9,
-          "teto_tempestade_alerta_mm": 3.2,
-          "faixa_completa_txt": "0.9 mm",
+          "media_continua_modelos_mm": 1.3,
+          "teto_tempestade_alerta_mm": 4.4,
+          "faixa_completa_txt": "1.3 mm",
           "taxa_horaria_pico": "< 5 mm/h",
-          "janela_critica_horaria": "00:00 às 18:00h",
+          "janela_critica_horaria": "00:00 às 24:00h",
           "distribuicao_geografica": {
             "orla_costeira": {
               "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-              "volume_estimado": "0.7 a 1.0 mm",
+              "volume_estimado": "1.0 a 1.4 mm",
               "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "0.9 a 3.2 mm",
+              "volume_estimado": "1.3 a 4.4 mm",
               "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
             },
             "regiao_rural": {
               "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-              "volume_estimado": "1.1 a 1.4 mm",
+              "volume_estimado": "1.6 a 2.0 mm",
               "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -367,32 +367,32 @@
         "granizo": false,
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
-          "media_continua_modelos_mm": 0.9,
-          "teto_tempestade_alerta_mm": 6.0,
-          "faixa_completa_txt": "0.9 mm",
+          "media_continua_modelos_mm": 0.5,
+          "teto_tempestade_alerta_mm": 1.6,
+          "faixa_completa_txt": "0.5 mm",
           "taxa_horaria_pico": "< 5 mm/h",
-          "janela_critica_horaria": "12:00 às 24:00h",
+          "janela_critica_horaria": "18:00 às 24:00h",
           "distribuicao_geografica": {
             "orla_costeira": {
               "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-              "volume_estimado": "0.7 a 1.0 mm",
+              "volume_estimado": "0.4 a 0.6 mm",
               "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "0.9 a 6.0 mm",
+              "volume_estimado": "0.5 a 1.6 mm",
               "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
             },
             "regiao_rural": {
               "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-              "volume_estimado": "1.1 a 1.4 mm",
+              "volume_estimado": "0.6 a 0.8 mm",
               "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -401,7 +401,7 @@
           "rajada_faixa": "Até 21 km/h",
           "rajada_pico_modelado_kmh": 20.6,
           "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
-          "direcao_pico": "Oeste-Noroeste (WNW)",
+          "direcao_pico": "Norte-Nordeste (NNE)",
           "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
           "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
           "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -424,32 +424,32 @@
         "granizo": false,
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
-          "media_continua_modelos_mm": 1.2,
-          "teto_tempestade_alerta_mm": 6.9,
-          "faixa_completa_txt": "1.2 mm",
+          "media_continua_modelos_mm": 0.1,
+          "teto_tempestade_alerta_mm": 0.8,
+          "faixa_completa_txt": "0.1 mm",
           "taxa_horaria_pico": "< 5 mm/h",
-          "janela_critica_horaria": "12:00 às 24:00h",
+          "janela_critica_horaria": "00:00 às 24:00h",
           "distribuicao_geografica": {
             "orla_costeira": {
               "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-              "volume_estimado": "0.9 a 1.3 mm",
+              "volume_estimado": "0.1 a 0.1 mm",
               "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "1.2 a 6.9 mm",
+              "volume_estimado": "0.1 a 0.8 mm",
               "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
             },
             "regiao_rural": {
               "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-              "volume_estimado": "1.5 a 1.8 mm",
+              "volume_estimado": "0.1 a 0.2 mm",
               "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -505,9 +505,9 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.66",
+          "cota_atual_m": "1.67",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.18 m",
+          "margem_segura_m": "1.17 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
@@ -562,9 +562,9 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.66",
+          "cota_atual_m": "1.67",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.18 m",
+          "margem_segura_m": "1.17 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
@@ -573,7 +573,7 @@
         "rajada_faixa": "40 a 60 km/h",
         "rajada_pico_modelado_kmh": 33.5,
         "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
-        "direcao_pico": "Leste-Sudeste (ESE)",
+        "direcao_pico": "Leste (E)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -587,13 +587,13 @@
     "sintese_tecnica_precisao": "Atenção para Alerta Laranja de Tempestade nº 56739 na janela 00:00 às 24:00h: média contínua estimada em 18.0 mm com teto convectivo de até 100 mm e rajadas de 60 a 100 km/h."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "17/12/2026 às 20:14h",
-    "emissao_iso": "2026-12-17T20:14:21-03:00",
-    "generation_epoch_ms": 1797549261205,
+    "emissao": "17/12/2026 às 20:47h",
+    "emissao_iso": "2026-12-17T20:47:44-03:00",
+    "generation_epoch_ms": 1797551264974,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
-      "media_mm": 3.9,
-      "max_mm": 6.1,
+      "media_mm": 9.1,
+      "max_mm": 13.2,
       "estacoes_ativas": 4
     },
     "inea_boletim_publicado_em": "17/12/2026 às 06h30",
@@ -3322,21 +3322,21 @@
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-17T23:16:31Z",
-      "captura_brt": "2026-12-17 20:16",
+      "captura_utc": "2026-12-18T00:06:54Z",
+      "captura_brt": "2026-12-17 21:06",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
-      "raios_50km": 0,
-      "dist_min_km": null,
-      "dir_min": null,
-      "ultimo_raio_brt": null,
-      "ultimo_raio_iso": null,
-      "atividade_ativa": false
+      "raios_50km": 2,
+      "dist_min_km": 37.6,
+      "dir_min": "N",
+      "ultimo_raio_brt": "20:57",
+      "ultimo_raio_iso": "2026-12-17T20:57:40-03:00",
+      "atividade_ativa": true
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-17T20:16:31-03:00",
+      "atualizado_em": "2026-12-17T21:06:54-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -3354,14 +3354,14 @@
         "gfs_seamless": {
           "nome": "NOAA GFS (13-25 km)",
           "daily_mm": {
-            "2026-12-17": 12.1,
-            "2026-12-18": 0.4,
-            "2026-12-19": 1.8,
-            "2026-12-20": 5.2,
-            "2026-12-21": 2.5,
-            "2026-12-22": 0.0,
-            "2026-12-23": 6.0,
-            "2026-12-24": 6.9
+            "2026-12-17": 13.9,
+            "2026-12-18": 4.3,
+            "2026-12-19": 3.9,
+            "2026-12-20": 3.2,
+            "2026-12-21": 8.7,
+            "2026-12-22": 4.4,
+            "2026-12-23": 1.6,
+            "2026-12-24": 0.8
           }
         },
         "icon_global": {
@@ -3379,7 +3379,7 @@
       }
     },
     "inmet_cosmo_meteograma_info": {
-      "rodada": "12 UTC",
+      "rodada": "cache",
       "y_max_mm": 35.0,
       "daily_mm": {
         "2026-12-17": 18.1,
@@ -3405,9 +3405,9 @@
         "2026-12-23": 0.0
       },
       "prob_p05_pct": {
-        "2026-12-17": 88,
         "2026-12-18": 5,
-        "2026-12-19": 58
+        "2026-12-19": 58,
+        "2026-12-20": 89
       },
       "probabilistico_nowcast": {
         "chuva_intensa": {
@@ -3416,14 +3416,14 @@
             "rotulo": "Sem destaque",
             "imagem_local": "img/cptec/mapa_prev_prob_24h_chuvaintensa.png",
             "url": "https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_24h_chuvaintensa.png",
-            "cabecalho_ocr": "Probabilidade de Chuva Intensa - 24 horas 2026121712 a 2026121812"
+            "cabecalho_ocr": "2026121712 8 2026121812"
           },
           "48h": {
             "nivel": 2.0,
             "rotulo": "Nível 2",
             "imagem_local": "img/cptec/mapa_prev_prob_48h_chuvaintensa.png",
             "url": "https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_48h_chuvaintensa.png",
-            "cabecalho_ocr": "Probabilidade de Chuva Intensa - 48 horas 2026121812 a 2026121912"
+            "cabecalho_ocr": "2026121812 8 2026121912"
           }
         },
         "tempo_severo": {
@@ -3432,31 +3432,33 @@
             "rotulo": "Nível 1",
             "imagem_local": "img/cptec/mapa_prev_prob_24h_temposevero.png",
             "url": "https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_24h_temposevero.png",
-            "cabecalho_ocr": "Probabilidade de Tempo Severo - 24 horas 2026121712 a 2026121812"
+            "cabecalho_ocr": "2026121712 8 2026121612. OS"
           },
           "48h": {
             "nivel": 1.0,
             "rotulo": "Nível 1",
             "imagem_local": "img/cptec/mapa_prev_prob_48h_temposevero.png",
             "url": "https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_48h_temposevero.png",
-            "cabecalho_ocr": "Probabilidade de Tempo Severo - 48 horas 2026121812 a 2026121912"
+            "cabecalho_ocr": "2026121812 8 2026121912 OS"
           }
         },
         "disponivel": true
       },
       "extremos_multimodel": {
         "tmax_diario_c": {
-          "2026-12-17": 22.8,
-          "2026-12-18": 26.6,
-          "2026-12-19": 29.5
+          "2026-12-17": 26.6,
+          "2026-12-18": 29.5,
+          "2026-12-19": 30.5
         },
         "tmin_diario_c": {
-          "2026-12-17": 18.7,
-          "2026-12-19": 20.6
+          "2026-12-18": 18.7,
+          "2026-12-19": 20.6,
+          "2026-12-20": 21.5
         },
         "ur_min_diario_pct": {
-          "2026-12-17": 57,
-          "2026-12-19": 57
+          "2026-12-18": 57,
+          "2026-12-19": 57,
+          "2026-12-20": 57
         },
         "prob_acum_50mm_7d_pct": 5,
         "prob_ur_menor_15_5d_pct": 0,
@@ -3478,8 +3480,8 @@
         "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
         "portal_status": "ok",
         "portal_bloqueado_cloudflare": false,
-        "erro_coleta": null,
-        "responsavel": "Ana Wilke",
+        "erro_coleta": "<urlopen error timed out>",
+        "responsavel": "Equipe INMET",
         "ciclos_esperados_utc": [
           "00HMG (00 UTC)",
           "12HMG (12 UTC)"
@@ -3487,7 +3489,7 @@
         "carta_atual_arquivo": "INMET_2026121712.png",
         "carta_atual_horario": "17/12 12 UTC",
         "carta_atual_emitida_utc": "2026-12-17T12:00:00+00:00",
-        "idade_horas": 11.3,
+        "idade_horas": 11.9,
         "desatualizada": false,
         "desatualizada_24h": false,
         "frente_fria_ativa_rj_delta": false,
@@ -3495,8 +3497,8 @@
         "cavado_litoral_rj": false,
         "frente_fria_no_sudeste": false,
         "frente_fria_dist_atual_km": null,
-        "frente_fria_dist_anterior_km": 2117.9,
-        "evolucao_sinotica": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1016 hPa)) sem frente fria sobre o RJ."
+        "frente_fria_dist_anterior_km": null,
+        "evolucao_sinotica": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ."
       },
       "cartas": [
         {
@@ -3508,7 +3510,7 @@
           "horario": "17/12 12 UTC",
           "hora_utc": "12 UTC",
           "emitida_em_utc": "2026-12-17T12:00:00+00:00",
-          "responsavel": "Ana Wilke",
+          "responsavel": "Equipe INMET",
           "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
           "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-17/12:00",
           "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
@@ -3516,8 +3518,8 @@
           "analise": {
             "versao_analise": 3,
             "fonte_carta": "INMET (Análise Sinótica Oficial)",
-            "responsavel": "Ana Wilke",
-            "descricao_oficial": "Na análise da carta sinótica de superfície, observa-se que a Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 2°N e 0° sobre o Oceano Atlântico. Sobre o Oceano Pacífico, esse sistema posiciona-se entre 0°N e 1°N. Observa-se, ainda, a presença de cavados invertidos próximos à costa do Peru no Oceano Pacífico. Também observa-se um cavado entre o norte da Argentina e oeste do Paraguai. No Oceano Atlântico, identifica-se um cavado a leste da Região Sul do Brasil, entre os paralelos de 30 e 40°W. Ainda, sobre o Oceano Atlântico, a leste da Região Sudeste do Brasil, nas proximidades do litoral do Rio de Janeiro e do Espírito Santo, identifica-se um centro de baixa pressão, com pressão central de 1012 hPa. Sobre o setor leste das Regiões Sul e Sudeste do Brasil, observa-se uma área de alta pressão, com núcleo de 1015 hPa. No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com núcleo fora do domínio da carta. Verifica-se também a presença de outros três sistemas frontais, posicionados ao sul de 30°S, centrados em 40°S/58°W, 47°S/52°W e 57°S/35°W, com núcleos respectivos de 993 hPa, 998 hPa e 969 hPa. Nota-se outro centro de baixa pressão sobre o Oceano Pacífico associado a outro sistema frontal, centrado em 42°S/90°W e núcleo de 999 hPa. O Anticiclone Subtropical do Atlântico Sul (ASAS) encontra-se centrado em 16°S/22°W, com núcleo de 1016 hPa e o Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado fora do domínio desta carta.",
+            "responsavel": "Equipe INMET",
+            "descricao_oficial": "",
             "dimensoes": "900x999",
             "frente_fria_pixels_se": null,
             "frente_fria_pixels_rj_delta": null,
@@ -3528,47 +3530,23 @@
             "cavado_sudeste": false,
             "cavado_rj_texto": "",
             "frente_rj_texto": "",
-            "frente_sul_texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com núcleo fora do domínio da carta.",
+            "frente_sul_texto": "",
             "pos_frontal_texto": "",
-            "zcit_ativa": true,
-            "zcit_faixa": "2°N e 0° sobre o Oceano Atlântico",
-            "altas": [
-              {
-                "hpa": 1016,
-                "lat": -16.0,
-                "lon": -22.0,
-                "nome": "ASAS"
-              }
-            ],
+            "zcit_ativa": false,
+            "zcit_faixa": "03°N a 07°N no Atlântico",
+            "altas": [],
             "baixas": [],
-            "alta_dominante": {
-              "hpa": 1016,
-              "lat": -16.0,
-              "lon": -22.0,
-              "nome": "ASAS"
-            },
+            "alta_dominante": null,
             "alta_inibidora": null,
             "bch_info": null,
-            "asas_info": {
-              "coord": "16°S/22°W",
-              "lat": -16.0,
-              "lon": -22.0,
-              "hpa": 1016,
-              "texto": "O Anticiclone Subtropical do Atlântico Sul (ASAS) encontra-se centrado em 16°S/22°W, com núcleo de 1016 hPa e o Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado fora do domínio desta carta."
-            },
-            "asps_info": {
-              "coord": "16°S/22°W",
-              "lat": -16.0,
-              "lon": -22.0,
-              "hpa": 1016,
-              "texto": "O Anticiclone Subtropical do Atlântico Sul (ASAS) encontra-se centrado em 16°S/22°W, com núcleo de 1016 hPa e o Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado fora do domínio desta carta."
-            },
+            "asas_info": null,
+            "asps_info": null,
             "baixa_continental_hpa": [],
             "ciclones_frontais": [],
             "ciclones_sul_profundos": [],
             "cavados_interior_texto": [],
-            "classificacao_sinotica": "ASAS (1016 hPa) / Circulação Marítima (INMET)",
-            "resumo_tecnico": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1016 hPa)) sem frente fria sobre o RJ."
+            "classificacao_sinotica": "ASAS / Circulação Marítima (INMET)",
+            "resumo_tecnico": "Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ."
           }
         },
         {
@@ -3580,7 +3558,7 @@
           "horario": "17/12 00 UTC",
           "hora_utc": "00 UTC",
           "emitida_em_utc": "2026-12-17T00:00:00+00:00",
-          "responsavel": "Mercio Aranha",
+          "responsavel": "Equipe INMET",
           "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
           "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-17/00:00",
           "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
@@ -3588,84 +3566,35 @@
           "analise": {
             "versao_analise": 3,
             "fonte_carta": "INMET (Análise Sinótica Oficial)",
-            "responsavel": "Mercio Aranha",
-            "descricao_oficial": "Na análise da carta sinótica de superfície, observa-se que a Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 5°N e 7°N sobre o Oceano Atlântico. Sobre o Oceano Pacífico, esse sistema posiciona-se entre 0°N e 1°N. Observa-se, ainda, a presença de cavados invertidos próximos à costa do Peru e do Chile, sobre o Oceano Pacífico. No Oceano Atlântico, identifica-se um cavado a leste da Região Sul do Brasil, com eixo centrado aproximadamente em 40°W. Sobre o continente sul-americano, também são observados cavados, um deles localizado próximo à costa da Argentina e outros posicionados mais ao norte, sobre o setor centro-norte do país. Sobre o Oceano Atlântico, a leste da Região Sudeste do Brasil, nas proximidades do litoral do Rio de Janeiro e do Espírito Santo, identifica-se um centro de baixa pressão, com pressão central de 1011 hPa. Sobre o setor leste da Região Sul do Brasil, observa-se uma área de alta pressão, com núcleo de 1014 hPa. No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W. Ainda sobre o Oceano Atlântico, verifica-se a presença de outros dois sistemas frontais, posicionados ao sul de 45°S. Um desses sistemas apresenta um ramo frontal frio que se estende em direção ao norte da província de Santa Cruz, na Argentina. O Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado em torno de 24°S/90°W, com pressão central de 1016 hPa. Por sua vez, o Anticiclone Subtropical do Atlântico Sul (ASAS) apresenta seu centro posicionado a leste de 20°W, permanecendo fora do domínio geográfico desta carta sinótica.",
+            "responsavel": "Equipe INMET",
+            "descricao_oficial": "",
             "dimensoes": "900x999",
             "frente_fria_pixels_se": null,
             "frente_fria_pixels_rj_delta": null,
-            "frente_fria_dist_rj_km": 2117.9,
+            "frente_fria_dist_rj_km": null,
             "frente_fria_na_area_delta": false,
             "frente_fria_no_sudeste": false,
             "cavado_litoral_rj": false,
             "cavado_sudeste": false,
             "cavado_rj_texto": "",
             "frente_rj_texto": "",
-            "frente_sul_texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W.",
+            "frente_sul_texto": "",
             "pos_frontal_texto": "",
-            "zcit_ativa": true,
-            "zcit_faixa": "5°N e 7°N sobre o Oceano Atlântico",
-            "altas": [
-              {
-                "hpa": null,
-                "lat": null,
-                "lon": null,
-                "nome": "ASAS"
-              }
-            ],
-            "baixas": [
-              {
-                "hpa": 996,
-                "lat": -40.0,
-                "lon": -33.0,
-                "nome": "Ciclone Frontal"
-              }
-            ],
-            "alta_dominante": {
-              "hpa": null,
-              "lat": null,
-              "lon": null,
-              "nome": "ASAS"
-            },
+            "zcit_ativa": false,
+            "zcit_faixa": "03°N a 07°N no Atlântico",
+            "altas": [],
+            "baixas": [],
+            "alta_dominante": null,
             "alta_inibidora": null,
             "bch_info": null,
-            "asas_info": {
-              "coord": null,
-              "lat": null,
-              "lon": null,
-              "hpa": null,
-              "texto": "Por sua vez, o Anticiclone Subtropical do Atlântico Sul (ASAS) apresenta seu centro posicionado a leste de 20°W, permanecendo fora do domínio geográfico desta carta sinótica."
-            },
-            "asps_info": {
-              "coord": "24°S/90°W",
-              "lat": -24.0,
-              "lon": -90.0,
-              "hpa": 1016,
-              "texto": "O Anticiclone Subtropical do Pacífico Sul (ASPS) encontra-se centrado em torno de 24°S/90°W, com pressão central de 1016 hPa."
-            },
+            "asas_info": null,
+            "asps_info": null,
             "baixa_continental_hpa": [],
-            "ciclones_frontais": [
-              {
-                "coord": "40°S/33°W",
-                "lat": -40.0,
-                "lon": -33.0,
-                "hpa": 996,
-                "dist_rj_km": 2117.9,
-                "texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W."
-              }
-            ],
-            "ciclones_sul_profundos": [
-              {
-                "coord": "40°S/33°W",
-                "lat": -40.0,
-                "lon": -33.0,
-                "hpa": 996,
-                "dist_rj_km": 2117.9,
-                "texto": "No Oceano Atlântico, observa-se, ainda, um sistema frontal em deslocamento a leste de 40°W, associado a um ciclone extratropical com pressão central de 996 hPa, posicionado em torno de 40°S/33°W."
-              }
-            ],
+            "ciclones_frontais": [],
+            "ciclones_sul_profundos": [],
             "cavados_interior_texto": [],
             "classificacao_sinotica": "ASAS / Circulação Marítima (INMET)",
-            "resumo_tecnico": "Análise INMET (17/12/2026 00Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~2118 km)."
+            "resumo_tecnico": "Análise INMET (17/12/2026 00Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ."
           }
         }
       ]
@@ -3675,7 +3604,8 @@
       "estagio": "Alerta",
       "estagio_indice": 2,
       "atualizado_em": "2026-12-17T20:16:31-03:00",
-      "url": "https://radartool.inea.rj.gov.br/radar-tool/"
+      "url": "https://radartool.inea.rj.gov.br/radar-tool/",
+      "cached_fallback": true
     },
     "hourly_modelos_hoje": {
       "data_iso": "2026-12-17",
@@ -3765,53 +3695,53 @@
       "2026-12-17T03": 0.12,
       "2026-12-17T04": 0.41,
       "2026-12-17T05": 0.55,
-      "2026-12-17T06": 0.52,
-      "2026-12-17T07": 0.54,
-      "2026-12-17T08": 0.57,
-      "2026-12-17T09": 0.59,
-      "2026-12-17T10": 1.15,
-      "2026-12-17T11": 1.12,
-      "2026-12-17T12": 2.43,
+      "2026-12-17T06": 0.51,
+      "2026-12-17T07": 0.53,
+      "2026-12-17T08": 0.56,
+      "2026-12-17T09": 0.58,
+      "2026-12-17T10": 1.13,
+      "2026-12-17T11": 1.1,
+      "2026-12-17T12": 2.42,
       "2026-12-17T13": 1.63,
       "2026-12-17T14": 1.81,
       "2026-12-17T15": 1.77,
-      "2026-12-17T16": 0.99,
+      "2026-12-17T16": 1.0,
       "2026-12-17T17": 0.87,
-      "2026-12-17T18": 0.76,
-      "2026-12-17T19": 0.83,
-      "2026-12-17T20": 0.25,
-      "2026-12-17T21": 0.11,
-      "2026-12-17T22": 0.03,
+      "2026-12-17T18": 0.74,
+      "2026-12-17T19": 0.91,
+      "2026-12-17T20": 0.28,
+      "2026-12-17T21": 0.12,
+      "2026-12-17T22": 0.04,
       "2026-12-17T23": 0.02,
-      "2026-12-18T00": 0.11,
-      "2026-12-18T01": 0.14,
-      "2026-12-18T02": 0.23,
+      "2026-12-18T00": 0.1,
+      "2026-12-18T01": 0.12,
+      "2026-12-18T02": 0.21,
       "2026-12-18T03": 0.11,
       "2026-12-18T04": 0.09,
-      "2026-12-18T05": 0.1,
-      "2026-12-18T06": 0.04,
-      "2026-12-18T07": 0.12,
+      "2026-12-18T05": 0.07,
+      "2026-12-18T06": 0.03,
+      "2026-12-18T07": 0.13,
       "2026-12-18T08": 0.46,
       "2026-12-18T09": 0.3,
       "2026-12-18T10": 0.06,
       "2026-12-18T11": 0.02,
-      "2026-12-18T12": 0.11,
-      "2026-12-18T13": 0.15,
-      "2026-12-18T14": 0.38,
-      "2026-12-18T15": 0.49,
-      "2026-12-18T16": 0.24,
-      "2026-12-18T17": 0.24,
-      "2026-12-18T18": 0.02,
-      "2026-12-18T19": 0.51,
-      "2026-12-18T20": 0.54,
+      "2026-12-18T12": 0.12,
+      "2026-12-18T13": 0.11,
+      "2026-12-18T14": 0.18,
+      "2026-12-18T15": 0.2,
+      "2026-12-18T16": 0.29,
+      "2026-12-18T17": 0.91,
+      "2026-12-18T18": 0.12,
+      "2026-12-18T19": 0.45,
+      "2026-12-18T20": 0.47,
       "2026-12-18T21": 0.02,
-      "2026-12-18T22": 0.26,
-      "2026-12-18T23": 0.26,
-      "2026-12-19T00": 0.16,
-      "2026-12-19T01": 1.12,
+      "2026-12-18T22": 0.22,
+      "2026-12-18T23": 0.22,
+      "2026-12-19T00": 0.15,
+      "2026-12-19T01": 1.07,
       "2026-12-19T02": 0.15,
-      "2026-12-19T03": 0.34,
-      "2026-12-19T04": 0.19,
+      "2026-12-19T03": 0.32,
+      "2026-12-19T04": 0.18,
       "2026-12-19T05": 0.04,
       "2026-12-19T06": 0.26,
       "2026-12-19T07": 0.04,
@@ -3823,19 +3753,19 @@
       "2026-12-19T13": 0.63,
       "2026-12-19T14": 0.1,
       "2026-12-19T15": 0.27,
-      "2026-12-19T16": 0.82,
-      "2026-12-19T17": 1.03,
-      "2026-12-19T18": 0.3,
-      "2026-12-19T19": 0.75,
-      "2026-12-19T20": 0.17,
-      "2026-12-19T21": 0.14,
-      "2026-12-19T22": 2.25,
-      "2026-12-19T23": 0.7,
-      "2026-12-20T00": 0.21,
-      "2026-12-20T01": 0.09,
+      "2026-12-19T16": 0.78,
+      "2026-12-19T17": 0.97,
+      "2026-12-19T18": 0.26,
+      "2026-12-19T19": 0.71,
+      "2026-12-19T20": 0.1,
+      "2026-12-19T21": 0.16,
+      "2026-12-19T22": 2.16,
+      "2026-12-19T23": 1.11,
+      "2026-12-20T00": 0.24,
+      "2026-12-20T01": 0.08,
       "2026-12-20T02": 0.04,
-      "2026-12-20T03": 0.04,
-      "2026-12-20T04": 0.02,
+      "2026-12-20T03": 0.13,
+      "2026-12-20T04": 0.11,
       "2026-12-20T05": 0.01,
       "2026-12-20T06": 0.03,
       "2026-12-20T07": 0.03,
@@ -3845,15 +3775,15 @@
       "2026-12-20T11": 0.03,
       "2026-12-20T12": 0.0,
       "2026-12-20T13": 0.0,
-      "2026-12-20T14": 0.06,
-      "2026-12-20T15": 0.12,
-      "2026-12-20T16": 0.02,
-      "2026-12-20T17": 0.3,
-      "2026-12-20T18": 0.55,
-      "2026-12-20T19": 0.3,
-      "2026-12-20T20": 0.11,
+      "2026-12-20T14": 0.07,
+      "2026-12-20T15": 0.15,
+      "2026-12-20T16": 0.03,
+      "2026-12-20T17": 0.36,
+      "2026-12-20T18": 0.38,
+      "2026-12-20T19": 0.0,
+      "2026-12-20T20": 0.19,
       "2026-12-20T21": 0.0,
-      "2026-12-20T22": 0.14,
+      "2026-12-20T22": 0.23,
       "2026-12-20T23": 0.0,
       "2026-12-21T00": 0.0,
       "2026-12-21T01": 0.0,
@@ -3867,48 +3797,48 @@
       "2026-12-21T09": 0.0,
       "2026-12-21T10": 0.04,
       "2026-12-21T11": 0.92,
-      "2026-12-21T12": 1.2,
+      "2026-12-21T12": 1.21,
       "2026-12-21T13": 0.38,
-      "2026-12-21T14": 0.47,
-      "2026-12-21T15": 0.6,
-      "2026-12-21T16": 0.57,
-      "2026-12-21T17": 0.48,
-      "2026-12-21T18": 0.41,
-      "2026-12-21T19": 0.01,
-      "2026-12-21T20": 0.1,
-      "2026-12-21T21": 0.39,
+      "2026-12-21T14": 0.48,
+      "2026-12-21T15": 0.67,
+      "2026-12-21T16": 0.71,
+      "2026-12-21T17": 0.74,
+      "2026-12-21T18": 0.42,
+      "2026-12-21T19": 0.09,
+      "2026-12-21T20": 0.11,
+      "2026-12-21T21": 0.36,
       "2026-12-21T22": 0.0,
-      "2026-12-21T23": 0.0,
-      "2026-12-22T00": 0.16,
-      "2026-12-22T01": 0.0,
-      "2026-12-22T02": 0.0,
-      "2026-12-22T03": 0.0,
-      "2026-12-22T04": 0.08,
-      "2026-12-22T05": 0.16,
+      "2026-12-21T23": 0.02,
+      "2026-12-22T00": 0.2,
+      "2026-12-22T01": 0.04,
+      "2026-12-22T02": 0.01,
+      "2026-12-22T03": 0.07,
+      "2026-12-22T04": 0.06,
+      "2026-12-22T05": 0.12,
       "2026-12-22T06": 0.0,
       "2026-12-22T07": 0.0,
       "2026-12-22T08": 0.0,
       "2026-12-22T09": 0.0,
-      "2026-12-22T10": 0.1,
-      "2026-12-22T11": 0.1,
+      "2026-12-22T10": 0.15,
+      "2026-12-22T11": 0.15,
       "2026-12-22T12": 0.04,
-      "2026-12-22T13": 0.04,
-      "2026-12-22T14": 0.04,
-      "2026-12-22T15": 0.06,
-      "2026-12-22T16": 0.05,
-      "2026-12-22T17": 0.08,
-      "2026-12-22T18": 0.0,
+      "2026-12-22T13": 0.06,
+      "2026-12-22T14": 0.06,
+      "2026-12-22T15": 0.08,
+      "2026-12-22T16": 0.07,
+      "2026-12-22T17": 0.1,
+      "2026-12-22T18": 0.08,
       "2026-12-22T19": 0.0,
-      "2026-12-22T20": 0.0,
+      "2026-12-22T20": 0.02,
       "2026-12-22T21": 0.0,
       "2026-12-22T22": 0.0,
       "2026-12-22T23": 0.0,
       "2026-12-23T00": 0.0,
-      "2026-12-23T01": 0.06,
-      "2026-12-23T02": 0.06,
-      "2026-12-23T03": 0.06,
-      "2026-12-23T04": 0.01,
-      "2026-12-23T05": 0.01,
+      "2026-12-23T01": 0.0,
+      "2026-12-23T02": 0.0,
+      "2026-12-23T03": 0.0,
+      "2026-12-23T04": 0.0,
+      "2026-12-23T05": 0.0,
       "2026-12-23T06": 0.0,
       "2026-12-23T07": 0.0,
       "2026-12-23T08": 0.0,
@@ -3916,17 +3846,17 @@
       "2026-12-23T10": 0.0,
       "2026-12-23T11": 0.0,
       "2026-12-23T12": 0.0,
-      "2026-12-23T13": 0.04,
-      "2026-12-23T14": 0.04,
-      "2026-12-23T15": 0.04,
-      "2026-12-23T16": 0.09,
-      "2026-12-23T17": 0.19,
-      "2026-12-23T18": 0.18,
-      "2026-12-23T19": 0.03,
-      "2026-12-23T20": 0.03,
-      "2026-12-23T21": 0.06,
-      "2026-12-23T22": 0.0,
-      "2026-12-23T23": 0.0,
+      "2026-12-23T13": 0.02,
+      "2026-12-23T14": 0.02,
+      "2026-12-23T15": 0.02,
+      "2026-12-23T16": 0.02,
+      "2026-12-23T17": 0.13,
+      "2026-12-23T18": 0.03,
+      "2026-12-23T19": 0.05,
+      "2026-12-23T20": 0.05,
+      "2026-12-23T21": 0.09,
+      "2026-12-23T22": 0.03,
+      "2026-12-23T23": 0.03,
       "2026-12-24T00": 0.0,
       "2026-12-24T01": 0.0,
       "2026-12-24T02": 0.0,
@@ -3940,17 +3870,17 @@
       "2026-12-24T10": 0.0,
       "2026-12-24T11": 0.0,
       "2026-12-24T12": 0.0,
-      "2026-12-24T13": 0.09,
-      "2026-12-24T14": 0.09,
-      "2026-12-24T15": 0.09,
-      "2026-12-24T16": 0.02,
-      "2026-12-24T17": 0.02,
-      "2026-12-24T18": 0.02,
-      "2026-12-24T19": 0.19,
-      "2026-12-24T20": 0.19,
-      "2026-12-24T21": 0.19,
-      "2026-12-24T22": 0.15,
-      "2026-12-24T23": 0.15
+      "2026-12-24T13": 0.0,
+      "2026-12-24T14": 0.0,
+      "2026-12-24T15": 0.0,
+      "2026-12-24T16": 0.0,
+      "2026-12-24T17": 0.0,
+      "2026-12-24T18": 0.03,
+      "2026-12-24T19": 0.03,
+      "2026-12-24T20": 0.03,
+      "2026-12-24T21": 0.03,
+      "2026-12-24T22": 0.0,
+      "2026-12-24T23": 0.0
     },
     "perfil_horario_oficial_vento": {
       "2026-12-17T00": {
@@ -4044,1082 +3974,1082 @@
         "dir": "S"
       },
       "2026-12-17T15": {
-        "vel_kmh": 12.6,
+        "vel_kmh": 12.7,
         "rajada_kmh": 29.3,
-        "dir_graus": 199.5,
+        "dir_graus": 199.9,
         "dir": "SSW"
       },
       "2026-12-17T16": {
-        "vel_kmh": 11.6,
+        "vel_kmh": 11.9,
         "rajada_kmh": 26.3,
-        "dir_graus": 201.5,
+        "dir_graus": 202.5,
         "dir": "SSW"
       },
       "2026-12-17T17": {
-        "vel_kmh": 10.6,
+        "vel_kmh": 11.1,
         "rajada_kmh": 23.0,
-        "dir_graus": 205.3,
+        "dir_graus": 206.5,
         "dir": "SSW"
       },
       "2026-12-17T18": {
-        "vel_kmh": 9.6,
+        "vel_kmh": 10.1,
         "rajada_kmh": 20.3,
-        "dir_graus": 205.1,
+        "dir_graus": 205.6,
         "dir": "SSW"
       },
       "2026-12-17T19": {
-        "vel_kmh": 7.4,
+        "vel_kmh": 7.6,
         "rajada_kmh": 15.9,
-        "dir_graus": 200.2,
+        "dir_graus": 202.4,
         "dir": "SSW"
       },
       "2026-12-17T20": {
         "vel_kmh": 6.2,
         "rajada_kmh": 11.4,
-        "dir_graus": 199.6,
+        "dir_graus": 204.9,
         "dir": "SSW"
       },
       "2026-12-17T21": {
         "vel_kmh": 5.3,
         "rajada_kmh": 8.4,
-        "dir_graus": 192.0,
+        "dir_graus": 200.3,
         "dir": "SSW"
       },
       "2026-12-17T22": {
-        "vel_kmh": 3.9,
+        "vel_kmh": 4.0,
         "rajada_kmh": 6.9,
-        "dir_graus": 211.3,
-        "dir": "SSW"
+        "dir_graus": 218.8,
+        "dir": "SW"
       },
       "2026-12-17T23": {
-        "vel_kmh": 2.5,
+        "vel_kmh": 2.8,
         "rajada_kmh": 4.4,
-        "dir_graus": 228.4,
-        "dir": "SW"
+        "dir_graus": 249.2,
+        "dir": "WSW"
       },
       "2026-12-18T00": {
         "vel_kmh": 2.6,
         "rajada_kmh": 4.6,
-        "dir_graus": 1.5,
+        "dir_graus": 357.9,
         "dir": "N"
       },
       "2026-12-18T01": {
-        "vel_kmh": 3.6,
+        "vel_kmh": 3.8,
         "rajada_kmh": 7.6,
-        "dir_graus": 16.8,
+        "dir_graus": 12.3,
         "dir": "NNE"
       },
       "2026-12-18T02": {
-        "vel_kmh": 3.9,
+        "vel_kmh": 4.1,
         "rajada_kmh": 8.9,
-        "dir_graus": 22.5,
+        "dir_graus": 13.0,
         "dir": "NNE"
       },
       "2026-12-18T03": {
-        "vel_kmh": 4.5,
+        "vel_kmh": 5.0,
         "rajada_kmh": 9.5,
-        "dir_graus": 44.8,
+        "dir_graus": 34.5,
         "dir": "NE"
       },
       "2026-12-18T04": {
         "vel_kmh": 5.5,
         "rajada_kmh": 10.8,
-        "dir_graus": 35.3,
+        "dir_graus": 37.0,
         "dir": "NE"
       },
       "2026-12-18T05": {
-        "vel_kmh": 6.8,
+        "vel_kmh": 7.0,
         "rajada_kmh": 13.0,
-        "dir_graus": 37.2,
+        "dir_graus": 39.6,
         "dir": "NE"
       },
       "2026-12-18T06": {
-        "vel_kmh": 7.9,
+        "vel_kmh": 8.2,
         "rajada_kmh": 14.6,
-        "dir_graus": 41.6,
+        "dir_graus": 44.3,
         "dir": "NE"
       },
       "2026-12-18T07": {
-        "vel_kmh": 7.9,
+        "vel_kmh": 8.2,
         "rajada_kmh": 15.9,
-        "dir_graus": 50.7,
+        "dir_graus": 49.2,
         "dir": "NE"
       },
       "2026-12-18T08": {
-        "vel_kmh": 8.1,
+        "vel_kmh": 8.3,
         "rajada_kmh": 15.9,
-        "dir_graus": 53.4,
+        "dir_graus": 52.2,
         "dir": "NE"
       },
       "2026-12-18T09": {
         "vel_kmh": 9.7,
         "rajada_kmh": 19.0,
-        "dir_graus": 50.2,
+        "dir_graus": 52.2,
         "dir": "NE"
       },
       "2026-12-18T10": {
-        "vel_kmh": 11.0,
+        "vel_kmh": 10.5,
         "rajada_kmh": 23.4,
-        "dir_graus": 47.1,
+        "dir_graus": 51.1,
         "dir": "NE"
       },
       "2026-12-18T11": {
-        "vel_kmh": 11.3,
+        "vel_kmh": 11.4,
         "rajada_kmh": 24.4,
-        "dir_graus": 53.9,
-        "dir": "NE"
+        "dir_graus": 58.5,
+        "dir": "ENE"
       },
       "2026-12-18T12": {
         "vel_kmh": 13.0,
         "rajada_kmh": 25.2,
-        "dir_graus": 65.6,
+        "dir_graus": 66.7,
         "dir": "ENE"
       },
       "2026-12-18T13": {
-        "vel_kmh": 14.3,
+        "vel_kmh": 14.4,
         "rajada_kmh": 26.9,
-        "dir_graus": 80.8,
+        "dir_graus": 80.3,
         "dir": "E"
       },
       "2026-12-18T14": {
-        "vel_kmh": 14.7,
+        "vel_kmh": 14.4,
         "rajada_kmh": 26.8,
-        "dir_graus": 91.6,
+        "dir_graus": 88.8,
         "dir": "E"
       },
       "2026-12-18T15": {
-        "vel_kmh": 15.9,
-        "rajada_kmh": 33.5,
-        "dir_graus": 109.5,
-        "dir": "ESE"
-      },
-      "2026-12-18T16": {
         "vel_kmh": 15.2,
-        "rajada_kmh": 33.0,
-        "dir_graus": 113.6,
-        "dir": "ESE"
-      },
-      "2026-12-18T17": {
-        "vel_kmh": 13.9,
-        "rajada_kmh": 25.1,
-        "dir_graus": 103.5,
-        "dir": "ESE"
-      },
-      "2026-12-18T18": {
-        "vel_kmh": 12.0,
-        "rajada_kmh": 23.4,
-        "dir_graus": 88.9,
+        "rajada_kmh": 33.5,
+        "dir_graus": 97.0,
         "dir": "E"
       },
+      "2026-12-18T16": {
+        "vel_kmh": 13.9,
+        "rajada_kmh": 33.0,
+        "dir_graus": 94.8,
+        "dir": "E"
+      },
+      "2026-12-18T17": {
+        "vel_kmh": 12.4,
+        "rajada_kmh": 25.1,
+        "dir_graus": 83.3,
+        "dir": "E"
+      },
+      "2026-12-18T18": {
+        "vel_kmh": 11.3,
+        "rajada_kmh": 23.4,
+        "dir_graus": 75.9,
+        "dir": "ENE"
+      },
       "2026-12-18T19": {
-        "vel_kmh": 12.0,
+        "vel_kmh": 11.3,
         "rajada_kmh": 20.7,
-        "dir_graus": 61.9,
+        "dir_graus": 68.7,
         "dir": "ENE"
       },
       "2026-12-18T20": {
-        "vel_kmh": 12.1,
+        "vel_kmh": 11.3,
         "rajada_kmh": 21.4,
-        "dir_graus": 45.2,
-        "dir": "NE"
+        "dir_graus": 75.5,
+        "dir": "ENE"
       },
       "2026-12-18T21": {
-        "vel_kmh": 12.0,
+        "vel_kmh": 11.6,
         "rajada_kmh": 22.9,
-        "dir_graus": 41.7,
+        "dir_graus": 39.1,
         "dir": "NE"
       },
       "2026-12-18T22": {
-        "vel_kmh": 11.4,
+        "vel_kmh": 10.6,
         "rajada_kmh": 22.6,
-        "dir_graus": 44.3,
+        "dir_graus": 36.6,
         "dir": "NE"
       },
       "2026-12-18T23": {
-        "vel_kmh": 10.4,
+        "vel_kmh": 9.5,
         "rajada_kmh": 20.4,
-        "dir_graus": 47.5,
+        "dir_graus": 48.4,
         "dir": "NE"
       },
       "2026-12-19T00": {
-        "vel_kmh": 8.9,
+        "vel_kmh": 8.7,
         "rajada_kmh": 18.5,
-        "dir_graus": 50.7,
+        "dir_graus": 52.5,
         "dir": "NE"
       },
       "2026-12-19T01": {
-        "vel_kmh": 8.6,
+        "vel_kmh": 8.1,
         "rajada_kmh": 15.8,
-        "dir_graus": 34.6,
+        "dir_graus": 37.1,
         "dir": "NE"
       },
       "2026-12-19T02": {
-        "vel_kmh": 8.2,
+        "vel_kmh": 7.4,
         "rajada_kmh": 14.8,
-        "dir_graus": 27.1,
+        "dir_graus": 26.7,
         "dir": "NNE"
       },
       "2026-12-19T03": {
-        "vel_kmh": 7.9,
+        "vel_kmh": 7.6,
         "rajada_kmh": 16.4,
-        "dir_graus": 19.4,
+        "dir_graus": 28.6,
         "dir": "NNE"
       },
       "2026-12-19T04": {
-        "vel_kmh": 8.2,
+        "vel_kmh": 7.8,
         "rajada_kmh": 14.8,
-        "dir_graus": 11.7,
+        "dir_graus": 16.1,
         "dir": "NNE"
       },
       "2026-12-19T05": {
-        "vel_kmh": 8.7,
+        "vel_kmh": 8.8,
         "rajada_kmh": 17.2,
-        "dir_graus": 22.2,
+        "dir_graus": 28.5,
         "dir": "NNE"
       },
       "2026-12-19T06": {
-        "vel_kmh": 9.9,
+        "vel_kmh": 9.4,
         "rajada_kmh": 18.6,
-        "dir_graus": 37.2,
-        "dir": "NE"
+        "dir_graus": 22.6,
+        "dir": "NNE"
       },
       "2026-12-19T07": {
-        "vel_kmh": 9.7,
+        "vel_kmh": 10.2,
         "rajada_kmh": 20.4,
-        "dir_graus": 54.8,
-        "dir": "NE"
+        "dir_graus": 23.5,
+        "dir": "NNE"
       },
       "2026-12-19T08": {
-        "vel_kmh": 9.2,
+        "vel_kmh": 9.1,
         "rajada_kmh": 21.0,
-        "dir_graus": 43.6,
+        "dir_graus": 42.6,
         "dir": "NE"
       },
       "2026-12-19T09": {
         "vel_kmh": 8.6,
         "rajada_kmh": 20.7,
-        "dir_graus": 42.1,
+        "dir_graus": 44.9,
         "dir": "NE"
       },
       "2026-12-19T10": {
-        "vel_kmh": 7.8,
+        "vel_kmh": 7.4,
         "rajada_kmh": 18.8,
-        "dir_graus": 29.0,
-        "dir": "NNE"
+        "dir_graus": 34.7,
+        "dir": "NE"
       },
       "2026-12-19T11": {
-        "vel_kmh": 7.6,
+        "vel_kmh": 7.8,
         "rajada_kmh": 17.7,
-        "dir_graus": 63.6,
+        "dir_graus": 71.8,
         "dir": "ENE"
       },
       "2026-12-19T12": {
-        "vel_kmh": 8.7,
+        "vel_kmh": 9.1,
         "rajada_kmh": 22.9,
-        "dir_graus": 71.5,
-        "dir": "ENE"
+        "dir_graus": 79.4,
+        "dir": "E"
       },
       "2026-12-19T13": {
-        "vel_kmh": 8.0,
+        "vel_kmh": 8.3,
         "rajada_kmh": 22.0,
-        "dir_graus": 106.2,
+        "dir_graus": 121.7,
         "dir": "ESE"
       },
       "2026-12-19T14": {
-        "vel_kmh": 9.5,
+        "vel_kmh": 9.6,
         "rajada_kmh": 17.5,
-        "dir_graus": 106.1,
+        "dir_graus": 118.8,
         "dir": "ESE"
       },
       "2026-12-19T15": {
-        "vel_kmh": 9.9,
+        "vel_kmh": 9.3,
         "rajada_kmh": 17.7,
-        "dir_graus": 106.7,
+        "dir_graus": 109.0,
         "dir": "ESE"
       },
       "2026-12-19T16": {
-        "vel_kmh": 9.3,
+        "vel_kmh": 9.0,
         "rajada_kmh": 17.0,
-        "dir_graus": 102.9,
+        "dir_graus": 104.2,
         "dir": "ESE"
       },
       "2026-12-19T17": {
-        "vel_kmh": 8.4,
+        "vel_kmh": 8.6,
         "rajada_kmh": 15.2,
-        "dir_graus": 81.3,
+        "dir_graus": 83.4,
         "dir": "E"
       },
       "2026-12-19T18": {
-        "vel_kmh": 7.6,
+        "vel_kmh": 7.1,
         "rajada_kmh": 12.8,
-        "dir_graus": 77.7,
-        "dir": "ENE"
+        "dir_graus": 88.8,
+        "dir": "E"
       },
       "2026-12-19T19": {
-        "vel_kmh": 8.0,
+        "vel_kmh": 7.7,
         "rajada_kmh": 11.4,
-        "dir_graus": 323.2,
-        "dir": "NW"
+        "dir_graus": 354.2,
+        "dir": "N"
       },
       "2026-12-19T20": {
-        "vel_kmh": 8.4,
+        "vel_kmh": 9.5,
         "rajada_kmh": 16.4,
-        "dir_graus": 179.5,
-        "dir": "S"
+        "dir_graus": 55.2,
+        "dir": "NE"
       },
       "2026-12-19T21": {
-        "vel_kmh": 9.7,
+        "vel_kmh": 9.2,
         "rajada_kmh": 18.8,
-        "dir_graus": 21.9,
+        "dir_graus": 20.8,
         "dir": "NNE"
       },
       "2026-12-19T22": {
-        "vel_kmh": 7.5,
+        "vel_kmh": 6.8,
         "rajada_kmh": 20.2,
-        "dir_graus": 75.7,
+        "dir_graus": 75.1,
         "dir": "ENE"
       },
       "2026-12-19T23": {
-        "vel_kmh": 10.2,
+        "vel_kmh": 8.6,
         "rajada_kmh": 15.8,
-        "dir_graus": 37.3,
+        "dir_graus": 39.8,
         "dir": "NE"
       },
       "2026-12-20T00": {
-        "vel_kmh": 9.0,
+        "vel_kmh": 7.5,
         "rajada_kmh": 15.5,
-        "dir_graus": 44.0,
+        "dir_graus": 36.5,
         "dir": "NE"
       },
       "2026-12-20T01": {
-        "vel_kmh": 9.7,
+        "vel_kmh": 7.1,
         "rajada_kmh": 15.8,
-        "dir_graus": 40.0,
-        "dir": "NE"
+        "dir_graus": 23.8,
+        "dir": "NNE"
       },
       "2026-12-20T02": {
-        "vel_kmh": 8.4,
+        "vel_kmh": 6.9,
         "rajada_kmh": 14.5,
-        "dir_graus": 40.3,
+        "dir_graus": 35.7,
         "dir": "NE"
       },
       "2026-12-20T03": {
-        "vel_kmh": 8.0,
+        "vel_kmh": 8.5,
         "rajada_kmh": 12.9,
-        "dir_graus": 39.2,
+        "dir_graus": 42.4,
         "dir": "NE"
       },
       "2026-12-20T04": {
-        "vel_kmh": 8.4,
+        "vel_kmh": 9.7,
         "rajada_kmh": 13.4,
-        "dir_graus": 34.2,
+        "dir_graus": 36.7,
         "dir": "NE"
       },
       "2026-12-20T05": {
-        "vel_kmh": 8.8,
+        "vel_kmh": 9.7,
         "rajada_kmh": 13.9,
-        "dir_graus": 26.6,
+        "dir_graus": 27.1,
         "dir": "NNE"
       },
       "2026-12-20T06": {
-        "vel_kmh": 10.3,
+        "vel_kmh": 10.1,
         "rajada_kmh": 17.6,
-        "dir_graus": 30.7,
-        "dir": "NNE"
+        "dir_graus": 11.2,
+        "dir": "N"
       },
       "2026-12-20T07": {
-        "vel_kmh": 10.3,
+        "vel_kmh": 10.6,
         "rajada_kmh": 19.5,
-        "dir_graus": 43.4,
-        "dir": "NE"
+        "dir_graus": 26.4,
+        "dir": "NNE"
       },
       "2026-12-20T08": {
-        "vel_kmh": 11.2,
+        "vel_kmh": 12.5,
         "rajada_kmh": 21.7,
-        "dir_graus": 56.1,
+        "dir_graus": 36.4,
         "dir": "NE"
       },
       "2026-12-20T09": {
-        "vel_kmh": 11.7,
+        "vel_kmh": 13.9,
         "rajada_kmh": 23.8,
-        "dir_graus": 51.2,
+        "dir_graus": 41.6,
         "dir": "NE"
       },
       "2026-12-20T10": {
-        "vel_kmh": 11.6,
+        "vel_kmh": 13.9,
         "rajada_kmh": 24.8,
-        "dir_graus": 56.0,
+        "dir_graus": 43.6,
         "dir": "NE"
       },
       "2026-12-20T11": {
-        "vel_kmh": 12.1,
+        "vel_kmh": 14.1,
         "rajada_kmh": 25.6,
-        "dir_graus": 50.2,
+        "dir_graus": 40.0,
         "dir": "NE"
       },
       "2026-12-20T12": {
-        "vel_kmh": 12.2,
+        "vel_kmh": 13.7,
         "rajada_kmh": 25.4,
-        "dir_graus": 47.6,
+        "dir_graus": 37.4,
         "dir": "NE"
       },
       "2026-12-20T13": {
-        "vel_kmh": 12.3,
+        "vel_kmh": 13.9,
         "rajada_kmh": 23.3,
-        "dir_graus": 48.8,
+        "dir_graus": 37.0,
         "dir": "NE"
       },
       "2026-12-20T14": {
-        "vel_kmh": 11.2,
+        "vel_kmh": 12.6,
         "rajada_kmh": 23.7,
-        "dir_graus": 54.8,
+        "dir_graus": 38.1,
         "dir": "NE"
       },
       "2026-12-20T15": {
-        "vel_kmh": 8.3,
+        "vel_kmh": 10.2,
         "rajada_kmh": 17.8,
-        "dir_graus": 81.9,
-        "dir": "E"
+        "dir_graus": 54.6,
+        "dir": "NE"
       },
       "2026-12-20T16": {
-        "vel_kmh": 8.3,
-        "rajada_kmh": 10.6,
-        "dir_graus": 150.7,
-        "dir": "SSE"
+        "vel_kmh": 10.0,
+        "rajada_kmh": 12.0,
+        "dir_graus": 35.7,
+        "dir": "NE"
       },
       "2026-12-20T17": {
-        "vel_kmh": 11.4,
-        "rajada_kmh": 14.8,
+        "vel_kmh": 12.6,
+        "rajada_kmh": 15.1,
+        "dir_graus": 17.1,
+        "dir": "NNE"
+      },
+      "2026-12-20T18": {
+        "vel_kmh": 11.9,
+        "rajada_kmh": 17.3,
+        "dir_graus": 91.2,
+        "dir": "E"
+      },
+      "2026-12-20T19": {
+        "vel_kmh": 10.2,
+        "rajada_kmh": 15.5,
         "dir_graus": 72.0,
         "dir": "ENE"
       },
-      "2026-12-20T18": {
-        "vel_kmh": 9.9,
-        "rajada_kmh": 17.3,
-        "dir_graus": 211.5,
-        "dir": "SSW"
-      },
-      "2026-12-20T19": {
-        "vel_kmh": 9.7,
-        "rajada_kmh": 15.5,
-        "dir_graus": 92.5,
-        "dir": "E"
-      },
       "2026-12-20T20": {
-        "vel_kmh": 11.4,
+        "vel_kmh": 10.8,
         "rajada_kmh": 15.3,
-        "dir_graus": 52.7,
+        "dir_graus": 38.4,
         "dir": "NE"
       },
       "2026-12-20T21": {
-        "vel_kmh": 9.4,
+        "vel_kmh": 9.6,
         "rajada_kmh": 14.1,
-        "dir_graus": 38.2,
+        "dir_graus": 36.4,
         "dir": "NE"
       },
       "2026-12-20T22": {
-        "vel_kmh": 9.5,
+        "vel_kmh": 10.3,
         "rajada_kmh": 14.3,
-        "dir_graus": 45.6,
+        "dir_graus": 43.1,
         "dir": "NE"
       },
       "2026-12-20T23": {
-        "vel_kmh": 8.6,
+        "vel_kmh": 9.8,
         "rajada_kmh": 14.2,
-        "dir_graus": 39.4,
+        "dir_graus": 38.1,
         "dir": "NE"
       },
       "2026-12-21T00": {
-        "vel_kmh": 7.6,
+        "vel_kmh": 8.2,
         "rajada_kmh": 12.9,
-        "dir_graus": 24.6,
-        "dir": "NNE"
+        "dir_graus": 39.7,
+        "dir": "NE"
       },
       "2026-12-21T01": {
-        "vel_kmh": 7.2,
+        "vel_kmh": 6.3,
         "rajada_kmh": 10.3,
-        "dir_graus": 21.6,
+        "dir_graus": 32.8,
         "dir": "NNE"
       },
       "2026-12-21T02": {
-        "vel_kmh": 5.8,
+        "vel_kmh": 4.4,
         "rajada_kmh": 10.0,
-        "dir_graus": 307.1,
-        "dir": "NW"
+        "dir_graus": 9.7,
+        "dir": "N"
       },
       "2026-12-21T03": {
-        "vel_kmh": 4.5,
+        "vel_kmh": 4.0,
         "rajada_kmh": 7.1,
-        "dir_graus": 281.9,
-        "dir": "WNW"
+        "dir_graus": 9.0,
+        "dir": "N"
       },
       "2026-12-21T04": {
-        "vel_kmh": 3.5,
+        "vel_kmh": 3.6,
         "rajada_kmh": 6.5,
-        "dir_graus": 338.9,
-        "dir": "NNW"
+        "dir_graus": 359.7,
+        "dir": "N"
       },
       "2026-12-21T05": {
-        "vel_kmh": 4.1,
+        "vel_kmh": 3.9,
         "rajada_kmh": 6.7,
-        "dir_graus": 357.4,
+        "dir_graus": 349.6,
         "dir": "N"
       },
       "2026-12-21T06": {
-        "vel_kmh": 6.6,
+        "vel_kmh": 5.1,
         "rajada_kmh": 8.5,
-        "dir_graus": 12.5,
-        "dir": "NNE"
+        "dir_graus": 350.8,
+        "dir": "N"
       },
       "2026-12-21T07": {
-        "vel_kmh": 5.0,
+        "vel_kmh": 4.1,
         "rajada_kmh": 9.4,
-        "dir_graus": 13.4,
-        "dir": "NNE"
+        "dir_graus": 10.8,
+        "dir": "N"
       },
       "2026-12-21T08": {
-        "vel_kmh": 4.3,
+        "vel_kmh": 3.1,
         "rajada_kmh": 10.2,
-        "dir_graus": 113.7,
+        "dir_graus": 108.6,
         "dir": "ESE"
       },
       "2026-12-21T09": {
-        "vel_kmh": 5.4,
+        "vel_kmh": 2.8,
         "rajada_kmh": 12.2,
-        "dir_graus": 125.3,
-        "dir": "SE"
+        "dir_graus": 172.0,
+        "dir": "S"
       },
       "2026-12-21T10": {
-        "vel_kmh": 4.3,
+        "vel_kmh": 3.8,
         "rajada_kmh": 13.1,
-        "dir_graus": 128.2,
-        "dir": "SE"
+        "dir_graus": 146.6,
+        "dir": "SSE"
       },
       "2026-12-21T11": {
-        "vel_kmh": 4.6,
+        "vel_kmh": 4.1,
         "rajada_kmh": 13.3,
-        "dir_graus": 140.4,
-        "dir": "SE"
+        "dir_graus": 148.6,
+        "dir": "SSE"
       },
       "2026-12-21T12": {
-        "vel_kmh": 4.7,
+        "vel_kmh": 4.5,
         "rajada_kmh": 13.5,
-        "dir_graus": 155.0,
+        "dir_graus": 156.5,
         "dir": "SSE"
       },
       "2026-12-21T13": {
-        "vel_kmh": 5.2,
+        "vel_kmh": 5.4,
         "rajada_kmh": 15.7,
-        "dir_graus": 171.1,
-        "dir": "S"
+        "dir_graus": 168.1,
+        "dir": "SSE"
       },
       "2026-12-21T14": {
-        "vel_kmh": 6.4,
+        "vel_kmh": 6.1,
         "rajada_kmh": 16.6,
-        "dir_graus": 182.6,
+        "dir_graus": 173.8,
         "dir": "S"
       },
       "2026-12-21T15": {
-        "vel_kmh": 5.7,
+        "vel_kmh": 6.3,
         "rajada_kmh": 16.0,
-        "dir_graus": 192.6,
-        "dir": "SSW"
+        "dir_graus": 182.4,
+        "dir": "S"
       },
       "2026-12-21T16": {
-        "vel_kmh": 6.1,
+        "vel_kmh": 6.4,
         "rajada_kmh": 12.4,
-        "dir_graus": 198.4,
-        "dir": "SSW"
+        "dir_graus": 189.3,
+        "dir": "S"
       },
       "2026-12-21T17": {
-        "vel_kmh": 6.2,
+        "vel_kmh": 5.6,
         "rajada_kmh": 12.0,
-        "dir_graus": 202.5,
+        "dir_graus": 195.0,
         "dir": "SSW"
       },
       "2026-12-21T18": {
-        "vel_kmh": 5.8,
+        "vel_kmh": 4.5,
         "rajada_kmh": 11.3,
-        "dir_graus": 201.0,
+        "dir_graus": 193.9,
         "dir": "SSW"
       },
       "2026-12-21T19": {
-        "vel_kmh": 4.6,
+        "vel_kmh": 3.7,
         "rajada_kmh": 8.5,
-        "dir_graus": 195.2,
-        "dir": "SSW"
+        "dir_graus": 175.5,
+        "dir": "S"
       },
       "2026-12-21T20": {
-        "vel_kmh": 3.8,
+        "vel_kmh": 2.9,
         "rajada_kmh": 8.1,
-        "dir_graus": 193.5,
-        "dir": "SSW"
+        "dir_graus": 256.9,
+        "dir": "WSW"
       },
       "2026-12-21T21": {
-        "vel_kmh": 3.7,
+        "vel_kmh": 3.1,
         "rajada_kmh": 7.6,
-        "dir_graus": 221.8,
-        "dir": "SW"
+        "dir_graus": 12.1,
+        "dir": "NNE"
       },
       "2026-12-21T22": {
-        "vel_kmh": 3.3,
+        "vel_kmh": 2.7,
         "rajada_kmh": 6.5,
-        "dir_graus": 234.6,
-        "dir": "SW"
+        "dir_graus": 264.8,
+        "dir": "W"
       },
       "2026-12-21T23": {
-        "vel_kmh": 2.9,
+        "vel_kmh": 2.3,
         "rajada_kmh": 6.0,
         "dir_graus": 247.7,
         "dir": "WSW"
       },
       "2026-12-22T00": {
-        "vel_kmh": 2.2,
+        "vel_kmh": 2.8,
         "rajada_kmh": 5.3,
-        "dir_graus": 269.6,
-        "dir": "W"
+        "dir_graus": 244.7,
+        "dir": "WSW"
       },
       "2026-12-22T01": {
-        "vel_kmh": 1.7,
+        "vel_kmh": 2.4,
         "rajada_kmh": 5.3,
-        "dir_graus": 317.5,
-        "dir": "NW"
+        "dir_graus": 296.2,
+        "dir": "WNW"
       },
       "2026-12-22T02": {
-        "vel_kmh": 3.1,
+        "vel_kmh": 2.8,
         "rajada_kmh": 5.6,
-        "dir_graus": 353.0,
-        "dir": "N"
+        "dir_graus": 340.4,
+        "dir": "NNW"
       },
       "2026-12-22T03": {
-        "vel_kmh": 3.7,
+        "vel_kmh": 3.5,
         "rajada_kmh": 6.1,
-        "dir_graus": 357.6,
+        "dir_graus": 5.1,
         "dir": "N"
       },
       "2026-12-22T04": {
-        "vel_kmh": 4.0,
+        "vel_kmh": 4.7,
         "rajada_kmh": 8.5,
-        "dir_graus": 35.1,
-        "dir": "NE"
+        "dir_graus": 22.5,
+        "dir": "NNE"
       },
       "2026-12-22T05": {
-        "vel_kmh": 4.8,
+        "vel_kmh": 4.7,
         "rajada_kmh": 10.4,
-        "dir_graus": 55.7,
+        "dir_graus": 40.6,
         "dir": "NE"
       },
       "2026-12-22T06": {
-        "vel_kmh": 5.8,
+        "vel_kmh": 5.2,
         "rajada_kmh": 12.4,
-        "dir_graus": 58.6,
-        "dir": "ENE"
+        "dir_graus": 82.5,
+        "dir": "E"
       },
       "2026-12-22T07": {
-        "vel_kmh": 5.8,
+        "vel_kmh": 4.7,
         "rajada_kmh": 14.4,
-        "dir_graus": 65.0,
+        "dir_graus": 78.7,
         "dir": "ENE"
       },
       "2026-12-22T08": {
-        "vel_kmh": 5.0,
+        "vel_kmh": 4.2,
         "rajada_kmh": 13.8,
-        "dir_graus": 75.0,
+        "dir_graus": 75.2,
         "dir": "ENE"
       },
       "2026-12-22T09": {
-        "vel_kmh": 4.4,
+        "vel_kmh": 3.7,
         "rajada_kmh": 13.7,
-        "dir_graus": 88.1,
+        "dir_graus": 94.7,
         "dir": "E"
       },
       "2026-12-22T10": {
-        "vel_kmh": 5.1,
+        "vel_kmh": 4.8,
         "rajada_kmh": 16.1,
-        "dir_graus": 95.6,
-        "dir": "E"
+        "dir_graus": 104.7,
+        "dir": "ESE"
       },
       "2026-12-22T11": {
-        "vel_kmh": 6.6,
+        "vel_kmh": 6.1,
         "rajada_kmh": 16.7,
-        "dir_graus": 97.9,
+        "dir_graus": 100.1,
         "dir": "E"
       },
       "2026-12-22T12": {
-        "vel_kmh": 8.1,
+        "vel_kmh": 7.6,
         "rajada_kmh": 17.5,
-        "dir_graus": 99.3,
+        "dir_graus": 99.9,
         "dir": "E"
       },
       "2026-12-22T13": {
-        "vel_kmh": 9.7,
+        "vel_kmh": 9.4,
         "rajada_kmh": 21.0,
-        "dir_graus": 103.0,
+        "dir_graus": 107.2,
         "dir": "ESE"
       },
       "2026-12-22T14": {
-        "vel_kmh": 11.2,
+        "vel_kmh": 10.9,
         "rajada_kmh": 22.5,
-        "dir_graus": 106.7,
+        "dir_graus": 109.8,
         "dir": "ESE"
       },
       "2026-12-22T15": {
-        "vel_kmh": 11.7,
+        "vel_kmh": 11.6,
         "rajada_kmh": 23.6,
-        "dir_graus": 108.4,
+        "dir_graus": 112.9,
         "dir": "ESE"
       },
       "2026-12-22T16": {
-        "vel_kmh": 10.3,
+        "vel_kmh": 10.6,
         "rajada_kmh": 22.4,
-        "dir_graus": 94.5,
+        "dir_graus": 99.7,
         "dir": "E"
       },
       "2026-12-22T17": {
-        "vel_kmh": 8.7,
+        "vel_kmh": 9.4,
         "rajada_kmh": 21.8,
-        "dir_graus": 98.1,
-        "dir": "E"
+        "dir_graus": 101.8,
+        "dir": "ESE"
       },
       "2026-12-22T18": {
-        "vel_kmh": 7.3,
+        "vel_kmh": 8.2,
         "rajada_kmh": 20.8,
-        "dir_graus": 97.9,
-        "dir": "E"
+        "dir_graus": 101.9,
+        "dir": "ESE"
       },
       "2026-12-22T19": {
-        "vel_kmh": 7.1,
+        "vel_kmh": 7.3,
         "rajada_kmh": 19.1,
-        "dir_graus": 77.2,
-        "dir": "ENE"
+        "dir_graus": 99.0,
+        "dir": "E"
       },
       "2026-12-22T20": {
-        "vel_kmh": 7.4,
+        "vel_kmh": 6.2,
         "rajada_kmh": 16.6,
-        "dir_graus": 68.3,
+        "dir_graus": 56.5,
         "dir": "ENE"
       },
       "2026-12-22T21": {
-        "vel_kmh": 7.7,
+        "vel_kmh": 6.5,
         "rajada_kmh": 15.3,
-        "dir_graus": 61.4,
-        "dir": "ENE"
+        "dir_graus": 50.1,
+        "dir": "NE"
       },
       "2026-12-22T22": {
-        "vel_kmh": 8.5,
+        "vel_kmh": 7.5,
         "rajada_kmh": 15.5,
-        "dir_graus": 50.5,
+        "dir_graus": 40.4,
         "dir": "NE"
       },
       "2026-12-22T23": {
-        "vel_kmh": 9.3,
+        "vel_kmh": 8.7,
         "rajada_kmh": 18.4,
-        "dir_graus": 44.9,
+        "dir_graus": 37.3,
         "dir": "NE"
       },
       "2026-12-23T00": {
-        "vel_kmh": 9.6,
+        "vel_kmh": 9.3,
         "rajada_kmh": 20.5,
-        "dir_graus": 41.3,
+        "dir_graus": 36.8,
         "dir": "NE"
       },
       "2026-12-23T01": {
         "vel_kmh": 8.6,
         "rajada_kmh": 19.9,
-        "dir_graus": 34.6,
+        "dir_graus": 37.3,
         "dir": "NE"
       },
       "2026-12-23T02": {
-        "vel_kmh": 7.7,
+        "vel_kmh": 7.9,
         "rajada_kmh": 20.2,
-        "dir_graus": 26.0,
-        "dir": "NNE"
+        "dir_graus": 36.1,
+        "dir": "NE"
       },
       "2026-12-23T03": {
-        "vel_kmh": 7.0,
+        "vel_kmh": 7.2,
         "rajada_kmh": 19.4,
-        "dir_graus": 18.1,
+        "dir_graus": 32.2,
         "dir": "NNE"
       },
       "2026-12-23T04": {
-        "vel_kmh": 6.1,
+        "vel_kmh": 6.7,
         "rajada_kmh": 16.9,
-        "dir_graus": 16.0,
+        "dir_graus": 28.2,
         "dir": "NNE"
       },
       "2026-12-23T05": {
-        "vel_kmh": 5.4,
+        "vel_kmh": 6.2,
         "rajada_kmh": 13.6,
-        "dir_graus": 26.3,
+        "dir_graus": 26.0,
         "dir": "NNE"
       },
       "2026-12-23T06": {
-        "vel_kmh": 5.1,
+        "vel_kmh": 5.8,
         "rajada_kmh": 11.7,
-        "dir_graus": 36.0,
-        "dir": "NE"
+        "dir_graus": 26.4,
+        "dir": "NNE"
       },
       "2026-12-23T07": {
-        "vel_kmh": 7.0,
+        "vel_kmh": 7.3,
         "rajada_kmh": 20.8,
-        "dir_graus": 43.7,
+        "dir_graus": 37.3,
         "dir": "NE"
       },
       "2026-12-23T08": {
-        "vel_kmh": 8.3,
+        "vel_kmh": 8.1,
         "rajada_kmh": 20.6,
-        "dir_graus": 45.9,
+        "dir_graus": 45.2,
         "dir": "NE"
       },
       "2026-12-23T09": {
-        "vel_kmh": 9.5,
+        "vel_kmh": 9.2,
         "rajada_kmh": 20.4,
-        "dir_graus": 47.9,
+        "dir_graus": 50.7,
         "dir": "NE"
       },
       "2026-12-23T10": {
-        "vel_kmh": 9.9,
+        "vel_kmh": 9.6,
         "rajada_kmh": 19.1,
-        "dir_graus": 51.2,
+        "dir_graus": 55.5,
         "dir": "NE"
       },
       "2026-12-23T11": {
-        "vel_kmh": 9.5,
+        "vel_kmh": 9.4,
         "rajada_kmh": 19.1,
-        "dir_graus": 55.9,
-        "dir": "NE"
+        "dir_graus": 60.8,
+        "dir": "ENE"
       },
       "2026-12-23T12": {
-        "vel_kmh": 9.1,
+        "vel_kmh": 9.3,
         "rajada_kmh": 19.0,
-        "dir_graus": 64.6,
+        "dir_graus": 69.1,
         "dir": "ENE"
       },
       "2026-12-23T13": {
-        "vel_kmh": 8.8,
+        "vel_kmh": 9.4,
         "rajada_kmh": 18.4,
-        "dir_graus": 82.1,
+        "dir_graus": 82.9,
         "dir": "E"
       },
       "2026-12-23T14": {
-        "vel_kmh": 8.9,
+        "vel_kmh": 9.7,
         "rajada_kmh": 18.6,
+        "dir_graus": 94.5,
+        "dir": "E"
+      },
+      "2026-12-23T15": {
+        "vel_kmh": 9.5,
+        "rajada_kmh": 18.8,
         "dir_graus": 102.1,
         "dir": "ESE"
       },
-      "2026-12-23T15": {
-        "vel_kmh": 8.6,
-        "rajada_kmh": 18.8,
-        "dir_graus": 120.3,
+      "2026-12-23T16": {
+        "vel_kmh": 9.0,
+        "rajada_kmh": 19.8,
+        "dir_graus": 105.5,
         "dir": "ESE"
       },
-      "2026-12-23T16": {
-        "vel_kmh": 8.1,
-        "rajada_kmh": 19.8,
-        "dir_graus": 136.5,
-        "dir": "SE"
-      },
       "2026-12-23T17": {
-        "vel_kmh": 7.7,
+        "vel_kmh": 8.7,
         "rajada_kmh": 19.9,
-        "dir_graus": 159.5,
-        "dir": "SSE"
+        "dir_graus": 110.8,
+        "dir": "ESE"
       },
       "2026-12-23T18": {
-        "vel_kmh": 7.4,
+        "vel_kmh": 8.6,
         "rajada_kmh": 20.4,
-        "dir_graus": 224.1,
-        "dir": "SW"
+        "dir_graus": 48.8,
+        "dir": "NE"
       },
       "2026-12-23T19": {
-        "vel_kmh": 7.1,
+        "vel_kmh": 9.0,
         "rajada_kmh": 20.6,
-        "dir_graus": 297.3,
-        "dir": "WNW"
+        "dir_graus": 18.3,
+        "dir": "NNE"
       },
       "2026-12-23T20": {
-        "vel_kmh": 7.7,
+        "vel_kmh": 9.6,
         "rajada_kmh": 20.5,
-        "dir_graus": 22.1,
+        "dir_graus": 14.2,
         "dir": "NNE"
       },
       "2026-12-23T21": {
-        "vel_kmh": 8.3,
+        "vel_kmh": 9.4,
         "rajada_kmh": 20.1,
-        "dir_graus": 13.6,
+        "dir_graus": 12.2,
         "dir": "NNE"
       },
       "2026-12-23T22": {
-        "vel_kmh": 8.7,
+        "vel_kmh": 9.2,
         "rajada_kmh": 18.8,
-        "dir_graus": 13.0,
+        "dir_graus": 13.2,
         "dir": "NNE"
       },
       "2026-12-23T23": {
-        "vel_kmh": 8.3,
+        "vel_kmh": 8.7,
         "rajada_kmh": 17.7,
-        "dir_graus": 13.9,
+        "dir_graus": 16.2,
         "dir": "NNE"
       },
       "2026-12-24T00": {
-        "vel_kmh": 7.9,
+        "vel_kmh": 8.3,
         "rajada_kmh": 16.5,
-        "dir_graus": 18.7,
+        "dir_graus": 21.8,
         "dir": "NNE"
       },
       "2026-12-24T01": {
-        "vel_kmh": 7.7,
+        "vel_kmh": 8.1,
         "rajada_kmh": 15.4,
-        "dir_graus": 29.0,
+        "dir_graus": 30.8,
         "dir": "NNE"
       },
       "2026-12-24T02": {
-        "vel_kmh": 7.9,
+        "vel_kmh": 8.1,
         "rajada_kmh": 14.1,
-        "dir_graus": 41.4,
+        "dir_graus": 40.4,
         "dir": "NE"
       },
       "2026-12-24T03": {
-        "vel_kmh": 7.9,
+        "vel_kmh": 8.3,
         "rajada_kmh": 13.6,
-        "dir_graus": 50.0,
+        "dir_graus": 48.5,
         "dir": "NE"
       },
       "2026-12-24T04": {
-        "vel_kmh": 7.6,
+        "vel_kmh": 8.2,
         "rajada_kmh": 12.9,
         "dir_graus": 54.4,
         "dir": "NE"
       },
       "2026-12-24T05": {
-        "vel_kmh": 7.2,
+        "vel_kmh": 8.0,
         "rajada_kmh": 13.2,
-        "dir_graus": 56.2,
-        "dir": "NE"
+        "dir_graus": 58.6,
+        "dir": "ENE"
       },
       "2026-12-24T06": {
-        "vel_kmh": 7.0,
+        "vel_kmh": 8.0,
         "rajada_kmh": 13.9,
-        "dir_graus": 57.5,
+        "dir_graus": 63.0,
         "dir": "ENE"
       },
       "2026-12-24T07": {
-        "vel_kmh": 7.3,
+        "vel_kmh": 8.5,
         "rajada_kmh": 15.4,
-        "dir_graus": 64.3,
+        "dir_graus": 67.0,
         "dir": "ENE"
       },
       "2026-12-24T08": {
-        "vel_kmh": 7.9,
+        "vel_kmh": 9.0,
         "rajada_kmh": 16.8,
-        "dir_graus": 70.3,
+        "dir_graus": 68.7,
         "dir": "ENE"
       },
       "2026-12-24T09": {
-        "vel_kmh": 8.6,
+        "vel_kmh": 9.8,
         "rajada_kmh": 17.9,
-        "dir_graus": 74.8,
+        "dir_graus": 70.9,
         "dir": "ENE"
       },
       "2026-12-24T10": {
-        "vel_kmh": 9.2,
+        "vel_kmh": 10.6,
         "rajada_kmh": 20.2,
-        "dir_graus": 82.7,
-        "dir": "E"
+        "dir_graus": 75.8,
+        "dir": "ENE"
       },
       "2026-12-24T11": {
-        "vel_kmh": 10.4,
+        "vel_kmh": 11.6,
         "rajada_kmh": 21.0,
-        "dir_graus": 92.2,
+        "dir_graus": 81.5,
         "dir": "E"
       },
       "2026-12-24T12": {
-        "vel_kmh": 11.6,
+        "vel_kmh": 12.6,
         "rajada_kmh": 22.0,
-        "dir_graus": 95.4,
+        "dir_graus": 84.3,
         "dir": "E"
       },
       "2026-12-24T13": {
-        "vel_kmh": 12.5,
+        "vel_kmh": 13.5,
         "rajada_kmh": 25.5,
-        "dir_graus": 95.6,
+        "dir_graus": 87.8,
         "dir": "E"
       },
       "2026-12-24T14": {
-        "vel_kmh": 13.1,
+        "vel_kmh": 14.2,
         "rajada_kmh": 26.3,
-        "dir_graus": 93.6,
+        "dir_graus": 89.8,
         "dir": "E"
       },
       "2026-12-24T15": {
-        "vel_kmh": 13.3,
+        "vel_kmh": 14.6,
         "rajada_kmh": 26.8,
-        "dir_graus": 92.2,
+        "dir_graus": 89.8,
         "dir": "E"
       },
       "2026-12-24T16": {
-        "vel_kmh": 12.8,
+        "vel_kmh": 14.1,
         "rajada_kmh": 27.2,
-        "dir_graus": 91.0,
+        "dir_graus": 82.4,
         "dir": "E"
       },
       "2026-12-24T17": {
-        "vel_kmh": 12.1,
+        "vel_kmh": 14.0,
         "rajada_kmh": 27.0,
-        "dir_graus": 88.0,
-        "dir": "E"
+        "dir_graus": 71.4,
+        "dir": "ENE"
       },
       "2026-12-24T18": {
-        "vel_kmh": 11.3,
+        "vel_kmh": 14.2,
         "rajada_kmh": 26.7,
-        "dir_graus": 82.3,
-        "dir": "E"
+        "dir_graus": 62.3,
+        "dir": "ENE"
       },
       "2026-12-24T19": {
-        "vel_kmh": 10.3,
+        "vel_kmh": 14.2,
         "rajada_kmh": 22.0,
-        "dir_graus": 70.4,
+        "dir_graus": 56.7,
         "dir": "ENE"
       },
       "2026-12-24T20": {
-        "vel_kmh": 11.0,
+        "vel_kmh": 14.1,
         "rajada_kmh": 22.4,
-        "dir_graus": 51.1,
+        "dir_graus": 52.1,
         "dir": "NE"
       },
       "2026-12-24T21": {
-        "vel_kmh": 12.4,
+        "vel_kmh": 14.1,
         "rajada_kmh": 22.9,
-        "dir_graus": 45.6,
+        "dir_graus": 49.1,
         "dir": "NE"
       },
       "2026-12-24T22": {
-        "vel_kmh": 13.4,
+        "vel_kmh": 15.5,
         "rajada_kmh": 25.1,
-        "dir_graus": 41.1,
+        "dir_graus": 45.7,
         "dir": "NE"
       },
       "2026-12-24T23": {
-        "vel_kmh": 13.8,
+        "vel_kmh": 15.9,
         "rajada_kmh": 25.7,
-        "dir_graus": 43.2,
+        "dir_graus": 44.3,
         "dir": "NE"
       }
     },
     "observado_recente": {
       "cemaden_pcd_18789": {
         "estacao": "CEMADEN Palmital / Rio das Ostras (18789)",
-        "chuva_1h": 2.4,
-        "chuva_24h": 4.4,
-        "chuva_96h": 6.2,
-        "leitura": "2026-12-17 16:00:00"
+        "chuva_1h": 0.2,
+        "chuva_24h": 3.8,
+        "chuva_96h": 7.2,
+        "leitura": "2026-12-17 20:30:00"
       },
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
         "chuva_1h": 0.0,
-        "chuva_24h": 3.2,
-        "chuva_96h": 18.6,
-        "nivel_m": "1.66",
+        "chuva_24h": 0.8,
+        "chuva_96h": 0.8,
+        "nivel_m": "1.67",
         "status": "Vigilância"
       }
     },
@@ -5130,12 +5060,12 @@
         "dia_semana": "Quinta-feira",
         "intensidade_chuva": "Tempestade / Chuva Forte",
         "chuva_media_modelos_mm": 18.0,
-        "chuva_p25_mm": 7.1,
+        "chuva_p25_mm": 9.1,
         "chuva_p50_mm": 18.0,
         "chuva_p75_mm": 45.0,
         "chuva_p90_teto_mm": 100.0,
         "probabilistico": {
-          "p25_mm": 7.1,
+          "p25_mm": 9.1,
           "p50_mm": 18.0,
           "p75_mm": 45.0,
           "p90_teto_mm": 100.0,
@@ -5143,7 +5073,7 @@
           "qtd_fontes_numericas": 10
         },
         "chuva_pico_convectivo_mm": 100.0,
-        "faixa_oficial": "18.0 mm (P50) • Faixa 7.1–100.0 mm • Até 100 mm (Alerta INMET)",
+        "faixa_oficial": "18.0 mm (P50) • Faixa 9.1–100.0 mm • Até 100 mm (Alerta INMET)",
         "chuva_prob_pct": 96,
         "tem_alerta_inmet": true,
         "alerta_inmet_id": 56739,
@@ -5152,7 +5082,7 @@
         "taxa_horaria_pico": "30 a 60 mm/h",
         "fontes": {
           "inmet_cosmo_meteograma_mm": 18.1,
-          "inmet_cosmo_rodada": "12 UTC",
+          "inmet_cosmo_rodada": "cache",
           "inmet_vime_cosmo28_mm": 3.0,
           "inmet_vime_cosmo28_1h_mm": 4.0,
           "inmet_vime_cosmo28_faixa": "1 a 3 mm",
@@ -5229,15 +5159,15 @@
           "cptec_municipal_mm": 38.0,
           "cptec_municipal_prob_pct": 95,
           "cptec_municipal_valido_hoje": true,
-          "cptec_prob_p05_pct": 88,
+          "cptec_prob_p05_pct": null,
           "cptec_chuva_intensa": "Sem destaque",
           "cptec_chuva_intensa_nivel": 0.0,
           "cptec_tempo_severo": "Nível 1",
           "cptec_tempo_severo_nivel": 1.0,
           "cptec_prob_50mm_7d_pct": 5,
-          "cptec_tmax_ext_c": 22.8,
-          "cptec_tmin_ext_c": 18.7,
-          "cptec_ur_min_ext_pct": 57,
+          "cptec_tmax_ext_c": 26.6,
+          "cptec_tmin_ext_c": null,
+          "cptec_ur_min_ext_pct": null,
           "inmet_resumo": "Muitas nuvens com pancadas de chuva e trovoadas isoladas / Muitas nuvens com pancadas de chuva e trovoadas",
           "inmet_aviso_id": 56739,
           "inmet_aviso_cor": "Laranja",
@@ -5248,14 +5178,14 @@
           "inea_radartool_estagio": "Alerta",
           "ecmwf_ifs_mm": 13.5,
           "ecmwf_ifs_prob_pct": 100,
-          "gfs_mm": 12.1,
-          "gfs_prob_pct": 97,
+          "gfs_mm": 13.9,
+          "gfs_prob_pct": 100,
           "icon_mm": 7.1,
           "icon_prob_pct": 90,
-          "observado_hoje_media_mm": 3.9,
-          "observado_hoje_max_mm": 6.1,
-          "restante_previsto_hoje_mm": 14.1,
-          "restante_modelos_globais_mm": 0.2
+          "observado_hoje_media_mm": 9.1,
+          "observado_hoje_max_mm": 13.2,
+          "restante_previsto_hoje_mm": 8.9,
+          "restante_modelos_globais_mm": 0.1
         }
       },
       {
@@ -5264,12 +5194,12 @@
         "dia_semana": "Sexta-feira",
         "intensidade_chuva": "Tempestade / Pancadas",
         "chuva_media_modelos_mm": 5.0,
-        "chuva_p25_mm": 0.8,
+        "chuva_p25_mm": 1.2,
         "chuva_p50_mm": 5.0,
         "chuva_p75_mm": 15.0,
         "chuva_p90_teto_mm": 50.0,
         "probabilistico": {
-          "p25_mm": 0.8,
+          "p25_mm": 1.2,
           "p50_mm": 5.0,
           "p75_mm": 15.0,
           "p90_teto_mm": 50.0,
@@ -5277,7 +5207,7 @@
           "qtd_fontes_numericas": 9
         },
         "chuva_pico_convectivo_mm": 50.0,
-        "faixa_oficial": "5.0 mm (P50) • Faixa 0.8–50.0 mm • Até 50 mm (Alerta INMET)",
+        "faixa_oficial": "5.0 mm (P50) • Faixa 1.2–50.0 mm • Até 50 mm (Alerta INMET)",
         "chuva_prob_pct": 80,
         "tem_alerta_inmet": true,
         "alerta_inmet_id": 56748,
@@ -5286,7 +5216,7 @@
         "taxa_horaria_pico": "20 a 30 mm/h",
         "fontes": {
           "inmet_cosmo_meteograma_mm": 1.2,
-          "inmet_cosmo_rodada": "12 UTC",
+          "inmet_cosmo_rodada": "cache",
           "inmet_vime_cosmo28_mm": 2.0,
           "inmet_vime_cosmo28_1h_mm": 4.0,
           "inmet_vime_cosmo28_faixa": "0 a 2 mm",
@@ -5376,9 +5306,9 @@
           "cptec_tempo_severo": "Nível 1",
           "cptec_tempo_severo_nivel": 1.0,
           "cptec_prob_50mm_7d_pct": 5,
-          "cptec_tmax_ext_c": 26.6,
-          "cptec_tmin_ext_c": null,
-          "cptec_ur_min_ext_pct": null,
+          "cptec_tmax_ext_c": 29.5,
+          "cptec_tmin_ext_c": 18.7,
+          "cptec_ur_min_ext_pct": 57,
           "inmet_resumo": "Muitas nuvens com pancadas de chuva e trovoadas isoladas / Muitas nuvens",
           "inmet_aviso_id": 56748,
           "inmet_aviso_cor": "Amarelo",
@@ -5389,8 +5319,8 @@
           "inea_radartool_estagio": null,
           "ecmwf_ifs_mm": 5.5,
           "ecmwf_ifs_prob_pct": 63,
-          "gfs_mm": 0.4,
-          "gfs_prob_pct": 57,
+          "gfs_mm": 4.3,
+          "gfs_prob_pct": 81,
           "icon_mm": 0.8,
           "icon_prob_pct": 18,
           "observado_hoje_media_mm": null,
@@ -5427,7 +5357,7 @@
         "taxa_horaria_pico": "20 a 30 mm/h",
         "fontes": {
           "inmet_cosmo_meteograma_mm": 1.8,
-          "inmet_cosmo_rodada": "12 UTC",
+          "inmet_cosmo_rodada": "cache",
           "inmet_vime_cosmo28_mm": null,
           "inmet_vime_cosmo28_1h_mm": null,
           "inmet_vime_cosmo28_faixa": null,
@@ -5515,7 +5445,7 @@
           "cptec_tempo_severo": null,
           "cptec_tempo_severo_nivel": null,
           "cptec_prob_50mm_7d_pct": 5,
-          "cptec_tmax_ext_c": 29.5,
+          "cptec_tmax_ext_c": 30.5,
           "cptec_tmin_ext_c": 20.6,
           "cptec_ur_min_ext_pct": 57,
           "inmet_resumo": "Nublado com pancadas de chuva e trovoadas",
@@ -5528,8 +5458,8 @@
           "inea_radartool_estagio": null,
           "ecmwf_ifs_mm": 6.6,
           "ecmwf_ifs_prob_pct": 41,
-          "gfs_mm": 1.8,
-          "gfs_prob_pct": 71,
+          "gfs_mm": 3.9,
+          "gfs_prob_pct": 87,
           "icon_mm": 0.0,
           "icon_prob_pct": 25,
           "observado_hoje_media_mm": null,
@@ -5547,18 +5477,18 @@
         "chuva_p25_mm": 0.6,
         "chuva_p50_mm": 2.2,
         "chuva_p75_mm": 2.9,
-        "chuva_p90_teto_mm": 5.2,
+        "chuva_p90_teto_mm": 3.2,
         "probabilistico": {
           "p25_mm": 0.6,
           "p50_mm": 2.2,
           "p75_mm": 2.9,
-          "p90_teto_mm": 5.2,
-          "probabilidade_pct": 65,
+          "p90_teto_mm": 3.2,
+          "probabilidade_pct": 69,
           "qtd_fontes_numericas": 7
         },
-        "chuva_pico_convectivo_mm": 5.2,
-        "faixa_oficial": "2.2 mm (P50) • P25–P90: 0.6–5.2 mm (65%)",
-        "chuva_prob_pct": 65,
+        "chuva_pico_convectivo_mm": 3.2,
+        "faixa_oficial": "2.2 mm (P50) • P25–P90: 0.6–3.2 mm (69%)",
+        "chuva_prob_pct": 69,
         "tem_alerta_inmet": false,
         "alerta_inmet_id": null,
         "alerta_inmet_desc": null,
@@ -5566,7 +5496,7 @@
         "taxa_horaria_pico": "< 5 mm/h",
         "fontes": {
           "inmet_cosmo_meteograma_mm": 0.0,
-          "inmet_cosmo_rodada": "12 UTC",
+          "inmet_cosmo_rodada": "cache",
           "inmet_vime_cosmo28_mm": null,
           "inmet_vime_cosmo28_1h_mm": null,
           "inmet_vime_cosmo28_faixa": null,
@@ -5647,15 +5577,15 @@
           "cptec_municipal_mm": null,
           "cptec_municipal_prob_pct": 10,
           "cptec_municipal_valido_hoje": null,
-          "cptec_prob_p05_pct": null,
+          "cptec_prob_p05_pct": 89,
           "cptec_chuva_intensa": null,
           "cptec_chuva_intensa_nivel": null,
           "cptec_tempo_severo": null,
           "cptec_tempo_severo_nivel": null,
           "cptec_prob_50mm_7d_pct": 5,
           "cptec_tmax_ext_c": null,
-          "cptec_tmin_ext_c": null,
-          "cptec_ur_min_ext_pct": null,
+          "cptec_tmin_ext_c": 21.5,
+          "cptec_ur_min_ext_pct": 57,
           "inmet_resumo": "Muitas nuvens com pancadas de chuva e trovoadas isoladas",
           "inmet_aviso_id": null,
           "inmet_aviso_cor": null,
@@ -5666,8 +5596,8 @@
           "inea_radartool_estagio": null,
           "ecmwf_ifs_mm": 1.5,
           "ecmwf_ifs_prob_pct": 25,
-          "gfs_mm": 5.2,
-          "gfs_prob_pct": 48,
+          "gfs_mm": 3.2,
+          "gfs_prob_pct": 65,
           "icon_mm": 0.6,
           "icon_prob_pct": 44,
           "observado_hoje_media_mm": null,
@@ -5680,23 +5610,23 @@
         "data_iso": "2026-12-21",
         "data_br": "21/12/2026",
         "dia_semana": "Segunda-feira",
-        "intensidade_chuva": "Chuva fraca",
-        "chuva_media_modelos_mm": 5.8,
+        "intensidade_chuva": "Chuva fraca a moderada",
+        "chuva_media_modelos_mm": 6.4,
         "chuva_p25_mm": 0.3,
-        "chuva_p50_mm": 5.8,
+        "chuva_p50_mm": 6.4,
         "chuva_p75_mm": 11.3,
         "chuva_p90_teto_mm": 16.0,
         "probabilistico": {
           "p25_mm": 0.3,
-          "p50_mm": 5.8,
+          "p50_mm": 6.4,
           "p75_mm": 11.3,
           "p90_teto_mm": 16.0,
-          "probabilidade_pct": 66,
+          "probabilidade_pct": 69,
           "qtd_fontes_numericas": 7
         },
         "chuva_pico_convectivo_mm": 16.0,
-        "faixa_oficial": "5.8 mm (P50) • P25–P90: 0.3–16.0 mm (66%)",
-        "chuva_prob_pct": 66,
+        "faixa_oficial": "6.4 mm (P50) • P25–P90: 0.3–16.0 mm (69%)",
+        "chuva_prob_pct": 69,
         "tem_alerta_inmet": false,
         "alerta_inmet_id": null,
         "alerta_inmet_desc": null,
@@ -5704,7 +5634,7 @@
         "taxa_horaria_pico": "< 5 mm/h",
         "fontes": {
           "inmet_cosmo_meteograma_mm": 11.3,
-          "inmet_cosmo_rodada": "12 UTC",
+          "inmet_cosmo_rodada": "cache",
           "inmet_vime_cosmo28_mm": null,
           "inmet_vime_cosmo28_1h_mm": null,
           "inmet_vime_cosmo28_faixa": null,
@@ -5804,8 +5734,8 @@
           "inea_radartool_estagio": null,
           "ecmwf_ifs_mm": 4.5,
           "ecmwf_ifs_prob_pct": 53,
-          "gfs_mm": 2.5,
-          "gfs_prob_pct": 58,
+          "gfs_mm": 8.7,
+          "gfs_prob_pct": 84,
           "icon_mm": 0.3,
           "icon_prob_pct": 33,
           "observado_hoje_media_mm": null,
@@ -5818,23 +5748,23 @@
         "data_iso": "2026-12-22",
         "data_br": "22/12/2026",
         "dia_semana": "Terça-feira",
-        "intensidade_chuva": "Chuva muito fraca",
-        "chuva_media_modelos_mm": 0.9,
+        "intensidade_chuva": "Chuva fraca",
+        "chuva_media_modelos_mm": 1.3,
         "chuva_p25_mm": 0.0,
-        "chuva_p50_mm": 0.9,
+        "chuva_p50_mm": 1.3,
         "chuva_p75_mm": 1.5,
-        "chuva_p90_teto_mm": 3.2,
+        "chuva_p90_teto_mm": 4.4,
         "probabilistico": {
           "p25_mm": 0.0,
-          "p50_mm": 0.9,
+          "p50_mm": 1.3,
           "p75_mm": 1.5,
-          "p90_teto_mm": 3.2,
-          "probabilidade_pct": 52,
+          "p90_teto_mm": 4.4,
+          "probabilidade_pct": 57,
           "qtd_fontes_numericas": 7
         },
-        "chuva_pico_convectivo_mm": 3.2,
-        "faixa_oficial": "0.9 mm (P50) • P25–P90: 0.0–3.2 mm (52%)",
-        "chuva_prob_pct": 52,
+        "chuva_pico_convectivo_mm": 4.4,
+        "faixa_oficial": "1.3 mm (P50) • P25–P90: 0.0–4.4 mm (57%)",
+        "chuva_prob_pct": 57,
         "tem_alerta_inmet": false,
         "alerta_inmet_id": null,
         "alerta_inmet_desc": null,
@@ -5842,7 +5772,7 @@
         "taxa_horaria_pico": "< 5 mm/h",
         "fontes": {
           "inmet_cosmo_meteograma_mm": 1.5,
-          "inmet_cosmo_rodada": "12 UTC",
+          "inmet_cosmo_rodada": "cache",
           "inmet_vime_cosmo28_mm": null,
           "inmet_vime_cosmo28_1h_mm": null,
           "inmet_vime_cosmo28_faixa": null,
@@ -5942,8 +5872,8 @@
           "inea_radartool_estagio": null,
           "ecmwf_ifs_mm": 1.2,
           "ecmwf_ifs_prob_pct": 41,
-          "gfs_mm": 0.0,
-          "gfs_prob_pct": 48,
+          "gfs_mm": 4.4,
+          "gfs_prob_pct": 84,
           "icon_mm": 0.0,
           "icon_prob_pct": 10,
           "observado_hoje_media_mm": null,
@@ -5957,22 +5887,22 @@
         "data_br": "23/12/2026",
         "dia_semana": "Quarta-feira",
         "intensidade_chuva": "Chuva muito fraca",
-        "chuva_media_modelos_mm": 0.9,
+        "chuva_media_modelos_mm": 0.5,
         "chuva_p25_mm": 0.1,
-        "chuva_p50_mm": 0.9,
-        "chuva_p75_mm": 0.9,
-        "chuva_p90_teto_mm": 6.0,
+        "chuva_p50_mm": 0.5,
+        "chuva_p75_mm": 0.6,
+        "chuva_p90_teto_mm": 1.6,
         "probabilistico": {
           "p25_mm": 0.1,
-          "p50_mm": 0.9,
-          "p75_mm": 0.9,
-          "p90_teto_mm": 6.0,
-          "probabilidade_pct": 55,
+          "p50_mm": 0.5,
+          "p75_mm": 0.6,
+          "p90_teto_mm": 1.6,
+          "probabilidade_pct": 54,
           "qtd_fontes_numericas": 7
         },
-        "chuva_pico_convectivo_mm": 6.0,
-        "faixa_oficial": "0.9 mm (P50) • P25–P90: 0.1–6.0 mm (55%)",
-        "chuva_prob_pct": 55,
+        "chuva_pico_convectivo_mm": 1.6,
+        "faixa_oficial": "0.5 mm (P50) • P25–P90: 0.1–1.6 mm (54%)",
+        "chuva_prob_pct": 54,
         "tem_alerta_inmet": false,
         "alerta_inmet_id": null,
         "alerta_inmet_desc": null,
@@ -5980,7 +5910,7 @@
         "taxa_horaria_pico": "< 5 mm/h",
         "fontes": {
           "inmet_cosmo_meteograma_mm": 0.3,
-          "inmet_cosmo_rodada": "12 UTC",
+          "inmet_cosmo_rodada": "cache",
           "inmet_vime_cosmo28_mm": null,
           "inmet_vime_cosmo28_1h_mm": null,
           "inmet_vime_cosmo28_faixa": null,
@@ -6080,8 +6010,8 @@
           "inea_radartool_estagio": null,
           "ecmwf_ifs_mm": 0.6,
           "ecmwf_ifs_prob_pct": 29,
-          "gfs_mm": 6.0,
-          "gfs_prob_pct": 81,
+          "gfs_mm": 1.6,
+          "gfs_prob_pct": 74,
           "icon_mm": 0.3,
           "icon_prob_pct": 15,
           "observado_hoje_media_mm": null,
@@ -6094,23 +6024,23 @@
         "data_iso": "2026-12-24",
         "data_br": "24/12/2026",
         "dia_semana": "Quinta-feira",
-        "intensidade_chuva": "Chuva fraca",
-        "chuva_media_modelos_mm": 1.2,
+        "intensidade_chuva": "Sem chuva significativa",
+        "chuva_media_modelos_mm": 0.1,
         "chuva_p25_mm": 0.0,
-        "chuva_p50_mm": 1.2,
-        "chuva_p75_mm": 1.2,
-        "chuva_p90_teto_mm": 6.9,
+        "chuva_p50_mm": 0.1,
+        "chuva_p75_mm": 0.1,
+        "chuva_p90_teto_mm": 0.8,
         "probabilistico": {
           "p25_mm": 0.0,
-          "p50_mm": 1.2,
-          "p75_mm": 1.2,
-          "p90_teto_mm": 6.9,
-          "probabilidade_pct": 43,
+          "p50_mm": 0.1,
+          "p75_mm": 0.1,
+          "p90_teto_mm": 0.8,
+          "probabilidade_pct": 45,
           "qtd_fontes_numericas": 4
         },
-        "chuva_pico_convectivo_mm": 6.9,
-        "faixa_oficial": "1.2 mm (P50) • P25–P90: 0.0–6.9 mm (43%)",
-        "chuva_prob_pct": 43,
+        "chuva_pico_convectivo_mm": 0.8,
+        "faixa_oficial": "0.1 mm (P50) • P25–P90: 0.0–0.8 mm (45%)",
+        "chuva_prob_pct": 45,
         "tem_alerta_inmet": false,
         "alerta_inmet_id": null,
         "alerta_inmet_desc": null,
@@ -6118,7 +6048,7 @@
         "taxa_horaria_pico": "< 5 mm/h",
         "fontes": {
           "inmet_cosmo_meteograma_mm": 0.0,
-          "inmet_cosmo_rodada": "12 UTC",
+          "inmet_cosmo_rodada": "cache",
           "inmet_vime_cosmo28_mm": null,
           "inmet_vime_cosmo28_1h_mm": null,
           "inmet_vime_cosmo28_faixa": null,
@@ -6188,8 +6118,8 @@
           "inea_radartool_estagio": null,
           "ecmwf_ifs_mm": 0.0,
           "ecmwf_ifs_prob_pct": 25,
-          "gfs_mm": 6.9,
-          "gfs_prob_pct": 63,
+          "gfs_mm": 0.8,
+          "gfs_prob_pct": 69,
           "icon_mm": null,
           "icon_prob_pct": null,
           "observado_hoje_media_mm": null,
@@ -6201,19 +6131,19 @@
     ],
     "acumulado_3dias_media": 33.0,
     "acumulado_4dias_media": 35.2,
-    "acumulado_semana_media": 44.0,
-    "acumulado_semana_formula": "18.0 mm (Qui) + 5.0 mm (Sex) + 10.0 mm (Sáb) + 2.2 mm (Dom) + 5.8 mm (Seg) + 0.9 mm (Ter) + 0.9 mm (Qua) + 1.2 mm (Qui) = 44.0 mm",
-    "acumulado_8dias_formula": "18.0 mm (Qui) + 5.0 mm (Sex) + 10.0 mm (Sáb) + 2.2 mm (Dom) + 5.8 mm (Seg) + 0.9 mm (Ter) + 0.9 mm (Qua) + 1.2 mm (Qui) = 44.0 mm",
-    "acumulado_8dias_media": 44.0,
+    "acumulado_semana_media": 43.5,
+    "acumulado_semana_formula": "18.0 mm (Qui) + 5.0 mm (Sex) + 10.0 mm (Sáb) + 2.2 mm (Dom) + 6.4 mm (Seg) + 1.3 mm (Ter) + 0.5 mm (Qua) + 0.1 mm (Qui) = 43.5 mm",
+    "acumulado_8dias_formula": "18.0 mm (Qui) + 5.0 mm (Sex) + 10.0 mm (Sáb) + 2.2 mm (Dom) + 6.4 mm (Seg) + 1.3 mm (Ter) + 0.5 mm (Qua) + 0.1 mm (Qui) = 43.5 mm",
+    "acumulado_8dias_media": 43.5,
     "dias_somados": [
       18.0,
       5.0,
       10.0,
       2.2,
-      5.8,
-      0.9,
-      0.9,
-      1.2
+      6.4,
+      1.3,
+      0.5,
+      0.1
     ],
     "conclusao_sem_pontas_soltas": "Todos os dias, turnos e gráficos seguem o mesmo cálculo probabilístico contínuo ponderado (quantis P25/P50/P75/P90 e probabilidade condicional) integrando as fontes oficiais brasileiras (INMET COSMO 7x7km, VIME COSMO 2,8km/7km + Água Precipitável/CAPE, INMET 3304524/Avisos, CPTEC WRF/Multimodel/Probabilístico P≥5mm, Boletim RH-VIII do INEA + RadarTool RJ e pluviômetros locais) com os modelos numéricos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km), mantendo coerência matemática exata entre os cards diários, a tabela de turnos e os gráficos horários."
   },
@@ -6223,7 +6153,7 @@
       "titulo": "Rio Jundiá (INEA)",
       "status": "Vigilância",
       "badge": "success",
-      "detalhe": "Cota: 1.66 m (Calha a 2,84 m)",
+      "detalhe": "Cota: 1.67 m (Calha a 2,84 m)",
       "impacto": "Calha em vazante contínua com escoamento normalizado. Sem risco imediato de transbordamento."
     },
     {
@@ -6243,7 +6173,7 @@
       "impacto": "Hoje sob Alerta Amarelo de Tempestade (20–30 mm/h ou até 50 mm/dia). Próximos dias com Alerta de Tempestade (nº 56748 e nº 56742)."
     }
   ],
-  "sinopse_geral": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 17/12 (Quinta-feira) a 24/12 (Quinta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1016 hPa)) sem frente fria sobre o RJ. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 27°C na quinta-feira (17/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas fortes com risco de tempestade, raios, rajadas e granizo (18.0 mm (P50) • Faixa 7.1–100.0 mm • Até 100 mm (Alerta INMET)) (sob Alerta Laranja de Tempestade nº 56739 do INMET e Alerta Amarelo de Tempestade nº 56729 do INMET).\n\nO forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 60 a 80 mm, CAPE 250 a 500 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 60 km/h na orla marítima). O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,66 m (Status: Vigilância, ocupação de calha em 58% e ampla margem de segurança de 1,18 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na sexta-feira (18/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (23°C a 28°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (5.0 mm (P50) • Faixa 0.8–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56748 do INMET). No sábado (19/12) e no domingo (20/12), o padrão de cavado em médios níveis / convecção úmida mantém variação de nuvens e chuva prevista de 10.0 mm (P50) • Faixa 0.9–50.0 mm • Até 50 mm (Alerta INMET) (sob Alerta Amarelo de Tempestade nº 56742 do INMET) e 2.2 mm (P50) • P25–P90: 0.6–5.2 mm (65%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.7 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+  "sinopse_geral": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 17/12 (Quinta-feira) a 24/12 (Quinta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 27°C na quinta-feira (17/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas fortes com risco de tempestade, raios, rajadas e granizo (18.0 mm (P50) • Faixa 9.1–100.0 mm • Até 100 mm (Alerta INMET)) (sob Alerta Laranja de Tempestade nº 56739 do INMET e Alerta Amarelo de Tempestade nº 56729 do INMET).\n\nO forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 60 a 80 mm, CAPE 250 a 500 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 60 km/h na orla marítima). O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,67 m (Status: Vigilância, ocupação de calha em 59% e ampla margem de segurança de 1,17 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na sexta-feira (18/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (23°C a 28°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (5.0 mm (P50) • Faixa 1.2–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56748 do INMET). No sábado (19/12) e no domingo (20/12), o padrão de cavado em médios níveis / convecção úmida mantém variação de nuvens e chuva prevista de 10.0 mm (P50) • Faixa 0.9–50.0 mm • Até 50 mm (Alerta INMET) (sob Alerta Amarelo de Tempestade nº 56742 do INMET) e 2.2 mm (P50) • P25–P90: 0.6–3.2 mm (69%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.7 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
   "sinopse_estruturada": {
     "periodo": "17/12 (Quinta-feira) a 24/12 (Quinta-feira)",
     "evolucao_3_dias": [
@@ -6293,7 +6223,7 @@
           },
           "chuva": {
             "label": "CHUVA",
-            "val": "18.0 mm (96% • P25–P90: 7.1–100.0 mm • Teto 100 mm)",
+            "val": "18.0 mm (96% • P25–P90: 9.1–100.0 mm • Teto 100 mm)",
             "icon": "cloud-rain"
           },
           "mar": {
@@ -6326,7 +6256,7 @@
           "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 5.0 mm no dia; probabilidade de 80%).",
           "Temperaturas em declínio térmico, variando entre mínima de 23°C ao amanhecer e máxima contida de 28°C à tarde, com sensação térmica variando entre a menor de 24°C e a maior de 33°C no pico do calor. Na região rural, oscilam entre 21°C e 26°C.",
           "A umidade relativa do ar oscila entre 81% nas horas mais quentes da tarde e 98% na madrugada (Ar Muito Úmido).",
-          "Ventos fracos de NE-E rondando para NE-N (4 a 14 km/h), com rajadas moderadas de até 40 km/h na orla.",
+          "Ventos fracos de NE-E rondando para NE-N (5 a 14 km/h), com rajadas moderadas de até 40 km/h na orla.",
           "Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos da Marinha do Brasil vigentes na Área Delta)."
         ],
         "pilares": {
@@ -6359,7 +6289,7 @@
           },
           "chuva": {
             "label": "CHUVA",
-            "val": "5.0 mm (80% • P25–P90: 0.8–50.0 mm • Teto 50 mm)",
+            "val": "5.0 mm (80% • P25–P90: 1.2–50.0 mm • Teto 50 mm)",
             "icon": "cloud-rain"
           },
           "mar": {
@@ -6392,7 +6322,7 @@
           "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 10.0 mm no dia; probabilidade de 80%).",
           "Temperaturas variam entre mínima de 25°C ao amanhecer e máxima de 33°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 26°C e a maior de 37°C no pico do calor. Na região rural, oscilam entre 23°C e 31°C.",
           "A umidade relativa do ar oscila entre 65% nas horas mais quentes da tarde e 99% na madrugada (Ar Muito Úmido).",
-          "Ventos fracos de NNE rondando para E (8 a 9 km/h), com rajadas moderadas de até 40 km/h na orla.",
+          "Ventos fracos de NNE rondando para ESE (8 a 9 km/h), com rajadas moderadas de até 40 km/h na orla.",
           "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta)."
         ],
         "pilares": {
@@ -6452,13 +6382,13 @@
         "subtitulo": "Muitas nuvens com pancadas de chuva e trovoadas isoladas",
         "badge": "NORMALIDADE",
         "badge_tipo": "info",
-        "descricao": "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) sobre Rio das Ostras (chuva fina e contínua). Temperaturas variando entre mínima de 26°C e máxima de 35°C. Consenso de 2.2 mm no dia (probabilidade de 65%) e ventos fracos com rajadas fracas a moderadas de até 26 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+        "descricao": "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) sobre Rio das Ostras (chuva fina e contínua). Temperaturas variando entre mínima de 26°C e máxima de 35°C. Consenso de 2.2 mm no dia (probabilidade de 69%) e ventos fracos com rajadas fracas a moderadas de até 26 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
         "informe_populacao": [
-          "Neste domingo, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (fluxo de N-NE em mesoescala e giro costeiro de NE para ENE), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
-          "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) entre a tarde e a noite (consenso de 2.2 mm no dia; probabilidade de 65%).",
+          "Neste domingo, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (fluxo de N-NE em mesoescala e giro costeiro de NNE para NE), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
+          "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) entre madrugada e noite (consenso de 2.2 mm no dia; probabilidade de 69%).",
           "Temperaturas variam entre mínima de 26°C ao amanhecer e máxima de 35°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 27°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 24°C e 33°C.",
           "A umidade relativa do ar oscila entre 55% nas horas mais quentes da tarde e 93% na madrugada (Ar Úmido).",
-          "Ventos fracos de NE rondando para ENE (9 a 11 km/h), com rajadas fracas a moderadas de até 26 km/h na orla.",
+          "Ventos fracos de NNE rondando para NE (8 a 13 km/h), com rajadas fracas a moderadas de até 26 km/h na orla.",
           "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta)."
         ],
         "pilares": {
@@ -6491,7 +6421,7 @@
           },
           "chuva": {
             "label": "CHUVA",
-            "val": "2.2 mm (65% • P25–P90: 0.6–5.2 mm)",
+            "val": "2.2 mm (69% • P25–P90: 0.6–3.2 mm)",
             "icon": "cloud-drizzle"
           },
           "mar": {
@@ -6515,7 +6445,7 @@
     "ordem_1_atmosfera": {
       "titulo": "1. Configuração Sinótica Regional & Dinâmica Atmosférica",
       "badge": "MASSA TROPICAL ÚMIDA • CONVECÇÃO DIURNA",
-      "texto": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 17/12 (Quinta-feira) a 24/12 (Quinta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1016 hPa)) sem frente fria sobre o RJ. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 27°C na quinta-feira (17/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas fortes com risco de tempestade, raios, rajadas e granizo (18.0 mm (P50) • Faixa 7.1–100.0 mm • Até 100 mm (Alerta INMET)) (sob Alerta Laranja de Tempestade nº 56739 do INMET e Alerta Amarelo de Tempestade nº 56729 do INMET).",
+      "texto": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 17/12 (Quinta-feira) a 24/12 (Quinta-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Análise INMET (17/12/2026 12Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 27°C na quinta-feira (17/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas fortes com risco de tempestade, raios, rajadas e granizo (18.0 mm (P50) • Faixa 9.1–100.0 mm • Até 100 mm (Alerta INMET)) (sob Alerta Laranja de Tempestade nº 56739 do INMET e Alerta Amarelo de Tempestade nº 56729 do INMET).",
       "pilares": [
         {
           "label": "Modelos BR + Globais (96h)",
@@ -6533,19 +6463,19 @@
     },
     "ordem_2_hidrologia_costa": {
       "titulo": "2. Rede Hidrográfica Municipal (Rio Jundiá) & Condições Marítimas Costeiras na Orla",
-      "badge": "VIGILÂNCIA • COTA 1,66 M (ESTÁVEL)",
+      "badge": "VIGILÂNCIA • COTA 1,67 M (ESTÁVEL)",
       "badge_mar": "MAR MODERADO • ONDAS 1,2 A 1,6 M",
-      "cota": "1.66 m",
+      "cota": "1.67 m",
       "status": "Vigilância",
-      "texto": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 60 a 80 mm, CAPE 250 a 500 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 60 km/h na orla marítima). O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,66 m (Status: Vigilância, ocupação de calha em 58% e ampla margem de segurança de 1,18 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 60 a 80 mm, CAPE 250 a 500 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 60 km/h na orla marítima). O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) e os Alertas Oficiais de Tempestade do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,67 m (Status: Vigilância, ocupação de calha em 59% e ampla margem de segurança de 1,17 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "estacoes": [
         {
           "nome": "Rio Jundiá (INEA)",
-          "valor": "1,66 m (3,2 mm 24h)"
+          "valor": "1,67 m (0,8 mm 24h)"
         },
         {
           "nome": "Palmital (CEMADEN)",
-          "valor": "4,4 mm (24h)"
+          "valor": "3,8 mm (24h)"
         },
         {
           "nome": "Rocha Leão / REBIO",
@@ -6553,7 +6483,7 @@
         },
         {
           "nome": "Tartaruga / Orla",
-          "valor": "5,1 mm (24h)"
+          "valor": "7,2 mm (24h)"
         }
       ]
     },
@@ -6561,7 +6491,7 @@
       "titulo": "3. Regime Operacional, Atualização Contínua em Nuvem & Telemetria 24/7",
       "badge": "SINCRONIZAÇÃO EM NUVEM 24/7",
       "badge_emergencia": "OPERAÇÃO 24/7",
-      "texto": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na sexta-feira (18/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (23°C a 28°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (5.0 mm (P50) • Faixa 0.8–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56748 do INMET). No sábado (19/12) e no domingo (20/12), o padrão de cavado em médios níveis / convecção úmida mantém variação de nuvens e chuva prevista de 10.0 mm (P50) • Faixa 0.9–50.0 mm • Até 50 mm (Alerta INMET) (sob Alerta Amarelo de Tempestade nº 56742 do INMET) e 2.2 mm (P50) • P25–P90: 0.6–5.2 mm (65%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.7 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+      "texto": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na sexta-feira (18/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (23°C a 28°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (5.0 mm (P50) • Faixa 1.2–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56748 do INMET). No sábado (19/12) e no domingo (20/12), o padrão de cavado em médios níveis / convecção úmida mantém variação de nuvens e chuva prevista de 10.0 mm (P50) • Faixa 0.9–50.0 mm • Até 50 mm (Alerta INMET) (sob Alerta Amarelo de Tempestade nº 56742 do INMET) e 2.2 mm (P50) • P25–P90: 0.6–3.2 mm (69%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.7 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
       "pilares": [
         {
           "label": "Ciclo Sinótico Oficial",
@@ -6652,9 +6582,9 @@
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -6715,7 +6645,7 @@
         },
         "chuva": {
           "label": "CHUVA",
-          "val": "18.0 mm (96% • P25–P90: 7.1–100.0 mm • Teto 100 mm)",
+          "val": "18.0 mm (96% • P25–P90: 9.1–100.0 mm • Teto 100 mm)",
           "icon": "cloud-rain"
         },
         "mar": {
@@ -6782,9 +6712,9 @@
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -6793,7 +6723,7 @@
           "rajada_faixa": "40 a 60 km/h",
           "rajada_pico_modelado_kmh": 33.5,
           "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
-          "direcao_pico": "Leste-Sudeste (ESE)",
+          "direcao_pico": "Leste (E)",
           "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
           "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
           "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -6812,7 +6742,7 @@
         "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 5.0 mm no dia; probabilidade de 80%).",
         "Temperaturas em declínio térmico, variando entre mínima de 23°C ao amanhecer e máxima contida de 28°C à tarde, com sensação térmica variando entre a menor de 24°C e a maior de 33°C no pico do calor. Na região rural, oscilam entre 21°C e 26°C.",
         "A umidade relativa do ar oscila entre 81% nas horas mais quentes da tarde e 98% na madrugada (Ar Muito Úmido).",
-        "Ventos fracos de NE-E rondando para NE-N (4 a 14 km/h), com rajadas moderadas de até 40 km/h na orla.",
+        "Ventos fracos de NE-E rondando para NE-N (5 a 14 km/h), com rajadas moderadas de até 40 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos da Marinha do Brasil vigentes na Área Delta)."
       ],
       "pilares": {
@@ -6845,7 +6775,7 @@
         },
         "chuva": {
           "label": "CHUVA",
-          "val": "5.0 mm (80% • P25–P90: 0.8–50.0 mm • Teto 50 mm)",
+          "val": "5.0 mm (80% • P25–P90: 1.2–50.0 mm • Teto 50 mm)",
           "icon": "cloud-rain"
         },
         "mar": {
@@ -6912,9 +6842,9 @@
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -6923,7 +6853,7 @@
           "rajada_faixa": "40 a 60 km/h",
           "rajada_pico_modelado_kmh": 22.9,
           "horario_pico": "Entre 14h e 18h (pico por volta das 12:00)",
-          "direcao_pico": "Leste-Nordeste (ENE)",
+          "direcao_pico": "Leste (E)",
           "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
           "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
           "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -6942,7 +6872,7 @@
         "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 10.0 mm no dia; probabilidade de 80%).",
         "Temperaturas variam entre mínima de 25°C ao amanhecer e máxima de 33°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 26°C e a maior de 37°C no pico do calor. Na região rural, oscilam entre 23°C e 31°C.",
         "A umidade relativa do ar oscila entre 65% nas horas mais quentes da tarde e 99% na madrugada (Ar Muito Úmido).",
-        "Ventos fracos de NNE rondando para E (8 a 9 km/h), com rajadas moderadas de até 40 km/h na orla.",
+        "Ventos fracos de NNE rondando para ESE (8 a 9 km/h), com rajadas moderadas de até 40 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta)."
       ],
       "pilares": {
@@ -7006,7 +6936,7 @@
       "badge_tipo": "info",
       "intensidade_chuva": "Chuva fraca",
       "intensidade_vento": "Fraco (Fracas a moderadas)",
-      "descricao": "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) sobre Rio das Ostras (chuva fina e contínua). Temperaturas variando entre mínima de 26°C e máxima de 35°C. Consenso de 2.2 mm no dia (probabilidade de 65%) e ventos fracos com rajadas fracas a moderadas de até 26 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) sobre Rio das Ostras (chuva fina e contínua). Temperaturas variando entre mínima de 26°C e máxima de 35°C. Consenso de 2.2 mm no dia (probabilidade de 69%) e ventos fracos com rajadas fracas a moderadas de até 26 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-20",
         "data_br": "20/12/2026",
@@ -7020,7 +6950,7 @@
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
           "media_continua_modelos_mm": 2.2,
-          "teto_tempestade_alerta_mm": 5.2,
+          "teto_tempestade_alerta_mm": 3.2,
           "faixa_completa_txt": "2.2 mm",
           "taxa_horaria_pico": "< 5 mm/h",
           "janela_critica_horaria": "00:00 às 24:00h",
@@ -7032,7 +6962,7 @@
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "2.2 a 5.2 mm",
+              "volume_estimado": "2.2 a 3.2 mm",
               "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
             },
             "regiao_rural": {
@@ -7042,9 +6972,9 @@
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -7068,11 +6998,11 @@
       "sensacao_max": 39,
       "sensacao_faixa": "27° a 39°C",
       "informe_populacao": [
-        "Neste domingo, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (fluxo de N-NE em mesoescala e giro costeiro de NE para ENE), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
-        "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) entre a tarde e a noite (consenso de 2.2 mm no dia; probabilidade de 65%).",
+        "Neste domingo, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (fluxo de N-NE em mesoescala e giro costeiro de NNE para NE), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
+        "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) entre madrugada e noite (consenso de 2.2 mm no dia; probabilidade de 69%).",
         "Temperaturas variam entre mínima de 26°C ao amanhecer e máxima de 35°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 27°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 24°C e 33°C.",
         "A umidade relativa do ar oscila entre 55% nas horas mais quentes da tarde e 93% na madrugada (Ar Úmido).",
-        "Ventos fracos de NE rondando para ENE (9 a 11 km/h), com rajadas fracas a moderadas de até 26 km/h na orla.",
+        "Ventos fracos de NNE rondando para NE (8 a 13 km/h), com rajadas fracas a moderadas de até 26 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,8 a 1,2 m em mar aberto com swell suave de E/NE e mar calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta)."
       ],
       "pilares": {
@@ -7105,7 +7035,7 @@
         },
         "chuva": {
           "label": "CHUVA",
-          "val": "2.2 mm (65% • P25–P90: 0.6–5.2 mm)",
+          "val": "2.2 mm (69% • P25–P90: 0.6–3.2 mm)",
           "icon": "cloud-drizzle"
         },
         "mar": {
@@ -7134,9 +7064,9 @@
       "subtitulo": "Muitas nuvens com pancadas de chuva isoladas",
       "badge": "NORMALIDADE",
       "badge_tipo": "info",
-      "intensidade_chuva": "Chuva fraca",
+      "intensidade_chuva": "Chuva fraca a moderada",
       "intensidade_vento": "Fraco (Fracas)",
-      "descricao": "Previsão de chuva fraca (com possibilidade de pancadas pontuais e trovoadas) sobre Rio das Ostras (pancadas com trovoadas e rajadas). Temperaturas variando entre mínima de 25°C e máxima de 32°C. Consenso de 5.8 mm no dia (probabilidade de 66%) e ventos fracos com rajadas fracas de até 17 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas abrigadas e de 0,9 a 1,3 m em praias de mar aberto sob ondulação de E e mar moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de chuva fraca a moderada (com possibilidade de pancadas pontuais e trovoadas) sobre Rio das Ostras (pancadas com trovoadas e rajadas). Temperaturas variando entre mínima de 25°C e máxima de 32°C. Consenso de 6.4 mm no dia (probabilidade de 69%) e ventos fracos com rajadas fracas de até 17 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas abrigadas e de 0,9 a 1,3 m em praias de mar aberto sob ondulação de E e mar moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-21",
         "data_br": "21/12/2026",
@@ -7149,32 +7079,32 @@
         "granizo": false,
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
-          "media_continua_modelos_mm": 5.8,
+          "media_continua_modelos_mm": 6.4,
           "teto_tempestade_alerta_mm": 16.0,
-          "faixa_completa_txt": "5.8 mm",
+          "faixa_completa_txt": "6.4 mm",
           "taxa_horaria_pico": "< 5 mm/h",
           "janela_critica_horaria": "00:00 às 24:00h",
           "distribuicao_geografica": {
             "orla_costeira": {
               "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-              "volume_estimado": "4.3 a 6.4 mm",
+              "volume_estimado": "4.8 a 7.0 mm",
               "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "5.8 a 16.0 mm",
+              "volume_estimado": "6.4 a 16.0 mm",
               "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
             },
             "regiao_rural": {
               "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-              "volume_estimado": "7.2 a 8.7 mm",
+              "volume_estimado": "8.0 a 9.6 mm",
               "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -7198,11 +7128,11 @@
       "sensacao_max": 38,
       "sensacao_faixa": "27° a 38°C",
       "informe_populacao": [
-        "Nesta segunda-feira, a atuação do sistema pós-frontal (retaguarda da frente fria) mantém ventos persistentes do quadrante Sul/Sudoeste (de NNW para S) transportando umidade do oceano para a costa, com predomínio de céu nublado a encoberto, chuva recorrente e declínio térmico.",
-        "Previsão de chuva pós-frontal fraca e intermitente entre a manhã e a tarde sustentada pela umidade oceânica (consenso de 5.8 mm no dia; probabilidade de 66%).",
+        "Nesta segunda-feira, a atuação do sistema pós-frontal (retaguarda da frente fria) mantém ventos persistentes do quadrante Sul/Sudoeste (de NNE para S) transportando umidade do oceano para a costa, com predomínio de céu nublado a encoberto, chuva recorrente e declínio térmico.",
+        "Previsão de chuva pós-frontal fraca a moderada e intermitente a partir da tarde sustentada pela umidade oceânica (consenso de 6.4 mm no dia; probabilidade de 69%).",
         "Temperaturas em declínio térmico, variando entre mínima de 25°C ao amanhecer e máxima contida de 32°C à tarde, com sensação térmica variando entre a menor de 27°C e a maior de 38°C no pico do calor. Na região rural, oscilam entre 23°C e 30°C.",
         "A umidade relativa do ar oscila entre 78% nas horas mais quentes da tarde e 94% na madrugada (Ar Úmido).",
-        "Ventos fracos de NNW rondando para S (4 a 6 km/h), com rajadas fracas de até 17 km/h na orla.",
+        "Ventos fracos de NNE rondando para S (3 a 6 km/h), com rajadas fracas de até 17 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas abrigadas e de 0,9 a 1,3 m em praias de mar aberto sob ondulação de E e mar moderado (sem avisos da Marinha do Brasil vigentes na Área Delta)."
       ],
       "pilares": {
@@ -7235,7 +7165,7 @@
         },
         "chuva": {
           "label": "CHUVA",
-          "val": "5.8 mm (66% • P25–P90: 0.3–16.0 mm)",
+          "val": "6.4 mm (69% • P25–P90: 0.3–16.0 mm)",
           "icon": "cloud-rain"
         },
         "mar": {
@@ -7264,9 +7194,9 @@
       "subtitulo": "Garoa Fraca",
       "badge": "NORMALIDADE",
       "badge_tipo": "info",
-      "intensidade_chuva": "Chuva muito fraca",
+      "intensidade_chuva": "Chuva fraca",
       "intensidade_vento": "Fraco (Fracas a moderadas)",
-      "descricao": "Previsão de chuva muito fraca ou chuvisco sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 25°C e máxima de 33°C. Consenso de 0.9 mm no dia (probabilidade de 52%) e ventos fracos com rajadas fracas a moderadas de até 24 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,7 a 1,1 m em mar aberto com mar calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de chuva fraca sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 25°C e máxima de 33°C. Consenso de 1.3 mm no dia (probabilidade de 57%) e ventos fracos com rajadas fracas a moderadas de até 24 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,7 a 1,1 m em mar aberto com mar calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-22",
         "data_br": "22/12/2026",
@@ -7279,32 +7209,32 @@
         "granizo": false,
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
-          "media_continua_modelos_mm": 0.9,
-          "teto_tempestade_alerta_mm": 3.2,
-          "faixa_completa_txt": "0.9 mm",
+          "media_continua_modelos_mm": 1.3,
+          "teto_tempestade_alerta_mm": 4.4,
+          "faixa_completa_txt": "1.3 mm",
           "taxa_horaria_pico": "< 5 mm/h",
-          "janela_critica_horaria": "00:00 às 18:00h",
+          "janela_critica_horaria": "00:00 às 24:00h",
           "distribuicao_geografica": {
             "orla_costeira": {
               "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-              "volume_estimado": "0.7 a 1.0 mm",
+              "volume_estimado": "1.0 a 1.4 mm",
               "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "0.9 a 3.2 mm",
+              "volume_estimado": "1.3 a 4.4 mm",
               "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
             },
             "regiao_rural": {
               "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-              "volume_estimado": "1.1 a 1.4 mm",
+              "volume_estimado": "1.6 a 2.0 mm",
               "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -7328,11 +7258,11 @@
       "sensacao_max": 38,
       "sensacao_faixa": "27° a 38°C",
       "informe_populacao": [
-        "Nesta terça-feira, o afastamento do sistema pós-frontal para o oceano e o ingresso de uma massa de ar mais estável associada à alta pressão migratória favorecem a rotação gradual dos ventos (de N para ESE), reduzindo a instabilidade com aberturas de sol e recuperação gradual das temperaturas.",
-        "Previsão de chuva muito fraca ou chuvisco e passageira entre madrugada e tarde (consenso de 0.9 mm no dia; probabilidade de 52%).",
+        "Nesta terça-feira, o afastamento do sistema pós-frontal para o oceano e o ingresso de uma massa de ar mais estável associada à alta pressão migratória favorecem a rotação gradual dos ventos (de NNW para ESE), reduzindo a instabilidade com aberturas de sol e recuperação gradual das temperaturas.",
+        "Previsão de chuva fraca entre a madrugada e a tarde (consenso de 1.3 mm no dia; probabilidade de 57%).",
         "Temperaturas variam entre mínima de 25°C ao amanhecer e máxima de 33°C à tarde em gradual elevação, com sensação térmica variando entre a menor de 27°C e a maior de 38°C no pico do calor. Na região rural, oscilam entre 23°C e 31°C.",
         "A umidade relativa do ar oscila entre 71% nas horas mais quentes da tarde e 98% na madrugada (Ar Muito Úmido).",
-        "Ventos fracos de N rondando para ESE (3 a 10 km/h), com rajadas fracas a moderadas de até 24 km/h na orla.",
+        "Ventos fracos de NNW rondando para ESE (3 a 10 km/h), com rajadas fracas a moderadas de até 24 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas e de 0,7 a 1,1 m em mar aberto com mar calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta)."
       ],
       "pilares": {
@@ -7365,7 +7295,7 @@
         },
         "chuva": {
           "label": "CHUVA",
-          "val": "0.9 mm (52% • P25–P90: 0.0–3.2 mm)",
+          "val": "1.3 mm (57% • P25–P90: 0.0–4.4 mm)",
           "icon": "cloud-drizzle"
         },
         "mar": {
@@ -7391,12 +7321,12 @@
       "alerta_inmet_id": null,
       "alerta_inmet_desc": null,
       "alerta_inmet_cor": null,
-      "subtitulo": "Garoa Fraca",
+      "subtitulo": "Parcialmente Nublado",
       "badge": "NORMALIDADE",
       "badge_tipo": "info",
       "intensidade_chuva": "Chuva muito fraca",
       "intensidade_vento": "Fraco (Fracas a moderadas)",
-      "descricao": "Previsão de chuva muito fraca ou chuvisco sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 25°C e máxima de 36°C. Consenso de 0.9 mm no dia (probabilidade de 55%) e ventos fracos com rajadas fracas a moderadas de até 21 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas e de 0,8 a 1,2 m em praias de mar aberto com mar moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de chuva muito fraca ou chuvisco sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 25°C e máxima de 36°C. Consenso de 0.5 mm no dia (probabilidade de 54%) e ventos fracos com rajadas fracas a moderadas de até 21 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas e de 0,8 a 1,2 m em praias de mar aberto com mar moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-23",
         "data_br": "23/12/2026",
@@ -7409,32 +7339,32 @@
         "granizo": false,
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
-          "media_continua_modelos_mm": 0.9,
-          "teto_tempestade_alerta_mm": 6.0,
-          "faixa_completa_txt": "0.9 mm",
+          "media_continua_modelos_mm": 0.5,
+          "teto_tempestade_alerta_mm": 1.6,
+          "faixa_completa_txt": "0.5 mm",
           "taxa_horaria_pico": "< 5 mm/h",
-          "janela_critica_horaria": "12:00 às 24:00h",
+          "janela_critica_horaria": "18:00 às 24:00h",
           "distribuicao_geografica": {
             "orla_costeira": {
               "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-              "volume_estimado": "0.7 a 1.0 mm",
+              "volume_estimado": "0.4 a 0.6 mm",
               "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "0.9 a 6.0 mm",
+              "volume_estimado": "0.5 a 1.6 mm",
               "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
             },
             "regiao_rural": {
               "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-              "volume_estimado": "1.1 a 1.4 mm",
+              "volume_estimado": "0.6 a 0.8 mm",
               "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -7443,7 +7373,7 @@
           "rajada_faixa": "Até 21 km/h",
           "rajada_pico_modelado_kmh": 20.6,
           "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
-          "direcao_pico": "Oeste-Noroeste (WNW)",
+          "direcao_pico": "Norte-Nordeste (NNE)",
           "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
           "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
           "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -7458,11 +7388,11 @@
       "sensacao_max": 38,
       "sensacao_faixa": "27° a 38°C",
       "informe_populacao": [
-        "Nesta quarta-feira, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (de NNE rondando para ESE/N), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
-        "Previsão de chuva muito fraca ou chuvisco e passageira entre a tarde e a noite (consenso de 0.9 mm no dia; probabilidade de 55%).",
+        "Nesta quarta-feira, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (de NNE rondando para E/NNE), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
+        "Previsão de chuva muito fraca ou chuvisco e passageira concentrada no período da noite (consenso de 0.5 mm no dia; probabilidade de 54%).",
         "Temperaturas variam entre mínima de 25°C ao amanhecer e máxima de 36°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 27°C e a maior de 38°C no pico do calor. Na região rural, oscilam entre 23°C e 34°C.",
         "A umidade relativa do ar oscila entre 57% nas horas mais quentes da tarde e 93% na madrugada (Ar Úmido).",
-        "Ventos fracos de NNE rondando para ESE (7 a 9 km/h), com rajadas fracas a moderadas de até 21 km/h na orla.",
+        "Ventos fracos de NNE rondando para E (8 a 9 km/h), com rajadas fracas a moderadas de até 21 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas e de 0,8 a 1,2 m em praias de mar aberto com mar moderado (sem avisos da Marinha do Brasil vigentes na Área Delta)."
       ],
       "pilares": {
@@ -7495,7 +7425,7 @@
         },
         "chuva": {
           "label": "CHUVA",
-          "val": "0.9 mm (55% • P25–P90: 0.1–6.0 mm)",
+          "val": "0.5 mm (54% • P25–P90: 0.1–1.6 mm)",
           "icon": "cloud-drizzle"
         },
         "mar": {
@@ -7521,12 +7451,12 @@
       "alerta_inmet_id": null,
       "alerta_inmet_desc": null,
       "alerta_inmet_cor": null,
-      "subtitulo": "Garoa Fraca",
+      "subtitulo": "Poucas Nuvens",
       "badge": "NORMALIDADE",
       "badge_tipo": "info",
-      "intensidade_chuva": "Chuva fraca",
+      "intensidade_chuva": "Sem chuva significativa",
       "intensidade_vento": "Fraco (Fracas a moderadas)",
-      "descricao": "Previsão de chuva fraca sobre Rio das Ostras (céu nublado a encoberto). Temperaturas variando entre mínima de 26°C e máxima de 29°C. Consenso de 1.2 mm no dia (probabilidade de 43%) e ventos fracos com rajadas fracas a moderadas de até 27 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 0,7 a 1,1 m em mar aberto com mar predominantemente calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de sem chuva significativa sobre Rio das Ostras (céu nublado a encoberto). Temperaturas variando entre mínima de 26°C e máxima de 29°C. Consenso de 0.1 mm no dia (probabilidade de 45%) e ventos fracos com rajadas fracas a moderadas de até 27 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 0,7 a 1,1 m em mar aberto com mar predominantemente calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-24",
         "data_br": "24/12/2026",
@@ -7539,32 +7469,32 @@
         "granizo": false,
         "granizo_detalhe": "Sem previsão de granizo.",
         "chuva": {
-          "media_continua_modelos_mm": 1.2,
-          "teto_tempestade_alerta_mm": 6.9,
-          "faixa_completa_txt": "1.2 mm",
+          "media_continua_modelos_mm": 0.1,
+          "teto_tempestade_alerta_mm": 0.8,
+          "faixa_completa_txt": "0.1 mm",
           "taxa_horaria_pico": "< 5 mm/h",
-          "janela_critica_horaria": "12:00 às 24:00h",
+          "janela_critica_horaria": "00:00 às 24:00h",
           "distribuicao_geografica": {
             "orla_costeira": {
               "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-              "volume_estimado": "0.9 a 1.3 mm",
+              "volume_estimado": "0.1 a 0.1 mm",
               "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
             },
             "centro_urbano": {
               "regiao": "Centro Urbano & Baixadas",
-              "volume_estimado": "1.2 a 6.9 mm",
+              "volume_estimado": "0.1 a 0.8 mm",
               "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
             },
             "regiao_rural": {
               "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-              "volume_estimado": "1.5 a 1.8 mm",
+              "volume_estimado": "0.1 a 0.2 mm",
               "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
             }
           },
           "hidrologia_jundia": {
-            "cota_atual_m": "1.66",
+            "cota_atual_m": "1.67",
             "cota_transbordo_m": "2.84",
-            "margem_segura_m": "1.18 m",
+            "margem_segura_m": "1.17 m",
             "status": "Vigilância",
             "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
           }
@@ -7588,11 +7518,11 @@
       "sensacao_max": 33,
       "sensacao_faixa": "30° a 33°C",
       "informe_populacao": [
-        "Nesta quinta-feira, o avanço de uma alta pressão costeira na retaguarda do cavado estabelece ventos de Leste/Nordeste (de NE rondando para E/NE), promovendo alívio térmico, nebulosidade variável e possibilidade de chuva fraca ou garoa isolada.",
-        "Previsão de chuva fraca entre a tarde e a noite (consenso de 1.2 mm no dia; probabilidade de 43%).",
+        "Nesta quinta-feira, o avanço de uma alta pressão costeira na retaguarda do cavado estabelece ventos de Leste/Nordeste (de NE rondando para E/NE), promovendo alívio térmico e tendência de tempo mais firme, com nebulosidade variável.",
+        "Previsão de tempo seco e estável ao longo do dia, sem chuva significativa (consenso de 0.1 mm no dia; probabilidade de 45%).",
         "Temperaturas em declínio térmico, variando entre mínima de 26°C ao amanhecer e máxima contida de 29°C à tarde, com sensação térmica variando entre a menor de 30°C e a maior de 33°C no pico do calor. Na região rural, oscilam entre 24°C e 27°C.",
         "A umidade relativa do ar oscila entre 78% nas horas mais quentes da tarde e 98% na madrugada (Ar Muito Úmido).",
-        "Ventos fracos de NE rondando para E (8 a 13 km/h), com rajadas fracas a moderadas de até 27 km/h na orla.",
+        "Ventos fracos de NE rondando para E (8 a 15 km/h), com rajadas fracas a moderadas de até 27 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 0,7 a 1,1 m em mar aberto com mar predominantemente calmo a moderado (sem avisos da Marinha do Brasil vigentes na Área Delta)."
       ],
       "pilares": {
@@ -7625,7 +7555,7 @@
         },
         "chuva": {
           "label": "CHUVA",
-          "val": "1.2 mm (43% • P25–P90: 0.0–6.9 mm)",
+          "val": "0.1 mm (45% • P25–P90: 0.0–0.8 mm)",
           "icon": "cloud-drizzle"
         },
         "mar": {
@@ -10627,21 +10557,21 @@
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-17T23:16:31Z",
-    "captura_brt": "2026-12-17 20:16",
+    "captura_utc": "2026-12-18T00:06:54Z",
+    "captura_brt": "2026-12-17 21:06",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
-    "raios_50km": 0,
-    "dist_min_km": null,
-    "dir_min": null,
-    "ultimo_raio_brt": null,
-    "ultimo_raio_iso": null,
-    "atividade_ativa": false
+    "raios_50km": 2,
+    "dist_min_km": 37.6,
+    "dir_min": "N",
+    "ultimo_raio_brt": "20:57",
+    "ultimo_raio_iso": "2026-12-17T20:57:40-03:00",
+    "atividade_ativa": true
   },
   "indices_calor": {
-    "atualizacao_brt": "17/12/2026 20:17",
-    "atualizacao_iso": "2026-12-17T20:17:09.379752-03:00",
+    "atualizacao_brt": "17/12/2026 21:07",
+    "atualizacao_iso": "2026-12-17T21:07:48.146508-03:00",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
       "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-17&modo=ehf",
@@ -10649,10 +10579,10 @@
       "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
     },
     "agora": {
-      "ic_rede_c": 24.8,
-      "temp_rede_c": 23.8,
+      "ic_rede_c": 24.0,
+      "temp_rede_c": 23.0,
       "ur_rede_pct": 97,
-      "sensacao_rede_c": 26.7,
+      "sensacao_rede_c": 26.9,
       "faixa_instantanea": {
         "faixa": "Conforto Térmico (< 27°C)",
         "cor": "#10B981"
@@ -10682,10 +10612,10 @@
         {
           "codigo": "IRIODA16",
           "nome": "Cantagalo / Extensão do Bosque",
-          "temp_c": 23.7,
-          "ur_pct": 96,
-          "sensacao_c": 28.3,
-          "ic_c": 24.6,
+          "temp_c": 22.6,
+          "ur_pct": 98,
+          "sensacao_c": 27.4,
+          "ic_c": 23.5,
           "ic_max_hoje": 35.2,
           "hora_ic_max_hoje": "09:29",
           "temp_max_hoje": 29.2,
@@ -10696,38 +10626,17 @@
           "cor_pico_hoje": "#F97316",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-17 16:41:03",
+          "ultima_leitura": "2026-12-17 20:42:54",
           "lat": -22.440357,
           "lon": -41.953913
         },
         {
-          "codigo": "IRIODA17",
-          "nome": "Praia da Tartaruga",
-          "temp_c": 24.1,
-          "ur_pct": 95,
-          "sensacao_c": 23.9,
-          "ic_c": 25.0,
-          "ic_max_hoje": 31.4,
-          "hora_ic_max_hoje": "07:09",
-          "temp_max_hoje": 27.5,
-          "hora_temp_max_hoje": "07:49",
-          "temp_pico_ic_hoje": 27.3,
-          "ur_pico_ic_hoje": 87,
-          "faixa_pico_hoje": "Cuidado (27–32°C)",
-          "cor_pico_hoje": "#CA8A04",
-          "faixa": "Conforto Térmico (< 27°C)",
-          "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-17 16:40:53",
-          "lat": -22.531291,
-          "lon": -41.957444
-        },
-        {
           "codigo": "IRIODA6",
           "nome": "Escola Jacinto (Costazul)",
-          "temp_c": 23.7,
+          "temp_c": 23.1,
           "ur_pct": 99,
-          "sensacao_c": 28.0,
-          "ic_c": 24.7,
+          "sensacao_c": 27.6,
+          "ic_c": 24.1,
           "ic_max_hoje": 34.2,
           "hora_ic_max_hoje": "08:39",
           "temp_max_hoje": 28.3,
@@ -10738,9 +10647,30 @@
           "cor_pico_hoje": "#F97316",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-17 16:40:59",
+          "ultima_leitura": "2026-12-17 20:43:07",
           "lat": -22.527074,
           "lon": -41.957646
+        },
+        {
+          "codigo": "IRIODA17",
+          "nome": "Praia da Tartaruga",
+          "temp_c": 23.4,
+          "ur_pct": 95,
+          "sensacao_c": 25.6,
+          "ic_c": 24.3,
+          "ic_max_hoje": 31.4,
+          "hora_ic_max_hoje": "07:09",
+          "temp_max_hoje": 27.5,
+          "hora_temp_max_hoje": "07:49",
+          "temp_pico_ic_hoje": 27.3,
+          "ur_pico_ic_hoje": 87,
+          "faixa_pico_hoje": "Cuidado (27–32°C)",
+          "cor_pico_hoje": "#CA8A04",
+          "faixa": "Conforto Térmico (< 27°C)",
+          "cor_hex": "#10B981",
+          "ultima_leitura": "2026-12-17 20:42:58",
+          "lat": -22.531291,
+          "lon": -41.957444
         }
       ]
     },
@@ -11679,7 +11609,8 @@
           }
         ]
       },
-      "captura_brt": "2026-12-17 20:17"
+      "captura_brt": "2026-12-17 20:17",
+      "cached_fallback": true
     },
     "previsao_8dias_calor": [
       {
@@ -11958,7 +11889,8 @@
     "estagio": "Alerta",
     "estagio_indice": 2,
     "atualizado_em": "2026-12-17T20:16:31-03:00",
-    "url": "https://radartool.inea.rj.gov.br/radar-tool/"
+    "url": "https://radartool.inea.rj.gov.br/radar-tool/",
+    "cached_fallback": true
   },
   "inea_boletim_hidrometeorologico": {
     "orgao": "Instituto Estadual do Ambiente - INEA",
@@ -11966,13 +11898,13 @@
     "sala_situacao": "Sala de Situação INEA",
     "titulo": "Boletim Hidrometeorológico Oficial",
     "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-    "data_coleta": "2026-12-17 20:14:58 BRT",
+    "data_coleta": "2026-12-17 20:52:35 BRT",
     "publicado_em": "17/12/2026 às 06h30",
     "boletim_desatualizado": false,
     "fonte_pdf_sha256": "6fcb5d7fe65bc617",
     "pdf_bytes": 616581,
     "bulletin_info": {
-      "disponivel": true,
+      "disponivel": false,
       "arquivo": "BoletimHidrometeorologico_17-12-2026.pdf",
       "data_boletim": "17/12/2026",
       "label": "Boletim Hidrometeorológico 17/12/2026",
@@ -12015,7 +11947,7 @@
         "tem_chuva_icone": true,
         "temp_max": 30,
         "temp_min": 22,
-        "condicao": "Na sexta-feira, as condições do tempo no estado do Rio de Janeiro permanecerão instáveis, devido ao transporte de umidade do oceano em direção ao continente associado a áreas de instabilidade em médios e altos níveis da atmosfera. Ao longo do dia, o céu irá variar de nublado a encoberto e, sobretudo, a partir da tarde, há previsão de pancadas isoladas de chuva, podendo Vir acompanhada por raios, para todas as regiões hidrográficas do estado. Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados. As temperaturas estarão estáveis.",
+        "condicao": "Na sexta-feira, as condições do tempo no estado do Rio de Janeiro permanecerão instáveis, devido ao transporte de umidade do oceano em direção ao continente associado a áreas de instabilidade em médios e altos níveis da atmosfera. Ao longo do dia, o céu irá variar de nublado a encoberto e, sobretudo, a partir da tarde, há previsão de pancadas isoladas de chuva, podendo vir acompanhada por raios, para todas as regiões hidrográficas do estado. Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados. As temperaturas estarão estáveis.",
         "comportamento_rios": "Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados.",
         "modelo_meteorologico": "COSMO / INMET adaptado pela Sala de Situação INEA",
         "extraido_pdf": true
@@ -12024,451 +11956,9 @@
     "contato_sala_situacao": "(21) 2334-9307",
     "url_oficial": "https://alertadecheias.inea.rj.gov.br/analise.php"
   },
-  "inea_macae_ostras": {
-    "fonte": "INEA - Sistema de Alerta de Cheias",
-    "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-    "atualizacao": "17/12/2026 20:14",
-    "bacia": "Rios Macaé e das Ostras",
-    "alerta_macae": {
-      "tem_elevacao_fora_limite": true,
-      "maior_nivel": "ATENÇÃO",
-      "qtd_estacoes_elevadas": 5,
-      "estacoes_afetadas": [
-        {
-          "municipio": "Macaé",
-          "curso_agua": "rio São Pedro",
-          "estacao": "Glicério",
-          "codigo": "221342030",
-          "tendencia": "Estável",
-          "leitura": "13/11/2026 07:15",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "-",
-          "nivel_15min_m": "-",
-          "cota_atencao": "3.43 m",
-          "cota_alerta": "3.92 m",
-          "cota_transborda": "4.90 m",
-          "porcentagem_calha": null,
-          "chuva_24h_mm": "0",
-          "chuva_96h_mm": "0",
-          "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/22134203020.html"
-        },
-        {
-          "municipio": "Macaé",
-          "curso_agua": "rio São Pedro",
-          "estacao": "São Pedro",
-          "codigo": "2241031",
-          "tendencia": "Subindo",
-          "leitura": "17/12/2026 19:00",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "0.83",
-          "nivel_15min_m": "0.82",
-          "cota_atencao": "1.69 m",
-          "cota_alerta": "1.93 m",
-          "cota_transborda": "2.41 m",
-          "porcentagem_calha": 34,
-          "chuva_24h_mm": "1",
-          "chuva_96h_mm": "9.2",
-          "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103120.html"
-        },
-        {
-          "municipio": "Macaé",
-          "curso_agua": "rio Sana",
-          "estacao": "Barra do Sana",
-          "codigo": "BE708480",
-          "tendencia": "Estável",
-          "leitura": "17/12/2026 19:00",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "1.55",
-          "nivel_15min_m": "1.55",
-          "cota_atencao": "2.62 m",
-          "cota_alerta": "2.99 m",
-          "cota_transborda": "3.74 m",
-          "porcentagem_calha": 41,
-          "chuva_24h_mm": "1.8",
-          "chuva_96h_mm": "27",
-          "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html"
-        },
-        {
-          "municipio": "Macaé",
-          "curso_agua": "Lagoa Imboassica",
-          "estacao": "Lagoa de Imboassica",
-          "codigo": "BE711318",
-          "tendencia": "Estável",
-          "leitura": "17/12/2026 18:15",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "1.11",
-          "nivel_15min_m": "1.11",
-          "cota_atencao": "1.12 m",
-          "cota_alerta": "1.28 m",
-          "cota_transborda": "1.60 m",
-          "porcentagem_calha": 69,
-          "chuva_24h_mm": "3.2",
-          "chuva_96h_mm": "5",
-          "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71131820.html"
-        },
-        {
-          "municipio": "Macaé",
-          "curso_agua": "rio Macaé",
-          "estacao": "Ponte do Baião",
-          "codigo": "BE715012",
-          "tendencia": "Subindo",
-          "leitura": "17/12/2026 19:00",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "2.08",
-          "nivel_15min_m": "2.07",
-          "cota_atencao": "3.09 m",
-          "cota_alerta": "3.54 m",
-          "cota_transborda": "4.42 m",
-          "porcentagem_calha": 47,
-          "chuva_24h_mm": "6.4",
-          "chuva_96h_mm": "44.6",
-          "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71501220.html"
-        }
-      ],
-      "resumo_texto": "5 estação(ões) em Macaé fora da cota de segurança (ATENÇÃO): Glicério (ATENÇÃO), São Pedro (ATENÇÃO: 0.83 m), Barra do Sana (ATENÇÃO: 1.55 m), Lagoa de Imboassica (ATENÇÃO: 1.11 m), Ponte do Baião (ATENÇÃO: 2.08 m)"
-    },
-    "alerta_friburgo_cabeceiras": {
-      "tem_elevacao": true,
-      "estacoes_afetadas": [
-        {
-          "municipio": "Nova Friburgo",
-          "curso_agua": "rio Macaé",
-          "estacao": "Macaé de Cima",
-          "codigo": "BE706772",
-          "tendencia": "Estável",
-          "leitura": "17/12/2026 19:15",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "0.49",
-          "nivel_15min_m": "0.49",
-          "cota_atencao": "3.86 m",
-          "cota_alerta": "4.42 m",
-          "cota_transborda": "5.52 m",
-          "porcentagem_calha": 9,
-          "chuva_24h_mm": "7.8",
-          "chuva_96h_mm": "12",
-          "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70677220.html"
-        },
-        {
-          "municipio": "Nova Friburgo",
-          "curso_agua": "rio Bonito",
-          "estacao": "Piller",
-          "codigo": "BE707404",
-          "tendencia": "Estável",
-          "leitura": "17/12/2026 19:15",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "0.86",
-          "nivel_15min_m": "0.86",
-          "cota_atencao": "2.03 m",
-          "cota_alerta": "2.32 m",
-          "cota_transborda": "2.90 m",
-          "porcentagem_calha": 30,
-          "chuva_24h_mm": "15",
-          "chuva_96h_mm": "24.8",
-          "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70740420.html"
-        },
-        {
-          "municipio": "Nova Friburgo",
-          "curso_agua": "rio Macaé",
-          "estacao": "São Romão",
-          "codigo": "BE712682",
-          "tendencia": "Subindo",
-          "leitura": "17/12/2026 18:00",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "0.87",
-          "nivel_15min_m": "0.86",
-          "cota_atencao": "2.04 m",
-          "cota_alerta": "2.34 m",
-          "cota_transborda": "2.92 m",
-          "porcentagem_calha": 30,
-          "chuva_24h_mm": "10.4",
-          "chuva_96h_mm": "45.2",
-          "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71268220.html"
-        },
-        {
-          "municipio": "Nova Friburgo",
-          "curso_agua": "rio Macaé",
-          "estacao": "Galdinópolis",
-          "codigo": "BE7135F4",
-          "tendencia": "Estável",
-          "leitura": "17/12/2026 18:00",
-          "status_bruto": "ATENÇÃO",
-          "status": "ATENÇÃO",
-          "cor_badge": "warning",
-          "fora_limite_seguranca": true,
-          "nivel_atual_m": "0.69",
-          "nivel_15min_m": "0.69",
-          "cota_atencao": "1.90 m",
-          "cota_alerta": "2.18 m",
-          "cota_transborda": "2.72 m",
-          "porcentagem_calha": 25,
-          "chuva_24h_mm": "5.6",
-          "chuva_96h_mm": "15.4",
-          "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE7135F420.html"
-        }
-      ]
-    },
-    "estacoes_rio_das_ostras": [
-      {
-        "municipio": "Rio das Ostras",
-        "curso_agua": "rio Jundiá",
-        "estacao": "Jundiá",
-        "tendencia": "Estável",
-        "leitura": "17/12/2026 20:00",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "codigo": "2241036",
-        "nivel_atual_m": "1.66",
-        "nivel_15min_m": "1.66",
-        "cota_atencao": "1.99 m",
-        "cota_alerta": "2.27 m",
-        "cota_transborda": "2.84 m",
-        "porcentagem_calha": 58,
-        "chuva_24h_mm": "3.4",
-        "chuva_96h_mm": "19.4",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
-      }
-    ],
-    "todas_estacoes": [
-      {
-        "municipio": "Rio das Ostras",
-        "curso_agua": "rio Jundiá",
-        "estacao": "Jundiá",
-        "tendencia": "Estável",
-        "leitura": "17/12/2026 20:00",
-        "status_bruto": "VIGILÂNCIA",
-        "status": "VIGILÂNCIA",
-        "cor_badge": "success",
-        "fora_limite_seguranca": false,
-        "codigo": "2241036",
-        "nivel_atual_m": "1.66",
-        "nivel_15min_m": "1.66",
-        "cota_atencao": "1.99 m",
-        "cota_alerta": "2.27 m",
-        "cota_transborda": "2.84 m",
-        "porcentagem_calha": 58,
-        "chuva_24h_mm": "3.4",
-        "chuva_96h_mm": "19.4",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Macaé",
-        "estacao": "Macaé de Cima",
-        "codigo": "BE706772",
-        "tendencia": "Estável",
-        "leitura": "17/12/2026 19:15",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.49",
-        "nivel_15min_m": "0.49",
-        "cota_atencao": "3.86 m",
-        "cota_alerta": "4.42 m",
-        "cota_transborda": "5.52 m",
-        "porcentagem_calha": 9,
-        "chuva_24h_mm": "7.8",
-        "chuva_96h_mm": "12",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70677220.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Bonito",
-        "estacao": "Piller",
-        "codigo": "BE707404",
-        "tendencia": "Estável",
-        "leitura": "17/12/2026 19:15",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.86",
-        "nivel_15min_m": "0.86",
-        "cota_atencao": "2.03 m",
-        "cota_alerta": "2.32 m",
-        "cota_transborda": "2.90 m",
-        "porcentagem_calha": 30,
-        "chuva_24h_mm": "15",
-        "chuva_96h_mm": "24.8",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70740420.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio São Pedro",
-        "estacao": "Glicério",
-        "codigo": "221342030",
-        "tendencia": "Estável",
-        "leitura": "13/11/2026 07:15",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "-",
-        "nivel_15min_m": "-",
-        "cota_atencao": "3.43 m",
-        "cota_alerta": "3.92 m",
-        "cota_transborda": "4.90 m",
-        "porcentagem_calha": null,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "0",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/22134203020.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio São Pedro",
-        "estacao": "São Pedro",
-        "codigo": "2241031",
-        "tendencia": "Subindo",
-        "leitura": "17/12/2026 19:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.83",
-        "nivel_15min_m": "0.82",
-        "cota_atencao": "1.69 m",
-        "cota_alerta": "1.93 m",
-        "cota_transborda": "2.41 m",
-        "porcentagem_calha": 34,
-        "chuva_24h_mm": "1",
-        "chuva_96h_mm": "9.2",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103120.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio Sana",
-        "estacao": "Barra do Sana",
-        "codigo": "BE708480",
-        "tendencia": "Estável",
-        "leitura": "17/12/2026 19:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "1.55",
-        "nivel_15min_m": "1.55",
-        "cota_atencao": "2.62 m",
-        "cota_alerta": "2.99 m",
-        "cota_transborda": "3.74 m",
-        "porcentagem_calha": 41,
-        "chuva_24h_mm": "1.8",
-        "chuva_96h_mm": "27",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "Lagoa Imboassica",
-        "estacao": "Lagoa de Imboassica",
-        "codigo": "BE711318",
-        "tendencia": "Estável",
-        "leitura": "17/12/2026 18:15",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "1.11",
-        "nivel_15min_m": "1.11",
-        "cota_atencao": "1.12 m",
-        "cota_alerta": "1.28 m",
-        "cota_transborda": "1.60 m",
-        "porcentagem_calha": 69,
-        "chuva_24h_mm": "3.2",
-        "chuva_96h_mm": "5",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71131820.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Macaé",
-        "estacao": "São Romão",
-        "codigo": "BE712682",
-        "tendencia": "Subindo",
-        "leitura": "17/12/2026 18:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.87",
-        "nivel_15min_m": "0.86",
-        "cota_atencao": "2.04 m",
-        "cota_alerta": "2.34 m",
-        "cota_transborda": "2.92 m",
-        "porcentagem_calha": 30,
-        "chuva_24h_mm": "10.4",
-        "chuva_96h_mm": "45.2",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71268220.html"
-      },
-      {
-        "municipio": "Nova Friburgo",
-        "curso_agua": "rio Macaé",
-        "estacao": "Galdinópolis",
-        "codigo": "BE7135F4",
-        "tendencia": "Estável",
-        "leitura": "17/12/2026 18:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.69",
-        "nivel_15min_m": "0.69",
-        "cota_atencao": "1.90 m",
-        "cota_alerta": "2.18 m",
-        "cota_transborda": "2.72 m",
-        "porcentagem_calha": 25,
-        "chuva_24h_mm": "5.6",
-        "chuva_96h_mm": "15.4",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE7135F420.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio Macaé",
-        "estacao": "Ponte do Baião",
-        "codigo": "BE715012",
-        "tendencia": "Subindo",
-        "leitura": "17/12/2026 19:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "2.08",
-        "nivel_15min_m": "2.07",
-        "cota_atencao": "3.09 m",
-        "cota_alerta": "3.54 m",
-        "cota_transborda": "4.42 m",
-        "porcentagem_calha": 47,
-        "chuva_24h_mm": "6.4",
-        "chuva_96h_mm": "44.6",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71501220.html"
-      }
-    ]
-  },
+  "inea_macae_ostras": null,
   "orla_condicoes": {
-    "atualizacao": "2026-12-17T20:15:21-03:00",
+    "atualizacao": "2026-12-17T20:53:52-03:00",
     "possui_previsao_por_dia": true,
     "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)",
     "status_geral": "Sem avisos de mau tempo vigentes na orla",
@@ -13030,10 +12520,10 @@
       "estacao": "Terminal de Imbetiba (Macaé / Rio das Ostras)",
       "data": "2026-12-17",
       "proxima_mare": {
-        "tipo": "PREAMAR",
-        "hora": "21:37",
-        "altura": 1.09,
-        "rotulo": "Preia-mar (1.1 m)"
+        "tipo": "BAIXA-MAR",
+        "hora": "03:49",
+        "altura": 0.32,
+        "rotulo": "Baixa-mar (0.3 m)"
       },
       "mares_do_dia": [
         {
@@ -13091,7 +12581,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-17 00z",
-    "atualizacao": "17/12/2026 20:14",
+    "atualizacao": "17/12/2026 20:51",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -13177,7 +12667,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "18/12/2026",
-    "atualizacao": "17/12/2026 20:14",
+    "atualizacao": "17/12/2026 20:51",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/18-12-2026-previsao-de-riscos-geo-hidrologicos",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -13206,8 +12696,8 @@
         "hidrologico": {
           "total_municipios": 92,
           "contagens": {
-            "ALTO": 67,
-            "MUITO ALTO": 20,
+            "ALTO": 66,
+            "MUITO ALTO": 21,
             "OUTRO": 1,
             "SEM DADOS": 1,
             "MODERADO": 3
@@ -13357,12 +12847,12 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-17T20:15:20.421757",
+    "atualizado_em": "2026-12-17T23:53:52.325120",
     "proxima_mare": {
-      "tipo": "PREAMAR",
-      "hora": "21:37",
-      "altura": 1.09,
-      "rotulo": "Preia-mar (1.1 m)"
+      "tipo": "BAIXA-MAR",
+      "hora": "03:49",
+      "altura": 0.32,
+      "rotulo": "Baixa-mar (0.3 m)"
     },
     "dias": [
       {
@@ -13665,14 +13155,14 @@
           "rotulo": "Sem destaque",
           "imagem_local": "img/cptec/mapa_prev_prob_24h_chuvaintensa.png",
           "url": "https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_24h_chuvaintensa.png",
-          "cabecalho_ocr": "Probabilidade de Chuva Intensa - 24 horas 2026121712 a 2026121812"
+          "cabecalho_ocr": "2026121712 8 2026121812"
         },
         "48h": {
           "nivel": 2.0,
           "rotulo": "Nível 2",
           "imagem_local": "img/cptec/mapa_prev_prob_48h_chuvaintensa.png",
           "url": "https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_48h_chuvaintensa.png",
-          "cabecalho_ocr": "Probabilidade de Chuva Intensa - 48 horas 2026121812 a 2026121912"
+          "cabecalho_ocr": "2026121812 8 2026121912"
         }
       },
       "tempo_severo": {
@@ -13681,31 +13171,33 @@
           "rotulo": "Nível 1",
           "imagem_local": "img/cptec/mapa_prev_prob_24h_temposevero.png",
           "url": "https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_24h_temposevero.png",
-          "cabecalho_ocr": "Probabilidade de Tempo Severo - 24 horas 2026121712 a 2026121812"
+          "cabecalho_ocr": "2026121712 8 2026121612. OS"
         },
         "48h": {
           "nivel": 1.0,
           "rotulo": "Nível 1",
           "imagem_local": "img/cptec/mapa_prev_prob_48h_temposevero.png",
           "url": "https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_48h_temposevero.png",
-          "cabecalho_ocr": "Probabilidade de Tempo Severo - 48 horas 2026121812 a 2026121912"
+          "cabecalho_ocr": "2026121812 8 2026121912 OS"
         }
       },
       "disponivel": true
     },
     "extremos_multimodel": {
       "tmax_diario_c": {
-        "2026-12-17": 22.8,
-        "2026-12-18": 26.6,
-        "2026-12-19": 29.5
+        "2026-12-17": 26.6,
+        "2026-12-18": 29.5,
+        "2026-12-19": 30.5
       },
       "tmin_diario_c": {
-        "2026-12-17": 18.7,
-        "2026-12-19": 20.6
+        "2026-12-18": 18.7,
+        "2026-12-19": 20.6,
+        "2026-12-20": 21.5
       },
       "ur_min_diario_pct": {
-        "2026-12-17": 57,
-        "2026-12-19": 57
+        "2026-12-18": 57,
+        "2026-12-19": 57,
+        "2026-12-20": 57
       },
       "prob_acum_50mm_7d_pct": 5,
       "prob_ur_menor_15_5d_pct": 0,
@@ -13725,7 +13217,7 @@
       "risco_sab": "NORMAL",
       "risco_dom": "NORMAL",
       "risco_seg": "NORMAL",
-      "impactos": "Monitoramento da calha do Rio Jundiá (1.66 m); calha em regime seguro de vazante contínua com escoamento livre.",
+      "impactos": "Monitoramento da calha do Rio Jundiá (1.67 m); calha em regime seguro de vazante contínua com escoamento livre.",
       "acoes": "Monitoramento contínuo das áreas ribeirinhas e prontidão técnica preventiva."
     },
     {
@@ -13775,11 +13267,11 @@
     "fonte": "INMET / IAG-USP (https://portal.inmet.gov.br/paginas/luas)"
   },
   "kpis": {
-    "jundia_nivel": "1.66 m",
+    "jundia_nivel": "1.67 m",
     "jundia_status": "Vigilância",
     "chuva_3d": "33.0 mm",
     "chuva_4d": "35.2 mm",
-    "chuva_8d": "44.0 mm",
+    "chuva_8d": "43.5 mm",
     "aviso_marinha": "NORMAL",
     "pico_calor": "36°C",
     "plancon_status": "ATENÇÃO"
