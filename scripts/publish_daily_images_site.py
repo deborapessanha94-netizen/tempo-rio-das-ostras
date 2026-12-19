@@ -140,7 +140,13 @@ def compute_balneabilidade_key(baln_data):
         f"{p.get('codigo', '')}:{p.get('status', '')}"
         for p in sorted((baln_data or {}).get("pontos") or [], key=lambda x: str(x.get("codigo") or ""))
     ]
-    digest = hashlib.sha256("|".join(pts).encode("utf-8")).hexdigest()[:12]
+    confirmacao_ig = (baln_data or {}).get("confirmacao_instagram_inea") or {}
+    confirmacao_sig = "|".join([
+        str(confirmacao_ig.get("data_iso") or ""),
+        str(confirmacao_ig.get("perfil") or ""),
+        ",".join(confirmacao_ig.get("praias_proprias_rio_das_ostras") or []),
+    ])
+    digest = hashlib.sha256(("|".join(pts) + "||" + confirmacao_sig).encode("utf-8")).hexdigest()[:12]
     return f"b{num}_{dt}_{digest}"
 
 
