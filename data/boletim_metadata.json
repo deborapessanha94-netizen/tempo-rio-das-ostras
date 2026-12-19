@@ -1,10 +1,10 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "19/12 (Sábado) a 26/12 (Sábado)",
-  "emissao": "19/12/2026 às 12:21h",
-  "emissao_iso": "2026-12-19T12:21:33-03:00",
-  "generation_epoch_ms": 1797693693885,
-  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.64 m. Alerta Amarelo de Tempestade do INMET (nº 56771) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Domingo (20/12) e Segunda-feira (21/12), há Alerta Amarelo de Tempestade do INMET (nº 56773 e nº 56774) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 33.3 mm (e 34.9 mm nos 8 dias), com máxima alcançando 36°C.",
+  "emissao": "19/12/2026 às 04:59h",
+  "emissao_iso": "2026-12-19T04:59:51-03:00",
+  "generation_epoch_ms": 1797694230775,
+  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.64 m (Status: Vigilância). Alerta Amarelo de Tempestade do INMET (nº 56762) vigente hoje com previsão de pancadas de chuva e trovoadas. Acumulado total de chuva previsto para os próximos 4 dias: 22.3 mm (e 23.0 mm nos 8 dias), com máxima alcançando 36°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
@@ -7118,7 +7118,7 @@
     {
       "tipo": "hidrologico",
       "titulo": "Rio Jundiá (INEA)",
-      "status": "Vigilância",
+      "status": "VIGILÂNCIA",
       "badge": "success",
       "detalhe": "Cota: 1.64 m (Calha a 2,84 m)",
       "impacto": "Calha em vazante contínua com escoamento normalizado. Sem risco imediato de transbordamento."
