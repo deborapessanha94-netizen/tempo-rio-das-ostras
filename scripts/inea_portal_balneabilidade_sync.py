@@ -447,6 +447,10 @@ def sync_portal_balneabilidade(data_dir=None, local_pdf_path=None):
         "pontos": pontos,
     }
 
+    confirmacao_ig = prev_data.get("confirmacao_instagram_inea") or {}
+    if str(confirmacao_ig.get("data_iso") or "") >= str(data_iso or ""):
+        output["confirmacao_instagram_inea"] = confirmacao_ig
+
     out_path.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"   [SUCESSO] balneabilidade.json atualizado: {proprias_cnt}/{len(pontos)} próprias ({pct_proprias}%) • Coleta {data_amostragem_str}")
     return output

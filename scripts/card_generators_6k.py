@@ -1607,6 +1607,11 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
     data_curta = str((balneabilidade_data or {}).get("data_boletim_curta") or "")
     safe_date = (data_curta or datetime.now().strftime("%d/%m/%Y")).replace("/", "_")
     sub_boletim = f"Boletim INEA nº {boletim_num} ({data_curta})" if boletim_num else f"Boletim INEA ({data_curta})"
+    confirmacao_ig = (balneabilidade_data or {}).get("confirmacao_instagram_inea") or {}
+    confirmacao_data = str(confirmacao_ig.get("data") or "").strip()
+    footer_fonte = f"Fonte: INEA (@rj_inea) — atualização de {confirmacao_data}" if confirmacao_data else "Fonte: INEA"
+    if confirmacao_data:
+        sub_boletim = f"{sub_boletim} · atualização INEA {confirmacao_data}"
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1614,7 +1619,7 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
     res_paths, res_metas = [], []
 
     # 1. STORIES 6K (3375x6000)
-    im_s = _build_story_white_blank_template(white_tpl_path, with_footer=True, footer_line1="Fonte: INEA")
+    im_s = _build_story_white_blank_template(white_tpl_path, with_footer=True, footer_line1=footer_fonte)
     ds = ImageDraw.Draw(im_s)
     f_t_s = ImageFont.truetype(FONT_BOLD, 146)
     _draw_centered_multiline(ds, STORY_W, 1460, ["Boletim de Balneabilidade"], f_t_s, BLUE)
@@ -1652,7 +1657,7 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
             "formato": "story",
             "titulo": f"Balneabilidade (Stories) — {data_curta}",
             "subtitulo": f"{sub_boletim} · {len(proprias)} praias próprias · Stories 6K",
-            "fonte": "INEA / SEIRHI",
+            "fonte": "INEA (@rj_inea) / SEIRHI" if confirmacao_data else "INEA / SEIRHI",
             "download_filename": f"BALNEABILIDADE_STORY_{safe_date}.png",
             "largura": STORY_W,
             "altura": STORY_H,
@@ -1661,7 +1666,7 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
     )
 
     # 2. POST FEED 4:5 (3375x4219)
-    im_p = _build_post_white_template(white_tpl_path, with_footer=True, footer_line1="Fonte: INEA")
+    im_p = _build_post_white_template(white_tpl_path, with_footer=True, footer_line1=footer_fonte)
     dp = ImageDraw.Draw(im_p)
     f_t_p = ImageFont.truetype(FONT_BOLD, 128)
     _draw_centered_multiline(dp, POST_W, 730, ["Boletim de Balneabilidade"], f_t_p, BLUE)
@@ -1698,7 +1703,7 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
             "formato": "post",
             "titulo": f"Balneabilidade (Feed) — {data_curta}",
             "subtitulo": f"{sub_boletim} · Post Instagram 4:5 (3375×4219)",
-            "fonte": "INEA / SEIRHI",
+            "fonte": "INEA (@rj_inea) / SEIRHI" if confirmacao_data else "INEA / SEIRHI",
             "download_filename": f"BALNEABILIDADE_POST_{safe_date}.png",
             "largura": POST_W,
             "altura": POST_H,

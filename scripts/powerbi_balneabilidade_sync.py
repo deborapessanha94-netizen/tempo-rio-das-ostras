@@ -340,6 +340,9 @@ def sync_powerbi_balneabilidade(data_dir=None):
                 if prev_data.get("pagina_boletim_pdf"):
                     output["pagina_boletim_pdf"] = prev_data["pagina_boletim_pdf"]
                 output["data_amostragem"] = output["data_boletim_curta"]
+            confirmacao_ig = prev_data.get("confirmacao_instagram_inea") or {}
+            if str(confirmacao_ig.get("data_iso") or "") >= str(new_iso or ""):
+                output["confirmacao_instagram_inea"] = confirmacao_ig
         except Exception:
             pass
 
