@@ -15,10 +15,10 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "19/12/2026 às 05:10h BRT",
-  "atualizacao_utc": "2026-12-19T08:10:58.032443+00:00",
+  "atualizacao_brt": "19/12/2026 às 11:05h BRT",
+  "atualizacao_utc": "2026-12-19T14:05:29.413034+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-  "total_avisos_brasil": 3,
+  "total_avisos_brasil": 4,
   "avisos_ativos": [],
   "todos_avisos": [
     {
@@ -95,6 +95,31 @@
       "validade": "Aviso nº 862/2026 válido até 21/12 às 21:00h",
       "restricao": "Atenção a pescadores, navegantes e banhistas: NE/N FORÇA 8 BEAUFORT (62 a 74 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
       "texto": "AVISO NR 862/2026 AVISO DE VENTO MUITO FORTE EMITIDO ÀS 1700Z - SEX - 18/DEZ/2026 ÁREA OCEÂNICA ENTRE 36S048W, 30S042W, 30S030W E 36S030W A PARTIR DE 201200Z. VENTO NE/N FORÇA 8. VÁLIDO ATÉ 220000Z.",
+      "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
+    },
+    {
+      "numero": "864/2026",
+      "tipo": "VENTO MUITO FORTE",
+      "area_grupo": "Área Sul Oceânica",
+      "areas_abrangidas": [
+        "Área Sul Oceânica"
+      ],
+      "area": "Área Sul Oceânica (Setor Oceânico)",
+      "eh_area_delta": false,
+      "forca": "FORÇA 8 COM RAJADAS FORÇA 9",
+      "rajadas": "75 a 88 km/h (Força 8/9)",
+      "mar_ondas": "2,0 a 2,5 m (Agitado)",
+      "ondas": "2,0 a 2,5 m (Agitado)",
+      "emissao": null,
+      "inicio_utc": "2026-12-21T12:00:00Z",
+      "fim_utc": "2026-12-23T06:00:00Z",
+      "inicio_br": "21/12 às 09:00h",
+      "fim_br": "23/12 às 03:00h",
+      "status_vigencia": "Programado",
+      "periodo": "De 21/12 às 09:00h até 23/12 às 03:00h",
+      "validade": "Aviso nº 864/2026 válido até 23/12 às 03:00h",
+      "restricao": "Atenção a pescadores, navegantes e banhistas: FORÇA 8 COM RAJADAS FORÇA 9 (75 a 88 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
+      "texto": "AVISO NR 864/2026 AVISO DE VENTO MUITO FORTE EMITIDO ÀS 1200Z - SÁB - 19/DEZ/2026 ÁREA OCEÂNICA ENTRE 30S030W, 36S030W, 36S020W E 30S020W A PARTIR DE 211200Z. VENTO NE/NW RONDANDO PARA W/SW FORÇA 8 COM RAJADAS FORÇA 9. VÁLIDO ATÉ 230600Z.",
       "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo"
     }
   ],
@@ -253,29 +278,44 @@
     "total_cartas": 2,
     "fonte_cartas": "INMET (Análise Sinótica Oficial)",
     "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
-    "portal_status": "ok",
+    "portal_status": "degraded_cache",
     "portal_bloqueado_cloudflare": false,
-    "erro_coleta": null,
+    "erro_coleta": "HTTP Error 403: Forbidden",
     "tentativas_coleta": [
       {
         "via": "direto",
         "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "direto",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "direto",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
+        "resultado": "ok (6053 bytes)"
       },
       {
         "via": "proxy",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "ok (5764 bytes)"
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "proxy",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "proxy",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "direto",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "direto",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "direto",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
       }
     ],
     "responsavel": "Ana Wilke",
@@ -286,9 +326,9 @@
     "carta_atual_arquivo": "INMET_2026121812.png",
     "carta_atual_horario": "18/12 12 UTC",
     "carta_atual_emitida_utc": "2026-12-18T12:00:00+00:00",
-    "idade_horas": 20.2,
+    "idade_horas": 26.1,
     "desatualizada": true,
-    "desatualizada_24h": false,
+    "desatualizada_24h": true,
     "frente_fria_ativa_rj_delta": false,
     "frente_fria_recente_rj_delta": false,
     "cavado_litoral_rj": false,
@@ -320,6 +360,11 @@
       {
         "via": "direto",
         "host": "www.marinha.mil.br",
+        "resultado": "HTTP 404"
+      },
+      {
+        "via": "direto",
+        "host": "www.marinha.mil.br",
         "resultado": "ok"
       },
       {
@@ -328,12 +373,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-19T08:10:58Z",
-    "atualizado_em_brt": "19/12/2026 05:10 BRT",
+    "atualizado_em_utc": "2026-12-19T14:05:29Z",
+    "atualizado_em_brt": "19/12/2026 11:05 BRT",
     "horario_carta_atual_utc": "2026-12-19T00:00:00Z",
     "horario_carta_atual_brt": "18/12/2026 21:00 BRT",
     "horario_carta_atual_rotulo": "19/12 00 UTC",
-    "idade_horas": 8.2,
+    "idade_horas": 14.1,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -347,7 +392,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-19T00:00:00Z",
       "horario_brt": "18/12/2026 21:00 BRT",
-      "idade_horas": 8.2,
+      "idade_horas": 14.1,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 160973,
@@ -588,7 +633,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-18T12:00:00Z",
       "horario_brt": "18/12/2026 09:00 BRT",
-      "idade_horas": 20.2,
+      "idade_horas": 26.1,
       "desatualizada": true,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 164577,
@@ -745,8 +790,8 @@
       "chm_horario": "19/12 00 UTC",
       "inmet_emitida_utc": "2026-12-18T12:00:00+00:00",
       "chm_emitida_utc": "2026-12-19T00:00:00Z",
-      "inmet_idade_horas": 20.2,
-      "chm_idade_horas": 8.2,
+      "inmet_idade_horas": 26.1,
+      "chm_idade_horas": 14.1,
       "inmet_desatualizada": true,
       "chm_desatualizada": false,
       "defasagem_ciclos_horas": 12.0,
@@ -768,8 +813,8 @@
     "chm_horario": "19/12 00 UTC",
     "inmet_emitida_utc": "2026-12-18T12:00:00+00:00",
     "chm_emitida_utc": "2026-12-19T00:00:00Z",
-    "inmet_idade_horas": 20.2,
-    "chm_idade_horas": 8.2,
+    "inmet_idade_horas": 26.1,
+    "chm_idade_horas": 14.1,
     "inmet_desatualizada": true,
     "chm_desatualizada": false,
     "defasagem_ciclos_horas": 12.0,
