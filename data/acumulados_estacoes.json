@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2026-12-19 13:22:28",
+  "atualizacao": "2026-12-19 13:26:40",
   "total_estacoes": 8,
   "total_pluviometricas": 7,
   "total_hidrologicas": 1,
@@ -46,369 +46,18 @@
     "chuva_pluvio_4h": 0.0,
     "chuva_pluvio_24h": 0.0,
     "chuva_pluvio_96h": 30.6,
-    "chuva_pluvio_30d": 211.6,
+    "chuva_pluvio_30d": 30.6,
     "historico_recente": [
       {
         "chuva": 0.0,
         "chuva_15min": 0.0,
         "chuva_1h": 0.0,
         "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 89.6,
-        "datetime_brt": "2026-12-17T13:30:00-03:00",
-        "nivel": 1.69
-      },
-      {
-        "chuva": 0.2,
-        "chuva_15min": 0.2,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.2,
-        "chuva_24h": 0.2,
-        "chuva_96h": 0.2,
-        "chuva_30d": 89.8,
-        "datetime_brt": "2026-12-17T14:00:00-03:00",
-        "nivel": 1.68
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.2,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.2,
-        "chuva_30d": 89.8,
-        "datetime_brt": "2026-12-17T14:30:00-03:00",
-        "nivel": 1.68
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 89.8,
-        "datetime_brt": "2026-12-17T15:00:00-03:00",
-        "nivel": 1.68
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 89.8,
-        "datetime_brt": "2026-12-17T15:30:00-03:00",
-        "nivel": 1.67
-      },
-      {
-        "chuva": 1.0,
-        "chuva_15min": 1.0,
-        "chuva_1h": 1.0,
-        "chuva_4h": 1.0,
-        "chuva_24h": 1.0,
-        "chuva_96h": 1.0,
-        "chuva_30d": 90.8,
-        "datetime_brt": "2026-12-17T16:00:00-03:00",
-        "nivel": 1.67
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.6,
-        "chuva_4h": 0.6,
-        "chuva_24h": 0.6,
-        "chuva_96h": 0.6,
-        "chuva_30d": 91.4,
-        "datetime_brt": "2026-12-17T16:30:00-03:00",
-        "nivel": 1.67
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 91.4,
-        "datetime_brt": "2026-12-17T17:00:00-03:00",
-        "nivel": 1.67
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 91.4,
-        "datetime_brt": "2026-12-17T17:30:00-03:00",
-        "nivel": 1.67
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 91.4,
-        "datetime_brt": "2026-12-17T18:00:00-03:00",
-        "nivel": 1.67
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 91.4,
-        "datetime_brt": "2026-12-17T18:30:00-03:00",
-        "nivel": 1.66
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 91.4,
-        "datetime_brt": "2026-12-17T19:00:00-03:00",
-        "nivel": 1.66
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 91.4,
-        "datetime_brt": "2026-12-17T19:30:00-03:00",
-        "nivel": 1.66
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 91.4,
-        "datetime_brt": "2026-12-17T20:00:00-03:00",
-        "nivel": 1.66
-      },
-      {
-        "chuva": 0.8,
-        "chuva_15min": 0.8,
-        "chuva_1h": 0.8,
-        "chuva_4h": 0.2,
-        "chuva_24h": 0.8,
-        "chuva_96h": 0.8,
-        "chuva_30d": 92.2,
-        "datetime_brt": "2026-12-17T20:30:00-03:00",
-        "nivel": 1.65
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.6,
-        "chuva_4h": 0.6,
-        "chuva_24h": 0.6,
-        "chuva_96h": 0.6,
-        "chuva_30d": 92.8,
-        "datetime_brt": "2026-12-17T21:00:00-03:00",
-        "nivel": 1.65
-      },
-      {
-        "chuva": 0.6,
-        "chuva_15min": 0.6,
-        "chuva_1h": 0.4,
-        "chuva_4h": 1.2,
-        "chuva_24h": 1.2,
-        "chuva_96h": 1.2,
-        "chuva_30d": 93.4,
-        "datetime_brt": "2026-12-17T21:30:00-03:00",
-        "nivel": 1.66
-      },
-      {
-        "chuva": 1.8,
-        "chuva_15min": 1.8,
-        "chuva_1h": 2.4,
-        "chuva_4h": 3.0,
-        "chuva_24h": 3.0,
-        "chuva_96h": 3.0,
-        "chuva_30d": 95.2,
-        "datetime_brt": "2026-12-17T22:00:00-03:00",
-        "nivel": 1.66
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.6,
-        "chuva_24h": 0.6,
-        "chuva_96h": 0.6,
-        "chuva_30d": 95.8,
-        "datetime_brt": "2026-12-17T22:30:00-03:00",
-        "nivel": 1.67
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.2,
-        "chuva_24h": 0.2,
-        "chuva_96h": 0.2,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-17T23:00:00-03:00",
-        "nivel": 1.67
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-17T23:30:00-03:00",
-        "nivel": 1.67
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T00:00:00-03:00",
-        "nivel": 1.68
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T00:30:00-03:00",
-        "nivel": 1.68
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T01:00:00-03:00",
-        "nivel": 1.69
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T01:30:00-03:00",
-        "nivel": 1.69
-      },
-      {
-        "chuva": 0.2,
-        "chuva_15min": 0.2,
-        "chuva_1h": 0.2,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.2,
-        "chuva_96h": 0.2,
-        "chuva_30d": 96.2,
-        "datetime_brt": "2026-12-18T02:00:00-03:00",
-        "nivel": 1.7
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.2,
-        "datetime_brt": "2026-12-18T02:30:00-03:00",
-        "nivel": 1.7
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.2,
-        "datetime_brt": "2026-12-18T03:00:00-03:00",
-        "nivel": 1.71
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.2,
-        "datetime_brt": "2026-12-18T03:30:00-03:00",
-        "nivel": 1.72
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.2,
-        "datetime_brt": "2026-12-18T04:00:00-03:00",
-        "nivel": 1.72
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.2,
-        "datetime_brt": "2026-12-18T04:30:00-03:00",
-        "nivel": 1.73
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T05:00:00-03:00",
-        "nivel": 1.73
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T05:30:00-03:00",
+        "chuva_24h": 14.0,
+        "chuva_96h": 30.6,
+        "chuva_30d": 52.0,
+        "datai": 202612181215,
+        "datetime_brt": "2026-12-18T12:15:00-03:00",
         "nivel": 1.74
       },
       {
@@ -416,152 +65,10 @@
         "chuva_15min": 0.0,
         "chuva_1h": 0.0,
         "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T06:00:00-03:00",
-        "nivel": 1.74
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T06:30:00-03:00",
-        "nivel": 1.74
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T07:00:00-03:00",
-        "nivel": 1.74
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T07:30:00-03:00",
-        "nivel": 1.74
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T08:00:00-03:00",
-        "nivel": 1.75
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T08:30:00-03:00",
-        "nivel": 1.75
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T09:00:00-03:00",
-        "nivel": 1.75
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T09:30:00-03:00",
-        "nivel": 1.75
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T10:00:00-03:00",
-        "nivel": 1.75
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T10:30:00-03:00",
-        "nivel": 1.75
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T11:00:00-03:00",
-        "nivel": 1.74
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T11:30:00-03:00",
-        "nivel": 1.74
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
-        "datetime_brt": "2026-12-18T11:45:00-03:00",
-        "nivel": 1.74
-      },
-      {
-        "chuva": 0.0,
-        "chuva_15min": 0.0,
-        "chuva_1h": 0.0,
-        "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
+        "chuva_24h": 14.0,
+        "chuva_96h": 30.6,
+        "chuva_30d": 52.0,
+        "datai": 202612181230,
         "datetime_brt": "2026-12-18T12:30:00-03:00",
         "nivel": 1.74
       },
@@ -570,9 +77,22 @@
         "chuva_15min": 0.0,
         "chuva_1h": 0.0,
         "chuva_4h": 0.0,
-        "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "chuva_30d": 96.0,
+        "chuva_24h": 14.0,
+        "chuva_96h": 30.6,
+        "chuva_30d": 52.0,
+        "datai": 202612181245,
+        "datetime_brt": "2026-12-18T12:45:00-03:00",
+        "nivel": 1.74
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 13.8,
+        "chuva_96h": 30.6,
+        "chuva_30d": 52.0,
+        "datai": 202612181300,
         "datetime_brt": "2026-12-18T13:00:00-03:00",
         "nivel": 1.73
       },
@@ -584,6 +104,7 @@
         "chuva_24h": 13.8,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181315,
         "datetime_brt": "2026-12-18T13:15:00-03:00",
         "nivel": 1.73
       },
@@ -595,6 +116,7 @@
         "chuva_24h": 13.8,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181330,
         "datetime_brt": "2026-12-18T13:30:00-03:00",
         "nivel": 1.73
       },
@@ -606,6 +128,7 @@
         "chuva_24h": 13.6,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181345,
         "datetime_brt": "2026-12-18T13:45:00-03:00",
         "nivel": 1.73
       },
@@ -617,6 +140,7 @@
         "chuva_24h": 13.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181400,
         "datetime_brt": "2026-12-18T14:00:00-03:00",
         "nivel": 1.73
       },
@@ -628,6 +152,7 @@
         "chuva_24h": 13.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181415,
         "datetime_brt": "2026-12-18T14:15:00-03:00",
         "nivel": 1.73
       },
@@ -639,6 +164,7 @@
         "chuva_24h": 13.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181430,
         "datetime_brt": "2026-12-18T14:30:00-03:00",
         "nivel": 1.72
       },
@@ -650,6 +176,7 @@
         "chuva_24h": 13.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181445,
         "datetime_brt": "2026-12-18T14:45:00-03:00",
         "nivel": 1.73
       },
@@ -661,6 +188,7 @@
         "chuva_24h": 13.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181500,
         "datetime_brt": "2026-12-18T15:00:00-03:00",
         "nivel": 1.73
       },
@@ -672,6 +200,7 @@
         "chuva_24h": 13.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181515,
         "datetime_brt": "2026-12-18T15:15:00-03:00",
         "nivel": 1.73
       },
@@ -683,6 +212,7 @@
         "chuva_24h": 13.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181530,
         "datetime_brt": "2026-12-18T15:30:00-03:00",
         "nivel": 1.73
       },
@@ -694,6 +224,7 @@
         "chuva_24h": 13.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181545,
         "datetime_brt": "2026-12-18T15:45:00-03:00",
         "nivel": 1.73
       },
@@ -705,6 +236,7 @@
         "chuva_24h": 12.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181600,
         "datetime_brt": "2026-12-18T16:00:00-03:00",
         "nivel": 1.72
       },
@@ -716,6 +248,7 @@
         "chuva_24h": 12.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181615,
         "datetime_brt": "2026-12-18T16:15:00-03:00",
         "nivel": 1.72
       },
@@ -727,6 +260,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181630,
         "datetime_brt": "2026-12-18T16:30:00-03:00",
         "nivel": 1.72
       },
@@ -738,6 +272,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181645,
         "datetime_brt": "2026-12-18T16:45:00-03:00",
         "nivel": 1.72
       },
@@ -749,6 +284,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181700,
         "datetime_brt": "2026-12-18T17:00:00-03:00",
         "nivel": 1.72
       },
@@ -760,6 +296,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181715,
         "datetime_brt": "2026-12-18T17:15:00-03:00",
         "nivel": 1.72
       },
@@ -771,6 +308,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181730,
         "datetime_brt": "2026-12-18T17:30:00-03:00",
         "nivel": 1.72
       },
@@ -782,6 +320,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181745,
         "datetime_brt": "2026-12-18T17:45:00-03:00",
         "nivel": 1.72
       },
@@ -793,6 +332,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181800,
         "datetime_brt": "2026-12-18T18:00:00-03:00",
         "nivel": 1.72
       },
@@ -804,6 +344,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181815,
         "datetime_brt": "2026-12-18T18:15:00-03:00",
         "nivel": 1.72
       },
@@ -815,6 +356,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181830,
         "datetime_brt": "2026-12-18T18:30:00-03:00",
         "nivel": 1.71
       },
@@ -826,6 +368,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181845,
         "datetime_brt": "2026-12-18T18:45:00-03:00",
         "nivel": 1.71
       },
@@ -837,6 +380,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181900,
         "datetime_brt": "2026-12-18T19:00:00-03:00",
         "nivel": 1.71
       },
@@ -848,6 +392,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181915,
         "datetime_brt": "2026-12-18T19:15:00-03:00",
         "nivel": 1.71
       },
@@ -859,6 +404,7 @@
         "chuva_24h": 11.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181930,
         "datetime_brt": "2026-12-18T19:30:00-03:00",
         "nivel": 1.71
       },
@@ -870,6 +416,7 @@
         "chuva_24h": 11.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612181945,
         "datetime_brt": "2026-12-18T19:45:00-03:00",
         "nivel": 1.71
       },
@@ -881,6 +428,7 @@
         "chuva_24h": 11.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182000,
         "datetime_brt": "2026-12-18T20:00:00-03:00",
         "nivel": 1.71
       },
@@ -892,6 +440,7 @@
         "chuva_24h": 10.8,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182015,
         "datetime_brt": "2026-12-18T20:15:00-03:00",
         "nivel": 1.7
       },
@@ -903,6 +452,7 @@
         "chuva_24h": 10.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182030,
         "datetime_brt": "2026-12-18T20:30:00-03:00",
         "nivel": 1.7
       },
@@ -914,6 +464,7 @@
         "chuva_24h": 10.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182045,
         "datetime_brt": "2026-12-18T20:45:00-03:00",
         "nivel": 1.7
       },
@@ -925,6 +476,7 @@
         "chuva_24h": 8.6,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182100,
         "datetime_brt": "2026-12-18T21:00:00-03:00",
         "nivel": 1.7
       },
@@ -936,6 +488,7 @@
         "chuva_24h": 7.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182115,
         "datetime_brt": "2026-12-18T21:15:00-03:00",
         "nivel": 1.7
       },
@@ -947,6 +500,7 @@
         "chuva_24h": 6.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182130,
         "datetime_brt": "2026-12-18T21:30:00-03:00",
         "nivel": 1.7
       },
@@ -958,6 +512,7 @@
         "chuva_24h": 5.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182145,
         "datetime_brt": "2026-12-18T21:45:00-03:00",
         "nivel": 1.7
       },
@@ -969,6 +524,7 @@
         "chuva_24h": 2.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182200,
         "datetime_brt": "2026-12-18T22:00:00-03:00",
         "nivel": 1.69
       },
@@ -980,6 +536,7 @@
         "chuva_24h": 1.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182215,
         "datetime_brt": "2026-12-18T22:15:00-03:00",
         "nivel": 1.69
       },
@@ -991,6 +548,7 @@
         "chuva_24h": 0.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182230,
         "datetime_brt": "2026-12-18T22:30:00-03:00",
         "nivel": 1.69
       },
@@ -1002,6 +560,7 @@
         "chuva_24h": 0.4,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182245,
         "datetime_brt": "2026-12-18T22:45:00-03:00",
         "nivel": 1.7
       },
@@ -1013,6 +572,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182300,
         "datetime_brt": "2026-12-18T23:00:00-03:00",
         "nivel": 1.7
       },
@@ -1024,6 +584,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182315,
         "datetime_brt": "2026-12-18T23:15:00-03:00",
         "nivel": 1.69
       },
@@ -1035,6 +596,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182330,
         "datetime_brt": "2026-12-18T23:30:00-03:00",
         "nivel": 1.69
       },
@@ -1046,6 +608,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612182345,
         "datetime_brt": "2026-12-18T23:45:00-03:00",
         "nivel": 1.69
       },
@@ -1057,6 +620,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190000,
         "datetime_brt": "2026-12-19T00:00:00-03:00",
         "nivel": 1.69
       },
@@ -1068,6 +632,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190015,
         "datetime_brt": "2026-12-19T00:15:00-03:00",
         "nivel": 1.68
       },
@@ -1079,6 +644,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190030,
         "datetime_brt": "2026-12-19T00:30:00-03:00",
         "nivel": 1.69
       },
@@ -1090,6 +656,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190045,
         "datetime_brt": "2026-12-19T00:45:00-03:00",
         "nivel": 1.69
       },
@@ -1101,6 +668,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190100,
         "datetime_brt": "2026-12-19T01:00:00-03:00",
         "nivel": 1.68
       },
@@ -1112,6 +680,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190115,
         "datetime_brt": "2026-12-19T01:15:00-03:00",
         "nivel": 1.68
       },
@@ -1123,6 +692,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190130,
         "datetime_brt": "2026-12-19T01:30:00-03:00",
         "nivel": 1.68
       },
@@ -1134,6 +704,7 @@
         "chuva_24h": 0.2,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190145,
         "datetime_brt": "2026-12-19T01:45:00-03:00",
         "nivel": 1.68
       },
@@ -1145,6 +716,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190200,
         "datetime_brt": "2026-12-19T02:00:00-03:00",
         "nivel": 1.68
       },
@@ -1156,6 +728,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190215,
         "datetime_brt": "2026-12-19T02:15:00-03:00",
         "nivel": 1.68
       },
@@ -1167,6 +740,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190230,
         "datetime_brt": "2026-12-19T02:30:00-03:00",
         "nivel": 1.68
       },
@@ -1178,6 +752,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190245,
         "datetime_brt": "2026-12-19T02:45:00-03:00",
         "nivel": 1.68
       },
@@ -1189,6 +764,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190300,
         "datetime_brt": "2026-12-19T03:00:00-03:00",
         "nivel": 1.67
       },
@@ -1200,6 +776,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 52.0,
+        "datai": 202612190315,
         "datetime_brt": "2026-12-19T03:15:00-03:00",
         "nivel": 1.68
       },
@@ -1211,6 +788,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 50.2,
+        "datai": 202612190330,
         "datetime_brt": "2026-12-19T03:30:00-03:00",
         "nivel": 1.67
       },
@@ -1222,6 +800,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 48.2,
+        "datai": 202612190345,
         "datetime_brt": "2026-12-19T03:45:00-03:00",
         "nivel": 1.67
       },
@@ -1233,6 +812,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 48.0,
+        "datai": 202612190400,
         "datetime_brt": "2026-12-19T04:00:00-03:00",
         "nivel": 1.67
       },
@@ -1244,6 +824,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 48.0,
+        "datai": 202612190415,
         "datetime_brt": "2026-12-19T04:15:00-03:00",
         "nivel": 1.67
       },
@@ -1255,6 +836,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 48.0,
+        "datai": 202612190430,
         "datetime_brt": "2026-12-19T04:30:00-03:00",
         "nivel": 1.67
       },
@@ -1266,6 +848,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 48.0,
+        "datai": 202612190445,
         "datetime_brt": "2026-12-19T04:45:00-03:00",
         "nivel": 1.67
       },
@@ -1277,6 +860,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 48.0,
+        "datai": 202612190500,
         "datetime_brt": "2026-12-19T05:00:00-03:00",
         "nivel": 1.67
       },
@@ -1288,6 +872,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 45.8,
+        "datai": 202612190515,
         "datetime_brt": "2026-12-19T05:15:00-03:00",
         "nivel": 1.67
       },
@@ -1299,6 +884,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 45.2,
+        "datai": 202612190530,
         "datetime_brt": "2026-12-19T05:30:00-03:00",
         "nivel": 1.67
       },
@@ -1310,6 +896,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 40.0,
+        "datai": 202612190545,
         "datetime_brt": "2026-12-19T05:45:00-03:00",
         "nivel": 1.66
       },
@@ -1321,6 +908,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 35.8,
+        "datai": 202612190600,
         "datetime_brt": "2026-12-19T06:00:00-03:00",
         "nivel": 1.67
       },
@@ -1332,6 +920,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 35.2,
+        "datai": 202612190615,
         "datetime_brt": "2026-12-19T06:15:00-03:00",
         "nivel": 1.66
       },
@@ -1343,6 +932,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 35.2,
+        "datai": 202612190630,
         "datetime_brt": "2026-12-19T06:30:00-03:00",
         "nivel": 1.66
       },
@@ -1354,6 +944,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 34.8,
+        "datai": 202612190645,
         "datetime_brt": "2026-12-19T06:45:00-03:00",
         "nivel": 1.66
       },
@@ -1365,6 +956,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 34.6,
+        "datai": 202612190700,
         "datetime_brt": "2026-12-19T07:00:00-03:00",
         "nivel": 1.66
       },
@@ -1376,6 +968,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 34.6,
+        "datai": 202612190715,
         "datetime_brt": "2026-12-19T07:15:00-03:00",
         "nivel": 1.66
       },
@@ -1387,6 +980,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 34.6,
+        "datai": 202612190730,
         "datetime_brt": "2026-12-19T07:30:00-03:00",
         "nivel": 1.66
       },
@@ -1398,6 +992,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 34.2,
+        "datai": 202612190745,
         "datetime_brt": "2026-12-19T07:45:00-03:00",
         "nivel": 1.66
       },
@@ -1409,6 +1004,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 33.4,
+        "datai": 202612190800,
         "datetime_brt": "2026-12-19T08:00:00-03:00",
         "nivel": 1.66
       },
@@ -1420,6 +1016,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 32.6,
+        "datai": 202612190815,
         "datetime_brt": "2026-12-19T08:15:00-03:00",
         "nivel": 1.65
       },
@@ -1431,6 +1028,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 32.2,
+        "datai": 202612190830,
         "datetime_brt": "2026-12-19T08:30:00-03:00",
         "nivel": 1.65
       },
@@ -1442,6 +1040,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 31.2,
+        "datai": 202612190845,
         "datetime_brt": "2026-12-19T08:45:00-03:00",
         "nivel": 1.65
       },
@@ -1453,6 +1052,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 31.0,
+        "datai": 202612190900,
         "datetime_brt": "2026-12-19T09:00:00-03:00",
         "nivel": 1.65
       },
@@ -1464,6 +1064,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 31.0,
+        "datai": 202612190915,
         "datetime_brt": "2026-12-19T09:15:00-03:00",
         "nivel": 1.65
       },
@@ -1475,6 +1076,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 30.8,
+        "datai": 202612190930,
         "datetime_brt": "2026-12-19T09:30:00-03:00",
         "nivel": 1.65
       },
@@ -1486,6 +1088,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 30.8,
+        "datai": 202612190945,
         "datetime_brt": "2026-12-19T09:45:00-03:00",
         "nivel": 1.65
       },
@@ -1497,6 +1100,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 30.8,
+        "datai": 202612191000,
         "datetime_brt": "2026-12-19T10:00:00-03:00",
         "nivel": 1.65
       },
@@ -1508,6 +1112,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 30.8,
+        "datai": 202612191015,
         "datetime_brt": "2026-12-19T10:15:00-03:00",
         "nivel": 1.65
       },
@@ -1519,6 +1124,7 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 30.8,
+        "datai": 202612191030,
         "datetime_brt": "2026-12-19T10:30:00-03:00",
         "nivel": 1.64
       },
@@ -1530,7 +1136,68 @@
         "chuva_24h": 0.0,
         "chuva_96h": 30.6,
         "chuva_30d": 30.6,
+        "datai": 202612191045,
         "datetime_brt": "2026-12-19T10:45:00-03:00",
+        "nivel": 1.64
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 30.6,
+        "chuva_30d": 30.6,
+        "datai": 202612191100,
+        "datetime_brt": "2026-12-19T11:00:00-03:00",
+        "nivel": 1.64
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 30.6,
+        "chuva_30d": 30.6,
+        "datai": 202612191115,
+        "datetime_brt": "2026-12-19T11:15:00-03:00",
+        "nivel": 1.64
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 30.6,
+        "chuva_30d": 30.6,
+        "datai": 202612191130,
+        "datetime_brt": "2026-12-19T11:30:00-03:00",
+        "nivel": 1.64
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 30.6,
+        "chuva_30d": 30.6,
+        "datai": 202612191145,
+        "datetime_brt": "2026-12-19T11:45:00-03:00",
+        "nivel": 1.64
+      },
+      {
+        "chuva": 0.0,
+        "chuva_15min": 0.0,
+        "chuva_1h": 0.0,
+        "chuva_4h": 0.0,
+        "chuva_24h": 0.0,
+        "chuva_96h": 30.6,
+        "chuva_30d": 30.6,
+        "datai": 202612191200,
+        "datetime_brt": "2026-12-19T12:00:00-03:00",
         "nivel": 1.64
       },
       {
@@ -3492,369 +3159,18 @@
       "chuva_pluvio_4h": 0.0,
       "chuva_pluvio_24h": 0.0,
       "chuva_pluvio_96h": 30.6,
-      "chuva_pluvio_30d": 211.6,
+      "chuva_pluvio_30d": 30.6,
       "historico_recente": [
         {
           "chuva": 0.0,
           "chuva_15min": 0.0,
           "chuva_1h": 0.0,
           "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 89.6,
-          "datetime_brt": "2026-12-17T13:30:00-03:00",
-          "nivel": 1.69
-        },
-        {
-          "chuva": 0.2,
-          "chuva_15min": 0.2,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.2,
-          "chuva_24h": 0.2,
-          "chuva_96h": 0.2,
-          "chuva_30d": 89.8,
-          "datetime_brt": "2026-12-17T14:00:00-03:00",
-          "nivel": 1.68
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.2,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.2,
-          "chuva_30d": 89.8,
-          "datetime_brt": "2026-12-17T14:30:00-03:00",
-          "nivel": 1.68
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 89.8,
-          "datetime_brt": "2026-12-17T15:00:00-03:00",
-          "nivel": 1.68
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 89.8,
-          "datetime_brt": "2026-12-17T15:30:00-03:00",
-          "nivel": 1.67
-        },
-        {
-          "chuva": 1.0,
-          "chuva_15min": 1.0,
-          "chuva_1h": 1.0,
-          "chuva_4h": 1.0,
-          "chuva_24h": 1.0,
-          "chuva_96h": 1.0,
-          "chuva_30d": 90.8,
-          "datetime_brt": "2026-12-17T16:00:00-03:00",
-          "nivel": 1.67
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.6,
-          "chuva_4h": 0.6,
-          "chuva_24h": 0.6,
-          "chuva_96h": 0.6,
-          "chuva_30d": 91.4,
-          "datetime_brt": "2026-12-17T16:30:00-03:00",
-          "nivel": 1.67
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 91.4,
-          "datetime_brt": "2026-12-17T17:00:00-03:00",
-          "nivel": 1.67
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 91.4,
-          "datetime_brt": "2026-12-17T17:30:00-03:00",
-          "nivel": 1.67
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 91.4,
-          "datetime_brt": "2026-12-17T18:00:00-03:00",
-          "nivel": 1.67
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 91.4,
-          "datetime_brt": "2026-12-17T18:30:00-03:00",
-          "nivel": 1.66
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 91.4,
-          "datetime_brt": "2026-12-17T19:00:00-03:00",
-          "nivel": 1.66
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 91.4,
-          "datetime_brt": "2026-12-17T19:30:00-03:00",
-          "nivel": 1.66
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 91.4,
-          "datetime_brt": "2026-12-17T20:00:00-03:00",
-          "nivel": 1.66
-        },
-        {
-          "chuva": 0.8,
-          "chuva_15min": 0.8,
-          "chuva_1h": 0.8,
-          "chuva_4h": 0.2,
-          "chuva_24h": 0.8,
-          "chuva_96h": 0.8,
-          "chuva_30d": 92.2,
-          "datetime_brt": "2026-12-17T20:30:00-03:00",
-          "nivel": 1.65
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.6,
-          "chuva_4h": 0.6,
-          "chuva_24h": 0.6,
-          "chuva_96h": 0.6,
-          "chuva_30d": 92.8,
-          "datetime_brt": "2026-12-17T21:00:00-03:00",
-          "nivel": 1.65
-        },
-        {
-          "chuva": 0.6,
-          "chuva_15min": 0.6,
-          "chuva_1h": 0.4,
-          "chuva_4h": 1.2,
-          "chuva_24h": 1.2,
-          "chuva_96h": 1.2,
-          "chuva_30d": 93.4,
-          "datetime_brt": "2026-12-17T21:30:00-03:00",
-          "nivel": 1.66
-        },
-        {
-          "chuva": 1.8,
-          "chuva_15min": 1.8,
-          "chuva_1h": 2.4,
-          "chuva_4h": 3.0,
-          "chuva_24h": 3.0,
-          "chuva_96h": 3.0,
-          "chuva_30d": 95.2,
-          "datetime_brt": "2026-12-17T22:00:00-03:00",
-          "nivel": 1.66
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.6,
-          "chuva_24h": 0.6,
-          "chuva_96h": 0.6,
-          "chuva_30d": 95.8,
-          "datetime_brt": "2026-12-17T22:30:00-03:00",
-          "nivel": 1.67
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.2,
-          "chuva_24h": 0.2,
-          "chuva_96h": 0.2,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-17T23:00:00-03:00",
-          "nivel": 1.67
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-17T23:30:00-03:00",
-          "nivel": 1.67
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T00:00:00-03:00",
-          "nivel": 1.68
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T00:30:00-03:00",
-          "nivel": 1.68
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T01:00:00-03:00",
-          "nivel": 1.69
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T01:30:00-03:00",
-          "nivel": 1.69
-        },
-        {
-          "chuva": 0.2,
-          "chuva_15min": 0.2,
-          "chuva_1h": 0.2,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.2,
-          "chuva_96h": 0.2,
-          "chuva_30d": 96.2,
-          "datetime_brt": "2026-12-18T02:00:00-03:00",
-          "nivel": 1.7
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.2,
-          "datetime_brt": "2026-12-18T02:30:00-03:00",
-          "nivel": 1.7
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.2,
-          "datetime_brt": "2026-12-18T03:00:00-03:00",
-          "nivel": 1.71
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.2,
-          "datetime_brt": "2026-12-18T03:30:00-03:00",
-          "nivel": 1.72
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.2,
-          "datetime_brt": "2026-12-18T04:00:00-03:00",
-          "nivel": 1.72
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.2,
-          "datetime_brt": "2026-12-18T04:30:00-03:00",
-          "nivel": 1.73
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T05:00:00-03:00",
-          "nivel": 1.73
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T05:30:00-03:00",
+          "chuva_24h": 14.0,
+          "chuva_96h": 30.6,
+          "chuva_30d": 52.0,
+          "datai": 202612181215,
+          "datetime_brt": "2026-12-18T12:15:00-03:00",
           "nivel": 1.74
         },
         {
@@ -3862,152 +3178,10 @@
           "chuva_15min": 0.0,
           "chuva_1h": 0.0,
           "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T06:00:00-03:00",
-          "nivel": 1.74
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T06:30:00-03:00",
-          "nivel": 1.74
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T07:00:00-03:00",
-          "nivel": 1.74
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T07:30:00-03:00",
-          "nivel": 1.74
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T08:00:00-03:00",
-          "nivel": 1.75
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T08:30:00-03:00",
-          "nivel": 1.75
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T09:00:00-03:00",
-          "nivel": 1.75
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T09:30:00-03:00",
-          "nivel": 1.75
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T10:00:00-03:00",
-          "nivel": 1.75
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T10:30:00-03:00",
-          "nivel": 1.75
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T11:00:00-03:00",
-          "nivel": 1.74
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T11:30:00-03:00",
-          "nivel": 1.74
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
-          "datetime_brt": "2026-12-18T11:45:00-03:00",
-          "nivel": 1.74
-        },
-        {
-          "chuva": 0.0,
-          "chuva_15min": 0.0,
-          "chuva_1h": 0.0,
-          "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
+          "chuva_24h": 14.0,
+          "chuva_96h": 30.6,
+          "chuva_30d": 52.0,
+          "datai": 202612181230,
           "datetime_brt": "2026-12-18T12:30:00-03:00",
           "nivel": 1.74
         },
@@ -4016,9 +3190,22 @@
           "chuva_15min": 0.0,
           "chuva_1h": 0.0,
           "chuva_4h": 0.0,
-          "chuva_24h": 0.0,
-          "chuva_96h": 0.0,
-          "chuva_30d": 96.0,
+          "chuva_24h": 14.0,
+          "chuva_96h": 30.6,
+          "chuva_30d": 52.0,
+          "datai": 202612181245,
+          "datetime_brt": "2026-12-18T12:45:00-03:00",
+          "nivel": 1.74
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 13.8,
+          "chuva_96h": 30.6,
+          "chuva_30d": 52.0,
+          "datai": 202612181300,
           "datetime_brt": "2026-12-18T13:00:00-03:00",
           "nivel": 1.73
         },
@@ -4030,6 +3217,7 @@
           "chuva_24h": 13.8,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181315,
           "datetime_brt": "2026-12-18T13:15:00-03:00",
           "nivel": 1.73
         },
@@ -4041,6 +3229,7 @@
           "chuva_24h": 13.8,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181330,
           "datetime_brt": "2026-12-18T13:30:00-03:00",
           "nivel": 1.73
         },
@@ -4052,6 +3241,7 @@
           "chuva_24h": 13.6,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181345,
           "datetime_brt": "2026-12-18T13:45:00-03:00",
           "nivel": 1.73
         },
@@ -4063,6 +3253,7 @@
           "chuva_24h": 13.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181400,
           "datetime_brt": "2026-12-18T14:00:00-03:00",
           "nivel": 1.73
         },
@@ -4074,6 +3265,7 @@
           "chuva_24h": 13.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181415,
           "datetime_brt": "2026-12-18T14:15:00-03:00",
           "nivel": 1.73
         },
@@ -4085,6 +3277,7 @@
           "chuva_24h": 13.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181430,
           "datetime_brt": "2026-12-18T14:30:00-03:00",
           "nivel": 1.72
         },
@@ -4096,6 +3289,7 @@
           "chuva_24h": 13.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181445,
           "datetime_brt": "2026-12-18T14:45:00-03:00",
           "nivel": 1.73
         },
@@ -4107,6 +3301,7 @@
           "chuva_24h": 13.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181500,
           "datetime_brt": "2026-12-18T15:00:00-03:00",
           "nivel": 1.73
         },
@@ -4118,6 +3313,7 @@
           "chuva_24h": 13.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181515,
           "datetime_brt": "2026-12-18T15:15:00-03:00",
           "nivel": 1.73
         },
@@ -4129,6 +3325,7 @@
           "chuva_24h": 13.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181530,
           "datetime_brt": "2026-12-18T15:30:00-03:00",
           "nivel": 1.73
         },
@@ -4140,6 +3337,7 @@
           "chuva_24h": 13.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181545,
           "datetime_brt": "2026-12-18T15:45:00-03:00",
           "nivel": 1.73
         },
@@ -4151,6 +3349,7 @@
           "chuva_24h": 12.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181600,
           "datetime_brt": "2026-12-18T16:00:00-03:00",
           "nivel": 1.72
         },
@@ -4162,6 +3361,7 @@
           "chuva_24h": 12.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181615,
           "datetime_brt": "2026-12-18T16:15:00-03:00",
           "nivel": 1.72
         },
@@ -4173,6 +3373,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181630,
           "datetime_brt": "2026-12-18T16:30:00-03:00",
           "nivel": 1.72
         },
@@ -4184,6 +3385,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181645,
           "datetime_brt": "2026-12-18T16:45:00-03:00",
           "nivel": 1.72
         },
@@ -4195,6 +3397,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181700,
           "datetime_brt": "2026-12-18T17:00:00-03:00",
           "nivel": 1.72
         },
@@ -4206,6 +3409,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181715,
           "datetime_brt": "2026-12-18T17:15:00-03:00",
           "nivel": 1.72
         },
@@ -4217,6 +3421,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181730,
           "datetime_brt": "2026-12-18T17:30:00-03:00",
           "nivel": 1.72
         },
@@ -4228,6 +3433,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181745,
           "datetime_brt": "2026-12-18T17:45:00-03:00",
           "nivel": 1.72
         },
@@ -4239,6 +3445,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181800,
           "datetime_brt": "2026-12-18T18:00:00-03:00",
           "nivel": 1.72
         },
@@ -4250,6 +3457,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181815,
           "datetime_brt": "2026-12-18T18:15:00-03:00",
           "nivel": 1.72
         },
@@ -4261,6 +3469,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181830,
           "datetime_brt": "2026-12-18T18:30:00-03:00",
           "nivel": 1.71
         },
@@ -4272,6 +3481,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181845,
           "datetime_brt": "2026-12-18T18:45:00-03:00",
           "nivel": 1.71
         },
@@ -4283,6 +3493,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181900,
           "datetime_brt": "2026-12-18T19:00:00-03:00",
           "nivel": 1.71
         },
@@ -4294,6 +3505,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181915,
           "datetime_brt": "2026-12-18T19:15:00-03:00",
           "nivel": 1.71
         },
@@ -4305,6 +3517,7 @@
           "chuva_24h": 11.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181930,
           "datetime_brt": "2026-12-18T19:30:00-03:00",
           "nivel": 1.71
         },
@@ -4316,6 +3529,7 @@
           "chuva_24h": 11.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612181945,
           "datetime_brt": "2026-12-18T19:45:00-03:00",
           "nivel": 1.71
         },
@@ -4327,6 +3541,7 @@
           "chuva_24h": 11.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182000,
           "datetime_brt": "2026-12-18T20:00:00-03:00",
           "nivel": 1.71
         },
@@ -4338,6 +3553,7 @@
           "chuva_24h": 10.8,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182015,
           "datetime_brt": "2026-12-18T20:15:00-03:00",
           "nivel": 1.7
         },
@@ -4349,6 +3565,7 @@
           "chuva_24h": 10.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182030,
           "datetime_brt": "2026-12-18T20:30:00-03:00",
           "nivel": 1.7
         },
@@ -4360,6 +3577,7 @@
           "chuva_24h": 10.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182045,
           "datetime_brt": "2026-12-18T20:45:00-03:00",
           "nivel": 1.7
         },
@@ -4371,6 +3589,7 @@
           "chuva_24h": 8.6,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182100,
           "datetime_brt": "2026-12-18T21:00:00-03:00",
           "nivel": 1.7
         },
@@ -4382,6 +3601,7 @@
           "chuva_24h": 7.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182115,
           "datetime_brt": "2026-12-18T21:15:00-03:00",
           "nivel": 1.7
         },
@@ -4393,6 +3613,7 @@
           "chuva_24h": 6.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182130,
           "datetime_brt": "2026-12-18T21:30:00-03:00",
           "nivel": 1.7
         },
@@ -4404,6 +3625,7 @@
           "chuva_24h": 5.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182145,
           "datetime_brt": "2026-12-18T21:45:00-03:00",
           "nivel": 1.7
         },
@@ -4415,6 +3637,7 @@
           "chuva_24h": 2.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182200,
           "datetime_brt": "2026-12-18T22:00:00-03:00",
           "nivel": 1.69
         },
@@ -4426,6 +3649,7 @@
           "chuva_24h": 1.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182215,
           "datetime_brt": "2026-12-18T22:15:00-03:00",
           "nivel": 1.69
         },
@@ -4437,6 +3661,7 @@
           "chuva_24h": 0.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182230,
           "datetime_brt": "2026-12-18T22:30:00-03:00",
           "nivel": 1.69
         },
@@ -4448,6 +3673,7 @@
           "chuva_24h": 0.4,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182245,
           "datetime_brt": "2026-12-18T22:45:00-03:00",
           "nivel": 1.7
         },
@@ -4459,6 +3685,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182300,
           "datetime_brt": "2026-12-18T23:00:00-03:00",
           "nivel": 1.7
         },
@@ -4470,6 +3697,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182315,
           "datetime_brt": "2026-12-18T23:15:00-03:00",
           "nivel": 1.69
         },
@@ -4481,6 +3709,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182330,
           "datetime_brt": "2026-12-18T23:30:00-03:00",
           "nivel": 1.69
         },
@@ -4492,6 +3721,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612182345,
           "datetime_brt": "2026-12-18T23:45:00-03:00",
           "nivel": 1.69
         },
@@ -4503,6 +3733,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190000,
           "datetime_brt": "2026-12-19T00:00:00-03:00",
           "nivel": 1.69
         },
@@ -4514,6 +3745,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190015,
           "datetime_brt": "2026-12-19T00:15:00-03:00",
           "nivel": 1.68
         },
@@ -4525,6 +3757,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190030,
           "datetime_brt": "2026-12-19T00:30:00-03:00",
           "nivel": 1.69
         },
@@ -4536,6 +3769,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190045,
           "datetime_brt": "2026-12-19T00:45:00-03:00",
           "nivel": 1.69
         },
@@ -4547,6 +3781,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190100,
           "datetime_brt": "2026-12-19T01:00:00-03:00",
           "nivel": 1.68
         },
@@ -4558,6 +3793,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190115,
           "datetime_brt": "2026-12-19T01:15:00-03:00",
           "nivel": 1.68
         },
@@ -4569,6 +3805,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190130,
           "datetime_brt": "2026-12-19T01:30:00-03:00",
           "nivel": 1.68
         },
@@ -4580,6 +3817,7 @@
           "chuva_24h": 0.2,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190145,
           "datetime_brt": "2026-12-19T01:45:00-03:00",
           "nivel": 1.68
         },
@@ -4591,6 +3829,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190200,
           "datetime_brt": "2026-12-19T02:00:00-03:00",
           "nivel": 1.68
         },
@@ -4602,6 +3841,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190215,
           "datetime_brt": "2026-12-19T02:15:00-03:00",
           "nivel": 1.68
         },
@@ -4613,6 +3853,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190230,
           "datetime_brt": "2026-12-19T02:30:00-03:00",
           "nivel": 1.68
         },
@@ -4624,6 +3865,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190245,
           "datetime_brt": "2026-12-19T02:45:00-03:00",
           "nivel": 1.68
         },
@@ -4635,6 +3877,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190300,
           "datetime_brt": "2026-12-19T03:00:00-03:00",
           "nivel": 1.67
         },
@@ -4646,6 +3889,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 52.0,
+          "datai": 202612190315,
           "datetime_brt": "2026-12-19T03:15:00-03:00",
           "nivel": 1.68
         },
@@ -4657,6 +3901,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 50.2,
+          "datai": 202612190330,
           "datetime_brt": "2026-12-19T03:30:00-03:00",
           "nivel": 1.67
         },
@@ -4668,6 +3913,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 48.2,
+          "datai": 202612190345,
           "datetime_brt": "2026-12-19T03:45:00-03:00",
           "nivel": 1.67
         },
@@ -4679,6 +3925,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 48.0,
+          "datai": 202612190400,
           "datetime_brt": "2026-12-19T04:00:00-03:00",
           "nivel": 1.67
         },
@@ -4690,6 +3937,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 48.0,
+          "datai": 202612190415,
           "datetime_brt": "2026-12-19T04:15:00-03:00",
           "nivel": 1.67
         },
@@ -4701,6 +3949,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 48.0,
+          "datai": 202612190430,
           "datetime_brt": "2026-12-19T04:30:00-03:00",
           "nivel": 1.67
         },
@@ -4712,6 +3961,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 48.0,
+          "datai": 202612190445,
           "datetime_brt": "2026-12-19T04:45:00-03:00",
           "nivel": 1.67
         },
@@ -4723,6 +3973,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 48.0,
+          "datai": 202612190500,
           "datetime_brt": "2026-12-19T05:00:00-03:00",
           "nivel": 1.67
         },
@@ -4734,6 +3985,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 45.8,
+          "datai": 202612190515,
           "datetime_brt": "2026-12-19T05:15:00-03:00",
           "nivel": 1.67
         },
@@ -4745,6 +3997,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 45.2,
+          "datai": 202612190530,
           "datetime_brt": "2026-12-19T05:30:00-03:00",
           "nivel": 1.67
         },
@@ -4756,6 +4009,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 40.0,
+          "datai": 202612190545,
           "datetime_brt": "2026-12-19T05:45:00-03:00",
           "nivel": 1.66
         },
@@ -4767,6 +4021,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 35.8,
+          "datai": 202612190600,
           "datetime_brt": "2026-12-19T06:00:00-03:00",
           "nivel": 1.67
         },
@@ -4778,6 +4033,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 35.2,
+          "datai": 202612190615,
           "datetime_brt": "2026-12-19T06:15:00-03:00",
           "nivel": 1.66
         },
@@ -4789,6 +4045,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 35.2,
+          "datai": 202612190630,
           "datetime_brt": "2026-12-19T06:30:00-03:00",
           "nivel": 1.66
         },
@@ -4800,6 +4057,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 34.8,
+          "datai": 202612190645,
           "datetime_brt": "2026-12-19T06:45:00-03:00",
           "nivel": 1.66
         },
@@ -4811,6 +4069,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 34.6,
+          "datai": 202612190700,
           "datetime_brt": "2026-12-19T07:00:00-03:00",
           "nivel": 1.66
         },
@@ -4822,6 +4081,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 34.6,
+          "datai": 202612190715,
           "datetime_brt": "2026-12-19T07:15:00-03:00",
           "nivel": 1.66
         },
@@ -4833,6 +4093,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 34.6,
+          "datai": 202612190730,
           "datetime_brt": "2026-12-19T07:30:00-03:00",
           "nivel": 1.66
         },
@@ -4844,6 +4105,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 34.2,
+          "datai": 202612190745,
           "datetime_brt": "2026-12-19T07:45:00-03:00",
           "nivel": 1.66
         },
@@ -4855,6 +4117,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 33.4,
+          "datai": 202612190800,
           "datetime_brt": "2026-12-19T08:00:00-03:00",
           "nivel": 1.66
         },
@@ -4866,6 +4129,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 32.6,
+          "datai": 202612190815,
           "datetime_brt": "2026-12-19T08:15:00-03:00",
           "nivel": 1.65
         },
@@ -4877,6 +4141,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 32.2,
+          "datai": 202612190830,
           "datetime_brt": "2026-12-19T08:30:00-03:00",
           "nivel": 1.65
         },
@@ -4888,6 +4153,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 31.2,
+          "datai": 202612190845,
           "datetime_brt": "2026-12-19T08:45:00-03:00",
           "nivel": 1.65
         },
@@ -4899,6 +4165,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 31.0,
+          "datai": 202612190900,
           "datetime_brt": "2026-12-19T09:00:00-03:00",
           "nivel": 1.65
         },
@@ -4910,6 +4177,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 31.0,
+          "datai": 202612190915,
           "datetime_brt": "2026-12-19T09:15:00-03:00",
           "nivel": 1.65
         },
@@ -4921,6 +4189,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 30.8,
+          "datai": 202612190930,
           "datetime_brt": "2026-12-19T09:30:00-03:00",
           "nivel": 1.65
         },
@@ -4932,6 +4201,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 30.8,
+          "datai": 202612190945,
           "datetime_brt": "2026-12-19T09:45:00-03:00",
           "nivel": 1.65
         },
@@ -4943,6 +4213,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 30.8,
+          "datai": 202612191000,
           "datetime_brt": "2026-12-19T10:00:00-03:00",
           "nivel": 1.65
         },
@@ -4954,6 +4225,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 30.8,
+          "datai": 202612191015,
           "datetime_brt": "2026-12-19T10:15:00-03:00",
           "nivel": 1.65
         },
@@ -4965,6 +4237,7 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 30.8,
+          "datai": 202612191030,
           "datetime_brt": "2026-12-19T10:30:00-03:00",
           "nivel": 1.64
         },
@@ -4976,7 +4249,68 @@
           "chuva_24h": 0.0,
           "chuva_96h": 30.6,
           "chuva_30d": 30.6,
+          "datai": 202612191045,
           "datetime_brt": "2026-12-19T10:45:00-03:00",
+          "nivel": 1.64
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 30.6,
+          "chuva_30d": 30.6,
+          "datai": 202612191100,
+          "datetime_brt": "2026-12-19T11:00:00-03:00",
+          "nivel": 1.64
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 30.6,
+          "chuva_30d": 30.6,
+          "datai": 202612191115,
+          "datetime_brt": "2026-12-19T11:15:00-03:00",
+          "nivel": 1.64
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 30.6,
+          "chuva_30d": 30.6,
+          "datai": 202612191130,
+          "datetime_brt": "2026-12-19T11:30:00-03:00",
+          "nivel": 1.64
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 30.6,
+          "chuva_30d": 30.6,
+          "datai": 202612191145,
+          "datetime_brt": "2026-12-19T11:45:00-03:00",
+          "nivel": 1.64
+        },
+        {
+          "chuva": 0.0,
+          "chuva_15min": 0.0,
+          "chuva_1h": 0.0,
+          "chuva_4h": 0.0,
+          "chuva_24h": 0.0,
+          "chuva_96h": 30.6,
+          "chuva_30d": 30.6,
+          "datai": 202612191200,
+          "datetime_brt": "2026-12-19T12:00:00-03:00",
           "nivel": 1.64
         },
         {
