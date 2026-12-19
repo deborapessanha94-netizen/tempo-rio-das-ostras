@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "19/12/2026 às 11:30 BRT",
-  "atualizado_em_utc": "2026-12-19T14:30:42Z",
-  "boletim_emissao": "19/12/2026 às 04:59h",
+  "atualizado_em_brt": "19/12/2026 às 11:47 BRT",
+  "atualizado_em_utc": "2026-12-19T14:47:43Z",
+  "boletim_emissao": "19/12/2026 às 11:41h",
   "data_alvo_iso": "2026-12-19",
   "data_alvo_br": "19/12/2026",
   "dia_semana": "Sábado",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 21,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-19_06h_INMET_2026121812.png_a696d969_1ff62c_e958fc99",
-    "semanal_domingo": "sem_v3_2026-12-19_9ffae7d7777a",
+    "diario_06_18": "dia_v6_2026-12-19_06h_INMET_2026121812.png_a696d969_1ff62c_e6e78788",
+    "semanal_domingo": "sem_v3_2026-12-19_b6097078d346",
     "balneabilidade": "b_2026-12-08_c94588754ce8",
     "mensal_elnino": "2026-12",
     "institucionais": "inst_v4_whatsapp"
@@ -80,16 +80,16 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2873127,
+      "tamanho_bytes": 2872962,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 84432
+      "thumb_bytes": 84380
     },
     {
       "id": "sensacao_termica_amanha",
       "categoria": "calor",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Sensação Térmica — Domingo 20/12/2026 (até 47ºC)",
+      "titulo": "Sensação Térmica — Domingo 20/12/2026 (até 44ºC)",
       "subtitulo": "Temperatura (26ºC a 35ºC) e sensação térmica do dia seguinte · Story 6K",
       "fonte": "INMET e CPTEC",
       "data_br": "20/12/2026",
@@ -98,11 +98,11 @@
       "download_filename": "SENSACAO_TERMICA_AMANHA_20_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "O domingo 20/12/2026 será marcado por calor intenso e forte abafamento em Rio das Ostras, com temperaturas elevadas e sensação térmica de até 47ºC. As temperaturas variam entre mínima de 26ºC ao amanhecer e máxima de 35ºC ao longo da tarde. Na região rural, oscilam entre 24ºC e 33ºC. A sensação térmica oscila entre mínima de 25ºC nas primeiras horas do dia e máxima de 47ºC por volta das 13:00h, com umidade relativa do ar entre 54% e 98%. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "O domingo 20/12/2026 será marcado por calor intenso e forte abafamento em Rio das Ostras, com temperaturas elevadas e sensação térmica de até 44ºC. As temperaturas variam entre mínima de 26ºC ao amanhecer e máxima de 35ºC ao longo da tarde. Na região rural, oscilam entre 24ºC e 33ºC. A sensação térmica oscila entre mínima de 26ºC nas primeiras horas do dia e máxima de 44ºC por volta das 16:00h, com umidade relativa do ar entre 51% e 96%. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 759922,
+      "tamanho_bytes": 758645,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 128182
+      "thumb_bytes": 128162
     },
     {
       "id": "sensacao_termica",
@@ -134,9 +134,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 15,8 km/h e maior rajada de 18,4 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 488068,
+      "tamanho_bytes": 487913,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57254
+      "thumb_bytes": 57236
     },
     {
       "id": "acumulados_24h",
@@ -151,9 +151,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2235555,
+      "tamanho_bytes": 2235515,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 92916
+      "thumb_bytes": 92900
     },
     {
       "id": "carta_sinotica_01",
