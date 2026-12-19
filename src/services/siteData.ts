@@ -1613,3 +1613,197 @@ export async function fetchChmCartasLive(): Promise<ChmCartasDataset | null> {
     15000
   );
 }
+
+export interface ChmBeaufortConversion {
+  escala_original?: string;
+  nos_min?: number;
+  nos_max?: number;
+  nos_texto?: string;
+  kmh_min?: number;
+  kmh_max?: number;
+  kmh_texto?: string;
+  classificacao_omm?: string;
+  nota_conversao?: string;
+}
+
+export interface ChmMeteoromarinhaAreaStruct {
+  texto_integral?: string;
+  vento?: {
+    texto_boletim?: string | null;
+    direcao?: string | null;
+    forca_beaufort_min?: number | null;
+    forca_beaufort_max?: number | null;
+    forca_beaufort_texto?: string | null;
+    conversao_explicita?: ChmBeaufortConversion | null;
+    rajadas_beaufort_min?: number | null;
+    rajadas_beaufort_max?: number | null;
+    rajadas_beaufort_texto?: string | null;
+    rajadas_conversao_explicita?: ChmBeaufortConversion | null;
+  };
+  mar_ondas?: {
+    texto_boletim?: string | null;
+    direcao?: string | null;
+    altura_min_m?: number | null;
+    altura_max_m?: number | null;
+    altura_texto?: string | null;
+    estado_mar_estimado_douglas?: string | null;
+  };
+  visibilidade?: {
+    escrita_no_texto_boletim?: string | null;
+    campo_oficial_mapa_chm?: string | null;
+  };
+  tempo_previsto?: {
+    escrito_no_texto_boletim?: string | null;
+    campo_oficial_mapa_chm?: string | null;
+    sem_fenomeno_adverso_destacado?: boolean;
+  };
+  tendencia?: string | null;
+}
+
+export interface ChmMeteoromarinhaValidade {
+  codigo_utc?: string | null;
+  inicio_utc?: string | null;
+  fim_utc?: string | null;
+  inicio_brt?: string | null;
+  fim_brt?: string | null;
+}
+
+export interface ChmMeteoromarinhaDataset {
+  schema_version: number;
+  fonte: string;
+  credito?: string;
+  portal_url?: string;
+  status_coleta: 'ok' | 'degraded_cache' | 'error' | string;
+  rota_usada?: string;
+  erro_coleta?: string | null;
+  atualizado_em_utc?: string | null;
+  atualizado_em_brt?: string | null;
+  emissao_utc?: string | null;
+  emissao_brt?: string | null;
+  validade_24h_inicio_utc?: string | null;
+  validade_24h_fim_utc?: string | null;
+  validade_24h_inicio_brt?: string | null;
+  validade_24h_fim_brt?: string | null;
+  idade_horas?: number | null;
+  vencido?: boolean;
+  desatualizado?: boolean;
+  boletim_atual?: {
+    emissao_utc?: string | null;
+    emissao_brt?: string | null;
+    idade_horas?: number | null;
+    validade_24h?: ChmMeteoromarinhaValidade | null;
+    validade_48h?: ChmMeteoromarinhaValidade | null;
+    vencido?: boolean;
+    parte_dois_sinotica?: {
+      codigo_utc?: string | null;
+      referencia_utc?: string | null;
+      referencia_brt?: string | null;
+      texto?: string | null;
+    } | null;
+    area_delta?: {
+      nome_oficial?: string;
+      previsao_24h?: ChmMeteoromarinhaAreaStruct | null;
+      previsao_48h?: ChmMeteoromarinhaAreaStruct | null;
+    } | null;
+    outras_areas_24h?: Record<string, string>;
+    outras_areas_48h?: Record<string, string>;
+  } | null;
+  cruzamento_area_delta?: {
+    comparacao_atual_valida: boolean;
+    status: string;
+    rotulo: string;
+    divergencias?: string[];
+    resumo: string;
+  } | null;
+}
+
+export interface ChmMeteoceanWindow {
+  horizonte_h: number;
+  passos_considerados: number;
+  onda_min_m?: number | null;
+  onda_max_m?: number | null;
+  onda_direcao_predominante?: string | null;
+  vento_max_nos?: number | null;
+  vento_max_kmh?: number | null;
+  vento_beaufort_max?: number | null;
+  vento_direcao_predominante?: string | null;
+  rajada_max_nos?: number | null;
+  rajada_max_kmh?: number | null;
+  visibilidade_min_km?: number | null;
+}
+
+export interface ChmMeteoceanStep {
+  inicio_utc?: string | null;
+  fim_utc?: string | null;
+  data_br?: string | null;
+  dia_semana?: string | null;
+  faixa_brt?: string | null;
+  vento_max_nos?: number | null;
+  vento_max_kmh?: number | null;
+  vento_beaufort?: number | null;
+  vento_direcao?: string | null;
+  rajada_nos?: number | null;
+  rajada_kmh?: number | null;
+  onda_altura_sig_m?: number | null;
+  onda_direcao?: string | null;
+  visibilidade_km?: number | null;
+  condicao?: string | null;
+}
+
+export interface ChmMeteoceanDataset {
+  schema_version: number;
+  fonte: string;
+  credito?: string;
+  portal_url?: string;
+  fonte_coleta_url?: string;
+  rodada_modelos?: string | null;
+  ponto_referencia?: {
+    id?: string;
+    nome?: string;
+    latitude?: number;
+    longitude?: number;
+    no_ondas_offshore_lat?: number;
+    no_ondas_offshore_lon?: number;
+  } | null;
+  status_coleta: 'ok' | 'degraded_cache' | 'error' | string;
+  rota_usada?: string;
+  erro_coleta?: string | null;
+  atualizado_em_utc?: string | null;
+  atualizado_em_brt?: string | null;
+  emissao_utc?: string | null;
+  emissao_brt?: string | null;
+  idade_horas?: number | null;
+  horizonte?: {
+    inicio_utc?: string | null;
+    fim_utc?: string | null;
+    total_horas?: number | null;
+  } | null;
+  vencida?: boolean;
+  desatualizada?: boolean;
+  variaveis_disponibilidade?: Record<string, { disponivel: boolean; motivo?: string; unidade_oficial?: string }>;
+  janelas_horizonte?: Partial<Record<'24h' | '48h' | '72h', ChmMeteoceanWindow | null>>;
+  passos_6h?: ChmMeteoceanStep[];
+  cruzamento_fontes_mar?: {
+    comparacao_atual_valida: boolean;
+    status: string;
+    rotulo: string;
+    divergencias?: string[];
+    resumo: string;
+  } | null;
+}
+
+export async function fetchChmMeteoromarinhaLive(): Promise<ChmMeteoromarinhaDataset | null> {
+  return fetchLatestRepoJson<ChmMeteoromarinhaDataset>(
+    'data/chm_meteoromarinha.json',
+    (item) => parseIsoMs(item.atualizado_em_utc || item.emissao_utc),
+    15000
+  );
+}
+
+export async function fetchChmMeteoceanLive(): Promise<ChmMeteoceanDataset | null> {
+  return fetchLatestRepoJson<ChmMeteoceanDataset>(
+    'data/chm_meteoceanografica.json',
+    (item) => parseIsoMs(item.atualizado_em_utc || item.emissao_utc),
+    15000
+  );
+}

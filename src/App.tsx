@@ -69,6 +69,10 @@ import {
   fetchInmetSateliteLive,
   ChmCartasDataset,
   fetchChmCartasLive,
+  ChmMeteoromarinhaDataset,
+  fetchChmMeteoromarinhaLive,
+  ChmMeteoceanDataset,
+  fetchChmMeteoceanLive,
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
@@ -143,6 +147,7 @@ import { StationsTemperatureSection } from './components/StationsTemperatureSect
 import { LightningRindatSection } from './components/LightningRindatSection';
 import { SatelliteInmetSection } from './components/SatelliteInmetSection';
 import { SynopticChartsComparison } from './components/SynopticChartsComparison';
+import { ChmMarineForecastSection } from './components/ChmMarineForecastSection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
@@ -570,6 +575,8 @@ export default function App() {
   const [rindatRaios, setRindatRaios] = useState<RindatRaiosDataset | null>(null);
   const [inmetSatelite, setInmetSatelite] = useState<InmetSateliteDataset | null>(null);
   const [chmCartas, setChmCartas] = useState<ChmCartasDataset | null>(null);
+  const [chmMeteoromarinha, setChmMeteoromarinha] = useState<ChmMeteoromarinhaDataset | null>(null);
+  const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
@@ -927,6 +934,12 @@ export default function App() {
     fetchChmCartasLive().then((res) => {
       if (alive && res) setChmCartas(res);
     }).catch(() => {});
+    fetchChmMeteoromarinhaLive().then((res) => {
+      if (alive && res) setChmMeteoromarinha(res);
+    }).catch(() => {});
+    fetchChmMeteoceanLive().then((res) => {
+      if (alive && res) setChmMeteocean(res);
+    }).catch(() => {});
     return () => { alive = false; };
   }, []);
 
@@ -946,18 +959,22 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive, chmLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, chmLive, mmLive, ocLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
         fetchBasinRiversLive(),
         fetchInmetSateliteLive(),
         fetchChmCartasLive(),
+        fetchChmMeteoromarinhaLive(),
+        fetchChmMeteoceanLive(),
       ]);
       if (mLive) setMarinhaAvisos(mLive);
       if (inmetLive) setInmetAvisos(inmetLive);
       if (satLive) setInmetSatelite(satLive);
       if (chmLive) setChmCartas(chmLive);
+      if (mmLive) setChmMeteoromarinha(mmLive);
+      if (ocLive) setChmMeteocean(ocLive);
       if (basinLive.ineaCheias) setIneaCheias(basinLive.ineaCheias);
       if (basinLive.ineaMacaeOstras) setIneaMacaeOstras(basinLive.ineaMacaeOstras);
       if (metaLive) {
@@ -7345,6 +7362,14 @@ export default function App() {
                   </table>
                 </div>
               </section>
+            )}
+
+            {showSub('mar') && (chmMeteoromarinha || chmMeteocean) && (
+              <ChmMarineForecastSection
+                meteoromarinha={chmMeteoromarinha}
+                meteocean={chmMeteocean}
+                nowClockMs={nowClockMs}
+              />
             )}
 
             {showSub('mares') && (

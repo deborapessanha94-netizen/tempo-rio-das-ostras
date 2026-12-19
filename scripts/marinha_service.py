@@ -1257,6 +1257,45 @@ def fetch_marinha_avisos():
     except Exception as e_chm:
         print(f"[CHM CARTA] Aviso ao atualizar carta CHM (INMET preservado): {e_chm}")
 
+    # Boletim Meteoromarinha 24h/48h (Área Delta) + Previsão Meteoceanográfica WW3/ICON-LAM do CHM
+    try:
+        try:
+            from scripts.chm_meteoromarinha_service import fetch_chm_meteoromarinha
+        except ImportError:
+            from chm_meteoromarinha_service import fetch_chm_meteoromarinha
+        mm_payload = fetch_chm_meteoromarinha(now_utc=now_utc)
+        mm_b = mm_payload.get("boletim_atual") or {}
+        mm_d24 = ((mm_b.get("area_delta") or {}).get("previsao_24h") or {})
+        marinha_info["meteoromarinha_24h"] = {
+            "fonte": mm_payload.get("fonte"),
+            "portal_url": mm_payload.get("portal_url"),
+            "status_coleta": mm_payload.get("status_coleta"),
+            "rota_usada": mm_payload.get("rota_usada"),
+            "erro_coleta": mm_payload.get("erro_coleta"),
+            "emissao_utc": mm_payload.get("emissao_utc"),
+            "emissao_brt": mm_payload.get("emissao_brt"),
+            "validade_24h_inicio_brt": mm_payload.get("validade_24h_inicio_brt"),
+            "validade_24h_fim_brt": mm_payload.get("validade_24h_fim_brt"),
+            "vencido": mm_payload.get("vencido"),
+            "desatualizado": mm_payload.get("desatualizado"),
+            "area_delta_texto": mm_d24.get("texto_integral"),
+            "cruzamento": mm_payload.get("cruzamento_area_delta"),
+        }
+        print(f"[CHM METEOROMARINHA] status={mm_payload.get('status_coleta')} rota={mm_payload.get('rota_usada')} Delta='{mm_d24.get('texto_integral') or '--'}'")
+    except Exception as e_mm:
+        print(f"[CHM METEOROMARINHA] Aviso (avisos/cartas preservados): {e_mm}")
+
+    try:
+        try:
+            from scripts.chm_meteocean_service import fetch_chm_meteoceanografica
+        except ImportError:
+            from chm_meteocean_service import fetch_chm_meteoceanografica
+        oc_payload = fetch_chm_meteoceanografica(now_utc=now_utc)
+        w24 = (oc_payload.get("janelas_horizonte") or {}).get("24h") or {}
+        print(f"[CHM METEOCEAN] status={oc_payload.get('status_coleta')} rota={oc_payload.get('rota_usada')} onda24h={w24.get('onda_min_m')}-{w24.get('onda_max_m')}m")
+    except Exception as e_oc:
+        print(f"[CHM METEOCEAN] Aviso (avisos/cartas preservados): {e_oc}")
+
     with open(DATA_DIR / "marinha_avisos.json", 'w', encoding='utf-8') as f:
         json.dump(marinha_info, f, ensure_ascii=False, indent=2)
 
