@@ -1,7 +1,7 @@
 {
   "fonte": "INEA - Sistema de Alerta de Cheias",
   "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-  "atualizacao": "19/12/2026 01:52",
+  "atualizacao": "19/12/2026 01:56",
   "bacia": "Rios Macaé e das Ostras",
   "alerta_macae": {
     "tem_elevacao_fora_limite": false,
@@ -25,7 +25,6 @@
       "status": "VIGILÂNCIA",
       "cor_badge": "success",
       "fora_limite_seguranca": false,
-      "codigo": "2241036",
       "nivel_atual_m": "1.68",
       "nivel_15min_m": "1.68",
       "cota_atencao": "1.99 m",
@@ -48,7 +47,6 @@
       "status": "VIGILÂNCIA",
       "cor_badge": "success",
       "fora_limite_seguranca": false,
-      "codigo": "2241036",
       "nivel_atual_m": "1.68",
       "nivel_15min_m": "1.68",
       "cota_atencao": "1.99 m",
