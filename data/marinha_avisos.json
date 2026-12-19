@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "19/12/2026 às 05:02h BRT",
-  "atualizacao_utc": "2026-12-19T08:02:38.087604+00:00",
+  "atualizacao_brt": "19/12/2026 às 05:10h BRT",
+  "atualizacao_utc": "2026-12-19T08:10:58.032443+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 3,
   "avisos_ativos": [],
@@ -260,6 +260,21 @@
       {
         "via": "direto",
         "host": "apiprevmet3.inmet.gov.br",
+        "resultado": "<urlopen error timed out>"
+      },
+      {
+        "via": "direto",
+        "host": "apiprevmet3.inmet.gov.br",
+        "resultado": "<urlopen error timed out>"
+      },
+      {
+        "via": "direto",
+        "host": "apiprevmet3.inmet.gov.br",
+        "resultado": "<urlopen error timed out>"
+      },
+      {
+        "via": "proxy",
+        "host": "apiprevmet3.inmet.gov.br",
         "resultado": "ok (5764 bytes)"
       }
     ],
@@ -271,7 +286,7 @@
     "carta_atual_arquivo": "INMET_2026121812.png",
     "carta_atual_horario": "18/12 12 UTC",
     "carta_atual_emitida_utc": "2026-12-18T12:00:00+00:00",
-    "idade_horas": 20.1,
+    "idade_horas": 20.2,
     "desatualizada": true,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
@@ -313,12 +328,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-19T08:02:38Z",
-    "atualizado_em_brt": "19/12/2026 05:02 BRT",
+    "atualizado_em_utc": "2026-12-19T08:10:58Z",
+    "atualizado_em_brt": "19/12/2026 05:10 BRT",
     "horario_carta_atual_utc": "2026-12-19T00:00:00Z",
     "horario_carta_atual_brt": "18/12/2026 21:00 BRT",
     "horario_carta_atual_rotulo": "19/12 00 UTC",
-    "idade_horas": 8.0,
+    "idade_horas": 8.2,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -332,7 +347,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-19T00:00:00Z",
       "horario_brt": "18/12/2026 21:00 BRT",
-      "idade_horas": 8.0,
+      "idade_horas": 8.2,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 160973,
@@ -573,8 +588,8 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-18T12:00:00Z",
       "horario_brt": "18/12/2026 09:00 BRT",
-      "idade_horas": 20.0,
-      "desatualizada": false,
+      "idade_horas": 20.2,
+      "desatualizada": true,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 164577,
       "last_modified_http": "Fri, 18 Dec 2026 14:37:12 GMT",
@@ -730,8 +745,8 @@
       "chm_horario": "19/12 00 UTC",
       "inmet_emitida_utc": "2026-12-18T12:00:00+00:00",
       "chm_emitida_utc": "2026-12-19T00:00:00Z",
-      "inmet_idade_horas": 20.1,
-      "chm_idade_horas": 8.1,
+      "inmet_idade_horas": 20.2,
+      "chm_idade_horas": 8.2,
       "inmet_desatualizada": true,
       "chm_desatualizada": false,
       "defasagem_ciclos_horas": 12.0,
@@ -753,8 +768,8 @@
     "chm_horario": "19/12 00 UTC",
     "inmet_emitida_utc": "2026-12-18T12:00:00+00:00",
     "chm_emitida_utc": "2026-12-19T00:00:00Z",
-    "inmet_idade_horas": 20.1,
-    "chm_idade_horas": 8.1,
+    "inmet_idade_horas": 20.2,
+    "chm_idade_horas": 8.2,
     "inmet_desatualizada": true,
     "chm_desatualizada": false,
     "defasagem_ciclos_horas": 12.0,
