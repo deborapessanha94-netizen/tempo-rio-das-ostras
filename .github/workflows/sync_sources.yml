@@ -42,6 +42,9 @@ jobs:
           python-version: '3.13'
 
       - name: Sincronização Prioritária Imediata - Avisos da Marinha (CHM / METAREA V)
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
         run: |
           python scripts/marinha_service.py || true
           bash scripts/publish_main.sh "chore(marinha): sincronizacao prioritaria de avisos CHM [skip ci]" data/marinha_avisos.json data/orla_condicoes.json data/tabua_mares.json img/marinha/
@@ -81,6 +84,9 @@ jobs:
 
       - name: Gerar Imagens Diárias Pendentes (Auto-Recuperação)
         if: steps.img_guard.outputs.should_run == 'true'
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
         run: |
           python scripts/publish_daily_images_site.py --turno=auto || true
 
