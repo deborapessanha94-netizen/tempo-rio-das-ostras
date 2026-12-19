@@ -67,6 +67,8 @@ import {
   fetchRindatRaiosLive,
   InmetSateliteDataset,
   fetchInmetSateliteLive,
+  ChmCartasDataset,
+  fetchChmCartasLive,
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
@@ -140,6 +142,7 @@ import { DailyImagesSection } from './components/DailyImagesSection';
 import { StationsTemperatureSection } from './components/StationsTemperatureSection';
 import { LightningRindatSection } from './components/LightningRindatSection';
 import { SatelliteInmetSection } from './components/SatelliteInmetSection';
+import { SynopticChartsComparison } from './components/SynopticChartsComparison';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
@@ -227,7 +230,7 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
     { id: 'cptec', label: 'Meteograma CPTEC (3866)', shortLabel: 'CPTEC' },
     { id: 'inmet', label: 'Meteograma INMET (COSMO)', shortLabel: 'INMET' },
     { id: 'wwatch', label: 'WaveWatch III Ondas', shortLabel: 'Ondas' },
-    { id: 'carta_inmet', label: 'Carta Sinótica INMET', shortLabel: 'Carta INMET' },
+    { id: 'carta_inmet', label: 'Cartas Sinóticas (INMET × CHM)', shortLabel: 'Cartas INMET×CHM' },
     { id: 'satelite', label: 'Satélite GOES-19 (SE)', shortLabel: 'Satélite' },
   ],
   telefones: [
@@ -566,6 +569,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [rindatRaios, setRindatRaios] = useState<RindatRaiosDataset | null>(null);
   const [inmetSatelite, setInmetSatelite] = useState<InmetSateliteDataset | null>(null);
+  const [chmCartas, setChmCartas] = useState<ChmCartasDataset | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
@@ -920,6 +924,9 @@ export default function App() {
     fetchInmetSateliteLive().then((res) => {
       if (alive && res) setInmetSatelite(res);
     }).catch(() => {});
+    fetchChmCartasLive().then((res) => {
+      if (alive && res) setChmCartas(res);
+    }).catch(() => {});
     return () => { alive = false; };
   }, []);
 
@@ -939,16 +946,18 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, chmLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
         fetchBasinRiversLive(),
         fetchInmetSateliteLive(),
+        fetchChmCartasLive(),
       ]);
       if (mLive) setMarinhaAvisos(mLive);
       if (inmetLive) setInmetAvisos(inmetLive);
       if (satLive) setInmetSatelite(satLive);
+      if (chmLive) setChmCartas(chmLive);
       if (basinLive.ineaCheias) setIneaCheias(basinLive.ineaCheias);
       if (basinLive.ineaMacaeOstras) setIneaMacaeOstras(basinLive.ineaMacaeOstras);
       if (metaLive) {
@@ -8128,80 +8137,12 @@ export default function App() {
                               <span className="font-mono text-[10px] text-slate-400 hidden group-open:inline">− Ocultar cartas</span>
                             </summary>
                             <div className="mt-3 pt-3 border-t border-[#E5E5E5] dark:border-[#233354] space-y-3">
-                              {marinhaAvisos.cartas_sinoticas_resumo?.evolucao_sinotica && (
-                                <p className="text-[11px] leading-relaxed text-slate-600 dark:text-[#E5E5E5]/85">
-                                  {marinhaAvisos.cartas_sinoticas_resumo.evolucao_sinotica}
-                                </p>
-                              )}
-                              {marinhaAvisos.cartas_sinoticas_resumo?.portal_url && !marinhaAvisos.cartas_sinoticas_resumo?.portal_bloqueado_cloudflare && (
-                                <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                                  Fonte oficial: {marinhaAvisos.cartas_sinoticas_resumo.fonte_cartas || 'INMET (Análise Sinótica Oficial)'} ·{' '}
-                                  <a
-                                    href={marinhaAvisos.cartas_sinoticas_resumo.portal_url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="underline text-[#FF8244] hover:opacity-80"
-                                  >
-                                    Abrir INMET AnaliseSituacaoAtual ↗
-                                  </a>
-                                </p>
-                              )}
-                              {marinhaAvisos.cartas_sinoticas_resumo?.portal_bloqueado_cloudflare && (
-                                <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                                  {cartasStale
-                                    ? `⚠ Portal CHM da Marinha (cartas-sinoticas) exige verificação anti-bot Cloudflare (HTTP 403), bloqueando a coleta automática dos ciclos de 00HMG e 12HMG. Exibindo o último cache (${marinhaAvisos.cartas_sinoticas[0]?.horario || '—'} · ${cartasFreshness.ageLabel}).`
-                                    : 'Portal CHM protegido por desafio anti-bot (Cloudflare); exibição sincronizada localmente a partir das duas últimas cartas.'}{' '}
-                                  <a
-                                    href={marinhaAvisos.cartas_sinoticas_resumo?.portal_url || 'https://www.marinha.mil.br/chm/dados-do-smm-cartas-sinoticas/cartas-sinoticas'}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="underline text-[#FF8244] hover:opacity-80"
-                                  >
-                                    Abrir portal CHM ↗
-                                  </a>
-                                </p>
-                              )}
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                {marinhaAvisos.cartas_sinoticas.slice(0, 2).map((c, idx) => (
-                                  <div key={c.arquivo || `${c.horario}-${idx}`} className="rounded-lg border border-[#E5E5E5] dark:border-[#233354] bg-white dark:bg-[#14213D] p-2.5 space-y-2">
-                                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-                                      <span className="font-semibold text-[#14213D] dark:text-white">
-                                        Carta {idx === 0 ? 'Mais Recente' : 'Anterior'}: {c.horario}
-                                      </span>
-                                      {c.analise?.frente_fria_dist_rj_km !== undefined && c.analise?.frente_fria_dist_rj_km !== null && (
-                                        <span className="text-slate-500 dark:text-slate-300">
-                                          Frente a ~{Math.round(Number(c.analise.frente_fria_dist_rj_km))} km
-                                        </span>
-                                      )}
-                                    </div>
-                                    {c.imagem_local && (
-                                      <a href={`${SITE_BASE}/${c.imagem_local}`} target="_blank" rel="noreferrer" className="block overflow-hidden rounded border border-[#E5E5E5] dark:border-[#233354] cursor-zoom-in">
-                                        <img
-                                          src={`${SITE_BASE}/${c.imagem_local}`}
-                                          alt={`Carta Sinótica ${c.fonte || 'INMET'} ${c.data_carta || ''} ${c.horario}`}
-                                          loading="lazy"
-                                          className="w-full h-56 object-contain bg-white"
-                                        />
-                                      </a>
-                                    )}
-                                    {c.analise?.descricao_oficial && (
-                                      <details className="text-[10px] text-slate-500 dark:text-[#E5E5E5]/70">
-                                        <summary className="cursor-pointer font-mono text-[#FF8244] hover:underline">
-                                          Ler análise sinótica oficial ({c.analise.responsavel || c.fonte || 'INMET'})
-                                        </summary>
-                                        <p className="mt-1.5 leading-relaxed text-justify text-slate-600 dark:text-[#E5E5E5]/80">
-                                          {c.analise.descricao_oficial}
-                                        </p>
-                                      </details>
-                                    )}
-                                    {c.analise?.resumo_tecnico && (
-                                      <p className="text-[10.5px] leading-snug text-slate-600 dark:text-[#E5E5E5]/80">
-                                        {c.analise.resumo_tecnico}
-                                      </p>
-                                    )}
-                                  </div>
-                                ))}
-                              </div>
+                              <SynopticChartsComparison
+                                marinhaAvisos={marinhaAvisos}
+                                chmCartas={chmCartas}
+                                nowClockMs={nowClockMs}
+                                compact
+                              />
                             </div>
                           </details>
                         )}
@@ -10426,7 +10367,7 @@ export default function App() {
                       { id: 'cptec', label: 'Meteograma CPTEC (3866)' },
                       { id: 'inmet', label: 'Meteograma INMET (COSMO)' },
                       { id: 'wwatch', label: 'WaveWatch III Ondas' },
-                      { id: 'carta_inmet', label: 'Carta Sinótica INMET' },
+                      { id: 'carta_inmet', label: 'Cartas Sinóticas (INMET × CHM)' },
                       { id: 'satelite', label: 'Satélite GOES-19 (SE)' },
                     ].map((m) => (
                       <button
@@ -10609,109 +10550,13 @@ export default function App() {
                   </div>
                 )}
 
-                {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'carta_inmet' && (() => {
-                  const cartasList = marinhaAvisos?.cartas_sinoticas || [];
-                  const carta0 = cartasList[0];
-                  const carta1 = cartasList[1];
-                  const imgSrc0 = carta0?.imagem_local
-                    ? `${SITE_BASE}/${carta0.imagem_local}`
-                    : `${SITE_BASE}/img/marinha/carta_sinotica_1.png`;
-                  return (
-                    <div className="space-y-4">
-                      <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col md:flex-row md:items-center justify-between gap-3">
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#F7F8FA] dark:bg-[#14213D] text-[#14213D] dark:text-[#FF8244] border border-[#E5E5E5] dark:border-[#233354]">
-                              INMET · Análise Sinótica ({carta0?.horario || '00HMG / 12HMG'})
-                            </span>
-                            {carta0?.analise?.responsavel && (
-                              <span className="text-xs font-semibold text-[#14213D] dark:text-white">
-                                Meteorologista: {carta0.analise.responsavel}
-                              </span>
-                            )}
-                            {cartasStale && (
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35">
-                                ⚠ Em cache ({cartasFreshness.ageLabel})
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-xs text-slate-600 dark:text-[#E5E5E5]/80 mt-1">
-                            {carta0?.analise?.resumo_tecnico || 'Carta sinótica oficial de pressão ao nível do mar, frentes frias, cavados e centros de alta/baixa pressão (rodadas 00 UTC e 12 UTC).'}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-2 flex-shrink-0">
-                          <a
-                            href={imgSrc0}
-                            download={carta0?.arquivo || 'carta_sinotica_inmet.png'}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] text-[#14213D] dark:text-white hover:bg-slate-50 dark:hover:bg-[#1f2f4e] transition-colors"
-                          >
-                            <ArrowDownToLine className="w-3.5 h-3.5" /> Baixar Carta
-                          </a>
-                          <a
-                            href="https://tempo.inmet.gov.br/AnaliseSituacaoAtual"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] hover:opacity-90 transition-opacity"
-                          >
-                            Portal INMET <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        </div>
-                      </div>
-
-                      <div className="relative rounded-xl border border-[#E5E5E5] dark:border-[#233354] bg-white p-3 flex flex-col items-center justify-center overflow-hidden">
-                        <a
-                          href={imgSrc0}
-                          target="_blank"
-                          rel="noreferrer"
-                          title="Clique para abrir em alta resolução"
-                          className="block w-full text-center group cursor-zoom-in"
-                        >
-                          <img
-                            src={imgSrc0}
-                            alt={`Carta Sinótica Oficial INMET ${carta0?.data_carta || ''} ${carta0?.horario || ''}`}
-                            referrerPolicy="no-referrer"
-                            className="w-full max-h-[820px] object-contain mx-auto rounded transition-transform group-hover:scale-[1.01]"
-                          />
-                        </a>
-                        <div className="w-full pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 mt-2">
-                          <span>Fonte: Instituto Nacional de Meteorologia (INMET · AnaliseSituacaoAtual)</span>
-                          <span className="italic">Clique na imagem para abrir em resolução cheia</span>
-                        </div>
-                      </div>
-
-                      {(carta0?.analise?.descricao_oficial || carta1?.imagem_local) && (
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                          {carta0?.analise?.descricao_oficial && (
-                            <div className={`${carta1?.imagem_local ? 'lg:col-span-2' : 'lg:col-span-3'} p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2`}>
-                              <div className="text-xs font-semibold text-[#14213D] dark:text-white">
-                                Análise Sinótica Oficial — {carta0.data_carta} {carta0.horario} ({carta0.analise.responsavel || 'INMET'})
-                              </div>
-                              <p className="text-xs leading-relaxed text-justify text-slate-600 dark:text-[#E5E5E5]/85">
-                                {carta0.analise.descricao_oficial}
-                              </p>
-                            </div>
-                          )}
-                          {carta1?.imagem_local && (
-                            <div className="p-3 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2">
-                              <div className="flex items-center justify-between text-[11px] font-mono">
-                                <span className="font-semibold text-[#14213D] dark:text-white">Ciclo Anterior: {carta1.horario}</span>
-                                <span className="text-slate-500 dark:text-slate-400">{carta1.analise?.responsavel || 'INMET'}</span>
-                              </div>
-                              <a href={`${SITE_BASE}/${carta1.imagem_local}`} target="_blank" rel="noreferrer" className="block overflow-hidden rounded border border-[#E5E5E5] dark:border-[#233354] bg-white cursor-zoom-in">
-                                <img
-                                  src={`${SITE_BASE}/${carta1.imagem_local}`}
-                                  alt={`Carta Sinótica Anterior INMET ${carta1.data_carta || ''} ${carta1.horario}`}
-                                  loading="lazy"
-                                  className="w-full h-56 object-contain bg-white"
-                                />
-                              </a>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()}
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'carta_inmet' && (
+                  <SynopticChartsComparison
+                    marinhaAvisos={marinhaAvisos}
+                    chmCartas={chmCartas}
+                    nowClockMs={nowClockMs}
+                  />
+                )}
 
                 {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'wwatch' && (
                   <div className="space-y-4">

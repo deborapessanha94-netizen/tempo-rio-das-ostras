@@ -3667,6 +3667,8 @@ def run_auto_bulletin_pipeline():
         "cartas_sinoticas_marinha": {
             "resumo": (m_data.get('cartas_sinoticas_resumo') if isinstance(m_data, dict) else None) or {},
             "cartas": (m_data.get('cartas_sinoticas') if isinstance(m_data, dict) else None) or [],
+            "chm": (m_data.get('cartas_sinoticas_chm') if isinstance(m_data, dict) else None) or {},
+            "comparativo_inmet_chm": (m_data.get('comparativo_sinotico_inmet_chm') if isinstance(m_data, dict) else None) or {},
         },
         "inea_radartool": official_extractions.get('inea_radartool', {}),
         "hourly_modelos_hoje": {

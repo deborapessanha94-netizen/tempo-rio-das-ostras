@@ -587,6 +587,17 @@ def sync_inmet_cartas_into_marinha_json(now_utc=None):
     )
     mar_data["cartas_sinoticas"] = cartas_out
     mar_data["cartas_sinoticas_resumo"] = resumo
+    if isinstance(mar_data.get("cartas_sinoticas_chm"), dict):
+        try:
+            try:
+                from scripts.chm_carta_service import build_inmet_chm_comparison
+            except ImportError:
+                from chm_carta_service import build_inmet_chm_comparison
+            comp_ic = build_inmet_chm_comparison(cartas_out, resumo, mar_data["cartas_sinoticas_chm"], now_utc=now_utc)
+            mar_data["cartas_sinoticas_chm"]["comparativo_inmet_chm"] = comp_ic
+            mar_data["comparativo_sinotico_inmet_chm"] = comp_ic
+        except Exception:
+            pass
     mar_path.write_text(json.dumps(mar_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return changed, cartas_out, resumo
 

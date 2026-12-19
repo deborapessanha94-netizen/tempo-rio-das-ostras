@@ -1239,6 +1239,24 @@ def fetch_marinha_avisos():
     marinha_info["cartas_sinoticas"] = cartas_list
     marinha_info["cartas_sinoticas_resumo"] = cartas_resumo
 
+    # Segunda fonte sinótica oficial: Carta do CHM (Marinha) + comparativo INMET x CHM
+    try:
+        try:
+            from scripts.chm_carta_service import fetch_and_analyze_chm_cartas, build_inmet_chm_comparison
+        except ImportError:
+            from chm_carta_service import fetch_and_analyze_chm_cartas, build_inmet_chm_comparison
+        chm_payload, _ = fetch_and_analyze_chm_cartas(now_utc=now_utc)
+        comp_ic = build_inmet_chm_comparison(cartas_list, cartas_resumo, chm_payload, now_utc=now_utc)
+        chm_payload["comparativo_inmet_chm"] = comp_ic
+        marinha_info["cartas_sinoticas_chm"] = chm_payload
+        marinha_info["comparativo_sinotico_inmet_chm"] = comp_ic
+        print(
+            f"[CHM CARTA] status={chm_payload.get('status_coleta')} rota={chm_payload.get('rota_usada')} "
+            f"atual={chm_payload.get('horario_carta_atual_rotulo')} | comparativo={comp_ic.get('rotulo_concordancia')}"
+        )
+    except Exception as e_chm:
+        print(f"[CHM CARTA] Aviso ao atualizar carta CHM (INMET preservado): {e_chm}")
+
     with open(DATA_DIR / "marinha_avisos.json", 'w', encoding='utf-8') as f:
         json.dump(marinha_info, f, ensure_ascii=False, indent=2)
 

@@ -456,6 +456,8 @@ export interface MarinhaAvisos {
     horario: string;
     url: string;
   }>;
+  cartas_sinoticas_chm?: ChmCartasDataset;
+  comparativo_sinotico_inmet_chm?: ComparativoSinoticoInmetChm;
 }
 
 export interface PraiaCondicao {
@@ -1519,6 +1521,95 @@ export async function fetchInmetSateliteLive(): Promise<InmetSateliteDataset | n
   return fetchLatestRepoJson<InmetSateliteDataset>(
     'data/inmet_satelite.json',
     (item) => parseIsoMs(item.atualizado_em_utc || item.horario_imagem_utc),
+    15000
+  );
+}
+
+export interface ChmCartaAnalise {
+  versao_analise?: number;
+  fonte_analise?: string;
+  confiabilidade_extracao?: string;
+  texto_oficial_chm_disponivel?: boolean;
+  descricao_oficial?: string | null;
+  previsao_area_delta_24h?: string | null;
+  previsao_validade_utc?: string | null;
+  altas?: Array<{ hpa?: number | null; lat: number; lon: number; coord?: string; dist_rj_km?: number; setor_rj?: string }>;
+  baixas?: Array<{ hpa?: number | null; lat: number; lon: number; coord?: string; dist_rj_km?: number; setor_rj?: string }>;
+  alta_dominante?: { hpa?: number | null; lat: number; lon: number; coord?: string; dist_rj_km?: number; setor_rj?: string } | null;
+  frente_fria_dist_rj_km?: number | null;
+  frente_fria_na_area_delta?: boolean;
+  frente_fria_no_sudeste?: boolean;
+  cavado_litoral_rj?: boolean;
+  cavados_nota?: string | null;
+  zcit_ativa?: boolean;
+  classificacao_sinotica?: string;
+  resumo_tecnico?: string;
+}
+
+export interface ChmCartaItem {
+  ordem: number;
+  mais_recente: boolean;
+  fonte: string;
+  arquivo: string;
+  url_imagem: string;
+  caminho_local: string;
+  data_carta?: string;
+  horario_rotulo: string;
+  hora_utc?: string;
+  horario_utc: string;
+  horario_brt: string;
+  idade_horas?: number | null;
+  desatualizada?: boolean;
+  dimensoes_px?: string | null;
+  tamanho_bytes?: number | null;
+  last_modified_http?: string | null;
+  analise?: ChmCartaAnalise | null;
+}
+
+export interface ComparativoSinoticoInmetChm {
+  comparacao_atual_valida: boolean;
+  nivel_concordancia: 'concordam' | 'parcial_defasagem_horario' | 'parcial_posicionamento' | 'divergem' | 'comparacao_indisponivel' | string;
+  rotulo_concordancia: string;
+  inmet_horario: string;
+  chm_horario: string;
+  inmet_emitida_utc?: string | null;
+  chm_emitida_utc?: string | null;
+  inmet_idade_horas?: number | null;
+  chm_idade_horas?: number | null;
+  inmet_desatualizada?: boolean;
+  chm_desatualizada?: boolean;
+  defasagem_ciclos_horas?: number | null;
+  muda_leitura_12_24h?: boolean;
+  texto_comparativo: string;
+  impacto_12_24h?: string | null;
+  detalhes_sistemas?: string[];
+}
+
+export interface ChmCartasDataset {
+  schema_version: number;
+  fonte: string;
+  credito?: string;
+  portal_url?: string;
+  meteoromarinha_url?: string;
+  status_coleta: 'ok' | 'degraded_cache' | 'error' | string;
+  rota_usada?: string;
+  erro_coleta?: string | null;
+  atualizado_em_utc?: string | null;
+  atualizado_em_brt?: string | null;
+  horario_carta_atual_utc?: string | null;
+  horario_carta_atual_brt?: string | null;
+  horario_carta_atual_rotulo?: string | null;
+  idade_horas?: number | null;
+  desatualizada?: boolean;
+  carta_atual?: ChmCartaItem | null;
+  carta_anterior?: ChmCartaItem | null;
+  comparativo_inmet_chm?: ComparativoSinoticoInmetChm | null;
+}
+
+export async function fetchChmCartasLive(): Promise<ChmCartasDataset | null> {
+  return fetchLatestRepoJson<ChmCartasDataset>(
+    'data/chm_cartas.json',
+    (item) => parseIsoMs(item.atualizado_em_utc || item.horario_carta_atual_utc),
     15000
   );
 }
