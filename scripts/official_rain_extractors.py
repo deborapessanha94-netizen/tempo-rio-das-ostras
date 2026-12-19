@@ -591,6 +591,7 @@ _VIME_BINS = {
     "tend_geop":   [(-330,-240),(-240,-210),(-210,-180),(-180,-150),(-150,-120),(-120,-90),(-90,-60),(-60,-30),(-30,30),(30,60),(60,90),(90,120),(120,150),(150,180),(180,210),(210,240),(240,330)],
     "vort500":     [(-14,-11),(-11,-8),(-8,-5),(-5,-2),(-2,2),(2,5),(5,8),(8,11),(11,14),(14,20)],
     "vort850":     [(-18,-14),(-14,-10),(-10,-6),(-6,-2),(-2,2),(2,6),(6,10),(10,14),(14,18),(18,24)],
+    "neve24h":     [(0,0.1),(0.1,0.5),(0.5,1),(1,1.5),(1.5,2),(2,2.5),(2.5,3),(3,3.5),(3.5,4),(4,4.5),(4.5,5),(5,6),(6,7),(7,8),(8,9),(9,15)],
 }
 
 
@@ -783,6 +784,190 @@ def _estimate_vime_wind10m_barb(img_rgb, center_xy=(488, 473), base_size=(700, 7
     return {"min": ms, "max": ms, "rep": ms, "faixa": f"{ms:.1f} m/s (~{kmh:.0f} km/h)"}
 
 
+_VIME_DIV_BINS = [
+    (-15.0, -12.0), (-12.0, -9.0), (-9.0, -6.0), (-6.0, -3.0),
+    (-3.0, 3.0),  # faixa neutra (xadrez na barra; transparente no mapa)
+    (3.0, 6.0), (6.0, 9.0), (9.0, 12.0), (12.0, 15.0), (15.0, 20.0),
+]
+
+
+def _sample_vime_divergence(img_rgb, base_points, base_size=(700, 700), max_dist=50.0):
+    """Extrai divergência (10^-5 s^-1) da barra colorida superior dos mapas VIME VDivUR300/VDivUR850.
+
+    Convenção meteorológica (idêntica à legenda oficial do INMET):
+      - Valores negativos (< 0, tons de laranja/vermelho): convergência
+      - Valores próximos de zero (-3 a +3, branco/cinza neutro): neutro
+      - Valores positivos (> 0, tons de ciano/azul): divergência
+    """
+    arr = np.array(img_rgb.convert("RGB"))
+    h, w, _ = arr.shape
+    ymid = int(round(659 * h / 700.0))
+    step = w / 10.0
+    palette = []
+    for i, (b0, b1) in enumerate(_VIME_DIV_BINS):
+        if i == 4:  # caixa xadrez neutra
+            continue
+        cx = min(w - 4, max(3, int(round((i + 0.5) * step))))
+        patch = np.median(arr[max(0, ymid - 2):min(h, ymid + 3), max(0, cx - 3):min(w, cx + 4)], axis=(0, 1))
+        palette.append((b0, b1, patch.astype(float)))
+
+    sx = w / float(base_size[0])
+    sy = h / float(base_size[1])
+    pts = [(int(round(px * sx)), int(round(py * sy))) for px, py in base_points]
+
+    votes = []
+    for px, py in pts:
+        if not (0 <= px < w and 0 <= py < h):
+            continue
+        rgb = arr[py, px].astype(float)
+        if float(rgb.max()) < 45.0:  # linha de corrente / costa preta
+            continue
+        chroma = float(rgb.max()) - float(rgb.min())
+        if chroma < 20.0:
+            # Branco ou cinza puro (somente UR de fundo) -> divergência neutra (-3 a +3)
+            votes.append((-3.0, 3.0))
+            continue
+        best = min(palette, key=lambda p: float(np.linalg.norm(rgb - p[2])))
+        if float(np.linalg.norm(rgb - best[2])) <= max_dist:
+            votes.append((best[0], best[1]))
+
+    if not votes:
+        return None
+    votes.sort(key=lambda t: (t[0] + t[1]) / 2.0)
+    b0, b1 = votes[len(votes) // 2]
+    rep = 0.0 if (b0, b1) == (-3.0, 3.0) else round((b0 + b1) / 2.0, 1)
+    return {"min": b0, "max": b1, "rep": rep, "faixa": f"{b0:+.0f} a {b1:+.0f} (10^-5 s^-1)"}
+
+
+_VIME_ESP_GLYPHS = {
+    "0": np.array([[0,1,1,0],[1,0,0,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[0,1,1,0]], dtype=float),
+    "1": np.array([[0,1,0,0],[1,1,0,0],[0,1,0,0],[0,1,0,0],[0,1,0,0],[1,1,1,0]], dtype=float),
+    "2": np.array([[0,1,1,0],[1,0,0,1],[0,0,1,0],[0,1,0,0],[1,0,0,0],[1,1,1,1]], dtype=float),
+    "3": np.array([[1,1,1,0],[0,0,0,1],[0,1,1,0],[0,0,0,1],[0,0,0,1],[1,1,1,0]], dtype=float),
+    "4": np.array([[0,0,1,0],[0,1,1,0],[1,0,1,0],[1,1,1,1],[0,0,1,0],[0,0,1,0]], dtype=float),
+    "5": np.array([[1,1,1,1],[1,0,0,0],[1,1,1,0],[0,0,0,1],[0,0,0,1],[1,1,1,0]], dtype=float),
+    "6": np.array([[0,1,1,1],[1,0,0,0],[1,1,1,0],[1,0,0,1],[1,0,0,1],[0,1,1,0]], dtype=float),
+    "7": np.array([[1,1,1,1],[0,0,0,1],[0,0,1,0],[0,1,0,0],[0,1,0,0],[0,1,0,0]], dtype=float),
+    "8": np.array([[0,1,1,0],[1,0,0,1],[0,1,1,0],[1,0,0,1],[1,0,0,1],[0,1,1,0]], dtype=float),
+    "9": np.array([[0,1,1,0],[1,0,0,1],[0,1,1,1],[0,0,0,1],[0,0,1,0],[1,1,0,0]], dtype=float),
+}
+_VIME_ESP_VALS = np.array(list(range(5280, 5910, 30)), dtype=int)
+_VIME_ESP_TPL_CACHE = None
+
+
+def _get_vime_esp_templates():
+    global _VIME_ESP_TPL_CACHE
+    if _VIME_ESP_TPL_CACHE is not None:
+        return _VIME_ESP_TPL_CACHE
+    tpls = {}
+    for tw in (19, 21, 22):
+        rows = []
+        for val in _VIME_ESP_VALS:
+            s = str(int(val))
+            word = np.zeros((6, 19), dtype=float)
+            for k, ch in enumerate(s):
+                word[:, k * 5 : k * 5 + 4] = _VIME_ESP_GLYPHS[ch]
+            if tw != 19:
+                word = np.array(
+                    Image.fromarray((word * 255).astype(np.uint8)).resize((tw, 6), Image.BILINEAR),
+                    dtype=float,
+                ) / 255.0
+            wn = word.ravel()
+            wn = wn - wn.mean()
+            wn /= (float(np.linalg.norm(wn)) or 1.0)
+            rows.append(wn)
+        tpls[tw] = np.vstack(rows)
+    _VIME_ESP_TPL_CACHE = tpls
+    return tpls
+
+
+def _sample_vime_espessura(img_rgb, center_xy=(488, 473), base_size=(700, 700)):
+    """Extrai Espessura 500-1000 hPa (mgp) a partir das isolinhas vermelhas rotuladas do mapa VIME Espessura."""
+    arr = np.array(img_rgb.convert("RGB"))
+    h, w, _ = arr.shape
+    cx_ro = center_xy[0] * w / float(base_size[0])
+    cy_ro = center_xy[1] * h / float(base_size[1])
+    r, g, b = arr[:, :, 0].astype(int), arr[:, :, 1].astype(int), arr[:, :, 2].astype(int)
+    red_bin = ((r > 155) & (r - g > 55) & (r - b > 55)).astype(np.uint8)
+    red_bin[: int(90 * h / 700.0), :] = 0
+    red_bin[int(660 * h / 700.0) :, :] = 0
+    red_img = Image.fromarray(red_bin * 255)
+
+    # Integral image para localizar picos de densidade vermelha (rótulos 4 dígitos vs linha fina)
+    kh, kw = 15, 15
+    cs = np.pad(red_bin.astype(np.int32), ((1, 0), (1, 0))).cumsum(axis=0).cumsum(axis=1)
+    bs = cs[kh : h + 1, kw : w + 1] - cs[: h + 1 - kh, kw : w + 1] - cs[kh : h + 1, : w + 1 - kw] + cs[: h + 1 - kh, : w + 1 - kw]
+    cand_ys, cand_xs = np.where(bs >= 30)
+    if len(cand_xs) == 0:
+        return None
+
+    order = np.argsort(-bs[cand_ys, cand_xs])
+    peaks = []
+    for idx in order:
+        cy = int(cand_ys[idx]) + 7
+        cx = int(cand_xs[idx]) + 7
+        if all(((cx - px) ** 2 + (cy - py) ** 2) >= 400 for px, py in peaks):
+            peaks.append((cx, cy))
+        if len(peaks) >= 22:
+            break
+
+    tpls = _get_vime_esp_templates()
+    decoded = []
+    for cx, cy in peaks:
+        y0s, y1s = max(0, cy - 9), min(h, cy + 10)
+        x0s, x1s = max(0, cx - 9), min(w, cx + 10)
+        sub = red_bin[y0s:y1s, x0s:x1s]
+        sy, sx = np.where(sub > 0)
+        if len(sx) < 18:
+            continue
+        rcx = int(round(x0s + float(sx.mean())))
+        rcy = int(round(y0s + float(sy.mean())))
+        cov = np.cov(sx - sx.mean(), sy - sy.mean())
+        evals, evecs = np.linalg.eigh(cov)
+        vx, vy = evecs[:, int(np.argmax(evals))]
+        ang = float(np.degrees(np.arctan2(vy, vx)))
+        box = (rcx - 18, rcy - 18, rcx + 18, rcy + 18)
+
+        best_v, best_s = None, -999.0
+        for try_a in (ang, ang + 180.0):
+            rot_f = np.array(red_img.crop(box).rotate(try_a, resample=Image.BILINEAR), dtype=float) / 255.0
+            for tw, mat in tpls.items():
+                x_base = 18 - tw // 2
+                for dy in (-2, -1, 0, 1, 2):
+                    yy = 15 + dy
+                    for dx in (-2, -1, 0, 1, 2):
+                        xx = x_base + dx
+                        crop = rot_f[yy : yy + 6, xx : xx + tw].ravel()
+                        if float(crop.sum()) < 15.0:
+                            continue
+                        cn = crop - crop.mean()
+                        cnorm = float(np.linalg.norm(cn))
+                        if cnorm < 0.5:
+                            continue
+                        dots = mat @ (cn / cnorm)
+                        bi = int(np.argmax(dots))
+                        sc = float(dots[bi])
+                        if sc > best_s:
+                            best_s = sc
+                            best_v = int(_VIME_ESP_VALS[bi])
+        if best_v is not None and best_s >= 0.45:
+            dist = float(np.hypot(rcx - cx_ro, rcy - cy_ro))
+            decoded.append((dist, best_v, best_s))
+
+    if not decoded:
+        return None
+    med_v = float(np.median([t[1] for t in decoded]))
+    clean = [t for t in decoded if abs(t[1] - med_v) <= 60] or decoded
+    clean.sort(key=lambda t: t[0])
+    top = clean[:3]
+    num = sum(v * (sc ** 2) / (max(20.0, d) ** 1.5) for d, v, sc in top)
+    den = sum((sc ** 2) / (max(20.0, d) ** 1.5) for d, _, sc in top)
+    est = int(round(num / den))
+    lo = min(t[1] for t in top)
+    hi = max(t[1] for t in top)
+    return {"min": lo, "max": hi, "rep": est, "faixa": f"{lo} a {hi} mgp" if lo != hi else f"{est} mgp"}
+
+
 def _assign_vime_day_brt(base_utc, off_h, is_interval_h=0):
     dt_valid = base_utc + timedelta(hours=off_h)
     if is_interval_h > 0:
@@ -865,7 +1050,7 @@ def extract_inmet_vime_data(data_dir):
     if (
         isinstance(cached, dict)
         and cached.get("disponivel")
-        and cached.get("vime_schema_version") == 4
+        and cached.get("vime_schema_version") == 5
         and isinstance(cached.get("daily_vime_vars"), dict)
         and isinstance(cached.get("hourly_vime_vars"), dict)
         and len(cached["daily_vime_vars"]) >= 5
@@ -878,7 +1063,7 @@ def extract_inmet_vime_data(data_dir):
         return cached
 
     result = {
-        "vime_schema_version": 4,
+        "vime_schema_version": 5,
         "disponivel": False,
         "url": "https://vime.inmet.gov.br/SE",
         "atualizado_em_brt": datetime.now(BRT).strftime("%Y-%m-%d %H:%M"),
@@ -963,6 +1148,10 @@ def extract_inmet_vime_data(data_dir):
             ("COSMO7", "SE", "tendgeop",              "tend_geop",  False,    True,  0,  True,  False),
             ("COSMO7", "SE", "VortGeo500",            "vort500",    False,    True,  0,  True,  False),
             ("COSMO7", "SE", "VortGeo850",            "vort850",    False,    True,  0,  True,  False),
+            ("COSMO7", "SE", "Espessura",             None,         False,    False, 0,  False, False),
+            ("COSMO7", "SE", "VDivUR300",             None,         False,    False, 0,  False, False),
+            ("COSMO7", "SE", "VDivUR850",             None,         False,    False, 0,  False, False),
+            ("COSMO7", "SE", "neve24h",               "neve24h",    "zero",   False, 24, False, False),
         ])
 
     def _run_param(spec):
@@ -988,6 +1177,10 @@ def extract_inmet_vime_data(data_dir):
             elif par == "Vento10m":
                 c_xy = (518, 405) if mod == "COSMO2P8" else (488, 473)
                 sample = _estimate_vime_wind10m_barb(im_f, center_xy=c_xy, base_size=b_sz)
+            elif par == "Espessura":
+                sample = _sample_vime_espessura(im_f, center_xy=(488, 473), base_size=b_sz)
+            elif par in ("VDivUR300", "VDivUR850"):
+                sample = _sample_vime_divergence(im_f, pts, base_size=b_sz)
             else:
                 sample = _sample_vime_var_bar(
                     im_f,
@@ -1089,6 +1282,10 @@ def extract_inmet_vime_data(data_dir):
         ("O850Geo500", "omega850"),
         ("tendpress", "tend_press_hpa"),
         ("NuvemTotalOmegaGeo700", "nuvem_total_pct"),
+        ("Espessura", "espessura_500_1000"),
+        ("VDivUR300", "divergencia_300"),
+        ("VDivUR850", "divergencia_850"),
+        ("neve24h", "neve_24h_mm"),
     ]
     for par_name, fld in c7_hourly_field_map:
         for r in raw_by_mod_par.get(("COSMO7", par_name), []):
@@ -1371,6 +1568,45 @@ def extract_inmet_vime_data(data_dir):
         if v8_min is not None:
             dv["vort850_min"] = round(v8_min, 1)
 
+        # 7. Espessura 500-1000 hPa (mgp), Divergência 300/850 hPa (10^-5 s^-1) e Neve 24h (mm)
+        esp_min = _agg(b, "COSMO7", "Espessura", "min")
+        esp_max = _agg(b, "COSMO7", "Espessura", "max")
+        esp_mean = _agg(b, "COSMO7", "Espessura", "mean")
+        if esp_mean is not None:
+            e_lo, e_hi, e_med = int(round(esp_min)), int(round(esp_max)), int(round(esp_mean))
+            dv["espessura_500_1000_min_mgp"] = e_lo
+            dv["espessura_500_1000_max_mgp"] = e_hi
+            dv["espessura_500_1000_media_mgp"] = e_med
+            dv["espessura_500_1000_faixa"] = f"{e_lo} a {e_hi} mgp" if e_lo != e_hi else f"{e_med} mgp"
+
+        d3_min = _agg(b, "COSMO7", "VDivUR300", "min")
+        d3_max = _agg(b, "COSMO7", "VDivUR300", "max")
+        if d3_min is not None:
+            dv["divergencia_300_min"] = round(d3_min, 1)
+            dv["divergencia_300_max"] = round(d3_max, 1)
+            if d3_max >= 3.0:
+                dv["divergencia_300_sinal"] = f"Divergência positiva em altitude (até {d3_max:+.1f} x10^-5 s^-1)"
+            elif d3_min <= -3.0:
+                dv["divergencia_300_sinal"] = f"Convergência em altitude (até {d3_min:+.1f} x10^-5 s^-1)"
+            else:
+                dv["divergencia_300_sinal"] = "Neutro (-3 a +3 x10^-5 s^-1)"
+
+        d8_min = _agg(b, "COSMO7", "VDivUR850", "min")
+        d8_max = _agg(b, "COSMO7", "VDivUR850", "max")
+        if d8_min is not None:
+            dv["divergencia_850_min"] = round(d8_min, 1)
+            dv["divergencia_850_max"] = round(d8_max, 1)
+            if d8_min <= -3.0:
+                dv["divergencia_850_sinal"] = f"Convergência em baixos níveis (até {d8_min:+.1f} x10^-5 s^-1)"
+            elif d8_max >= 3.0:
+                dv["divergencia_850_sinal"] = f"Divergência em baixos níveis (até {d8_max:+.1f} x10^-5 s^-1)"
+            else:
+                dv["divergencia_850_sinal"] = "Neutro (-3 a +3 x10^-5 s^-1)"
+
+        nev_max = _agg(b, "COSMO7", "neve24h", "max")
+        if nev_max is not None:
+            dv["neve_24h_mm"] = round(float(nev_max), 1)
+
         dv["parametros_lidos"] = len(b)
         result["daily_vime_vars"][d_iso] = dv
 
@@ -1383,6 +1619,12 @@ def extract_inmet_vime_data(data_dir):
         "horizonte_min_h": min(offs) if offs else 0,
         "horizonte_max_h": max(offs) if offs else 0,
         "dias_cobertos": sorted(result["daily_vime_vars"].keys()),
+        "convencao_unidades_sinais": {
+            "espessura_500_1000": "mgp (metros geopotenciais — isolinhas vermelhas 500-1000 hPa)",
+            "divergencia_300": "10^-5 s^-1 (> 0 divergência em altitude favorece ascendência/chuva; < 0 convergência)",
+            "divergencia_850": "10^-5 s^-1 (< 0 convergência em baixos níveis favorece ascendência/chuva; > 0 divergência)",
+            "neve_24h_mm": "mm (neve acumulada em 24h)",
+        },
     }
 
     if result["disponivel"]:

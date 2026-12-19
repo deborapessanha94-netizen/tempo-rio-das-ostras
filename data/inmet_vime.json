@@ -1,8 +1,8 @@
 {
-  "vime_schema_version": 4,
+  "vime_schema_version": 5,
   "disponivel": true,
   "url": "https://vime.inmet.gov.br/SE",
-  "atualizado_em_brt": "2026-12-18 23:20",
+  "atualizado_em_brt": "2026-12-19 00:17",
   "rodada_cosmo28": "2026-12-18H12:00",
   "rodada_cosmo7": "2026-12-18H12:00",
   "daily_cosmo28_mm": {
@@ -451,6 +451,9 @@
       "vort850": 0.0,
       "omega850": 0.6,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5650,
+      "divergencia_300": 0.0,
+      "divergencia_850": 4.5,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-18T12:00": {
@@ -494,6 +497,9 @@
       "vort850": 4.0,
       "omega850": -0.05,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5684,
+      "divergencia_300": 0.0,
+      "divergencia_850": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-18T18:00": {
@@ -538,6 +544,10 @@
       "vort850": 4.0,
       "omega850": -0.05,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5669,
+      "divergencia_300": 4.5,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-19T00:00": {
@@ -583,6 +593,10 @@
       "vort850": -4.0,
       "omega850": -0.05,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5670,
+      "divergencia_300": 10.5,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-19T06:00": {
@@ -629,6 +643,10 @@
       "omega850": -0.05,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5640,
+      "divergencia_300": 4.5,
+      "divergencia_850": -7.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Alta/Baixa no SE"
     },
     "2026-12-19T12:00": {
@@ -674,6 +692,10 @@
       "vort850": -4.0,
       "omega850": -0.05,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5702,
+      "divergencia_300": 4.5,
+      "divergencia_850": -4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-19T18:00": {
@@ -720,6 +742,10 @@
       "omega850": 0.4,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5708,
+      "divergencia_300": -4.5,
+      "divergencia_850": -4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-20T00:00": {
@@ -765,6 +791,10 @@
       "vort850": 0.0,
       "omega850": -0.05,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5664,
+      "divergencia_300": 0.0,
+      "divergencia_850": -4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-20T06:00": {
@@ -810,6 +840,10 @@
       "vort850": 8.0,
       "omega850": -0.05,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5670,
+      "divergencia_300": -13.5,
+      "divergencia_850": -4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-20T12:00": {
@@ -855,6 +889,10 @@
       "vort850": 4.0,
       "omega850": -0.05,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5760,
+      "divergencia_300": -7.5,
+      "divergencia_850": -4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-20T18:00": {
@@ -901,6 +939,10 @@
       "omega850": -0.05,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5717,
+      "divergencia_300": 0.0,
+      "divergencia_850": -7.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-21T00:00": {
@@ -945,6 +987,10 @@
       "vort500": 6.5,
       "vort850": -8.0,
       "omega850": -0.05,
+      "espessura_500_1000": 5670,
+      "divergencia_300": -10.5,
+      "divergencia_850": -7.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Barométrico Regular"
     },
     "2026-12-21T06:00": {
@@ -991,6 +1037,10 @@
       "omega850": -0.05,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5683,
+      "divergencia_300": 7.5,
+      "divergencia_850": -7.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Alta/Baixa no SE"
     },
     "2026-12-21T12:00": {
@@ -1035,6 +1085,10 @@
       "vort850": 4.0,
       "omega850": -0.05,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5686,
+      "divergencia_300": 13.5,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Alta/Baixa no SE"
     },
     "2026-12-21T18:00": {
@@ -1082,6 +1136,10 @@
       "omega850": -0.05,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5691,
+      "divergencia_300": 0.0,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Alta/Baixa no SE"
     },
     "2026-12-22T00:00": {
@@ -1127,6 +1185,10 @@
       "vort850": -4.0,
       "omega850": -0.05,
       "nuvem_total_pct": 65.0,
+      "espessura_500_1000": 5712,
+      "divergencia_300": 0.0,
+      "divergencia_850": -4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Alta/Baixa no SE"
     },
     "2026-12-22T06:00": {
@@ -1172,6 +1234,10 @@
       "omega850": 0.85,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5676,
+      "divergencia_300": -7.5,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Alta/Baixa no SE"
     },
     "2026-12-22T12:00": {
@@ -1217,6 +1283,10 @@
       "vort850": 0.0,
       "omega850": -0.05,
       "nuvem_total_pct": 95.0,
+      "espessura_500_1000": 5726,
+      "divergencia_300": 4.5,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Alta/Baixa no SE"
     },
     "2026-12-22T18:00": {
@@ -1262,6 +1332,10 @@
       "omega850": 0.6,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 65.0,
+      "espessura_500_1000": 5700,
+      "divergencia_300": 0.0,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Alta/Baixa no SE"
     },
     "2026-12-23T00:00": {
@@ -1306,6 +1380,10 @@
       "vort850": -4.0,
       "omega850": -0.05,
       "nuvem_total_pct": 57.5,
+      "espessura_500_1000": 5690,
+      "divergencia_300": 4.5,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-23T06:00": {
@@ -1352,6 +1430,10 @@
       "omega850": -0.05,
       "tend_press_hpa": -4.0,
       "nuvem_total_pct": 27.5,
+      "espessura_500_1000": 5688,
+      "divergencia_300": 0.0,
+      "divergencia_850": 4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Alta/Baixa no SE"
     },
     "2026-12-23T12:00": {
@@ -1396,6 +1478,10 @@
       "vort500": 0.0,
       "vort850": -8.0,
       "omega850": -1.1,
+      "espessura_500_1000": 5701,
+      "divergencia_300": 4.5,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-23T18:00": {
@@ -1442,6 +1528,10 @@
       "omega850": -0.05,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 27.5,
+      "espessura_500_1000": 5700,
+      "divergencia_300": 0.0,
+      "divergencia_850": -4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-24T00:00": {
@@ -1487,6 +1577,10 @@
       "vort850": -4.0,
       "omega850": -0.05,
       "nuvem_total_pct": 27.5,
+      "espessura_500_1000": 5760,
+      "divergencia_300": 0.0,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-24T06:00": {
@@ -1533,6 +1627,10 @@
       "omega850": -0.05,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 27.5,
+      "espessura_500_1000": 5700,
+      "divergencia_300": 0.0,
+      "divergencia_850": -4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-24T12:00": {
@@ -1578,6 +1676,10 @@
       "vort850": 0.0,
       "omega850": 1.5,
       "nuvem_total_pct": 27.5,
+      "espessura_500_1000": 5790,
+      "divergencia_300": 0.0,
+      "divergencia_850": -4.5,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Barométrico Regular"
     },
     "2026-12-24T18:00": {
@@ -1624,6 +1726,10 @@
       "omega850": -0.05,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 57.5,
+      "espessura_500_1000": 5704,
+      "divergencia_300": -7.5,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-25T00:00": {
@@ -1669,6 +1775,10 @@
       "vort850": 0.0,
       "omega850": -0.05,
       "nuvem_total_pct": 27.5,
+      "espessura_500_1000": 5695,
+      "divergencia_300": 7.5,
+      "divergencia_850": 0.0,
+      "neve_24h_mm": 0.0,
       "pressao_sistema_se": "Gradiente Barométrico Regular"
     },
     "2026-12-25T06:00": {
@@ -1712,6 +1822,9 @@
       "omega850": -0.05,
       "tend_press_hpa": 1.0,
       "nuvem_total_pct": 27.5,
+      "espessura_500_1000": 5760,
+      "divergencia_300": 4.5,
+      "divergencia_850": 0.0,
       "pressao_sistema_se": "Alta Pressão sobre o SE"
     },
     "2026-12-25T12:00": {
@@ -1755,6 +1868,9 @@
       "vort850": -16.0,
       "omega850": 0.4,
       "nuvem_total_pct": 27.5,
+      "espessura_500_1000": 5753,
+      "divergencia_300": 7.5,
+      "divergencia_850": 4.5,
       "pressao_sistema_se": "Gradiente Barométrico Regular"
     },
     "2026-12-18T10:00": {
@@ -2346,7 +2462,18 @@
       "jato200_max_ms": 0.0,
       "vort500_min": 0.0,
       "vort850_min": 0.0,
-      "parametros_lidos": 49
+      "espessura_500_1000_min_mgp": 5650,
+      "espessura_500_1000_max_mgp": 5684,
+      "espessura_500_1000_media_mgp": 5668,
+      "espessura_500_1000_faixa": "5650 a 5684 mgp",
+      "divergencia_300_min": 0.0,
+      "divergencia_300_max": 4.5,
+      "divergencia_300_sinal": "Divergência positiva em altitude (até +4.5 x10^-5 s^-1)",
+      "divergencia_850_min": 0.0,
+      "divergencia_850_max": 4.5,
+      "divergencia_850_sinal": "Divergência em baixos níveis (até +4.5 x10^-5 s^-1)",
+      "neve_24h_mm": 0.0,
+      "parametros_lidos": 53
     },
     "2026-12-19": {
       "fonte_termica": "COSMO2P8",
@@ -2412,7 +2539,18 @@
       "tend_geop500_min_mgp": 0.0,
       "vort500_min": -3.5,
       "vort850_min": -8.0,
-      "parametros_lidos": 53
+      "espessura_500_1000_min_mgp": 5640,
+      "espessura_500_1000_max_mgp": 5708,
+      "espessura_500_1000_media_mgp": 5680,
+      "espessura_500_1000_faixa": "5640 a 5708 mgp",
+      "divergencia_300_min": -4.5,
+      "divergencia_300_max": 10.5,
+      "divergencia_300_sinal": "Divergência positiva em altitude (até +10.5 x10^-5 s^-1)",
+      "divergencia_850_min": -7.5,
+      "divergencia_850_max": 0.0,
+      "divergencia_850_sinal": "Convergência em baixos níveis (até -7.5 x10^-5 s^-1)",
+      "neve_24h_mm": 0.0,
+      "parametros_lidos": 57
     },
     "2026-12-20": {
       "fonte_termica": "COSMO7",
@@ -2476,7 +2614,18 @@
       "tend_geop500_min_mgp": 0.0,
       "vort500_min": 0.0,
       "vort850_min": -8.0,
-      "parametros_lidos": 51
+      "espessura_500_1000_min_mgp": 5664,
+      "espessura_500_1000_max_mgp": 5760,
+      "espessura_500_1000_media_mgp": 5703,
+      "espessura_500_1000_faixa": "5664 a 5760 mgp",
+      "divergencia_300_min": -13.5,
+      "divergencia_300_max": 0.0,
+      "divergencia_300_sinal": "Convergência em altitude (até -13.5 x10^-5 s^-1)",
+      "divergencia_850_min": -7.5,
+      "divergencia_850_max": -4.5,
+      "divergencia_850_sinal": "Convergência em baixos níveis (até -7.5 x10^-5 s^-1)",
+      "neve_24h_mm": 0.0,
+      "parametros_lidos": 55
     },
     "2026-12-21": {
       "fonte_termica": "COSMO7",
@@ -2539,7 +2688,18 @@
       "tend_geop500_min_mgp": 0.0,
       "vort500_min": -3.5,
       "vort850_min": -8.0,
-      "parametros_lidos": 33
+      "espessura_500_1000_min_mgp": 5670,
+      "espessura_500_1000_max_mgp": 5691,
+      "espessura_500_1000_media_mgp": 5682,
+      "espessura_500_1000_faixa": "5670 a 5691 mgp",
+      "divergencia_300_min": -10.5,
+      "divergencia_300_max": 13.5,
+      "divergencia_300_sinal": "Divergência positiva em altitude (até +13.5 x10^-5 s^-1)",
+      "divergencia_850_min": -7.5,
+      "divergencia_850_max": 0.0,
+      "divergencia_850_sinal": "Convergência em baixos níveis (até -7.5 x10^-5 s^-1)",
+      "neve_24h_mm": 0.0,
+      "parametros_lidos": 37
     },
     "2026-12-22": {
       "fonte_termica": "COSMO7",
@@ -2602,7 +2762,18 @@
       "tend_geop500_min_mgp": 0.0,
       "vort500_min": -6.5,
       "vort850_min": -4.0,
-      "parametros_lidos": 33
+      "espessura_500_1000_min_mgp": 5676,
+      "espessura_500_1000_max_mgp": 5726,
+      "espessura_500_1000_media_mgp": 5704,
+      "espessura_500_1000_faixa": "5676 a 5726 mgp",
+      "divergencia_300_min": -7.5,
+      "divergencia_300_max": 4.5,
+      "divergencia_300_sinal": "Divergência positiva em altitude (até +4.5 x10^-5 s^-1)",
+      "divergencia_850_min": -4.5,
+      "divergencia_850_max": 0.0,
+      "divergencia_850_sinal": "Convergência em baixos níveis (até -4.5 x10^-5 s^-1)",
+      "neve_24h_mm": 0.0,
+      "parametros_lidos": 37
     },
     "2026-12-23": {
       "fonte_termica": "COSMO7",
@@ -2665,7 +2836,18 @@
       "tend_geop500_min_mgp": 0.0,
       "vort500_min": 0.0,
       "vort850_min": -16.0,
-      "parametros_lidos": 33
+      "espessura_500_1000_min_mgp": 5688,
+      "espessura_500_1000_max_mgp": 5701,
+      "espessura_500_1000_media_mgp": 5695,
+      "espessura_500_1000_faixa": "5688 a 5701 mgp",
+      "divergencia_300_min": 0.0,
+      "divergencia_300_max": 4.5,
+      "divergencia_300_sinal": "Divergência positiva em altitude (até +4.5 x10^-5 s^-1)",
+      "divergencia_850_min": -4.5,
+      "divergencia_850_max": 4.5,
+      "divergencia_850_sinal": "Convergência em baixos níveis (até -4.5 x10^-5 s^-1)",
+      "neve_24h_mm": 0.0,
+      "parametros_lidos": 37
     },
     "2026-12-24": {
       "fonte_termica": "COSMO7",
@@ -2728,7 +2910,18 @@
       "tend_geop500_min_mgp": 0.0,
       "vort500_min": -6.5,
       "vort850_min": -8.0,
-      "parametros_lidos": 33
+      "espessura_500_1000_min_mgp": 5700,
+      "espessura_500_1000_max_mgp": 5790,
+      "espessura_500_1000_media_mgp": 5738,
+      "espessura_500_1000_faixa": "5700 a 5790 mgp",
+      "divergencia_300_min": -7.5,
+      "divergencia_300_max": 0.0,
+      "divergencia_300_sinal": "Convergência em altitude (até -7.5 x10^-5 s^-1)",
+      "divergencia_850_min": -4.5,
+      "divergencia_850_max": 0.0,
+      "divergencia_850_sinal": "Convergência em baixos níveis (até -4.5 x10^-5 s^-1)",
+      "neve_24h_mm": 0.0,
+      "parametros_lidos": 37
     },
     "2026-12-25": {
       "fonte_termica": "COSMO7",
@@ -2791,7 +2984,18 @@
       "tend_geop500_min_mgp": 0.0,
       "vort500_min": 0.0,
       "vort850_min": -16.0,
-      "parametros_lidos": 33
+      "espessura_500_1000_min_mgp": 5695,
+      "espessura_500_1000_max_mgp": 5760,
+      "espessura_500_1000_media_mgp": 5736,
+      "espessura_500_1000_faixa": "5695 a 5760 mgp",
+      "divergencia_300_min": 4.5,
+      "divergencia_300_max": 7.5,
+      "divergencia_300_sinal": "Divergência positiva em altitude (até +7.5 x10^-5 s^-1)",
+      "divergencia_850_min": 0.0,
+      "divergencia_850_max": 4.5,
+      "divergencia_850_sinal": "Divergência em baixos níveis (até +4.5 x10^-5 s^-1)",
+      "neve_24h_mm": 0.0,
+      "parametros_lidos": 37
     }
   },
   "resumo_variaveis_extraidas": {
@@ -2818,6 +3022,7 @@
       "prevento10m"
     ],
     "cosmo7_parametros": [
+      "Espessura",
       "Kcape",
       "Kshow",
       "NuvemAltaV200j",
@@ -2836,6 +3041,8 @@
       "V200Cisal250500",
       "V200j",
       "V500Cisal700950",
+      "VDivUR300",
+      "VDivUR850",
       "VTUR500",
       "VTUR700",
       "VTUR850",
@@ -2844,6 +3051,7 @@
       "VortGeo500",
       "VortGeo850",
       "aguaprecT850V850",
+      "neve24h",
       "prec24h",
       "prec7dias",
       "pressaoAnalise",
@@ -2852,7 +3060,7 @@
       "tendgeop",
       "tendpress"
     ],
-    "total_endpoints_lidos": 53,
+    "total_endpoints_lidos": 57,
     "horas_mapeadas": 118,
     "horizonte_min_h": 0,
     "horizonte_max_h": 174,
@@ -2865,6 +3073,12 @@
       "2026-12-23",
       "2026-12-24",
       "2026-12-25"
-    ]
+    ],
+    "convencao_unidades_sinais": {
+      "espessura_500_1000": "mgp (metros geopotenciais — isolinhas vermelhas 500-1000 hPa)",
+      "divergencia_300": "10^-5 s^-1 (> 0 divergência em altitude favorece ascendência/chuva; < 0 convergência)",
+      "divergencia_850": "10^-5 s^-1 (< 0 convergência em baixos níveis favorece ascendência/chuva; > 0 divergência)",
+      "neve_24h_mm": "mm (neve acumulada em 24h)"
+    }
   }
 }
