@@ -15,22 +15,6 @@
   "data_coleta_br": "08/12/2026",
   "data_boletim": "08 de Dezembro de 2026",
   "data_boletim_curta": "08/12/2026",
-  "confirmacao_instagram_inea": {
-    "data": "19/12/2026",
-    "data_iso": "2026-12-19",
-    "perfil": "@rj_inea",
-    "praias_proprias_rio_das_ostras": [
-      "Tartarugas",
-      "Bosque",
-      "Joana",
-      "Areias Negras",
-      "Remanso",
-      "Costazul",
-      "Mar do Norte"
-    ],
-    "observacao": "Atualização divulgada pelo Instagram oficial do INEA para o fim de semana; não substitui a data de coleta do boletim.",
-    "registrada_em_brt": "19/12/2026 10:55"
-  },
   "total_pontos": 12,
   "total_proprias": 7,
   "total_improprias": 5,
@@ -38,9 +22,9 @@
   "criterio_conama": "Segundo a Resolução CONAMA nº 274/2000, um ponto é considerado próprio para banho se, em pelo menos 4 das últimas 5 campanhas, a concentração de Enterococos estiver abaixo de 100 NMP/100 mL, e se o resultado da coleta mais recente for inferior a 400 NMP/100 mL.",
   "observacao_tecnica": "Evitar o banho de mar nas primeiras horas após a ocorrência de chuvas e próximo à saída de galerias de águas pluviais ou canais de drenagem.",
   "portal_conectado": true,
-  "atualizado_em": "2026-12-19T07:58:49Z",
-  "ultima_sincronizacao_utc": "2026-12-19T07:58:49Z",
-  "ultima_sincronizacao_brt": "19/12/2026 04:58",
+  "atualizado_em": "2026-12-19T14:15:08Z",
+  "ultima_sincronizacao_utc": "2026-12-19T14:15:08Z",
+  "ultima_sincronizacao_brt": "19/12/2026 11:15",
   "pontos": [
     {
       "praia": "Praia das Tartarugas",
@@ -293,5 +277,21 @@
       "latitude": -22.49779444,
       "longitude": -41.90188889
     }
-  ]
+  ],
+  "confirmacao_instagram_inea": {
+    "data": "19/12/2026",
+    "data_iso": "2026-12-19",
+    "perfil": "@rj_inea",
+    "praias_proprias_rio_das_ostras": [
+      "Tartarugas",
+      "Bosque",
+      "Joana",
+      "Areias Negras",
+      "Remanso",
+      "Costazul",
+      "Mar do Norte"
+    ],
+    "observacao": "Atualização divulgada pelo Instagram oficial do INEA para o fim de semana; não substitui a data de coleta do boletim.",
+    "registrada_em_brt": "19/12/2026 10:55"
+  }
 }
