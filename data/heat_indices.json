@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "19/12/2026 20:14",
-  "atualizacao_iso": "2026-12-19T20:14:55.148370-03:00",
+  "atualizacao_brt": "19/12/2026 20:44",
+  "atualizacao_iso": "2026-12-19T20:44:13.646733-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-19&modo=ehf",
@@ -8,13 +8,13 @@
     "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
   },
   "agora": {
-    "ic_rede_c": 26.6,
-    "temp_rede_c": 25.5,
-    "ur_rede_pct": 82,
-    "sensacao_rede_c": 29.7,
+    "ic_rede_c": 27.1,
+    "temp_rede_c": 25.8,
+    "ur_rede_pct": 80,
+    "sensacao_rede_c": 29.9,
     "faixa_instantanea": {
-      "faixa": "Conforto Térmico (< 27°C)",
-      "cor": "#10B981"
+      "faixa": "Cuidado (27–32°C)",
+      "cor": "#CA8A04"
     },
     "cor_nivel": "NC3",
     "cor_nivel_num": 3,
@@ -41,10 +41,10 @@
       {
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
-        "temp_c": 25.8,
-        "ur_pct": 81,
-        "sensacao_c": 30.1,
-        "ic_c": 27.3,
+        "temp_c": 25.4,
+        "ur_pct": 83,
+        "sensacao_c": 29.7,
+        "ic_c": 26.6,
         "ic_max_hoje": 42.1,
         "hora_ic_max_hoje": "14:04",
         "temp_max_hoje": 32.8,
@@ -53,19 +53,19 @@
         "ur_pico_ic_hoje": 69,
         "faixa_pico_hoje": "Muito Alto · COR (40–44°C)",
         "cor_pico_hoje": "#DC2626",
-        "faixa": "Cuidado (27–32°C)",
-        "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-19 20:05:24",
+        "faixa": "Conforto Térmico (< 27°C)",
+        "cor_hex": "#10B981",
+        "ultima_leitura": "2026-12-19 20:35:40",
         "lat": -22.531291,
         "lon": -41.957444
       },
       {
         "codigo": "IRIODA16",
         "nome": "Cantagalo / Extensão do Bosque",
-        "temp_c": 25.1,
-        "ur_pct": 82,
-        "sensacao_c": 29.3,
-        "ic_c": 25.8,
+        "temp_c": 26.1,
+        "ur_pct": 77,
+        "sensacao_c": 30.2,
+        "ic_c": 27.7,
         "ic_max_hoje": 55.0,
         "hora_ic_max_hoje": "13:44",
         "temp_max_hoje": 39.2,
@@ -74,9 +74,9 @@
         "ur_pico_ic_hoje": 55,
         "faixa_pico_hoje": "Extremo · COR (> 44°C)",
         "cor_pico_hoje": "#991B1B",
-        "faixa": "Conforto Térmico (< 27°C)",
-        "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-19 20:05:27",
+        "faixa": "Cuidado (27–32°C)",
+        "cor_hex": "#CA8A04",
+        "ultima_leitura": "2026-12-19 20:35:41",
         "lat": -22.440357,
         "lon": -41.953913
       }
@@ -1017,7 +1017,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-19 20:14"
+    "captura_brt": "2026-12-19 20:44"
   },
   "previsao_8dias_calor": [
     {
