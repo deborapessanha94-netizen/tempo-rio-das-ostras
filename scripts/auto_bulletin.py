@@ -3604,15 +3604,45 @@ def run_auto_bulletin_pipeline():
         }
     ]
 
+    satelite_goes_se_info = {}
+    sat_json_path = os.path.join(BASE_DIR, "data", "inmet_satelite.json")
+    if os.path.exists(sat_json_path):
+        try:
+            with open(sat_json_path, "r", encoding="utf-8") as _sf:
+                _sat_raw = json.load(_sf) or {}
+            _sat_res = _sat_raw.get("resumo_observacional") or {}
+            satelite_goes_se_info = {
+                "fonte": _sat_raw.get("fonte"),
+                "area": _sat_raw.get("area"),
+                "satelite_produto": _sat_raw.get("satelite_produto"),
+                "status_coleta": _sat_raw.get("status_coleta"),
+                "horario_imagem_utc": _sat_raw.get("horario_imagem_utc"),
+                "horario_imagem_brt": _sat_raw.get("horario_imagem_brt"),
+                "idade_minutos": _sat_raw.get("idade_minutos"),
+                "desatualizado": _sat_raw.get("desatualizado", True),
+                "observacao_atual_valida": _sat_res.get("observacao_atual_valida", False),
+                "nebulosidade_local": _sat_res.get("nebulosidade_local"),
+                "cobertura_nuvens_local_pct": _sat_res.get("cobertura_nuvens_local_pct"),
+                "classe_topo_predominante": _sat_res.get("classe_topo_predominante"),
+                "calibracao_temperatura": _sat_res.get("calibracao_temperatura"),
+                "tendencia_topos_60m": _sat_res.get("tendencia_topos_60m"),
+                "umidade_media_troposfera": _sat_res.get("umidade_media_troposfera"),
+                "comparacao_modelos_1_3h": _sat_res.get("comparacao_modelos_1_3h"),
+                "texto_resumo": _sat_res.get("texto_resumo"),
+            }
+        except Exception as _se:
+            print(f"[AVISO] Falha ao ler data/inmet_satelite.json para boletim: {_se}")
+
     analise_precipitacao_multifonte = {
         "emissao": emissao_str,
         "emissao_iso": emissao_iso,
         "generation_epoch_ms": generation_epoch_ms,
-        "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
+        "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Satélite GOES-19 SE, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
         "observado_hoje_estacoes": obs_today_info,
         "inea_boletim_publicado_em": inea_boletim_data.get('publicado_em') if inea_boletim_data else None,
         "vime_inmet": official_extractions.get('inmet_vime', {}),
         "atividade_raios": official_extractions.get('atividade_raios', {}),
+        "satelite_goes_se": satelite_goes_se_info,
         "global_nwp_info": {
             "disponivel": (official_extractions.get('global_nwp') or {}).get('disponivel', False),
             "atualizado_em": (official_extractions.get('global_nwp') or {}).get('atualizado_em'),

@@ -1407,3 +1407,118 @@ export async function fetchRindatRaiosLive(): Promise<RindatRaiosDataset | null>
     15000
   );
 }
+
+export interface InmetSateliteRoiStats {
+  cobertura_nuvens_pct?: number | null;
+  topo_quente_pct?: number | null;
+  topo_morno_pct?: number | null;
+  topo_frio_pct?: number | null;
+  topo_muito_frio_pct?: number | null;
+  topo_extremo_pct?: number | null;
+  fracao_topos_frios_pct?: number | null;
+  classe_predominante?: string | null;
+  brilho_medio_0_255?: number | null;
+  umidade_media_troposfera?: string | null;
+  disponivel_para_analise?: boolean;
+  motivo_indisponivel?: string | null;
+  elevacao_solar_graus?: number | null;
+}
+
+export interface InmetSateliteQuadrante {
+  fracao_topos_frios_pct: number;
+  topo_muito_frio_pct: number;
+}
+
+export interface InmetSateliteTendencia {
+  janela_minutos: number;
+  quadros_analisados: number;
+  variacao_brilho_local?: number | null;
+  variacao_topos_frios_local_pct?: number | null;
+  variacao_topos_frios_entorno_pct?: number | null;
+  tendencia_topos?: 'esfriando' | 'aquecendo' | 'estavel' | string | null;
+}
+
+export interface InmetSateliteSeriePonto {
+  horario_utc: string;
+  horario_brt: string;
+  brilho_local?: number | null;
+  cobertura_local_pct?: number | null;
+  topos_frios_local_pct?: number | null;
+  topos_frios_entorno_pct?: number | null;
+}
+
+export interface InmetSateliteParametro {
+  sigla: 'TN' | 'IV' | 'VP' | 'VA' | 'VI' | string;
+  nome: string;
+  banda: string;
+  uso: string;
+  satelite_produto: string;
+  area: string;
+  horario_utc?: string | null;
+  horario_brt?: string | null;
+  idade_minutos?: number | null;
+  desatualizado?: boolean;
+  caminho_local?: string | null;
+  dimensoes_px?: string | null;
+  tamanho_bytes?: number | null;
+  status_coleta: 'ok' | 'degraded_cache' | 'error' | string;
+  via_coleta?: string | null;
+  erro?: string | null;
+  roi_local?: InmetSateliteRoiStats | null;
+  roi_entorno?: InmetSateliteRoiStats | null;
+  quadrantes_entorno?: Record<'NO' | 'NE' | 'SO' | 'SE', InmetSateliteQuadrante> | null;
+  tendencia?: InmetSateliteTendencia | null;
+  serie_tendencia?: InmetSateliteSeriePonto[];
+}
+
+export interface InmetSateliteResumoObservacional {
+  observacao_atual_valida: boolean;
+  aviso_desatualizado?: string | null;
+  nebulosidade_local?: string | null;
+  cobertura_nuvens_local_pct?: number | null;
+  classe_topo_predominante?: string | null;
+  calibracao_temperatura?: string | null;
+  tendencia_topos_60m?: string | null;
+  nucleos_entorno?: string | null;
+  quadrante_mais_ativo?: string | null;
+  umidade_media_troposfera?: string | null;
+  comparacao_modelos_1_3h?: 'confirma' | 'diverge' | 'enfraquece' | 'indisponivel_cache_antigo' | string;
+  texto_resumo?: string | null;
+  modelo_1_3h_referencia?: {
+    vime_chuva_1_3h_mm?: number | null;
+    vime_fonte?: string | null;
+    boletim_turno_atual?: string | null;
+    boletim_turno_chuva_mm?: number | null;
+  } | null;
+}
+
+export interface InmetSateliteDataset {
+  schema_version: number;
+  fonte: string;
+  credito?: string;
+  portal_url?: string;
+  api_base?: string;
+  area: string;
+  area_nome?: string;
+  satelite_produto: string;
+  status_coleta: 'ok' | 'degraded_cache' | 'error' | string;
+  via_coleta?: string | null;
+  erro_coleta?: string | null;
+  atualizado_em_utc?: string | null;
+  atualizado_em_brt?: string | null;
+  horario_imagem_utc?: string | null;
+  horario_imagem_brt?: string | null;
+  idade_minutos?: number | null;
+  idade_max_minutos?: number | null;
+  desatualizado?: boolean;
+  parametros?: Partial<Record<'TN' | 'IV' | 'VP' | 'VA' | 'VI', InmetSateliteParametro>>;
+  resumo_observacional?: InmetSateliteResumoObservacional | null;
+}
+
+export async function fetchInmetSateliteLive(): Promise<InmetSateliteDataset | null> {
+  return fetchLatestRepoJson<InmetSateliteDataset>(
+    'data/inmet_satelite.json',
+    (item) => parseIsoMs(item.atualizado_em_utc || item.horario_imagem_utc),
+    15000
+  );
+}

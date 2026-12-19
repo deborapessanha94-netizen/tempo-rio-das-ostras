@@ -65,6 +65,8 @@ import {
   OrlaDataset,
   RindatRaiosDataset,
   fetchRindatRaiosLive,
+  InmetSateliteDataset,
+  fetchInmetSateliteLive,
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
@@ -137,6 +139,7 @@ import { MIN_WIND_SAMPLES, WindRoseChart } from './components/WindRoseChart';
 import { DailyImagesSection } from './components/DailyImagesSection';
 import { StationsTemperatureSection } from './components/StationsTemperatureSection';
 import { LightningRindatSection } from './components/LightningRindatSection';
+import { SatelliteInmetSection } from './components/SatelliteInmetSection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
@@ -161,6 +164,7 @@ const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ cl
 const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabel?: string }[]> = {
   previsao: [
     { id: 'tempo-agora', label: 'Tempo Agora', shortLabel: 'Tempo Agora' },
+    { id: 'satelite', label: 'Satélite GOES-19 (Sudeste)', shortLabel: 'Satélite' },
     { id: 'graficos', label: 'Gráficos de Tendência', shortLabel: 'Gráficos' },
     { id: 'proximos-dias', label: 'Previsão dos Próximos Dias', shortLabel: 'Próximos Dias' },
     { id: 'sinotico', label: 'Panorama Sinótico Geral', shortLabel: 'Sinótico' },
@@ -224,6 +228,7 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
     { id: 'inmet', label: 'Meteograma INMET (COSMO)', shortLabel: 'INMET' },
     { id: 'wwatch', label: 'WaveWatch III Ondas', shortLabel: 'Ondas' },
     { id: 'carta_inmet', label: 'Carta Sinótica INMET', shortLabel: 'Carta INMET' },
+    { id: 'satelite', label: 'Satélite GOES-19 (SE)', shortLabel: 'Satélite' },
   ],
   telefones: [
     { id: 'emergencias', label: 'Central de Emergências 24h', shortLabel: 'Emergências' },
@@ -560,6 +565,7 @@ export default function App() {
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [rindatRaios, setRindatRaios] = useState<RindatRaiosDataset | null>(null);
+  const [inmetSatelite, setInmetSatelite] = useState<InmetSateliteDataset | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
@@ -845,11 +851,11 @@ export default function App() {
     strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
   }, [forecastDayIdx]);
 
-  const [meteoView, setMeteoView] = useState<'cptec' | 'inmet' | 'wwatch' | 'carta_inmet'>(() => {
+  const [meteoView, setMeteoView] = useState<'cptec' | 'inmet' | 'wwatch' | 'carta_inmet' | 'satelite'>(() => {
     try {
       const p = new URLSearchParams(window.location.search);
-      const m = p.get('meteo') as 'cptec' | 'inmet' | 'wwatch' | 'carta_inmet';
-      if (m && ['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(m)) return m;
+      const m = p.get('meteo') as 'cptec' | 'inmet' | 'wwatch' | 'carta_inmet' | 'satelite';
+      if (m && ['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(m)) return m;
     } catch {}
     return 'cptec';
   });
@@ -911,6 +917,9 @@ export default function App() {
     fetchRindatRaiosLive().then((res) => {
       if (alive && res) setRindatRaios(res);
     }).catch(() => {});
+    fetchInmetSateliteLive().then((res) => {
+      if (alive && res) setInmetSatelite(res);
+    }).catch(() => {});
     return () => { alive = false; };
   }, []);
 
@@ -930,14 +939,16 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
         fetchBasinRiversLive(),
+        fetchInmetSateliteLive(),
       ]);
       if (mLive) setMarinhaAvisos(mLive);
       if (inmetLive) setInmetAvisos(inmetLive);
+      if (satLive) setInmetSatelite(satLive);
       if (basinLive.ineaCheias) setIneaCheias(basinLive.ineaCheias);
       if (basinLive.ineaMacaeOstras) setIneaMacaeOstras(basinLive.ineaMacaeOstras);
       if (metaLive) {
@@ -3311,6 +3322,19 @@ export default function App() {
                 </section>
               );
             })()}
+
+            {subSection === 'tempo-agora' && inmetSatelite && (
+              <SatelliteInmetSection
+                data={inmetSatelite}
+                nowClockMs={nowClockMs}
+                compact
+                onOpenFull={() => setSubForTab('previsao', 'satelite')}
+              />
+            )}
+
+            {showSub('satelite') && (
+              <SatelliteInmetSection data={inmetSatelite} nowClockMs={nowClockMs} />
+            )}
 
             {showSub('graficos') && (
               <section className="bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] rounded-xl p-4 sm:p-7 space-y-5">
@@ -10403,15 +10427,16 @@ export default function App() {
                       { id: 'inmet', label: 'Meteograma INMET (COSMO)' },
                       { id: 'wwatch', label: 'WaveWatch III Ondas' },
                       { id: 'carta_inmet', label: 'Carta Sinótica INMET' },
+                      { id: 'satelite', label: 'Satélite GOES-19 (SE)' },
                     ].map((m) => (
                       <button
                         key={m.id}
                         onClick={() => {
-                          setMeteoView(m.id as 'cptec' | 'inmet' | 'wwatch' | 'carta_inmet');
+                          setMeteoView(m.id as 'cptec' | 'inmet' | 'wwatch' | 'carta_inmet' | 'satelite');
                           setSubForTab('meteogramas', m.id);
                         }}
                         className={`px-3 py-1 text-xs font-medium rounded-md cursor-pointer transition-colors ${
-                          (['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === m.id
+                          (['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === m.id
                             ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
                             : 'text-slate-600 dark:text-[#E5E5E5]/75 hover:text-[#14213D] dark:hover:text-white'
                         }`}
@@ -10422,7 +10447,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'cptec' && (
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'cptec' && (
                   <div className="space-y-4">
                     <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col md:flex-row md:items-center justify-between gap-3">
                       <div>
@@ -10480,7 +10505,7 @@ export default function App() {
                   </div>
                 )}
 
-                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'cptec' && (() => {
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'cptec' && (() => {
                   const cptecInfo = (boletimMeta as any)?.analise_precipitacao_multifonte?.cptec_wrf_prob_info;
                   const nowc = cptecInfo?.probabilistico_nowcast;
                   const ext = cptecInfo?.extremos_multimodel;
@@ -10526,7 +10551,7 @@ export default function App() {
                   );
                 })()}
 
-                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'inmet' && (
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'inmet' && (
                   <div className="space-y-4">
                     <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col md:flex-row md:items-center justify-between gap-3">
                       <div>
@@ -10584,7 +10609,7 @@ export default function App() {
                   </div>
                 )}
 
-                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'carta_inmet' && (() => {
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'carta_inmet' && (() => {
                   const cartasList = marinhaAvisos?.cartas_sinoticas || [];
                   const carta0 = cartasList[0];
                   const carta1 = cartasList[1];
@@ -10688,7 +10713,7 @@ export default function App() {
                   );
                 })()}
 
-                {(['cptec', 'inmet', 'wwatch', 'carta_inmet'].includes(subSection) ? subSection : meteoView) === 'wwatch' && (
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'wwatch' && (
                   <div className="space-y-4">
                     <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col md:flex-row md:items-center justify-between gap-3">
                       <div>
@@ -10744,6 +10769,10 @@ export default function App() {
                       </div>
                     </div>
                   </div>
+                )}
+
+                {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'satelite' && (
+                  <SatelliteInmetSection data={inmetSatelite} nowClockMs={nowClockMs} />
                 )}
             </section>
           </div>

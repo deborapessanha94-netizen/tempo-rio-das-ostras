@@ -66,6 +66,7 @@ jobs:
           # Historico de estacoes ja e executado ao final do auto_bulletin.py
           python scripts/wind_rose_service.py || true
           python scripts/rindat_lightning_service.py || true
+          python scripts/inmet_satelite_service.py || true
           python scripts/sync_data.py || true
           python scripts/inea_cheias_service.py || true
           python scripts/inmet_noticias_service.py || true

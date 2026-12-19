@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "fonte": "INMET — Satélite GOES-19",
+  "credito": "INMET / GOES-19 (satelite.inmet.gov.br/SE)",
+  "portal_url": "https://satelite.inmet.gov.br/SE",
+  "api_base": "https://apisat.inmet.gov.br",
+  "area": "SE",
+  "area_nome": "Região Sudeste",
+  "satelite_produto": "GOES",
+  "status_coleta": "ok",
+  "via_coleta": "direto",
+  "erro_coleta": null,
+  "atualizado_em_utc": "2026-12-19T03:56:57Z",
+  "atualizado_em_brt": "19/12/2026 00:56 BRT",
+  "horario_imagem_utc": "2026-12-19T03:40:00Z",
+  "horario_imagem_brt": "19/12/2026 00:40 BRT",
+  "idade_minutos": 17.0,
+  "idade_max_minutos": 17.0,
+  "desatualizado": false,
+  "regiao_interesse": {
+    "referencia": "Rio das Ostras - RJ (-22.5269, -41.9450)",
+    "pixel_centro_1000x778": [
+      725,
+      532
+    ],
+    "roi_local_raio_px": 28,
+    "roi_entorno_raio_px": 70,
+    "calibracao_temperatura": "classes_relativas_escala_inmet"
+  },
+  "parametros": {
+    "TN": {
+      "sigla": "TN",
+      "nome": "Topo das Nuvens (T °C)",
+      "banda": "GOES-19 Banda 13 (10,3 µm realçada)",
+      "uso": "principal_conveccao",
+      "satelite_produto": "GOES",
+      "area": "SE",
+      "horario_utc": "2026-12-19T03:40:00Z",
+      "horario_brt": "19/12/2026 00:40 BRT",
+      "idade_minutos": 17.0,
+      "desatualizado": false,
+      "caminho_local": "img/satelite/goes_se_tn.jpg",
+      "dimensoes_px": "1000x778",
+      "tamanho_bytes": 467695,
+      "status_coleta": "ok",
+      "via_coleta": "direto",
+      "erro": null,
+      "roi_local": {
+        "cobertura_nuvens_pct": 72.4,
+        "topo_quente_pct": 84.3,
+        "topo_morno_pct": 13.2,
+        "topo_frio_pct": 2.4,
+        "topo_muito_frio_pct": 0.0,
+        "topo_extremo_pct": 0.0,
+        "fracao_topos_frios_pct": 2.4,
+        "classe_predominante": "topo_morno",
+        "brilho_medio_0_255": 105.8
+      },
+      "roi_entorno": {
+        "cobertura_nuvens_pct": 62.8,
+        "topo_quente_pct": 82.1,
+        "topo_morno_pct": 14.0,
+        "topo_frio_pct": 3.8,
+        "topo_muito_frio_pct": 0.1,
+        "topo_extremo_pct": 0.0,
+        "fracao_topos_frios_pct": 3.9,
+        "classe_predominante": "topo_morno",
+        "brilho_medio_0_255": 99.9
+      },
+      "quadrantes_entorno": {
+        "NO": {
+          "fracao_topos_frios_pct": 9.3,
+          "topo_muito_frio_pct": 0.5
+        },
+        "NE": {
+          "fracao_topos_frios_pct": 0.3,
+          "topo_muito_frio_pct": 0.0
+        },
+        "SO": {
+          "fracao_topos_frios_pct": 4.4,
+          "topo_muito_frio_pct": 0.0
+        },
+        "SE": {
+          "fracao_topos_frios_pct": 1.7,
+          "topo_muito_frio_pct": 0.0
+        }
+      },
+      "tendencia": {
+        "janela_minutos": 60,
+        "quadros_analisados": 6,
+        "variacao_brilho_local": 3.9,
+        "variacao_topos_frios_local_pct": 0.5,
+        "variacao_topos_frios_entorno_pct": 0.5,
+        "tendencia_topos": "estavel"
+      },
+      "serie_tendencia": [
+        {
+          "horario_utc": "2026-12-19T02:40:00Z",
+          "horario_brt": "18/12/2026 23:40 BRT",
+          "brilho_local": 101.9,
+          "cobertura_local_pct": 61.9,
+          "topos_frios_local_pct": 1.9,
+          "topos_frios_entorno_pct": 3.4
+        },
+        {
+          "horario_utc": "2026-12-19T03:00:00Z",
+          "horario_brt": "19/12/2026 00:00 BRT",
+          "brilho_local": 104.4,
+          "cobertura_local_pct": 66.4,
+          "topos_frios_local_pct": 0.1,
+          "topos_frios_entorno_pct": 2.1
+        },
+        {
+          "horario_utc": "2026-12-19T03:10:00Z",
+          "horario_brt": "19/12/2026 00:10 BRT",
+          "brilho_local": 105.2,
+          "cobertura_local_pct": 67.0,
+          "topos_frios_local_pct": 0.1,
+          "topos_frios_entorno_pct": 2.1
+        },
+        {
+          "horario_utc": "2026-12-19T03:20:00Z",
+          "horario_brt": "19/12/2026 00:20 BRT",
+          "brilho_local": 105.9,
+          "cobertura_local_pct": 68.5,
+          "topos_frios_local_pct": 0.1,
+          "topos_frios_entorno_pct": 2.5
+        },
+        {
+          "horario_utc": "2026-12-19T03:30:00Z",
+          "horario_brt": "19/12/2026 00:30 BRT",
+          "brilho_local": 104.9,
+          "cobertura_local_pct": 67.9,
+          "topos_frios_local_pct": 0.3,
+          "topos_frios_entorno_pct": 3.0
+        },
+        {
+          "horario_utc": "2026-12-19T03:40:00Z",
+          "horario_brt": "19/12/2026 00:40 BRT",
+          "brilho_local": 105.8,
+          "cobertura_local_pct": 72.4,
+          "topos_frios_local_pct": 2.4,
+          "topos_frios_entorno_pct": 3.9
+        }
+      ]
+    },
+    "IV": {
+      "sigla": "IV",
+      "nome": "Infravermelho Termal",
+      "banda": "GOES-19 Banda 13 (10,3 µm)",
+      "uso": "principal_nebulosidade_tendencia",
+      "satelite_produto": "GOES",
+      "area": "SE",
+      "horario_utc": "2026-12-19T03:40:00Z",
+      "horario_brt": "19/12/2026 00:40 BRT",
+      "idade_minutos": 17.0,
+      "desatualizado": false,
+      "caminho_local": "img/satelite/goes_se_iv.jpg",
+      "dimensoes_px": "1000x778",
+      "tamanho_bytes": 200335,
+      "status_coleta": "ok",
+      "via_coleta": "direto",
+      "erro": null,
+      "roi_local": {
+        "cobertura_nuvens_pct": 65.5,
+        "fracao_topos_frios_pct": 7.8,
+        "fracao_topos_muito_frios_pct": 2.3,
+        "brilho_medio_0_255": 120.4,
+        "brilho_p90_0_255": 151.0
+      },
+      "roi_entorno": {
+        "cobertura_nuvens_pct": 56.3,
+        "fracao_topos_frios_pct": 7.4,
+        "fracao_topos_muito_frios_pct": 1.7,
+        "brilho_medio_0_255": 117.5,
+        "brilho_p90_0_255": 151.0
+      },
+      "quadrantes_entorno": null,
+      "tendencia": {
+        "janela_minutos": 60,
+        "quadros_analisados": 6,
+        "variacao_brilho_local": 2.3,
+        "variacao_topos_frios_local_pct": 0.3,
+        "variacao_topos_frios_entorno_pct": -0.4,
+        "tendencia_topos": "estavel"
+      },
+      "serie_tendencia": [
+        {
+          "horario_utc": "2026-12-19T02:40:00Z",
+          "horario_brt": "18/12/2026 23:40 BRT",
+          "brilho_local": 118.1,
+          "cobertura_local_pct": 55.2,
+          "topos_frios_local_pct": 7.5,
+          "topos_frios_entorno_pct": 7.8
+        },
+        {
+          "horario_utc": "2026-12-19T03:00:00Z",
+          "horario_brt": "19/12/2026 00:00 BRT",
+          "brilho_local": 118.2,
+          "cobertura_local_pct": 58.9,
+          "topos_frios_local_pct": 5.2,
+          "topos_frios_entorno_pct": 6.1
+        },
+        {
+          "horario_utc": "2026-12-19T03:10:00Z",
+          "horario_brt": "19/12/2026 00:10 BRT",
+          "brilho_local": 119.1,
+          "cobertura_local_pct": 60.7,
+          "topos_frios_local_pct": 4.9,
+          "topos_frios_entorno_pct": 5.7
+        },
+        {
+          "horario_utc": "2026-12-19T03:20:00Z",
+          "horario_brt": "19/12/2026 00:20 BRT",
+          "brilho_local": 118.5,
+          "cobertura_local_pct": 61.9,
+          "topos_frios_local_pct": 5.1,
+          "topos_frios_entorno_pct": 6.1
+        },
+        {
+          "horario_utc": "2026-12-19T03:30:00Z",
+          "horario_brt": "19/12/2026 00:30 BRT",
+          "brilho_local": 118.8,
+          "cobertura_local_pct": 60.1,
+          "topos_frios_local_pct": 5.8,
+          "topos_frios_entorno_pct": 6.5
+        },
+        {
+          "horario_utc": "2026-12-19T03:40:00Z",
+          "horario_brt": "19/12/2026 00:40 BRT",
+          "brilho_local": 120.4,
+          "cobertura_local_pct": 65.5,
+          "topos_frios_local_pct": 7.8,
+          "topos_frios_entorno_pct": 7.4
+        }
+      ]
+    },
+    "VP": {
+      "sigla": "VP",
+      "nome": "Vapor d'Água Realçado",
+      "banda": "GOES-19 Banda 08 (6,2 µm realçada)",
+      "uso": "apoio_umidade_media_troposfera",
+      "satelite_produto": "GOES",
+      "area": "SE",
+      "horario_utc": "2026-12-19T03:40:00Z",
+      "horario_brt": "19/12/2026 00:40 BRT",
+      "idade_minutos": 17.0,
+      "desatualizado": false,
+      "caminho_local": "img/satelite/goes_se_vp.jpg",
+      "dimensoes_px": "1000x778",
+      "tamanho_bytes": 274442,
+      "status_coleta": "ok",
+      "via_coleta": "direto",
+      "erro": null,
+      "roi_local": {
+        "umidade_media_troposfera": "moderada",
+        "fracao_muito_umido_pct": 0.0,
+        "fracao_umido_pct": 0.0,
+        "fracao_moderado_pct": 100.0,
+        "fracao_seco_pct": 0.0,
+        "brilho_medio_0_255": 155.9
+      },
+      "roi_entorno": {
+        "umidade_media_troposfera": "moderada",
+        "fracao_muito_umido_pct": 0.0,
+        "fracao_umido_pct": 1.0,
+        "fracao_moderado_pct": 99.0,
+        "fracao_seco_pct": 0.0,
+        "brilho_medio_0_255": 153.1
+      },
+      "quadrantes_entorno": null,
+      "tendencia": {
+        "janela_minutos": 60,
+        "quadros_analisados": 6,
+        "variacao_brilho_local": 0.3,
+        "tendencia_umidade": "estavel"
+      },
+      "serie_tendencia": [
+        {
+          "horario_utc": "2026-12-19T02:40:00Z",
+          "horario_brt": "18/12/2026 23:40 BRT",
+          "brilho_local": 155.6,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:00:00Z",
+          "horario_brt": "19/12/2026 00:00 BRT",
+          "brilho_local": 155.8,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:10:00Z",
+          "horario_brt": "19/12/2026 00:10 BRT",
+          "brilho_local": 156.0,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:20:00Z",
+          "horario_brt": "19/12/2026 00:20 BRT",
+          "brilho_local": 156.1,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:30:00Z",
+          "horario_brt": "19/12/2026 00:30 BRT",
+          "brilho_local": 156.1,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:40:00Z",
+          "horario_brt": "19/12/2026 00:40 BRT",
+          "brilho_local": 155.9,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        }
+      ]
+    },
+    "VA": {
+      "sigla": "VA",
+      "nome": "Vapor d'Água",
+      "banda": "GOES-19 Banda 08 (6,2 µm)",
+      "uso": "apoio_umidade_media_troposfera",
+      "satelite_produto": "GOES",
+      "area": "SE",
+      "horario_utc": "2026-12-19T03:40:00Z",
+      "horario_brt": "19/12/2026 00:40 BRT",
+      "idade_minutos": 17.0,
+      "desatualizado": false,
+      "caminho_local": "img/satelite/goes_se_va.jpg",
+      "dimensoes_px": "1000x778",
+      "tamanho_bytes": 174962,
+      "status_coleta": "ok",
+      "via_coleta": "direto",
+      "erro": null,
+      "roi_local": {
+        "umidade_media_troposfera": "moderada",
+        "brilho_medio_0_255": 133.3,
+        "fracao_umido_pct": 8.2
+      },
+      "roi_entorno": {
+        "umidade_media_troposfera": "moderada",
+        "brilho_medio_0_255": 129.6,
+        "fracao_umido_pct": 8.2
+      },
+      "quadrantes_entorno": null,
+      "tendencia": {
+        "janela_minutos": 60,
+        "quadros_analisados": 6,
+        "variacao_brilho_local": -0.7,
+        "tendencia_umidade": "estavel"
+      },
+      "serie_tendencia": [
+        {
+          "horario_utc": "2026-12-19T02:40:00Z",
+          "horario_brt": "18/12/2026 23:40 BRT",
+          "brilho_local": 134.0,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:00:00Z",
+          "horario_brt": "19/12/2026 00:00 BRT",
+          "brilho_local": 133.6,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:10:00Z",
+          "horario_brt": "19/12/2026 00:10 BRT",
+          "brilho_local": 132.9,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:20:00Z",
+          "horario_brt": "19/12/2026 00:20 BRT",
+          "brilho_local": 132.3,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:30:00Z",
+          "horario_brt": "19/12/2026 00:30 BRT",
+          "brilho_local": 132.5,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:40:00Z",
+          "horario_brt": "19/12/2026 00:40 BRT",
+          "brilho_local": 133.3,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        }
+      ]
+    },
+    "VI": {
+      "sigla": "VI",
+      "nome": "Visível",
+      "banda": "GOES-19 Banda 02 (0,64 µm — diurno)",
+      "uso": "apoio_diurno_nebulosidade_baixa",
+      "satelite_produto": "GOES",
+      "area": "SE",
+      "horario_utc": "2026-12-19T03:40:00Z",
+      "horario_brt": "19/12/2026 00:40 BRT",
+      "idade_minutos": 17.0,
+      "desatualizado": false,
+      "caminho_local": "img/satelite/goes_se_vi.jpg",
+      "dimensoes_px": "1000x778",
+      "tamanho_bytes": 87993,
+      "status_coleta": "ok",
+      "via_coleta": "direto",
+      "erro": null,
+      "roi_local": {
+        "disponivel_para_analise": false,
+        "status_diurno": "noturno_indisponivel",
+        "elevacao_solar_graus": -42.2,
+        "motivo_indisponivel": "Canal Visível (Banda 02) indisponível no período noturno ou crepúsculo (sem iluminação solar).",
+        "cobertura_nuvens_pct": null,
+        "brilho_medio_0_255": 4.6
+      },
+      "roi_entorno": {
+        "disponivel_para_analise": false,
+        "status_diurno": "noturno_indisponivel",
+        "elevacao_solar_graus": -42.2,
+        "motivo_indisponivel": "Canal Visível (Banda 02) indisponível no período noturno ou crepúsculo (sem iluminação solar).",
+        "cobertura_nuvens_pct": null,
+        "brilho_medio_0_255": 4.6
+      },
+      "quadrantes_entorno": null,
+      "tendencia": {
+        "janela_minutos": 60,
+        "quadros_analisados": 6
+      },
+      "serie_tendencia": [
+        {
+          "horario_utc": "2026-12-19T02:40:00Z",
+          "horario_brt": "18/12/2026 23:40 BRT",
+          "brilho_local": 4.6,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:00:00Z",
+          "horario_brt": "19/12/2026 00:00 BRT",
+          "brilho_local": 4.6,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:10:00Z",
+          "horario_brt": "19/12/2026 00:10 BRT",
+          "brilho_local": 4.6,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:20:00Z",
+          "horario_brt": "19/12/2026 00:20 BRT",
+          "brilho_local": 4.6,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:30:00Z",
+          "horario_brt": "19/12/2026 00:30 BRT",
+          "brilho_local": 4.6,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-19T03:40:00Z",
+          "horario_brt": "19/12/2026 00:40 BRT",
+          "brilho_local": 4.6,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        }
+      ]
+    }
+  },
+  "produtos_outras_areas": {
+    "GOESIM": {
+      "nome": "GOES + SIMSAT",
+      "areas_disponiveis": [
+        "BR"
+      ],
+      "parametros_disponiveis": [
+        "CH (Chuva)"
+      ],
+      "motivo": "Produto disponível apenas para área BR (não possui recorte SE nem os 5 canais espectrais)."
+    },
+    "SATELITE": {
+      "nome": "SATÉLITE + COSMO",
+      "areas_disponiveis": [
+        "AS"
+      ],
+      "parametros_disponiveis": [
+        "P",
+        "v10",
+        "v200",
+        "v500",
+        "v700",
+        "v850"
+      ],
+      "motivo": "Produto disponível apenas para América do Sul (AS) com sobreposição de vento/pressão COSMO (não possui recorte SE)."
+    }
+  },
+  "resumo_observacional": {
+    "observacao_atual_valida": true,
+    "aviso_desatualizado": null,
+    "nebulosidade_local": "muitas nuvens",
+    "cobertura_nuvens_local_pct": 72.4,
+    "classe_topo_predominante": "topo_morno",
+    "calibracao_temperatura": "classes_relativas_escala_inmet",
+    "tendencia_topos_60m": "estavel",
+    "nucleos_entorno": "sem_nucleos_relevantes",
+    "quadrante_mais_ativo": null,
+    "umidade_media_troposfera": "moderada",
+    "comparacao_modelos_1_3h": "confirma",
+    "texto_resumo": "GOES-19 (19/12/2026 00:40 BRT): muitas nuvens sobre Rio das Ostras (~72% de cobertura estimada, classe predominante 'topo morno'), com topos estáveis na última hora; sem núcleos convectivos profundos sobre Rio das Ostras ou no entorno imediato. O canal de vapor d'água indica umidade moderada em média troposfera. O satélite confirma o cenário mais estável indicado pelo VIME/boletim para as próximas 1 a 3 horas. (Canal Visível indisponível no período noturno.)",
+    "modelo_1_3h_referencia": {
+      "vime_chuva_1_3h_mm": 0.0,
+      "vime_fonte": "VIME COSMO 2,8 km (2026-12-18H12:00)",
+      "boletim_turno_atual": "Madrugada",
+      "boletim_turno_chuva_mm": 0.7
+    }
+  }
+}
