@@ -51,9 +51,18 @@
     "umidade": 84,
     "temperatura_prev": "24",
     "sensacao_termica": "23",
-    "hora_atual": "2026-12-18T05:00:00.000Z"
+    "hora_atual": "2026-12-18T08:00:00.000Z"
   },
   "proximos_dias": [
+    {
+      "data_atual": "20",
+      "semana_dia": "Dom",
+      "probabilidade_chuva": 40,
+      "temperatura_max": "34",
+      "temperatura_min": "25",
+      "umidade": 66,
+      "indice_uv": 13
+    },
     {
       "data_atual": "21",
       "semana_dia": "Seg",
@@ -93,15 +102,6 @@
     {
       "data_atual": "25",
       "semana_dia": "Sex",
-      "probabilidade_chuva": null,
-      "temperatura_max": null,
-      "temperatura_min": null,
-      "umidade": null,
-      "indice_uv": null
-    },
-    {
-      "data_atual": "26",
-      "semana_dia": "Sáb",
       "probabilidade_chuva": null,
       "temperatura_max": null,
       "temperatura_min": null,
