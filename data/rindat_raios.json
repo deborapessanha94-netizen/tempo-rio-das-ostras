@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "19/12/2026 20h30min",
-  "coletado_em_brt": "19/12/2026 20:30",
-  "coletado_em_utc": "2026-12-19T23:30:54.475107+00:00",
+  "rindat_atualizacao": "19/12/2026 20h45min",
+  "coletado_em_brt": "19/12/2026 20:55",
+  "coletado_em_utc": "2026-12-19T23:55:29.018124+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -23,7 +23,7 @@
   "nivel_titulo": "Instabilidades elétricas detectadas na região (30 a 50 km)",
   "nivel_descricao": "Raios registrados na última hora no entorno regional, sem núcleo imediato sobre a área urbana de Rio das Ostras.",
   "tendencia_50km": "Estável",
-  "intensidade_15km": "Fraca",
+  "intensidade_15km": "Sem atividade",
   "intensidade_30km": "Fraca",
   "intensidade_50km": "Fraca",
   "intensidade_100km": "Moderada",
@@ -31,20 +31,20 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 5.2,
+    "cobertura_15min_100km_pct": 2.7,
     "cobertura_60min_15km_pct": 0.0,
-    "cobertura_60min_30km_pct": 2.7,
-    "cobertura_60min_50km_pct": 11.1,
-    "cobertura_60min_100km_pct": 26.7
+    "cobertura_60min_30km_pct": 1.8,
+    "cobertura_60min_50km_pct": 6.2,
+    "cobertura_60min_100km_pct": 21.3
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 55.0,
-    "direcao": "SSE",
-    "azimute": 149.0,
-    "lat": -22.9508,
-    "lon": -41.6684,
+    "dist_km": 78.2,
+    "direcao": "SSW",
+    "azimute": 192.3,
+    "lat": -23.2136,
+    "lon": -42.1078,
     "janela": "Últimos 15 min",
-    "referencia": "Armação dos Búzios"
+    "referencia": "Cabo Frio"
   },
   "foco_mais_proximo_60min": {
     "dist_km": 24.7,
@@ -64,6 +64,22 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 2.7,
+      "ativa_15km": false,
+      "ativa_30km": false,
+      "ativa_50km": false,
+      "mais_proximo_km": 78.2,
+      "mais_proximo_dir": "SSW",
+      "mais_proximo_ref": "Cabo Frio"
+    },
+    {
+      "id": "15_30",
+      "layer": "raios0030",
+      "label": "15 a 30 min atrás",
+      "cor_hex": "#EAB308",
+      "cobertura_15km_pct": 0.0,
+      "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 0.0,
       "cobertura_100km_pct": 5.2,
       "ativa_15km": false,
       "ativa_30km": false,
@@ -73,10 +89,10 @@
       "mais_proximo_ref": "Armação dos Búzios"
     },
     {
-      "id": "15_30",
-      "layer": "raios0030",
-      "label": "15 a 30 min atrás",
-      "cor_hex": "#EAB308",
+      "id": "30_45",
+      "layer": "raios0045",
+      "label": "30 a 45 min atrás",
+      "cor_hex": "#16A34A",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.6,
@@ -89,10 +105,10 @@
       "mais_proximo_ref": "Armação dos Búzios"
     },
     {
-      "id": "30_45",
-      "layer": "raios0045",
-      "label": "30 a 45 min atrás",
-      "cor_hex": "#16A34A",
+      "id": "45_60",
+      "layer": "raios0060",
+      "label": "45 a 60 min atrás",
+      "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 1.8,
       "cobertura_50km_pct": 5.6,
@@ -102,22 +118,6 @@
       "ativa_50km": true,
       "mais_proximo_km": 24.7,
       "mais_proximo_dir": "SE",
-      "mais_proximo_ref": "Armação dos Búzios"
-    },
-    {
-      "id": "45_60",
-      "layer": "raios0060",
-      "label": "45 a 60 min atrás",
-      "cor_hex": "#06B6D4",
-      "cobertura_15km_pct": 0.0,
-      "cobertura_30km_pct": 1.4,
-      "cobertura_50km_pct": 10.6,
-      "cobertura_100km_pct": 16.0,
-      "ativa_15km": false,
-      "ativa_30km": true,
-      "ativa_50km": true,
-      "mais_proximo_km": 26.3,
-      "mais_proximo_dir": "ESE",
       "mais_proximo_ref": "Armação dos Búzios"
     }
   ],
@@ -131,8 +131,8 @@
       "direcao_ro": "Local",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -142,24 +142,11 @@
       "lon": -41.3244,
       "dist_ro_km": 107.1,
       "direcao_ro": "NE",
-      "cobertura_15min_pct": 33.1,
-      "cobertura_60min_pct": 97.1,
+      "cobertura_15min_pct": 43.4,
+      "cobertura_60min_pct": 97.8,
       "intensidade": "Moderada",
       "intensidade_nivel": 2,
       "status": "Ativa (15 min)"
-    },
-    {
-      "nome": "Araruama",
-      "regiao": "Região dos Lagos",
-      "lat": -22.8728,
-      "lon": -42.3431,
-      "dist_ro_km": 56.1,
-      "direcao_ro": "SW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Moderada",
-      "intensidade_nivel": 2,
-      "status": "Sem registros"
     },
     {
       "nome": "Armação dos Búzios",
@@ -173,32 +160,6 @@
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
       "status": "Última hora"
-    },
-    {
-      "nome": "Barra de São João",
-      "regiao": "Divisa Sul",
-      "lat": -22.596,
-      "lon": -41.994,
-      "dist_ro_km": 9.2,
-      "direcao_ro": "SSW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Sem registros"
-    },
-    {
-      "nome": "Macaé",
-      "regiao": "Norte Fluminense",
-      "lat": -22.3708,
-      "lon": -41.7869,
-      "dist_ro_km": 23.8,
-      "direcao_ro": "NE",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Sem registros"
     },
     {
       "nome": "São Pedro da Aldeia",
@@ -240,6 +201,19 @@
       "status": "Sem registros"
     },
     {
+      "nome": "Araruama",
+      "regiao": "Região dos Lagos",
+      "lat": -22.8728,
+      "lon": -42.3431,
+      "dist_ro_km": 56.1,
+      "direcao_ro": "SW",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Fraca",
+      "intensidade_nivel": 1,
+      "status": "Sem registros"
+    },
+    {
       "nome": "Nova Friburgo",
       "regiao": "Região Serrana",
       "lat": -22.2819,
@@ -250,6 +224,32 @@
       "cobertura_60min_pct": 0.0,
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Barra de São João",
+      "regiao": "Divisa Sul",
+      "lat": -22.596,
+      "lon": -41.994,
+      "dist_ro_km": 9.2,
+      "direcao_ro": "SSW",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Macaé",
+      "regiao": "Norte Fluminense",
+      "lat": -22.3708,
+      "lon": -41.7869,
+      "dist_ro_km": 23.8,
+      "direcao_ro": "NE",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -285,9 +285,9 @@
     "menor_distancia_ref": "Casimiro de Abreu",
     "menor_distancia_hora": "16:45",
     "primeiro_registro_ativo": "04:45",
-    "ultimo_registro_ativo": "20:30",
-    "total_leituras": 16,
-    "leituras_com_raios": 6
+    "ultimo_registro_ativo": "20:45",
+    "total_leituras": 17,
+    "leituras_com_raios": 7
   },
   "historico_hoje": [
     {
@@ -577,6 +577,25 @@
       "municipios_ativos_15min": [
         "Campos dos Goytacazes"
       ]
+    },
+    {
+      "data_iso": "2026-12-19",
+      "data_br": "19/12/2026",
+      "hora_brt": "20:45",
+      "rindat_atualizacao": "19/12/2026 20h45min",
+      "nivel_risco": "OBSERVAÇÃO",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Fraca",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 6.2,
+      "mais_proximo_km": 78.2,
+      "mais_proximo_dir": "SSW",
+      "mais_proximo_ref": "Cabo Frio",
+      "municipios_ativos_15min": [
+        "Campos dos Goytacazes"
+      ]
     }
   ],
   "historico_7d": [
@@ -597,9 +616,9 @@
       "menor_distancia_ref": "Casimiro de Abreu",
       "menor_distancia_hora": "16:45",
       "primeiro_registro_ativo": "04:45",
-      "ultimo_registro_ativo": "20:30",
-      "total_leituras": 16,
-      "leituras_com_raios": 6
+      "ultimo_registro_ativo": "20:45",
+      "total_leituras": 17,
+      "leituras_com_raios": 7
     },
     {
       "data_iso": "2026-12-18",
