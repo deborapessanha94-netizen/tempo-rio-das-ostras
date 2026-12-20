@@ -73,6 +73,8 @@ import {
   fetchChmMeteoromarinhaLive,
   ChmMeteoceanDataset,
   fetchChmMeteoceanLive,
+  CemadenGeoRiskDataset,
+  fetchCemadenGeoRiskLive,
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
@@ -148,6 +150,7 @@ import { LightningRindatSection } from './components/LightningRindatSection';
 import { SatelliteInmetSection } from './components/SatelliteInmetSection';
 import { SynopticChartsComparison } from './components/SynopticChartsComparison';
 import { ChmMarineForecastSection } from './components/ChmMarineForecastSection';
+import { GeoRiskCemadenSection } from './components/GeoRiskCemadenSection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
@@ -577,6 +580,7 @@ export default function App() {
   const [chmCartas, setChmCartas] = useState<ChmCartasDataset | null>(null);
   const [chmMeteoromarinha, setChmMeteoromarinha] = useState<ChmMeteoromarinhaDataset | null>(null);
   const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
+  const [cemadenGeoRisk, setCemadenGeoRisk] = useState<CemadenGeoRiskDataset | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
@@ -870,7 +874,7 @@ export default function App() {
     } catch {}
     return 'cptec';
   });
-  const [cemadenSubView, setCemadenSubView] = useState<'sintese' | 'nacional' | 'mapas'>('sintese');
+  const [cemadenSubView, setCemadenSubView] = useState<'sintese' | 'georisk' | 'nacional' | 'mapas'>('sintese');
 
   const [alertaFiltroLocal, setAlertaFiltroLocal] = useState<'todos' | 'ostras' | 'outros'>('todos');
   const [panoramaSlideIdx, setPanoramaSlideIdx] = useState(0);
@@ -940,6 +944,9 @@ export default function App() {
     fetchChmMeteoceanLive().then((res) => {
       if (alive && res) setChmMeteocean(res);
     }).catch(() => {});
+    fetchCemadenGeoRiskLive().then((res) => {
+      if (alive && res) setCemadenGeoRisk(res);
+    }).catch(() => {});
     return () => { alive = false; };
   }, []);
 
@@ -959,7 +966,7 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive, chmLive, mmLive, ocLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, chmLive, mmLive, ocLive, grLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
@@ -968,6 +975,7 @@ export default function App() {
         fetchChmCartasLive(),
         fetchChmMeteoromarinhaLive(),
         fetchChmMeteoceanLive(),
+        fetchCemadenGeoRiskLive(),
       ]);
       if (mLive) setMarinhaAvisos(mLive);
       if (inmetLive) setInmetAvisos(inmetLive);
@@ -975,6 +983,7 @@ export default function App() {
       if (chmLive) setChmCartas(chmLive);
       if (mmLive) setChmMeteoromarinha(mmLive);
       if (ocLive) setChmMeteocean(ocLive);
+      if (grLive) setCemadenGeoRisk(grLive);
       if (basinLive.ineaCheias) setIneaCheias(basinLive.ineaCheias);
       if (basinLive.ineaMacaeOstras) setIneaMacaeOstras(basinLive.ineaMacaeOstras);
       if (metaLive) {
@@ -8475,12 +8484,13 @@ export default function App() {
                 <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg w-fit">
                   {[
                     { id: 'sintese', label: 'Painel Estadual RJ & REDEC 1' },
+                    { id: 'georisk', label: 'GeoRisk (Grade Deslizamento)' },
                     { id: 'nacional', label: 'Boletim Nacional (Setores Locais)' },
                     { id: 'mapas', label: 'Mapas Nacionais & Estaduais' },
                   ].map((t) => (
                     <button
                       key={t.id}
-                      onClick={() => setCemadenSubView(t.id as 'sintese' | 'nacional' | 'mapas')}
+                      onClick={() => setCemadenSubView(t.id as 'sintese' | 'georisk' | 'nacional' | 'mapas')}
                       className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer transition-colors ${
                         cemadenSubView === t.id
                           ? 'bg-[#14213D] dark:bg-[#FF8244] text-white dark:text-[#000000] font-semibold'
@@ -8548,6 +8558,15 @@ export default function App() {
                       </div>
                     </div>
 
+                    {cemadenGeoRisk && (
+                      <GeoRiskCemadenSection
+                        data={cemadenGeoRisk}
+                        nowClockMs={nowClockMs}
+                        compact
+                        onOpenFull={() => setCemadenSubView('georisk')}
+                      />
+                    )}
+
                     <div className="pt-4 border-t border-[#E5E5E5] dark:border-[#233354]">
                       <div className="text-xs font-semibold text-[#14213D] dark:text-white mb-3">
                         REDEC 1 & Região dos Lagos — 11 Municípios Monitorados
@@ -8568,6 +8587,10 @@ export default function App() {
                       </div>
                     </div>
                   </div>
+                )}
+
+                {cemadenSubView === 'georisk' && (
+                  <GeoRiskCemadenSection data={cemadenGeoRisk} nowClockMs={nowClockMs} />
                 )}
 
                 {cemadenSubView === 'nacional' && (
@@ -8612,6 +8635,7 @@ export default function App() {
                       { title: 'CEMADEN-RJ • Risco Geológico (SVG)', src: `${SITE_BASE}/${boletimMeta?.cemaden_riscos?.mapas?.painel_rj_geo || 'img/cemaden/cemaden_rj_geo.svg'}` },
                       { title: 'CEMADEN Nacional • Risco Hidrológico', src: `${SITE_BASE}/${boletimMeta?.cemaden_riscos?.mapas?.hidrologico || 'img/cemaden/cemaden_risco_hidrologico.png'}` },
                       { title: 'CEMADEN Nacional • Risco Geológico', src: `${SITE_BASE}/${boletimMeta?.cemaden_riscos?.mapas?.geologico || 'img/cemaden/cemaden_risco_geologico.png'}` },
+                      { title: 'CEMADEN GeoRisk • Grade Hexagonal Deslizamentos (REDEC 1)', src: `${SITE_BASE}/${cemadenGeoRisk?.mapa_local || 'img/cemaden/georisk_rio_das_ostras.png'}` },
                     ].map((mp) => (
                       <div
                         key={mp.title}

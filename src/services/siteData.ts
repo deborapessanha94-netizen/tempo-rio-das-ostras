@@ -1807,3 +1807,87 @@ export async function fetchChmMeteoceanLive(): Promise<ChmMeteoceanDataset | nul
     15000
   );
 }
+
+export interface GeoRiskEntry {
+  indice_prob?: number | null;
+  nivel_codigo: string;
+  nivel_rotulo: string;
+  nivel_ordem: number;
+  cor: string;
+  prob_pontuais_pct?: number | null;
+  prob_esparsos_pct?: number | null;
+  prob_generalizados_pct?: number | null;
+}
+
+export interface GeoRiskHexCell extends GeoRiskEntry {
+  cd_hex: string;
+  area_pct_municipio: number;
+  setor_aproximado?: string;
+  centroide_lat?: number | null;
+  centroide_lon?: number | null;
+}
+
+export interface GeoRiskMunEntry extends GeoRiskEntry {
+  cd_mun: string;
+  nome: string;
+  destaque?: boolean;
+}
+
+export interface GeoRiskHorizonData {
+  dia: number;
+  rotulo: string;
+  data_previsao?: string | null;
+  ultima_atualizacao_utc?: string | null;
+  ultima_atualizacao_brt?: string | null;
+  nruntimes?: number | null;
+  fonte_chuva_observada?: string | null;
+  rio_das_ostras_grade_hex?: {
+    nivel_maximo?: GeoRiskHexCell | null;
+    nivel_predominante?: {
+      nivel_codigo: string;
+      nivel_rotulo: string;
+      nivel_ordem: number;
+      cor: string;
+      percentual_area: number;
+    } | null;
+    percentual_area_por_nivel?: Record<string, number>;
+    celulas_municipio?: GeoRiskHexCell[];
+  } | null;
+  rio_das_ostras_municipal?: (GeoRiskEntry & { cd_mun: string; nome: string }) | null;
+  regiao_imediata_macae_ro?: (GeoRiskEntry & { cd_ime: string; nome: string }) | null;
+  regiao_imediata_cabo_frio?: (GeoRiskEntry & { cd_ime: string; nome: string }) | null;
+  municipios_redec1?: GeoRiskMunEntry[];
+}
+
+export interface CemadenGeoRiskDataset {
+  schema_version: number;
+  fonte: string;
+  credito?: string;
+  portal_url?: string;
+  status_coleta: 'ok' | 'degraded_cache' | 'error' | string;
+  rota_usada?: string;
+  erro_coleta?: string | null;
+  atualizado_em_utc?: string | null;
+  atualizado_em_brt?: string | null;
+  emissao_grade_utc?: string | null;
+  emissao_grade_brt?: string | null;
+  idade_horas?: number | null;
+  desatualizado?: boolean;
+  mapa_local?: string | null;
+  horizontes?: Partial<Record<'dia_0' | 'dia_1' | 'dia_2' | 'dia_3', GeoRiskHorizonData>>;
+  cruzamento_riscos?: {
+    comparacao_atual_valida: boolean;
+    status: string;
+    rotulo: string;
+    diferencas?: string[];
+    resumo: string;
+  } | null;
+}
+
+export async function fetchCemadenGeoRiskLive(): Promise<CemadenGeoRiskDataset | null> {
+  return fetchLatestRepoJson<CemadenGeoRiskDataset>(
+    'data/cemaden_georisk.json',
+    (item) => parseIsoMs(item.atualizado_em_utc || item.emissao_grade_utc),
+    15000
+  );
+}

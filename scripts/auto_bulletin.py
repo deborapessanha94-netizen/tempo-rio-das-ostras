@@ -3643,6 +3643,21 @@ def run_auto_bulletin_pipeline():
         "vime_inmet": official_extractions.get('inmet_vime', {}),
         "atividade_raios": official_extractions.get('atividade_raios', {}),
         "satelite_goes_se": satelite_goes_se_info,
+        "cemaden_georisk": (
+            (lambda _p: (
+                (lambda _g: {
+                    "fonte": _g.get("fonte"),
+                    "status_coleta": _g.get("status_coleta"),
+                    "emissao_grade_utc": _g.get("emissao_grade_utc"),
+                    "emissao_grade_brt": _g.get("emissao_grade_brt"),
+                    "idade_horas": _g.get("idade_horas"),
+                    "desatualizado": _g.get("desatualizado", True),
+                    "d0_hex_max": ((((_g.get("horizontes") or {}).get("dia_0") or {}).get("rio_das_ostras_grade_hex") or {}).get("nivel_maximo") or {}),
+                    "d0_municipal": (((_g.get("horizontes") or {}).get("dia_0") or {}).get("rio_das_ostras_municipal") or {}),
+                    "cruzamento": _g.get("cruzamento_riscos") or {},
+                })(json.loads(open(_p, "r", encoding="utf-8").read()))
+            ) if os.path.exists(_p) else {})(os.path.join(BASE_DIR, "data", "cemaden_georisk.json"))
+        ),
         "global_nwp_info": {
             "disponivel": (official_extractions.get('global_nwp') or {}).get('disponivel', False),
             "atualizado_em": (official_extractions.get('global_nwp') or {}).get('atualizado_em'),
