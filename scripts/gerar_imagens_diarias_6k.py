@@ -606,7 +606,7 @@ def build_wind_paragraph(raw_p5, dia_resumo):
     # Se vento médio é fraco mas há rajada forte/muito forte ligada a tempestade/trovoada, contextualiza corretamente
     _ic = f"{(dia_resumo or {}).get('intensidade_chuva', '')} {(dia_resumo or {}).get('subtitulo', '')}".lower()
     if norm_w == "fracos" and raj_val >= 50 and any(k in _ic for k in ("tempestade", "trovoada", "pancada")):
-        return f"Os ventos estarão {wind_adj}, podendo ocorrer rajadas {raj_adj} de até {raj_val}\u00A0km/h durante eventuais tempestades."
+        return f"Os ventos estarão {wind_adj}, com rajadas de até {raj_val}\u00A0km/h em caso de tempestade."
 
     # Demais combinações (ex.: Ventos fracos + rajadas moderadas / moderadas a fortes / muito fortes):
     # segue literalmente o que está descrito no site
@@ -878,8 +878,14 @@ def build_daily_paragraphs_from_portal(dia_resumo, override_chuva=None):
     # Parágrafo 3: Temperaturas + Região Rural em laranja negrito
     if len(inf) > 2 and inf[2]:
         p3 = inf[2]
-        # Remove trecho intermediário de sensação térmica se deixar o parágrafo longo demais, mantendo padrão clássico
-        p3 = re.sub(r",\s*com sensação térmica variando entre a menor de \d+°C e a maior de \d+°C no pico do calor", "", p3)
+        # Remove trecho intermediário de sensação térmica (já há card dedicado) para manter texto enxuto e fonte grande
+        p3 = re.sub(r",\s*(?:com|e)\s+sensação térmica[^.]+", "", p3, flags=re.I)
+        p3 = re.sub(
+            r"^Mesmo com leve recuo em relação ao dia anterior,\s*o tempo segue quente e abafado,\s*com temperaturas variando entre\s*",
+            "O tempo segue quente e abafado, com ",
+            p3,
+            flags=re.I,
+        )
         if not p3.startswith("As ") and p3.startswith("Temperaturas"):
             p3 = "As t" + p3[1:]
         # Se o dia segue quente (máxima >= 31°C), não fala em "queda" no texto do card
