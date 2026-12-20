@@ -42,71 +42,71 @@
     "longitude": "-41.94500",
     "cidade": "Rio das Ostras",
     "uf": "RJ",
-    "probabilidade_chuva": 56,
-    "precipitacao_acumulada": "3",
+    "probabilidade_chuva": 60,
+    "precipitacao_acumulada": "6",
     "indice_uv": 13,
-    "temperatura_max": "34",
-    "temperatura_min": "23",
-    "vento": "4",
-    "umidade": 67,
-    "temperatura_prev": "25",
+    "temperatura_max": "35",
+    "temperatura_min": "26",
+    "vento": "6",
+    "umidade": 59,
+    "temperatura_prev": "26",
     "sensacao_termica": "24",
-    "hora_atual": "2026-12-19T06:00:00.000Z"
+    "hora_atual": "2026-12-19T08:00:00.000Z"
   },
   "proximos_dias": [
     {
       "data_atual": "21",
       "semana_dia": "Seg",
       "probabilidade_chuva": 5,
-      "temperatura_max": "34",
+      "temperatura_max": "35",
       "temperatura_min": "25",
-      "umidade": 62,
+      "umidade": 75,
       "indice_uv": 13
     },
     {
       "data_atual": "22",
       "semana_dia": "Ter",
       "probabilidade_chuva": 5,
-      "temperatura_max": "32",
+      "temperatura_max": "34",
       "temperatura_min": "24",
-      "umidade": 79,
+      "umidade": 69,
       "indice_uv": 13
     },
     {
       "data_atual": "23",
       "semana_dia": "Qua",
       "probabilidade_chuva": 5,
-      "temperatura_max": "33",
-      "temperatura_min": "24",
-      "umidade": 72,
+      "temperatura_max": "36",
+      "temperatura_min": "25",
+      "umidade": 52,
       "indice_uv": 13
     },
     {
       "data_atual": "24",
       "semana_dia": "Qui",
       "probabilidade_chuva": 5,
-      "temperatura_max": "33",
-      "temperatura_min": "24",
-      "umidade": 67,
-      "indice_uv": 14
+      "temperatura_max": "35",
+      "temperatura_min": "25",
+      "umidade": 52,
+      "indice_uv": 13
     },
     {
       "data_atual": "25",
       "semana_dia": "Sex",
       "probabilidade_chuva": 5,
-      "temperatura_max": "32",
-      "temperatura_min": "24",
-      "umidade": 68,
+      "temperatura_max": "36",
+      "temperatura_min": "25",
+      "umidade": 50,
       "indice_uv": 14
     },
     {
       "data_atual": "26",
       "semana_dia": "Sáb",
-      "probabilidade_chuva": null,
-      "temperatura_max": null,
-      "temperatura_min": null,
-      "umidade": null,
-      "indice_uv": null
+      "probabilidade_chuva": 5,
+      "temperatura_max": "38",
+      "temperatura_min": "25",
+      "umidade": 41,
+      "indice_uv": 14
     }
   ],
   "meteograma_multimodel": {
