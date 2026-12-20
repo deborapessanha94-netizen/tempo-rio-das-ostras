@@ -3,30 +3,35 @@
   "fonte": "INEA — RadarTool / Alerta de Cheias RJ",
   "url": "https://radartool.inea.rj.gov.br/radar-tool/",
   "endpoint": "https://radartool.inea.rj.gov.br/radar-tool/status_municipios.php",
-  "disponivel": true,
-  "status_coleta": "ok",
-  "desatualizado": false,
-  "cached_fallback": false,
+  "disponivel": false,
+  "status_coleta": "degraded_cache",
+  "desatualizado": true,
+  "cached_fallback": true,
   "estagio": "Atenção",
   "estagio_indice": 1,
-  "estagio_cor": "#ffc000",
   "estagio_ultimo_valido": "Atenção",
   "estagio_indice_ultimo_valido": 1,
   "atualizado_em": "2026-12-20T00:02:23-03:00",
   "horario_dado_utc": "2026-12-20T03:02:23Z",
   "horario_dado_brt": "20/12/2026 00:02 BRT",
-  "coletado_em_utc": "2026-12-20T03:02:18Z",
-  "coletado_em_brt": "20/12/2026 00:02 BRT",
-  "idade_minutos": 0.0,
+  "coletado_em_utc": "2026-12-20T03:55:27Z",
+  "coletado_em_brt": "20/12/2026 00:55 BRT",
+  "idade_minutos": 53.1,
   "validade_minutos": 120.0,
-  "rota_usada": "direto",
-  "erro_coleta": null,
+  "rota_usada": null,
+  "erro_coleta": "direto: <urlopen error timed out> | proxy: HTTP 403: Forbidden target host: radartool.inea.rj.gov.br",
   "tentativas_coleta": [
     {
       "rota": "direto",
-      "ok": true,
-      "http_status": 200,
-      "erro": null
+      "ok": false,
+      "http_status": null,
+      "erro": "<urlopen error timed out>"
+    },
+    {
+      "rota": "proxy",
+      "ok": false,
+      "http_status": 403,
+      "erro": "HTTP 403: Forbidden target host: radartool.inea.rj.gov.br"
     }
   ],
   "labels": [

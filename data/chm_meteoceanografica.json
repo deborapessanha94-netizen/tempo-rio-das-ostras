@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-20T02:57:54Z",
-  "atualizado_em_brt": "19/12/2026 23:57 BRT",
+  "atualizado_em_utc": "2026-12-20T03:38:11Z",
+  "atualizado_em_brt": "20/12/2026 00:38 BRT",
   "emissao_utc": "2026-12-20T02:19:00Z",
   "emissao_brt": "19/12/2026 23:19 BRT",
-  "idade_horas": 0.6,
+  "idade_horas": 1.3,
   "horizonte": {
     "inicio_utc": "2026-12-19T15:00:00Z",
     "fim_utc": "2026-12-24T09:00:00Z",
@@ -90,7 +90,7 @@
     "24h": {
       "horizonte_h": 24,
       "passos_considerados": 5,
-      "onda_min_m": 1.2,
+      "onda_min_m": 0.9,
       "onda_max_m": 1.3,
       "onda_direcao_predominante": "E",
       "vento_max_nos": 17.0,
@@ -119,7 +119,7 @@
       "horizonte_h": 72,
       "passos_considerados": 13,
       "onda_min_m": 0.8,
-      "onda_max_m": 1.3,
+      "onda_max_m": 1.5,
       "onda_direcao_predominante": "SE",
       "vento_max_nos": 18.0,
       "vento_max_kmh": 33.3,
@@ -127,7 +127,7 @@
       "vento_direcao_predominante": "NE",
       "rajada_max_nos": 24.0,
       "rajada_max_kmh": 44.4,
-      "visibilidade_min_km": 2.9
+      "visibilidade_min_km": 2.6
     }
   },
   "passos_6h": [
@@ -948,12 +948,12 @@
   ],
   "cruzamento_fontes_mar": {
     "comparacao_atual_valida": true,
-    "status": "converge",
-    "rotulo": "Convergência entre CHM (WW3), Open-Meteo Marine e CPTEC WW3",
+    "status": "diverge",
+    "rotulo": "Divergência entre fontes marítimas (peso à Marinha/CHM)",
     "referencias": {
-      "open_meteo_onda_24h_max_m": 0.92,
-      "open_meteo_onda_72h_max_m": 0.92,
-      "open_meteo_periodo_24h_medio_s": 5.5,
+      "open_meteo_onda_24h_max_m": 0.82,
+      "open_meteo_onda_72h_max_m": 0.88,
+      "open_meteo_periodo_24h_medio_s": 5.4,
       "cptec_ww3_ondas": "1,2 a 1,5 m",
       "cptec_ww3_periodo": "8 a 10 s",
       "cptec_ww3_direcao": "SE / E (Sudeste / Leste)",
@@ -961,7 +961,9 @@
       "avisos_delta_ativos": 0,
       "mare_max_hoje_m": 1.38
     },
-    "divergencias": [],
-    "resumo": "As fontes marítimas convergem para as próximas 24–72h: CHM WW3/ICON prevê ondas de 1.2 a 1.3 m em 24h (até 1.3 m em 72h, predomínio de E) e vento até 17.0 nós (31.5 km/h), em sintonia com Open-Meteo Marine (24h até 0.92 m) e CPTEC WW3 (1,2 a 1,5 m). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~6 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
+    "divergencias": [
+      "Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.5 m × Open-Meteo até 0.9 m)."
+    ],
+    "resumo": "Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.5 m × Open-Meteo até 0.9 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
   }
 }
