@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "20/12/2026 02:16",
-  "atualizacao_iso": "2026-12-20T02:16:16.080247-03:00",
+  "atualizacao_brt": "20/12/2026 02:43",
+  "atualizacao_iso": "2026-12-20T02:43:14.537239-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-20&modo=ehf",
@@ -8,10 +8,10 @@
     "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
   },
   "agora": {
-    "ic_rede_c": 25.1,
+    "ic_rede_c": 25.0,
     "temp_rede_c": 24.2,
     "ur_rede_pct": 91,
-    "sensacao_rede_c": 29.0,
+    "sensacao_rede_c": 29.1,
     "faixa_instantanea": {
       "faixa": "Conforto Térmico (< 27°C)",
       "cor": "#10B981"
@@ -41,10 +41,10 @@
       {
         "codigo": "IRIODA6",
         "nome": "Escola Jacinto (Costazul)",
-        "temp_c": 24.0,
+        "temp_c": 24.1,
         "ur_pct": 95,
-        "sensacao_c": 29.3,
-        "ic_c": 24.9,
+        "sensacao_c": 29.5,
+        "ic_c": 25.0,
         "ic_max_hoje": 26.8,
         "hora_ic_max_hoje": "00:04",
         "temp_max_hoje": 25.6,
@@ -55,7 +55,7 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-20 02:05:59",
+        "ultima_leitura": "2026-12-20 02:33:11",
         "lat": -22.527074,
         "lon": -41.957646
       },
@@ -64,7 +64,7 @@
         "nome": "Praia da Tartaruga",
         "temp_c": 24.3,
         "ur_pct": 89,
-        "sensacao_c": 28.8,
+        "sensacao_c": 29.2,
         "ic_c": 25.1,
         "ic_max_hoje": 26.8,
         "hora_ic_max_hoje": "00:04",
@@ -76,17 +76,17 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-20 02:06:06",
+        "ultima_leitura": "2026-12-20 02:33:07",
         "lat": -22.531291,
         "lon": -41.957444
       },
       {
         "codigo": "IRIODA16",
         "nome": "Cantagalo",
-        "temp_c": 24.4,
-        "ur_pct": 89,
-        "sensacao_c": 29.0,
-        "ic_c": 25.2,
+        "temp_c": 24.2,
+        "ur_pct": 90,
+        "sensacao_c": 28.7,
+        "ic_c": 25.0,
         "ic_max_hoje": 26.0,
         "hora_ic_max_hoje": "00:04",
         "temp_max_hoje": 25.1,
@@ -97,7 +97,7 @@
         "cor_pico_hoje": "#10B981",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-20 02:06:00",
+        "ultima_leitura": "2026-12-20 02:32:56",
         "lat": -22.440357,
         "lon": -41.953913
       }
@@ -1040,7 +1040,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-20 02:16"
+    "captura_brt": "2026-12-20 02:43"
   },
   "previsao_8dias_calor": [
     {
