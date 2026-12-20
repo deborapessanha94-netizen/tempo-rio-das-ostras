@@ -2,7 +2,7 @@
   "estacao": "2241036",
   "tz": "BRT",
   "fonte": "alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html",
-  "atualizado_em": "2026-12-20T20:26:24-03:00",
+  "atualizado_em": "2026-12-20T20:50:24-03:00",
   "total_30d": 38.2,
   "chuva_diaria": {
     "2026-11-06": 0.0,
@@ -52,30 +52,6 @@
     "2026-12-20": 7.4
   },
   "dados": [
-    {
-      "chuva": 0.0,
-      "chuva_15min": 0.0,
-      "chuva_1h": 0.0,
-      "chuva_4h": 0.0,
-      "chuva_24h": 0.0,
-      "chuva_96h": 0.0,
-      "chuva_30d": 0.0,
-      "datai": 202612102015,
-      "datetime_brt": "2026-12-10T20:15:00-03:00",
-      "nivel": 1.56
-    },
-    {
-      "chuva": 0.0,
-      "chuva_15min": 0.0,
-      "chuva_1h": 0.0,
-      "chuva_4h": 0.0,
-      "chuva_24h": 0.0,
-      "chuva_96h": 0.0,
-      "chuva_30d": 0.0,
-      "datai": 202612102030,
-      "datetime_brt": "2026-12-10T20:30:00-03:00",
-      "nivel": 1.56
-    },
     {
       "chuva": 0.0,
       "chuva_15min": 0.0,
@@ -11582,6 +11558,18 @@
       "chuva_30d": 38.2,
       "datai": 202612202015,
       "datetime_brt": "2026-12-20T20:15:00-03:00",
+      "nivel": 1.55
+    },
+    {
+      "chuva": 0.0,
+      "chuva_15min": 0.0,
+      "chuva_1h": 4.6,
+      "chuva_4h": 7.2,
+      "chuva_24h": 7.4,
+      "chuva_96h": 21.8,
+      "chuva_30d": 38.2,
+      "datai": 202612202030,
+      "datetime_brt": "2026-12-20T20:30:00-03:00",
       "nivel": 1.55
     }
   ]
