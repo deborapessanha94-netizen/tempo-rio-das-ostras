@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "19/12 (Sábado) a 26/12 (Sábado)",
-  "emissao": "19/12/2026 às 20:38h",
-  "emissao_iso": "2026-12-19T20:38:52-03:00",
-  "generation_epoch_ms": 1797725571230,
-  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.61 m (Status: Vigilância). Alerta Amarelo de Tempestade do INMET (nº 56771) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Domingo (20/12) e Segunda-feira (21/12), há Alerta Amarelo de Tempestade do INMET (nº 56773 e nº 56774) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 35.5 mm (e 36.1 mm nos 8 dias), com máxima alcançando 36°C.",
+  "emissao": "19/12/2026 às 21:25h",
+  "emissao_iso": "2026-12-19T21:25:42-03:00",
+  "generation_epoch_ms": 1797726342909,
+  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.61 m. Alerta Amarelo de Tempestade do INMET (nº 56771) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Domingo (20/12) e Segunda-feira (21/12), há Alerta Amarelo de Tempestade do INMET (nº 56773 e nº 56774) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 35.2 mm (e 35.8 mm nos 8 dias), com máxima alcançando 36°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
     "tem_alerta_severo": true,
     "tem_alerta_hoje": true,
-    "atualizacao_hora": "19/12/2026 às 21:09h",
+    "atualizacao_hora": "19/12/2026 às 21:30h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -587,9 +587,9 @@
     "sintese_tecnica_precisao": "Atenção para Alerta Amarelo de Tempestade nº 56771 na janela 00:00 às 24:00h: média contínua estimada em 12.4 mm com teto convectivo de até 50 mm e rajadas de 40 a 60 km/h."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "19/12/2026 às 21:03h",
-    "emissao_iso": "2026-12-19T21:03:30-03:00",
-    "generation_epoch_ms": 1797725010429,
+    "emissao": "19/12/2026 às 21:25h",
+    "emissao_iso": "2026-12-19T21:25:42-03:00",
+    "generation_epoch_ms": 1797726342909,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Satélite GOES-19 SE, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
       "media_mm": 9.0,
@@ -3685,8 +3685,8 @@
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-20T00:08:32Z",
-      "captura_brt": "2026-12-19 21:08",
+      "captura_utc": "2026-12-20T00:30:31Z",
+      "captura_brt": "2026-12-19 21:30",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -3714,11 +3714,11 @@
       "tendencia_topos_60m": "estavel",
       "umidade_media_troposfera": "moderada",
       "comparacao_modelos_1_3h": "indisponivel_cache_antigo",
-      "texto_resumo": "Coleta do satélite GOES-19/INMET temporariamente indisponível (IV: HTTP Error 403: Forbidden; TN: HTTP Error 403: Forbidden; VP: HTTP Error 403: Forbidden; VA: HTT). Mantida a última imagem válida em cache (~1216 min), sem uso como nowcast imediato."
+      "texto_resumo": "Coleta do satélite GOES-19/INMET temporariamente indisponível (TN: HTTP Error 403: Forbidden; VP: HTTP Error 403: Forbidden; IV: HTTP Error 403: Forbidden; VI: HTT). Mantida a última imagem válida em cache (~1237 min), sem uso como nowcast imediato."
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-19T21:08:32-03:00",
+      "atualizado_em": "2026-12-19T21:30:31-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -3911,7 +3911,7 @@
         "carta_atual_arquivo": "INMET_2026121812.png",
         "carta_atual_horario": "18/12 12 UTC",
         "carta_atual_emitida_utc": "2026-12-18T12:00:00+00:00",
-        "idade_horas": 36.1,
+        "idade_horas": 36.5,
         "desatualizada": true,
         "desatualizada_24h": true,
         "frente_fria_ativa_rj_delta": false,
@@ -4034,12 +4034,12 @@
             "resultado": "ok"
           }
         ],
-        "atualizado_em_utc": "2026-12-20T00:06:15Z",
-        "atualizado_em_brt": "19/12/2026 21:06 BRT",
+        "atualizado_em_utc": "2026-12-20T00:28:25Z",
+        "atualizado_em_brt": "19/12/2026 21:28 BRT",
         "horario_carta_atual_utc": "2026-12-19T12:00:00Z",
         "horario_carta_atual_brt": "19/12/2026 09:00 BRT",
         "horario_carta_atual_rotulo": "19/12 12 UTC",
-        "idade_horas": 12.1,
+        "idade_horas": 12.5,
         "desatualizada": false,
         "carta_atual": {
           "ordem": 1,
@@ -4053,7 +4053,7 @@
           "hora_utc": "12 UTC",
           "horario_utc": "2026-12-19T12:00:00Z",
           "horario_brt": "19/12/2026 09:00 BRT",
-          "idade_horas": 12.1,
+          "idade_horas": 12.5,
           "desatualizada": false,
           "dimensoes_px": "1500x2219",
           "tamanho_bytes": 157393,
@@ -4230,7 +4230,7 @@
           "hora_utc": "00 UTC",
           "horario_utc": "2026-12-19T00:00:00Z",
           "horario_brt": "18/12/2026 21:00 BRT",
-          "idade_horas": 24.1,
+          "idade_horas": 24.5,
           "desatualizada": true,
           "dimensoes_px": "1500x2219",
           "tamanho_bytes": 160973,
@@ -4414,8 +4414,8 @@
           "chm_horario": "19/12 12 UTC",
           "inmet_emitida_utc": "2026-12-18T12:00:00+00:00",
           "chm_emitida_utc": "2026-12-19T12:00:00Z",
-          "inmet_idade_horas": 36.1,
-          "chm_idade_horas": 12.1,
+          "inmet_idade_horas": 36.5,
+          "chm_idade_horas": 12.5,
           "inmet_desatualizada": true,
           "chm_desatualizada": false,
           "defasagem_ciclos_horas": 24.0,
@@ -4437,8 +4437,8 @@
         "chm_horario": "19/12 12 UTC",
         "inmet_emitida_utc": "2026-12-18T12:00:00+00:00",
         "chm_emitida_utc": "2026-12-19T12:00:00Z",
-        "inmet_idade_horas": 36.1,
-        "chm_idade_horas": 12.1,
+        "inmet_idade_horas": 36.5,
+        "chm_idade_horas": 12.5,
         "inmet_desatualizada": true,
         "chm_desatualizada": false,
         "defasagem_ciclos_horas": 24.0,
@@ -4450,6 +4450,36 @@
           "Frentes: nenhuma das duas coloca frente fria sobre o litoral do RJ/Área Delta; no CHM, a frente mais próxima está a ~1062 km (sudeste — Atlântico ao largo do RJ, movendo-se para E/NE com 5 nós).",
           "Cavados: nenhuma das duas análises oficiais destaca cavado costeiro atuando diretamente sobre Rio das Ostras."
         ]
+      },
+      "meteoromarinha_24h": {
+        "fonte": "Marinha do Brasil — CHM / SMM (Meteoromarinha 24h/48h — METAREA V)",
+        "portal_url": "https://www.marinha.mil.br/chm/dados-do-smm-meteoromarinha/previsao-24-horas",
+        "status_coleta": "ok",
+        "rota_usada": "direto",
+        "erro_coleta": null,
+        "emissao_utc": "2026-12-19T22:35:00Z",
+        "emissao_brt": "19/12/2026 19:35 BRT",
+        "validade_24h_inicio_brt": "19/12/2026 21:00 BRT",
+        "validade_24h_fim_brt": "20/12/2026 21:00 BRT",
+        "vencido": false,
+        "desatualizado": false,
+        "area_delta_texto": "VENTO NE/N 3/4. ONDAS DE SW/SE 1.0/1.5.",
+        "cruzamento": {
+          "comparacao_atual_valida": true,
+          "status": "diverge",
+          "rotulo": "Divergência / Atenção no mar (prioridade ao CHM)",
+          "referencias": {
+            "avisos_delta_ativos": 0,
+            "open_meteo_onda_24h_min_m": 0.46,
+            "open_meteo_onda_24h_max_m": 0.92,
+            "boletim_vento_max_kmh": null,
+            "boletim_rajada_max_kmh": null
+          },
+          "divergencias": [
+            "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.9 m)."
+          ],
+          "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.9 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
+        }
       }
     },
     "inea_radartool": {
@@ -4542,12 +4572,12 @@
       }
     },
     "perfil_horario_oficial_chuva": {
-      "2026-12-19T00": 0.11,
-      "2026-12-19T01": 0.14,
-      "2026-12-19T02": 0.2,
-      "2026-12-19T03": 0.2,
-      "2026-12-19T04": 0.14,
-      "2026-12-19T05": 0.11,
+      "2026-12-19T00": 0.1,
+      "2026-12-19T01": 0.13,
+      "2026-12-19T02": 0.18,
+      "2026-12-19T03": 0.18,
+      "2026-12-19T04": 0.13,
+      "2026-12-19T05": 0.1,
       "2026-12-19T06": 0.04,
       "2026-12-19T07": 0.04,
       "2026-12-19T08": 0.05,
@@ -4555,17 +4585,17 @@
       "2026-12-19T10": 0.06,
       "2026-12-19T11": 0.06,
       "2026-12-19T12": 0.0,
-      "2026-12-19T13": 0.3,
-      "2026-12-19T14": 0.48,
+      "2026-12-19T13": 0.28,
+      "2026-12-19T14": 0.45,
       "2026-12-19T15": 0.04,
-      "2026-12-19T16": 0.24,
-      "2026-12-19T17": 1.94,
-      "2026-12-19T18": 1.35,
-      "2026-12-19T19": 1.2,
-      "2026-12-19T20": 1.05,
+      "2026-12-19T16": 0.22,
+      "2026-12-19T17": 1.81,
+      "2026-12-19T18": 1.39,
+      "2026-12-19T19": 1.24,
+      "2026-12-19T20": 1.08,
       "2026-12-19T21": 0.17,
-      "2026-12-19T22": 1.59,
-      "2026-12-19T23": 2.85,
+      "2026-12-19T22": 1.65,
+      "2026-12-19T23": 2.96,
       "2026-12-20T00": 0.21,
       "2026-12-20T01": 0.09,
       "2026-12-20T02": 0.0,
@@ -5895,7 +5925,7 @@
         "chuva_1h": 0.0,
         "chuva_24h": 5.6,
         "chuva_96h": 18.8,
-        "leitura": "2026-12-19 21:00:00"
+        "leitura": "2026-12-19 21:10:00"
       },
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
@@ -6178,7 +6208,7 @@
           "cptec_multimodel_prob_pct": 50,
           "cptec_multimodel_horas": 24,
           "cptec_municipal_mm": null,
-          "cptec_municipal_prob_pct": 33,
+          "cptec_municipal_prob_pct": null,
           "cptec_municipal_valido_hoje": null,
           "cptec_prob_p05_pct": 33,
           "cptec_chuva_intensa": "Sem destaque",
@@ -6327,7 +6357,7 @@
           "cptec_multimodel_prob_pct": 20,
           "cptec_multimodel_horas": 24,
           "cptec_municipal_mm": null,
-          "cptec_municipal_prob_pct": 5,
+          "cptec_municipal_prob_pct": null,
           "cptec_municipal_valido_hoje": null,
           "cptec_prob_p05_pct": 10,
           "cptec_chuva_intensa": null,
@@ -7053,10 +7083,10 @@
     {
       "tipo": "hidrologico",
       "titulo": "Rio Jundiá (INEA)",
-      "status": "VIGILÂNCIA",
+      "status": "Vigilância",
       "badge": "success",
-      "detalhe": "Cota: 1,61 m (57% da calha • Transbordo: 2,84 m)",
-      "impacto": "Calha em regime seguro (estável), com margem de 1,23 m abaixo do transbordo. Escoamento normalizado."
+      "detalhe": "Cota: 1.61 m (Calha a 2,84 m)",
+      "impacto": "Calha em vazante contínua com escoamento normalizado. Sem risco imediato de transbordamento."
     },
     {
       "tipo": "maritimo",
@@ -7201,7 +7231,7 @@
           },
           "uv": {
             "label": "ÍNDICE UV (CPTEC)",
-            "val": "UV 13.0 (Extremo)",
+            "val": "UV 11 (Extremo)",
             "icon": "sun"
           },
           "agua_precipitavel": {
@@ -7218,11 +7248,11 @@
         "subtitulo": "Pancadas de Chuva com Raios e Trovoada (Alerta INMET nº 56774) · Rajadas até 67 km/h",
         "badge": "ALERTA / VENTO ALTO",
         "badge_tipo": "danger",
-        "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 25°C e máxima de 32°C. Consenso de 10.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas muito fortes de até 67 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+        "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 26°C e máxima de 31°C. Consenso de 10.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas muito fortes de até 67 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta).",
         "informe_populacao": [
           "Nesta segunda-feira, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas entre a tarde e a noite.",
           "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 10.0 mm no dia; probabilidade de 80%).",
-          "Temperaturas em declínio térmico, variando entre mínima de 25°C ao amanhecer e máxima contida de 32°C à tarde, com sensação térmica variando entre a menor de 28°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 23°C e 30°C.",
+          "Temperaturas em declínio térmico, variando entre mínima de 26°C ao amanhecer e máxima contida de 31°C à tarde, com sensação térmica variando entre a menor de 28°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 24°C e 29°C.",
           "A umidade relativa do ar oscila entre 74% nas horas mais quentes da tarde e 93% na madrugada (Ar Úmido).",
           "Ventos fracos de WNW rondando para ESE (4 a 6 km/h), com rajadas muito fortes de até 67 km/h na orla.",
           "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta)."
@@ -7235,7 +7265,7 @@
           },
           "temp": {
             "label": "TEMPERATURA",
-            "val": "25° a 32°C",
+            "val": "26° a 31°C",
             "icon": "thermometer"
           },
           "sensacao": {
@@ -7267,7 +7297,7 @@
           },
           "uv": {
             "label": "ÍNDICE UV (CPTEC)",
-            "val": "UV 13.0 (Extremo)",
+            "val": "UV 11 (Extremo)",
             "icon": "sun"
           },
           "agua_precipitavel": {
@@ -7359,7 +7389,7 @@
         },
         {
           "label": "Evolução Sinótica Oficial",
-          "val": "SÁBADO – 19/12/2026: Pancadas/Trovoadas (33°C) ➔ DOMINGO – 20/12/2026: Pancadas/Trovoadas (35°C) ➔ SEGUNDA-FEIRA – 21/12/2026: Pancadas/Trovoadas (32°C) ➔ TERÇA-FEIRA – 22/12/2026: Possibilidade de Chuva (31°C)"
+          "val": "SÁBADO – 19/12/2026: Pancadas/Trovoadas (33°C) ➔ DOMINGO – 20/12/2026: Pancadas/Trovoadas (35°C) ➔ SEGUNDA-FEIRA – 21/12/2026: Pancadas/Trovoadas (31°C) ➔ TERÇA-FEIRA – 22/12/2026: Possibilidade de Chuva (31°C)"
         }
       ]
     },
@@ -7687,7 +7717,7 @@
         },
         "uv": {
           "label": "ÍNDICE UV (CPTEC)",
-          "val": "UV 13.0 (Extremo)",
+          "val": "UV 11 (Extremo)",
           "icon": "sun"
         },
         "agua_precipitavel": {
@@ -7708,7 +7738,7 @@
       "badge_tipo": "danger",
       "intensidade_chuva": "Tempestade / Pancadas",
       "intensidade_vento": "Fraco (Muito fortes)",
-      "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 25°C e máxima de 32°C. Consenso de 10.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas muito fortes de até 67 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 26°C e máxima de 31°C. Consenso de 10.0 mm no dia (probabilidade de 80%) e ventos fracos com rajadas muito fortes de até 67 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-21",
         "data_br": "21/12/2026",
@@ -7772,7 +7802,7 @@
       "informe_populacao": [
         "Nesta segunda-feira, o forte aquecimento diurno somado à passagem de um cavado em médios níveis da atmosfera e à elevada umidade favorece nuvens de desenvolvimento vertical (Cumulonimbus), com pancadas de chuva e trovoadas entre a tarde e a noite.",
         "Previsão de pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 10.0 mm no dia; probabilidade de 80%).",
-        "Temperaturas em declínio térmico, variando entre mínima de 25°C ao amanhecer e máxima contida de 32°C à tarde, com sensação térmica variando entre a menor de 28°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 23°C e 30°C.",
+        "Temperaturas em declínio térmico, variando entre mínima de 26°C ao amanhecer e máxima contida de 31°C à tarde, com sensação térmica variando entre a menor de 28°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 24°C e 29°C.",
         "A umidade relativa do ar oscila entre 74% nas horas mais quentes da tarde e 93% na madrugada (Ar Úmido).",
         "Ventos fracos de WNW rondando para ESE (4 a 6 km/h), com rajadas muito fortes de até 67 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta)."
@@ -7785,7 +7815,7 @@
         },
         "temp": {
           "label": "TEMPERATURA",
-          "val": "25° a 32°C",
+          "val": "26° a 31°C",
           "icon": "thermometer"
         },
         "sensacao": {
@@ -7817,7 +7847,7 @@
         },
         "uv": {
           "label": "ÍNDICE UV (CPTEC)",
-          "val": "UV 13.0 (Extremo)",
+          "val": "UV 11 (Extremo)",
           "icon": "sun"
         },
         "agua_precipitavel": {
@@ -8732,7 +8762,7 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-20T00:05:05.396970"
+    "atualizado_em": "2026-12-20T00:27:19.635508"
   },
   "vime_inmet": {
     "vime_schema_version": 5,
@@ -11822,8 +11852,8 @@
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-20T00:08:32Z",
-    "captura_brt": "2026-12-19 21:08",
+    "captura_utc": "2026-12-20T00:30:31Z",
+    "captura_brt": "2026-12-19 21:30",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -11835,8 +11865,8 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "19/12/2026 21:09",
-    "atualizacao_iso": "2026-12-19T21:09:04.603883-03:00",
+    "atualizacao_brt": "19/12/2026 21:30",
+    "atualizacao_iso": "2026-12-19T21:30:55.996816-03:00",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
       "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-19&modo=ehf",
@@ -11844,10 +11874,10 @@
       "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
     },
     "agora": {
-      "ic_rede_c": 28.0,
+      "ic_rede_c": 27.9,
       "temp_rede_c": 26.2,
       "ur_rede_pct": 78,
-      "sensacao_rede_c": 30.4,
+      "sensacao_rede_c": 30.5,
       "faixa_instantanea": {
         "faixa": "Cuidado (27–32°C)",
         "cor": "#CA8A04"
@@ -11878,8 +11908,8 @@
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
           "temp_c": 25.5,
-          "ur_pct": 83,
-          "sensacao_c": 29.5,
+          "ur_pct": 84,
+          "sensacao_c": 30.3,
           "ic_c": 26.8,
           "ic_max_hoje": 42.1,
           "hora_ic_max_hoje": "14:04",
@@ -11891,7 +11921,7 @@
           "cor_pico_hoje": "#DC2626",
           "faixa": "Conforto Térmico (< 27°C)",
           "cor_hex": "#10B981",
-          "ultima_leitura": "2026-12-19 21:00:17",
+          "ultima_leitura": "2026-12-19 21:20:57",
           "lat": -22.531291,
           "lon": -41.957444
         },
@@ -11899,9 +11929,9 @@
           "codigo": "IRIODA16",
           "nome": "Cantagalo / Extensão do Bosque",
           "temp_c": 27.0,
-          "ur_pct": 74,
-          "sensacao_c": 31.4,
-          "ic_c": 29.2,
+          "ur_pct": 72,
+          "sensacao_c": 30.7,
+          "ic_c": 29.0,
           "ic_max_hoje": 55.0,
           "hora_ic_max_hoje": "13:44",
           "temp_max_hoje": 39.2,
@@ -11912,7 +11942,7 @@
           "cor_pico_hoje": "#991B1B",
           "faixa": "Cuidado (27–32°C)",
           "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-19 20:59:52",
+          "ultima_leitura": "2026-12-19 21:21:26",
           "lat": -22.440357,
           "lon": -41.953913
         }
@@ -11937,7 +11967,7 @@
         "horas_ge_40": 8,
         "horas_ge_44": 4,
         "t3d_media_c": 29.17,
-        "tmax_3d_media_c": 33.3,
+        "tmax_3d_media_c": 33.0,
         "ehi_sig": 0.38,
         "ehi_accl": 3.46,
         "ehf_local": 1.31,
@@ -12853,7 +12883,7 @@
           }
         ]
       },
-      "captura_brt": "2026-12-19 21:09"
+      "captura_brt": "2026-12-19 21:30"
     },
     "previsao_8dias_calor": [
       {
@@ -12869,7 +12899,7 @@
         "horas_ge_40": 8,
         "horas_ge_44": 4,
         "t3d_media_c": 29.17,
-        "tmax_3d_media_c": 33.3,
+        "tmax_3d_media_c": 33.0,
         "ehi_sig": 0.38,
         "ehi_accl": 3.46,
         "ehf_local": 1.31,
@@ -12898,7 +12928,7 @@
         "horas_ge_40": 6,
         "horas_ge_44": 3,
         "t3d_media_c": 29.0,
-        "tmax_3d_media_c": 32.7,
+        "tmax_3d_media_c": 32.3,
         "ehi_sig": 0.21,
         "ehi_accl": 3.29,
         "ehf_local": 0.69,
@@ -12917,8 +12947,8 @@
       {
         "data_iso": "2026-12-21",
         "data_br": "21/12/2026",
-        "t_min_c": 25.0,
-        "t_max_c": 32.0,
+        "t_min_c": 26.0,
+        "t_max_c": 31.0,
         "t_mean_c": 28.5,
         "ic_max_c": 37.1,
         "ic_min_c": 25.6,
@@ -12927,7 +12957,7 @@
         "horas_ge_40": 0,
         "horas_ge_44": 0,
         "t3d_media_c": 28.67,
-        "tmax_3d_media_c": 32.7,
+        "tmax_3d_media_c": 32.3,
         "ehi_sig": -0.12,
         "ehi_accl": 2.96,
         "ehf_local": 0.0,
@@ -13141,7 +13171,7 @@
     "sala_situacao": "Sala de Situação INEA",
     "titulo": "Boletim Hidrometeorológico Oficial",
     "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-    "data_coleta": "2026-12-19 21:05:54 BRT",
+    "data_coleta": "2026-12-19 21:28:04 BRT",
     "publicado_em": "19/12/2026 às 06h30",
     "boletim_desatualizado": false,
     "fonte_pdf_sha256": "104e3b74f32841ea",
@@ -13202,7 +13232,7 @@
   "inea_macae_ostras": {
     "fonte": "INEA - Sistema de Alerta de Cheias",
     "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-    "atualizacao": "19/12/2026 21:04",
+    "atualizacao": "19/12/2026 21:27",
     "bacia": "Rios Macaé e das Ostras",
     "alerta_macae": {
       "tem_elevacao_fora_limite": true,
@@ -13215,7 +13245,7 @@
           "estacao": "São Pedro",
           "codigo": "2241031",
           "tendencia": "Estável",
-          "leitura": "19/12/2026 21:00",
+          "leitura": "19/12/2026 21:15",
           "status_bruto": "ATENÇÃO",
           "status": "ATENÇÃO",
           "cor_badge": "warning",
@@ -13277,14 +13307,14 @@
           "curso_agua": "Lagoa Imboassica",
           "estacao": "Lagoa de Imboassica",
           "codigo": "BE711318",
-          "tendencia": "Descendo",
-          "leitura": "19/12/2026 19:15",
+          "tendencia": "Estável",
+          "leitura": "19/12/2026 20:15",
           "status_bruto": "ATENÇÃO",
           "status": "ATENÇÃO",
           "cor_badge": "warning",
           "fora_limite_seguranca": true,
           "nivel_atual_m": "1.1",
-          "nivel_15min_m": "1.11",
+          "nivel_15min_m": "1.1",
           "cota_atencao": "1.12 m",
           "cota_alerta": "1.28 m",
           "cota_transborda": "1.60 m",
@@ -13368,7 +13398,7 @@
           "estacao": "São Romão",
           "codigo": "BE712682",
           "tendencia": "Estável",
-          "leitura": "19/12/2026 19:00",
+          "leitura": "19/12/2026 20:00",
           "status_bruto": "ATENÇÃO",
           "status": "ATENÇÃO",
           "cor_badge": "warning",
@@ -13389,7 +13419,7 @@
           "estacao": "Galdinópolis",
           "codigo": "BE7135F4",
           "tendencia": "Estável",
-          "leitura": "19/12/2026 19:00",
+          "leitura": "19/12/2026 20:00",
           "status_bruto": "ATENÇÃO",
           "status": "ATENÇÃO",
           "cor_badge": "warning",
@@ -13400,8 +13430,8 @@
           "cota_alerta": "2.18 m",
           "cota_transborda": "2.72 m",
           "porcentagem_calha": 24,
-          "chuva_24h_mm": "0.2",
-          "chuva_96h_mm": "17.2",
+          "chuva_24h_mm": "0.6",
+          "chuva_96h_mm": "17.6",
           "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE7135F420.html"
         }
       ]
@@ -13412,20 +13442,20 @@
         "curso_agua": "rio Jundiá",
         "estacao": "Jundiá",
         "tendencia": "Estável",
-        "leitura": "19/12/2026 20:45",
+        "leitura": "19/12/2026 21:00",
         "status_bruto": "VIGILÂNCIA",
         "status": "VIGILÂNCIA",
         "cor_badge": "success",
         "fora_limite_seguranca": false,
         "codigo": "2241036",
-        "nivel_atual_m": "1.61",
-        "nivel_15min_m": "1.61",
+        "nivel_atual_m": "1.60",
+        "nivel_15min_m": "1.60",
         "cota_atencao": "1.99 m",
         "cota_alerta": "2.27 m",
         "cota_transborda": "2.84 m",
-        "porcentagem_calha": 57,
-        "chuva_24h_mm": "0.2",
-        "chuva_96h_mm": "30.8",
+        "porcentagem_calha": 56,
+        "chuva_24h_mm": "0.0",
+        "chuva_96h_mm": "0.0",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
       }
     ],
@@ -13435,20 +13465,20 @@
         "curso_agua": "rio Jundiá",
         "estacao": "Jundiá",
         "tendencia": "Estável",
-        "leitura": "19/12/2026 20:45",
+        "leitura": "19/12/2026 21:00",
         "status_bruto": "VIGILÂNCIA",
         "status": "VIGILÂNCIA",
         "cor_badge": "success",
         "fora_limite_seguranca": false,
         "codigo": "2241036",
-        "nivel_atual_m": "1.61",
-        "nivel_15min_m": "1.61",
+        "nivel_atual_m": "1.60",
+        "nivel_15min_m": "1.60",
         "cota_atencao": "1.99 m",
         "cota_alerta": "2.27 m",
         "cota_transborda": "2.84 m",
-        "porcentagem_calha": 57,
-        "chuva_24h_mm": "0.2",
-        "chuva_96h_mm": "30.8",
+        "porcentagem_calha": 56,
+        "chuva_24h_mm": "0.0",
+        "chuva_96h_mm": "0.0",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
       },
       {
@@ -13457,7 +13487,7 @@
         "estacao": "São Pedro",
         "codigo": "2241031",
         "tendencia": "Estável",
-        "leitura": "19/12/2026 21:00",
+        "leitura": "19/12/2026 21:15",
         "status_bruto": "ATENÇÃO",
         "status": "ATENÇÃO",
         "cor_badge": "warning",
@@ -13471,6 +13501,27 @@
         "chuva_24h_mm": "0.2",
         "chuva_96h_mm": "19.6",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103120.html"
+      },
+      {
+        "municipio": "Macaé",
+        "curso_agua": "rio São Pedro",
+        "estacao": "Glicério",
+        "codigo": "221342030",
+        "tendencia": "Estável",
+        "leitura": "13/11/2026 07:15",
+        "status_bruto": "ATENÇÃO",
+        "status": "ATENÇÃO",
+        "cor_badge": "warning",
+        "fora_limite_seguranca": true,
+        "nivel_atual_m": "-",
+        "nivel_15min_m": "-",
+        "cota_atencao": "3.43 m",
+        "cota_alerta": "3.92 m",
+        "cota_transborda": "4.90 m",
+        "porcentagem_calha": null,
+        "chuva_24h_mm": "0",
+        "chuva_96h_mm": "0",
+        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/22134203020.html"
       },
       {
         "municipio": "Nova Friburgo",
@@ -13516,27 +13567,6 @@
       },
       {
         "municipio": "Macaé",
-        "curso_agua": "rio São Pedro",
-        "estacao": "Glicério",
-        "codigo": "221342030",
-        "tendencia": "Estável",
-        "leitura": "13/11/2026 07:15",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "-",
-        "nivel_15min_m": "-",
-        "cota_atencao": "3.43 m",
-        "cota_alerta": "3.92 m",
-        "cota_transborda": "4.90 m",
-        "porcentagem_calha": null,
-        "chuva_24h_mm": "0",
-        "chuva_96h_mm": "0",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/22134203020.html"
-      },
-      {
-        "municipio": "Macaé",
         "curso_agua": "rio Sana",
         "estacao": "Barra do Sana",
         "codigo": "BE708480",
@@ -13561,14 +13591,14 @@
         "curso_agua": "Lagoa Imboassica",
         "estacao": "Lagoa de Imboassica",
         "codigo": "BE711318",
-        "tendencia": "Descendo",
-        "leitura": "19/12/2026 19:15",
+        "tendencia": "Estável",
+        "leitura": "19/12/2026 20:15",
         "status_bruto": "ATENÇÃO",
         "status": "ATENÇÃO",
         "cor_badge": "warning",
         "fora_limite_seguranca": true,
         "nivel_atual_m": "1.1",
-        "nivel_15min_m": "1.11",
+        "nivel_15min_m": "1.1",
         "cota_atencao": "1.12 m",
         "cota_alerta": "1.28 m",
         "cota_transborda": "1.60 m",
@@ -13583,7 +13613,7 @@
         "estacao": "São Romão",
         "codigo": "BE712682",
         "tendencia": "Estável",
-        "leitura": "19/12/2026 19:00",
+        "leitura": "19/12/2026 20:00",
         "status_bruto": "ATENÇÃO",
         "status": "ATENÇÃO",
         "cor_badge": "warning",
@@ -13604,7 +13634,7 @@
         "estacao": "Galdinópolis",
         "codigo": "BE7135F4",
         "tendencia": "Estável",
-        "leitura": "19/12/2026 19:00",
+        "leitura": "19/12/2026 20:00",
         "status_bruto": "ATENÇÃO",
         "status": "ATENÇÃO",
         "cor_badge": "warning",
@@ -13615,8 +13645,8 @@
         "cota_alerta": "2.18 m",
         "cota_transborda": "2.72 m",
         "porcentagem_calha": 24,
-        "chuva_24h_mm": "0.2",
-        "chuva_96h_mm": "17.2",
+        "chuva_24h_mm": "0.6",
+        "chuva_96h_mm": "17.6",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE7135F420.html"
       },
       {
@@ -13643,7 +13673,7 @@
     ]
   },
   "orla_condicoes": {
-    "atualizacao": "2026-12-19T21:06:53-03:00",
+    "atualizacao": "2026-12-19T21:29:03-03:00",
     "possui_previsao_por_dia": true,
     "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)",
     "status_geral": "Sem avisos de mau tempo vigentes na orla",
@@ -14260,7 +14290,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-19 00z",
-    "atualizacao": "19/12/2026 21:05",
+    "atualizacao": "19/12/2026 21:27",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -14346,7 +14376,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "20/12/2026",
-    "atualizacao": "19/12/2026 21:05",
+    "atualizacao": "19/12/2026 21:27",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/20-12-2026-previsao-de-riscos-geo-hidrologicos",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -14523,7 +14553,7 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-20T00:06:52.857297",
+    "atualizado_em": "2026-12-20T00:29:03.599740",
     "proxima_mare": {
       "tipo": "BAIXA-MAR",
       "hora": "05:30",
@@ -14763,29 +14793,11 @@
       "temperatura_min": "23",
       "vento": "4",
       "umidade": 67,
-      "temperatura_prev": "33",
+      "temperatura_prev": "31",
       "sensacao_termica": "28",
-      "hora_atual": "2026-12-19T23:00:00.000Z"
+      "hora_atual": "2026-12-20T00:00:00.000Z"
     },
     "proximos_dias": [
-      {
-        "data_atual": "20",
-        "semana_dia": "Dom",
-        "probabilidade_chuva": 33,
-        "temperatura_max": "33",
-        "temperatura_min": "25",
-        "umidade": 70,
-        "indice_uv": 13
-      },
-      {
-        "data_atual": "21",
-        "semana_dia": "Seg",
-        "probabilidade_chuva": 5,
-        "temperatura_max": "34",
-        "temperatura_min": "25",
-        "umidade": 62,
-        "indice_uv": 13
-      },
       {
         "data_atual": "22",
         "semana_dia": "Ter",
@@ -14821,6 +14833,24 @@
         "temperatura_min": "24",
         "umidade": 68,
         "indice_uv": 14
+      },
+      {
+        "data_atual": "26",
+        "semana_dia": "Sáb",
+        "probabilidade_chuva": null,
+        "temperatura_max": null,
+        "temperatura_min": null,
+        "umidade": null,
+        "indice_uv": null
+      },
+      {
+        "data_atual": "27",
+        "semana_dia": "Dom",
+        "probabilidade_chuva": null,
+        "temperatura_max": null,
+        "temperatura_min": null,
+        "umidade": null,
+        "indice_uv": null
       }
     ],
     "tem_meteograma_multimodel": true,
@@ -14891,7 +14921,7 @@
       "risco_sab": "NORMAL",
       "risco_dom": "NORMAL",
       "risco_seg": "NORMAL",
-      "impactos": "Monitoramento da calha do Rio Jundiá (1,61 m); calha em regime seguro de vazante contínua com escoamento livre.",
+      "impactos": "Monitoramento da calha do Rio Jundiá (1.61 m); calha em regime seguro de vazante contínua com escoamento livre.",
       "acoes": "Monitoramento contínuo das áreas ribeirinhas e prontidão técnica preventiva."
     },
     {

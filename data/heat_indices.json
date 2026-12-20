@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "19/12/2026 21:09",
-  "atualizacao_iso": "2026-12-19T21:09:04.603883-03:00",
+  "atualizacao_brt": "19/12/2026 21:30",
+  "atualizacao_iso": "2026-12-19T21:30:55.996816-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-19&modo=ehf",
@@ -8,10 +8,10 @@
     "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
   },
   "agora": {
-    "ic_rede_c": 28.0,
+    "ic_rede_c": 27.9,
     "temp_rede_c": 26.2,
     "ur_rede_pct": 78,
-    "sensacao_rede_c": 30.4,
+    "sensacao_rede_c": 30.5,
     "faixa_instantanea": {
       "faixa": "Cuidado (27–32°C)",
       "cor": "#CA8A04"
@@ -42,8 +42,8 @@
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
         "temp_c": 25.5,
-        "ur_pct": 83,
-        "sensacao_c": 29.5,
+        "ur_pct": 84,
+        "sensacao_c": 30.3,
         "ic_c": 26.8,
         "ic_max_hoje": 42.1,
         "hora_ic_max_hoje": "14:04",
@@ -55,7 +55,7 @@
         "cor_pico_hoje": "#DC2626",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-19 21:00:17",
+        "ultima_leitura": "2026-12-19 21:20:57",
         "lat": -22.531291,
         "lon": -41.957444
       },
@@ -63,9 +63,9 @@
         "codigo": "IRIODA16",
         "nome": "Cantagalo / Extensão do Bosque",
         "temp_c": 27.0,
-        "ur_pct": 74,
-        "sensacao_c": 31.4,
-        "ic_c": 29.2,
+        "ur_pct": 72,
+        "sensacao_c": 30.7,
+        "ic_c": 29.0,
         "ic_max_hoje": 55.0,
         "hora_ic_max_hoje": "13:44",
         "temp_max_hoje": 39.2,
@@ -76,7 +76,7 @@
         "cor_pico_hoje": "#991B1B",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-19 20:59:52",
+        "ultima_leitura": "2026-12-19 21:21:26",
         "lat": -22.440357,
         "lon": -41.953913
       }
@@ -101,7 +101,7 @@
       "horas_ge_40": 8,
       "horas_ge_44": 4,
       "t3d_media_c": 29.17,
-      "tmax_3d_media_c": 33.3,
+      "tmax_3d_media_c": 33.0,
       "ehi_sig": 0.38,
       "ehi_accl": 3.46,
       "ehf_local": 1.31,
@@ -1017,7 +1017,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-19 21:09"
+    "captura_brt": "2026-12-19 21:30"
   },
   "previsao_8dias_calor": [
     {
@@ -1033,7 +1033,7 @@
       "horas_ge_40": 8,
       "horas_ge_44": 4,
       "t3d_media_c": 29.17,
-      "tmax_3d_media_c": 33.3,
+      "tmax_3d_media_c": 33.0,
       "ehi_sig": 0.38,
       "ehi_accl": 3.46,
       "ehf_local": 1.31,
@@ -1062,7 +1062,7 @@
       "horas_ge_40": 6,
       "horas_ge_44": 3,
       "t3d_media_c": 29.0,
-      "tmax_3d_media_c": 32.7,
+      "tmax_3d_media_c": 32.3,
       "ehi_sig": 0.21,
       "ehi_accl": 3.29,
       "ehf_local": 0.69,
@@ -1081,8 +1081,8 @@
     {
       "data_iso": "2026-12-21",
       "data_br": "21/12/2026",
-      "t_min_c": 25.0,
-      "t_max_c": 32.0,
+      "t_min_c": 26.0,
+      "t_max_c": 31.0,
       "t_mean_c": 28.5,
       "ic_max_c": 37.1,
       "ic_min_c": 25.6,
@@ -1091,7 +1091,7 @@
       "horas_ge_40": 0,
       "horas_ge_44": 0,
       "t3d_media_c": 28.67,
-      "tmax_3d_media_c": 32.7,
+      "tmax_3d_media_c": 32.3,
       "ehi_sig": -0.12,
       "ehi_accl": 2.96,
       "ehf_local": 0.0,

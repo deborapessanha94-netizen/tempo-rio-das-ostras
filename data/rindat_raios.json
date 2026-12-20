@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "19/12/2026 21h00min",
-  "coletado_em_brt": "19/12/2026 21:14",
-  "coletado_em_utc": "2026-12-20T00:14:03.177118+00:00",
+  "rindat_atualizacao": "19/12/2026 21h15min",
+  "coletado_em_brt": "19/12/2026 21:16",
+  "coletado_em_utc": "2026-12-20T00:16:58.665980+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -19,10 +19,10 @@
     "lat": -22.5269,
     "lon": -41.945
   },
-  "nivel_risco": "OBSERVAÇÃO",
-  "nivel_titulo": "Instabilidades elétricas detectadas na região (30 a 50 km)",
-  "nivel_descricao": "Raios registrados na última hora no entorno regional, sem núcleo imediato sobre a área urbana de Rio das Ostras.",
-  "tendencia_50km": "Estável",
+  "nivel_risco": "NORMAL",
+  "nivel_titulo": "Sem atividade elétrica na última hora (raio de 50 km)",
+  "nivel_descricao": "A rede RINDAT não detectou descargas atmosféricas próximas a Rio das Ostras nos últimos 60 minutos.",
+  "tendencia_50km": "Sem atividade",
   "intensidade_15km": "Sem atividade",
   "intensidade_30km": "Fraca",
   "intensidade_50km": "Fraca",
@@ -31,27 +31,27 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 4.4,
+    "cobertura_15min_100km_pct": 4.2,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
-    "cobertura_60min_50km_pct": 0.6,
-    "cobertura_60min_100km_pct": 15.5
+    "cobertura_60min_50km_pct": 0.0,
+    "cobertura_60min_100km_pct": 12.9
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 69.4,
-    "direcao": "SSW",
-    "azimute": 193.9,
-    "lat": -23.1328,
-    "lon": -42.1078,
+    "dist_km": 70.5,
+    "direcao": "NNW",
+    "azimute": 330.3,
+    "lat": -21.9762,
+    "lon": -42.2836,
     "janela": "Últimos 15 min",
-    "referencia": "Cabo Frio"
+    "referencia": "Nova Friburgo"
   },
   "foco_mais_proximo_60min": {
-    "dist_km": 45.0,
+    "dist_km": 55.0,
     "direcao": "SSE",
-    "azimute": 148.0,
-    "lat": -22.8698,
-    "lon": -41.7123,
+    "azimute": 149.0,
+    "lat": -22.9508,
+    "lon": -41.6684,
     "janela": "Última hora",
     "referencia": "Armação dos Búzios"
   },
@@ -64,6 +64,22 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 4.2,
+      "ativa_15km": false,
+      "ativa_30km": false,
+      "ativa_50km": false,
+      "mais_proximo_km": 70.5,
+      "mais_proximo_dir": "NNW",
+      "mais_proximo_ref": "Nova Friburgo"
+    },
+    {
+      "id": "15_30",
+      "layer": "raios0030",
+      "label": "15 a 30 min atrás",
+      "cor_hex": "#EAB308",
+      "cobertura_15km_pct": 0.0,
+      "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 0.0,
       "cobertura_100km_pct": 4.4,
       "ativa_15km": false,
       "ativa_30km": false,
@@ -73,10 +89,10 @@
       "mais_proximo_ref": "Cabo Frio"
     },
     {
-      "id": "15_30",
-      "layer": "raios0030",
-      "label": "15 a 30 min atrás",
-      "cor_hex": "#EAB308",
+      "id": "30_45",
+      "layer": "raios0045",
+      "label": "30 a 45 min atrás",
+      "cor_hex": "#16A34A",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
@@ -89,10 +105,10 @@
       "mais_proximo_ref": "Cabo Frio"
     },
     {
-      "id": "30_45",
-      "layer": "raios0045",
-      "label": "30 a 45 min atrás",
-      "cor_hex": "#16A34A",
+      "id": "45_60",
+      "layer": "raios0060",
+      "label": "45 a 60 min atrás",
+      "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
@@ -101,22 +117,6 @@
       "ativa_30km": false,
       "ativa_50km": false,
       "mais_proximo_km": 55.0,
-      "mais_proximo_dir": "SSE",
-      "mais_proximo_ref": "Armação dos Búzios"
-    },
-    {
-      "id": "45_60",
-      "layer": "raios0060",
-      "label": "45 a 60 min atrás",
-      "cor_hex": "#06B6D4",
-      "cobertura_15km_pct": 0.0,
-      "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 0.6,
-      "cobertura_100km_pct": 9.7,
-      "ativa_15km": false,
-      "ativa_30km": false,
-      "ativa_50km": true,
-      "mais_proximo_km": 45.0,
       "mais_proximo_dir": "SSE",
       "mais_proximo_ref": "Armação dos Búzios"
     }
@@ -142,8 +142,8 @@
       "lon": -41.3244,
       "dist_ro_km": 107.1,
       "direcao_ro": "NE",
-      "cobertura_15min_pct": 61.0,
-      "cobertura_60min_pct": 94.1,
+      "cobertura_15min_pct": 71.3,
+      "cobertura_60min_pct": 79.4,
       "intensidade": "Moderada",
       "intensidade_nivel": 2,
       "status": "Ativa (15 min)"
@@ -286,7 +286,7 @@
     "menor_distancia_hora": "16:45",
     "primeiro_registro_ativo": "04:45",
     "ultimo_registro_ativo": "21:00",
-    "total_leituras": 17,
+    "total_leituras": 18,
     "leituras_com_raios": 7
   },
   "historico_hoje": [
@@ -596,6 +596,25 @@
       "municipios_ativos_15min": [
         "Campos dos Goytacazes"
       ]
+    },
+    {
+      "data_iso": "2026-12-19",
+      "data_br": "19/12/2026",
+      "hora_brt": "21:15",
+      "rindat_atualizacao": "19/12/2026 21h15min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Fraca",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 70.5,
+      "mais_proximo_dir": "NNW",
+      "mais_proximo_ref": "Nova Friburgo",
+      "municipios_ativos_15min": [
+        "Campos dos Goytacazes"
+      ]
     }
   ],
   "historico_7d": [
@@ -617,7 +636,7 @@
       "menor_distancia_hora": "16:45",
       "primeiro_registro_ativo": "04:45",
       "ultimo_registro_ativo": "21:00",
-      "total_leituras": 17,
+      "total_leituras": 18,
       "leituras_com_raios": 7
     },
     {
