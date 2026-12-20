@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "20/12/2026 13h30min",
-  "coletado_em_brt": "20/12/2026 13:33",
-  "coletado_em_utc": "2026-12-20T16:33:20.881089+00:00",
+  "rindat_atualizacao": "20/12/2026 13h45min",
+  "coletado_em_brt": "20/12/2026 13:57",
+  "coletado_em_utc": "2026-12-20T16:57:06.892742+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -31,27 +31,27 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 0.0,
+    "cobertura_15min_100km_pct": 0.1,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 0.0,
-    "cobertura_60min_100km_pct": 0.0
+    "cobertura_60min_100km_pct": 0.1
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 164.1,
+    "dist_km": 97.1,
     "direcao": "WNW",
-    "azimute": 303.3,
-    "lat": -21.711,
-    "lon": -43.2724,
+    "azimute": 293.3,
+    "lat": -22.1798,
+    "lon": -42.811,
     "janela": "Últimos 15 min",
     "referencia": "Nova Friburgo"
   },
   "foco_mais_proximo_60min": {
-    "dist_km": 129.2,
+    "dist_km": 97.1,
     "direcao": "WNW",
-    "azimute": 284.0,
-    "lat": -22.2408,
-    "lon": -43.1625,
+    "azimute": 293.3,
+    "lat": -22.1798,
+    "lon": -42.811,
     "janela": "Última hora",
     "referencia": "Nova Friburgo"
   },
@@ -64,11 +64,11 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 0.0,
+      "cobertura_100km_pct": 0.1,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 164.1,
+      "mais_proximo_km": 97.1,
       "mais_proximo_dir": "WNW",
       "mais_proximo_ref": "Nova Friburgo"
     },
@@ -84,7 +84,7 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 129.2,
+      "mais_proximo_km": 164.1,
       "mais_proximo_dir": "WNW",
       "mais_proximo_ref": "Nova Friburgo"
     },
@@ -100,7 +100,7 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 153.4,
+      "mais_proximo_km": 129.2,
       "mais_proximo_dir": "WNW",
       "mais_proximo_ref": "Nova Friburgo"
     },
@@ -116,7 +116,7 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 137.9,
+      "mais_proximo_km": 153.4,
       "mais_proximo_dir": "WNW",
       "mais_proximo_ref": "Nova Friburgo"
     }
@@ -133,6 +133,19 @@
       "cobertura_60min_pct": 0.0,
       "intensidade": "Sem atividade",
       "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Nova Friburgo",
+      "regiao": "Região Serrana",
+      "lat": -22.2819,
+      "lon": -42.5311,
+      "dist_ro_km": 66.1,
+      "direcao_ro": "WNW",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Fraca",
+      "intensidade_nivel": 1,
       "status": "Sem registros"
     },
     {
@@ -240,19 +253,6 @@
       "status": "Sem registros"
     },
     {
-      "nome": "Nova Friburgo",
-      "regiao": "Região Serrana",
-      "lat": -22.2819,
-      "lon": -42.5311,
-      "dist_ro_km": 66.1,
-      "direcao_ro": "WNW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Sem registros"
-    },
-    {
       "nome": "Campos dos Goytacazes",
       "regiao": "Norte Fluminense",
       "lat": -21.7545,
@@ -286,7 +286,7 @@
     "menor_distancia_hora": "02:15",
     "primeiro_registro_ativo": null,
     "ultimo_registro_ativo": null,
-    "total_leituras": 8,
+    "total_leituras": 9,
     "leituras_com_raios": 0
   },
   "historico_hoje": [
@@ -425,6 +425,23 @@
       "mais_proximo_dir": "WNW",
       "mais_proximo_ref": "Nova Friburgo",
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-20",
+      "data_br": "20/12/2026",
+      "hora_brt": "13:45",
+      "rindat_atualizacao": "20/12/2026 13h45min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Sem atividade",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 97.1,
+      "mais_proximo_dir": "WNW",
+      "mais_proximo_ref": "Nova Friburgo",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -446,7 +463,7 @@
       "menor_distancia_hora": "02:15",
       "primeiro_registro_ativo": null,
       "ultimo_registro_ativo": null,
-      "total_leituras": 8,
+      "total_leituras": 9,
       "leituras_com_raios": 0
     },
     {

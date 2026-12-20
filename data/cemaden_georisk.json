@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-20T16:34:49Z",
-  "atualizado_em_brt": "20/12/2026 13:34 BRT",
-  "emissao_grade_utc": "2026-12-20T16:27:00Z",
-  "emissao_grade_brt": "20/12/2026 13:27 BRT",
-  "idade_horas": 0.1,
+  "atualizado_em_utc": "2026-12-20T16:58:53Z",
+  "atualizado_em_brt": "20/12/2026 13:58 BRT",
+  "emissao_grade_utc": "2026-12-20T16:37:00Z",
+  "emissao_grade_brt": "20/12/2026 13:37 BRT",
+  "idade_horas": 0.4,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -397,9 +397,9 @@
       "dia": 1,
       "rotulo": "Amanhã (D+1)",
       "data_previsao": "2026-12-21",
-      "ultima_atualizacao_utc": "2026-12-20T16:12:00Z",
-      "ultima_atualizacao_brt": "20/12/2026 13:12 BRT",
-      "nruntimes": 18,
+      "ultima_atualizacao_utc": "2026-12-20T16:37:00Z",
+      "ultima_atualizacao_brt": "20/12/2026 13:37 BRT",
+      "nruntimes": 19,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -488,7 +488,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.31,
+        "indice_prob": 0.32,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -515,7 +515,7 @@
           "cd_mun": "3305505",
           "nome": "Saquarema",
           "destaque": false,
-          "indice_prob": 0.38,
+          "indice_prob": 0.39,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -528,7 +528,7 @@
           "cd_mun": "3300209",
           "nome": "Araruama",
           "destaque": false,
-          "indice_prob": 0.31,
+          "indice_prob": 0.32,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
