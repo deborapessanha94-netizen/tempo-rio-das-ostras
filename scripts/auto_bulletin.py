@@ -2873,7 +2873,12 @@ def run_auto_bulletin_pipeline():
         cyclone_clause = " associada a um ciclone extratropical em alto-mar" if cyclone_ctx else ""
 
         if codigo == 'pos_frontal':
-            if chuva_tot >= 4.0 or len(alerts_d) > 0 or inea_tem_chuva:
+            if d['t_max'] >= 30:
+                if chuva_tot >= 4.0 or len(alerts_d) > 0 or inea_tem_chuva:
+                    t1 = f"{pron} {dia_nome}, áreas de instabilidade associadas à passagem da frente fria pelo oceano{cyclone_clause} mantêm elevada umidade ({vento_faixa}), com variação de nuvens, tempo quente e abafado e pancadas de chuva{' acompanhadas de raios e trovoadas' if has_thunder else ''}."
+                else:
+                    t1 = f"{pron} {dia_nome}, a umidade vinda do oceano após a passagem da frente fria pelo mar{cyclone_clause} ({vento_faixa}) mantém o tempo quente e abafado, com variação de nuvens e possibilidade de chuva isolada."
+            elif chuva_tot >= 4.0 or len(alerts_d) > 0 or inea_tem_chuva:
                 t1 = f"{pron} {dia_nome}, a atuação do sistema pós-frontal (retaguarda da frente fria{cyclone_clause}) mantém ventos persistentes do quadrante Sul/Sudoeste ({vento_faixa}) transportando umidade do oceano para a costa, com predomínio de céu nublado a encoberto, chuva recorrente e declínio térmico."
             else:
                 t1 = f"{pron} {dia_nome}, a massa de ar frio e úmido na retaguarda da frente fria (sistema pós-frontal{cyclone_clause}) direciona ventos marítimos ({vento_faixa}) para o litoral, mantendo grande variação de nuvens, chance de chuvisco isolado e temperaturas mais amenas."
@@ -3036,7 +3041,9 @@ def run_auto_bulletin_pipeline():
         inmet_tende = sys_info['inmet_tende']
         delta_tmax = sys_info['delta_tmax']
         amp_t = t_max - t_min
-        if 'declínio' in inmet_tende or delta_tmax <= -3 or (sys_cod == 'pos_frontal' and 'elevação' not in inmet_tende):
+        if t_max >= 31 and t_min >= 24 and ('declínio' in inmet_tende or delta_tmax <= -2 or sys_cod == 'pos_frontal'):
+            t3_cab = f"Mesmo com leve recuo em relação ao dia anterior, o tempo segue quente e abafado, com temperaturas variando entre mínima de {t_min:.0f}°C ao amanhecer e máxima de {t_max:.0f}°C à tarde"
+        elif t_max < 31 and ('declínio' in inmet_tende or delta_tmax <= -3 or (sys_cod == 'pos_frontal' and 'elevação' not in inmet_tende)):
             t3_cab = f"Temperaturas em declínio térmico, variando entre mínima de {t_min:.0f}°C ao amanhecer e máxima contida de {t_max:.0f}°C à tarde"
         elif 'estável' in inmet_tende or (abs(delta_tmax) <= 1 and amp_t <= 6):
             t3_cab = f"Temperaturas estáveis ao longo do dia, oscilando entre mínima de {t_min:.0f}°C ao amanhecer e máxima de {t_max:.0f}°C à tarde"

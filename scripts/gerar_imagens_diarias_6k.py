@@ -380,24 +380,35 @@ def simplify_overview(raw, dia_resumo):
         flags=re.I,
     )
 
+    # Detecta se o dia permanece quente (Tmax >= 30°C) para nunca falar em "ar mais frio" / "queda nas temperaturas" com 32°C+
+    _tmax_day = None
+    _pilar_t = str(((dia_resumo or {}).get("pilares") or {}).get("temp", {}).get("val") or "")
+    _mt = re.search(r"a\s*(\d+(?:[.,]\d+)?)\s*°?C", _pilar_t, re.I)
+    if _mt:
+        try:
+            _tmax_day = float(_mt.group(1).replace(",", "."))
+        except Exception:
+            _tmax_day = None
+    _dia_quente = (_tmax_day is not None and _tmax_day >= 30.0)
+
     # 2. Substituições ordenadas (mais específicas primeiro) mantendo TODO o conteúdo original
     replacements = [
-        # Sistemas pós-frontais
+        # Sistemas pós-frontais (se Tmax >= 30°C, evita falar em "ar mais frio")
         (
             r"a atuação do sistema pós-frontal \(retaguarda da frente fria\)",
-            "o ar mais frio que fica após a passagem da frente fria",
+            "a umidade vinda do mar após a passagem da frente fria" if _dia_quente else "o ar mais frio que fica após a passagem da frente fria",
         ),
         (
             r"a atuação do sistema pós-frontal",
-            "o ar mais frio que fica após a passagem da frente fria",
+            "a umidade vinda do mar após a passagem da frente fria" if _dia_quente else "o ar mais frio que fica após a passagem da frente fria",
         ),
         (
             r"a massa de ar frio e úmido na retaguarda da frente fria \(sistema pós-frontal\)",
-            "o ar frio e úmido que fica após a passagem da frente fria",
+            "a umidade vinda do mar após a passagem da frente fria" if _dia_quente else "o ar frio e úmido que fica após a passagem da frente fria",
         ),
         (
             r"a massa de ar frio e úmido na retaguarda da frente fria",
-            "o ar frio e úmido que fica após a passagem da frente fria",
+            "a umidade vinda do mar após a passagem da frente fria" if _dia_quente else "o ar frio e úmido que fica após a passagem da frente fria",
         ),
         (
             r"o afastamento do sistema pós-frontal para o oceano e o ingresso de uma massa de ar mais estável associada à alta pressão migratória",
@@ -490,7 +501,7 @@ def simplify_overview(raw, dia_resumo):
         (r"a circulação de umidade vinda do oceano com ventos costeiros", "a umidade vinda do mar com ventos"),
         (r"associada a perturbações em superfície", "junto a áreas de instabilidade"),
         # Vocabulário técnico geral -> acessível sem perder significado
-        (r"\bdeclínio térmico\b", "queda nas temperaturas"),
+        (r"\bdeclínio térmico\b", "tempo abafado" if _dia_quente else "queda nas temperaturas"),
         (r"\belevação térmica\b", "subida nas temperaturas"),
         (r"\balívio térmico\b", "clima mais ameno"),
         (r"\baumento da nebulosidade\b", "aumento de nuvens"),
@@ -591,6 +602,11 @@ def build_wind_paragraph(raw_p5, dia_resumo):
     # Ex.: Ventos fracos + rajadas fracas a moderadas (até 24 km/h) -> "fracos a moderados, com rajadas de até 24 km/h."
     if norm_w == "fracos" and norm_r == "fracos a moderados":
         return f"Os ventos estarão fracos a moderados, com rajadas de até {raj_val}\u00A0km/h."
+
+    # Se vento médio é fraco mas há rajada forte/muito forte ligada a tempestade/trovoada, contextualiza corretamente
+    _ic = f"{(dia_resumo or {}).get('intensidade_chuva', '')} {(dia_resumo or {}).get('subtitulo', '')}".lower()
+    if norm_w == "fracos" and raj_val >= 50 and any(k in _ic for k in ("tempestade", "trovoada", "pancada")):
+        return f"Os ventos estarão {wind_adj}, podendo ocorrer rajadas {raj_adj} de até {raj_val}\u00A0km/h durante eventuais tempestades."
 
     # Demais combinações (ex.: Ventos fracos + rajadas moderadas / moderadas a fortes / muito fortes):
     # segue literalmente o que está descrito no site
@@ -866,11 +882,24 @@ def build_daily_paragraphs_from_portal(dia_resumo, override_chuva=None):
         p3 = re.sub(r",\s*com sensação térmica variando entre a menor de \d+°C e a maior de \d+°C no pico do calor", "", p3)
         if not p3.startswith("As ") and p3.startswith("Temperaturas"):
             p3 = "As t" + p3[1:]
+        # Se o dia segue quente (máxima >= 31°C), não fala em "queda" no texto do card
+        _m_p3_max = re.search(r"máxima(?:\s+contida)?\s+de\s+(\d+(?:[.,]\d+)?)\s*°?C", p3, re.I)
+        _p3_quente = bool(_m_p3_max and float(_m_p3_max.group(1).replace(",", ".")) >= 31.0)
         # Linguagem simples com concordância natural
-        p3 = re.sub(r"^As temperaturas em declínio térmico,?\s*", "As temperaturas ficam em queda, ", p3, flags=re.I)
+        if _p3_quente:
+            p3 = re.sub(
+                r"^As temperaturas em declínio térmico,?\s*",
+                "O tempo segue quente e abafado, com temperaturas ",
+                p3,
+                flags=re.I,
+            )
+            p3 = re.sub(r"em declínio térmico,?\s*", "seguem elevadas, ", p3, flags=re.I)
+            p3 = re.sub(r"declínio térmico", "tempo abafado", p3, flags=re.I)
+        else:
+            p3 = re.sub(r"^As temperaturas em declínio térmico,?\s*", "As temperaturas ficam em queda, ", p3, flags=re.I)
+            p3 = re.sub(r"em declínio térmico,?\s*", "em queda, ", p3, flags=re.I)
+            p3 = re.sub(r"declínio térmico", "queda de temperatura", p3, flags=re.I)
         p3 = re.sub(r"^As temperaturas estáveis\b", "As temperaturas ficam estáveis", p3, flags=re.I)
-        p3 = re.sub(r"em declínio térmico,?\s*", "em queda, ", p3, flags=re.I)
-        p3 = re.sub(r"declínio térmico", "queda de temperatura", p3, flags=re.I)
         p3 = re.sub(r"máxima contida", "máxima", p3, flags=re.I)
         p3 = re.sub(r"\bmínima de\b", "mínima de", p3)
         p3 = p3.replace("região rural", "**região rural**")

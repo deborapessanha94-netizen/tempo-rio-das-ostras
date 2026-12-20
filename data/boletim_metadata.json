@@ -7645,9 +7645,9 @@
       "sensacao_max": 34,
       "sensacao_faixa": "27° a 34°C",
       "informe_populacao": [
-        "Nesta segunda-feira, a atuação do sistema pós-frontal (retaguarda da frente fria) mantém ventos persistentes do quadrante Sul/Sudoeste (de S-SE rondando para NE-E/NE-S) transportando umidade do oceano para a costa, com predomínio de céu nublado a encoberto, chuva recorrente e declínio térmico.",
+        "Nesta segunda-feira, áreas de instabilidade associadas à passagem da frente fria pelo oceano mantêm elevada umidade (de S-SE rondando para NE-E/NE-S), com variação de nuvens, tempo quente e abafado e pancadas de chuva acompanhadas de raios e trovoadas.",
         "Previsão de chuva pós-frontal, com pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (consenso de 10.0 mm no dia; probabilidade de 80%).",
-        "Temperaturas em declínio térmico, variando entre mínima de 26°C ao amanhecer e máxima contida de 32°C à tarde, com sensação térmica variando entre a menor de 27°C e a maior de 34°C no pico do calor. Na região rural, oscilam entre 24°C e 30°C.",
+        "Mesmo com leve recuo em relação ao dia anterior, o tempo segue quente e abafado, com temperaturas variando entre mínima de 26°C ao amanhecer e máxima de 32°C à tarde, e sensação térmica podendo alcançar 42°C no pico do calor. Na região rural, oscilam entre 24°C e 30°C.",
         "A umidade relativa do ar oscila entre 76% nas horas mais quentes da tarde e 98% na madrugada (Ar Muito Úmido).",
         "Ventos fracos de S-SE rondando para NE-E (3 a 7 km/h), com rajadas muito fortes de até 67 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos da Marinha do Brasil vigentes na Área Delta)."
@@ -7665,9 +7665,9 @@
         },
         "sensacao": {
           "label": "SENSAÇÃO TÉRMICA",
-          "val": "Menor: 27°C • Maior: 34°C",
-          "sensacao_min": 27,
-          "sensacao_max": 34,
+          "val": "Menor: 26°C • Maior: 42°C",
+          "sensacao_min": 26,
+          "sensacao_max": 42,
           "icon": "flame"
         },
         "umid": {
