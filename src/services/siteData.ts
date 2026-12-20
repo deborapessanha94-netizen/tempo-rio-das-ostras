@@ -1891,3 +1891,124 @@ export async function fetchCemadenGeoRiskLive(): Promise<CemadenGeoRiskDataset |
     15000
   );
 }
+
+export interface ReindescHumanDamages {
+  obitos?: number | string | null;
+  feridos?: number | string | null;
+  desabrigados?: number | string | null;
+  desalojados?: number | string | null;
+  desaparecidos?: number | string | null;
+  afetados?: number | string | null;
+}
+
+export interface ReindescRecord {
+  row_id?: string | null;
+  id_ocorrencia?: number | null;
+  data_ocorrencia?: string | null;
+  horario_ocorrencia?: string | null;
+  precisao_horario?: string | null;
+  data_hora_registro?: string | null;
+  uf?: string;
+  municipio: string;
+  municipio_reindesc?: string | null;
+  codibge?: string;
+  tipologia: string;
+  tipo_evento_registrado: string;
+  categoria_principal: string;
+  categorias_presentes?: string[];
+  magnitude: string;
+  magnitude_rotulo: string;
+  precisao_espacial?: string | null;
+  localizacao?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  evento_descricao?: string | null;
+  nivel_alerta_associado?: string | null;
+  declarou_emergencia?: string | null;
+  declarou_emergencia_rotulo?: string | null;
+  area_risco_mapeada?: string | null;
+  area_risco_mapeada_rotulo?: string | null;
+  nome_rio_corrego?: string | null;
+  nivel_rio?: number | null;
+  observacoes?: string | null;
+  id_alerta?: number | null;
+  danos_humanos?: ReindescHumanDamages | null;
+}
+
+export interface ReindescStats {
+  total_registros: number;
+  por_tipologia: { Hidro: number; Geo: number; Outro?: number };
+  por_tipo: { tipo: string; total: number }[];
+  por_tipo_bruto?: { tipo: string; total: number }[];
+  por_magnitude: { GP: number; MP: number; PP: number };
+  por_ano: { ano: number; total: number; hidro: number; geo: number }[];
+  por_mes: { mes: number; rotulo: string; total: number; hidro: number; geo: number }[];
+  evento_mais_recente: ReindescRecord | null;
+  eventos_mais_graves: ReindescRecord[];
+}
+
+export interface ReindescMunicipioResumo {
+  codibge: string;
+  nome: string;
+  destaque?: boolean;
+  presente_no_reindesc: boolean;
+  total_registros: number;
+  hidro: number;
+  geo: number;
+  por_magnitude: { GP: number; MP: number; PP: number };
+  ultimo_registro_data?: string | null;
+}
+
+export interface CemadenReindescDataset {
+  schema_version: number;
+  fonte: string;
+  credito?: string;
+  portal_url?: string;
+  api_base?: string;
+  natureza_dado?: string;
+  status_coleta: 'ok' | 'degraded_cache' | 'error' | string;
+  desatualizado?: boolean;
+  rota_usada?: string;
+  verificado_em_nuvem?: boolean;
+  erro_coleta?: string | null;
+  coletado_em_utc?: string | null;
+  coletado_em_brt?: string | null;
+  tentativa_falha_em_brt?: string | null;
+  periodo_coberto?: {
+    data_inicio?: string | null;
+    data_fim_base?: string | null;
+    data_corte_efetiva?: string | null;
+    nota_corte?: string | null;
+    total_registros_brasil?: number | null;
+    municipios_rj_na_base?: number | null;
+    total_municipios_rj?: number | null;
+  } | null;
+  acesso_publico_sem_login?: boolean;
+  danos_humanos_disponiveis: boolean;
+  nota_danos_humanos?: string;
+  ressalva_completude: string;
+  rio_das_ostras: {
+    codibge: string;
+    nome: string;
+    presente_no_reindesc: boolean;
+    observacao_local?: string;
+    estatisticas: ReindescStats;
+    registros: ReindescRecord[];
+  };
+  redec1_regional: {
+    nome: string;
+    total_municipios_analisados?: number;
+    municipios_com_registros?: number;
+    estatisticas: ReindescStats;
+    resumo_por_municipio: ReindescMunicipioResumo[];
+    registros: ReindescRecord[];
+  };
+}
+
+export async function fetchCemadenReindescLive(): Promise<CemadenReindescDataset | null> {
+  return fetchLatestRepoJson<CemadenReindescDataset>(
+    'data/cemaden_reindesc.json',
+    (item) => parseIsoMs(item.coletado_em_utc),
+    15000
+  );
+}

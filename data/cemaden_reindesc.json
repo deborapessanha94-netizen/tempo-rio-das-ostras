@@ -1,0 +1,1411 @@
+{
+  "schema_version": 1,
+  "fonte": "CEMADEN / REINDESC — Registros de Eventos de Inundação e Deslizamentos",
+  "credito": "CEMADEN / MCTI — Banco Público REINDESC",
+  "portal_url": "https://reindesc.cemaden.gov.br/",
+  "api_base": "https://reindesc.cemaden.gov.br/api",
+  "natureza_dado": "historico_ocorrencias_passadas",
+  "status_coleta": "ok",
+  "desatualizado": false,
+  "rota_usada": "direto",
+  "verificado_em_nuvem": false,
+  "erro_coleta": null,
+  "coletado_em_utc": "2026-12-20T00:49:18Z",
+  "coletado_em_brt": "19/12/2026 21:49 BRT",
+  "ultima_verificacao_meta_utc": "2026-12-20T00:49:18Z",
+  "tentativas_coleta": [
+    {
+      "rota": "direto",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "rota": "direto",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "periodo_coberto": {
+    "data_inicio": "2016-01-01",
+    "data_fim_base": "2026-09-13",
+    "data_corte_efetiva": "2026-07-30",
+    "nota_corte": "Data de corte dinâmica: 90 dias antes da data atual.",
+    "total_registros_brasil": 11029,
+    "municipios_rj_na_base": 65,
+    "total_municipios_rj": 92
+  },
+  "acesso_publico_sem_login": true,
+  "danos_humanos_disponiveis": false,
+  "nota_danos_humanos": "Na API pública atual do REINDESC (/api/meta), os campos de danos humanos (óbitos, feridos, desabrigados, desalojados e afetados) constam como ainda não implementados publicamente (implemented_now: 'no'). Por isso, o portal exibe apenas os atributos efetivamente publicados na fonte (magnitude PP/MP/GP, tipologia, declaração de emergência e observações), sem estimar ou inventar vítimas.",
+  "campos_publicos_implementados": [
+    "alerta_nao_enviado",
+    "cidade",
+    "clipping_path_pdf",
+    "cod_alerta",
+    "codibge",
+    "codigo_ane",
+    "data_finalizacao",
+    "data_hora_feedback",
+    "data_hora_registro",
+    "data_ocorrencia",
+    "descricao",
+    "descricao_feedback",
+    "descricao_horario_periodo_da_ocorrencia",
+    "email",
+    "evento_descricao",
+    "fonte_feedback",
+    "houve_ocorrencia",
+    "id",
+    "id_alerta",
+    "id_municipio",
+    "id_ocorrencia",
+    "link_feedback",
+    "localidade_descricao",
+    "localizacao_ocorrencia_mapa_geom_0_coordinate",
+    "localizacao_ocorrencia_mapa_geom_1_coordinate",
+    "login",
+    "magnitude_evento",
+    "municipio_declarou_emergencia_ou_calamidade",
+    "nivel_descricao",
+    "nivel_rio",
+    "nome_rio_corrego",
+    "observacoes",
+    "ocorrencia_registrada_area_risco_mapeada",
+    "outros_dados_nivel_rio",
+    "path_pdf",
+    "precisao_e_localizacao_da_ocorrencia",
+    "precisao_e_localizacao_da_ocorrencia_informacoes",
+    "primeira_data_hora_criacao",
+    "procura_basica",
+    "redator_original_id",
+    "redator_original_nome",
+    "tipo_evento_registrado",
+    "uf"
+  ],
+  "ressalva_completude": "O REINDESC/CEMADEN reúne ocorrências geo-hidrológicas registradas em municípios monitorados a partir de fontes oficiais e monitoramento do CEMADEN, com corte dinâmico de validação (90 dias antes da data atual). A ausência de registro em um município ou período não prova que nenhum evento tenha ocorrido — os números representam apenas as ocorrências homologadas nessa base, não um censo absoluto de desastres.",
+  "rio_das_ostras": {
+    "codibge": "3304524",
+    "nome": "Rio das Ostras",
+    "presente_no_reindesc": false,
+    "observacao_local": "Rio das Ostras (IBGE 3304524) não possui ocorrências registradas no banco público do REINDESC até a data de corte atual (o município não consta entre os 65 municípios fluminenses com registros publicados na base). Isso não significa que não tenham ocorrido alagamentos, inundações ou deslizamentos na cidade — indica apenas ausência de registro homologado nesta base específica do CEMADEN.",
+    "estatisticas": {
+      "total_registros": 0,
+      "por_tipologia": {
+        "Hidro": 0,
+        "Geo": 0
+      },
+      "por_tipo": [],
+      "por_tipo_bruto": [],
+      "por_magnitude": {
+        "GP": 0,
+        "MP": 0,
+        "PP": 0
+      },
+      "por_ano": [
+        {
+          "ano": 2016,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2017,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2018,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2019,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2020,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2021,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2022,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2023,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2024,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2025,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2026,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        }
+      ],
+      "por_mes": [
+        {
+          "mes": 1,
+          "rotulo": "Jan",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 2,
+          "rotulo": "Fev",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 3,
+          "rotulo": "Mar",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 4,
+          "rotulo": "Abr",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 5,
+          "rotulo": "Mai",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 6,
+          "rotulo": "Jun",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 7,
+          "rotulo": "Jul",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 8,
+          "rotulo": "Ago",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 9,
+          "rotulo": "Set",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 10,
+          "rotulo": "Out",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 11,
+          "rotulo": "Nov",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 12,
+          "rotulo": "Dez",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        }
+      ],
+      "evento_mais_recente": null,
+      "eventos_mais_graves": []
+    },
+    "registros": []
+  },
+  "redec1_regional": {
+    "nome": "REDEC 1 — Baixadas Litorâneas",
+    "total_municipios_analisados": 10,
+    "municipios_com_registros": 3,
+    "estatisticas": {
+      "total_registros": 16,
+      "por_tipologia": {
+        "Hidro": 10,
+        "Geo": 6
+      },
+      "por_tipo": [
+        {
+          "tipo": "Movimento de Massa / Deslizamento",
+          "total": 6
+        },
+        {
+          "tipo": "Alagamento",
+          "total": 4
+        },
+        {
+          "tipo": "Inundação",
+          "total": 3
+        },
+        {
+          "tipo": "Enxurrada",
+          "total": 2
+        },
+        {
+          "tipo": "Inundação / Alagamento",
+          "total": 1
+        }
+      ],
+      "por_tipo_bruto": [
+        {
+          "tipo": "Deslizamento",
+          "total": 6
+        },
+        {
+          "tipo": "Alagamento",
+          "total": 4
+        },
+        {
+          "tipo": "Enxurrada",
+          "total": 2
+        },
+        {
+          "tipo": "Inundação",
+          "total": 2
+        },
+        {
+          "tipo": "Inundação-Alagamento",
+          "total": 1
+        },
+        {
+          "tipo": "Inundação-Enxurrada",
+          "total": 1
+        }
+      ],
+      "por_magnitude": {
+        "GP": 0,
+        "MP": 3,
+        "PP": 13
+      },
+      "por_ano": [
+        {
+          "ano": 2016,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2017,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2018,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2019,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2020,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2021,
+          "total": 1,
+          "hidro": 1,
+          "geo": 0
+        },
+        {
+          "ano": 2022,
+          "total": 6,
+          "hidro": 4,
+          "geo": 2
+        },
+        {
+          "ano": 2023,
+          "total": 4,
+          "hidro": 2,
+          "geo": 2
+        },
+        {
+          "ano": 2024,
+          "total": 2,
+          "hidro": 1,
+          "geo": 1
+        },
+        {
+          "ano": 2025,
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "ano": 2026,
+          "total": 3,
+          "hidro": 2,
+          "geo": 1
+        }
+      ],
+      "por_mes": [
+        {
+          "mes": 1,
+          "rotulo": "Jan",
+          "total": 2,
+          "hidro": 1,
+          "geo": 1
+        },
+        {
+          "mes": 2,
+          "rotulo": "Fev",
+          "total": 5,
+          "hidro": 3,
+          "geo": 2
+        },
+        {
+          "mes": 3,
+          "rotulo": "Mar",
+          "total": 2,
+          "hidro": 1,
+          "geo": 1
+        },
+        {
+          "mes": 4,
+          "rotulo": "Abr",
+          "total": 3,
+          "hidro": 2,
+          "geo": 1
+        },
+        {
+          "mes": 5,
+          "rotulo": "Mai",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 6,
+          "rotulo": "Jun",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 7,
+          "rotulo": "Jul",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 8,
+          "rotulo": "Ago",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 9,
+          "rotulo": "Set",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 10,
+          "rotulo": "Out",
+          "total": 0,
+          "hidro": 0,
+          "geo": 0
+        },
+        {
+          "mes": 11,
+          "rotulo": "Nov",
+          "total": 2,
+          "hidro": 1,
+          "geo": 1
+        },
+        {
+          "mes": 12,
+          "rotulo": "Dez",
+          "total": 2,
+          "hidro": 2,
+          "geo": 0
+        }
+      ],
+      "evento_mais_recente": {
+        "row_id": "32484:0",
+        "id_ocorrencia": 16107,
+        "data_ocorrencia": "2026-02-27",
+        "horario_ocorrencia": "Tarde - 12:01 as 18:00",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2026-02-28",
+        "uf": "RJ",
+        "municipio": "Araruama",
+        "municipio_reindesc": "ARARUAMA",
+        "codibge": "3300209",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Alagamento",
+        "categoria_principal": "Alagamento",
+        "categorias_presentes": [
+          "Alagamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Parque Mataruna",
+        "latitude": -22.86423360945351,
+        "longitude": -42.343111023839164,
+        "evento_descricao": null,
+        "nivel_alerta_associado": null,
+        "declarou_emergencia": "N",
+        "declarou_emergencia_rotulo": "Não",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": "SEM LOCALIZAÇÃO EXATA NA FONTE.",
+        "id_alerta": null,
+        "danos_humanos": null
+      },
+      "eventos_mais_graves": [
+        {
+          "row_id": "17951:0",
+          "id_ocorrencia": 8963,
+          "data_ocorrencia": "2022-04-01",
+          "horario_ocorrencia": "Noite - 18:01 as 23:59",
+          "precisao_horario": "BAIXA PRECISÃO",
+          "data_hora_registro": "2022-09-27",
+          "uf": "RJ",
+          "municipio": "Saquarema",
+          "municipio_reindesc": "SAQUAREMA",
+          "codibge": "3305505",
+          "tipologia": "Hidro",
+          "tipo_evento_registrado": "Inundação-Enxurrada",
+          "categoria_principal": "Inundação",
+          "categorias_presentes": [
+            "Inundação",
+            "Enxurrada"
+          ],
+          "magnitude": "MP",
+          "magnitude_rotulo": "Médio porte",
+          "precisao_espacial": "MÉDIA PRECISÃO",
+          "localizacao": "RJ106, Km46",
+          "latitude": -22.8779689006566,
+          "longitude": -42.51869276796214,
+          "evento_descricao": "Risco Hidrológico - Alto",
+          "nivel_alerta_associado": "Alto",
+          "declarou_emergencia": null,
+          "declarou_emergencia_rotulo": null,
+          "area_risco_mapeada": null,
+          "area_risco_mapeada_rotulo": null,
+          "nome_rio_corrego": null,
+          "nivel_rio": null,
+          "observacoes": null,
+          "id_alerta": 21175,
+          "danos_humanos": null
+        },
+        {
+          "row_id": "19415:0",
+          "id_ocorrencia": 9880,
+          "data_ocorrencia": "2022-11-30",
+          "horario_ocorrencia": "Tarde - 12:01 as 18:00",
+          "precisao_horario": "BAIXA PRECISÃO",
+          "data_hora_registro": "2022-12-02",
+          "uf": "RJ",
+          "municipio": "Macaé",
+          "municipio_reindesc": "MACAÉ",
+          "codibge": "3302403",
+          "tipologia": "Hidro",
+          "tipo_evento_registrado": "Inundação",
+          "categoria_principal": "Inundação",
+          "categorias_presentes": [
+            "Inundação"
+          ],
+          "magnitude": "MP",
+          "magnitude_rotulo": "Médio porte",
+          "precisao_espacial": "BAIXA PRECISÃO",
+          "localizacao": "Parque Aeroporto, Macaé - RJ",
+          "latitude": -22.338515193072777,
+          "longitude": -41.75442250200524,
+          "evento_descricao": "Risco Hidrológico - Moderado",
+          "nivel_alerta_associado": "Moderado",
+          "declarou_emergencia": "N",
+          "declarou_emergencia_rotulo": "Não",
+          "area_risco_mapeada": "NI",
+          "area_risco_mapeada_rotulo": "Não informado",
+          "nome_rio_corrego": "Rio São Pedro",
+          "nivel_rio": 3.24,
+          "observacoes": null,
+          "id_alerta": 22565,
+          "danos_humanos": null
+        },
+        {
+          "row_id": "17950:0",
+          "id_ocorrencia": 8962,
+          "data_ocorrencia": "2022-04-01",
+          "horario_ocorrencia": "Noite - 18:01 as 23:59",
+          "precisao_horario": "BAIXA PRECISÃO",
+          "data_hora_registro": "2022-09-27",
+          "uf": "RJ",
+          "municipio": "Saquarema",
+          "municipio_reindesc": "SAQUAREMA",
+          "codibge": "3305505",
+          "tipologia": "Geo",
+          "tipo_evento_registrado": "Deslizamento",
+          "categoria_principal": "Movimento de Massa / Deslizamento",
+          "categorias_presentes": [
+            "Movimento de Massa / Deslizamento"
+          ],
+          "magnitude": "MP",
+          "magnitude_rotulo": "Médio porte",
+          "precisao_espacial": "MÉDIA PRECISÃO",
+          "localizacao": "RJ-106, Km 48",
+          "latitude": -22.8779689006566,
+          "longitude": -42.51869276796214,
+          "evento_descricao": "Movimentos de Massa - Moderado",
+          "nivel_alerta_associado": "Moderado",
+          "declarou_emergencia": null,
+          "declarou_emergencia_rotulo": null,
+          "area_risco_mapeada": null,
+          "area_risco_mapeada_rotulo": null,
+          "nome_rio_corrego": null,
+          "nivel_rio": null,
+          "observacoes": null,
+          "id_alerta": 21199,
+          "danos_humanos": null
+        },
+        {
+          "row_id": "19946:0",
+          "id_ocorrencia": 10181,
+          "data_ocorrencia": "2022-12-20",
+          "horario_ocorrencia": null,
+          "precisao_horario": "AUSENTE",
+          "data_hora_registro": "2023-01-01",
+          "uf": "RJ",
+          "municipio": "Macaé",
+          "municipio_reindesc": "MACAÉ",
+          "codibge": "3302403",
+          "tipologia": "Hidro",
+          "tipo_evento_registrado": "Enxurrada",
+          "categoria_principal": "Enxurrada",
+          "categorias_presentes": [
+            "Enxurrada"
+          ],
+          "magnitude": "PP",
+          "magnitude_rotulo": "Pequeno porte",
+          "precisao_espacial": "MÉDIA PRECISÃO",
+          "localizacao": "rua Abílio Correia Borges",
+          "latitude": -22.370985002429684,
+          "longitude": -41.79251498626196,
+          "evento_descricao": "Risco Hidrológico - Alto",
+          "nivel_alerta_associado": "Alto",
+          "declarou_emergencia": "N",
+          "declarou_emergencia_rotulo": "Não",
+          "area_risco_mapeada": "N",
+          "area_risco_mapeada_rotulo": "Não",
+          "nome_rio_corrego": null,
+          "nivel_rio": null,
+          "observacoes": "Enxurrada urbana.",
+          "id_alerta": 22877,
+          "danos_humanos": null
+        },
+        {
+          "row_id": "32464:0",
+          "id_ocorrencia": 16087,
+          "data_ocorrencia": "2026-02-26",
+          "horario_ocorrencia": "Noite - 18:01 as 23:59",
+          "precisao_horario": "BAIXA PRECISÃO",
+          "data_hora_registro": "2026-02-27",
+          "uf": "RJ",
+          "municipio": "Macaé",
+          "municipio_reindesc": "MACAÉ",
+          "codibge": "3302403",
+          "tipologia": "Geo",
+          "tipo_evento_registrado": "Deslizamento",
+          "categoria_principal": "Movimento de Massa / Deslizamento",
+          "categorias_presentes": [
+            "Movimento de Massa / Deslizamento"
+          ],
+          "magnitude": "PP",
+          "magnitude_rotulo": "Pequeno porte",
+          "precisao_espacial": "BAIXA PRECISÃO",
+          "localizacao": "Bicuda Pequena e Trapóleo",
+          "latitude": -22.385664,
+          "longitude": -41.7777911,
+          "evento_descricao": "Movimentos de Massa - Moderado",
+          "nivel_alerta_associado": "Moderado",
+          "declarou_emergencia": "SI",
+          "declarou_emergencia_rotulo": "Sem informação",
+          "area_risco_mapeada": "NI",
+          "area_risco_mapeada_rotulo": "Não informado",
+          "nome_rio_corrego": null,
+          "nivel_rio": null,
+          "observacoes": null,
+          "id_alerta": 33885,
+          "danos_humanos": null
+        }
+      ]
+    },
+    "resumo_por_municipio": [
+      {
+        "codibge": "3304524",
+        "nome": "Rio das Ostras",
+        "destaque": true,
+        "presente_no_reindesc": false,
+        "total_registros": 0,
+        "hidro": 0,
+        "geo": 0,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 0,
+          "PP": 0
+        },
+        "ultimo_registro_data": null
+      },
+      {
+        "codibge": "3302403",
+        "nome": "Macaé",
+        "destaque": false,
+        "presente_no_reindesc": true,
+        "total_registros": 8,
+        "hidro": 5,
+        "geo": 3,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 1,
+          "PP": 7
+        },
+        "ultimo_registro_data": "2026-02-26"
+      },
+      {
+        "codibge": "3305505",
+        "nome": "Saquarema",
+        "destaque": false,
+        "presente_no_reindesc": true,
+        "total_registros": 6,
+        "hidro": 3,
+        "geo": 3,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 2,
+          "PP": 4
+        },
+        "ultimo_registro_data": "2023-02-07"
+      },
+      {
+        "codibge": "3300209",
+        "nome": "Araruama",
+        "destaque": false,
+        "presente_no_reindesc": true,
+        "total_registros": 2,
+        "hidro": 2,
+        "geo": 0,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 0,
+          "PP": 2
+        },
+        "ultimo_registro_data": "2026-02-27"
+      },
+      {
+        "codibge": "3300233",
+        "nome": "Armação dos Búzios",
+        "destaque": false,
+        "presente_no_reindesc": false,
+        "total_registros": 0,
+        "hidro": 0,
+        "geo": 0,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 0,
+          "PP": 0
+        },
+        "ultimo_registro_data": null
+      },
+      {
+        "codibge": "3300258",
+        "nome": "Arraial do Cabo",
+        "destaque": false,
+        "presente_no_reindesc": false,
+        "total_registros": 0,
+        "hidro": 0,
+        "geo": 0,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 0,
+          "PP": 0
+        },
+        "ultimo_registro_data": null
+      },
+      {
+        "codibge": "3300704",
+        "nome": "Cabo Frio",
+        "destaque": false,
+        "presente_no_reindesc": false,
+        "total_registros": 0,
+        "hidro": 0,
+        "geo": 0,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 0,
+          "PP": 0
+        },
+        "ultimo_registro_data": null
+      },
+      {
+        "codibge": "3301306",
+        "nome": "Casimiro de Abreu",
+        "destaque": false,
+        "presente_no_reindesc": false,
+        "total_registros": 0,
+        "hidro": 0,
+        "geo": 0,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 0,
+          "PP": 0
+        },
+        "ultimo_registro_data": null
+      },
+      {
+        "codibge": "3301876",
+        "nome": "Iguaba Grande",
+        "destaque": false,
+        "presente_no_reindesc": false,
+        "total_registros": 0,
+        "hidro": 0,
+        "geo": 0,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 0,
+          "PP": 0
+        },
+        "ultimo_registro_data": null
+      },
+      {
+        "codibge": "3305208",
+        "nome": "São Pedro da Aldeia",
+        "destaque": false,
+        "presente_no_reindesc": false,
+        "total_registros": 0,
+        "hidro": 0,
+        "geo": 0,
+        "por_magnitude": {
+          "GP": 0,
+          "MP": 0,
+          "PP": 0
+        },
+        "ultimo_registro_data": null
+      }
+    ],
+    "registros": [
+      {
+        "row_id": "32484:0",
+        "id_ocorrencia": 16107,
+        "data_ocorrencia": "2026-02-27",
+        "horario_ocorrencia": "Tarde - 12:01 as 18:00",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2026-02-28",
+        "uf": "RJ",
+        "municipio": "Araruama",
+        "municipio_reindesc": "ARARUAMA",
+        "codibge": "3300209",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Alagamento",
+        "categoria_principal": "Alagamento",
+        "categorias_presentes": [
+          "Alagamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Parque Mataruna",
+        "latitude": -22.86423360945351,
+        "longitude": -42.343111023839164,
+        "evento_descricao": null,
+        "nivel_alerta_associado": null,
+        "declarou_emergencia": "N",
+        "declarou_emergencia_rotulo": "Não",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": "SEM LOCALIZAÇÃO EXATA NA FONTE.",
+        "id_alerta": null,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "32464:0",
+        "id_ocorrencia": 16087,
+        "data_ocorrencia": "2026-02-26",
+        "horario_ocorrencia": "Noite - 18:01 as 23:59",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2026-02-27",
+        "uf": "RJ",
+        "municipio": "Macaé",
+        "municipio_reindesc": "MACAÉ",
+        "codibge": "3302403",
+        "tipologia": "Geo",
+        "tipo_evento_registrado": "Deslizamento",
+        "categoria_principal": "Movimento de Massa / Deslizamento",
+        "categorias_presentes": [
+          "Movimento de Massa / Deslizamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Bicuda Pequena e Trapóleo",
+        "latitude": -22.385664,
+        "longitude": -41.7777911,
+        "evento_descricao": "Movimentos de Massa - Moderado",
+        "nivel_alerta_associado": "Moderado",
+        "declarou_emergencia": "SI",
+        "declarou_emergencia_rotulo": "Sem informação",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": 33885,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "32462:0",
+        "id_ocorrencia": 16086,
+        "data_ocorrencia": "2026-02-26",
+        "horario_ocorrencia": "Noite - 18:01 as 23:59",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2026-08-04",
+        "uf": "RJ",
+        "municipio": "Macaé",
+        "municipio_reindesc": "MACAÉ",
+        "codibge": "3302403",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Alagamento",
+        "categoria_principal": "Alagamento",
+        "categorias_presentes": [
+          "Alagamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Avenida Aluizio da Silva Gomes",
+        "latitude": -22.295780388421424,
+        "longitude": -41.97734333081486,
+        "evento_descricao": "Risco Hidrológico - Moderado",
+        "nivel_alerta_associado": "Moderado",
+        "declarou_emergencia": "SI",
+        "declarou_emergencia_rotulo": "Sem informação",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": "Local de transbordamento do córrego fica próximo da estação antiga e longe da estação nova",
+        "id_alerta": 33884,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "25359:0",
+        "id_ocorrencia": 12749,
+        "data_ocorrencia": "2024-03-23",
+        "horario_ocorrencia": null,
+        "precisao_horario": "AUSENTE",
+        "data_hora_registro": "2024-03-25",
+        "uf": "RJ",
+        "municipio": "Macaé",
+        "municipio_reindesc": "MACAÉ",
+        "codibge": "3302403",
+        "tipologia": "Geo",
+        "tipo_evento_registrado": "Deslizamento",
+        "categoria_principal": "Movimento de Massa / Deslizamento",
+        "categorias_presentes": [
+          "Movimento de Massa / Deslizamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "AUSENTE",
+        "localizacao": null,
+        "latitude": -22.378650710354815,
+        "longitude": -41.78663529362194,
+        "evento_descricao": null,
+        "nivel_alerta_associado": null,
+        "declarou_emergencia": "SI",
+        "declarou_emergencia_rotulo": "Sem informação",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": null,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "25358:0",
+        "id_ocorrencia": 12748,
+        "data_ocorrencia": "2024-03-23",
+        "horario_ocorrencia": null,
+        "precisao_horario": "AUSENTE",
+        "data_hora_registro": "2024-03-25",
+        "uf": "RJ",
+        "municipio": "Macaé",
+        "municipio_reindesc": "MACAÉ",
+        "codibge": "3302403",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Inundação",
+        "categoria_principal": "Inundação",
+        "categorias_presentes": [
+          "Inundação"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "AUSENTE",
+        "localizacao": null,
+        "latitude": -22.22332320274039,
+        "longitude": -41.96426597578363,
+        "evento_descricao": null,
+        "nivel_alerta_associado": null,
+        "declarou_emergencia": "SI",
+        "declarou_emergencia_rotulo": "Sem informação",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": "rios Sana e São Pedro",
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": null,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "20718:0",
+        "id_ocorrencia": 10651,
+        "data_ocorrencia": "2023-02-07",
+        "horario_ocorrencia": "Noite - 18:01 as 23:59",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2023-02-09",
+        "uf": "RJ",
+        "municipio": "Saquarema",
+        "municipio_reindesc": "SAQUAREMA",
+        "codibge": "3305505",
+        "tipologia": "Geo",
+        "tipo_evento_registrado": "Deslizamento",
+        "categoria_principal": "Movimento de Massa / Deslizamento",
+        "categorias_presentes": [
+          "Movimento de Massa / Deslizamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Distrito de Sampaio Corrêa",
+        "latitude": -22.86320547701994,
+        "longitude": -42.59708185878357,
+        "evento_descricao": "Movimentos de Massa - Moderado",
+        "nivel_alerta_associado": "Moderado",
+        "declarou_emergencia": "SI",
+        "declarou_emergencia_rotulo": "Sem informação",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": 23877,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "20717:0",
+        "id_ocorrencia": 10650,
+        "data_ocorrencia": "2023-02-07",
+        "horario_ocorrencia": "Noite - 18:01 as 23:59",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2023-02-09",
+        "uf": "RJ",
+        "municipio": "Saquarema",
+        "municipio_reindesc": "SAQUAREMA",
+        "codibge": "3305505",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Inundação-Alagamento",
+        "categoria_principal": "Inundação / Alagamento",
+        "categorias_presentes": [
+          "Inundação",
+          "Alagamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Distrito de Sampaio Corrêa",
+        "latitude": -22.864154522619422,
+        "longitude": -42.59605191929325,
+        "evento_descricao": "Risco Hidrológico - Moderado",
+        "nivel_alerta_associado": "Moderado",
+        "declarou_emergencia": "SI",
+        "declarou_emergencia_rotulo": "Sem informação",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": 23875,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "20509:0",
+        "id_ocorrencia": 10494,
+        "data_ocorrencia": "2023-01-23",
+        "horario_ocorrencia": null,
+        "precisao_horario": "AUSENTE",
+        "data_hora_registro": "2023-01-26",
+        "uf": "RJ",
+        "municipio": "Saquarema",
+        "municipio_reindesc": "SAQUAREMA",
+        "codibge": "3305505",
+        "tipologia": "Geo",
+        "tipo_evento_registrado": "Deslizamento",
+        "categoria_principal": "Movimento de Massa / Deslizamento",
+        "categorias_presentes": [
+          "Movimento de Massa / Deslizamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "AUSENTE",
+        "localizacao": null,
+        "latitude": -22.8779689006566,
+        "longitude": -42.51869276796214,
+        "evento_descricao": null,
+        "nivel_alerta_associado": null,
+        "declarou_emergencia": "SI",
+        "declarou_emergencia_rotulo": "Sem informação",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": null,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "20508:0",
+        "id_ocorrencia": 10493,
+        "data_ocorrencia": "2023-01-23",
+        "horario_ocorrencia": null,
+        "precisao_horario": "AUSENTE",
+        "data_hora_registro": "2023-01-26",
+        "uf": "RJ",
+        "municipio": "Saquarema",
+        "municipio_reindesc": "SAQUAREMA",
+        "codibge": "3305505",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Alagamento",
+        "categoria_principal": "Alagamento",
+        "categorias_presentes": [
+          "Alagamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Bairro Mombaça",
+        "latitude": -22.8779689006566,
+        "longitude": -42.51869276796214,
+        "evento_descricao": null,
+        "nivel_alerta_associado": null,
+        "declarou_emergencia": "SI",
+        "declarou_emergencia_rotulo": "Sem informação",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": null,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "19946:0",
+        "id_ocorrencia": 10181,
+        "data_ocorrencia": "2022-12-20",
+        "horario_ocorrencia": null,
+        "precisao_horario": "AUSENTE",
+        "data_hora_registro": "2023-01-01",
+        "uf": "RJ",
+        "municipio": "Macaé",
+        "municipio_reindesc": "MACAÉ",
+        "codibge": "3302403",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Enxurrada",
+        "categoria_principal": "Enxurrada",
+        "categorias_presentes": [
+          "Enxurrada"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "MÉDIA PRECISÃO",
+        "localizacao": "rua Abílio Correia Borges",
+        "latitude": -22.370985002429684,
+        "longitude": -41.79251498626196,
+        "evento_descricao": "Risco Hidrológico - Alto",
+        "nivel_alerta_associado": "Alto",
+        "declarou_emergencia": "N",
+        "declarou_emergencia_rotulo": "Não",
+        "area_risco_mapeada": "N",
+        "area_risco_mapeada_rotulo": "Não",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": "Enxurrada urbana.",
+        "id_alerta": 22877,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "19416:0",
+        "id_ocorrencia": 9881,
+        "data_ocorrencia": "2022-11-30",
+        "horario_ocorrencia": null,
+        "precisao_horario": "ALTA PRECISÃO",
+        "data_hora_registro": "2022-12-01",
+        "uf": "RJ",
+        "municipio": "Macaé",
+        "municipio_reindesc": "MACAÉ",
+        "codibge": "3302403",
+        "tipologia": "Geo",
+        "tipo_evento_registrado": "Deslizamento",
+        "categoria_principal": "Movimento de Massa / Deslizamento",
+        "categorias_presentes": [
+          "Movimento de Massa / Deslizamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "RJ 106, Bairro Mirante",
+        "latitude": -22.40940187546492,
+        "longitude": -41.85821007454582,
+        "evento_descricao": "Movimentos de Massa - Moderado",
+        "nivel_alerta_associado": "Moderado",
+        "declarou_emergencia": "SI",
+        "declarou_emergencia_rotulo": "Sem informação",
+        "area_risco_mapeada": "N",
+        "area_risco_mapeada_rotulo": "Não",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": 22566,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "19415:0",
+        "id_ocorrencia": 9880,
+        "data_ocorrencia": "2022-11-30",
+        "horario_ocorrencia": "Tarde - 12:01 as 18:00",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2022-12-02",
+        "uf": "RJ",
+        "municipio": "Macaé",
+        "municipio_reindesc": "MACAÉ",
+        "codibge": "3302403",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Inundação",
+        "categoria_principal": "Inundação",
+        "categorias_presentes": [
+          "Inundação"
+        ],
+        "magnitude": "MP",
+        "magnitude_rotulo": "Médio porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Parque Aeroporto, Macaé - RJ",
+        "latitude": -22.338515193072777,
+        "longitude": -41.75442250200524,
+        "evento_descricao": "Risco Hidrológico - Moderado",
+        "nivel_alerta_associado": "Moderado",
+        "declarou_emergencia": "N",
+        "declarou_emergencia_rotulo": "Não",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": "Rio São Pedro",
+        "nivel_rio": 3.24,
+        "observacoes": null,
+        "id_alerta": 22565,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "17983:0",
+        "id_ocorrencia": 8985,
+        "data_ocorrencia": "2022-04-03",
+        "horario_ocorrencia": "Madrugada - 00:00 as 06:00",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2022-09-16",
+        "uf": "RJ",
+        "municipio": "Macaé",
+        "municipio_reindesc": "MACAÉ",
+        "codibge": "3302403",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Enxurrada",
+        "categoria_principal": "Enxurrada",
+        "categorias_presentes": [
+          "Enxurrada"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Bicuda Pequena",
+        "latitude": -22.31246308873944,
+        "longitude": -42.05941896579015,
+        "evento_descricao": null,
+        "nivel_alerta_associado": null,
+        "declarou_emergencia": "N",
+        "declarou_emergencia_rotulo": "Não",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": "Córrego Dantas",
+        "nivel_rio": null,
+        "observacoes": "O formulário recebido do Alerta de Cheias (Rio São Pedro) não especifica danos. No entanto, há notícia veiculada na página da Prefeitura de Macaé informando enxurrada (Córrego Dantas) com desalojados.",
+        "id_alerta": null,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "17951:0",
+        "id_ocorrencia": 8963,
+        "data_ocorrencia": "2022-04-01",
+        "horario_ocorrencia": "Noite - 18:01 as 23:59",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2022-09-27",
+        "uf": "RJ",
+        "municipio": "Saquarema",
+        "municipio_reindesc": "SAQUAREMA",
+        "codibge": "3305505",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Inundação-Enxurrada",
+        "categoria_principal": "Inundação",
+        "categorias_presentes": [
+          "Inundação",
+          "Enxurrada"
+        ],
+        "magnitude": "MP",
+        "magnitude_rotulo": "Médio porte",
+        "precisao_espacial": "MÉDIA PRECISÃO",
+        "localizacao": "RJ106, Km46",
+        "latitude": -22.8779689006566,
+        "longitude": -42.51869276796214,
+        "evento_descricao": "Risco Hidrológico - Alto",
+        "nivel_alerta_associado": "Alto",
+        "declarou_emergencia": null,
+        "declarou_emergencia_rotulo": null,
+        "area_risco_mapeada": null,
+        "area_risco_mapeada_rotulo": null,
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": 21175,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "17950:0",
+        "id_ocorrencia": 8962,
+        "data_ocorrencia": "2022-04-01",
+        "horario_ocorrencia": "Noite - 18:01 as 23:59",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2022-09-27",
+        "uf": "RJ",
+        "municipio": "Saquarema",
+        "municipio_reindesc": "SAQUAREMA",
+        "codibge": "3305505",
+        "tipologia": "Geo",
+        "tipo_evento_registrado": "Deslizamento",
+        "categoria_principal": "Movimento de Massa / Deslizamento",
+        "categorias_presentes": [
+          "Movimento de Massa / Deslizamento"
+        ],
+        "magnitude": "MP",
+        "magnitude_rotulo": "Médio porte",
+        "precisao_espacial": "MÉDIA PRECISÃO",
+        "localizacao": "RJ-106, Km 48",
+        "latitude": -22.8779689006566,
+        "longitude": -42.51869276796214,
+        "evento_descricao": "Movimentos de Massa - Moderado",
+        "nivel_alerta_associado": "Moderado",
+        "declarou_emergencia": null,
+        "declarou_emergencia_rotulo": null,
+        "area_risco_mapeada": null,
+        "area_risco_mapeada_rotulo": null,
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": 21199,
+        "danos_humanos": null
+      },
+      {
+        "row_id": "15773:0",
+        "id_ocorrencia": 7806,
+        "data_ocorrencia": "2021-12-06",
+        "horario_ocorrencia": "Madrugada - 00:00 as 06:00",
+        "precisao_horario": "BAIXA PRECISÃO",
+        "data_hora_registro": "2022-09-16",
+        "uf": "RJ",
+        "municipio": "Araruama",
+        "municipio_reindesc": "ARARUAMA",
+        "codibge": "3300209",
+        "tipologia": "Hidro",
+        "tipo_evento_registrado": "Alagamento",
+        "categoria_principal": "Alagamento",
+        "categorias_presentes": [
+          "Alagamento"
+        ],
+        "magnitude": "PP",
+        "magnitude_rotulo": "Pequeno porte",
+        "precisao_espacial": "BAIXA PRECISÃO",
+        "localizacao": "Bairros Novo Horizonte, Havaí e Fazendinha.",
+        "latitude": -22.853259999999977,
+        "longitude": -42.32398999999998,
+        "evento_descricao": "Risco Hidrológico - Moderado",
+        "nivel_alerta_associado": "Moderado",
+        "declarou_emergencia": "N",
+        "declarou_emergencia_rotulo": "Não",
+        "area_risco_mapeada": "NI",
+        "area_risco_mapeada_rotulo": "Não informado",
+        "nome_rio_corrego": null,
+        "nivel_rio": null,
+        "observacoes": null,
+        "id_alerta": 19089,
+        "danos_humanos": null
+      }
+    ]
+  }
+}

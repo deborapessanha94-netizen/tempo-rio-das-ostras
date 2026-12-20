@@ -71,6 +71,7 @@ jobs:
           python scripts/chm_meteoromarinha_service.py --update-marinha-json || true
           python scripts/chm_meteocean_service.py || true
           python scripts/cemaden_georisk_service.py || true
+          python scripts/cemaden_reindesc_service.py --min-interval-days 28 --check-meta || true
           python scripts/sync_data.py || true
           python scripts/inea_cheias_service.py || true
           python scripts/inmet_noticias_service.py || true

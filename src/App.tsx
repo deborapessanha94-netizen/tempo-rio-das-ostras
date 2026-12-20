@@ -75,6 +75,8 @@ import {
   fetchChmMeteoceanLive,
   CemadenGeoRiskDataset,
   fetchCemadenGeoRiskLive,
+  CemadenReindescDataset,
+  fetchCemadenReindescLive,
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
@@ -151,6 +153,7 @@ import { SatelliteInmetSection } from './components/SatelliteInmetSection';
 import { SynopticChartsComparison } from './components/SynopticChartsComparison';
 import { ChmMarineForecastSection } from './components/ChmMarineForecastSection';
 import { GeoRiskCemadenSection } from './components/GeoRiskCemadenSection';
+import { ReindescHistorySection } from './components/ReindescHistorySection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
@@ -211,6 +214,7 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
   alertas: [
     { id: 'avisos', label: 'Alertas Meteorológicos Vigentes', shortLabel: 'Alertas' },
     { id: 'cemaden', label: 'Riscos Geo-Hidrológicos (CEMADEN)', shortLabel: 'CEMADEN' },
+    { id: 'reindesc', label: 'Histórico de Ocorrências (REINDESC)', shortLabel: 'Histórico' },
     { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
   ],
   raios: [
@@ -581,6 +585,7 @@ export default function App() {
   const [chmMeteoromarinha, setChmMeteoromarinha] = useState<ChmMeteoromarinhaDataset | null>(null);
   const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
   const [cemadenGeoRisk, setCemadenGeoRisk] = useState<CemadenGeoRiskDataset | null>(null);
+  const [cemadenReindesc, setCemadenReindesc] = useState<CemadenReindescDataset | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
@@ -947,6 +952,9 @@ export default function App() {
     fetchCemadenGeoRiskLive().then((res) => {
       if (alive && res) setCemadenGeoRisk(res);
     }).catch(() => {});
+    fetchCemadenReindescLive().then((res) => {
+      if (alive && res) setCemadenReindesc(res);
+    }).catch(() => {});
     return () => { alive = false; };
   }, []);
 
@@ -966,7 +974,7 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive, chmLive, mmLive, ocLive, grLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
@@ -976,6 +984,7 @@ export default function App() {
         fetchChmMeteoromarinhaLive(),
         fetchChmMeteoceanLive(),
         fetchCemadenGeoRiskLive(),
+        fetchCemadenReindescLive(),
       ]);
       if (mLive) setMarinhaAvisos(mLive);
       if (inmetLive) setInmetAvisos(inmetLive);
@@ -984,6 +993,7 @@ export default function App() {
       if (mmLive) setChmMeteoromarinha(mmLive);
       if (ocLive) setChmMeteocean(ocLive);
       if (grLive) setCemadenGeoRisk(grLive);
+      if (reindescLive) setCemadenReindesc(reindescLive);
       if (basinLive.ineaCheias) setIneaCheias(basinLive.ineaCheias);
       if (basinLive.ineaMacaeOstras) setIneaMacaeOstras(basinLive.ineaMacaeOstras);
       if (metaLive) {
@@ -8567,6 +8577,16 @@ export default function App() {
                       />
                     )}
 
+                    {cemadenReindesc && (
+                      <ReindescHistorySection
+                        data={cemadenReindesc}
+                        contextOnly
+                        currentHidroRisk={cemadenRj?.risco_hidrologico?.nivel}
+                        currentGeoRisk={cemadenRj?.risco_geologico?.nivel}
+                        onOpenFull={() => setActiveSub((prev) => ({ ...prev, alertas: 'reindesc' }))}
+                      />
+                    )}
+
                     <div className="pt-4 border-t border-[#E5E5E5] dark:border-[#233354]">
                       <div className="text-xs font-semibold text-[#14213D] dark:text-white mb-3">
                         REDEC 1 & Região dos Lagos — 11 Municípios Monitorados
@@ -8650,6 +8670,10 @@ export default function App() {
                   </div>
                 )}
               </section>
+            )}
+
+            {showSub('reindesc') && (
+              <ReindescHistorySection data={cemadenReindesc} />
             )}
           </div>
         )}

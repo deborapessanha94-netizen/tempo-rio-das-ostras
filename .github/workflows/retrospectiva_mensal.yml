@@ -43,9 +43,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install pandas openpyxl reportlab matplotlib imageio-ffmpeg || true
 
-      - name: Atualizar Base Histórica das Estações
+      - name: Atualizar Base Histórica das Estações e Histórico REINDESC/CEMADEN (Mensal)
+        env:
+          INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
         run: |
           python scripts/historico_estacoes_service.py || true
+          python scripts/cemaden_reindesc_service.py --force || true
 
       - name: Executar Motor Autônomo de Retrospectiva Mensal
         run: |
