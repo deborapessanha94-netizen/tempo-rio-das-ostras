@@ -2,9 +2,10 @@
   "schema_version": 2,
   "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
-  "atualizado_em_utc": "2026-12-20T04:49:36Z",
-  "atualizado_em_brt": "20/12/2026 01:49 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-20T04:49:36Z",
+  "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
+  "atualizado_em_utc": "2026-12-20T05:04:29Z",
+  "atualizado_em_brt": "20/12/2026 02:04 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-20T05:04:29Z",
   "ultima_publicacao_utc": "2026-12-18T13:03:07Z",
   "idade_horas": 0.0,
   "status_coleta": "ok",
@@ -761,8 +762,18 @@
       "frases_curtas_card": [
         "Em 11 de junho de 2026, a agência norte-americana NOAA confirmou o estabelecimento de condições de El Niño no Oceano Pacífico Equatorial.",
         "As previsões dos centros mundiais de meteorologia indicam a continuidade do El Niño até, pelo menos, o primeiro trimestre de 2027, com intensidade forte a muito forte.",
-        "Análise da situação atual do El Niño ............................................................"
-      ]
+        "Análise da situação atual do El Niño............................................................"
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Painel El Niño 2026-2027 - Boletim N° 05",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-5-edição1.pdf",
+          "publicado_data_brt": "29/10/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "ad8cb76a59",
@@ -801,7 +812,17 @@
       "frases_curtas_card": [
         "Na Região Sudeste, predominaram volumes superiores a 90 mm no interior da região, com anomalias positivas acima de 200 mm, na porção central de São Paulo.",
         "A distribuição das chuvas foi influenciada pela passagem de sistemas frontais, cavados e influência de dois ciclones extratropicais, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos."
-      ]
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Destaques Meteorológicos: Setembro de 2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Destaques-Setembro.pdf",
+          "publicado_data_brt": "09/10/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "1047b16ba1",
