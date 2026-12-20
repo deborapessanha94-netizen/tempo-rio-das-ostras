@@ -3,8 +3,8 @@
   "periodo": "20/12 (Domingo) a 27/12 (Domingo)",
   "emissao": "20/12/2026 às 14:09h",
   "emissao_iso": "2026-12-20T14:09:04-03:00",
-  "generation_epoch_ms": 1797786544295,
-  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.54 m. Alerta Amarelo de Tempestade do INMET (nº 56780) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Segunda-feira (21/12), há Alerta Amarelo de Tempestade do INMET (nº 56774) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 22.2 mm (e 23.9 mm nos 8 dias), com máxima alcançando 36°C.",
+  "generation_epoch_ms": 1797791991302,
+  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.53 m (Status: Vigilância). Alerta Amarelo de Tempestade do INMET (nº 56780) vigente hoje com previsão de pancadas de chuva e trovoadas. Para Segunda-feira (21/12), há Alerta Amarelo de Tempestade do INMET (nº 56774) para Rio das Ostras. Acumulado total de chuva previsto para os próximos 4 dias: 22.2 mm (e 23.9 mm nos 8 dias), com máxima alcançando 36°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
     "status_geral_cor": "danger",
@@ -5980,9 +5980,9 @@
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
         "chuva_1h": 0.0,
-        "chuva_24h": 0.4,
-        "chuva_96h": 31.0,
-        "nivel_m": "1.54",
+        "chuva_24h": 0.0,
+        "chuva_96h": 0.0,
+        "nivel_m": "1.53",
         "status": "Vigilância"
       }
     },
@@ -7057,10 +7057,10 @@
     {
       "tipo": "hidrologico",
       "titulo": "Rio Jundiá (INEA)",
-      "status": "Vigilância",
+      "status": "VIGILÂNCIA",
       "badge": "success",
-      "detalhe": "Cota: 1.54 m (Calha a 2,84 m)",
-      "impacto": "Calha em vazante contínua com escoamento normalizado. Sem risco imediato de transbordamento."
+      "detalhe": "Cota: 1,53 m (54% da calha • Transbordo: 2,84 m)",
+      "impacto": "Calha em regime seguro (estável), com margem de 1,31 m abaixo do transbordo. Escoamento normalizado."
     },
     {
       "tipo": "maritimo",
@@ -7079,7 +7079,7 @@
       "impacto": "Hoje sob Alerta Amarelo de Tempestade (20–30 mm/h ou até 50 mm/dia). Próximos dias com Alerta de Tempestade (nº 56774)."
     }
   ],
-  "sinopse_geral": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 20/12 (Domingo) a 27/12 (Domingo) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 35°C no domingo (20/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 2.2–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56780 do INMET).\n\nO forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 50 a 55 mm, CAPE 500 a 750 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 67 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Nível 2 para Chuva Intensa e Nível 1 para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) projeta chuva de 0 a 1 mm no curto prazo com elevações pontuais nos rios monitorados, enquanto os Alertas Oficiais de Tempestade do INMET sinalizam risco de pancadas convectivas localizadas e pontuais. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,54 m (Status: Vigilância, ocupação de calha em 54% e ampla margem de segurança de 1,30 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na segunda-feira (21/12) consolida-se a atuação do sistema pós-frontal na retaguarda da frente fria com transporte constante de umidade oceânica, determinando contenção/declínio de temperatura (26°C a 31°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 0.4–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56774 do INMET). Na terça-feira (22/12), o ingresso da alta pressão migratória na retaguarda do sistema frontal reduz gradualmente a nebulosidade (1.6 mm (P50) • P25–P90: 0.0–13.5 mm (50%), sem avisos meteorológicos vigentes), abrindo caminho para o domínio da Alta Subtropical do Atlântico Sul (ASAS) na quarta-feira (23/12) com predomínio de sol e rápida elevação térmica (0.6 mm (P50) • P25–P90: 0.0–3.0 mm (41%), sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.6 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+  "sinopse_geral": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 20/12 (Domingo) a 27/12 (Domingo) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 35°C no domingo (20/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 2.2–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56780 do INMET).\n\nO forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 50 a 55 mm, CAPE 500 a 750 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 67 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Nível 2 para Chuva Intensa e Nível 1 para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) projeta chuva de 0 a 1 mm no curto prazo com elevações pontuais nos rios monitorados, enquanto os Alertas Oficiais de Tempestade do INMET sinalizam risco de pancadas convectivas localizadas e pontuais. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,53 m (Status: Vigilância, ocupação de calha em 54% e ampla margem de segurança de 1,31 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na segunda-feira (21/12) consolida-se a atuação do sistema pós-frontal na retaguarda da frente fria com transporte constante de umidade oceânica, determinando contenção/declínio de temperatura (26°C a 31°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 0.4–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56774 do INMET). Na terça-feira (22/12), o ingresso da alta pressão migratória na retaguarda do sistema frontal reduz gradualmente a nebulosidade (1.6 mm (P50) • P25–P90: 0.0–13.5 mm (50%), sem avisos meteorológicos vigentes), abrindo caminho para o domínio da Alta Subtropical do Atlântico Sul (ASAS) na quarta-feira (23/12) com predomínio de sol e rápida elevação térmica (0.6 mm (P50) • P25–P90: 0.0–3.0 mm (41%), sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.6 a 0.6 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
   "sinopse_estruturada": {
     "periodo": "20/12 (Domingo) a 27/12 (Domingo)",
     "evolucao_3_dias": [
@@ -7369,15 +7369,15 @@
     },
     "ordem_2_hidrologia_costa": {
       "titulo": "2. Rede Hidrográfica Municipal (Rio Jundiá) & Condições Marítimas Costeiras na Orla",
-      "badge": "VIGILÂNCIA • COTA 1,54 M (ESTÁVEL)",
+      "badge": "VIGILÂNCIA • COTA 1,53 M (ESTÁVEL)",
       "badge_mar": "MAR MODERADO • ONDAS 1,2 A 1,6 M",
-      "cota": "1.54 m",
+      "cota": "1.53 m",
       "status": "Vigilância",
-      "texto": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 50 a 55 mm, CAPE 500 a 750 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 67 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Nível 2 para Chuva Intensa e Nível 1 para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) projeta chuva de 0 a 1 mm no curto prazo com elevações pontuais nos rios monitorados, enquanto os Alertas Oficiais de Tempestade do INMET sinalizam risco de pancadas convectivas localizadas e pontuais. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,54 m (Status: Vigilância, ocupação de calha em 54% e ampla margem de segurança de 1,30 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 50 a 55 mm, CAPE 500 a 750 J/kg, Índice K 35 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 67 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Nível 2 para Chuva Intensa e Nível 1 para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) projeta chuva de 0 a 1 mm no curto prazo com elevações pontuais nos rios monitorados, enquanto os Alertas Oficiais de Tempestade do INMET sinalizam risco de pancadas convectivas localizadas e pontuais. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,53 m (Status: Vigilância, ocupação de calha em 54% e ampla margem de segurança de 1,31 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "estacoes": [
         {
           "nome": "Rio Jundiá (INEA)",
-          "valor": "1,54 m (0,4 mm 24h)"
+          "valor": "1,53 m (0,0 mm 24h)"
         },
         {
           "nome": "Palmital (CEMADEN)",
@@ -14788,7 +14788,7 @@
       "risco_sab": "NORMAL",
       "risco_dom": "NORMAL",
       "risco_seg": "NORMAL",
-      "impactos": "Monitoramento da calha do Rio Jundiá (1.54 m); calha em regime seguro de vazante contínua com escoamento livre.",
+      "impactos": "Monitoramento da calha do Rio Jundiá (1,53 m); calha em regime seguro de vazante contínua com escoamento livre.",
       "acoes": "Monitoramento contínuo das áreas ribeirinhas e prontidão técnica preventiva."
     },
     {
@@ -14838,7 +14838,7 @@
     "fonte": "INMET / IAG-USP (https://portal.inmet.gov.br/paginas/luas)"
   },
   "kpis": {
-    "jundia_nivel": "1.54 m",
+    "jundia_nivel": "1.53 m",
     "jundia_status": "Vigilância",
     "chuva_3d": "21.6 mm",
     "chuva_4d": "22.2 mm",
