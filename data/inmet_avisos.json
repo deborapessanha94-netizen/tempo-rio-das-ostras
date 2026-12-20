@@ -1,16 +1,16 @@
 [
   {
-    "id": 56774,
+    "id": 56771,
     "descricao": "Tempestade",
     "severidade": "Perigo Potencial",
     "cor_nome": "Amarelo",
     "cor_badge": "Alerta Amarelo • Perigo Potencial",
     "cor_hex": "#EAB308",
     "eh_direto_ostras": true,
-    "inicio": "2026-12-21 00:00",
-    "fim": "2026-12-21 23:59",
-    "inicio_formatado": "21/12/2026 às 00:00",
-    "fim_formatado": "21/12/2026 às 23:59",
+    "inicio": "2026-12-19 08:40",
+    "fim": "2026-12-19 23:59",
+    "inicio_formatado": "19/12/2026 às 08:40",
+    "fim_formatado": "19/12/2026 às 23:59",
     "riscos": [
       "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     ],
@@ -19,7 +19,7 @@
       "Evite usar aparelhos eletrônicos ligados à tomada. ",
       "Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193)."
     ],
-    "estados": "Minas Gerais,Mato Grosso,Acre,Goiás,Espírito Santo,Mato Grosso do Sul,São Paulo,Rondônia,Amazonas,Rio de Janeiro"
+    "estados": "Goiás,Minas Gerais,Paraná,Santa Catarina,Pará,Tocantins,Maranhão,São Paulo,Mato Grosso do Sul,Rio Grande do Sul,Mato Grosso,Amazonas,Rio de Janeiro,Distrito Federal,Rondônia,Bahia,Piauí"
   },
   {
     "id": 56773,
@@ -28,11 +28,16 @@
     "cor_nome": "Amarelo",
     "cor_badge": "Alerta Amarelo • Perigo Potencial",
     "cor_hex": "#EAB308",
+    "cor_inmet": "#EAB308",
     "eh_direto_ostras": true,
     "inicio": "2026-12-20 00:00",
     "fim": "2026-12-20 23:59",
-    "inicio_formatado": "20/12/2026 às 00:00",
-    "fim_formatado": "20/12/2026 às 23:59",
+    "inicio_formatado": "20/12/2026 às 00:00h",
+    "fim_formatado": "20/12/2026 às 23:59h",
+    "data_inicio": "2026-12-20",
+    "hora_inicio": "00:00",
+    "data_fim": "2026-12-20",
+    "hora_fim": "23:59",
     "riscos": [
       "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     ],
@@ -42,5 +47,32 @@
       "Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193)."
     ],
     "estados": "Goiás,Minas Gerais,Paraná,Santa Catarina,Tocantins,Mato Grosso,Acre,São Paulo,Espírito Santo,Mato Grosso do Sul,Rio Grande do Sul,Rondônia,Pará,Amazonas,Rio de Janeiro,Distrito Federal"
+  },
+  {
+    "id": 56774,
+    "descricao": "Tempestade",
+    "severidade": "Perigo Potencial",
+    "cor_nome": "Amarelo",
+    "cor_badge": "Alerta Amarelo • Perigo Potencial",
+    "cor_hex": "#EAB308",
+    "cor_inmet": "#EAB308",
+    "eh_direto_ostras": true,
+    "inicio": "2026-12-21 00:00",
+    "fim": "2026-12-21 23:59",
+    "inicio_formatado": "21/12/2026 às 00:00h",
+    "fim_formatado": "21/12/2026 às 23:59h",
+    "data_inicio": "2026-12-21",
+    "hora_inicio": "00:00",
+    "data_fim": "2026-12-21",
+    "hora_fim": "23:59",
+    "riscos": [
+      "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    ],
+    "instrucoes": [
+      "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). ",
+      "Evite usar aparelhos eletrônicos ligados à tomada. ",
+      "Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193)."
+    ],
+    "estados": "Minas Gerais,Mato Grosso,Acre,Goiás,Espírito Santo,Mato Grosso do Sul,São Paulo,Rondônia,Amazonas,Rio de Janeiro"
   }
 ]
