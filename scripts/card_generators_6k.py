@@ -3221,3 +3221,259 @@ def generate_destaques_mes_cards(white_tpl_path, now_brt, historico_data, notas_
             "texto_resumo": " ".join(paras).replace("@@", ""),
         })
     return paths, metas
+# ==============================================================================
+# 10. MUDANÇA DE ESTAÇÃO — POST 4:5 & STORY 9:16 (4 ESTAÇÕES · AUTOMÁTICO)
+# ==============================================================================
+# Datas e horários oficiais (BRT) das mudanças de estação no Hemisfério Sul (INMET / ON)
+_SEASON_EVENTS_BRT = {
+    2026: [
+        ("outono", 3, 20, "11h46", "20/03/2026 às 11h46", "21/06/2026 às 05h24", "2026"),
+        ("inverno", 6, 21, "05h24", "21/06/2026 às 05h24", "22/09/2026 às 21h05", "2026"),
+        ("primavera", 9, 22, "21h05", "22/09/2026 às 21h05", "21/12/2026 às 17h50", "2026"),
+        ("verao", 12, 21, "17h50", "21/12/2026 às 17h50", "20/03/2027 às 17h25", "2026/2027"),
+    ],
+    2027: [
+        ("outono", 3, 20, "17h25", "20/03/2027 às 17h25", "21/06/2027 às 11h11", "2027"),
+        ("inverno", 6, 21, "11h11", "21/06/2027 às 11h11", "23/09/2027 às 02h46", "2027"),
+        ("primavera", 9, 23, "02h46", "23/09/2027 às 02h46", "21/12/2027 às 23h42", "2027"),
+        ("verao", 12, 21, "23h42", "21/12/2027 às 23h42", "20/03/2028 às 23h17", "2027/2028"),
+    ],
+    2028: [
+        ("outono", 3, 20, "23h17", "20/03/2028 às 23h17", "20/06/2028 às 17h02", "2028"),
+        ("inverno", 6, 20, "17h02", "20/06/2028 às 17h02", "22/09/2028 às 08h45", "2028"),
+        ("primavera", 9, 22, "08h45", "22/09/2028 às 08h45", "21/12/2028 às 05h19", "2028"),
+        ("verao", 12, 21, "05h19", "21/12/2028 às 05h19", "20/03/2029 às 05h01", "2028/2029"),
+    ],
+}
+
+
+def resolve_season_change_window(now_brt, days_before=2, days_after=10):
+    """
+    Retorna os dados da mudança de estação ativa se `now_brt` estiver entre
+    `days_before` dias antes e `days_after` dias depois de um equinócio/solstício.
+    Fora da janela, retorna None (nenhuma arte gerada).
+    """
+    today = now_brt.date() if hasattr(now_brt, "date") else now_brt
+    candidates = []
+    for yr in (today.year - 1, today.year, today.year + 1):
+        evs = _SEASON_EVENTS_BRT.get(yr)
+        if not evs:
+            evs = [
+                ("outono", 3, 20, "", f"20/03/{yr}", f"21/06/{yr}", str(yr)),
+                ("inverno", 6, 21, "", f"21/06/{yr}", f"22/09/{yr}", str(yr)),
+                ("primavera", 9, 22, "", f"22/09/{yr}", f"21/12/{yr}", str(yr)),
+                ("verao", 12, 21, "", f"21/12/{yr}", f"20/03/{yr + 1}", f"{yr}/{yr + 1}"),
+            ]
+        for slug, mo, dy, hhmm, ini_lbl, fim_lbl, ciclo in evs:
+            ev_date = datetime(yr, mo, dy).date()
+            delta = (today - ev_date).days
+            if -days_before <= delta <= days_after:
+                candidates.append({
+                    "slug": slug,
+                    "ano": yr,
+                    "ciclo": ciclo,
+                    "data_iso": ev_date.isoformat(),
+                    "data_br": ev_date.strftime("%d/%m/%Y"),
+                    "hora_brt": hhmm,
+                    "inicio_label": ini_lbl,
+                    "fim_label": fim_lbl,
+                    "delta_dias": delta,
+                })
+    if not candidates:
+        return None
+    candidates.sort(key=lambda c: abs(c["delta_dias"]))
+    return candidates[0]
+
+
+def generate_mudanca_estacao_cards(white_tpl_path, now_brt, notas_data, out_dir):
+    """
+    Gera Post 4:5 e Story 9:16 comemorativo e informativo a cada mudança de estação
+    (Verão, Outono, Inverno e Primavera) com características climáticas, dicas práticas
+    e orientações para Rio das Ostras. Fora da janela da mudança, retorna listas vazias.
+    """
+    ev = resolve_season_change_window(now_brt)
+    if not ev:
+        return [], []
+
+    slug = ev["slug"]
+    ciclo = ev["ciclo"]
+    ini_lbl = ev["inicio_label"]
+    fim_lbl = ev["fim_label"]
+    painel_enos = (notas_data or {}).get("painel_enos") or {}
+    enos_fase = painel_enos.get("fase")
+
+    if slug == "verao":
+        est_nome = "Verão"
+        title_lines = [f"CHEGADA DO VERÃO {ciclo}", "RIO DAS OSTRAS · DICAS E ORIENTAÇÕES"]
+        enos_clause = (
+            f" Sob influência de @@{enos_fase}@@, o prognóstico INMET/INPE aponta temperaturas até +2,0°C acima da média "
+            "e chuvas acima da média no Sudeste/RJ, com possibilidade de episódios de @@ZCAS@@."
+            if enos_fase in ("El Niño", "La Niña")
+            else " O prognóstico sazonal INMET/INPE reforça atenção para episódios de @@ZCAS@@ e tempestades típicas da estação."
+        )
+        paras = [
+            (
+                f"@@Chegada oficial:@@ o verão começa em @@{ini_lbl}@@ e segue até @@{fim_lbl}@@. "
+                "Com dias mais longos e maior radiação solar, a estação em Rio das Ostras traz @@calor intenso, "
+                "alto índice UV@@ e @@pancadas de chuva com trovoadas@@, sobretudo entre a tarde e a noite."
+            ),
+            (
+                f"@@Cenário da estação:@@ espere tardes muito quentes e abafadas intercaladas com mudanças rápidas no tempo.{enos_clause}"
+            ),
+            (
+                "@@Dicas de saúde e bem-estar:@@ hidrate-se ao longo de todo o dia, evite exercícios físicos ao ar livre "
+                "entre @@11h e 15h@@, use protetor solar, óculos escuros e roupas leves, e redobre o cuidado com "
+                "@@crianças, idosos e animais@@ nos dias de sensação térmica elevada."
+            ),
+            (
+                "@@Orientações na cidade e na orla:@@ ao sinal de trovoadas, saia imediatamente da praia e de áreas abertas; "
+                "não enfrente ruas alagadas e acompanhe o @@nível do Rio Jundiá@@ e os alertas do portal. "
+                "Em emergências, acione a @@Defesa Civil (199)@@ ou os @@Bombeiros (193)@@."
+            ),
+        ]
+    elif slug == "outono":
+        est_nome = "Outono"
+        title_lines = [f"CHEGADA DO OUTONO {ciclo}", "RIO DAS OSTRAS · DICAS E ORIENTAÇÕES"]
+        paras = [
+            (
+                f"@@Chegada oficial:@@ o outono começa em @@{ini_lbl}@@ e segue até @@{fim_lbl}@@. "
+                "Estação de transição entre o verão chuvoso e o inverno seco, marcada em Rio das Ostras por "
+                "@@dias ainda quentes@@, @@noites gradualmente mais amenas@@ e redução progressiva das chuvas."
+            ),
+            (
+                "@@O que observar na cidade:@@ aumentam as chances de @@nevoeiro ao amanhecer@@ na Rodovia Amaral Peixoto "
+                "e na região rural, além da chegada de @@frentes frias@@ que podem provocar ventos mais fortes de sul "
+                "e @@ressaca@@ nas praias oceânicas (Costazul e Mar do Norte)."
+            ),
+            (
+                "@@Dicas de saúde e bem-estar:@@ mantenha a hidratação mesmo nos dias mais frescos, lave as narinas "
+                "com soro fisiológico quando o ar ficar mais seco e redobre o cuidado com @@mudanças bruscas de temperatura@@ "
+                "entre o fim da tarde e a madrugada."
+            ),
+            (
+                "@@Orientações na cidade e no mar:@@ em dias de nevoeiro, reduza a velocidade e use farol baixo; "
+                "acompanhe os @@avisos da Marinha (Área Delta)@@ antes de navegar ou pescar e confira diariamente "
+                "a previsão no portal. Emergências: @@Defesa Civil (199)@@."
+            ),
+        ]
+    elif slug == "inverno":
+        est_nome = "Inverno"
+        title_lines = [f"CHEGADA DO INVERNO {ciclo}", "RIO DAS OSTRAS · DICAS E ORIENTAÇÕES"]
+        paras = [
+            (
+                f"@@Chegada oficial:@@ o inverno começa em @@{ini_lbl}@@ e segue até @@{fim_lbl}@@. "
+                "Com dias mais curtos e menos chuva, Rio das Ostras registra @@manhãs e noites frias@@ — especialmente "
+                "na @@região rural (Cantagalo e Rocha Leão)@@ — e tardes geralmente ensolaradas e mais secas."
+            ),
+            (
+                "@@Sistemas típicos da estação:@@ a passagem de @@frentes frias e massas de ar polar@@ provoca quedas "
+                "de temperatura, ventos de sul/sudoeste e @@episódios de mar agitado e ressaca@@ na orla, "
+                "além de períodos de baixa umidade do ar à tarde."
+            ),
+            (
+                "@@Dicas de saúde e bem-estar:@@ agasalhe-se bem nas primeiras horas do dia e à noite, beba bastante água "
+                "para compensar o ar mais seco, mantenha ambientes ventilados e dê atenção especial a @@crianças, idosos "
+                "e pessoas com doenças respiratórias@@."
+            ),
+            (
+                "@@Orientações e prevenção:@@ o tempo mais seco aumenta o risco de @@incêndios em vegetação@@ — não faça "
+                "queimadas nem descarte bitucas em terrenos ou rodovias. Na orla, respeite os avisos de ressaca da "
+                "Marinha. Emergências: @@Bombeiros (193)@@ e @@Defesa Civil (199)@@."
+            ),
+        ]
+    else:  # primavera
+        est_nome = "Primavera"
+        title_lines = [f"CHEGADA DA PRIMAVERA {ciclo}", "RIO DAS OSTRAS · DICAS E ORIENTAÇÕES"]
+        paras = [
+            (
+                f"@@Chegada oficial:@@ a primavera começa em @@{ini_lbl}@@ e segue até @@{fim_lbl}@@. "
+                "Marca a transição para o período quente e úmido, trazendo em Rio das Ostras @@elevação gradual "
+                "das temperaturas@@, dias mais longos e o @@retorno progressivo das pancadas de chuva@@."
+            ),
+            (
+                "@@O que observar na cidade:@@ são comuns @@ventos moderados a fortes de nordeste@@ na orla e "
+                "@@temporais de transição@@ com raios, rajadas de vento e eventual granizo isolado quando frentes frias "
+                "encontram o ar mais aquecido."
+            ),
+            (
+                "@@Dicas de saúde e prevenção:@@ retome o uso diário de @@protetor solar@@ com a subida do índice UV, "
+                "mantenha boa hidratação e aproveite o início da estação para fazer a @@limpeza de calhas, ralos e telhados@@ "
+                "antes do período mais chuvoso."
+            ),
+            (
+                "@@Orientações de segurança:@@ em dias de ventania ou trovoadas, evite abrigo sob árvores e estruturas "
+                "metálicas, recolha objetos soltos em varandas e acompanhe os @@alertas do INMET e da Marinha@@ no portal. "
+                "Emergências: @@Defesa Civil (199)@@ e @@Bombeiros (193)@@."
+            ),
+        ]
+
+    source_line = f"Fontes: INMET, INPE e Defesa Civil · TEMPO em Rio das Ostras ({ev['data_br']})"
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths, metas = [], []
+
+    for formato in ("post", "story"):
+        is_story = formato == "story"
+        if is_story:
+            im = _build_story_white_blank_template(white_tpl_path, with_footer=False)
+            w, h = STORY_W, STORY_H
+            y_title, avail_top, avail_bot = 1300, 1715, 5260
+            y_src, y_cta = 5360, 5505
+            fs_title, fs_range = 94, (92, 64, -2)
+            x_pad = 175
+            web_name = "mudanca_estacao_story.png"
+        else:
+            im = _build_post_white_template(white_tpl_path, with_footer=False)
+            w, h = POST_W, POST_H
+            y_title, avail_top, avail_bot = 675, 1030, 3675
+            y_src, y_cta = 3760, 3895
+            fs_title, fs_range = 86, (82, 56, -2)
+            x_pad = 160
+            web_name = "mudanca_estacao_post.png"
+
+        draw = ImageDraw.Draw(im)
+        f_t = ImageFont.truetype(FONT_BOLD, fs_title)
+        _draw_centered_multiline(draw, w, y_title, title_lines, f_t, BLUE, line_mult=1.28)
+        _draw_rich_paragraphs_block(
+            draw,
+            paras,
+            x_left=x_pad,
+            x_right=w - x_pad,
+            avail_top=avail_top,
+            avail_bot=avail_bot,
+            base_color=BLUE,
+            bold_color=BLUE,
+            orange_color=ORANGE,
+            fs_range=fs_range,
+            line_mult=1.32,
+            para_mult=0.82,
+            justify=True,
+            center_vertical=True,
+        )
+        _draw_prognostico_footer(
+            draw,
+            w,
+            y_src,
+            y_cta,
+            source_line,
+            BLUE,
+            fs_src=52 if not is_story else 60,
+            fs_cta=74 if not is_story else 86,
+        )
+        out_p = out_dir / web_name
+        im.save(out_p, format="PNG", optimize=False)
+        paths.append(out_p)
+        metas.append({
+            "id": f"mudanca_estacao_{formato}",
+            "categoria": "estacao",
+            "grupo": "mudanca_estacao",
+            "formato": formato,
+            "titulo": f"Chegada do {est_nome} {ciclo} — Dicas e Orientações para Rio das Ostras",
+            "subtitulo": f"Início oficial em {ini_lbl} · {'Story 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}",
+            "fonte": f"INMET, INPE & Defesa Civil ({ev['data_br']})",
+            "download_filename": f"MUDANCA_ESTACAO_{slug.upper()}_{ciclo.replace('/', '_')}_{formato.upper()}.png",
+            "largura": w,
+            "altura": h,
+            "texto_resumo": " ".join(paras).replace("@@", ""),
+        })
+    return paths, metas

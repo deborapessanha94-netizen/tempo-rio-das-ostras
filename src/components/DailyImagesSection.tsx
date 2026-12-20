@@ -101,6 +101,11 @@ function getCardBadge(card: DailyImageCard): { label: string; cls: string } {
         label: `Balneabilidade INEA · ${fmtSuffix}`,
         cls: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30',
       };
+    case 'estacao':
+      return {
+        label: `Mudança de Estação · ${fmtSuffix}`,
+        cls: 'bg-amber-500/20 text-amber-900 dark:text-amber-200 border-amber-500/40',
+      };
     case 'nota_tecnica':
       return {
         label: `Nota Técnica INMET · ${fmtSuffix}`,
@@ -138,6 +143,7 @@ function resolveCardGroup(card: DailyImageCard): string {
   if (card.grupo) return card.grupo;
   if (['semanal', 'tecnico_semanal'].includes(card.categoria)) return 'semanal_domingo';
   if (card.categoria === 'balneabilidade') return 'balneabilidade';
+  if (card.categoria === 'estacao') return 'mudanca_estacao';
   if (card.categoria === 'nota_tecnica') return 'notas_tecnicas_inmet';
   if (card.categoria === 'destaques_mes') return 'destaques_mensais';
   if (card.categoria === 'mensal') return 'mensal_elnino';
@@ -230,6 +236,7 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
     const mensalInst = allCards.filter((c) => {
       const g = resolveCardGroup(c);
       return (
+        g === 'mudanca_estacao' ||
         g === 'notas_tecnicas_inmet' ||
         g === 'mensal_elnino' ||
         g === 'destaques_mensais' ||

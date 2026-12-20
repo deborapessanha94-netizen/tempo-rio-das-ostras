@@ -302,6 +302,14 @@ def compute_destaques_mes_key(now_brt, notas_data):
     return f"dmes_v1_{last_closed}_{nid}"
 
 
+def compute_estacao_key(now_brt):
+    import card_generators_6k as _cg
+    ev = _cg.resolve_season_change_window(now_brt)
+    if not ev:
+        return "est_v1_none"
+    return f"est_v1_{ev['slug']}_{ev['ano']}"
+
+
 def compute_group_needs(old_manifest, slot, baln_data, boletim_data=None, force=False, skip_guard=False):
     old_keys = (old_manifest or {}).get("grupos_chaves") or {}
     old_cards = list((old_manifest or {}).get("cards") or [])
@@ -321,6 +329,7 @@ def compute_group_needs(old_manifest, slot, baln_data, boletim_data=None, force=
     baln_key = compute_balneabilidade_key(baln_data)
     notas_key = compute_notas_key(notas_local)
     mensal_key = compute_elnino_key(now_brt, notas_local)
+    estacao_key = compute_estacao_key(now_brt)
     dmes_key = compute_destaques_mes_key(now_brt, notas_local)
     inst_key = INSTITUCIONAL_VERSION
 
@@ -340,6 +349,11 @@ def compute_group_needs(old_manifest, slot, baln_data, boletim_data=None, force=
         force
         or old_keys.get("balneabilidade") != baln_key
         or not group_files_ok("balneabilidade")
+    )
+    need_estacao = (
+        force
+        or old_keys.get("mudanca_estacao") != estacao_key
+        or (estacao_key != "est_v1_none" and not group_files_ok("mudanca_estacao"))
     )
     need_notas = (
         force
@@ -367,6 +381,7 @@ def compute_group_needs(old_manifest, slot, baln_data, boletim_data=None, force=
             "diario_06_18": diario_key,
             "semanal_domingo": semanal_target_key,
             "balneabilidade": baln_key,
+            "mudanca_estacao": estacao_key,
             "notas_tecnicas_inmet": notas_key,
             "mensal_elnino": mensal_key,
             "destaques_mensais": dmes_key,
@@ -376,6 +391,7 @@ def compute_group_needs(old_manifest, slot, baln_data, boletim_data=None, force=
             "diario_06_18": need_diario,
             "semanal_domingo": need_semanal,
             "balneabilidade": need_baln,
+            "mudanca_estacao": need_estacao,
             "notas_tecnicas_inmet": need_notas,
             "mensal_elnino": need_mensal,
             "destaques_mensais": need_dmes,
@@ -649,6 +665,21 @@ def main():
     jundia_data = load_local_json("data/inea_jundia_10d.json")
 
     # --------------------------------------------------------------------------
+    # GRUPO 3B: MUDANÇA DE ESTAÇÃO (POST 4:5 + STORY 9:16 BRANCO — AUTOMÁTICO)
+    # --------------------------------------------------------------------------
+    if needs["mudanca_estacao"]:
+        g_est = []
+        est_paths, est_metas = cg.generate_mudanca_estacao_cards(white_tpl, now_brt, notas_data, stage_dir)
+        for p_est, m_est in zip(est_paths, est_metas):
+            if p_est and Path(p_est).exists():
+                wn = Path(p_est).name
+                staged_copies.append((wn, Path(p_est)))
+                g_est.append(_norm_card_meta(m_est, wn, "mudanca_estacao", m_est.get("formato", "post")))
+        cards_by_group["mudanca_estacao"] = g_est
+    else:
+        cards_by_group["mudanca_estacao"] = old_by_group.get("mudanca_estacao", [])
+
+    # --------------------------------------------------------------------------
     # GRUPO 4A: NOTA TÉCNICA INMET EM DESTAQUE (POST 4:5 + STORY 9:16 AZUL)
     # --------------------------------------------------------------------------
     if needs["notas_tecnicas_inmet"]:
@@ -743,7 +774,7 @@ def main():
             print(f"[AVISO] Falha ao gerar thumb WebP de {png_path.name}: {_te}")
             return None, None
 
-    ordered_groups = ["diario_06_18", "semanal_domingo", "balneabilidade", "notas_tecnicas_inmet", "mensal_elnino", "destaques_mensais", "institucionais"]
+    ordered_groups = ["diario_06_18", "semanal_domingo", "balneabilidade", "mudanca_estacao", "notas_tecnicas_inmet", "mensal_elnino", "destaques_mensais", "institucionais"]
     cards_manifest = []
     active_web_names = set()
     active_thumb_names = set()

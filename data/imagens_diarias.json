@@ -12,7 +12,7 @@
   "data_alvo_br": "21/12/2026",
   "dia_semana": "Segunda-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
-  "total_imagens": 26,
+  "total_imagens": 28,
   "grupos_chaves": {
     "diario_06_18": "dia_v6_2026-12-20_18h_INMET_2026121812.png_a696d969_7be5b9_cf7af61c",
     "semanal_domingo": "sem_v3_2026-12-20_fcd2565fca27",
@@ -20,7 +20,8 @@
     "notas_tecnicas_inmet": "nt_v2_b042d54d7c_2026-12-18",
     "mensal_elnino": "enos_v2_2026-12_b042d54d7c",
     "destaques_mensais": "dmes_v1_2026-11_de32544441",
-    "institucionais": "inst_v4_whatsapp"
+    "institucionais": "inst_v4_whatsapp",
+    "mudanca_estacao": "est_v1_verao_2026"
   },
   "status_fontes": {
     "diario_gerado": true,
@@ -292,6 +293,40 @@
       "tamanho_bytes": 670619,
       "thumb_rel": "img/imagens_diarias/thumbs/balneabilidade_post.webp",
       "thumb_bytes": 40840
+    },
+    {
+      "id": "mudanca_estacao_post",
+      "categoria": "estacao",
+      "grupo": "mudanca_estacao",
+      "formato": "post",
+      "titulo": "Chegada do Verão 2026/2027 — Dicas e Orientações para Rio das Ostras",
+      "subtitulo": "Início oficial em 21/12/2026 às 17h50 · Post 4:5 (3375×4219)",
+      "fonte": "INMET, INPE & Defesa Civil (21/12/2026)",
+      "download_filename": "MUDANCA_ESTACAO_VERAO_2026_2027_POST.png",
+      "largura": 3375,
+      "altura": 4219,
+      "texto_resumo": "Chegada oficial: o verão começa em 21/12/2026 às 17h50 e segue até 20/03/2027 às 17h25. Com dias mais longos e maior radiação solar, a estação em Rio das Ostras traz calor intenso, alto índice UV e pancadas de chuva com trovoadas, sobretudo entre a tarde e a noite. Cenário da estação: espere tardes muito quentes e abafadas intercaladas com mudanças rápidas no tempo. O prognóstico sazonal INMET/INPE reforça atenção para episódios de ZCAS e tempestades típicas da estação. Dicas de saúde e bem-estar: hidrate-se ao longo de todo o dia, evite exercícios físicos ao ar livre entre 11h e 15h, use protetor solar, óculos escuros e roupas leves, e redobre o cuidado com crianças, idosos e animais nos dias de sensação térmica elevada. Orientações na cidade e na orla: ao sinal de trovoadas, saia imediatamente da praia e de áreas abertas; não enfrente ruas alagadas e acompanhe o nível do Rio Jundiá e os alertas do portal. Em emergências, acione a Defesa Civil (199) ou os Bombeiros (193).",
+      "arquivo_rel": "img/imagens_diarias/mudanca_estacao_post.png",
+      "tamanho_bytes": 623950,
+      "thumb_rel": "img/imagens_diarias/thumbs/mudanca_estacao_post.webp",
+      "thumb_bytes": 121218
+    },
+    {
+      "id": "mudanca_estacao_story",
+      "categoria": "estacao",
+      "grupo": "mudanca_estacao",
+      "formato": "story",
+      "titulo": "Chegada do Verão 2026/2027 — Dicas e Orientações para Rio das Ostras",
+      "subtitulo": "Início oficial em 21/12/2026 às 17h50 · Story 9:16 (3375×6000)",
+      "fonte": "INMET, INPE & Defesa Civil (21/12/2026)",
+      "download_filename": "MUDANCA_ESTACAO_VERAO_2026_2027_STORY.png",
+      "largura": 3375,
+      "altura": 6000,
+      "texto_resumo": "Chegada oficial: o verão começa em 21/12/2026 às 17h50 e segue até 20/03/2027 às 17h25. Com dias mais longos e maior radiação solar, a estação em Rio das Ostras traz calor intenso, alto índice UV e pancadas de chuva com trovoadas, sobretudo entre a tarde e a noite. Cenário da estação: espere tardes muito quentes e abafadas intercaladas com mudanças rápidas no tempo. O prognóstico sazonal INMET/INPE reforça atenção para episódios de ZCAS e tempestades típicas da estação. Dicas de saúde e bem-estar: hidrate-se ao longo de todo o dia, evite exercícios físicos ao ar livre entre 11h e 15h, use protetor solar, óculos escuros e roupas leves, e redobre o cuidado com crianças, idosos e animais nos dias de sensação térmica elevada. Orientações na cidade e na orla: ao sinal de trovoadas, saia imediatamente da praia e de áreas abertas; não enfrente ruas alagadas e acompanhe o nível do Rio Jundiá e os alertas do portal. Em emergências, acione a Defesa Civil (199) ou os Bombeiros (193).",
+      "arquivo_rel": "img/imagens_diarias/mudanca_estacao_story.png",
+      "tamanho_bytes": 725756,
+      "thumb_rel": "img/imagens_diarias/thumbs/mudanca_estacao_story.webp",
+      "thumb_bytes": 155220
     },
     {
       "id": "nota_tecnica_post",
