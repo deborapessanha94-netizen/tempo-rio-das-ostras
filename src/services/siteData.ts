@@ -1789,8 +1789,29 @@ export async function fetchIneaRadarToolLive(): Promise<IneaRadarToolDataset | n
   );
 }
 
+export interface InmetEditorialLink {
+  tipo_editorial: 'nota_tecnica' | 'informativo' | string;
+  tipo_editorial_label: string;
+  titulo: string;
+  url_pdf: string;
+  publicado_data_brt?: string;
+}
+
+export interface InmetEditorialDedupInfo {
+  ativo: boolean;
+  motivo?: string;
+  par_id?: string;
+  par_tipo_editorial?: string;
+  par_tipo_editorial_label?: string;
+  par_titulo?: string;
+  par_url_pdf?: string;
+  par_publicado_data_brt?: string;
+}
+
 export interface InmetNotaTecnicaItem {
   id: string;
+  tipo_editorial?: 'nota_tecnica' | 'informativo' | string;
+  tipo_editorial_label?: string;
   titulo: string;
   tipo: string;
   tema: string;
@@ -1810,12 +1831,15 @@ export interface InmetNotaTecnicaItem {
   url_pdf: string;
   resumo_regiao?: string;
   frases_curtas_card?: string[];
+  links_oficiais?: InmetEditorialLink[];
+  deduplicacao?: InmetEditorialDedupInfo | null;
 }
 
 export interface InmetNotasTecnicasDataset {
   schema_version?: number;
   fonte?: string;
   portal_url?: string;
+  portal_informativos_url?: string;
   atualizado_em_utc?: string | null;
   atualizado_em_brt?: string | null;
   ultima_coleta_sucesso_utc?: string | null;
@@ -1825,9 +1849,33 @@ export interface InmetNotasTecnicasDataset {
   desatualizado?: boolean;
   rota_usada?: string | null;
   erro_coleta?: string | null;
+  status_fontes_editorial?: Record<string, {
+    status?: string;
+    rota?: string | null;
+    erro?: string | null;
+    total_ano_atual_portal?: number;
+    total_coletados?: number;
+  }>;
   total_notas_2026_portal?: number;
   total_notas_coletadas?: number;
+  total_informativos_2026_portal?: number;
+  total_informativos_coletados?: number;
+  total_itens_editoriais?: number;
+  deduplicacao_resumo?: {
+    total_pares_mesclados?: number;
+    pares?: Array<{
+      principal_id?: string;
+      principal_titulo?: string;
+      principal_tipo?: string;
+      secundario_id?: string;
+      secundario_titulo?: string;
+      secundario_tipo?: string;
+      motivo?: string;
+    }>;
+  };
   nota_destaque_vigente?: InmetNotaTecnicaItem | null;
+  destaque_editorial_vigente?: InmetNotaTecnicaItem | null;
+  informativo_vigente?: InmetNotaTecnicaItem | null;
   cruzamento_portal?: {
     disponivel?: boolean;
     avisos_inmet_ativos_ro?: string[];

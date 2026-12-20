@@ -280,10 +280,12 @@ def compute_semanal_key(slot, boletim_meta):
 
 
 def compute_notas_key(notas_data):
-    dest = (notas_data or {}).get("nota_destaque_vigente") or {}
+    dest = (notas_data or {}).get("destaque_editorial_vigente") or (notas_data or {}).get("nota_destaque_vigente") or {}
     if not dest or not dest.get("vigente") or dest.get("relevancia_ro") not in ("rj_direto", "sudeste"):
         return "nt_v1_none"
-    return f"nt_v1_{dest.get('id', 'x')}_{str(dest.get('publicado_em_utc') or '')[:10]}"
+    tipo_tag = "info_" if dest.get("tipo_editorial") == "informativo" else ""
+    dedup_tag = "_dedup" if (dest.get("deduplicacao") or {}).get("ativo") else ""
+    return f"nt_v1_{tipo_tag}{dest.get('id', 'x')}_{str(dest.get('publicado_em_utc') or '')[:10]}{dedup_tag}"
 
 
 def compute_elnino_key(now_brt, notas_data):

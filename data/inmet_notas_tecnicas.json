@@ -1,20 +1,46 @@
 {
-  "schema_version": 1,
-  "fonte": "INMET — Notas Técnicas Oficiais (portal.inmet.gov.br/notasTecnicas)",
+  "schema_version": 2,
+  "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
-  "atualizado_em_utc": "2026-12-20T03:20:29Z",
-  "atualizado_em_brt": "20/12/2026 00:20 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-20T03:20:29Z",
+  "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
+  "atualizado_em_utc": "2026-12-20T03:43:04Z",
+  "atualizado_em_brt": "20/12/2026 00:43 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-20T03:43:04Z",
   "ultima_publicacao_utc": "2026-12-18T13:03:07Z",
   "idade_horas": 0.0,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
   "erro_coleta": null,
+  "status_fontes_editorial": {
+    "notas_tecnicas": {
+      "status": "ok",
+      "rota": "direto",
+      "erro": null,
+      "total_ano_atual_portal": 22,
+      "total_coletados": 12
+    },
+    "informativos": {
+      "status": "ok",
+      "rota": "direto",
+      "erro": null,
+      "total_ano_atual_portal": 50,
+      "total_coletados": 6
+    }
+  },
   "total_notas_2026_portal": 22,
   "total_notas_coletadas": 12,
+  "total_informativos_2026_portal": 50,
+  "total_informativos_coletados": 6,
+  "total_itens_editoriais": 18,
+  "deduplicacao_resumo": {
+    "total_pares_mesclados": 0,
+    "pares": []
+  },
   "nota_destaque_vigente": {
     "id": "b042d54d7c",
+    "tipo_editorial": "nota_tecnica",
+    "tipo_editorial_label": "Nota Técnica",
     "titulo": "Prognóstico Climático de Verão 2026/2027",
     "tipo": "prognostico_sazonal",
     "tema": "Prognóstico Climático de Verão",
@@ -48,7 +74,113 @@
       "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais.",
       "Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas.",
       "Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C."
-    ]
+    ],
+    "links_oficiais": [
+      {
+        "tipo_editorial": "nota_tecnica",
+        "tipo_editorial_label": "Nota Técnica",
+        "titulo": "Prognóstico Climático de Verão 2026/2027",
+        "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+        "publicado_data_brt": "18/12/2026"
+      }
+    ],
+    "deduplicacao": null
+  },
+  "destaque_editorial_vigente": {
+    "id": "b042d54d7c",
+    "tipo_editorial": "nota_tecnica",
+    "tipo_editorial_label": "Nota Técnica",
+    "titulo": "Prognóstico Climático de Verão 2026/2027",
+    "tipo": "prognostico_sazonal",
+    "tema": "Prognóstico Climático de Verão",
+    "sistemas": [
+      "ZCAS",
+      "El Niño",
+      "Frente Fria",
+      "Chuva Intensa"
+    ],
+    "ano_listado": 2026,
+    "mes_listado": "Dezembro",
+    "publicado_em_utc": "2026-12-18T13:03:07Z",
+    "publicado_em_brt": "18/12/2026 10:03 BRT",
+    "publicado_data_brt": "18/12/2026",
+    "validade_inicio": "2026-12-21",
+    "validade_fim": "2027-03-20",
+    "validade_label": "Verão 2026/2027 (21/12/2026 a 20/03/2027)",
+    "vigente": true,
+    "relevancia_ro": "sudeste",
+    "regioes_citadas": [
+      "Região Sudeste",
+      "Região Sul",
+      "Região Centro-Oeste",
+      "Região Nordeste",
+      "Região Norte"
+    ],
+    "paginas": 8,
+    "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+    "resumo_regiao": "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais. Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas. Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C.",
+    "frases_curtas_card": [
+      "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais.",
+      "Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas.",
+      "Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C."
+    ],
+    "links_oficiais": [
+      {
+        "tipo_editorial": "nota_tecnica",
+        "tipo_editorial_label": "Nota Técnica",
+        "titulo": "Prognóstico Climático de Verão 2026/2027",
+        "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+        "publicado_data_brt": "18/12/2026"
+      }
+    ],
+    "deduplicacao": null
+  },
+  "informativo_vigente": {
+    "id": "ff5a2edaa1",
+    "tipo_editorial": "informativo",
+    "tipo_editorial_label": "Informativo",
+    "titulo": "INFORMATIVO METEOROLÓGICO N° 50/2026",
+    "tipo": "informativo_semanal",
+    "tema": "Informativo Meteorológico Semanal",
+    "sistemas": [
+      "Chuva Intensa"
+    ],
+    "ano_listado": 2026,
+    "mes_listado": "Dezembro",
+    "publicado_em_utc": "2026-12-14T19:17:20Z",
+    "publicado_em_brt": "14/12/2026 16:17 BRT",
+    "publicado_data_brt": "14/12/2026",
+    "validade_inicio": "2026-12-14",
+    "validade_fim": "2026-12-21",
+    "validade_label": "Previsão de Tempo (14/12/2026 a 21/12/2026)",
+    "vigente": true,
+    "relevancia_ro": "rj_direto",
+    "regioes_citadas": [
+      "Rio de Janeiro (RJ)",
+      "Região Sudeste",
+      "Região Sul",
+      "Região Centro-Oeste",
+      "Região Nordeste",
+      "Região Norte"
+    ],
+    "paginas": 11,
+    "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-3.pdf",
+    "resumo_regiao": "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-sul de Minas Gerais, grande parte dos estados do Rio de Janeiro e de São Paulo, com exceção do trecho litorâneo sul paulista que tem previsão de acumulados menores (entre 20 e 40 mm). Nas áreas supracitadas, os volumes previstos variam entre 80 mm e 100 mm, podendo superar 150 mm no Vale do Paraíba e Região Serrana do Rio de Janeiro. Em temperatura no Sudeste: as temperaturas máximas previstas devem variar entre 24 °C e 38 °C.",
+    "frases_curtas_card": [
+      "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-sul de Minas Gerais, grande parte dos estados do Rio de Janeiro e de São Paulo, com exceção do trecho litorâneo sul paulista que tem previsão de acumulados menores (entre 20 e 40 mm).",
+      "Nas áreas supracitadas, os volumes previstos variam entre 80 mm e 100 mm, podendo superar 150 mm no Vale do Paraíba e Região Serrana do Rio de Janeiro.",
+      "Em temperatura no Sudeste: as temperaturas máximas previstas devem variar entre 24 °C e 38 °C."
+    ],
+    "links_oficiais": [
+      {
+        "tipo_editorial": "informativo",
+        "tipo_editorial_label": "Informativo",
+        "titulo": "INFORMATIVO METEOROLÓGICO N° 50/2026",
+        "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-3.pdf",
+        "publicado_data_brt": "14/12/2026"
+      }
+    ],
+    "deduplicacao": null
   },
   "cruzamento_portal": {
     "disponivel": true,
@@ -77,12 +209,15 @@
   },
   "destaque_mensal_inmet": {
     "id": "de32544441",
+    "tipo_editorial": "nota_tecnica",
+    "tipo_editorial_label": "Nota Técnica",
     "titulo": "Destaques Meteorológicos: Novembro de 2026",
     "tipo": "destaques_mes",
     "tema": "Destaques Meteorológicos do Mês",
     "sistemas": [
       "El Niño",
       "Frente Fria",
+      "Chuva Intensa",
       "Cavado / Baixa Pressão",
       "Ciclone"
     ],
@@ -115,6 +250,8 @@
   "notas_recentes": [
     {
       "id": "b042d54d7c",
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
       "titulo": "Prognóstico Climático de Verão 2026/2027",
       "tipo": "prognostico_sazonal",
       "tema": "Prognóstico Climático de Verão",
@@ -148,16 +285,76 @@
         "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais.",
         "Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas.",
         "Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C."
-      ]
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Prognóstico Climático de Verão 2026/2027",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+          "publicado_data_brt": "18/12/2026"
+        }
+      ],
+      "deduplicacao": null
+    },
+    {
+      "id": "ff5a2edaa1",
+      "tipo_editorial": "informativo",
+      "tipo_editorial_label": "Informativo",
+      "titulo": "INFORMATIVO METEOROLÓGICO N° 50/2026",
+      "tipo": "informativo_semanal",
+      "tema": "Informativo Meteorológico Semanal",
+      "sistemas": [
+        "Chuva Intensa"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Dezembro",
+      "publicado_em_utc": "2026-12-14T19:17:20Z",
+      "publicado_em_brt": "14/12/2026 16:17 BRT",
+      "publicado_data_brt": "14/12/2026",
+      "validade_inicio": "2026-12-14",
+      "validade_fim": "2026-12-21",
+      "validade_label": "Previsão de Tempo (14/12/2026 a 21/12/2026)",
+      "vigente": true,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 11,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-3.pdf",
+      "resumo_regiao": "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-sul de Minas Gerais, grande parte dos estados do Rio de Janeiro e de São Paulo, com exceção do trecho litorâneo sul paulista que tem previsão de acumulados menores (entre 20 e 40 mm). Nas áreas supracitadas, os volumes previstos variam entre 80 mm e 100 mm, podendo superar 150 mm no Vale do Paraíba e Região Serrana do Rio de Janeiro. Em temperatura no Sudeste: as temperaturas máximas previstas devem variar entre 24 °C e 38 °C.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-sul de Minas Gerais, grande parte dos estados do Rio de Janeiro e de São Paulo, com exceção do trecho litorâneo sul paulista que tem previsão de acumulados menores (entre 20 e 40 mm).",
+        "Nas áreas supracitadas, os volumes previstos variam entre 80 mm e 100 mm, podendo superar 150 mm no Vale do Paraíba e Região Serrana do Rio de Janeiro.",
+        "Em temperatura no Sudeste: as temperaturas máximas previstas devem variar entre 24 °C e 38 °C."
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "informativo",
+          "tipo_editorial_label": "Informativo",
+          "titulo": "INFORMATIVO METEOROLÓGICO N° 50/2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-3.pdf",
+          "publicado_data_brt": "14/12/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "de32544441",
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
       "titulo": "Destaques Meteorológicos: Novembro de 2026",
       "tipo": "destaques_mes",
       "tema": "Destaques Meteorológicos do Mês",
       "sistemas": [
         "El Niño",
         "Frente Fria",
+        "Chuva Intensa",
         "Cavado / Baixa Pressão",
         "Ciclone"
       ],
@@ -185,10 +382,211 @@
       "frases_curtas_card": [
         "Na Região Sudeste, predominaram volumes superiores a 200 mm na região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado do Rio de Janeiro.",
         "A distribuição das chuvas foi influenciada pelo canal de umidade vindo da Amazônia, sistema frontal e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos."
-      ]
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Destaques Meteorológicos: Novembro de 2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Destaques-Meteorológicos-Novembro-1-1.pdf",
+          "publicado_data_brt": "08/12/2026"
+        }
+      ],
+      "deduplicacao": null
+    },
+    {
+      "id": "f90bd1d186",
+      "tipo_editorial": "informativo",
+      "tipo_editorial_label": "Informativo",
+      "titulo": "INFORMATIVO METEOROLÓGICO N° 49/2026",
+      "tipo": "informativo_semanal",
+      "tema": "Informativo Meteorológico Semanal",
+      "sistemas": [
+        "Chuva Intensa"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Dezembro",
+      "publicado_em_utc": "2026-12-07T18:51:06Z",
+      "publicado_em_brt": "07/12/2026 15:51 BRT",
+      "publicado_data_brt": "07/12/2026",
+      "validade_inicio": "2026-12-07",
+      "validade_fim": "2026-12-14",
+      "validade_label": "Previsão de Tempo (07/12/2026 a 14/12/2026)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 11,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-49.pdf",
+      "resumo_regiao": "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-sul de Minas Gerais, incluindo a Região Metropolitana de Belo Horizonte, a região serrana do Rio de Janeiro e grande parte do estado de São Paulo, com exceção do trecho litorâneo entre o Vale do Paraíba e o litoral sul. Nessas áreas, os volumes previstos variam entre 70 mm e 100 mm, podendo superar 150 mm na Zona da Mata e no sul de Minas Gerais. Em temperatura no Sudeste: as máximas variam entre 22 °C e 38 °C, com tendência de aumento entre os dias 11 e 13 de dezembro.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-sul de Minas Gerais, incluindo a Região Metropolitana de Belo Horizonte, a região serrana do Rio de Janeiro e grande parte do estado de São Paulo, com exceção do trecho litorâneo entre o Vale do Paraíba e o litoral sul.",
+        "Nessas áreas, os volumes previstos variam entre 70 mm e 100 mm, podendo superar 150 mm na Zona da Mata e no sul de Minas Gerais.",
+        "Em temperatura no Sudeste: as máximas variam entre 22 °C e 38 °C, com tendência de aumento entre os dias 11 e 13 de dezembro."
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "informativo",
+          "tipo_editorial_label": "Informativo",
+          "titulo": "INFORMATIVO METEOROLÓGICO N° 49/2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-49.pdf",
+          "publicado_data_brt": "07/12/2026"
+        }
+      ],
+      "deduplicacao": null
+    },
+    {
+      "id": "805660c2f5",
+      "tipo_editorial": "informativo",
+      "tipo_editorial_label": "Informativo",
+      "titulo": "INFORMATIVO METEOROLÓGICO N° 47/2026",
+      "tipo": "informativo_semanal",
+      "tema": "Informativo Meteorológico Semanal",
+      "sistemas": [
+        "Chuva Intensa"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Novembro",
+      "publicado_em_utc": "2026-12-02T19:20:38Z",
+      "publicado_em_brt": "02/12/2026 16:20 BRT",
+      "publicado_data_brt": "02/12/2026",
+      "validade_inicio": "2026-11-23",
+      "validade_fim": "2026-11-30",
+      "validade_label": "Previsão de Tempo (23/11/2026 a 30/11/2026)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 12,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-1.pdf",
+      "resumo_regiao": "Na Região Sudeste, área com umidade disponível e suscetível a temporais localizados, porém sem acumulados expressivos, destacam-se do norte do Espírito Santo e Minas Gerais. A exceção fica para o restante da região com acumulados de até 60 mm ao longo da semana. Na Região Sudeste, as temperaturas mínimas variam entre 18 °C e 28 °C entre a terça-feira (24) e a quinta-feira (26).",
+      "frases_curtas_card": [
+        "Na Região Sudeste, área com umidade disponível e suscetível a temporais localizados, porém sem acumulados expressivos, destacam-se do norte do Espírito Santo e Minas Gerais.",
+        "A exceção fica para o restante da região com acumulados de até 60 mm ao longo da semana.",
+        "Na Região Sudeste, as temperaturas mínimas variam entre 18 °C e 28 °C entre a terça-feira (24) e a quinta-feira (26)."
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "informativo",
+          "tipo_editorial_label": "Informativo",
+          "titulo": "INFORMATIVO METEOROLÓGICO N° 47/2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-1.pdf",
+          "publicado_data_brt": "02/12/2026"
+        }
+      ],
+      "deduplicacao": null
+    },
+    {
+      "id": "3d90208444",
+      "tipo_editorial": "informativo",
+      "tipo_editorial_label": "Informativo",
+      "titulo": "INFORMATIVO METEOROLÓGICO N° 46/2026",
+      "tipo": "informativo_semanal",
+      "tema": "Informativo Meteorológico Semanal",
+      "sistemas": [
+        "Frente Fria",
+        "Chuva Intensa"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Novembro",
+      "publicado_em_utc": "2026-12-02T19:20:10Z",
+      "publicado_em_brt": "02/12/2026 16:20 BRT",
+      "publicado_data_brt": "02/12/2026",
+      "validade_inicio": "2026-11-16",
+      "validade_fim": "2026-11-23",
+      "validade_label": "Previsão de Tempo (16/11/2026 a 23/11/2026)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 12,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-46_2026-12-02-191959_gjib.pdf",
+      "resumo_regiao": "Na Região Sudeste, área com umidade disponível e suscetível a temporais localizados, porém sem acumulados expressivos, destacam-se São Paulo, Rio de Janeiro e Espírito Santo. A exceção fica para o litoral norte de São Paulo, o litoral sul do Rio de Janeiro — incluindo a região da Costa Verde — e o Vale do Paraíba paulista, com acumulados de até 100 mm ao longo da semana. Em temperatura no Sudeste: as máximas previstas variam entre 20 °C e 32 °C, com os maiores valores previstos para a porção noroeste de São Paulo, e nquanto o litoral norte paulista, o sul de Minas Gerais e o Rio de Janeiro permanecem com temperaturas mais amenas, com máximas entre 20 °C e 24 °C.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, área com umidade disponível e suscetível a temporais localizados, porém sem acumulados expressivos, destacam-se São Paulo, Rio de Janeiro e Espírito Santo.",
+        "A exceção fica para o litoral norte de São Paulo, o litoral sul do Rio de Janeiro — incluindo a região da Costa Verde — e o Vale do Paraíba paulista, com acumulados de até 100 mm ao longo da semana.",
+        "Em temperatura no Sudeste: as máximas previstas variam entre 20 °C e 32 °C, com os maiores valores previstos para a porção noroeste de São Paulo, e nquanto o litoral norte paulista, o sul de Minas Gerais e o Rio de Janeiro permanecem com temperaturas mais amenas, com máximas entre 20 °C e 24 °C."
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "informativo",
+          "tipo_editorial_label": "Informativo",
+          "titulo": "INFORMATIVO METEOROLÓGICO N° 46/2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-46_2026-12-02-191959_gjib.pdf",
+          "publicado_data_brt": "02/12/2026"
+        }
+      ],
+      "deduplicacao": null
+    },
+    {
+      "id": "ae201e442f",
+      "tipo_editorial": "informativo",
+      "tipo_editorial_label": "Informativo",
+      "titulo": "INFORMATIVO METEOROLÓGICO N° 48/2026",
+      "tipo": "informativo_semanal",
+      "tema": "Informativo Meteorológico Semanal",
+      "sistemas": [
+        "Chuva Intensa"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Novembro",
+      "publicado_em_utc": "2026-12-02T11:52:35Z",
+      "publicado_em_brt": "02/12/2026 08:52 BRT",
+      "publicado_data_brt": "02/12/2026",
+      "validade_inicio": "2026-11-30",
+      "validade_fim": "2026-12-07",
+      "validade_label": "Previsão de Tempo (30/11/2026 a 07/12/2026)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 11,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-48-ok.pdf",
+      "resumo_regiao": "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-oeste de São Paulo e avança pelo Sul de Minas Gerais, com volumes entre 80 mm e 150 mm nos pontos mais críticos, em áreas isoladas na divisa paulista com o território mineiro. No Triângulo Mineiro, noroeste e leste de São Paulo, Zona da Mata e no sul do Rio de Janeiro, também há previsão de chuvas expressivas, variando majoritariamente entre 40 mm e 80 mm. Na Região Sudeste, as temperaturas mínimas variam entre 14 °C e 24 °C nesta semana.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-oeste de São Paulo e avança pelo Sul de Minas Gerais, com volumes entre 80 mm e 150 mm nos pontos mais críticos, em áreas isoladas na divisa paulista com o território mineiro.",
+        "No Triângulo Mineiro, noroeste e leste de São Paulo, Zona da Mata e no sul do Rio de Janeiro, também há previsão de chuvas expressivas, variando majoritariamente entre 40 mm e 80 mm.",
+        "Na Região Sudeste, as temperaturas mínimas variam entre 14 °C e 24 °C nesta semana."
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "informativo",
+          "tipo_editorial_label": "Informativo",
+          "titulo": "INFORMATIVO METEOROLÓGICO N° 48/2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-48-ok.pdf",
+          "publicado_data_brt": "02/12/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "8f55a7a620",
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
       "titulo": "Painel El Niño 2026-2027 - Boletim N° 06",
       "tipo": "painel_enos",
       "tema": "El Niño / La Niña (ENOS)",
@@ -220,10 +618,69 @@
         "O documento apresenta informações sobre o monitoramento e as previsões do fenômeno El Niño para o período de 2026 e 2027, além de seus possíveis impactos.",
         "Em junho de 2026, foram confirmadas condições compatíveis com o fenômeno El Niño.",
         "As projeções indicam, ainda, que o El Niño deverá persistir pelo menos até o outono (março, abril e maio) de 2027."
-      ]
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Painel El Niño 2026-2027 - Boletim N° 06",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-6-Edição.pdf",
+          "publicado_data_brt": "01/12/2026"
+        }
+      ],
+      "deduplicacao": null
+    },
+    {
+      "id": "7c40a04a1f",
+      "tipo_editorial": "informativo",
+      "tipo_editorial_label": "Informativo",
+      "titulo": "INFORMATIVO METEOROLÓGICO N° 45/2026",
+      "tipo": "informativo_semanal",
+      "tema": "Informativo Meteorológico Semanal",
+      "sistemas": [
+        "Chuva Intensa"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Novembro",
+      "publicado_em_utc": "2026-11-09T18:43:57Z",
+      "publicado_em_brt": "09/11/2026 15:43 BRT",
+      "publicado_data_brt": "09/11/2026",
+      "validade_inicio": "2026-11-09",
+      "validade_fim": "2026-11-16",
+      "validade_label": "Previsão de Tempo (09/11/2026 a 16/11/2026)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 12,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal_2026-11-09-182550_nysx.pdf",
+      "resumo_regiao": "Na Região Sudeste, a semana inicia com instabilidades pontuais na porção mais norte da região, entre o oeste de Minas Gerais e o Espírito Santo. As condições de chuva suavizam ao longo da semana, com o início do retorno de possíveis tempestades a partir da virada para a próxima semana. Em temperatura no Sudeste: as máximas previstas variam entre 12 °C e 30 °C, com os maiores valores ocorrendo no norte de Minas Gerais, enquanto as regiões de serra entre Minas Gerais e Rio de Janeiro permanecem com temperaturas baixas.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, a semana inicia com instabilidades pontuais na porção mais norte da região, entre o oeste de Minas Gerais e o Espírito Santo.",
+        "As condições de chuva suavizam ao longo da semana, com o início do retorno de possíveis tempestades a partir da virada para a próxima semana.",
+        "Em temperatura no Sudeste: as máximas previstas variam entre 12 °C e 30 °C, com os maiores valores ocorrendo no norte de Minas Gerais, enquanto as regiões de serra entre Minas Gerais e Rio de Janeiro permanecem com temperaturas baixas."
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "informativo",
+          "tipo_editorial_label": "Informativo",
+          "titulo": "INFORMATIVO METEOROLÓGICO N° 45/2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal_2026-11-09-182550_nysx.pdf",
+          "publicado_data_brt": "09/11/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "f095907da5",
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
       "titulo": "Destaques Meteorológicos: Outubro de 2026",
       "tipo": "destaques_mes",
       "tema": "Destaques Meteorológicos do Mês",
@@ -231,6 +688,7 @@
         "ZCAS",
         "El Niño",
         "Frente Fria",
+        "Chuva Intensa",
         "Cavado / Baixa Pressão"
       ],
       "ano_listado": 2026,
@@ -258,10 +716,22 @@
       "frases_curtas_card": [
         "Na Região Sudeste, predominaram volumes superiores a 150 mm no interior da região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado de São Paulo.",
         "A distribuição das chuvas foi influenciada pela passagem de ZCAS e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos."
-      ]
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Destaques Meteorológicos: Outubro de 2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Destaques-Meteorológicos-Outubro.pdf",
+          "publicado_data_brt": "09/11/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "d8cf647930",
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
       "titulo": "Painel El Niño 2026-2027 - Boletim N° 05",
       "tipo": "painel_enos",
       "tema": "El Niño / La Niña (ENOS)",
@@ -292,16 +762,29 @@
       "frases_curtas_card": [
         "Em 11 de junho de 2026, a agência norte-americana NOAA confirmou o estabelecimento de condições de El Niño no Oceano Pacífico Equatorial.",
         "As previsões dos cent ros mundiais de meteorologia indicam a continuidade do El Niño até, pelo menos, o primeiro trimestre de 2027, com intensidade forte a muito forte.",
-        "Análise da situação atual do El Niño ............................................................"
-      ]
+        "Análise da situação atual do El Niño............................................................"
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Painel El Niño 2026-2027 - Boletim N° 05",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-5-edição1.pdf",
+          "publicado_data_brt": "29/10/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "ad8cb76a59",
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
       "titulo": "Destaques Meteorológicos: Setembro de 2026",
       "tipo": "destaques_mes",
       "tema": "Destaques Meteorológicos do Mês",
       "sistemas": [
         "Frente Fria",
+        "Chuva Intensa",
         "Cavado / Baixa Pressão",
         "Ciclone"
       ],
@@ -329,7 +812,17 @@
       "frases_curtas_card": [
         "Na Região Sudeste, predominaram volumes superiores a 90 mm no interior da região, com anomalias positivas acima de 200 mm, na porção central de São Paulo.",
         "A distribuição das chuvas foi influenciada pela passagem de sistem as frontais, cavados e influência de dois ciclones extratropicais, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos."
-      ]
+      ],
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Destaques Meteorológicos: Setembro de 2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Destaques-Setembro.pdf",
+          "publicado_data_brt": "09/10/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "1047b16ba1",
@@ -365,7 +858,19 @@
         "Em junho de 2026 foram confirmadas condições compatíveis com o El Niño.",
         "Os modelos indicam probabilidade de 100 % de permanência destas características até, pelo menos o início de 2027 , com alta probabilidade de ocorrência de um El Niño muito forte, quando a temperatura do Oceano Pacífico Equatorial poderá ficar 2,0°C acima da média, entre a primavera e o verão de 2026.",
         "Análise da situação atual do El Niño ............................................................"
-      ]
+      ],
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Painel El Niño 2026-2027 - Boletim N° 04",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-4-Edição-ok.pdf",
+          "publicado_data_brt": "01/10/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "b876131399",
@@ -403,7 +908,19 @@
         "Na Região Sudeste, a previsão indica possibilidade de excesso de chuvas em todo o Estado de São Paulo, no Rio de Janeiro e no centro -sul de Minas Gerais, com desvios de até 100 mm.",
         "Por outro lado, a previsão indica a possibilidade de chuvas irregular, com déficit de chuvas em grande parte do Espírito Santo, onde os desvios negativos podem chegar a 50 mm.",
         "Quanto à temperatura, a previsão aponta para predomínio de valores acima da média em toda a região, com os maiores desvios, até 1 °C, concentrados na região central de Minas Gerais e no nordeste de São Paulo."
-      ]
+      ],
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Prognóstico Climático de Primavera 2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_Primavera_2026.pdf",
+          "publicado_data_brt": "18/09/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "cd992ce625",
@@ -439,7 +956,19 @@
       "frases_curtas_card": [
         "Na Região Sudeste, predominaram volumes inferiores a 40 mm no interior da região (tons de amarelo a laranja na Figura 1), com anomalias positivas acima de 50 mm, próximo a costa.",
         "A distribuição das chuvas foi influenciada pela atuação de alta pressão que desfavoreceu a for mação de nuvens de chuva."
-      ]
+      ],
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Destaques Meteorológicos: Agosto de 2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/destaque_agosto.pdf",
+          "publicado_data_brt": "04/09/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "cc05c1573f",
@@ -476,7 +1005,19 @@
         "Em junho de 2026 foi confirmada a configuração do El Niño.",
         "Os modelos indicam probabilidade de 100% de permanência do fenômeno até, pelo menos o início de 2027, com alta probabilidade de ocorrência de um El Niño muito forte, quando as anomalias/desvios de temperatura da superfície do mar (TSM) no Oceano Pacífico Equatorial poderão ficar acima de 2,0°C, entre a primavera e o verão de 2026.",
         "No Centro -Oeste e Sudeste, o tempo quente e seco favorecerá a conclusão das colheitas, mas poderá dificultar a implantação das culturas de verão, aumentar a deficiência hídrica e o risco de incêndios; o retorno das chuvas em novembro deverá melhorar a umidade do solo e beneficiar as semeaduras."
-      ]
+      ],
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Painel El Niño 2026-2027 - Boletim N° 03",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-3-Edição.pdf",
+          "publicado_data_brt": "01/09/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "5e549d72f3",
@@ -510,7 +1051,19 @@
       "frases_curtas_card": [
         "Na Região Sudeste, predominaram volumes inferiores a 40 mm em grande parte da região (tons de amarelo a laranja na Figura 1), com anomalias positivas acima de 50 mm, especialmente no estado de São Paulo.",
         "A distribuição das chuvas foi influenciada pela atuação de alta pressão que desfavoreceu a formação de nuvens de chuva."
-      ]
+      ],
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Destaques Meteorológicos: Julho de 2026",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/DestaquesMeteorologicosjulho2026.pdf",
+          "publicado_data_brt": "17/08/2026"
+        }
+      ],
+      "deduplicacao": null
     },
     {
       "id": "5d38b3c997",
@@ -546,7 +1099,19 @@
         "Em junho de 2026 foi confirmada a configuração do El Niño.",
         "Os modelos indicam probabilidade de 100 % de permanência do fenômeno a té, pelo menos o início de 2027 , com alta probabilidade de ocorrência de um El Niño muito forte, quando as anomalias/desvios de temperatura da superfície do mar (TSM) no Oceano Pacífico Equatorial poderão ficar acima de 2,0°C, entre a primavera e o verão de 2026.",
         "Diante desse cenário, a colheita do milho segunda safra e do algodão nas regiões Norte, Nordeste e Centro-Oeste tende a ser favorecida, assim como a colheita das culturas de inverno na Região Sudeste."
-      ]
+      ],
+      "tipo_editorial": "nota_tecnica",
+      "tipo_editorial_label": "Nota Técnica",
+      "links_oficiais": [
+        {
+          "tipo_editorial": "nota_tecnica",
+          "tipo_editorial_label": "Nota Técnica",
+          "titulo": "Painel El Niño 2026-2027 - Boletim N° 02",
+          "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-2edicaofinal.pdf",
+          "publicado_data_brt": "31/07/2026"
+        }
+      ],
+      "deduplicacao": null
     }
   ]
 }

@@ -2764,14 +2764,25 @@ def _wrap_title_lines(title: str, max_chars: int = 28) -> list[str]:
 
 def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
     """
-    Gera Post 4:5 e Story 9:16 de Nota Técnica INMET em destaque SOMENTE quando houver
-    nota vigente relevante para RJ/Sudeste. Sem nota relevante, retorna listas vazias.
+    Gera Post 4:5 e Story 9:16 de destaque editorial do INMET (Nota Técnica ou Informativo)
+    SOMENTE quando houver item vigente relevante para RJ/Sudeste. Sem item relevante, retorna listas vazias.
     """
-    dest = (notas_data or {}).get("nota_destaque_vigente")
+    dest = (notas_data or {}).get("destaque_editorial_vigente") or (notas_data or {}).get("nota_destaque_vigente")
     if not dest or not dest.get("vigente") or dest.get("relevancia_ro") not in ("rj_direto", "sudeste"):
         return [], []
 
-    titulo = str(dest.get("titulo") or "Nota Técnica INMET").strip()
+    is_info = dest.get("tipo_editorial") == "informativo"
+    has_dedup = bool((dest.get("deduplicacao") or {}).get("ativo"))
+    doc_label_upper = "INFORMATIVO INMET" if is_info else "NOTA TÉCNICA INMET"
+    doc_label = "Informativo do INMET" if is_info else "Nota Técnica do INMET"
+    doc_short = "Informativo" if is_info else "Nota"
+    doc_ref_em = "no informativo" if is_info else "na nota"
+    doc_pub_txt = "Informativo publicado em" if is_info else "Nota Técnica publicada em"
+    if has_dedup:
+        doc_label = "Nota Técnica e Informativo do INMET"
+        doc_pub_txt = "Nota Técnica e Informativo publicados em"
+
+    titulo = str(dest.get("titulo") or doc_label).strip()
     validade = str(dest.get("validade_label") or "").strip()
     pub_curta = str(dest.get("publicado_data_brt") or "").strip()
     regioes = ", ".join((dest.get("regioes_citadas") or ["Região Sudeste"])[:3])
@@ -2781,17 +2792,17 @@ def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
 
     p1 = f"@@Validade / Cenário:@@ {validade}. Regiões citadas: {regioes}."
     if sistemas:
-        p1 += f" Sistemas abordados na nota: @@{sistemas}@@."
+        p1 += f" Sistemas abordados {doc_ref_em}: @@{sistemas}@@."
     p2 = resumo
     p3 = (
-        f"@@Para Rio das Ostras e região:@@ trata-se de referência técnica oficial de escala regional; "
+        f"@@Para Rio das Ostras e região:@@ trata-se de referência oficial de escala regional ({doc_label}); "
         f"acompanhe a previsão diária e os avisos vigentes no portal para o detalhamento hora a hora."
     )
     if cruz_txt and len(cruz_txt) < 290:
         p3 = f"@@Cruzamento local:@@ {cruz_txt}"
 
-    source_line = f"Fonte: INMET — Nota Técnica publicada em {pub_curta or '--'} · portal.inmet.gov.br"
-    title_lines = ["NOTA TÉCNICA INMET"] + _wrap_title_lines(titulo.upper(), max_chars=28)
+    source_line = f"Fonte: INMET — {doc_pub_txt} {pub_curta or '--'} · portal.inmet.gov.br"
+    title_lines = [doc_label_upper] + _wrap_title_lines(titulo.upper(), max_chars=28)
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -2857,15 +2868,17 @@ def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
         out_p = out_dir / web_name
         im.save(out_p, format="PNG", optimize=False)
         paths.append(out_p)
+        dl_prefix = "INFORMATIVO_INMET" if is_info else "NOTA_TECNICA_INMET"
+        card_prefix = "Informativo INMET" if is_info else "Nota Técnica INMET"
         metas.append({
             "id": f"nota_tecnica_{formato}",
             "categoria": "nota_tecnica",
             "grupo": "notas_tecnicas_inmet",
             "formato": formato,
-            "titulo": f"Nota Técnica INMET — {titulo}",
-            "subtitulo": f"{validade} · Nota de {pub_curta} · {'Story 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}",
-            "fonte": f"INMET (Nota Técnica de {pub_curta})",
-            "download_filename": f"NOTA_TECNICA_INMET_{formato.upper()}_{pub_curta.replace('/', '-')}.png",
+            "titulo": f"{card_prefix} — {titulo}",
+            "subtitulo": f"{validade} · {doc_short} de {pub_curta} · {'Story 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}",
+            "fonte": f"INMET ({doc_label} · {pub_curta})",
+            "download_filename": f"{dl_prefix}_{formato.upper()}_{pub_curta.replace('/', '-')}.png",
             "largura": w,
             "altura": h,
             "texto_resumo": f"{titulo} ({validade}). {resumo} {source_line}".replace("@@", ""),
