@@ -50,10 +50,19 @@
     "vento": "4",
     "umidade": 67,
     "temperatura_prev": "25",
-    "sensacao_termica": "23",
-    "hora_atual": "2026-12-19T05:00:00.000Z"
+    "sensacao_termica": "24",
+    "hora_atual": "2026-12-19T06:00:00.000Z"
   },
   "proximos_dias": [
+    {
+      "data_atual": "21",
+      "semana_dia": "Seg",
+      "probabilidade_chuva": 5,
+      "temperatura_max": "34",
+      "temperatura_min": "25",
+      "umidade": 62,
+      "indice_uv": 13
+    },
     {
       "data_atual": "22",
       "semana_dia": "Ter",
@@ -93,15 +102,6 @@
     {
       "data_atual": "26",
       "semana_dia": "Sáb",
-      "probabilidade_chuva": null,
-      "temperatura_max": null,
-      "temperatura_min": null,
-      "umidade": null,
-      "indice_uv": null
-    },
-    {
-      "data_atual": "27",
-      "semana_dia": "Dom",
       "probabilidade_chuva": null,
       "temperatura_max": null,
       "temperatura_min": null,

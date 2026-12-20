@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "20/12/2026 02h15min",
-  "coletado_em_brt": "20/12/2026 02:26",
-  "coletado_em_utc": "2026-12-20T05:26:47.443309+00:00",
+  "rindat_atualizacao": "20/12/2026 02h45min",
+  "coletado_em_brt": "20/12/2026 02:47",
+  "coletado_em_utc": "2026-12-20T05:47:51.831610+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -31,29 +31,21 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 0.5,
+    "cobertura_15min_100km_pct": 0.0,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 0.0,
-    "cobertura_60min_100km_pct": 3.0
+    "cobertura_60min_100km_pct": 0.5
   },
-  "foco_mais_proximo_15min": {
+  "foco_mais_proximo_15min": null,
+  "foco_mais_proximo_60min": {
     "dist_km": 93.9,
     "direcao": "E",
     "azimute": 92.8,
     "lat": -22.5658,
     "lon": -41.0312,
-    "janela": "Últimos 15 min",
-    "referencia": "Macaé"
-  },
-  "foco_mais_proximo_60min": {
-    "dist_km": 62.2,
-    "direcao": "SW",
-    "azimute": 213.9,
-    "lat": -22.9913,
-    "lon": -42.2836,
     "janela": "Última hora",
-    "referencia": "Araruama"
+    "referencia": "Macaé"
   },
   "janelas": [
     {
@@ -64,13 +56,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 0.5,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 93.9,
-      "mais_proximo_dir": "E",
-      "mais_proximo_ref": "Macaé"
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null
     },
     {
       "id": "15_30",
@@ -84,9 +76,9 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 140.1,
-      "mais_proximo_dir": "SSE",
-      "mais_proximo_ref": "Cabo Frio"
+      "mais_proximo_km": 126.5,
+      "mais_proximo_dir": "SE",
+      "mais_proximo_ref": "Armação dos Búzios"
     },
     {
       "id": "30_45",
@@ -96,13 +88,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 1.6,
+      "cobertura_100km_pct": 0.5,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 62.2,
-      "mais_proximo_dir": "SW",
-      "mais_proximo_ref": "Araruama"
+      "mais_proximo_km": 93.9,
+      "mais_proximo_dir": "E",
+      "mais_proximo_ref": "Macaé"
     },
     {
       "id": "45_60",
@@ -112,13 +104,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 0.9,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 87.0,
-      "mais_proximo_dir": "ENE",
-      "mais_proximo_ref": "Campos dos Goytacazes"
+      "mais_proximo_km": 140.1,
+      "mais_proximo_dir": "SSE",
+      "mais_proximo_ref": "Cabo Frio"
     }
   ],
   "municipios_entorno": [
@@ -134,19 +126,6 @@
       "intensidade": "Sem atividade",
       "intensidade_nivel": 0,
       "status": "Sem registros"
-    },
-    {
-      "nome": "Araruama",
-      "regiao": "Região dos Lagos",
-      "lat": -22.8728,
-      "lon": -42.3431,
-      "dist_ro_km": 56.1,
-      "direcao_ro": "SW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 4.3,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Última hora"
     },
     {
       "nome": "Barra de São João",
@@ -240,6 +219,19 @@
       "status": "Sem registros"
     },
     {
+      "nome": "Araruama",
+      "regiao": "Região dos Lagos",
+      "lat": -22.8728,
+      "lon": -42.3431,
+      "dist_ro_km": 56.1,
+      "direcao_ro": "SW",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
       "nome": "Nova Friburgo",
       "regiao": "Região Serrana",
       "lat": -22.2819,
@@ -286,7 +278,7 @@
     "menor_distancia_hora": "02:15",
     "primeiro_registro_ativo": null,
     "ultimo_registro_ativo": null,
-    "total_leituras": 1,
+    "total_leituras": 2,
     "leituras_com_raios": 0
   },
   "historico_hoje": [
@@ -295,6 +287,23 @@
       "data_br": "20/12/2026",
       "hora_brt": "02:15",
       "rindat_atualizacao": "20/12/2026 02h15min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Sem atividade",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 93.9,
+      "mais_proximo_dir": "E",
+      "mais_proximo_ref": "Macaé",
+      "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-20",
+      "data_br": "20/12/2026",
+      "hora_brt": "02:45",
+      "rindat_atualizacao": "20/12/2026 02h45min",
       "nivel_risco": "NORMAL",
       "intensidade_15km": "Sem atividade",
       "intensidade_50km": "Sem atividade",
@@ -327,7 +336,7 @@
       "menor_distancia_hora": "02:15",
       "primeiro_registro_ativo": null,
       "ultimo_registro_ativo": null,
-      "total_leituras": 1,
+      "total_leituras": 2,
       "leituras_com_raios": 0
     },
     {
