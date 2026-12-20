@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "19/12/2026 22h15min",
-  "coletado_em_brt": "19/12/2026 22:17",
-  "coletado_em_utc": "2026-12-20T01:17:21.583697+00:00",
+  "rindat_atualizacao": "19/12/2026 22h30min",
+  "coletado_em_brt": "19/12/2026 22:36",
+  "coletado_em_utc": "2026-12-20T01:36:53.502021+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -31,20 +31,20 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 9.4,
+    "cobertura_15min_100km_pct": 5.5,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 0.3,
-    "cobertura_60min_100km_pct": 14.0
+    "cobertura_60min_100km_pct": 15.1
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 55.8,
+    "dist_km": 65.7,
     "direcao": "NNW",
-    "azimute": 347.3,
-    "lat": -22.0373,
-    "lon": -42.0639,
+    "azimute": 345.2,
+    "lat": -21.9558,
+    "lon": -42.1078,
     "janela": "Últimos 15 min",
-    "referencia": "Macaé"
+    "referencia": "Nova Friburgo"
   },
   "foco_mais_proximo_60min": {
     "dist_km": 48.0,
@@ -64,6 +64,22 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 5.5,
+      "ativa_15km": false,
+      "ativa_30km": false,
+      "ativa_50km": false,
+      "mais_proximo_km": 65.7,
+      "mais_proximo_dir": "NNW",
+      "mais_proximo_ref": "Nova Friburgo"
+    },
+    {
+      "id": "15_30",
+      "layer": "raios0030",
+      "label": "15 a 30 min atrás",
+      "cor_hex": "#EAB308",
+      "cobertura_15km_pct": 0.0,
+      "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 0.0,
       "cobertura_100km_pct": 9.4,
       "ativa_15km": false,
       "ativa_30km": false,
@@ -73,10 +89,10 @@
       "mais_proximo_ref": "Macaé"
     },
     {
-      "id": "15_30",
-      "layer": "raios0030",
-      "label": "15 a 30 min atrás",
-      "cor_hex": "#EAB308",
+      "id": "30_45",
+      "layer": "raios0045",
+      "label": "30 a 45 min atrás",
+      "cor_hex": "#16A34A",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.3,
@@ -89,10 +105,10 @@
       "mais_proximo_ref": "Macaé"
     },
     {
-      "id": "30_45",
-      "layer": "raios0045",
-      "label": "30 a 45 min atrás",
-      "cor_hex": "#16A34A",
+      "id": "45_60",
+      "layer": "raios0060",
+      "label": "45 a 60 min atrás",
+      "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
@@ -103,22 +119,6 @@
       "mais_proximo_km": 70.0,
       "mais_proximo_dir": "E",
       "mais_proximo_ref": "Macaé"
-    },
-    {
-      "id": "45_60",
-      "layer": "raios0060",
-      "label": "45 a 60 min atrás",
-      "cor_hex": "#06B6D4",
-      "cobertura_15km_pct": 0.0,
-      "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 1.1,
-      "ativa_15km": false,
-      "ativa_30km": false,
-      "ativa_50km": false,
-      "mais_proximo_km": 89.8,
-      "mais_proximo_dir": "S",
-      "mais_proximo_ref": "Cabo Frio"
     }
   ],
   "municipios_entorno": [
@@ -142,8 +142,8 @@
       "lon": -41.3244,
       "dist_ro_km": 107.1,
       "direcao_ro": "NE",
-      "cobertura_15min_pct": 55.9,
-      "cobertura_60min_pct": 81.6,
+      "cobertura_15min_pct": 1.5,
+      "cobertura_60min_pct": 80.9,
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
       "status": "Ativa (15 min)"
@@ -285,8 +285,8 @@
     "menor_distancia_ref": "Casimiro de Abreu",
     "menor_distancia_hora": "16:45",
     "primeiro_registro_ativo": "04:45",
-    "ultimo_registro_ativo": "22:15",
-    "total_leituras": 20,
+    "ultimo_registro_ativo": "22:30",
+    "total_leituras": 19,
     "leituras_com_raios": 8
   },
   "historico_hoje": [
@@ -619,27 +619,8 @@
     {
       "data_iso": "2026-12-19",
       "data_br": "19/12/2026",
-      "hora_brt": "21:45",
-      "rindat_atualizacao": "19/12/2026 21h45min",
-      "nivel_risco": "NORMAL",
-      "intensidade_15km": "Sem atividade",
-      "intensidade_50km": "Fraca",
-      "cobertura_15min_15km_pct": 0.0,
-      "cobertura_15min_50km_pct": 0.0,
-      "cobertura_60min_15km_pct": 0.0,
-      "cobertura_60min_50km_pct": 0.0,
-      "mais_proximo_km": 70.0,
-      "mais_proximo_dir": "E",
-      "mais_proximo_ref": "Macaé",
-      "municipios_ativos_15min": [
-        "Campos dos Goytacazes"
-      ]
-    },
-    {
-      "data_iso": "2026-12-19",
-      "data_br": "19/12/2026",
-      "hora_brt": "22:15",
-      "rindat_atualizacao": "19/12/2026 22h15min",
+      "hora_brt": "22:30",
+      "rindat_atualizacao": "19/12/2026 22h30min",
       "nivel_risco": "OBSERVAÇÃO",
       "intensidade_15km": "Sem atividade",
       "intensidade_50km": "Moderada",
@@ -647,9 +628,9 @@
       "cobertura_15min_50km_pct": 0.0,
       "cobertura_60min_15km_pct": 0.0,
       "cobertura_60min_50km_pct": 0.3,
-      "mais_proximo_km": 55.8,
+      "mais_proximo_km": 65.7,
       "mais_proximo_dir": "NNW",
-      "mais_proximo_ref": "Macaé",
+      "mais_proximo_ref": "Nova Friburgo",
       "municipios_ativos_15min": [
         "Campos dos Goytacazes"
       ]
@@ -673,8 +654,8 @@
       "menor_distancia_ref": "Casimiro de Abreu",
       "menor_distancia_hora": "16:45",
       "primeiro_registro_ativo": "04:45",
-      "ultimo_registro_ativo": "22:15",
-      "total_leituras": 20,
+      "ultimo_registro_ativo": "22:30",
+      "total_leituras": 19,
       "leituras_com_raios": 8
     },
     {
