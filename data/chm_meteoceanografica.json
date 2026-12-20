@@ -8,7 +8,7 @@
     "url": "https://www.marinha.mil.br/chm/dados-do-smm-previsao-oceanografica/previsao-meteoceanografica",
     "status": "bloqueado_ou_indisponivel",
     "via": null,
-    "detalhe": "HTTP 403 (challenge)"
+    "detalhe": "direto=HTTP 403 (challenge); proxy=HTTP 403"
   },
   "rodada_modelos": "ICON-LAM 6.5 km + WW3 ICON 3.5 km / 9.0 km",
   "ponto_referencia": {
@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-19T23:57:11Z",
-  "atualizado_em_brt": "19/12/2026 20:57 BRT",
+  "atualizado_em_utc": "2026-12-20T00:13:20Z",
+  "atualizado_em_brt": "19/12/2026 21:13 BRT",
   "emissao_utc": "2026-12-19T17:48:00Z",
   "emissao_brt": "19/12/2026 14:48 BRT",
-  "idade_horas": 6.2,
+  "idade_horas": 6.4,
   "horizonte": {
     "inicio_utc": "2026-12-19T15:00:00Z",
     "fim_utc": "2026-12-24T09:00:00Z",
