@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "19/12/2026 22:13",
-  "atualizacao_iso": "2026-12-19T22:13:04.655019-03:00",
+  "atualizacao_brt": "19/12/2026 22:33",
+  "atualizacao_iso": "2026-12-19T22:33:04.721900-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-19&modo=ehf",
@@ -8,10 +8,10 @@
     "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
   },
   "agora": {
-    "ic_rede_c": 28.0,
-    "temp_rede_c": 26.2,
-    "ur_rede_pct": 81,
-    "sensacao_rede_c": 30.9,
+    "ic_rede_c": 28.7,
+    "temp_rede_c": 26.5,
+    "ur_rede_pct": 82,
+    "sensacao_rede_c": 31.5,
     "faixa_instantanea": {
       "faixa": "Cuidado (27–32°C)",
       "cor": "#CA8A04"
@@ -41,10 +41,10 @@
       {
         "codigo": "IRIODA6",
         "nome": "Escola Jacinto (Costazul)",
-        "temp_c": 25.6,
+        "temp_c": 26.1,
         "ur_pct": 89,
-        "sensacao_c": 31.2,
-        "ic_c": 27.0,
+        "sensacao_c": 31.9,
+        "ic_c": 28.2,
         "ic_max_hoje": 48.5,
         "hora_ic_max_hoje": "11:49",
         "temp_max_hoje": 35.2,
@@ -55,17 +55,17 @@
         "cor_pico_hoje": "#991B1B",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-19 22:04:39",
+        "ultima_leitura": "2026-12-19 22:21:59",
         "lat": -22.527074,
         "lon": -41.957646
       },
       {
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
-        "temp_c": 26.1,
+        "temp_c": 26.5,
         "ur_pct": 81,
-        "sensacao_c": 30.5,
-        "ic_c": 27.9,
+        "sensacao_c": 31.3,
+        "ic_c": 28.7,
         "ic_max_hoje": 42.1,
         "hora_ic_max_hoje": "14:04",
         "temp_max_hoje": 32.8,
@@ -76,17 +76,17 @@
         "cor_pico_hoje": "#DC2626",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-19 22:04:26",
+        "ultima_leitura": "2026-12-19 22:22:00",
         "lat": -22.531291,
         "lon": -41.957444
       },
       {
         "codigo": "IRIODA16",
         "nome": "Cantagalo / Extensão do Bosque",
-        "temp_c": 26.9,
-        "ur_pct": 74,
-        "sensacao_c": 31.1,
-        "ic_c": 29.0,
+        "temp_c": 26.8,
+        "ur_pct": 77,
+        "sensacao_c": 31.2,
+        "ic_c": 29.1,
         "ic_max_hoje": 55.0,
         "hora_ic_max_hoje": "13:44",
         "temp_max_hoje": 39.2,
@@ -97,7 +97,7 @@
         "cor_pico_hoje": "#991B1B",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-19 22:04:24",
+        "ultima_leitura": "2026-12-19 22:21:59",
         "lat": -22.440357,
         "lon": -41.953913
       }
@@ -1038,7 +1038,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-19 22:13"
+    "captura_brt": "2026-12-19 22:33"
   },
   "previsao_8dias_calor": [
     {
