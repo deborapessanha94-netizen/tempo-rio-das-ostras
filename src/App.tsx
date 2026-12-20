@@ -69,6 +69,8 @@ import {
   fetchInmetSateliteLive,
   DsatSateliteDataset,
   fetchDsatSateliteLive,
+  InpeQueimadasDataset,
+  fetchInpeQueimadasLive,
   ChmCartasDataset,
   fetchChmCartasLive,
   ChmMeteoromarinhaDataset,
@@ -155,6 +157,7 @@ import { SatelliteInmetSection } from './components/SatelliteInmetSection';
 import { SynopticChartsComparison } from './components/SynopticChartsComparison';
 import { ChmMarineForecastSection } from './components/ChmMarineForecastSection';
 import { GeoRiskCemadenSection } from './components/GeoRiskCemadenSection';
+import { QueimadasInpeSection } from './components/QueimadasInpeSection';
 import { ReindescHistorySection } from './components/ReindescHistorySection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
@@ -584,6 +587,7 @@ export default function App() {
   const [rindatRaios, setRindatRaios] = useState<RindatRaiosDataset | null>(null);
   const [inmetSatelite, setInmetSatelite] = useState<InmetSateliteDataset | null>(null);
   const [dsatSatelite, setDsatSatelite] = useState<DsatSateliteDataset | null>(null);
+  const [inpeQueimadas, setInpeQueimadas] = useState<InpeQueimadasDataset | null>(null);
   const [chmCartas, setChmCartas] = useState<ChmCartasDataset | null>(null);
   const [chmMeteoromarinha, setChmMeteoromarinha] = useState<ChmMeteoromarinhaDataset | null>(null);
   const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
@@ -946,6 +950,9 @@ export default function App() {
     fetchDsatSateliteLive().then((res) => {
       if (alive && res) setDsatSatelite(res);
     }).catch(() => {});
+    fetchInpeQueimadasLive().then((res) => {
+      if (alive && res) setInpeQueimadas(res);
+    }).catch(() => {});
     fetchChmCartasLive().then((res) => {
       if (alive && res) setChmCartas(res);
     }).catch(() => {});
@@ -980,13 +987,14 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, queimLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
         fetchBasinRiversLive(),
         fetchInmetSateliteLive(),
         fetchDsatSateliteLive(),
+        fetchInpeQueimadasLive(),
         fetchChmCartasLive(),
         fetchChmMeteoromarinhaLive(),
         fetchChmMeteoceanLive(),
@@ -997,6 +1005,7 @@ export default function App() {
       if (inmetLive) setInmetAvisos(inmetLive);
       if (satLive) setInmetSatelite(satLive);
       if (dsatLive) setDsatSatelite(dsatLive);
+      if (queimLive) setInpeQueimadas(queimLive);
       if (chmLive) setChmCartas(chmLive);
       if (mmLive) setChmMeteoromarinha(mmLive);
       if (ocLive) setChmMeteocean(ocLive);
@@ -3383,6 +3392,15 @@ export default function App() {
                 nowClockMs={nowClockMs}
                 compact
                 onOpenFull={() => setSubForTab('previsao', 'satelite')}
+              />
+            )}
+
+            {subSection === 'tempo-agora' && inpeQueimadas && (
+              <QueimadasInpeSection
+                data={inpeQueimadas}
+                nowClockMs={nowClockMs}
+                compact
+                onOpenFull={() => setSubForTab('alertas', 'cemaden')}
               />
             )}
 
@@ -8594,6 +8612,10 @@ export default function App() {
                         currentGeoRisk={cemadenRj?.risco_geologico?.nivel}
                         onOpenFull={() => setActiveSub((prev) => ({ ...prev, alertas: 'reindesc' }))}
                       />
+                    )}
+
+                    {inpeQueimadas && (
+                      <QueimadasInpeSection data={inpeQueimadas} nowClockMs={nowClockMs} />
                     )}
 
                     <div className="pt-4 border-t border-[#E5E5E5] dark:border-[#233354]">

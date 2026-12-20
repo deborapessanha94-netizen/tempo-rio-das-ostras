@@ -1622,6 +1622,134 @@ export async function fetchDsatSateliteLive(): Promise<DsatSateliteDataset | nul
   );
 }
 
+export interface InpeQueimadasFocoEvento {
+  id: string;
+  lat: number;
+  lon: number;
+  horario_utc: string;
+  horario_brt: string;
+  municipio: string;
+  municipio_id?: string | null;
+  estado: string;
+  bioma?: string;
+  em_rio_das_ostras: boolean;
+  distancia_ro_km: number;
+  azimute_desde_ro_deg?: number;
+  direcao_desde_ro: string;
+  frp_mw?: number | null;
+  risco_fogo_ponto?: number | null;
+  satelite_principal: string;
+  satelites_detectores: string[];
+  deteccoes_agrupadas: number;
+  inclui_satelite_referencia: boolean;
+}
+
+export interface InpeQueimadasRiscoHorizonte {
+  valor_mediano: number;
+  valor_medio?: number;
+  valor_minimo?: number;
+  valor_maximo: number;
+  nivel: string;
+  nivel_maximo?: string;
+  celulas_validas_municipio?: number;
+  celulas_validas_regiao_15km?: number;
+  recorte?: string;
+  ultima_atualizacao_utc?: string | null;
+  ultima_atualizacao_brt?: string | null;
+}
+
+export interface InpeQueimadasDataset {
+  schema_version?: number;
+  fonte?: string;
+  portal_url?: string;
+  dataserver_url?: string;
+  municipio_foco?: { nome: string; uf: string; codigo_ibge: string; lat: number; lon: number };
+  raio_entorno_km?: number;
+  atualizado_em_utc?: string | null;
+  atualizado_em_brt?: string | null;
+  ultima_atualizacao_fonte_utc?: string | null;
+  ultima_atualizacao_fonte_brt?: string | null;
+  idade_minutos?: number | null;
+  desatualizado?: boolean;
+  status_coleta?: string;
+  rota_usada?: string | null;
+  erro_coleta?: string | null;
+  metodo_contagem?: {
+    satelite_referencia_oficial?: string;
+    deduplicacao_multi_satelite?: string;
+    satelites_ativos_nos_csvs?: string[];
+    arquivo_10min_recente?: string | null;
+  };
+  aviso_interpretacao?: string;
+  focos?: {
+    ultimas_24h?: {
+      rio_das_ostras_eventos_unicos: number;
+      rio_das_ostras_satelite_referencia: number;
+      raio_50km_eventos_unicos: number;
+      raio_50km_satelite_referencia: number;
+      raio_50km_deteccoes_brutas: number;
+      estado_rj_satelite_referencia: number;
+      estado_rj_deteccoes_brutas: number;
+    };
+    ultimas_48h?: {
+      rio_das_ostras_eventos_unicos: number;
+      rio_das_ostras_satelite_referencia: number;
+      raio_50km_eventos_unicos: number;
+      raio_50km_satelite_referencia: number;
+      raio_50km_deteccoes_brutas: number;
+      estado_rj_satelite_referencia: number;
+      estado_rj_deteccoes_brutas: number;
+    };
+    lista_recentes_48h?: InpeQueimadasFocoEvento[];
+  };
+  risco_fogo?: {
+    disponivel?: boolean;
+    fonte_grade?: string;
+    hoje?: InpeQueimadasRiscoHorizonte | null;
+    amanha?: InpeQueimadasRiscoHorizonte | null;
+    dia2?: InpeQueimadasRiscoHorizonte | null;
+    dia3?: InpeQueimadasRiscoHorizonte | null;
+    ultima_atualizacao_utc?: string | null;
+  };
+  fumaca_aerossois?: {
+    disponivel?: boolean;
+    produto?: string;
+    data_referencia?: string;
+    aod469_escalonado_0_1?: number;
+    leitura_qualitativa?: string;
+    nota_metodologica?: string;
+    ultima_atualizacao_brt?: string | null;
+    idade_horas?: number | null;
+  };
+  cruzamento_meteorologico?: {
+    destaque_ui?: 'discreto' | 'moderado' | 'destaque';
+    tempo_seco_quente_vento?: boolean;
+    periodo_chuvoso_umido?: boolean;
+    possibilidade_fumaca_vento?: boolean;
+    focos_na_direcao_do_vento_24h?: number;
+    aviso_fumaca?: string | null;
+    meteorologia_referencia?: {
+      temp_atual_c?: number | null;
+      umidade_atual_pct?: number | null;
+      vento_atual_kmh?: number | null;
+      vento_direcao_deg?: number | null;
+      vento_direcao_cardinal?: string | null;
+      chuva_medida_24h_max_mm?: number | null;
+      chuva_prevista_hoje_mm?: number | null;
+      chuva_prevista_amanha_mm?: number | null;
+    };
+    resumo_integrado?: string;
+  };
+}
+
+export async function fetchInpeQueimadasLive(): Promise<InpeQueimadasDataset | null> {
+  return fetchLatestRepoJson<InpeQueimadasDataset>(
+    'data/inpe_queimadas.json',
+    (item) => parseIsoMs(item.atualizado_em_utc || item.ultima_atualizacao_fonte_utc),
+    15000
+  );
+}
+
 export interface ChmCartaAnalise {
   versao_analise?: number;
   fonte_analise?: string;

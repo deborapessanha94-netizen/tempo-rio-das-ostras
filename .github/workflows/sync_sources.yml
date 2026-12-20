@@ -68,6 +68,7 @@ jobs:
           python scripts/rindat_lightning_service.py || true
           python scripts/inmet_satelite_service.py || true
           python scripts/dsat_satelite_service.py || true
+          python scripts/inpe_queimadas_service.py || true
           python scripts/chm_carta_service.py --update-marinha-json || true
           python scripts/chm_meteoromarinha_service.py --update-marinha-json || true
           python scripts/chm_meteocean_service.py || true

@@ -3660,6 +3660,32 @@ def run_auto_bulletin_pipeline():
         except Exception as _de:
             print(f"[AVISO] Falha ao ler data/dsat_satelite.json para boletim: {_de}")
 
+    inpe_queimadas_info = {}
+    queim_json_path = os.path.join(BASE_DIR, "data", "inpe_queimadas.json")
+    if os.path.exists(queim_json_path):
+        try:
+            with open(queim_json_path, "r", encoding="utf-8") as _qf:
+                _qraw = json.load(_qf) or {}
+            _qf24 = (_qraw.get("focos") or {}).get("ultimas_24h") or {}
+            _qf48 = (_qraw.get("focos") or {}).get("ultimas_48h") or {}
+            _qrf = ((_qraw.get("risco_fogo") or {}).get("hoje") or {})
+            _qcruz = _qraw.get("cruzamento_meteorologico") or {}
+            inpe_queimadas_info = {
+                "fonte": _qraw.get("fonte"),
+                "status_coleta": _qraw.get("status_coleta"),
+                "desatualizado": _qraw.get("desatualizado", True),
+                "ultima_atualizacao_fonte_brt": _qraw.get("ultima_atualizacao_fonte_brt"),
+                "focos_24h_cidade": _qf24.get("rio_das_ostras_eventos_unicos"),
+                "focos_24h_raio_50km": _qf24.get("raio_50km_eventos_unicos"),
+                "focos_48h_raio_50km": _qf48.get("raio_50km_eventos_unicos"),
+                "risco_fogo_hoje_nivel": _qrf.get("nivel"),
+                "risco_fogo_hoje_valor": _qrf.get("valor_mediano"),
+                "possibilidade_fumaca_vento": _qcruz.get("possibilidade_fumaca_vento", False),
+                "resumo_integrado": _qcruz.get("resumo_integrado"),
+            }
+        except Exception as _qe:
+            print(f"[AVISO] Falha ao ler data/inpe_queimadas.json para boletim: {_qe}")
+
     analise_precipitacao_multifonte = {
         "emissao": emissao_str,
         "emissao_iso": emissao_iso,
@@ -3671,6 +3697,7 @@ def run_auto_bulletin_pipeline():
         "atividade_raios": official_extractions.get('atividade_raios', {}),
         "satelite_goes_se": satelite_goes_se_info,
         "satelite_dsat_cptec": satelite_dsat_info,
+        "inpe_queimadas": inpe_queimadas_info,
         "cemaden_georisk": (
             (lambda _p: (
                 (lambda _g: {
