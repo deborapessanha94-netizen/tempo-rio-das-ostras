@@ -2735,3 +2735,436 @@ def generate_institutional_cards(blue_tpl_path, white_tpl_path, out_dir):
         )
 
     return paths, metas
+
+
+# ==============================================================================
+# 9. NOTAS TÉCNICAS INMET — DESTAQUE, PAINEL EL NIÑO/LA NIÑA & DESTAQUES DO MÊS
+# ==============================================================================
+def _draw_prognostico_footer(draw, canvas_w, y_source, y_cta, source_line, color, fs_src=62, fs_cta=76):
+    f_src = ImageFont.truetype(FONT_REG, fs_src)
+    f_cta = ImageFont.truetype(FONT_BOLD, fs_cta)
+    _draw_centered_multiline(draw, canvas_w, y_source, [source_line], f_src, color, line_mult=1.2)
+    _draw_centered_multiline(draw, canvas_w, y_cta, ["Curte, comenta e compartilha."], f_cta, ORANGE, line_mult=1.2)
+
+
+def _wrap_title_lines(title: str, max_chars: int = 28) -> list[str]:
+    words = title.split()
+    lines, cur = [], []
+    for w in words:
+        cand = " ".join(cur + [w])
+        if cur and len(cand) > max_chars:
+            lines.append(" ".join(cur))
+            cur = [w]
+        else:
+            cur.append(w)
+    if cur:
+        lines.append(" ".join(cur))
+    return lines[:3]
+
+
+def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
+    """
+    Gera Post 4:5 e Story 9:16 de Nota Técnica INMET em destaque SOMENTE quando houver
+    nota vigente relevante para RJ/Sudeste. Sem nota relevante, retorna listas vazias.
+    """
+    dest = (notas_data or {}).get("nota_destaque_vigente")
+    if not dest or not dest.get("vigente") or dest.get("relevancia_ro") not in ("rj_direto", "sudeste"):
+        return [], []
+
+    titulo = str(dest.get("titulo") or "Nota Técnica INMET").strip()
+    validade = str(dest.get("validade_label") or "").strip()
+    pub_curta = str(dest.get("publicado_data_brt") or "").strip()
+    regioes = ", ".join((dest.get("regioes_citadas") or ["Região Sudeste"])[:3])
+    sistemas = ", ".join((dest.get("sistemas") or [])[:4])
+    resumo = str(dest.get("resumo_regiao") or "").strip()
+    cruz_txt = str(((notas_data or {}).get("cruzamento_portal") or {}).get("texto") or "").strip()
+
+    p1 = f"@@Validade / Cenário:@@ {validade}. Regiões citadas: {regioes}."
+    if sistemas:
+        p1 += f" Sistemas abordados na nota: @@{sistemas}@@."
+    p2 = resumo
+    p3 = (
+        f"@@Para Rio das Ostras e região:@@ trata-se de referência técnica oficial de escala regional; "
+        f"acompanhe a previsão diária e os avisos vigentes no portal para o detalhamento hora a hora."
+    )
+    if cruz_txt and len(cruz_txt) < 290:
+        p3 = f"@@Cruzamento local:@@ {cruz_txt}"
+
+    source_line = f"Fonte: INMET — Nota Técnica publicada em {pub_curta or '--'} · portal.inmet.gov.br"
+    title_lines = ["NOTA TÉCNICA INMET"] + _wrap_title_lines(titulo.upper(), max_chars=28)
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths, metas = [], []
+
+    for formato in ("post", "story"):
+        is_story = formato == "story"
+        if is_story:
+            im = Image.open(blue_tpl_path).convert("RGB")
+            arr = np.array(im)
+            arr[1220:5735, :, :] = BG_BLUE
+            im = Image.fromarray(arr)
+            w, h = STORY_W, STORY_H
+            y_title = 1320
+            avail_top = 1320 + len(title_lines) * 128 + 110
+            avail_bot = 5280
+            y_src, y_cta = 5365, 5505
+            fs_title, fs_range = 96, (98, 68, -2)
+            x_pad = 180
+            web_name = "nota_tecnica_story.png"
+        else:
+            im = _build_post_blue_template(blue_tpl_path, with_footer=False)
+            w, h = POST_W, POST_H
+            y_title = 680
+            avail_top = 680 + len(title_lines) * 116 + 75
+            avail_bot = 3680
+            y_src, y_cta = 3760, 3895
+            fs_title, fs_range = 88, (88, 62, -2)
+            x_pad = 165
+            web_name = "nota_tecnica_post.png"
+
+        draw = ImageDraw.Draw(im)
+        f_t = ImageFont.truetype(FONT_BOLD, fs_title)
+        _draw_centered_multiline(draw, w, y_title, title_lines, f_t, WHITE, line_mult=1.26)
+
+        _draw_rich_paragraphs_block(
+            draw,
+            [p1, p2, p3],
+            x_left=x_pad,
+            x_right=w - x_pad,
+            avail_top=avail_top,
+            avail_bot=avail_bot,
+            base_color=WHITE,
+            bold_color=WHITE,
+            orange_color=ORANGE,
+            fs_range=fs_range,
+            line_mult=1.35,
+            para_mult=0.95,
+            justify=True,
+            center_vertical=True,
+        )
+        _draw_prognostico_footer(
+            draw,
+            w,
+            y_src,
+            y_cta,
+            source_line,
+            WHITE,
+            fs_src=56 if not is_story else 64,
+            fs_cta=74 if not is_story else 86,
+        )
+
+        out_p = out_dir / web_name
+        im.save(out_p, format="PNG", optimize=False)
+        paths.append(out_p)
+        metas.append({
+            "id": f"nota_tecnica_{formato}",
+            "categoria": "nota_tecnica",
+            "grupo": "notas_tecnicas_inmet",
+            "formato": formato,
+            "titulo": f"Nota Técnica INMET — {titulo}",
+            "subtitulo": f"{validade} · Nota de {pub_curta} · {'Story 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}",
+            "fonte": f"INMET (Nota Técnica de {pub_curta})",
+            "download_filename": f"NOTA_TECNICA_INMET_{formato.upper()}_{pub_curta.replace('/', '-')}.png",
+            "largura": w,
+            "altura": h,
+            "texto_resumo": f"{titulo} ({validade}). {resumo} {source_line}".replace("@@", ""),
+        })
+    return paths, metas
+
+
+def generate_el_nino_cards(blue_tpl_path, now_brt, out_dir, notas_data=None):
+    """
+    Atualiza o Painel El Niño / La Niña em Post 4:5 e Story 9:16 combinando
+    NOAA CPC e a Nota Técnica oficial mais recente do INMET sobre ENOS (sem inventar dados).
+    """
+    enso_noaa = _fetch_live_noaa_enso()
+    painel = (notas_data or {}).get("painel_enos") or {}
+    mes_nome = MONTHS_PT[now_brt.month].upper()
+    ano = now_brt.year
+
+    fase = painel.get("fase") or "El Niño"
+    anom = painel.get("anomalia_nino34") or enso_noaa.get("nino34")
+    tend = painel.get("intensidade_tendencia") or f"intensidade {enso_noaa.get('fase', 'forte a muito forte')}"
+    chuva_se = painel.get("tendencia_sudeste_chuva")
+    temp_se = painel.get("tendencia_sudeste_temp")
+    nota_data = painel.get("fonte_nota_data_curta") or now_brt.strftime("%d/%m/%Y")
+    nota_tit = painel.get("fonte_nota_titulo") or "Boletim ENOS INMET"
+    boletim_en = painel.get("boletim_painel_titulo")
+
+    p1 = (
+        f"O monitoramento conjunto do INMET, INPE e NOAA/CPC confirma a fase atual de @@{fase}@@ no Oceano Pacífico Equatorial"
+        + (f", com anomalia de temperatura da superfície do mar de @@{anom}@@ na região Niño 3.4" if anom else "")
+        + f". A tendência probabilística aponta {tend}."
+    )
+    if chuva_se or temp_se:
+        p2 = " ".join(x for x in (chuva_se, temp_se) if x)
+        p2 = p2.replace("Na Região Sudeste,", "@@Para o Sudeste e Rio de Janeiro:@@")
+    else:
+        p2 = (
+            f"@@Para o Sudeste e Rio de Janeiro:@@ o cenário de {fase} tende a favorecer períodos mais quentes "
+            "e episódios irregulares de chuva forte típicos da estação, conforme os boletins oficiais do INMET."
+        )
+    p3 = (
+        "@@Importante:@@ o painel ENOS representa tendência climática sazonal (média de meses), "
+        "e não previsão determinística do dia. Acompanhe diariamente os avisos e o boletim de curto prazo do portal."
+    )
+
+    source_line = f"Fontes: INMET/INPE (Nota de {nota_data}) · Painel El Niño & NOAA/CPC"
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths, metas = [], []
+
+    for formato in ("post", "story"):
+        is_story = formato == "story"
+        if is_story:
+            im = Image.open(blue_tpl_path).convert("RGB")
+            arr = np.array(im)
+            arr[1220:5735, :, :] = BG_BLUE
+            im = Image.fromarray(arr)
+            w, h = STORY_W, STORY_H
+            y_title, avail_top, avail_bot = 1320, 1740, 5260
+            y_src, y_cta = 5360, 5505
+            fs_title, fs_range = 102, (98, 70, -2)
+            x_pad = 180
+            web_name = "elnino_story.png"
+            cid = "elnino_mensal_story"
+        else:
+            im = _build_post_blue_template(blue_tpl_path, with_footer=False)
+            w, h = POST_W, POST_H
+            y_title, avail_top, avail_bot = 690, 1060, 3670
+            y_src, y_cta = 3755, 3895
+            fs_title, fs_range = 94, (90, 64, -2)
+            x_pad = 160
+            web_name = "elnino_post.png"
+            cid = "elnino_mensal"
+
+        draw = ImageDraw.Draw(im)
+        f_t = ImageFont.truetype(FONT_BOLD, fs_title)
+        _draw_centered_multiline(
+            draw,
+            w,
+            y_title,
+            [f"PAINEL {fase.upper()} / LA NIÑA", f"TENDÊNCIA CLIMÁTICA · {mes_nome}/{ano}"],
+            f_t,
+            WHITE,
+            line_mult=1.30,
+        )
+        _draw_rich_paragraphs_block(
+            draw,
+            [p1, p2, p3],
+            x_left=x_pad,
+            x_right=w - x_pad,
+            avail_top=avail_top,
+            avail_bot=avail_bot,
+            base_color=WHITE,
+            bold_color=WHITE,
+            orange_color=ORANGE,
+            fs_range=fs_range,
+            line_mult=1.35,
+            para_mult=0.95,
+            justify=True,
+            center_vertical=True,
+        )
+        _draw_prognostico_footer(
+            draw,
+            w,
+            y_src,
+            y_cta,
+            source_line,
+            WHITE,
+            fs_src=54 if not is_story else 62,
+            fs_cta=74 if not is_story else 86,
+        )
+        out_p = out_dir / web_name
+        im.save(out_p, format="PNG", optimize=False)
+        paths.append(out_p)
+        metas.append({
+            "id": cid,
+            "categoria": "mensal",
+            "grupo": "mensal_elnino",
+            "formato": formato,
+            "titulo": f"Painel {fase} / La Niña — {MONTHS_PT[now_brt.month].capitalize()}/{ano}",
+            "subtitulo": f"Tendência climática ({nota_tit}, {nota_data}) · {'Story 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}",
+            "fonte": f"INMET / INPE ({nota_data}) & NOAA CPC",
+            "download_filename": f"PAINEL_ENOS_{mes_nome}_{ano}_{formato.upper()}.png",
+            "largura": w,
+            "altura": h,
+            "texto_resumo": f"{p1} {p2} {p3}".replace("@@", ""),
+        })
+    return paths, metas
+
+
+def generate_destaques_mes_cards(white_tpl_path, now_brt, historico_data, notas_data, jundia_data, out_dir):
+    """
+    Gera Post 4:5 e Story 9:16 dos Destaques Meteorológicos do último mês fechado,
+    combinando exclusivamente números reais coletados pelo portal em Rio das Ostras
+    com a nota oficial 'Destaques Meteorológicos' do INMET. Nunca estima dados ausentes.
+    """
+    # Último mês fechado (ex.: em dez/2026 -> 2026-11)
+    first_of_cur = now_brt.replace(day=1)
+    last_closed_dt = first_of_cur - timedelta(days=1)
+    target_ym = last_closed_dt.strftime("%Y-%m")
+    target_mes_cap = MONTHS_PT[last_closed_dt.month].capitalize()
+    target_mes_up = MONTHS_PT[last_closed_dt.month].upper()
+    target_ano = last_closed_dt.year
+    expected_days = last_closed_dt.day
+
+    resumos = list((historico_data or {}).get("resumo_mensal") or [])
+    m_rec = next((r for r in resumos if r.get("ano_mes") == target_ym), None)
+    nota_mes = (notas_data or {}).get("destaque_mensal_inmet") or {}
+
+    if not m_rec and not nota_mes:
+        return [], []
+
+    # Verifica nível máximo do Rio Jundiá naquele mês fechado (somente se houver registros reais no arquivo!)
+    jundia_max_m = None
+    jundia_cobertura = False
+    try:
+        series = (jundia_data or {}).get("serie_horaria") or (jundia_data or {}).get("leituras") or []
+        vals_j = []
+        for pt in series:
+            ts = str(pt.get("datetime_brt") or pt.get("data_hora") or "")
+            if ts.startswith(target_ym):
+                nv = pt.get("nivel") if pt.get("nivel") is not None else pt.get("nivel_m")
+                if isinstance(nv, (int, float)):
+                    vals_j.append(float(nv))
+        if vals_j:
+            jundia_max_m = max(vals_j)
+            jundia_cobertura = True
+    except Exception:
+        pass
+
+    paras = []
+    if m_rec:
+        dias_reg = int(m_rec.get("dias_registrados") or 0)
+        completo = dias_reg >= expected_days - 1
+        cob_txt = f"{dias_reg}/{expected_days} dias completos" if completo else f"cobertura parcial ({dias_reg} de {expected_days} dias coletados)"
+        chuva_med = m_rec.get("chuva_total_media_mm")
+        dias_ch = m_rec.get("dias_com_chuva")
+        maior_est = m_rec.get("chuva_maior_estacao_nome")
+        maior_mm = m_rec.get("chuva_maior_estacao_mm")
+        dia_ch = m_rec.get("dia_mais_chuvoso")
+        tmin = m_rec.get("temp_min_c")
+        tmax = m_rec.get("temp_max_c")
+        raj_det = m_rec.get("vento_rajada_max_detalhe")
+
+        _f1 = lambda v: f"{v:.1f}".replace(".", ",")
+        _f2 = lambda v: f"{v:.2f}".replace(".", ",")
+        dia_ch_pt = str(dia_ch).replace(".", ",") if dia_ch else ""
+        raj_det_pt = str(raj_det).replace(".", ",") if raj_det else ""
+        p1 = (
+            f"@@Rio das Ostras ({cob_txt}):@@ a rede local monitorada pelo portal acumulou média de "
+            f"@@{_f1(chuva_med)} mm@@ em {dias_ch} dias com chuva"
+            + (f", com pico mensal de @@{_f1(maior_mm)} mm@@ em {maior_est}" if (maior_mm is not None and maior_est) else "")
+            + (f". Dia mais chuvoso: {dia_ch_pt}." if dia_ch_pt else ".")
+        )
+        p2_parts = []
+        if tmin is not None and tmax is not None:
+            p2_parts.append(f"@@Extremos registrados na cidade:@@ temperaturas entre {_f1(tmin)} °C e @@{_f1(tmax)} °C@@")
+        if raj_det_pt:
+            p2_parts.append(f"rajada máxima de @@{raj_det_pt}@@")
+        if jundia_cobertura and jundia_max_m is not None:
+            p2_parts.append(f"pico de nível do Rio Jundiá em {_f2(jundia_max_m)} m")
+        else:
+            p2_parts.append("série mensal completa do Rio Jundiá não disponível neste fechamento (sem estimativa)")
+        p2 = "; ".join(p2_parts) + "."
+
+        sis = str(m_rec.get("sistema_atuante_mes") or "").strip()
+        if sis:
+            p2 += f" {sis}"
+        paras.extend([p1, p2])
+    else:
+        paras.append(
+            f"@@Registro local em {target_mes_cap}/{target_ano}:@@ base mensal local incompleta no portal para este mês; "
+            "nenhum número local foi estimado."
+        )
+
+    if nota_mes and nota_mes.get("resumo_regiao"):
+        pub_m = nota_mes.get("publicado_data_brt") or "--"
+        paras.append(
+            f"@@Balanço oficial INMET ({pub_m}):@@ {nota_mes['resumo_regiao']}"
+        )
+
+    nota_pub = nota_mes.get("publicado_data_brt") or now_brt.strftime("%d/%m/%Y")
+    source_line = f"Fontes: Rede Local Rio das Ostras & INMET (Destaques de {target_mes_cap}/{target_ano}, {nota_pub})"
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths, metas = [], []
+
+    for formato in ("post", "story"):
+        is_story = formato == "story"
+        if is_story:
+            im = _build_story_white_blank_template(white_tpl_path, with_footer=False)
+            w, h = STORY_W, STORY_H
+            y_title, avail_top, avail_bot = 1310, 1730, 5260
+            y_src, y_cta = 5360, 5505
+            fs_title, fs_range = 98, (94, 66, -2)
+            x_pad = 180
+            web_name = "destaques_mes_story.png"
+        else:
+            im = _build_post_white_template(white_tpl_path, with_footer=False)
+            w, h = POST_W, POST_H
+            y_title, avail_top, avail_bot = 685, 1055, 3670
+            y_src, y_cta = 3755, 3895
+            fs_title, fs_range = 90, (84, 58, -2)
+            x_pad = 160
+            web_name = "destaques_mes_post.png"
+
+        draw = ImageDraw.Draw(im)
+        f_t = ImageFont.truetype(FONT_BOLD, fs_title)
+        _draw_centered_multiline(
+            draw,
+            w,
+            y_title,
+            ["DESTAQUES METEOROLÓGICOS", f"{target_mes_up} DE {target_ano} · RIO DAS OSTRAS"],
+            f_t,
+            BLUE,
+            line_mult=1.28,
+        )
+        _draw_rich_paragraphs_block(
+            draw,
+            paras,
+            x_left=x_pad,
+            x_right=w - x_pad,
+            avail_top=avail_top,
+            avail_bot=avail_bot,
+            base_color=BLUE,
+            bold_color=BLUE,
+            orange_color=ORANGE,
+            fs_range=fs_range,
+            line_mult=1.34,
+            para_mult=0.90,
+            justify=True,
+            center_vertical=True,
+        )
+        _draw_prognostico_footer(
+            draw,
+            w,
+            y_src,
+            y_cta,
+            source_line,
+            BLUE,
+            fs_src=52 if not is_story else 60,
+            fs_cta=74 if not is_story else 86,
+        )
+
+        out_p = out_dir / web_name
+        im.save(out_p, format="PNG", optimize=False)
+        paths.append(out_p)
+        metas.append({
+            "id": f"destaques_mes_{formato}",
+            "categoria": "destaques_mes",
+            "grupo": "destaques_mensais",
+            "formato": formato,
+            "titulo": f"Destaques Meteorológicos — {target_mes_cap}/{target_ano}",
+            "subtitulo": f"Fechamento mensal (Rede Local + INMET) · {'Story 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}",
+            "fonte": f"Rede Rio das Ostras & INMET ({nota_pub})",
+            "download_filename": f"DESTAQUES_{target_mes_up}_{target_ano}_{formato.upper()}.png",
+            "largura": w,
+            "altura": h,
+            "texto_resumo": " ".join(paras).replace("@@", ""),
+        })
+    return paths, metas

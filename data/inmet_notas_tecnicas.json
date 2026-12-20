@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "fonte": "INMET — Notas Técnicas Oficiais (portal.inmet.gov.br/notasTecnicas)",
+  "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
+  "atualizado_em_utc": "2026-12-20T03:20:29Z",
+  "atualizado_em_brt": "20/12/2026 00:20 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-20T03:20:29Z",
+  "ultima_publicacao_utc": "2026-12-18T13:03:07Z",
+  "idade_horas": 0.0,
+  "status_coleta": "ok",
+  "desatualizado": false,
+  "rota_usada": "direto",
+  "erro_coleta": null,
+  "total_notas_2026_portal": 22,
+  "total_notas_coletadas": 12,
+  "nota_destaque_vigente": {
+    "id": "b042d54d7c",
+    "titulo": "Prognóstico Climático de Verão 2026/2027",
+    "tipo": "prognostico_sazonal",
+    "tema": "Prognóstico Climático de Verão",
+    "sistemas": [
+      "ZCAS",
+      "El Niño",
+      "Frente Fria",
+      "Chuva Intensa"
+    ],
+    "ano_listado": 2026,
+    "mes_listado": "Dezembro",
+    "publicado_em_utc": "2026-12-18T13:03:07Z",
+    "publicado_em_brt": "18/12/2026 10:03 BRT",
+    "publicado_data_brt": "18/12/2026",
+    "validade_inicio": "2026-12-21",
+    "validade_fim": "2027-03-20",
+    "validade_label": "Verão 2026/2027 (21/12/2026 a 20/03/2027)",
+    "vigente": true,
+    "relevancia_ro": "sudeste",
+    "regioes_citadas": [
+      "Região Sudeste",
+      "Região Sul",
+      "Região Centro-Oeste",
+      "Região Nordeste",
+      "Região Norte"
+    ],
+    "paginas": 8,
+    "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+    "resumo_regiao": "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais. Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas. Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C.",
+    "frases_curtas_card": [
+      "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais.",
+      "Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas.",
+      "Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C."
+    ]
+  },
+  "cruzamento_portal": {
+    "disponivel": true,
+    "avisos_inmet_ativos_ro": [
+      "Tempestade (Perigo Potencial)"
+    ],
+    "chuva_consenso_hoje_mm": 10.0,
+    "texto": "Há aviso(s) vigente(s) do INMET para Rio das Ostras (Tempestade (Perigo Potencial)), coerente(s) com o padrão descrito na nota técnica (ZCAS, El Niño, Frente Fria, Chuva Intensa). O consenso VIME/modelos do portal indica cerca de 10.0 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto da tendência sazonal da nota."
+  },
+  "painel_enos": {
+    "disponivel": true,
+    "fase": "El Niño",
+    "anomalia_nino34": "+2,29 °C",
+    "intensidade_tendencia": "intensidade forte (1,5 °C a 2,0 °C) com 32% de chance de intensidade muito forte (> 2,0 °C) no próximo trimestre (RONI/NOAA-INMET)",
+    "tendencia_sudeste_chuva": "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais.",
+    "tendencia_sudeste_temp": "Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C.",
+    "fonte_nota_id": "b042d54d7c",
+    "fonte_nota_titulo": "Prognóstico Climático de Verão 2026/2027",
+    "fonte_nota_data_brt": "18/12/2026 10:03 BRT",
+    "fonte_nota_data_curta": "18/12/2026",
+    "fonte_nota_url": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+    "boletim_painel_titulo": "Painel El Niño 2026-2027 - Boletim N° 06",
+    "boletim_painel_data_curta": "01/12/2026",
+    "boletim_painel_url": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-6-Edição.pdf",
+    "nota_metodologica": "Tendência climática sazonal (ENOS / INMET-INPE-FUNCEME), não previsão determinística do dia."
+  },
+  "destaque_mensal_inmet": {
+    "id": "de32544441",
+    "titulo": "Destaques Meteorológicos: Novembro de 2026",
+    "tipo": "destaques_mes",
+    "tema": "Destaques Meteorológicos do Mês",
+    "sistemas": [
+      "El Niño",
+      "Frente Fria",
+      "Cavado / Baixa Pressão",
+      "Ciclone"
+    ],
+    "ano_listado": 2026,
+    "mes_listado": "Dezembro",
+    "publicado_em_utc": "2026-12-08T19:13:05Z",
+    "publicado_em_brt": "08/12/2026 16:13 BRT",
+    "publicado_data_brt": "08/12/2026",
+    "validade_inicio": null,
+    "validade_fim": null,
+    "validade_label": "Balanço de mês encerrado (referência mensal)",
+    "vigente": false,
+    "relevancia_ro": "rj_direto",
+    "regioes_citadas": [
+      "Rio de Janeiro (RJ)",
+      "Região Sudeste",
+      "Região Sul",
+      "Região Centro-Oeste",
+      "Região Nordeste",
+      "Região Norte"
+    ],
+    "paginas": 15,
+    "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Destaques-Meteorológicos-Novembro-1-1.pdf",
+    "resumo_regiao": "Na Região Sudeste, predominaram volumes superiores a 200 mm na região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado do Rio de Janeiro. A distribuição das chuvas foi influenciada pelo canal de umidade vindo da Amazônia, sistema frontal e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos.",
+    "frases_curtas_card": [
+      "Na Região Sudeste, predominaram volumes superiores a 200 mm na região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado do Rio de Janeiro.",
+      "A distribuição das chuvas foi influenciada pelo canal de umidade vindo da Amazônia, sistema frontal e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos."
+    ]
+  },
+  "notas_recentes": [
+    {
+      "id": "b042d54d7c",
+      "titulo": "Prognóstico Climático de Verão 2026/2027",
+      "tipo": "prognostico_sazonal",
+      "tema": "Prognóstico Climático de Verão",
+      "sistemas": [
+        "ZCAS",
+        "El Niño",
+        "Frente Fria",
+        "Chuva Intensa"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Dezembro",
+      "publicado_em_utc": "2026-12-18T13:03:07Z",
+      "publicado_em_brt": "18/12/2026 10:03 BRT",
+      "publicado_data_brt": "18/12/2026",
+      "validade_inicio": "2026-12-21",
+      "validade_fim": "2027-03-20",
+      "validade_label": "Verão 2026/2027 (21/12/2026 a 20/03/2027)",
+      "vigente": true,
+      "relevancia_ro": "sudeste",
+      "regioes_citadas": [
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 8,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+      "resumo_regiao": "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais. Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas. Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais.",
+        "Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas.",
+        "Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C."
+      ]
+    },
+    {
+      "id": "de32544441",
+      "titulo": "Destaques Meteorológicos: Novembro de 2026",
+      "tipo": "destaques_mes",
+      "tema": "Destaques Meteorológicos do Mês",
+      "sistemas": [
+        "El Niño",
+        "Frente Fria",
+        "Cavado / Baixa Pressão",
+        "Ciclone"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Dezembro",
+      "publicado_em_utc": "2026-12-08T19:13:05Z",
+      "publicado_em_brt": "08/12/2026 16:13 BRT",
+      "publicado_data_brt": "08/12/2026",
+      "validade_inicio": null,
+      "validade_fim": null,
+      "validade_label": "Balanço de mês encerrado (referência mensal)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 15,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Destaques-Meteorológicos-Novembro-1-1.pdf",
+      "resumo_regiao": "Na Região Sudeste, predominaram volumes superiores a 200 mm na região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado do Rio de Janeiro. A distribuição das chuvas foi influenciada pelo canal de umidade vindo da Amazônia, sistema frontal e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, predominaram volumes superiores a 200 mm na região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado do Rio de Janeiro.",
+        "A distribuição das chuvas foi influenciada pelo canal de umidade vindo da Amazônia, sistema frontal e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos."
+      ]
+    },
+    {
+      "id": "8f55a7a620",
+      "titulo": "Painel El Niño 2026-2027 - Boletim N° 06",
+      "tipo": "painel_enos",
+      "tema": "El Niño / La Niña (ENOS)",
+      "sistemas": [
+        "El Niño",
+        "La Niña"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Novembro",
+      "publicado_em_utc": "2026-12-01T21:11:25Z",
+      "publicado_em_brt": "01/12/2026 18:11 BRT",
+      "publicado_data_brt": "01/12/2026",
+      "validade_inicio": "2026-12-01",
+      "validade_fim": "2027-01-05",
+      "validade_label": "Boletim mensal vigente (01/12/2026)",
+      "vigente": true,
+      "relevancia_ro": "sudeste",
+      "regioes_citadas": [
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 31,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-6-Edição.pdf",
+      "resumo_regiao": "O documento apresenta informações sobre o monitoramento e as previsões do fenômeno El Niño para o período de 2026 e 2027, além de seus possíveis impactos. Em junho de 2026, foram confirmadas condições compatíveis com o fenômeno El Niño.",
+      "frases_curtas_card": [
+        "O documento apresenta informações sobre o monitoramento e as previsões do fenômeno El Niño para o período de 2026 e 2027, além de seus possíveis impactos.",
+        "Em junho de 2026, foram confirmadas condições compatíveis com o fenômeno El Niño.",
+        "As projeções indicam, ainda, que o El Niño deverá persistir pelo menos até o outono (março, abril e maio) de 2027."
+      ]
+    },
+    {
+      "id": "f095907da5",
+      "titulo": "Destaques Meteorológicos: Outubro de 2026",
+      "tipo": "destaques_mes",
+      "tema": "Destaques Meteorológicos do Mês",
+      "sistemas": [
+        "ZCAS",
+        "El Niño",
+        "Frente Fria",
+        "Cavado / Baixa Pressão"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Novembro",
+      "publicado_em_utc": "2026-11-09T14:18:16Z",
+      "publicado_em_brt": "09/11/2026 11:18 BRT",
+      "publicado_data_brt": "09/11/2026",
+      "validade_inicio": null,
+      "validade_fim": null,
+      "validade_label": "Balanço de mês encerrado (referência mensal)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio das Ostras / Baixadas Litorâneas",
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 15,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Destaques-Meteorológicos-Outubro.pdf",
+      "resumo_regiao": "Na Região Sudeste, predominaram volumes superiores a 150 mm no interior da região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado de São Paulo. A distribuição das chuvas foi influenciada pela passagem de ZCAS e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, predominaram volumes superiores a 150 mm no interior da região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado de São Paulo.",
+        "A distribuição das chuvas foi influenciada pela passagem de ZCAS e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos."
+      ]
+    },
+    {
+      "id": "d8cf647930",
+      "titulo": "Painel El Niño 2026-2027 - Boletim N° 05",
+      "tipo": "painel_enos",
+      "tema": "El Niño / La Niña (ENOS)",
+      "sistemas": [
+        "El Niño",
+        "La Niña"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Outubro",
+      "publicado_em_utc": "2026-10-29T19:27:14Z",
+      "publicado_em_brt": "29/10/2026 16:27 BRT",
+      "publicado_data_brt": "29/10/2026",
+      "validade_inicio": "2026-10-29",
+      "validade_fim": "2026-12-03",
+      "validade_label": "Boletim mensal vigente (29/10/2026)",
+      "vigente": false,
+      "relevancia_ro": "sudeste",
+      "regioes_citadas": [
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 30,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-5-edição1.pdf",
+      "resumo_regiao": "Em 11 de junho de 2026, a agência norte-americana NOAA confirmou o estabelecimento de condições de El Niño no Oceano Pacífico Equatorial. As previsões dos cent ros mundiais de meteorologia indicam a continuidade do El Niño até, pelo menos, o primeiro trimestre de 2027, com intensidade forte a muito forte.",
+      "frases_curtas_card": [
+        "Em 11 de junho de 2026, a agência norte-americana NOAA confirmou o estabelecimento de condições de El Niño no Oceano Pacífico Equatorial.",
+        "As previsões dos cent ros mundiais de meteorologia indicam a continuidade do El Niño até, pelo menos, o primeiro trimestre de 2027, com intensidade forte a muito forte.",
+        "Análise da situação atual do El Niño ............................................................"
+      ]
+    },
+    {
+      "id": "ad8cb76a59",
+      "titulo": "Destaques Meteorológicos: Setembro de 2026",
+      "tipo": "destaques_mes",
+      "tema": "Destaques Meteorológicos do Mês",
+      "sistemas": [
+        "Frente Fria",
+        "Cavado / Baixa Pressão",
+        "Ciclone"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Outubro",
+      "publicado_em_utc": "2026-10-09T19:55:31Z",
+      "publicado_em_brt": "09/10/2026 16:55 BRT",
+      "publicado_data_brt": "09/10/2026",
+      "validade_inicio": null,
+      "validade_fim": null,
+      "validade_label": "Balanço de mês encerrado (referência mensal)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 13,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Destaques-Setembro.pdf",
+      "resumo_regiao": "Na Região Sudeste, predominaram volumes superiores a 90 mm no interior da região, com anomalias positivas acima de 200 mm, na porção central de São Paulo. A distribuição das chuvas foi influenciada pela passagem de sistem as frontais, cavados e influência de dois ciclones extratropicais, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, predominaram volumes superiores a 90 mm no interior da região, com anomalias positivas acima de 200 mm, na porção central de São Paulo.",
+        "A distribuição das chuvas foi influenciada pela passagem de sistem as frontais, cavados e influência de dois ciclones extratropicais, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos."
+      ]
+    },
+    {
+      "id": "1047b16ba1",
+      "titulo": "Painel El Niño 2026-2027 - Boletim N° 04",
+      "tipo": "painel_enos",
+      "tema": "El Niño / La Niña (ENOS)",
+      "sistemas": [
+        "El Niño",
+        "La Niña",
+        "Chuva Intensa"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Setembro",
+      "publicado_em_utc": "2026-10-01T16:52:38Z",
+      "publicado_em_brt": "01/10/2026 13:52 BRT",
+      "publicado_data_brt": "01/10/2026",
+      "validade_inicio": "2026-10-01",
+      "validade_fim": "2026-11-05",
+      "validade_label": "Boletim mensal vigente (01/10/2026)",
+      "vigente": false,
+      "relevancia_ro": "sudeste",
+      "regioes_citadas": [
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 26,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-4-Edição-ok.pdf",
+      "resumo_regiao": "Em junho de 2026 foram confirmadas condições compatíveis com o El Niño. Os modelos indicam probabilidade de 100 % de permanência destas características até, pelo menos o início de 2027 , com alta probabilidade de ocorrência de um El Niño muito forte, quando a temperatura do Oceano Pacífico Equatorial poderá ficar 2,0°C acima da média, entre a primavera e o verão de 2026.",
+      "frases_curtas_card": [
+        "Em junho de 2026 foram confirmadas condições compatíveis com o El Niño.",
+        "Os modelos indicam probabilidade de 100 % de permanência destas características até, pelo menos o início de 2027 , com alta probabilidade de ocorrência de um El Niño muito forte, quando a temperatura do Oceano Pacífico Equatorial poderá ficar 2,0°C acima da média, entre a primavera e o verão de 2026.",
+        "Análise da situação atual do El Niño ............................................................"
+      ]
+    },
+    {
+      "id": "b876131399",
+      "titulo": "Prognóstico Climático de Primavera 2026",
+      "tipo": "prognostico_sazonal",
+      "tema": "Prognóstico Climático de Primavera",
+      "sistemas": [
+        "ZCAS",
+        "El Niño",
+        "La Niña",
+        "Onda de Calor"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Setembro",
+      "publicado_em_utc": "2026-09-18T19:45:12Z",
+      "publicado_em_brt": "18/09/2026 16:45 BRT",
+      "publicado_data_brt": "18/09/2026",
+      "validade_inicio": "2026-09-22",
+      "validade_fim": "2026-12-21",
+      "validade_label": "Primavera 2026 (22/09/2026 a 21/12/2026)",
+      "vigente": true,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 7,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_Primavera_2026.pdf",
+      "resumo_regiao": "Na Região Sudeste, a previsão indica possibilidade de excesso de chuvas em todo o Estado de São Paulo, no Rio de Janeiro e no centro -sul de Minas Gerais, com desvios de até 100 mm. Por outro lado, a previsão indica a possibilidade de chuvas irregular, com déficit de chuvas em grande parte do Espírito Santo, onde os desvios negativos podem chegar a 50 mm. Quanto à temperatura, a previsão aponta para predomínio de valores acima da média em toda a região, com os maiores desvios, até 1 °C, concentrados na região central de Minas Gerais e no nordeste de São ",
+      "frases_curtas_card": [
+        "Na Região Sudeste, a previsão indica possibilidade de excesso de chuvas em todo o Estado de São Paulo, no Rio de Janeiro e no centro -sul de Minas Gerais, com desvios de até 100 mm.",
+        "Por outro lado, a previsão indica a possibilidade de chuvas irregular, com déficit de chuvas em grande parte do Espírito Santo, onde os desvios negativos podem chegar a 50 mm.",
+        "Quanto à temperatura, a previsão aponta para predomínio de valores acima da média em toda a região, com os maiores desvios, até 1 °C, concentrados na região central de Minas Gerais e no nordeste de São Paulo."
+      ]
+    },
+    {
+      "id": "cd992ce625",
+      "titulo": "Destaques Meteorológicos: Agosto de 2026",
+      "tipo": "destaques_mes",
+      "tema": "Destaques Meteorológicos do Mês",
+      "sistemas": [
+        "El Niño",
+        "Frente Fria"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Setembro",
+      "publicado_em_utc": "2026-09-04T19:44:54Z",
+      "publicado_em_brt": "04/09/2026 16:44 BRT",
+      "publicado_data_brt": "04/09/2026",
+      "validade_inicio": null,
+      "validade_fim": null,
+      "validade_label": "Balanço de mês encerrado (referência mensal)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio das Ostras / Baixadas Litorâneas",
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 13,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/destaque_agosto.pdf",
+      "resumo_regiao": "Na Região Sudeste, predominaram volumes inferiores a 40 mm no interior da região (tons de amarelo a laranja na Figura 1), com anomalias positivas acima de 50 mm, próximo a costa. A distribuição das chuvas foi influenciada pela atuação de alta pressão que desfavoreceu a for mação de nuvens de chuva.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, predominaram volumes inferiores a 40 mm no interior da região (tons de amarelo a laranja na Figura 1), com anomalias positivas acima de 50 mm, próximo a costa.",
+        "A distribuição das chuvas foi influenciada pela atuação de alta pressão que desfavoreceu a for mação de nuvens de chuva."
+      ]
+    },
+    {
+      "id": "cc05c1573f",
+      "titulo": "Painel El Niño 2026-2027 - Boletim N° 03",
+      "tipo": "painel_enos",
+      "tema": "El Niño / La Niña (ENOS)",
+      "sistemas": [
+        "El Niño",
+        "La Niña",
+        "Onda de Calor",
+        "Chuva Intensa"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Setembro",
+      "publicado_em_utc": "2026-09-01T22:10:03Z",
+      "publicado_em_brt": "01/09/2026 19:10 BRT",
+      "publicado_data_brt": "01/09/2026",
+      "validade_inicio": "2026-09-01",
+      "validade_fim": "2026-10-06",
+      "validade_label": "Boletim mensal vigente (01/09/2026)",
+      "vigente": false,
+      "relevancia_ro": "sudeste",
+      "regioes_citadas": [
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 40,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-3-Edição.pdf",
+      "resumo_regiao": "Em junho de 2026 foi confirmada a configuração do El Niño. Os modelos indicam probabilidade de 100% de permanência do fenômeno até, pelo menos o início de 2027, com alta probabilidade de ocorrência de um El Niño muito forte, quando as anomalias/desvios de temperatura da superfície do mar (TSM) no Oceano Pacífico Equatorial poderão ficar acima de 2,0°C, entre a primavera e o verão de 2026.",
+      "frases_curtas_card": [
+        "Em junho de 2026 foi confirmada a configuração do El Niño.",
+        "Os modelos indicam probabilidade de 100% de permanência do fenômeno até, pelo menos o início de 2027, com alta probabilidade de ocorrência de um El Niño muito forte, quando as anomalias/desvios de temperatura da superfície do mar (TSM) no Oceano Pacífico Equatorial poderão ficar acima de 2,0°C, entre a primavera e o verão de 2026.",
+        "No Centro -Oeste e Sudeste, o tempo quente e seco favorecerá a conclusão das colheitas, mas poderá dificultar a implantação das culturas de verão, aumentar a deficiência hídrica e o risco de incêndios; o retorno das chuvas em novembro deverá melhorar a umidade do solo e beneficiar as semeaduras."
+      ]
+    },
+    {
+      "id": "5e549d72f3",
+      "titulo": "Destaques Meteorológicos: Julho de 2026",
+      "tipo": "destaques_mes",
+      "tema": "Destaques Meteorológicos do Mês",
+      "sistemas": [
+        "Frente Fria"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Agosto",
+      "publicado_em_utc": "2026-08-17T19:04:40Z",
+      "publicado_em_brt": "17/08/2026 16:04 BRT",
+      "publicado_data_brt": "17/08/2026",
+      "validade_inicio": null,
+      "validade_fim": null,
+      "validade_label": "Balanço de mês encerrado (referência mensal)",
+      "vigente": false,
+      "relevancia_ro": "rj_direto",
+      "regioes_citadas": [
+        "Rio de Janeiro (RJ)",
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 14,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/DestaquesMeteorologicosjulho2026.pdf",
+      "resumo_regiao": "Na Região Sudeste, predominaram volumes inferiores a 40 mm em grande parte da região (tons de amarelo a laranja na Figura 1), com anomalias positivas acima de 50 mm, especialmente no estado de São Paulo. A distribuição das chuvas foi influenciada pela atuação de alta pressão que desfavoreceu a formação de nuvens de chuva.",
+      "frases_curtas_card": [
+        "Na Região Sudeste, predominaram volumes inferiores a 40 mm em grande parte da região (tons de amarelo a laranja na Figura 1), com anomalias positivas acima de 50 mm, especialmente no estado de São Paulo.",
+        "A distribuição das chuvas foi influenciada pela atuação de alta pressão que desfavoreceu a formação de nuvens de chuva."
+      ]
+    },
+    {
+      "id": "5d38b3c997",
+      "titulo": "Painel El Niño 2026-2027 - Boletim N° 02",
+      "tipo": "painel_enos",
+      "tema": "El Niño / La Niña (ENOS)",
+      "sistemas": [
+        "El Niño",
+        "La Niña",
+        "Onda de Calor"
+      ],
+      "ano_listado": 2026,
+      "mes_listado": "Julho",
+      "publicado_em_utc": "2026-07-31T20:53:25Z",
+      "publicado_em_brt": "31/07/2026 17:53 BRT",
+      "publicado_data_brt": "31/07/2026",
+      "validade_inicio": "2026-07-31",
+      "validade_fim": "2026-09-04",
+      "validade_label": "Boletim mensal vigente (31/07/2026)",
+      "vigente": false,
+      "relevancia_ro": "sudeste",
+      "regioes_citadas": [
+        "Região Sudeste",
+        "Região Sul",
+        "Região Centro-Oeste",
+        "Região Nordeste",
+        "Região Norte"
+      ],
+      "paginas": 29,
+      "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Niño-2edicaofinal.pdf",
+      "resumo_regiao": "Em junho de 2026 foi confirmada a configuração do El Niño. Os modelos indicam probabilidade de 100 % de permanência do fenômeno a té, pelo menos o início de 2027 , com alta probabilidade de ocorrência de um El Niño muito forte, quando as anomalias/desvios de temperatura da superfície do mar (TSM) no Oceano Pacífico Equatorial poderão ficar acima de 2,0°C, entre a primavera e o verão de 2026.",
+      "frases_curtas_card": [
+        "Em junho de 2026 foi confirmada a configuração do El Niño.",
+        "Os modelos indicam probabilidade de 100 % de permanência do fenômeno a té, pelo menos o início de 2027 , com alta probabilidade de ocorrência de um El Niño muito forte, quando as anomalias/desvios de temperatura da superfície do mar (TSM) no Oceano Pacífico Equatorial poderão ficar acima de 2,0°C, entre a primavera e o verão de 2026.",
+        "Diante desse cenário, a colheita do milho segunda safra e do algodão nas regiões Norte, Nordeste e Centro-Oeste tende a ser favorecida, assim como a colheita das culturas de inverno na Região Sudeste."
+      ]
+    }
+  ]
+}

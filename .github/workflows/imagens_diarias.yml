@@ -81,6 +81,8 @@ jobs:
           INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
         run: |
           python scripts/inmet_carta_service.py --update-json || true
+          python -m pip install -q pypdf || true
+          python scripts/inmet_notas_tecnicas_service.py || true
 
       - name: Guarda Idempotente de Slot (06:00 / 18:00 BRT e Nova Carta Sinótica)
         id: guard

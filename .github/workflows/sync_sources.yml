@@ -78,6 +78,7 @@ jobs:
           python scripts/inea_radartool_service.py || true
           python scripts/inea_cheias_service.py || true
           python scripts/inmet_noticias_service.py || true
+          python scripts/inmet_notas_tecnicas_service.py || true
           python scripts/sync_inmet_luas.py || true
           python scripts/collector.py --skip-auto-bulletin || true
           python scripts/auto_bulletin.py

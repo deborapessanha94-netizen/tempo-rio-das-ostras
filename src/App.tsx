@@ -73,6 +73,8 @@ import {
   fetchInpeQueimadasLive,
   IneaRadarToolDataset,
   fetchIneaRadarToolLive,
+  InmetNotasTecnicasDataset,
+  fetchInmetNotasTecnicasLive,
   ChmCartasDataset,
   fetchChmCartasLive,
   ChmMeteoromarinhaDataset,
@@ -161,6 +163,7 @@ import { ChmMarineForecastSection } from './components/ChmMarineForecastSection'
 import { GeoRiskCemadenSection } from './components/GeoRiskCemadenSection';
 import { QueimadasInpeSection } from './components/QueimadasInpeSection';
 import { RadarToolStatusCard } from './components/RadarToolStatusCard';
+import { NotasTecnicasInmetSection } from './components/NotasTecnicasInmetSection';
 import { ReindescHistorySection } from './components/ReindescHistorySection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
@@ -592,6 +595,7 @@ export default function App() {
   const [dsatSatelite, setDsatSatelite] = useState<DsatSateliteDataset | null>(null);
   const [inpeQueimadas, setInpeQueimadas] = useState<InpeQueimadasDataset | null>(null);
   const [ineaRadarTool, setIneaRadarTool] = useState<IneaRadarToolDataset | null>(null);
+  const [inmetNotasTecnicas, setInmetNotasTecnicas] = useState<InmetNotasTecnicasDataset | null>(null);
   const [chmCartas, setChmCartas] = useState<ChmCartasDataset | null>(null);
   const [chmMeteoromarinha, setChmMeteoromarinha] = useState<ChmMeteoromarinhaDataset | null>(null);
   const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
@@ -960,6 +964,9 @@ export default function App() {
     fetchIneaRadarToolLive().then((res) => {
       if (alive && res) setIneaRadarTool(res);
     }).catch(() => {});
+    fetchInmetNotasTecnicasLive().then((res) => {
+      if (alive && res) setInmetNotasTecnicas(res);
+    }).catch(() => {});
     fetchChmCartasLive().then((res) => {
       if (alive && res) setChmCartas(res);
     }).catch(() => {});
@@ -994,7 +1001,7 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, queimLive, rtLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, queimLive, rtLive, ntLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
@@ -1003,6 +1010,7 @@ export default function App() {
         fetchDsatSateliteLive(),
         fetchInpeQueimadasLive(),
         fetchIneaRadarToolLive(),
+        fetchInmetNotasTecnicasLive(),
         fetchChmCartasLive(),
         fetchChmMeteoromarinhaLive(),
         fetchChmMeteoceanLive(),
@@ -1015,6 +1023,7 @@ export default function App() {
       if (dsatLive) setDsatSatelite(dsatLive);
       if (queimLive) setInpeQueimadas(queimLive);
       if (rtLive) setIneaRadarTool(rtLive);
+      if (ntLive) setInmetNotasTecnicas(ntLive);
       if (chmLive) setChmCartas(chmLive);
       if (mmLive) setChmMeteoromarinha(mmLive);
       if (ocLive) setChmMeteocean(ocLive);
@@ -3410,6 +3419,13 @@ export default function App() {
                 nowClockMs={nowClockMs}
                 compact
                 onOpenFull={() => setSubForTab('alertas', 'cemaden')}
+              />
+            )}
+
+            {subSection === 'tempo-agora' && inmetNotasTecnicas && (
+              <NotasTecnicasInmetSection
+                data={inmetNotasTecnicas}
+                onOpenImages={() => setSubForTab('imagens', 'mensal-inst')}
               />
             )}
 

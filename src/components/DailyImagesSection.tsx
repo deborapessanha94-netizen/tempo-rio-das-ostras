@@ -101,9 +101,19 @@ function getCardBadge(card: DailyImageCard): { label: string; cls: string } {
         label: `Balneabilidade INEA · ${fmtSuffix}`,
         cls: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30',
       };
+    case 'nota_tecnica':
+      return {
+        label: `Nota Técnica INMET · ${fmtSuffix}`,
+        cls: 'bg-[#FF8244]/20 text-[#9A3412] dark:text-[#FFBE99] border-[#FF8244]/40',
+      };
+    case 'destaques_mes':
+      return {
+        label: `Destaques do Mês · ${fmtSuffix}`,
+        cls: 'bg-teal-500/15 text-teal-800 dark:text-teal-300 border-teal-500/35',
+      };
     case 'mensal':
       return {
-        label: `Perspectiva Mensal · ${fmtSuffix}`,
+        label: `Painel ENOS / Mensal · ${fmtSuffix}`,
         cls: 'bg-purple-500/15 text-purple-800 dark:text-purple-300 border-purple-500/30',
       };
     default:
@@ -128,6 +138,8 @@ function resolveCardGroup(card: DailyImageCard): string {
   if (card.grupo) return card.grupo;
   if (['semanal', 'tecnico_semanal'].includes(card.categoria)) return 'semanal_domingo';
   if (card.categoria === 'balneabilidade') return 'balneabilidade';
+  if (card.categoria === 'nota_tecnica') return 'notas_tecnicas_inmet';
+  if (card.categoria === 'destaques_mes') return 'destaques_mensais';
   if (card.categoria === 'mensal') return 'mensal_elnino';
   if (card.categoria === 'institucional') return 'institucionais';
   return 'diario_06_18';
@@ -217,7 +229,12 @@ export const DailyImagesSection: React.FC<DailyImagesSectionProps> = ({
     const balneabilidade = allCards.filter((c) => resolveCardGroup(c) === 'balneabilidade');
     const mensalInst = allCards.filter((c) => {
       const g = resolveCardGroup(c);
-      return g === 'mensal_elnino' || g === 'institucionais';
+      return (
+        g === 'notas_tecnicas_inmet' ||
+        g === 'mensal_elnino' ||
+        g === 'destaques_mensais' ||
+        g === 'institucionais'
+      );
     });
     const alertas = allCards.filter((c) => ['inmet', 'marinha', 'vento', 'calor'].includes(c.categoria));
     return { diario, semanal, balneabilidade, mensalInst, alertas };

@@ -750,6 +750,8 @@ export interface DailyImageCard {
     | 'balneabilidade'
     | 'semanal'
     | 'tecnico_semanal'
+    | 'nota_tecnica'
+    | 'destaques_mes'
     | 'mensal'
     | 'institucional'
     | string;
@@ -757,7 +759,9 @@ export interface DailyImageCard {
     | 'diario_06_18'
     | 'semanal_domingo'
     | 'balneabilidade'
+    | 'notas_tecnicas_inmet'
     | 'mensal_elnino'
+    | 'destaques_mensais'
     | 'institucionais'
     | string;
   formato?: 'story' | 'post' | 'cartao' | string;
@@ -1782,6 +1786,78 @@ export async function fetchIneaRadarToolLive(): Promise<IneaRadarToolDataset | n
     'data/radartool_cache.json',
     (item) => parseIsoMs(item.coletado_em_utc || item.horario_dado_utc || item.atualizado_em),
     12000
+  );
+}
+
+export interface InmetNotaTecnicaItem {
+  id: string;
+  titulo: string;
+  tipo: string;
+  tema: string;
+  sistemas?: string[];
+  ano_listado?: number;
+  mes_listado?: string;
+  publicado_em_utc?: string | null;
+  publicado_em_brt?: string | null;
+  publicado_data_brt?: string | null;
+  validade_inicio?: string | null;
+  validade_fim?: string | null;
+  validade_label?: string | null;
+  vigente?: boolean;
+  relevancia_ro?: 'rj_direto' | 'sudeste' | 'outra_regiao_ou_geral' | string;
+  regioes_citadas?: string[];
+  paginas?: number;
+  url_pdf: string;
+  resumo_regiao?: string;
+  frases_curtas_card?: string[];
+}
+
+export interface InmetNotasTecnicasDataset {
+  schema_version?: number;
+  fonte?: string;
+  portal_url?: string;
+  atualizado_em_utc?: string | null;
+  atualizado_em_brt?: string | null;
+  ultima_coleta_sucesso_utc?: string | null;
+  ultima_publicacao_utc?: string | null;
+  idade_horas?: number | null;
+  status_coleta?: string;
+  desatualizado?: boolean;
+  rota_usada?: string | null;
+  erro_coleta?: string | null;
+  total_notas_2026_portal?: number;
+  total_notas_coletadas?: number;
+  nota_destaque_vigente?: InmetNotaTecnicaItem | null;
+  cruzamento_portal?: {
+    disponivel?: boolean;
+    avisos_inmet_ativos_ro?: string[];
+    chuva_consenso_hoje_mm?: number | null;
+    texto?: string | null;
+  } | null;
+  painel_enos?: {
+    disponivel?: boolean;
+    fase?: string;
+    anomalia_nino34?: string | null;
+    intensidade_tendencia?: string | null;
+    tendencia_sudeste_chuva?: string | null;
+    tendencia_sudeste_temp?: string | null;
+    fonte_nota_id?: string | null;
+    fonte_nota_titulo?: string | null;
+    fonte_nota_data_brt?: string | null;
+    fonte_nota_data_curta?: string | null;
+    fonte_nota_url?: string | null;
+    boletim_painel_titulo?: string | null;
+    nota_metodologica?: string | null;
+  } | null;
+  destaque_mensal_inmet?: InmetNotaTecnicaItem | null;
+  notas_recentes?: InmetNotaTecnicaItem[];
+}
+
+export async function fetchInmetNotasTecnicasLive(): Promise<InmetNotasTecnicasDataset | null> {
+  return fetchLatestRepoJson<InmetNotasTecnicasDataset>(
+    'data/inmet_notas_tecnicas.json',
+    (item) => parseIsoMs(item.atualizado_em_utc || item.ultima_publicacao_utc),
+    15000
   );
 }
 
