@@ -81,11 +81,18 @@ function getCardBadge(card: DailyImageCard): { label: string; cls: string } {
         label: `Acumulados 24h · ${fmtSuffix}`,
         cls: 'bg-blue-500/15 text-blue-800 dark:text-blue-300 border-blue-500/30',
       };
-    case 'carta_sinotica':
+    case 'carta_sinotica': {
+      const csLbl =
+        card.id === 'carta_sinotica_chm_01'
+          ? 'Carta Sinótica Marinha (CHM)'
+          : card.id === 'carta_sinotica_detalhamento'
+            ? 'Detalhamento Sinótico (INMET + CHM)'
+            : 'Carta Sinótica INMET';
       return {
-        label: `Carta Sinótica CHM · ${fmtSuffix}`,
+        label: `${csLbl} · ${fmtSuffix}`,
         cls: 'bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border-indigo-500/30',
       };
+    }
     case 'semanal':
       return {
         label: `Panorama Semanal · ${fmtSuffix}`,

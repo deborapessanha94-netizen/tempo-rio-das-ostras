@@ -158,6 +158,11 @@ def compute_carta_key():
     c0_sig = ""
     if c0_path.exists():
         c0_sig = hashlib.sha256(c0_path.read_bytes()).hexdigest()[:8]
+    chm_cur = ((mar_local or {}).get("cartas_sinoticas_chm") or {}).get("carta_atual") or {}
+    chm_path = BASE_DIR / str(chm_cur.get("caminho_local") or "img/marinha/chm/carta_chm_atual.png")
+    if chm_path.exists():
+        chm_sig = hashlib.sha256(chm_path.read_bytes()).hexdigest()[:6]
+        c0_sig = f"{c0_sig}_chm{chm_sig}".strip("_")
 
     # Inclui alertas oficiais vigentes p/ Rio das Ostras e Área Delta para regenerar automaticamente caso surja novo aviso
     inm_local = load_local_json("data/inmet_avisos.json")

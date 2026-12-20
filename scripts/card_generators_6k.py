@@ -993,20 +993,41 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
         )
     cards_out = []
 
-    # CARD 1: CARTA SINÓTICA 01 (imagem oficial CHM em 6K)
+    chm_block = (marinha_data or {}).get("cartas_sinoticas_chm") or {}
+    chm_atual = chm_block.get("carta_atual") or {}
+    chm_rel = chm_atual.get("caminho_local") or "img/marinha/chm/carta_chm_atual.png"
+    chm_img_path = BASE_DIR / chm_rel
+    has_chm_img = chm_img_path.exists()
+    total_slides = 3 if has_chm_img else 2
+
+    # CARD 1: CARTA SINÓTICA INMET (imagem oficial INMET em 6K)
     im1 = _build_story_white_blank_template(white_tpl_path, with_footer=False)
     d1 = ImageDraw.Draw(im1)
-    f_title = ImageFont.truetype(FONT_BOLD, 108)
-    _draw_centered_multiline(d1, STORY_W, 1300, [header_label], f_title, BLUE)
+    f_title = ImageFont.truetype(FONT_BOLD, 102)
+    f_sub_hdr = ImageFont.truetype(FONT_REG, 72)
+    inmet_hdr = "CARTA SINÓTICA · INMET" if is_inmet else header_label
+    inmet_sub_line = f"{data_carta or iso_part} · {hh}HMG ({hh} UTC)"
+    _draw_centered_multiline(d1, STORY_W, 1285, [inmet_hdr], f_title, BLUE)
+    _draw_centered_multiline(d1, STORY_W, 1410, [inmet_sub_line], f_sub_hdr, ORANGE)
 
     im_chart = Image.open(carta_img_path).convert("RGB")
-    box_w, box_h = 2820, 4050
+    box_w, box_h = 2860, 3840
     ratio = min(box_w / im_chart.width, box_h / im_chart.height)
     nw, nh = int(round(im_chart.width * ratio)), int(round(im_chart.height * ratio))
     im_chart_r = im_chart.resize((nw, nh), Image.Resampling.LANCZOS).filter(
         ImageFilter.UnsharpMask(radius=1.0, percent=105, threshold=2)
     )
-    im1.paste(im_chart_r, ((STORY_W - nw) // 2, 1510 + (box_h - nh) // 2))
+    im1.paste(im_chart_r, ((STORY_W - nw) // 2, 1540 + (box_h - nh) // 2))
+    _draw_prognostico_footer(
+        d1,
+        STORY_W,
+        5430,
+        5545,
+        f"Fonte: INMET — AnaliseSituacaoAtual · {data_carta or iso_part} {hh} UTC" if is_inmet else f"Fonte: {fonte_label}",
+        BLUE,
+        fs_src=56,
+        fs_cta=76,
+    )
 
     p1 = out_dir / "carta_sinotica_01.png"
     im1.save(p1, format="PNG", optimize=False)
@@ -1018,20 +1039,80 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
                 "categoria": "carta_sinotica",
                 "grupo": "diario_06_18",
                 "formato": "story",
-                "titulo": f"{header_label}",
-                "subtitulo": slide1_sub,
+                "titulo": f"Carta Sinótica INMET — {data_carta or iso_part} ({hh} UTC)",
+                "subtitulo": f"Carta Sinótica oficial do INMET (AnaliseSituacaoAtual) · Slide 1/{total_slides} (6K)",
                 "fonte": fonte_label,
-                "download_filename": f"CARTA_SINOTICA_01_{safe_date}.png",
+                "download_filename": f"CARTA_SINOTICA_INMET_{safe_date}.png",
                 "largura": STORY_W,
                 "altura": STORY_H,
-                "texto_resumo": (
-                    f"{header_label} — Carta sinótica de superfície oficial do INMET (AnaliseSituacaoAtual)."
-                    if is_inmet
-                    else f"{header_label} — Carta de pressão ao nível do mar oficial da Marinha do Brasil (METAREA V)."
-                ),
+                "texto_resumo": f"Carta Sinótica INMET ({inmet_sub_line}) — Análise sinótica de superfície oficial do INMET.",
             },
         )
     )
+
+    # CARD 2: CARTA SINÓTICA MARINHA DO BRASIL / CHM (METAREA V em 6K)
+    if has_chm_img:
+        chm_data = str(chm_atual.get("data_carta") or data_carta or iso_part)
+        chm_hh = str(chm_atual.get("hora_utc") or "12 UTC").replace(" UTC", "").strip()
+        chm_rot = str(chm_atual.get("horario_rotulo") or f"{chm_data} {chm_hh} UTC")
+        chm_sub_line = f"{chm_data} · {chm_hh}HMG ({chm_hh} UTC)"
+        chm_stale = bool(chm_block.get("desatualizada") or chm_atual.get("desatualizada"))
+        chm_safe_date = chm_data.replace("/", "_") if "/" in chm_data else safe_date
+
+        im_chm_card = _build_story_white_blank_template(white_tpl_path, with_footer=False)
+        d_chm = ImageDraw.Draw(im_chm_card)
+        _draw_centered_multiline(d_chm, STORY_W, 1285, ["CARTA SINÓTICA · MARINHA (CHM)"], f_title, BLUE)
+        _draw_centered_multiline(
+            d_chm,
+            STORY_W,
+            1410,
+            [f"{chm_sub_line}{' · Cache' if chm_stale else ''}"],
+            f_sub_hdr,
+            ORANGE,
+        )
+
+        im_chm_src = Image.open(chm_img_path).convert("RGB")
+        r_chm = min(box_w / im_chm_src.width, box_h / im_chm_src.height)
+        nw_c, nh_c = int(round(im_chm_src.width * r_chm)), int(round(im_chm_src.height * r_chm))
+        im_chm_r = im_chm_src.resize((nw_c, nh_c), Image.Resampling.LANCZOS).filter(
+            ImageFilter.UnsharpMask(radius=1.0, percent=105, threshold=2)
+        )
+        im_chm_card.paste(im_chm_r, ((STORY_W - nw_c) // 2, 1540 + (box_h - nh_c) // 2))
+        _draw_prognostico_footer(
+            d_chm,
+            STORY_W,
+            5430,
+            5545,
+            f"Fonte: Marinha do Brasil — CHM / METAREA V · {chm_data} {chm_hh} UTC",
+            BLUE,
+            fs_src=56,
+            fs_cta=76,
+        )
+
+        p_chm = out_dir / "carta_sinotica_chm_01.png"
+        im_chm_card.save(p_chm, format="PNG", optimize=False)
+        cards_out.append(
+            (
+                p_chm,
+                {
+                    "id": "carta_sinotica_chm_01",
+                    "categoria": "carta_sinotica",
+                    "grupo": "diario_06_18",
+                    "formato": "story",
+                    "titulo": f"Carta Sinótica Marinha (CHM) — {chm_data} ({chm_hh} UTC)",
+                    "subtitulo": (
+                        f"⚠ Última carta CHM em cache ({chm_rot}) · Slide 2/{total_slides} (6K)"
+                        if chm_stale
+                        else f"Carta Sinótica oficial da Marinha do Brasil (CHM / METAREA V) · Slide 2/{total_slides} (6K)"
+                    ),
+                    "fonte": "Marinha do Brasil — CHM (METAREA V)",
+                    "download_filename": f"CARTA_SINOTICA_MARINHA_CHM_{chm_safe_date}.png",
+                    "largura": STORY_W,
+                    "altura": STORY_H,
+                    "texto_resumo": f"Carta Sinótica da Marinha do Brasil / CHM ({chm_sub_line}) — Análise de pressão ao nível do mar na METAREA V.",
+                },
+            )
+        )
 
     # CARD 2: CARTA SINÓTICA DETALHAMENTO — análise integral da própria carta (no estilo CARTA SINÓTICA DETALHAMENTO.png)
     analise = _ensure_carta_analysis(c0, carta_img_path)
@@ -1197,29 +1278,60 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
 
     im2 = _build_story_white_blank_template(white_tpl_path, with_footer=False)
     d2 = ImageDraw.Draw(im2)
-    f_t2 = ImageFont.truetype(FONT_BOLD, 102)
-    _draw_centered_multiline(d2, STORY_W, 1300, [header_label, "DETALHAMENTO"], f_t2, BLUE, line_mult=1.35)
+    f_t2 = ImageFont.truetype(FONT_BOLD, 96)
+    det_hdr_lines = (
+        ["CARTA SINÓTICA · INMET E MARINHA", "DETALHAMENTO CONJUNTO"]
+        if has_chm_img
+        else [header_label, "DETALHAMENTO"]
+    )
+    _draw_centered_multiline(d2, STORY_W, 1295, det_hdr_lines, f_t2, BLUE, line_mult=1.30)
 
     paras_det = (
         _build_inmet_detalhamento_paragraphs(analise, dt_lbl, hh, marinha_data, orla_data)
         if is_inmet
         else [para1, para2, para3, para4, para5]
     )
+    if has_chm_img:
+        chm_an = chm_atual.get("analise") or {}
+        comp = (marinha_data or {}).get("comparativo_sinotico_inmet_chm") or {}
+        chm_desc = str(chm_an.get("descricao_oficial") or "").strip()
+        chm_hh_lbl = str(chm_atual.get("horario_rotulo") or f"{dt_lbl} {hh} UTC")
+        comp_txt = str(comp.get("impacto_12_24h") or "").strip()
+        if chm_desc:
+            chm_short = re.sub(r"\s+", " ", chm_desc)
+            if len(chm_short) > 220:
+                chm_short = chm_short[:220].rsplit(".", 1)[0] + "."
+            p_chm_det = f"@@Na carta da Marinha/CHM ({chm_hh_lbl}):@@ {chm_short}"
+            if comp_txt:
+                p_chm_det += f" **Comparativo INMET × CHM:** {comp_txt}"
+            # Mantém o bloco equilibrado e bem legível (4 a 5 parágrafos)
+            paras_det = list(paras_det[:3]) + [p_chm_det] + (list(paras_det[-1:]) if len(paras_det) > 3 else [])
+
     _draw_rich_paragraphs_block(
         d2,
         paras_det,
         x_left=165,
         x_right=STORY_W - 165,
         avail_top=1620,
-        avail_bot=5560,
+        avail_bot=5340,
         base_color=BLUE,
         bold_color=BLUE,
         orange_color=ORANGE,
-        fs_range=(122, 80, -2),
-        line_mult=1.40,
-        para_mult=0.88,
+        fs_range=(112, 74, -2),
+        line_mult=1.36,
+        para_mult=0.84,
         justify=True,
         center_vertical=True,
+    )
+    _draw_prognostico_footer(
+        d2,
+        STORY_W,
+        5425,
+        5545,
+        "Fontes: INMET & Marinha do Brasil (CHM / METAREA V)" if has_chm_img else f"Fonte: {fonte_label}",
+        BLUE,
+        fs_src=56,
+        fs_cta=76,
     )
 
     p2 = out_dir / "carta_sinotica_detalhamento.png"
@@ -1232,9 +1344,17 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
                 "categoria": "carta_sinotica",
                 "grupo": "diario_06_18",
                 "formato": "story",
-                "titulo": f"{header_label} — Detalhamento",
-                "subtitulo": slide2_sub,
-                "fonte": fonte_label,
+                "titulo": (
+                    f"Cartas Sinóticas INMET & Marinha (CHM) — Detalhamento"
+                    if has_chm_img
+                    else f"{header_label} — Detalhamento"
+                ),
+                "subtitulo": (
+                    f"Análise conjunta INMET + Marinha/CHM e reflexo em Rio das Ostras · Slide {total_slides}/{total_slides} (6K)"
+                    if has_chm_img
+                    else slide2_sub
+                ),
+                "fonte": "INMET & Marinha do Brasil (CHM / METAREA V)" if has_chm_img else fonte_label,
                 "download_filename": f"CARTA_SINOTICA_DETALHAMENTO_{safe_date}.png",
                 "largura": STORY_W,
                 "altura": STORY_H,
