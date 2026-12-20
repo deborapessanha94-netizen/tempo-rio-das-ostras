@@ -2790,19 +2790,50 @@ def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
     resumo = str(dest.get("resumo_regiao") or "").strip()
     cruz_txt = str(((notas_data or {}).get("cruzamento_portal") or {}).get("texto") or "").strip()
 
-    p1 = f"@@Validade / Cenário:@@ {validade}. Regiões citadas: {regioes}."
-    if sistemas:
-        p1 += f" Sistemas abordados {doc_ref_em}: @@{sistemas}@@."
-    p2 = resumo
-    p3 = (
-        f"@@Para Rio das Ostras e região:@@ trata-se de referência oficial de escala regional ({doc_label}); "
-        f"acompanhe a previsão diária e os avisos vigentes no portal para o detalhamento hora a hora."
-    )
-    if cruz_txt and len(cruz_txt) < 290:
-        p3 = f"@@Cruzamento local:@@ {cruz_txt}"
+    is_verao_prog = (not is_info) and dest.get("tipo") == "prognostico_sazonal" and ("verão" in titulo.lower() or "verao" in titulo.lower())
+    painel_enos = (notas_data or {}).get("painel_enos") or {}
 
-    source_line = f"Fonte: INMET — {doc_pub_txt} {pub_curta or '--'} · portal.inmet.gov.br"
-    title_lines = [doc_label_upper] + _wrap_title_lines(titulo.upper(), max_chars=28)
+    if is_verao_prog:
+        anom_n34 = (painel_enos.get("anomalia_nino34") or "+2,29°C").replace(" °C", "°C")
+        paras = [
+            (
+                f"@@Período e El Niño:@@ o verão começa em @@21/12 às 17h50@@ e vai até @@20/03 às 17h25@@. "
+                f"No Pacífico Equatorial, o @@El Niño@@ aproxima-se do pico (Niño 3.4 em @@{anom_n34}@@), "
+                "com @@49% de chance de intensidade forte@@ e @@32% de muito forte@@ no trimestre jan–mar/2027 (NOAA/CPC)."
+            ),
+            (
+                "@@Previsão oficial INMET/INPE (Sudeste e RJ):@@ o consenso climático aponta @@chuvas acima da média@@ "
+                "em todos os estados do Sudeste — com risco de episódios de @@ZCAS@@ gerando volumes expressivos — "
+                "e @@temperaturas acima da média@@ em toda a região, com desvios positivos de até @@+2,0°C@@."
+            ),
+            (
+                "@@Avaliação para Rio das Ostras:@@ os mapas oficiais JFM/2027 indicam anomalia positiva de chuva "
+                "no litoral fluminense (faixa de +50 a +100 mm no trimestre) e calor persistente. A tendência local é de "
+                "@@tardes muito quentes e abafadas@@ (sensação térmica elevada), intercaladas com @@pancadas de verão, "
+                "trovoadas e episódios de chuva forte@@ por ZCAS e frentes frias — exigindo atenção ao @@Rio Jundiá@@, "
+                "áreas alagáveis e avisos diários."
+            ),
+            (
+                "@@Importante:@@ trata-se de tendência climática para o trimestre, não previsão de um dia específico. "
+                "Acompanhe diariamente o boletim e os alertas do portal."
+            ),
+        ]
+        source_line = f"Fonte: Nota Técnica Conjunta INMET/INPE ({pub_curta or '18/12/2026'}) · Avaliação: Rio das Ostras"
+        title_lines = ["PROGNÓSTICO CLIMÁTICO", "VERÃO 2026/2027 · RIO DAS OSTRAS"]
+    else:
+        p1 = f"@@Validade / Cenário:@@ {validade}. Regiões citadas: {regioes}."
+        if sistemas:
+            p1 += f" Sistemas abordados {doc_ref_em}: @@{sistemas}@@."
+        p2 = resumo
+        p3 = (
+            f"@@Para Rio das Ostras e região:@@ trata-se de referência oficial de escala regional ({doc_label}); "
+            f"acompanhe a previsão diária e os avisos vigentes no portal para o detalhamento hora a hora."
+        )
+        if cruz_txt and len(cruz_txt) < 290:
+            p3 = f"@@Cruzamento local:@@ {cruz_txt}"
+        paras = [p1, p2, p3]
+        source_line = f"Fonte: INMET — {doc_pub_txt} {pub_curta or '--'} · portal.inmet.gov.br"
+        title_lines = [doc_label_upper] + _wrap_title_lines(titulo.upper(), max_chars=28)
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -2840,7 +2871,7 @@ def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
 
         _draw_rich_paragraphs_block(
             draw,
-            [p1, p2, p3],
+            paras,
             x_left=x_pad,
             x_right=w - x_pad,
             avail_top=avail_top,
@@ -2848,9 +2879,9 @@ def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
             base_color=WHITE,
             bold_color=WHITE,
             orange_color=ORANGE,
-            fs_range=fs_range,
-            line_mult=1.35,
-            para_mult=0.95,
+            fs_range=(84, 56, -2) if (is_verao_prog and not is_story) else ((94, 64, -2) if is_verao_prog else fs_range),
+            line_mult=1.32 if is_verao_prog else 1.35,
+            para_mult=0.82 if is_verao_prog else 0.95,
             justify=True,
             center_vertical=True,
         )
@@ -2868,20 +2899,29 @@ def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
         out_p = out_dir / web_name
         im.save(out_p, format="PNG", optimize=False)
         paths.append(out_p)
-        dl_prefix = "INFORMATIVO_INMET" if is_info else "NOTA_TECNICA_INMET"
-        card_prefix = "Informativo INMET" if is_info else "Nota Técnica INMET"
+        dl_prefix = "PROGNOSTICO_VERAO_RIO_DAS_OSTRAS" if is_verao_prog else ("INFORMATIVO_INMET" if is_info else "NOTA_TECNICA_INMET")
+        card_titulo = (
+            f"Prognóstico de Verão 2026/2027 — Avaliação para Rio das Ostras"
+            if is_verao_prog
+            else f"{'Informativo INMET' if is_info else 'Nota Técnica INMET'} — {titulo}"
+        )
+        card_sub = (
+            f"Resumo oficial INMET/INPE ({pub_curta}) + avaliação local · {'Story 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}"
+            if is_verao_prog
+            else f"{validade} · {doc_short} de {pub_curta} · {'Story 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}"
+        )
         metas.append({
             "id": f"nota_tecnica_{formato}",
             "categoria": "nota_tecnica",
             "grupo": "notas_tecnicas_inmet",
             "formato": formato,
-            "titulo": f"{card_prefix} — {titulo}",
-            "subtitulo": f"{validade} · {doc_short} de {pub_curta} · {'Story 9:16 (3375×6000)' if is_story else 'Post 4:5 (3375×4219)'}",
-            "fonte": f"INMET ({doc_label} · {pub_curta})",
+            "titulo": card_titulo,
+            "subtitulo": card_sub,
+            "fonte": f"INMET / INPE ({doc_label} · {pub_curta})",
             "download_filename": f"{dl_prefix}_{formato.upper()}_{pub_curta.replace('/', '-')}.png",
             "largura": w,
             "altura": h,
-            "texto_resumo": f"{titulo} ({validade}). {resumo} {source_line}".replace("@@", ""),
+            "texto_resumo": " ".join(paras).replace("@@", ""),
         })
     return paths, metas
 

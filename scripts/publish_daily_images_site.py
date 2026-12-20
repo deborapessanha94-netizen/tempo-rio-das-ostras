@@ -285,7 +285,7 @@ def compute_notas_key(notas_data):
         return "nt_v1_none"
     tipo_tag = "info_" if dest.get("tipo_editorial") == "informativo" else ""
     dedup_tag = "_dedup" if (dest.get("deduplicacao") or {}).get("ativo") else ""
-    return f"nt_v1_{tipo_tag}{dest.get('id', 'x')}_{str(dest.get('publicado_em_utc') or '')[:10]}{dedup_tag}"
+    return f"nt_v2_{tipo_tag}{dest.get('id', 'x')}_{str(dest.get('publicado_em_utc') or '')[:10]}{dedup_tag}"
 
 
 def compute_elnino_key(now_brt, notas_data):
