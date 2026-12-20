@@ -794,12 +794,12 @@ def _build_observational_summary(params_map: dict, now_brt: datetime, any_stale:
 
 
 def _cleanup_extra_images():
-    """Remove qualquer arquivo antigo/avulso em img/satelite/ fora dos 5 nomes estáveis."""
+    """Remove qualquer arquivo antigo/avulso goes_se_* em img/satelite/ fora dos 5 nomes estáveis do INMET (preserva dsat_*)."""
     keep = {p["arquivo"] for p in PARAM_DEFS}
     if not IMG_SAT_DIR.exists():
         return
     for fp in IMG_SAT_DIR.iterdir():
-        if fp.is_file() and fp.name not in keep:
+        if fp.is_file() and fp.name.startswith("goes_se_") and fp.name not in keep:
             try:
                 fp.unlink()
             except Exception:

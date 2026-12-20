@@ -3633,6 +3633,33 @@ def run_auto_bulletin_pipeline():
         except Exception as _se:
             print(f"[AVISO] Falha ao ler data/inmet_satelite.json para boletim: {_se}")
 
+    satelite_dsat_info = {}
+    dsat_json_path = os.path.join(BASE_DIR, "data", "dsat_satelite.json")
+    if os.path.exists(dsat_json_path):
+        try:
+            with open(dsat_json_path, "r", encoding="utf-8") as _df:
+                _dsat_raw = json.load(_df) or {}
+            _dsat_res = _dsat_raw.get("resumo_observacional_dsat") or {}
+            _hidro_q = ((_dsat_raw.get("produtos_exclusivos") or {}).get("HIDROEST") or {}).get("quantitativo") or {}
+            _rad_s = ((_dsat_raw.get("produtos_exclusivos") or {}).get("RADAR_CAPPI") or {}).get("estatisticas") or {}
+            _glm_s = ((_dsat_raw.get("produtos_exclusivos") or {}).get("GLM_RAIOS") or {}).get("estatisticas") or {}
+            satelite_dsat_info = {
+                "fonte": _dsat_raw.get("fonte"),
+                "status_coleta": _dsat_raw.get("status_coleta"),
+                "rota_usada": _dsat_raw.get("rota_usada"),
+                "horario_imagem_utc": _dsat_raw.get("horario_imagem_utc"),
+                "horario_imagem_brt": _dsat_raw.get("horario_imagem_brt"),
+                "idade_minutos": _dsat_raw.get("idade_minutos"),
+                "desatualizado": _dsat_raw.get("desatualizado", True),
+                "hidroestimador_ro_mm_h": _hidro_q.get("rio_das_ostras_ponto_mm_h"),
+                "hidroestimador_25km_max_mm_h": _hidro_q.get("raio_25km_max_mm_h"),
+                "radar_cappi_local": (_rad_s.get("roi_local_35km") or {}).get("dbz_faixa_max"),
+                "glm_raios_local": (_glm_s.get("roi_local_35km") or {}).get("atividade"),
+                "texto_resumo": _dsat_res.get("texto_resumo"),
+            }
+        except Exception as _de:
+            print(f"[AVISO] Falha ao ler data/dsat_satelite.json para boletim: {_de}")
+
     analise_precipitacao_multifonte = {
         "emissao": emissao_str,
         "emissao_iso": emissao_iso,
@@ -3643,6 +3670,7 @@ def run_auto_bulletin_pipeline():
         "vime_inmet": official_extractions.get('inmet_vime', {}),
         "atividade_raios": official_extractions.get('atividade_raios', {}),
         "satelite_goes_se": satelite_goes_se_info,
+        "satelite_dsat_cptec": satelite_dsat_info,
         "cemaden_georisk": (
             (lambda _p: (
                 (lambda _g: {

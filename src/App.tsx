@@ -67,6 +67,8 @@ import {
   fetchRindatRaiosLive,
   InmetSateliteDataset,
   fetchInmetSateliteLive,
+  DsatSateliteDataset,
+  fetchDsatSateliteLive,
   ChmCartasDataset,
   fetchChmCartasLive,
   ChmMeteoromarinhaDataset,
@@ -581,6 +583,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [rindatRaios, setRindatRaios] = useState<RindatRaiosDataset | null>(null);
   const [inmetSatelite, setInmetSatelite] = useState<InmetSateliteDataset | null>(null);
+  const [dsatSatelite, setDsatSatelite] = useState<DsatSateliteDataset | null>(null);
   const [chmCartas, setChmCartas] = useState<ChmCartasDataset | null>(null);
   const [chmMeteoromarinha, setChmMeteoromarinha] = useState<ChmMeteoromarinhaDataset | null>(null);
   const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
@@ -940,6 +943,9 @@ export default function App() {
     fetchInmetSateliteLive().then((res) => {
       if (alive && res) setInmetSatelite(res);
     }).catch(() => {});
+    fetchDsatSateliteLive().then((res) => {
+      if (alive && res) setDsatSatelite(res);
+    }).catch(() => {});
     fetchChmCartasLive().then((res) => {
       if (alive && res) setChmCartas(res);
     }).catch(() => {});
@@ -974,12 +980,13 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
         fetchBasinRiversLive(),
         fetchInmetSateliteLive(),
+        fetchDsatSateliteLive(),
         fetchChmCartasLive(),
         fetchChmMeteoromarinhaLive(),
         fetchChmMeteoceanLive(),
@@ -989,6 +996,7 @@ export default function App() {
       if (mLive) setMarinhaAvisos(mLive);
       if (inmetLive) setInmetAvisos(inmetLive);
       if (satLive) setInmetSatelite(satLive);
+      if (dsatLive) setDsatSatelite(dsatLive);
       if (chmLive) setChmCartas(chmLive);
       if (mmLive) setChmMeteoromarinha(mmLive);
       if (ocLive) setChmMeteocean(ocLive);
@@ -3368,9 +3376,10 @@ export default function App() {
               );
             })()}
 
-            {subSection === 'tempo-agora' && inmetSatelite && (
+            {subSection === 'tempo-agora' && (inmetSatelite || dsatSatelite) && (
               <SatelliteInmetSection
                 data={inmetSatelite}
+                dsat={dsatSatelite}
                 nowClockMs={nowClockMs}
                 compact
                 onOpenFull={() => setSubForTab('previsao', 'satelite')}
@@ -3378,7 +3387,7 @@ export default function App() {
             )}
 
             {showSub('satelite') && (
-              <SatelliteInmetSection data={inmetSatelite} nowClockMs={nowClockMs} />
+              <SatelliteInmetSection data={inmetSatelite} dsat={dsatSatelite} nowClockMs={nowClockMs} />
             )}
 
             {showSub('graficos') && (
@@ -10690,7 +10699,7 @@ export default function App() {
                 )}
 
                 {(['cptec', 'inmet', 'wwatch', 'carta_inmet', 'satelite'].includes(subSection) ? subSection : meteoView) === 'satelite' && (
-                  <SatelliteInmetSection data={inmetSatelite} nowClockMs={nowClockMs} />
+                  <SatelliteInmetSection data={inmetSatelite} dsat={dsatSatelite} nowClockMs={nowClockMs} />
                 )}
             </section>
           </div>

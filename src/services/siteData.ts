@@ -1525,6 +1525,103 @@ export async function fetchInmetSateliteLive(): Promise<InmetSateliteDataset | n
   );
 }
 
+export interface DsatHidroQuantitativo {
+  eh_estimativa_satelite?: boolean;
+  aviso_metodologico?: string;
+  variavel_fonte?: string;
+  unidade?: string;
+  periodo_acumulacao?: string;
+  rio_das_ostras_ponto_mm_h: number;
+  raio_25km_max_mm_h: number;
+  raio_25km_media_mm_h?: number;
+  raio_25km_area_ativa_pct?: number;
+  entorno_120km_max_mm_h: number;
+  entorno_120km_area_ativa_pct?: number;
+}
+
+export interface DsatProdutoItem {
+  sigla: string;
+  nome: string;
+  produto_dsat?: string;
+  fonte?: string;
+  satelite?: string;
+  banda?: string;
+  modo_solar?: string;
+  horario_utc?: string | null;
+  horario_brt?: string | null;
+  idade_minutos?: number | null;
+  desatualizado?: boolean;
+  disponivel_para_analise?: boolean;
+  motivo_indisponibilidade?: string | null;
+  caminho_local?: string | null;
+  status_coleta?: string;
+  rota_usada?: string | null;
+  erro?: string | null;
+  estatisticas?: Record<string, any> | null;
+  quantitativo?: DsatHidroQuantitativo | null;
+}
+
+export interface DsatTathuSistema {
+  distancia_km: number;
+  direcao: string;
+  fase: string;
+  tmin_c?: number | null;
+  fracao_convectiva_pct?: number;
+  duracao_h?: number;
+  area_km2?: number;
+}
+
+export interface DsatSateliteDataset {
+  schema_version?: number;
+  fonte?: string;
+  portal_url?: string;
+  area?: string;
+  satelite?: string;
+  atualizado_em_utc?: string | null;
+  atualizado_em_brt?: string | null;
+  horario_imagem_utc?: string | null;
+  horario_imagem_brt?: string | null;
+  idade_minutos?: number | null;
+  desatualizado?: boolean;
+  status_coleta?: string;
+  rota_usada?: string | null;
+  erro_coleta?: string | null;
+  nota_sem_duplicacao?: string;
+  produtos_exclusivos?: Partial<
+    Record<'TRUE_COLOR_IR' | 'RADAR_CAPPI' | 'GLM_RAIOS' | 'HIDROEST' | 'NEVOEIRO_RGB' | 'AIRMASS', DsatProdutoItem>
+  >;
+  produtos_reserva?: Partial<Record<'TN' | 'IV' | 'VP' | 'VA' | 'VI', DsatProdutoItem>>;
+  tathu_sistemas_convectivos?: {
+    status_coleta?: string;
+    horario_utc?: string | null;
+    horario_brt?: string | null;
+    total_sistemas_america_sul?: number;
+    sistemas_ate_300km?: number;
+    sistema_mais_proximo?: DsatTathuSistema | null;
+    sistemas_proximos?: DsatTathuSistema[];
+  } | null;
+  resumo_observacional_dsat?: {
+    disponivel?: boolean;
+    aviso_desatualizado?: string | null;
+    texto_resumo?: string;
+    cruzamento_estacoes?: {
+      chuva_medida_1h_max_mm?: number | null;
+      chuva_medida_24h_max_mm?: number | null;
+      estacao_pico_24h?: string | null;
+      rio_jundia_nivel_m?: number | null;
+      rio_jundia_status?: string | null;
+    } | null;
+  } | null;
+}
+
+export async function fetchDsatSateliteLive(): Promise<DsatSateliteDataset | null> {
+  return fetchLatestRepoJson<DsatSateliteDataset>(
+    'data/dsat_satelite.json',
+    (item) => parseIsoMs(item.atualizado_em_utc || item.horario_imagem_utc),
+    15000
+  );
+}
+
 export interface ChmCartaAnalise {
   versao_analise?: number;
   fonte_analise?: string;
