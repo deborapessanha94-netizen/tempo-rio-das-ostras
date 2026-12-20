@@ -2081,36 +2081,16 @@ def extract_cptec_wrf_and_prob(img_dir):
 # 4. INEA RADARTOOL STATUS MUNICIPAL AO VIVO (radartool.inea.rj.gov.br)
 # ==============================================================================
 def extract_inea_radartool_status(data_dir=None):
-    """Lê o estágio operacional oficial de Rio das Ostras no RadarTool / Alerta de Cheias do INEA."""
-    cache_p = Path(data_dir) / "radartool_cache.json" if data_dir else None
+    """Lê o estágio operacional oficial de Rio das Ostras no RadarTool INEA com suporte a proxy e status honesto de validade."""
     try:
-        data = _fetch_json("https://radartool.inea.rj.gov.br/radar-tool/status_municipios.php", timeout=10)
-        labels = data.get("labels", ["Vigilância", "Atenção", "Alerta", "Alerta Máximo", "Transbordamento"])
-        idx = data.get("status", {}).get("RIO DAS OSTRAS")
-        label = labels[idx] if (idx is not None and 0 <= int(idx) < len(labels)) else "Vigilância"
-        res = {
-            "disponivel": True,
-            "estagio": label,
-            "estagio_indice": idx,
-            "atualizado_em": data.get("generated_at"),
-            "url": "https://radartool.inea.rj.gov.br/radar-tool/",
-        }
-        if cache_p:
-            try:
-                cache_p.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
-            except Exception:
-                pass
+        from inea_radartool_service import collect_radartool
+        res = collect_radartool(data_dir=data_dir)
+        if res.get("erro_coleta"):
+            print(f"[INEA RadarTool] Aviso ({res.get('status_coleta')}): {res.get('erro_coleta')}")
         return res
     except Exception as e:
         print(f"[INEA RadarTool] Aviso: {e}")
-        if cache_p and cache_p.exists():
-            try:
-                cached = json.loads(cache_p.read_text(encoding="utf-8"))
-                cached["cached_fallback"] = True
-                return cached
-            except Exception:
-                pass
-        return {"disponivel": False, "estagio": "Vigilância"}
+        return {"disponivel": False, "desatualizado": True, "status_coleta": "error", "estagio": None, "erro_coleta": str(e)}
 
 
 # ==============================================================================

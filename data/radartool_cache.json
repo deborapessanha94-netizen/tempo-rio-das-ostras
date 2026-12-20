@@ -1,7 +1,64 @@
 {
+  "schema_version": 2,
+  "fonte": "INEA — RadarTool / Alerta de Cheias RJ",
+  "url": "https://radartool.inea.rj.gov.br/radar-tool/",
+  "endpoint": "https://radartool.inea.rj.gov.br/radar-tool/status_municipios.php",
   "disponivel": true,
-  "estagio": "Alerta",
-  "estagio_indice": 2,
-  "atualizado_em": "2026-12-17T20:16:31-03:00",
-  "url": "https://radartool.inea.rj.gov.br/radar-tool/"
+  "status_coleta": "ok",
+  "desatualizado": false,
+  "cached_fallback": false,
+  "estagio": "Atenção",
+  "estagio_indice": 1,
+  "estagio_cor": "#ffc000",
+  "estagio_ultimo_valido": "Atenção",
+  "estagio_indice_ultimo_valido": 1,
+  "atualizado_em": "2026-12-20T00:02:23-03:00",
+  "horario_dado_utc": "2026-12-20T03:02:23Z",
+  "horario_dado_brt": "20/12/2026 00:02 BRT",
+  "coletado_em_utc": "2026-12-20T03:02:18Z",
+  "coletado_em_brt": "20/12/2026 00:02 BRT",
+  "idade_minutos": 0.0,
+  "validade_minutos": 120.0,
+  "rota_usada": "direto",
+  "erro_coleta": null,
+  "tentativas_coleta": [
+    {
+      "rota": "direto",
+      "ok": true,
+      "http_status": 200,
+      "erro": null
+    }
+  ],
+  "labels": [
+    "Vigilância",
+    "Atenção",
+    "Alerta",
+    "Alerta Máximo",
+    "Transbordamento"
+  ],
+  "palette": [
+    "#70ad47",
+    "#ffc000",
+    "#ec7c30",
+    "#ff0000",
+    "#7030a0"
+  ],
+  "vizinhos_bacia": {
+    "MACAE": {
+      "estagio": "Atenção",
+      "estagio_indice": 1,
+      "cor": "#ffc000"
+    },
+    "SILVA JARDIM": {
+      "estagio": "Atenção",
+      "estagio_indice": 1,
+      "cor": "#ffc000"
+    },
+    "CAMPOS DOS GOYTACAZES": {
+      "estagio": "Vigilância",
+      "estagio_indice": 0,
+      "cor": "#70ad47"
+    }
+  },
+  "total_municipios_monitorados": 33
 }

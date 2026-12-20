@@ -1750,6 +1750,41 @@ export async function fetchInpeQueimadasLive(): Promise<InpeQueimadasDataset | n
   );
 }
 
+export interface IneaRadarToolDataset {
+  schema_version?: number;
+  fonte?: string;
+  url?: string;
+  endpoint?: string;
+  disponivel?: boolean;
+  status_coleta?: string;
+  desatualizado?: boolean;
+  cached_fallback?: boolean;
+  estagio?: string | null;
+  estagio_indice?: number | null;
+  estagio_cor?: string | null;
+  estagio_ultimo_valido?: string | null;
+  estagio_indice_ultimo_valido?: number | null;
+  atualizado_em?: string | null;
+  horario_dado_utc?: string | null;
+  horario_dado_brt?: string | null;
+  coletado_em_utc?: string | null;
+  coletado_em_brt?: string | null;
+  idade_minutos?: number | null;
+  validade_minutos?: number | null;
+  rota_usada?: string | null;
+  erro_coleta?: string | null;
+  vizinhos_bacia?: Record<string, { estagio: string; estagio_indice: number; cor?: string }>;
+  total_municipios_monitorados?: number;
+}
+
+export async function fetchIneaRadarToolLive(): Promise<IneaRadarToolDataset | null> {
+  return fetchLatestRepoJson<IneaRadarToolDataset>(
+    'data/radartool_cache.json',
+    (item) => parseIsoMs(item.coletado_em_utc || item.horario_dado_utc || item.atualizado_em),
+    12000
+  );
+}
+
 export interface ChmCartaAnalise {
   versao_analise?: number;
   fonte_analise?: string;

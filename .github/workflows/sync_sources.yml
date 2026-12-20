@@ -75,6 +75,7 @@ jobs:
           python scripts/cemaden_georisk_service.py || true
           python scripts/cemaden_reindesc_service.py --min-interval-days 28 --check-meta || true
           python scripts/sync_data.py || true
+          python scripts/inea_radartool_service.py || true
           python scripts/inea_cheias_service.py || true
           python scripts/inmet_noticias_service.py || true
           python scripts/sync_inmet_luas.py || true

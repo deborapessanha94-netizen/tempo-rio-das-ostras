@@ -71,6 +71,8 @@ import {
   fetchDsatSateliteLive,
   InpeQueimadasDataset,
   fetchInpeQueimadasLive,
+  IneaRadarToolDataset,
+  fetchIneaRadarToolLive,
   ChmCartasDataset,
   fetchChmCartasLive,
   ChmMeteoromarinhaDataset,
@@ -158,6 +160,7 @@ import { SynopticChartsComparison } from './components/SynopticChartsComparison'
 import { ChmMarineForecastSection } from './components/ChmMarineForecastSection';
 import { GeoRiskCemadenSection } from './components/GeoRiskCemadenSection';
 import { QueimadasInpeSection } from './components/QueimadasInpeSection';
+import { RadarToolStatusCard } from './components/RadarToolStatusCard';
 import { ReindescHistorySection } from './components/ReindescHistorySection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
@@ -588,6 +591,7 @@ export default function App() {
   const [inmetSatelite, setInmetSatelite] = useState<InmetSateliteDataset | null>(null);
   const [dsatSatelite, setDsatSatelite] = useState<DsatSateliteDataset | null>(null);
   const [inpeQueimadas, setInpeQueimadas] = useState<InpeQueimadasDataset | null>(null);
+  const [ineaRadarTool, setIneaRadarTool] = useState<IneaRadarToolDataset | null>(null);
   const [chmCartas, setChmCartas] = useState<ChmCartasDataset | null>(null);
   const [chmMeteoromarinha, setChmMeteoromarinha] = useState<ChmMeteoromarinhaDataset | null>(null);
   const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
@@ -953,6 +957,9 @@ export default function App() {
     fetchInpeQueimadasLive().then((res) => {
       if (alive && res) setInpeQueimadas(res);
     }).catch(() => {});
+    fetchIneaRadarToolLive().then((res) => {
+      if (alive && res) setIneaRadarTool(res);
+    }).catch(() => {});
     fetchChmCartasLive().then((res) => {
       if (alive && res) setChmCartas(res);
     }).catch(() => {});
@@ -987,7 +994,7 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, queimLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, queimLive, rtLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
@@ -995,6 +1002,7 @@ export default function App() {
         fetchInmetSateliteLive(),
         fetchDsatSateliteLive(),
         fetchInpeQueimadasLive(),
+        fetchIneaRadarToolLive(),
         fetchChmCartasLive(),
         fetchChmMeteoromarinhaLive(),
         fetchChmMeteoceanLive(),
@@ -1006,6 +1014,7 @@ export default function App() {
       if (satLive) setInmetSatelite(satLive);
       if (dsatLive) setDsatSatelite(dsatLive);
       if (queimLive) setInpeQueimadas(queimLive);
+      if (rtLive) setIneaRadarTool(rtLive);
       if (chmLive) setChmCartas(chmLive);
       if (mmLive) setChmMeteoromarinha(mmLive);
       if (ocLive) setChmMeteocean(ocLive);
@@ -8594,6 +8603,10 @@ export default function App() {
                         )}
                       </div>
                     </div>
+
+                    {ineaRadarTool && (
+                      <RadarToolStatusCard data={ineaRadarTool} nowClockMs={nowClockMs} />
+                    )}
 
                     {cemadenGeoRisk && (
                       <GeoRiskCemadenSection

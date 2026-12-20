@@ -787,7 +787,7 @@ def compute_daily_rain_consensus(
             "inea_faixa_municipio_mm": inea_prev_dia.get("faixa_municipio_mm") if inea_valid else None,
             "inea_faixa_bacia_mm": inea_prev_dia.get("faixa_chuva_mm") if inea_valid else None,
             "inea_referencia_mm": inea_prev_dia.get("chuva_referencia_mm") if inea_valid else None,
-            "inea_radartool_estagio": inea_radartool.get("estagio") if day_idx == 0 else None,
+            "inea_radartool_estagio": (inea_radartool.get("estagio") if (day_idx == 0 and inea_radartool.get("disponivel") and not inea_radartool.get("desatualizado")) else None),
             "ecmwf_ifs_mm": round(float(ecmwf_mm), 1) if ecmwf_mm is not None else None,
             "ecmwf_ifs_prob_pct": int(round(ecmwf_prob)) if ecmwf_prob is not None else None,
             "gfs_mm": round(float(gfs_mm), 1) if gfs_mm is not None else None,

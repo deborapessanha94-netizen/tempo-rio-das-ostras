@@ -58,6 +58,7 @@ jobs:
           python -m pip install -q pillow numpy || true
           python scripts/marinha_service.py || true
           python scripts/sync_data.py --alerts-only || true
+          python scripts/inea_radartool_service.py || true
           python scripts/rindat_lightning_service.py || true
           python scripts/inmet_satelite_service.py || true
           python scripts/dsat_satelite_service.py || true
@@ -87,4 +88,4 @@ jobs:
 
       - name: Publicar Alertas, Cartas, Cards 6K e Telemetria no Repositório
         run: |
-          bash scripts/publish_main.sh "chore(alerts): sincronizacao rapida Rio Jundia, Marinha, INMET e Cards 6K [skip ci]" data/marinha_avisos.json data/chm_cartas.json data/chm_meteoromarinha.json data/chm_meteoceanografica.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json data/acumulados_estacoes.json data/inea_cheias.json data/inea_macae_ostras.json data/inea_jundia_10d.json data/boletim_metadata.json data/imagens_diarias.json data/rindat_raios.json data/inmet_satelite.json data/dsat_satelite.json data/inpe_queimadas.json data/cemaden_georisk.json state/rain_alert_20mm_state.json img/marinha/ img/imagens_diarias/ img/satelite/ img/cemaden/georisk_rio_das_ostras.png
+          bash scripts/publish_main.sh "chore(alerts): sincronizacao rapida Rio Jundia, Marinha, INMET e Cards 6K [skip ci]" data/marinha_avisos.json data/chm_cartas.json data/chm_meteoromarinha.json data/chm_meteoceanografica.json data/orla_condicoes.json data/tabua_mares.json data/inmet_avisos.json data/acumulados_estacoes.json data/inea_cheias.json data/inea_macae_ostras.json data/inea_jundia_10d.json data/radartool_cache.json data/boletim_metadata.json data/imagens_diarias.json data/rindat_raios.json data/inmet_satelite.json data/dsat_satelite.json data/inpe_queimadas.json data/cemaden_georisk.json state/rain_alert_20mm_state.json img/marinha/ img/imagens_diarias/ img/satelite/ img/cemaden/georisk_rio_das_ostras.png

@@ -559,7 +559,8 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
   if (meta.inea_boletim_hidrometeorologico?.previsao_rh8?.hoje?.extraido_pdf) {
     fontesRespondedoras.push('INEA RH-VIII (PDF)');
   }
-  if (meta.inea_radartool?.disponivel || multi?.inea_radartool?.disponivel) {
+  const rtObj = meta.inea_radartool || multi?.inea_radartool;
+  if (rtObj?.disponivel && !rtObj?.desatualizado) {
     fontesRespondedoras.push('INEA RadarTool');
   }
   if (hasLiveEcmwf || previstoPorDia.some((p) => p?.fontes?.ecmwf_ifs_mm !== null && p?.fontes?.ecmwf_ifs_mm !== undefined)) {
