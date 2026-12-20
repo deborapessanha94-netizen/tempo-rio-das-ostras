@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "19/12/2026 21h30min",
-  "coletado_em_brt": "19/12/2026 21:39",
-  "coletado_em_utc": "2026-12-20T00:39:36.116935+00:00",
+  "rindat_atualizacao": "19/12/2026 21h45min",
+  "coletado_em_brt": "19/12/2026 21:59",
+  "coletado_em_utc": "2026-12-20T00:59:24.210646+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -31,20 +31,20 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 0.9,
+    "cobertura_15min_100km_pct": 5.0,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 0.0,
-    "cobertura_60min_100km_pct": 8.2
+    "cobertura_60min_100km_pct": 9.7
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 89.8,
-    "direcao": "S",
-    "azimute": 180.6,
-    "lat": -23.3347,
-    "lon": -41.954,
+    "dist_km": 70.0,
+    "direcao": "E",
+    "azimute": 80.7,
+    "lat": -22.4237,
+    "lon": -41.2729,
     "janela": "Últimos 15 min",
-    "referencia": "Cabo Frio"
+    "referencia": "Macaé"
   },
   "foco_mais_proximo_60min": {
     "dist_km": 69.4,
@@ -64,7 +64,23 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 0.9,
+      "cobertura_100km_pct": 5.0,
+      "ativa_15km": false,
+      "ativa_30km": false,
+      "ativa_50km": false,
+      "mais_proximo_km": 70.0,
+      "mais_proximo_dir": "E",
+      "mais_proximo_ref": "Macaé"
+    },
+    {
+      "id": "15_30",
+      "layer": "raios0030",
+      "label": "15 a 30 min atrás",
+      "cor_hex": "#EAB308",
+      "cobertura_15km_pct": 0.0,
+      "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 1.1,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
@@ -73,10 +89,10 @@
       "mais_proximo_ref": "Cabo Frio"
     },
     {
-      "id": "15_30",
-      "layer": "raios0030",
-      "label": "15 a 30 min atrás",
-      "cor_hex": "#EAB308",
+      "id": "30_45",
+      "layer": "raios0045",
+      "label": "30 a 45 min atrás",
+      "cor_hex": "#16A34A",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
@@ -89,10 +105,10 @@
       "mais_proximo_ref": "Nova Friburgo"
     },
     {
-      "id": "30_45",
-      "layer": "raios0045",
-      "label": "30 a 45 min atrás",
-      "cor_hex": "#16A34A",
+      "id": "45_60",
+      "layer": "raios0060",
+      "label": "45 a 60 min atrás",
+      "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
@@ -101,22 +117,6 @@
       "ativa_30km": false,
       "ativa_50km": false,
       "mais_proximo_km": 69.4,
-      "mais_proximo_dir": "SSW",
-      "mais_proximo_ref": "Cabo Frio"
-    },
-    {
-      "id": "45_60",
-      "layer": "raios0060",
-      "label": "45 a 60 min atrás",
-      "cor_hex": "#06B6D4",
-      "cobertura_15km_pct": 0.0,
-      "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 2.7,
-      "ativa_15km": false,
-      "ativa_30km": false,
-      "ativa_50km": false,
-      "mais_proximo_km": 78.2,
       "mais_proximo_dir": "SSW",
       "mais_proximo_ref": "Cabo Frio"
     }
@@ -142,8 +142,8 @@
       "lon": -41.3244,
       "dist_ro_km": 107.1,
       "direcao_ro": "NE",
-      "cobertura_15min_pct": 22.8,
-      "cobertura_60min_pct": 79.4,
+      "cobertura_15min_pct": 30.1,
+      "cobertura_60min_pct": 82.4,
       "intensidade": "Moderada",
       "intensidade_nivel": 2,
       "status": "Ativa (15 min)"
@@ -286,7 +286,7 @@
     "menor_distancia_hora": "16:45",
     "primeiro_registro_ativo": "04:45",
     "ultimo_registro_ativo": "21:00",
-    "total_leituras": 18,
+    "total_leituras": 19,
     "leituras_com_raios": 7
   },
   "historico_hoje": [
@@ -615,6 +615,25 @@
       "municipios_ativos_15min": [
         "Campos dos Goytacazes"
       ]
+    },
+    {
+      "data_iso": "2026-12-19",
+      "data_br": "19/12/2026",
+      "hora_brt": "21:45",
+      "rindat_atualizacao": "19/12/2026 21h45min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Fraca",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 70.0,
+      "mais_proximo_dir": "E",
+      "mais_proximo_ref": "Macaé",
+      "municipios_ativos_15min": [
+        "Campos dos Goytacazes"
+      ]
     }
   ],
   "historico_7d": [
@@ -636,7 +655,7 @@
       "menor_distancia_hora": "16:45",
       "primeiro_registro_ativo": "04:45",
       "ultimo_registro_ativo": "21:00",
-      "total_leituras": 18,
+      "total_leituras": 19,
       "leituras_com_raios": 7
     },
     {
