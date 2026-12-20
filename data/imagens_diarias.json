@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "20/12/2026 às 01:14 BRT",
-  "atualizado_em_utc": "2026-12-20T04:14:01Z",
-  "boletim_emissao": "19/12/2026 às 22:07h",
+  "atualizado_em_brt": "20/12/2026 às 01:48 BRT",
+  "atualizado_em_utc": "2026-12-20T04:48:30Z",
+  "boletim_emissao": "20/12/2026 às 01:39h",
   "data_alvo_iso": "2026-12-20",
   "data_alvo_br": "20/12/2026",
   "dia_semana": "Domingo",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 26,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-19_18h_INMET_2026121812.png_a696d969_1ff62c_9be172f5",
-    "semanal_domingo": "sem_v3_2026-12-20_14304b4496c9",
+    "diario_06_18": "dia_v6_2026-12-19_18h_INMET_2026121812.png_a696d969_84faec_d0b74ca5",
+    "semanal_domingo": "sem_v3_2026-12-20_3dbeb204c392",
     "balneabilidade": "b_2026-12-08_c94588754ce8",
     "notas_tecnicas_inmet": "nt_v1_b042d54d7c_2026-12-18",
     "mensal_elnino": "enos_v2_2026-12_b042d54d7c",
@@ -82,9 +82,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2647064,
+      "tamanho_bytes": 2647018,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 78428
+      "thumb_bytes": 78440
     },
     {
       "id": "sensacao_termica_amanha",
@@ -136,9 +136,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 49,0 km/h e maior rajada de 55,1 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 480639,
+      "tamanho_bytes": 482027,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57276
+      "thumb_bytes": 57432
     },
     {
       "id": "acumulados_24h",
@@ -153,9 +153,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 5,3 mm e pico de 16,3 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2229770,
+      "tamanho_bytes": 2146914,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 93146
+      "thumb_bytes": 90178
     },
     {
       "id": "carta_sinotica_01",
@@ -202,11 +202,11 @@
       "download_filename": "PANORAMA_SEMANAL_20_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Segunda-feira 21/12 (25°C a 31°C): Sol entre nuvens e aquecimento diurno; pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (10,0 mm · 80% · Alerta INMET nº 56774). Ventos fracos, com rajadas muito fortes de até 67 km/h. | Terça-feira 22/12 (25°C a 32°C): Sol entre nuvens e aquecimento diurno; chuva fraca (chance de pancadas pontuais e trovoadas) entre madrugada e tarde (2,8 mm · 50%). Ventos fracos, com rajadas muito fortes de até 67 km/h. | Quarta-feira 23/12 (24°C a 35°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro a partir da tarde (0,6 mm · 40%). Ventos fracos, com rajadas moderadas de até 39 km/h. | Quinta-feira 24/12 (25°C a 34°C): Parcialmente nublado com aberturas de sol; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas de até 40 km/h. | Sexta-feira 25/12 (24°C a 34°C): Céu Limpo · Rajadas até 42 km/h; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Sábado 26/12 (24°C a 36°C): Sol com poucas nuvens; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas de até 38 km/h.",
+      "texto_resumo": "Segunda-feira 21/12 (25°C a 31°C): Céu nublado a encoberto com declínio térmico; pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (10,0 mm · 80% · Alerta INMET nº 56774). Ventos fracos, com rajadas muito fortes de até 67 km/h. | Terça-feira 22/12 (25°C a 32°C): Muitas nuvens e alívio térmico; chuva fraca (chance de pancadas pontuais e trovoadas) entre madrugada e tarde (2,8 mm · 50%). Ventos fracos, com rajadas muito fortes de até 67 km/h. | Quarta-feira 23/12 (24°C a 35°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro a partir da tarde (0,6 mm · 40%). Ventos fracos, com rajadas moderadas de até 39 km/h. | Quinta-feira 24/12 (24°C a 35°C): Claro; tempo firme e sem previsão de chuva (0,0 mm · 6%). Ventos fracos, com rajadas moderadas de até 40 km/h. | Sexta-feira 25/12 (24°C a 34°C): Céu Limpo · Rajadas até 42 km/h; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Sábado 26/12 (24°C a 36°C): Sol com poucas nuvens; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas de até 38 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 951967,
+      "tamanho_bytes": 958757,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 150190
+      "thumb_bytes": 150486
     },
     {
       "id": "post_sinotica_01",
@@ -219,11 +219,11 @@
       "download_filename": "CARROSSEL_01_SINOTICA_20_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 19/12 (Sábado) a 26/12 (Sábado) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 33°C no sábado (19/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas de chuva com risco de tempestade, raios e granizo isolado (11.1 mm (P50) • Faixa 9.9–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56771 do INMET).",
+      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 20/12 (Domingo) a 27/12 (Domingo) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 35°C no domingo (20/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 3.2–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56773 do INMET).",
       "arquivo_rel": "img/imagens_diarias/post_sinotica_01.png",
-      "tamanho_bytes": 671064,
+      "tamanho_bytes": 668926,
       "thumb_rel": "img/imagens_diarias/thumbs/post_sinotica_01.webp",
-      "thumb_bytes": 117324
+      "thumb_bytes": 117512
     },
     {
       "id": "post_termodinamica_02",
@@ -253,11 +253,11 @@
       "download_filename": "CARROSSEL_03_MODELAGEM_20_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na segunda-feira (21/12) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (25°C a 31°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 0.0–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56774 do INMET). Na terça-feira (22/12) e na quarta-feira (23/12), o padrão de cavado em médios níveis / convecção úmida mantém variação de nuvens e chuva prevista de 2.8 mm (P50) • P25–P90: 0.0–13.5 mm (50%) (sem avisos meteorológicos vigentes) e 0.6 mm (P50) • P25–P90: 0.0–3.0 mm (40%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.7 a 0.7 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na segunda-feira (21/12) consolida-se a atuação do sistema pós-frontal na retaguarda da frente fria com transporte constante de umidade oceânica, determinando contenção/declínio de temperatura (25°C a 31°C) e precipitação estimada em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 0.0–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56774 do INMET). Na terça-feira (22/12), o ingresso da alta pressão migratória na retaguarda do sistema frontal reduz gradualmente a nebulosidade (2.8 mm (P50) • P25–P90: 0.0–13.5 mm (50%), sem avisos meteorológicos vigentes), abrindo caminho para o domínio da Alta Subtropical do Atlântico Sul (ASAS) na quarta-feira (23/12) com predomínio de sol e rápida elevação térmica (0.6 mm (P50) • P25–P90: 0.0–3.0 mm (40%), sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.7 a 0.7 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
       "arquivo_rel": "img/imagens_diarias/post_modelagem_03.png",
-      "tamanho_bytes": 794608,
+      "tamanho_bytes": 856610,
       "thumb_rel": "img/imagens_diarias/thumbs/post_modelagem_03.webp",
-      "thumb_bytes": 133824
+      "thumb_bytes": 152046
     },
     {
       "id": "balneabilidade_story",

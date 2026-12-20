@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "20/12/2026 01h00min",
-  "coletado_em_brt": "20/12/2026 01:10",
-  "coletado_em_utc": "2026-12-20T04:10:54.586067+00:00",
+  "rindat_atualizacao": "20/12/2026 01h15min",
+  "coletado_em_brt": "20/12/2026 01:27",
+  "coletado_em_utc": "2026-12-20T04:27:02.088093+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -31,20 +31,20 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 5.7,
+    "cobertura_15min_100km_pct": 4.3,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
-    "cobertura_60min_50km_pct": 4.5,
-    "cobertura_60min_100km_pct": 20.5
+    "cobertura_60min_50km_pct": 4.4,
+    "cobertura_60min_100km_pct": 16.6
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 58.4,
-    "direcao": "S",
-    "azimute": 180.9,
-    "lat": -23.0519,
-    "lon": -41.954,
+    "dist_km": 64.2,
+    "direcao": "ENE",
+    "azimute": 69.3,
+    "lat": -22.3221,
+    "lon": -41.3608,
     "janela": "Últimos 15 min",
-    "referencia": "Cabo Frio"
+    "referencia": "Macaé"
   },
   "foco_mais_proximo_60min": {
     "dist_km": 34.2,
@@ -61,6 +61,22 @@
       "layer": "raios0015",
       "label": "Últimos 15 min",
       "cor_hex": "#EF4444",
+      "cobertura_15km_pct": 0.0,
+      "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 4.3,
+      "ativa_15km": false,
+      "ativa_30km": false,
+      "ativa_50km": false,
+      "mais_proximo_km": 64.2,
+      "mais_proximo_dir": "ENE",
+      "mais_proximo_ref": "Macaé"
+    },
+    {
+      "id": "15_30",
+      "layer": "raios0030",
+      "label": "15 a 30 min atrás",
+      "cor_hex": "#EAB308",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
@@ -89,34 +105,18 @@
       "mais_proximo_ref": "Cabo Frio"
     },
     {
-      "id": "30_45",
-      "layer": "raios0045",
-      "label": "30 a 45 min atrás",
-      "cor_hex": "#16A34A",
-      "cobertura_15km_pct": 0.0,
-      "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 3.4,
-      "cobertura_100km_pct": 3.2,
-      "ativa_15km": false,
-      "ativa_30km": false,
-      "ativa_50km": true,
-      "mais_proximo_km": 34.2,
-      "mais_proximo_dir": "SW",
-      "mais_proximo_ref": "São Pedro da Aldeia"
-    },
-    {
       "id": "45_60",
       "layer": "raios0060",
       "label": "45 a 60 min atrás",
       "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 1.4,
-      "cobertura_100km_pct": 11.2,
+      "cobertura_50km_pct": 3.5,
+      "cobertura_100km_pct": 3.2,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": true,
-      "mais_proximo_km": 43.7,
+      "mais_proximo_km": 34.2,
       "mais_proximo_dir": "SW",
       "mais_proximo_ref": "São Pedro da Aldeia"
     }
@@ -143,20 +143,7 @@
       "dist_ro_km": 56.1,
       "direcao_ro": "SW",
       "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 96.4,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Última hora"
-    },
-    {
-      "nome": "Nova Friburgo",
-      "regiao": "Região Serrana",
-      "lat": -22.2819,
-      "lon": -42.5311,
-      "dist_ro_km": 66.1,
-      "direcao_ro": "WNW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 46.1,
+      "cobertura_60min_pct": 66.7,
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
       "status": "Última hora"
@@ -195,7 +182,7 @@
       "dist_ro_km": 47.9,
       "direcao_ro": "WSW",
       "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 5.0,
+      "cobertura_60min_pct": 0.7,
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
       "status": "Última hora"
@@ -207,19 +194,6 @@
       "lon": -41.994,
       "dist_ro_km": 9.2,
       "direcao_ro": "SSW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Sem registros"
-    },
-    {
-      "nome": "Macaé",
-      "regiao": "Norte Fluminense",
-      "lat": -22.3708,
-      "lon": -41.7869,
-      "dist_ro_km": 23.8,
-      "direcao_ro": "NE",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
       "intensidade": "Fraca",
@@ -250,6 +224,32 @@
       "cobertura_60min_pct": 0.0,
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Macaé",
+      "regiao": "Norte Fluminense",
+      "lat": -22.3708,
+      "lon": -41.7869,
+      "dist_ro_km": 23.8,
+      "direcao_ro": "NE",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Nova Friburgo",
+      "regiao": "Região Serrana",
+      "lat": -22.2819,
+      "lon": -42.5311,
+      "dist_ro_km": 66.1,
+      "direcao_ro": "WNW",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -285,9 +285,9 @@
     "menor_distancia_ref": "Cabo Frio",
     "menor_distancia_hora": "01:00",
     "primeiro_registro_ativo": "01:00",
-    "ultimo_registro_ativo": "01:00",
-    "total_leituras": 1,
-    "leituras_com_raios": 1
+    "ultimo_registro_ativo": "01:15",
+    "total_leituras": 2,
+    "leituras_com_raios": 2
   },
   "historico_hoje": [
     {
@@ -305,6 +305,23 @@
       "mais_proximo_km": 58.4,
       "mais_proximo_dir": "S",
       "mais_proximo_ref": "Cabo Frio",
+      "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-20",
+      "data_br": "20/12/2026",
+      "hora_brt": "01:15",
+      "rindat_atualizacao": "20/12/2026 01h15min",
+      "nivel_risco": "OBSERVAÇÃO",
+      "intensidade_15km": "Fraca",
+      "intensidade_50km": "Fraca",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 4.4,
+      "mais_proximo_km": 64.2,
+      "mais_proximo_dir": "ENE",
+      "mais_proximo_ref": "Macaé",
       "municipios_ativos_15min": []
     }
   ],
@@ -326,9 +343,9 @@
       "menor_distancia_ref": "Cabo Frio",
       "menor_distancia_hora": "01:00",
       "primeiro_registro_ativo": "01:00",
-      "ultimo_registro_ativo": "01:00",
-      "total_leituras": 1,
-      "leituras_com_raios": 1
+      "ultimo_registro_ativo": "01:15",
+      "total_leituras": 2,
+      "leituras_com_raios": 2
     },
     {
       "data_iso": "2026-12-19",
