@@ -171,7 +171,7 @@ type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
 
 const NAV_ITEMS: { id: SectionTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'previsao', label: 'Previsão & Tempo', icon: CloudSun },
-  { id: 'chuva', label: 'Acumulados Chuva', icon: CloudRain },
+  { id: 'chuva', label: 'Acumulados', icon: CloudRain },
   { id: 'temperaturas', label: 'Temperaturas', icon: Thermometer },
   { id: 'rio', label: 'Nível do Rio', icon: Waves },
   { id: 'orla', label: 'Orla & Praias', icon: Umbrella },
