@@ -2054,6 +2054,137 @@ export async function fetchClimaSaudeEhfLive(): Promise<ClimaSaudeEhfDataset | n
   );
 }
 
+export interface CptecPrecipScope {
+  observado_mm?: number | null;
+  normal_climatologica_mm?: number | null;
+  anomalia_mm?: number | null;
+  anomalia_pct?: number | null;
+  classificacao?: string;
+}
+
+export interface CptecTempScope {
+  observado_c?: number | null;
+  normal_climatologica_c?: number | null;
+  anomalia_c?: number | null;
+  classificacao?: string;
+}
+
+export interface CptecMonitoramentoMapa {
+  id: string;
+  titulo?: string;
+  variavel?: string;
+  produto?: string;
+  normal_climatologica?: string;
+  recorte_mapa?: string;
+  caminho_local: string;
+  largura?: number;
+  altura?: number;
+  url_origem?: string;
+  atualizado_origem_utc?: string | null;
+  atualizado_origem_brt?: string | null;
+  status?: string;
+  erro?: string | null;
+}
+
+export interface CptecMonitoramentoBrasilDataset {
+  schema_version?: number;
+  fonte?: string;
+  portal_url?: string;
+  portal_global_url?: string;
+  atualizado_em_utc?: string | null;
+  atualizado_em_brt?: string | null;
+  ultima_coleta_sucesso_utc?: string | null;
+  ultima_atualizacao_origem_utc?: string | null;
+  ultima_atualizacao_origem_brt?: string | null;
+  idade_horas?: number | null;
+  status_coleta?: string;
+  desatualizado?: boolean;
+  rota_usada?: string | null;
+  erro_coleta?: string | null;
+  frequencia_atualizacao?: string;
+  mes_em_andamento?: {
+    ano_mes?: string;
+    periodo_label?: string;
+    nota_metodologica?: string;
+    climatologia_rio_das_ostras?: {
+      mes?: number;
+      mes_label?: string;
+      recorte?: string;
+      chuva_normal_mes_mm?: number | null;
+      chuva_normal_referencia?: string;
+      tmax_normal_mes_c?: number | null;
+      tmin_normal_mes_c?: number | null;
+      temp_normal_referencia?: string;
+    } | null;
+    acompanhamento_estacoes_locais?: {
+      fonte?: string;
+      ano_mes?: string;
+      dias_registrados?: number | null;
+      chuva_acumulada_media_mm?: number | null;
+      pct_da_normal_mensal_cptec?: number | null;
+      dias_com_chuva?: number | null;
+      temp_min_c?: number | null;
+      temp_max_c?: number | null;
+    } | null;
+    mapas?: CptecMonitoramentoMapa[];
+  } | null;
+  ultimo_mes_fechado?: {
+    ano_mes?: string;
+    periodo_label?: string;
+    recorte_principal?: string;
+    recorte_principal_label?: string;
+    precipitacao_merge?: {
+      produto?: string;
+      normal_climatologica?: string;
+      resolucao?: string;
+      unidade?: string;
+      atualizado_origem_utc?: string | null;
+      rio_das_ostras?: CptecPrecipScope;
+      contexto_estado_rj?: CptecPrecipScope;
+      contexto_sudeste?: CptecPrecipScope;
+    };
+    temperatura_maxima_samet?: {
+      produto?: string;
+      normal_climatologica?: string;
+      resolucao?: string;
+      unidade?: string;
+      atualizado_origem_utc?: string | null;
+      rio_das_ostras?: CptecTempScope;
+      contexto_estado_rj?: CptecTempScope;
+      contexto_sudeste?: CptecTempScope;
+    };
+    temperatura_minima_samet?: {
+      produto?: string;
+      normal_climatologica?: string;
+      resolucao?: string;
+      unidade?: string;
+      atualizado_origem_utc?: string | null;
+      rio_das_ostras?: CptecTempScope;
+      contexto_estado_rj?: CptecTempScope;
+      contexto_sudeste?: CptecTempScope;
+    };
+  } | null;
+  cruzamento_inmet_notas?: {
+    disponivel?: boolean;
+    nota_inmet_titulo?: string;
+    nota_inmet_data_brt?: string;
+    nota_inmet_validade?: string;
+    nota_inmet_url?: string;
+    fase_enos_inmet?: string;
+    divergem?: boolean;
+    divergencia_explicacao?: string | null;
+    texto?: string;
+  } | null;
+}
+
+export async function fetchCptecMonitoramentoBrasilLive(): Promise<CptecMonitoramentoBrasilDataset | null> {
+  return fetchLatestRepoJson<CptecMonitoramentoBrasilDataset>(
+    'data/cptec_monitoramento_brasil.json',
+    (item) => parseIsoMs(item.atualizado_em_utc || item.ultima_coleta_sucesso_utc),
+    15000
+  );
+}
+
 export interface ChmCartaAnalise {
   versao_analise?: number;
   fonte_analise?: string;

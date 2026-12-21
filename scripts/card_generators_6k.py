@@ -3100,13 +3100,29 @@ def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
     return paths, metas
 
 
+def _load_cptec_monitoramento_brasil():
+    """Carrega data/cptec_monitoramento_brasil.json se existir e estiver válido (não desatualizado)."""
+    try:
+        import json as _json
+        p = Path(__file__).resolve().parent.parent / "data/cptec_monitoramento_brasil.json"
+        if not p.exists():
+            return None
+        d = _json.loads(p.read_text(encoding="utf-8"))
+        if d.get("desatualizado") or not d.get("ultimo_mes_fechado"):
+            return None
+        return d
+    except Exception:
+        return None
+
+
 def generate_el_nino_cards(blue_tpl_path, now_brt, out_dir, notas_data=None):
     """
     Atualiza o Painel El Niño / La Niña em Post 4:5 e Story 9:16 combinando
-    NOAA CPC e a Nota Técnica oficial mais recente do INMET sobre ENOS (sem inventar dados).
+    NOAA CPC, Nota Técnica oficial do INMET sobre ENOS e Monitoramento Brasil CPTEC/INPE.
     """
     enso_noaa = _fetch_live_noaa_enso()
     painel = (notas_data or {}).get("painel_enos") or {}
+    cptec_mon = _load_cptec_monitoramento_brasil()
     mes_nome = MONTHS_PT[now_brt.month].upper()
     ano = now_brt.year
 
@@ -3136,12 +3152,29 @@ def generate_el_nino_cards(blue_tpl_path, now_brt, out_dir, notas_data=None):
             f"**Para o Sudeste e Rio de Janeiro:** o cenário de {fase} tende a favorecer períodos mais quentes "
             "e episódios irregulares de chuva forte típicos da estação, conforme os boletins oficiais do INMET."
         )
+    cptec_clause = ""
+    cptec_src = ""
+    if cptec_mon:
+        fech = cptec_mon.get("ultimo_mes_fechado") or {}
+        per_c = fech.get("periodo_label") or ""
+        rp = (fech.get("precipitacao_merge") or {}).get("rio_das_ostras") or {}
+        rtx = (fech.get("temperatura_maxima_samet") or {}).get("rio_das_ostras") or {}
+        rtn = (fech.get("temperatura_minima_samet") or {}).get("rio_das_ostras") or {}
+        if per_c and rp.get("anomalia_mm") is not None and rtn.get("anomalia_c") is not None:
+            _fs = lambda v, dec=1: f"{'+' if float(v) > 0 else ''}{float(v):.{dec}f}".replace(".", ",")
+            cptec_clause = (
+                f"**Monitoramento CPTEC/INPE ({per_c} · Rio das Ostras):** "
+                f"anomalia de chuva de {_fs(rp['anomalia_mm'], 1)} mm ({_fs(rp.get('anomalia_pct', 0), 0)}%), "
+                f"Tmáx {_fs(rtx.get('anomalia_c', 0), 1)}°C e Tmín {_fs(rtn['anomalia_c'], 1)}°C frente à normal histórica."
+            )
+            cptec_src = f" · CPTEC/INPE ({per_c})"
+
     p3 = (
-        "**Importante:** o painel ENOS representa tendência climática sazonal (média de meses), "
-        "e não previsão determinística do dia. Acompanhe diariamente os avisos e o boletim de curto prazo do portal."
+        (cptec_clause + " " if cptec_clause else "")
+        + "**Importante:** tendência climática não é previsão do dia; acompanhe os boletins diários do portal."
     )
 
-    source_line = f"Fontes: INMET/INPE (Nota de {nota_data}) · Painel El Niño & NOAA/CPC"
+    source_line = f"Fontes: INMET (Nota {nota_data}) · NOAA/CPC{cptec_src}"
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -3312,6 +3345,24 @@ def generate_destaques_mes_cards(white_tpl_path, now_brt, historico_data, notas_
             "nenhum número local foi estimado."
         )
 
+    cptec_mon = _load_cptec_monitoramento_brasil()
+    cptec_added = False
+    if cptec_mon:
+        fech = cptec_mon.get("ultimo_mes_fechado") or {}
+        if fech.get("ano_mes") == target_ym:
+            rp = (fech.get("precipitacao_merge") or {}).get("rio_das_ostras") or {}
+            rtx = (fech.get("temperatura_maxima_samet") or {}).get("rio_das_ostras") or {}
+            rtn = (fech.get("temperatura_minima_samet") or {}).get("rio_das_ostras") or {}
+            if rp.get("anomalia_mm") is not None and rtn.get("anomalia_c") is not None:
+                _fs = lambda v, dec=1: f"{'+' if float(v) > 0 else ''}{float(v):.{dec}f}".replace(".", ",")
+                paras.append(
+                    f"**Anomalia Climática CPTEC/INPE ({target_mes_cap}/{target_ano} · célula Rio das Ostras):** "
+                    f"chuva de {_fs(rp['anomalia_mm'], 1)} mm ({_fs(rp.get('anomalia_pct', 0), 1)}% sobre a normal 1998–2024), "
+                    f"Tmáx {_fs(rtx.get('anomalia_c', 0), 1)}°C e Tmín {_fs(rtn['anomalia_c'], 1)}°C (normal 2000–2023). "
+                    "Balanço climático mensal (não é previsão do dia)."
+                )
+                cptec_added = True
+
     if nota_mes and nota_mes.get("resumo_regiao"):
         pub_m = nota_mes.get("publicado_data_brt") or "--"
         paras.append(
@@ -3319,7 +3370,8 @@ def generate_destaques_mes_cards(white_tpl_path, now_brt, historico_data, notas_
         )
 
     nota_pub = nota_mes.get("publicado_data_brt") or now_brt.strftime("%d/%m/%Y")
-    source_line = f"Fontes: Rede Local Rio das Ostras & INMET (Destaques de {target_mes_cap}/{target_ano}, {nota_pub})"
+    cptec_tag = " · CPTEC/INPE (MERGE/SAMeT)" if cptec_added else ""
+    source_line = f"Fontes: Rede Local RO · INMET ({nota_pub}){cptec_tag}"
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

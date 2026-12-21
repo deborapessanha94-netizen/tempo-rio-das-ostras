@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "fonte": "CPTEC / INPE — Monitoramento Brasil (MERGE & SAMeT)",
+  "portal_url": "https://clima.cptec.inpe.br/monitoramentobrasil/pt",
+  "portal_global_url": "https://clima.cptec.inpe.br/monitoramentoglobal/pt",
+  "municipio_referencia": {
+    "nome": "Rio das Ostras",
+    "uf": "RJ",
+    "lat": -22.5269,
+    "lon": -41.945
+  },
+  "catalogo_produtos_portal": {
+    "dados_diarios": [
+      "Precipitação (MERGE)",
+      "Precipitação Observada",
+      "Temperatura Máxima (SAMeT)",
+      "Temperatura Mínima (SAMeT)",
+      "Temperatura Máxima Observada",
+      "Temperatura Mínima Observada"
+    ],
+    "dados_mensais": [
+      "Precipitação Total (MERGE)",
+      "Anomalia de Precipitação (MERGE, normal 1998–2024)",
+      "Temperatura Máxima e Anomalia (SAMeT, normal 2000–2023)",
+      "Temperatura Mínima e Anomalia (SAMeT, normal 2000–2023)",
+      "Climatologias Mensais (Precipitação, Tmáx, Tmín)"
+    ],
+    "climatologia_trimestral": [
+      "Precipitação Trimestral (MERGE)",
+      "Temperatura Máxima Trimestral (SAMeT)",
+      "Temperatura Mínima Trimestral (SAMeT)"
+    ],
+    "indices": [
+      "Precipitação Acumulada (últimos 5, 7, 10 e 15 dias)",
+      "SPI — Índice Padronizado de Precipitação (1, 3, 6, 9, 12, 24, 48 e 60 meses)",
+      "SPEI — Índice Padronizado de Precipitação-Evapotranspiração (1 a 60 meses)",
+      "PET — Evapotranspiração Potencial",
+      "DD — Dias sem precipitação",
+      "CDD — Dias consecutivos sem precipitação"
+    ],
+    "monitoramento_global_vinculado": [
+      "Anomalia de TSM global e Evolução ENOS (https://clima.cptec.inpe.br/monitoramentoglobal/pt)"
+    ]
+  },
+  "atualizado_em_utc": "2026-12-21T16:40:45Z",
+  "atualizado_em_brt": "21/12/2026 13:40 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-21T16:40:45Z",
+  "ultima_atualizacao_origem_utc": "2026-12-21T02:40:00Z",
+  "ultima_atualizacao_origem_brt": "20/12/2026 23:40 BRT",
+  "idade_horas": 14.0,
+  "status_coleta": "ok",
+  "desatualizado": false,
+  "rota_usada": "direto",
+  "erro_coleta": null,
+  "frequencia_atualizacao": "Mapas parciais do mês em andamento atualizados diariamente no CPTEC/INPE; grades numéricas consolidadas (MERGE/SAMeT) fechadas mensalmente no início do mês seguinte.",
+  "mes_em_andamento": {
+    "ano_mes": "2026-12",
+    "periodo_label": "Dezembro/2026 (parcial até a última atualização da origem)",
+    "nota_metodologica": "Para o mês em andamento, o CPTEC publica mapas diários em imagem (sem NetCDF mensal fechado); nenhum número é estimado a partir da cor do mapa. Os números de acompanhamento parcial abaixo referem-se às estações locais de Rio das Ostras comparadas à normal climatológica oficial MERGE/SAMeT.",
+    "climatologia_rio_das_ostras": {
+      "mes": 12,
+      "mes_label": "Dezembro",
+      "recorte": "Célula de grade de Rio das Ostras (-22.55°, -41.95°)",
+      "chuva_normal_mes_mm": 181.9,
+      "chuva_normal_referencia": "1998–2024 (MERGE/CPTEC)",
+      "tmax_normal_mes_c": 30.7,
+      "tmin_normal_mes_c": 22.0,
+      "temp_normal_referencia": "2000–2023 (SAMeT/CPTEC)"
+    },
+    "acompanhamento_estacoes_locais": {
+      "fonte": "Rede de estações locais de Rio das Ostras (data/historico_estacoes.json)",
+      "ano_mes": "2026-12",
+      "dias_registrados": 21,
+      "chuva_acumulada_media_mm": 126.7,
+      "pct_da_normal_mensal_cptec": 69.7,
+      "dias_com_chuva": 17,
+      "temp_min_c": 19.8,
+      "temp_max_c": 35.3
+    },
+    "mapas": [
+      {
+        "id": "anom_precip_mes_atual",
+        "titulo": "Anomalia de Precipitação — Dezembro/2026 (parcial)",
+        "variavel": "Anomalia de Precipitação (mm)",
+        "produto": "MERGE / CPTEC-INPE",
+        "normal_climatologica": "1998–2024 (27 anos)",
+        "recorte_mapa": "América do Sul / Brasil (destaque visual para o litoral do RJ / Sudeste)",
+        "caminho_local": "img/cptec_monitoramento/anom_precip_mes_atual.png",
+        "largura": 960,
+        "altura": 1091,
+        "url_origem": "https://s3.cptec.inpe.br/ioper/tempo/MERGE/FIG/CLIMATOLOGY/MONTHLY_ACCUMULATED_ANOMALY/MERGE_CPTEC_ANOMALIA_dec_2026.png",
+        "atualizado_origem_utc": "2026-12-21T02:40:00Z",
+        "atualizado_origem_brt": "20/12/2026 23:40 BRT",
+        "status": "ok"
+      },
+      {
+        "id": "anom_tmax_mes_atual",
+        "titulo": "Anomalia de Temp. Máxima — Dezembro/2026 (parcial)",
+        "variavel": "Anomalia de Temperatura Máxima (°C)",
+        "produto": "SAMeT / CPTEC-INPE",
+        "normal_climatologica": "2000–2023 (24 anos)",
+        "recorte_mapa": "América do Sul / Brasil",
+        "caminho_local": "img/cptec_monitoramento/anom_tmax_mes_atual.png",
+        "largura": 960,
+        "altura": 1196,
+        "url_origem": "https://ftp.cptec.inpe.br/modelos/tempo/SAMeT/FIG/CLIMATOLOGY/MONTHLY_ANOMALY_YEARLY/TMAX/SAMeT_Anomaly_TMAX_dec_2026.png",
+        "atualizado_origem_utc": "2026-12-18T03:08:15Z",
+        "atualizado_origem_brt": "18/12/2026 00:08 BRT",
+        "status": "ok"
+      },
+      {
+        "id": "anom_tmin_mes_atual",
+        "titulo": "Anomalia de Temp. Mínima — Dezembro/2026 (parcial)",
+        "variavel": "Anomalia de Temperatura Mínima (°C)",
+        "produto": "SAMeT / CPTEC-INPE",
+        "normal_climatologica": "2000–2023 (24 anos)",
+        "recorte_mapa": "América do Sul / Brasil",
+        "caminho_local": "img/cptec_monitoramento/anom_tmin_mes_atual.png",
+        "largura": 960,
+        "altura": 1196,
+        "url_origem": "https://ftp.cptec.inpe.br/modelos/tempo/SAMeT/FIG/CLIMATOLOGY/MONTHLY_ANOMALY_YEARLY/TMIN/SAMeT_Anomaly_TMIN_dec_2026.png",
+        "atualizado_origem_utc": "2026-12-20T17:04:44Z",
+        "atualizado_origem_brt": "20/12/2026 14:04 BRT",
+        "status": "ok"
+      },
+      {
+        "id": "spi03_ultimo_mes",
+        "titulo": "Índice Padronizado de Precipitação (SPI-03) — Novembro/2026",
+        "variavel": "SPI-03 (seca/umidade em 3 meses)",
+        "produto": "MERGE SPI / CPTEC-INPE",
+        "normal_climatologica": "Série histórica MERGE (desde 2000)",
+        "recorte_mapa": "América do Sul / Brasil",
+        "caminho_local": "img/cptec_monitoramento/spi03_ultimo_mes.png",
+        "largura": 960,
+        "altura": 1091,
+        "url_origem": "https://ftp.cptec.inpe.br/modelos/tempo/MERGE/FIG/CLIMATOLOGY/SPI/SPI_03_202611.png",
+        "atualizado_origem_utc": "2026-12-02T13:45:33Z",
+        "atualizado_origem_brt": "02/12/2026 10:45 BRT",
+        "status": "ok"
+      }
+    ]
+  },
+  "ultimo_mes_fechado": {
+    "ano_mes": "2026-11",
+    "periodo_label": "Novembro/2026",
+    "recorte_principal": "municipio_celula_grade",
+    "recorte_principal_label": "Célula de grade de Rio das Ostras (-22.55°, -41.95°; MERGE 11.1 km / SAMeT 5.6 km)",
+    "precipitacao_merge": {
+      "produto": "MERGE Precipitação Acumulada Mensal (CPTEC/INPE)",
+      "normal_climatologica": "1998–2024 (27 anos — MERGE/GPM CPTEC)",
+      "resolucao": "0.1° (~11.1 km)",
+      "celula_ro": [
+        -22.55,
+        -41.95
+      ],
+      "unidade": "mm",
+      "atualizado_origem_utc": "2026-12-02T12:18:46Z",
+      "url_obs_nc": "https://ftp.cptec.inpe.br/modelos/tempo/MERGE/GPM/CLIMATOLOGY/MONTHLY_ACCUMULATED_YEARLY/MERGE_CPTEC_acum_nov_2026.nc",
+      "url_clim_nc": "https://ftp.cptec.inpe.br/modelos/tempo/MERGE/GPM/CLIMATOLOGY/MONTHLY_ACCUMULATED/MERGE_CPTEC_acum_nov.nc",
+      "rio_das_ostras": {
+        "observado_mm": 132.5,
+        "normal_climatologica_mm": 177.3,
+        "anomalia_mm": -44.8,
+        "anomalia_pct": -25.3,
+        "classificacao": "Abaixo da normal"
+      },
+      "contexto_estado_rj": {
+        "observado_mm": 171.5,
+        "normal_climatologica_mm": 160.6,
+        "anomalia_mm": 10.9,
+        "anomalia_pct": 6.8,
+        "classificacao": "Dentro da normalidade"
+      },
+      "contexto_sudeste": {
+        "observado_mm": 167.5,
+        "normal_climatologica_mm": 149.6,
+        "anomalia_mm": 18.0,
+        "anomalia_pct": 12.0,
+        "classificacao": "Acima da normal"
+      }
+    },
+    "temperatura_maxima_samet": {
+      "produto": "SAMeT Temperatura Máxima Mensal (CPTEC/INPE)",
+      "normal_climatologica": "2000–2023 (24 anos — SAMeT CPTEC)",
+      "resolucao": "0.05° (~5.6 km)",
+      "celula_ro": [
+        -22.55,
+        -41.95
+      ],
+      "unidade": "°C",
+      "atualizado_origem_utc": "2026-12-02T12:43:45Z",
+      "url_obs_nc": "https://ftp.cptec.inpe.br/modelos/tempo/SAMeT/CLIMATOLOGY/MONTHLY_AVERAGE_YEARLY/TMAX/SAMeT_CPTEC_TMAX_2026_nov.nc",
+      "url_clim_nc": "https://ftp.cptec.inpe.br/modelos/tempo/SAMeT/CLIMATOLOGY/MONTHLY_AVERAGE/TMAX/SAMeT_CPTEC_TMAX_mean_nov.nc",
+      "rio_das_ostras": {
+        "observado_c": 29.2,
+        "normal_climatologica_c": 29.3,
+        "anomalia_c": -0.08,
+        "classificacao": "Dentro da normalidade"
+      },
+      "contexto_estado_rj": {
+        "observado_c": 27.9,
+        "normal_climatologica_c": 27.9,
+        "anomalia_c": 0.01,
+        "classificacao": "Dentro da normalidade"
+      },
+      "contexto_sudeste": {
+        "observado_c": 29.9,
+        "normal_climatologica_c": 29.9,
+        "anomalia_c": -0.06,
+        "classificacao": "Dentro da normalidade"
+      }
+    },
+    "temperatura_minima_samet": {
+      "produto": "SAMeT Temperatura Mínima Mensal (CPTEC/INPE)",
+      "normal_climatologica": "2000–2023 (24 anos — SAMeT CPTEC)",
+      "resolucao": "0.05° (~5.6 km)",
+      "celula_ro": [
+        -22.55,
+        -41.95
+      ],
+      "unidade": "°C",
+      "atualizado_origem_utc": "2026-12-02T12:43:50Z",
+      "url_obs_nc": "https://ftp.cptec.inpe.br/modelos/tempo/SAMeT/CLIMATOLOGY/MONTHLY_AVERAGE_YEARLY/TMIN/SAMeT_CPTEC_TMIN_2026_nov.nc",
+      "url_clim_nc": "https://ftp.cptec.inpe.br/modelos/tempo/SAMeT/CLIMATOLOGY/MONTHLY_AVERAGE/TMIN/SAMeT_CPTEC_TMIN_mean_nov.nc",
+      "rio_das_ostras": {
+        "observado_c": 22.0,
+        "normal_climatologica_c": 20.9,
+        "anomalia_c": 1.11,
+        "classificacao": "Acima da normal"
+      },
+      "contexto_estado_rj": {
+        "observado_c": 20.1,
+        "normal_climatologica_c": 18.5,
+        "anomalia_c": 1.6,
+        "classificacao": "Muito acima da normal"
+      },
+      "contexto_sudeste": {
+        "observado_c": 20.6,
+        "normal_climatologica_c": 19.3,
+        "anomalia_c": 1.33,
+        "classificacao": "Acima da normal"
+      }
+    }
+  },
+  "cruzamento_inmet_notas": {
+    "disponivel": true,
+    "nota_inmet_titulo": "Prognóstico Climático de Verão 2026/2027",
+    "nota_inmet_data_brt": "18/12/2026",
+    "nota_inmet_validade": "Verão 2026/2027 (21/12/2026 a 20/03/2027)",
+    "nota_inmet_url": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+    "destaque_mensal_inmet_titulo": "Destaques Meteorológicos: Novembro de 2026",
+    "fase_enos_inmet": "El Niño",
+    "divergem": true,
+    "divergencia_explicacao": "Atenção ao recorte e período: a nota 'Prognóstico Climático de Verão 2026/2027' do INMET (18/12/2026) projeta tendência de chuvas acima da média no Sudeste para Verão 2026/2027 (21/12/2026 a 20/03/2027), enquanto no último mês fechado (Novembro/2026) o monitoramento MERGE/CPTEC registrou chuva abaixo da normal na célula de Rio das Ostras (-44.8 mm / -25.3% (enquanto a média do Estado do RJ ficou em +6.8%)). Os dois recortes são apresentados separadamente — tendência sazonal regional não equivale ao comportamento isolado de um único mês na cidade.",
+    "texto": "Padrão oceânico-atmosférico atuante segundo INMET/INPE: El Niño. Em Novembro/2026, a grade oficial do CPTEC sobre Rio das Ostras registrou chuva de 132.5 mm (anomalia de -44.8 mm / -25.3% sobre a normal 1998–2024), Tmáx de 29.2°C (-0.1°C) e Tmín de 22.0°C (+1.1°C sobre a normal 2000–2023). Na nota vigente do INMET ('Prognóstico Climático de Verão 2026/2027', publicada em 18/12/2026), o cenário para o Sudeste destaca ZCAS, El Niño, Frente Fria."
+  }
+}

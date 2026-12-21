@@ -77,6 +77,8 @@ import {
   fetchInmetNotasTecnicasLive,
   ClimaSaudeEhfDataset,
   fetchClimaSaudeEhfLive,
+  CptecMonitoramentoBrasilDataset,
+  fetchCptecMonitoramentoBrasilLive,
   ChmCartasDataset,
   fetchChmCartasLive,
   ChmMeteoromarinhaDataset,
@@ -167,6 +169,7 @@ import { QueimadasInpeSection } from './components/QueimadasInpeSection';
 import { RadarToolStatusCard } from './components/RadarToolStatusCard';
 import { NotasTecnicasInmetSection } from './components/NotasTecnicasInmetSection';
 import { ClimaSaudeEhfSection } from './components/ClimaSaudeEhfSection';
+import { CptecMonitoramentoBrasilSection } from './components/CptecMonitoramentoBrasilSection';
 import { ReindescHistorySection } from './components/ReindescHistorySection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
@@ -600,6 +603,7 @@ export default function App() {
   const [ineaRadarTool, setIneaRadarTool] = useState<IneaRadarToolDataset | null>(null);
   const [inmetNotasTecnicas, setInmetNotasTecnicas] = useState<InmetNotasTecnicasDataset | null>(null);
   const [climaSaudeEhf, setClimaSaudeEhf] = useState<ClimaSaudeEhfDataset | null>(null);
+  const [cptecMonitoramento, setCptecMonitoramento] = useState<CptecMonitoramentoBrasilDataset | null>(null);
   const [chmCartas, setChmCartas] = useState<ChmCartasDataset | null>(null);
   const [chmMeteoromarinha, setChmMeteoromarinha] = useState<ChmMeteoromarinhaDataset | null>(null);
   const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
@@ -974,6 +978,9 @@ export default function App() {
     fetchClimaSaudeEhfLive().then((res) => {
       if (alive && res) setClimaSaudeEhf(res);
     }).catch(() => {});
+    fetchCptecMonitoramentoBrasilLive().then((res) => {
+      if (alive && res) setCptecMonitoramento(res);
+    }).catch(() => {});
     fetchChmCartasLive().then((res) => {
       if (alive && res) setChmCartas(res);
     }).catch(() => {});
@@ -1008,7 +1015,7 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, queimLive, rtLive, ntLive, ehfLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, queimLive, rtLive, ntLive, ehfLive, cptecMonLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
@@ -1019,6 +1026,7 @@ export default function App() {
         fetchIneaRadarToolLive(),
         fetchInmetNotasTecnicasLive(),
         fetchClimaSaudeEhfLive(),
+        fetchCptecMonitoramentoBrasilLive(),
         fetchChmCartasLive(),
         fetchChmMeteoromarinhaLive(),
         fetchChmMeteoceanLive(),
@@ -1033,6 +1041,7 @@ export default function App() {
       if (rtLive) setIneaRadarTool(rtLive);
       if (ntLive) setInmetNotasTecnicas(ntLive);
       if (ehfLive) setClimaSaudeEhf(ehfLive);
+      if (cptecMonLive) setCptecMonitoramento(cptecMonLive);
       if (chmLive) setChmCartas(chmLive);
       if (mmLive) setChmMeteoromarinha(mmLive);
       if (ocLive) setChmMeteocean(ocLive);
@@ -3436,6 +3445,10 @@ export default function App() {
                 data={inmetNotasTecnicas}
                 onOpenImages={() => setSubForTab('imagens', 'mensal-inst')}
               />
+            )}
+
+            {subSection === 'tempo-agora' && cptecMonitoramento && (
+              <CptecMonitoramentoBrasilSection data={cptecMonitoramento} />
             )}
 
             {showSub('satelite') && (
