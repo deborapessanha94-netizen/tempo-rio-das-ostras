@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "21/12/2026",
     "previsao_ate_iso": "2026-12-25",
     "previsao_ate_br": "25/12/2026",
-    "resolvido_em_utc": "2026-12-21T13:28:59.304Z",
+    "resolvido_em_utc": "2026-12-21T16:29:13.732Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-21T14:09:57Z",
-  "atualizado_em_brt": "21/12/2026 11:09 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-21T14:09:57Z",
-  "idade_horas": 0.7,
+  "atualizado_em_utc": "2026-12-21T17:04:51Z",
+  "atualizado_em_brt": "21/12/2026 14:04 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-21T17:04:51Z",
+  "idade_horas": 0.6,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -288,8 +288,8 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 40.1,
-    "sensacao_termica_prox_max_c": 44.3,
+    "sensacao_termica_hoje_max_c": 42.6,
+    "sensacao_termica_prox_max_c": 45.5,
     "cor_nivel_hoje": "Calor 4 — Calor Muito Alto",
     "avisos_onda_calor_inmet": [],
     "estacoes_locais_apoio": {
@@ -299,7 +299,7 @@
       "tmax_3d_media_c": 33.7
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 40°C (Calor 4 — Calor Muito Alto) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 24/12/2026 (EHF 4.96). Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
+    "texto": "Hoje a sensação térmica/IC local chega a 43°C (Calor 4 — Calor Muito Alto) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 24/12/2026 (EHF 4.96). Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -319,23 +319,23 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-21T14:09:57Z",
-    "ultima_verificacao_brt": "21/12/2026 11:09 BRT",
+    "ultima_verificacao_utc": "2026-12-21T17:04:51Z",
+    "ultima_verificacao_brt": "21/12/2026 14:04 BRT",
     "disponivel": false,
-    "status_coleta": "upstream_unavailable",
+    "status_coleta": "online_pending_parser",
     "desatualizado": true,
     "rota_usada": "direto",
-    "http_status": 500,
+    "http_status": 200,
     "idade_horas": null,
-    "erro_coleta": "HTTP 500 Internal Server Error (Shiny Server: The application failed to start / took too long to respond)",
-    "nota_status": "O painel oficial de Excesso de Calor da SES-RJ (cisshiny.saude.rj.gov.br/excesso_calor/) está temporariamente indisponível na origem (erro na inicialização do servidor Shiny). Enquanto o serviço estadual não é restabelecido, exibimos o EHF nacional oficial do Ministério da Saúde como referência ativa — sem inventar nível estadual.",
+    "erro_coleta": null,
+    "nota_status": "O aplicativo Shiny da SES-RJ voltou a responder HTTP 200 e está pronto para inspeção dos campos/escala oficiais e ativação do extrator estadual.",
     "hoje": null,
     "proximos_dias": [],
     "escala_oficial": [],
     "orientacoes_oficiais": []
   },
   "status_fontes": {
-    "ses_rj": "upstream_unavailable",
+    "ses_rj": "online_pending_parser",
     "nacional_ehf": "ok"
   },
   "comparativo_fontes": {
