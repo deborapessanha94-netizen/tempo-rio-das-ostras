@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "20/12/2026 20h45min",
-  "coletado_em_brt": "20/12/2026 20:59",
-  "coletado_em_utc": "2026-12-20T23:59:46.626217+00:00",
+  "rindat_atualizacao": "20/12/2026 21h15min",
+  "coletado_em_brt": "20/12/2026 21:19",
+  "coletado_em_utc": "2026-12-21T00:19:53.754783+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -23,35 +23,35 @@
   "nivel_titulo": "Atividade elétrica próxima na Região dos Lagos / entorno (15 a 30 km)",
   "nivel_descricao": "Células com raios ativas em municípios vizinhos ou em deslocamento próximo a Rio das Ostras. Acompanhe o mapa ao vivo.",
   "tendencia_50km": "Estável",
-  "intensidade_15km": "Forte",
-  "intensidade_30km": "Forte",
-  "intensidade_50km": "Forte",
-  "intensidade_100km": "Forte",
+  "intensidade_15km": "Moderada",
+  "intensidade_30km": "Moderada",
+  "intensidade_50km": "Moderada",
+  "intensidade_100km": "Moderada",
   "resumo_raios": {
     "cobertura_15min_15km_pct": 0.0,
-    "cobertura_15min_30km_pct": 9.0,
-    "cobertura_15min_50km_pct": 19.8,
-    "cobertura_15min_100km_pct": 8.7,
-    "cobertura_60min_15km_pct": 73.0,
-    "cobertura_60min_30km_pct": 57.7,
-    "cobertura_60min_50km_pct": 51.8,
-    "cobertura_60min_100km_pct": 27.1
+    "cobertura_15min_30km_pct": 0.0,
+    "cobertura_15min_50km_pct": 7.4,
+    "cobertura_15min_100km_pct": 3.6,
+    "cobertura_60min_15km_pct": 12.4,
+    "cobertura_60min_30km_pct": 24.8,
+    "cobertura_60min_50km_pct": 26.5,
+    "cobertura_60min_100km_pct": 11.9
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 21.6,
+    "dist_km": 30.7,
     "direcao": "E",
-    "azimute": 89.6,
+    "azimute": 89.7,
     "lat": -22.5252,
-    "lon": -41.7343,
+    "lon": -41.6464,
     "janela": "Últimos 15 min",
     "referencia": "Macaé"
   },
   "foco_mais_proximo_60min": {
-    "dist_km": 0.9,
-    "direcao": "W",
-    "azimute": 281.2,
+    "dist_km": 10.4,
+    "direcao": "E",
+    "azimute": 89.0,
     "lat": -22.5252,
-    "lon": -41.954,
+    "lon": -41.8442,
     "janela": "Última hora",
     "referencia": "Rio das Ostras"
   },
@@ -61,6 +61,38 @@
       "layer": "raios0015",
       "label": "Últimos 15 min",
       "cor_hex": "#EF4444",
+      "cobertura_15km_pct": 0.0,
+      "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 7.4,
+      "cobertura_100km_pct": 3.6,
+      "ativa_15km": false,
+      "ativa_30km": false,
+      "ativa_50km": true,
+      "mais_proximo_km": 30.7,
+      "mais_proximo_dir": "E",
+      "mais_proximo_ref": "Macaé"
+    },
+    {
+      "id": "15_30",
+      "layer": "raios0030",
+      "label": "15 a 30 min atrás",
+      "cor_hex": "#EAB308",
+      "cobertura_15km_pct": 0.0,
+      "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 7.3,
+      "cobertura_100km_pct": 4.3,
+      "ativa_15km": false,
+      "ativa_30km": false,
+      "ativa_50km": true,
+      "mais_proximo_km": 34.4,
+      "mais_proximo_dir": "SE",
+      "mais_proximo_ref": "Armação dos Búzios"
+    },
+    {
+      "id": "30_45",
+      "layer": "raios0045",
+      "label": "30 a 45 min atrás",
+      "cor_hex": "#16A34A",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 9.0,
       "cobertura_50km_pct": 19.8,
@@ -73,10 +105,10 @@
       "mais_proximo_ref": "Macaé"
     },
     {
-      "id": "15_30",
-      "layer": "raios0030",
-      "label": "15 a 30 min atrás",
-      "cor_hex": "#EAB308",
+      "id": "45_60",
+      "layer": "raios0060",
+      "label": "45 a 60 min atrás",
+      "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 12.4,
       "cobertura_30km_pct": 24.3,
       "cobertura_50km_pct": 23.9,
@@ -86,38 +118,6 @@
       "ativa_50km": true,
       "mais_proximo_km": 10.4,
       "mais_proximo_dir": "E",
-      "mais_proximo_ref": "Rio das Ostras"
-    },
-    {
-      "id": "30_45",
-      "layer": "raios0045",
-      "label": "30 a 45 min atrás",
-      "cor_hex": "#16A34A",
-      "cobertura_15km_pct": 35.0,
-      "cobertura_30km_pct": 40.8,
-      "cobertura_50km_pct": 37.0,
-      "cobertura_100km_pct": 14.7,
-      "ativa_15km": true,
-      "ativa_30km": true,
-      "ativa_50km": true,
-      "mais_proximo_km": 3.6,
-      "mais_proximo_dir": "E",
-      "mais_proximo_ref": "Rio das Ostras"
-    },
-    {
-      "id": "45_60",
-      "layer": "raios0060",
-      "label": "45 a 60 min atrás",
-      "cor_hex": "#06B6D4",
-      "cobertura_15km_pct": 73.0,
-      "cobertura_30km_pct": 52.2,
-      "cobertura_50km_pct": 37.4,
-      "cobertura_100km_pct": 17.1,
-      "ativa_15km": true,
-      "ativa_30km": true,
-      "ativa_50km": true,
-      "mais_proximo_km": 0.9,
-      "mais_proximo_dir": "W",
       "mais_proximo_ref": "Rio das Ostras"
     }
   ],
@@ -130,9 +130,9 @@
       "dist_ro_km": 0.0,
       "direcao_ro": "Local",
       "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 73.0,
-      "intensidade": "Forte",
-      "intensidade_nivel": 3,
+      "cobertura_60min_pct": 12.4,
+      "intensidade": "Moderada",
+      "intensidade_nivel": 2,
       "status": "Última hora"
     },
     {
@@ -142,11 +142,11 @@
       "lon": -41.7869,
       "dist_ro_km": 23.8,
       "direcao_ro": "NE",
-      "cobertura_15min_pct": 17.6,
-      "cobertura_60min_pct": 93.7,
-      "intensidade": "Forte",
-      "intensidade_nivel": 3,
-      "status": "Forte agora"
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 35.2,
+      "intensidade": "Moderada",
+      "intensidade_nivel": 2,
+      "status": "Última hora"
     },
     {
       "nome": "Armação dos Búzios",
@@ -155,11 +155,11 @@
       "lon": -41.8817,
       "dist_ro_km": 25.3,
       "direcao_ro": "SSE",
-      "cobertura_15min_pct": 4.3,
-      "cobertura_60min_pct": 49.3,
-      "intensidade": "Forte",
-      "intensidade_nivel": 3,
-      "status": "Forte agora"
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 30.0,
+      "intensidade": "Moderada",
+      "intensidade_nivel": 2,
+      "status": "Última hora"
     },
     {
       "nome": "Barra de São João",
@@ -169,23 +169,10 @@
       "dist_ro_km": 9.2,
       "direcao_ro": "SSW",
       "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 45.7,
-      "intensidade": "Forte",
-      "intensidade_nivel": 3,
-      "status": "Última hora"
-    },
-    {
-      "nome": "Cabo Frio",
-      "regiao": "Região dos Lagos",
-      "lat": -22.8794,
-      "lon": -42.0189,
-      "dist_ro_km": 39.9,
-      "direcao_ro": "S",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 38.4,
-      "intensidade": "Forte",
-      "intensidade_nivel": 3,
-      "status": "Última hora"
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Moderada",
+      "intensidade_nivel": 2,
+      "status": "Sem registros"
     },
     {
       "nome": "São Pedro da Aldeia",
@@ -195,10 +182,23 @@
       "dist_ro_km": 38.6,
       "direcao_ro": "SSW",
       "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 23.9,
-      "intensidade": "Forte",
-      "intensidade_nivel": 3,
-      "status": "Última hora"
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Moderada",
+      "intensidade_nivel": 2,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Cabo Frio",
+      "regiao": "Região dos Lagos",
+      "lat": -22.8794,
+      "lon": -42.0189,
+      "dist_ro_km": 39.9,
+      "direcao_ro": "S",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Moderada",
+      "intensidade_nivel": 2,
+      "status": "Sem registros"
     },
     {
       "nome": "Casimiro de Abreu",
@@ -208,10 +208,10 @@
       "dist_ro_km": 27.1,
       "direcao_ro": "W",
       "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 5.1,
-      "intensidade": "Moderada",
-      "intensidade_nivel": 2,
-      "status": "Última hora"
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Fraca",
+      "intensidade_nivel": 1,
+      "status": "Sem registros"
     },
     {
       "nome": "Silva Jardim",
@@ -221,23 +221,10 @@
       "dist_ro_km": 47.9,
       "direcao_ro": "WSW",
       "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 74.3,
+      "cobertura_60min_pct": 0.0,
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
-      "status": "Última hora"
-    },
-    {
-      "nome": "Campos dos Goytacazes",
-      "regiao": "Norte Fluminense",
-      "lat": -21.7545,
-      "lon": -41.3244,
-      "dist_ro_km": 107.1,
-      "direcao_ro": "NE",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 11.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Última hora"
+      "status": "Sem registros"
     },
     {
       "nome": "Araruama",
@@ -247,10 +234,23 @@
       "dist_ro_km": 56.1,
       "direcao_ro": "SW",
       "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 8.7,
+      "cobertura_60min_pct": 0.0,
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
-      "status": "Última hora"
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Campos dos Goytacazes",
+      "regiao": "Norte Fluminense",
+      "lat": -21.7545,
+      "lon": -41.3244,
+      "dist_ro_km": 107.1,
+      "direcao_ro": "NE",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Fraca",
+      "intensidade_nivel": 1,
+      "status": "Sem registros"
     },
     {
       "nome": "Nova Friburgo",
@@ -261,8 +261,8 @@
       "direcao_ro": "WNW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     }
   ],
@@ -285,9 +285,9 @@
     "menor_distancia_ref": "Rio das Ostras",
     "menor_distancia_hora": "19:30",
     "primeiro_registro_ativo": "15:30",
-    "ultimo_registro_ativo": "20:45",
-    "total_leituras": 15,
-    "leituras_com_raios": 6
+    "ultimo_registro_ativo": "21:15",
+    "total_leituras": 16,
+    "leituras_com_raios": 7
   },
   "historico_hoje": [
     {
@@ -575,6 +575,23 @@
         "Macaé",
         "Armação dos Búzios"
       ]
+    },
+    {
+      "data_iso": "2026-12-20",
+      "data_br": "20/12/2026",
+      "hora_brt": "21:15",
+      "rindat_atualizacao": "20/12/2026 21h15min",
+      "nivel_risco": "ATENÇÃO",
+      "intensidade_15km": "Moderada",
+      "intensidade_50km": "Moderada",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 7.4,
+      "cobertura_60min_15km_pct": 12.4,
+      "cobertura_60min_50km_pct": 26.5,
+      "mais_proximo_km": 30.7,
+      "mais_proximo_dir": "E",
+      "mais_proximo_ref": "Macaé",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -595,9 +612,9 @@
       "menor_distancia_ref": "Rio das Ostras",
       "menor_distancia_hora": "19:30",
       "primeiro_registro_ativo": "15:30",
-      "ultimo_registro_ativo": "20:45",
-      "total_leituras": 15,
-      "leituras_com_raios": 6
+      "ultimo_registro_ativo": "21:15",
+      "total_leituras": 16,
+      "leituras_com_raios": 7
     },
     {
       "data_iso": "2026-12-19",
