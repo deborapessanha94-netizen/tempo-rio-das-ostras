@@ -170,6 +170,8 @@ import { RadarToolStatusCard } from './components/RadarToolStatusCard';
 import { NotasTecnicasInmetSection } from './components/NotasTecnicasInmetSection';
 import { ClimaSaudeEhfSection } from './components/ClimaSaudeEhfSection';
 import { CptecMonitoramentoBrasilSection } from './components/CptecMonitoramentoBrasilSection';
+import { RiskAlertBanner } from './components/RiskAlertBanner';
+import { evaluateRiskAlertBanner, evaluateSimulatedAlertScenario } from './services/riskAlertBannerEngine';
 import { ReindescHistorySection } from './components/ReindescHistorySection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
@@ -1888,6 +1890,29 @@ export default function App() {
     day: '2-digit',
   }).format(new Date(nowClockMs));
 
+  const riskBannerEvaluation = useMemo(() => {
+    try {
+      const simParam =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('simular_alerta')
+          : null;
+      if (simParam) {
+        const simRes = evaluateSimulatedAlertScenario(simParam, nowClockMs);
+        if (simRes) return simRes;
+      }
+    } catch {
+      // ignora erro de query string
+    }
+    return evaluateRiskAlertBanner({
+      acumulados,
+      inmetAvisos,
+      boletimMeta,
+      cemadenGeoRisk,
+      ineaRadarTool,
+      nowMs: nowClockMs,
+    });
+  }, [acumulados, inmetAvisos, boletimMeta, cemadenGeoRisk, ineaRadarTool, nowClockMs]);
+
   // Derived real-time Tempo Agora telemetry — Única Fonte de Verdade validada
   const hojeResumoIdx = (() => {
     const arr = boletimMeta?.dias_resumo || [];
@@ -2729,6 +2754,9 @@ export default function App() {
 
               return (
                 <section className="space-y-4 min-w-0 w-full">
+                  {/* Balão/Faixa Automática de Alerta de Risco (PLANCON / CEMADEN / INMET / INEA) */}
+                  <RiskAlertBanner evaluation={riskBannerEvaluation} />
+
                   {/* Barra de Resumo em Linguagem Simples + Relógio Único de Frescor */}
                   <div className="rounded-xl bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs shadow-2xs">
                     <p className="text-slate-700 dark:text-[#E5E5E5]/90 leading-relaxed">
