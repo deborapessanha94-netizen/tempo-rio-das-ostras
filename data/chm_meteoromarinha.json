@@ -4,31 +4,36 @@
   "credito": "Marinha do Brasil / CHM (marinha.mil.br/chm/dados-do-smm-meteoromarinha/previsao-24-horas)",
   "portal_url": "https://www.marinha.mil.br/chm/dados-do-smm-meteoromarinha/previsao-24-horas",
   "horarios_publicacao_habituais": "2 ciclos diários após as análises sinóticas de 00 UTC e 12 UTC (validades 00Z–00Z e 12Z–12Z)",
-  "status_coleta": "ok",
-  "rota_usada": "direto",
-  "erro_coleta": null,
+  "status_coleta": "degraded_cache",
+  "rota_usada": "cache",
+  "erro_coleta": "direto=HTML retornado sem conteúdo Meteoromarinha; proxy=HTTP 403",
   "tentativas_coleta": [
     {
       "via": "direto",
       "host": "www.marinha.mil.br",
-      "resultado": "ok"
+      "resultado": "HTML retornado sem conteúdo Meteoromarinha"
+    },
+    {
+      "via": "proxy",
+      "host": "www.marinha.mil.br",
+      "resultado": "HTTP 403"
     }
   ],
-  "atualizado_em_utc": "2026-12-21T18:38:23Z",
-  "atualizado_em_brt": "21/12/2026 15:38 BRT",
+  "atualizado_em_utc": "2026-12-21T19:11:47Z",
+  "atualizado_em_brt": "21/12/2026 16:11 BRT",
   "emissao_utc": "2026-12-21T02:28:00Z",
   "emissao_brt": "20/12/2026 23:28 BRT",
   "validade_24h_inicio_utc": "2026-12-21T12:00:00Z",
   "validade_24h_fim_utc": "2026-12-22T12:00:00Z",
   "validade_24h_inicio_brt": "21/12/2026 09:00 BRT",
   "validade_24h_fim_brt": "22/12/2026 09:00 BRT",
-  "idade_horas": 16.2,
+  "idade_horas": 16.7,
   "vencido": false,
-  "desatualizado": false,
+  "desatualizado": true,
   "boletim_atual": {
     "emissao_utc": "2026-12-21T02:28:00Z",
     "emissao_brt": "20/12/2026 23:28 BRT",
-    "idade_horas": 16.2,
+    "idade_horas": 16.7,
     "validade_24h": {
       "codigo_utc": "211200Z até 221200Z",
       "inicio_utc": "2026-12-21T12:00:00Z",
@@ -300,19 +305,10 @@
     }
   },
   "cruzamento_area_delta": {
-    "comparacao_atual_valida": true,
-    "status": "diverge",
-    "rotulo": "Divergência / Atenção no mar (prioridade ao CHM)",
-    "referencias": {
-      "avisos_delta_ativos": 0,
-      "open_meteo_onda_24h_min_m": 0.52,
-      "open_meteo_onda_24h_max_m": 0.62,
-      "boletim_vento_max_kmh": null,
-      "boletim_rajada_max_kmh": null
-    },
-    "divergencias": [
-      "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.6 m)."
-    ],
-    "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.6 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
+    "comparacao_atual_valida": false,
+    "status": "boletim_desatualizado_ou_vencido",
+    "rotulo": "Boletim CHM vencido/em cache — sem cruzamento atual",
+    "divergencias": [],
+    "resumo": "O boletim Meteoromarinha 24h está vencido ou em cache após falha de coleta; não está sendo utilizado como referência atual para navegação ou cruzamento."
   }
 }

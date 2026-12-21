@@ -3,7 +3,7 @@
   "status_geral_cor": "danger",
   "tem_alerta_severo": true,
   "tem_alerta_hoje": true,
-  "atualizacao_hora": "21/12/2026 às 15:52h",
+  "atualizacao_hora": "21/12/2026 às 16:13h",
   "cidade": "Rio das Ostras - RJ",
   "dias_inspecionados": [
     {
@@ -50,7 +50,7 @@
       },
       "vento": {
         "rajada_faixa": "60 a 100 km/h",
-        "rajada_pico_modelado_kmh": 17.9,
+        "rajada_pico_modelado_kmh": 17.7,
         "horario_pico": "Entre 14h e 18h (pico por volta das 12:00)",
         "direcao_pico": "Sudeste (SE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -107,7 +107,7 @@
       },
       "vento": {
         "rajada_faixa": "40 a 60 km/h",
-        "rajada_pico_modelado_kmh": 25.1,
+        "rajada_pico_modelado_kmh": 25.2,
         "horario_pico": "Entre 14h e 18h (pico por volta das 21:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -220,8 +220,8 @@
         }
       },
       "vento": {
-        "rajada_faixa": "Até 41 km/h",
-        "rajada_pico_modelado_kmh": 40.6,
+        "rajada_faixa": "Até 40 km/h",
+        "rajada_pico_modelado_kmh": 40.2,
         "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -277,8 +277,8 @@
         }
       },
       "vento": {
-        "rajada_faixa": "Até 42 km/h",
-        "rajada_pico_modelado_kmh": 41.7,
+        "rajada_faixa": "Até 41 km/h",
+        "rajada_pico_modelado_kmh": 40.9,
         "horario_pico": "Entre 14h e 18h (pico por volta das 21:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -335,7 +335,7 @@
       },
       "vento": {
         "rajada_faixa": "Até 40 km/h",
-        "rajada_pico_modelado_kmh": 40.2,
+        "rajada_pico_modelado_kmh": 40.5,
         "horario_pico": "Entre 14h e 18h (pico por volta das 21:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -391,8 +391,8 @@
         }
       },
       "vento": {
-        "rajada_faixa": "Até 27 km/h",
-        "rajada_pico_modelado_kmh": 27.1,
+        "rajada_faixa": "Até 28 km/h",
+        "rajada_pico_modelado_kmh": 28.3,
         "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
         "direcao_pico": "Sul-Sudeste (SSE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -417,25 +417,25 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 0.7,
+        "media_continua_modelos_mm": 0.4,
         "teto_tempestade_alerta_mm": 1.8,
-        "faixa_completa_txt": "0.7 mm",
+        "faixa_completa_txt": "0.4 mm",
         "taxa_horaria_pico": "< 5 mm/h",
-        "janela_critica_horaria": "12:00 às 18:00h",
+        "janela_critica_horaria": "13:00 às 19:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "0.5 a 0.8 mm",
+            "volume_estimado": "0.3 a 0.4 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "0.7 a 1.8 mm",
+            "volume_estimado": "0.4 a 1.8 mm",
             "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "0.9 a 1.0 mm",
+            "volume_estimado": "0.5 a 0.6 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -449,8 +449,8 @@
       },
       "vento": {
         "rajada_faixa": "Até 36 km/h",
-        "rajada_pico_modelado_kmh": 36.2,
-        "horario_pico": "Entre 14h e 18h (pico por volta das 18:00)",
+        "rajada_pico_modelado_kmh": 36.4,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 16:00)",
         "direcao_pico": "Leste (E)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
@@ -507,7 +507,7 @@
     },
     "vento": {
       "rajada_faixa": "60 a 100 km/h",
-      "rajada_pico_modelado_kmh": 17.9,
+      "rajada_pico_modelado_kmh": 17.7,
       "horario_pico": "Entre 14h e 18h (pico por volta das 12:00)",
       "direcao_pico": "Sudeste (SE)",
       "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -564,7 +564,7 @@
     },
     "vento": {
       "rajada_faixa": "40 a 60 km/h",
-      "rajada_pico_modelado_kmh": 25.1,
+      "rajada_pico_modelado_kmh": 25.2,
       "horario_pico": "Entre 14h e 18h (pico por volta das 21:00)",
       "direcao_pico": "Nordeste (NE)",
       "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
