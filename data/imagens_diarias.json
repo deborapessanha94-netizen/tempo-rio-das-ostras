@@ -5,16 +5,16 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "21/12/2026 às 00:25 BRT",
-  "atualizado_em_utc": "2026-12-21T03:25:27Z",
-  "boletim_emissao": "21/12/2026 às 00:20h",
+  "atualizado_em_brt": "21/12/2026 às 00:53 BRT",
+  "atualizado_em_utc": "2026-12-21T03:53:11Z",
+  "boletim_emissao": "21/12/2026 às 00:46h",
   "data_alvo_iso": "2026-12-21",
   "data_alvo_br": "21/12/2026",
   "dia_semana": "Segunda-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-20_18h_INMET_2026122012.png_ca84bc45_chmb39611_0989f6_bd0795a4",
+    "diario_06_18": "dia_v6_2026-12-20_18h_INMET_2026122012.png_ca84bc45_chmb39611_0989f6_6345800e",
     "semanal_domingo": "sem_v3_2026-12-21_f283e2c3b41f",
     "balneabilidade": "b_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2625332,
+      "tamanho_bytes": 2625270,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 77610
+      "thumb_bytes": 77626
     },
     {
       "id": "sensacao_termica_amanha",
@@ -130,16 +130,16 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "titulo": "Registro de Ventos — IRIODA17 - Praia da Tartaruga",
-      "subtitulo": "Maior vento: 1,4 km/h · Maior rajada: 1,8 km/h · Stories 6K",
+      "subtitulo": "Maior vento: 6,1 km/h · Maior rajada: 7,2 km/h · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
       "download_filename": "VENTOS_21_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 1,4 km/h e maior rajada de 1,8 km/h.",
+      "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 6,1 km/h e maior rajada de 7,2 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 474228,
+      "tamanho_bytes": 478727,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 56398
+      "thumb_bytes": 56422
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 2,9 mm e pico de 5,5 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2143201,
+      "tamanho_bytes": 2142276,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89800
+      "thumb_bytes": 89832
     },
     {
       "id": "carta_sinotica_01",
