@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "20/12/2026 21h45min",
-  "coletado_em_brt": "20/12/2026 21:59",
-  "coletado_em_utc": "2026-12-21T00:59:38.744256+00:00",
+  "rindat_atualizacao": "20/12/2026 22h45min",
+  "coletado_em_brt": "20/12/2026 22:46",
+  "coletado_em_utc": "2026-12-21T01:46:18.688096+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -19,14 +19,14 @@
     "lat": -22.5269,
     "lon": -41.945
   },
-  "nivel_risco": "OBSERVAÇÃO",
-  "nivel_titulo": "Instabilidades elétricas detectadas na região (30 a 50 km)",
-  "nivel_descricao": "Raios registrados na última hora no entorno regional, sem núcleo imediato sobre a área urbana de Rio das Ostras.",
-  "tendencia_50km": "Estável",
-  "intensidade_15km": "Fraca",
-  "intensidade_30km": "Fraca",
-  "intensidade_50km": "Fraca",
-  "intensidade_100km": "Fraca",
+  "nivel_risco": "NORMAL",
+  "nivel_titulo": "Sem atividade elétrica na última hora (raio de 50 km)",
+  "nivel_descricao": "A rede RINDAT não detectou descargas atmosféricas próximas a Rio das Ostras nos últimos 60 minutos.",
+  "tendencia_50km": "Sem atividade",
+  "intensidade_15km": "Sem atividade",
+  "intensidade_30km": "Sem atividade",
+  "intensidade_50km": "Sem atividade",
+  "intensidade_100km": "Sem atividade",
   "resumo_raios": {
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
@@ -34,19 +34,11 @@
     "cobertura_15min_100km_pct": 0.0,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
-    "cobertura_60min_50km_pct": 9.9,
-    "cobertura_60min_100km_pct": 5.6
+    "cobertura_60min_50km_pct": 0.0,
+    "cobertura_60min_100km_pct": 0.0
   },
   "foco_mais_proximo_15min": null,
-  "foco_mais_proximo_60min": {
-    "dist_km": 30.7,
-    "direcao": "E",
-    "azimute": 89.7,
-    "lat": -22.5252,
-    "lon": -41.6464,
-    "janela": "Última hora",
-    "referencia": "Macaé"
-  },
+  "foco_mais_proximo_60min": null,
   "janelas": [
     {
       "id": "0_15",
@@ -87,14 +79,14 @@
       "cor_hex": "#16A34A",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 7.4,
-      "cobertura_100km_pct": 3.6,
+      "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
-      "ativa_50km": true,
-      "mais_proximo_km": 30.7,
-      "mais_proximo_dir": "E",
-      "mais_proximo_ref": "Macaé"
+      "ativa_50km": false,
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null
     },
     {
       "id": "45_60",
@@ -103,14 +95,14 @@
       "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 7.3,
-      "cobertura_100km_pct": 4.3,
+      "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
-      "ativa_50km": true,
-      "mais_proximo_km": 34.4,
-      "mais_proximo_dir": "SE",
-      "mais_proximo_ref": "Armação dos Búzios"
+      "ativa_50km": false,
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null
     }
   ],
   "municipios_entorno": [
@@ -123,8 +115,8 @@
       "direcao_ro": "Local",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -136,8 +128,8 @@
       "direcao_ro": "SSW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -149,8 +141,8 @@
       "direcao_ro": "NE",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -162,8 +154,8 @@
       "direcao_ro": "SSE",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -175,8 +167,8 @@
       "direcao_ro": "W",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -188,8 +180,8 @@
       "direcao_ro": "SSW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -201,8 +193,8 @@
       "direcao_ro": "S",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -214,8 +206,8 @@
       "direcao_ro": "WSW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -227,8 +219,8 @@
       "direcao_ro": "SW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -278,7 +270,7 @@
     "menor_distancia_hora": "19:30",
     "primeiro_registro_ativo": "15:30",
     "ultimo_registro_ativo": "21:45",
-    "total_leituras": 18,
+    "total_leituras": 19,
     "leituras_com_raios": 9
   },
   "historico_hoje": [
@@ -618,6 +610,23 @@
       "mais_proximo_dir": "E",
       "mais_proximo_ref": "Macaé",
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-20",
+      "data_br": "20/12/2026",
+      "hora_brt": "22:45",
+      "rindat_atualizacao": "20/12/2026 22h45min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Sem atividade",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null,
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -639,7 +648,7 @@
       "menor_distancia_hora": "19:30",
       "primeiro_registro_ativo": "15:30",
       "ultimo_registro_ativo": "21:45",
-      "total_leituras": 18,
+      "total_leituras": 19,
       "leituras_com_raios": 9
     },
     {

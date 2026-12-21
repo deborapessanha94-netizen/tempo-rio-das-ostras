@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "20/12/2026 às 22:36 BRT",
-  "atualizado_em_utc": "2026-12-21T01:36:52Z",
-  "boletim_emissao": "20/12/2026 às 22:14h",
+  "atualizado_em_brt": "20/12/2026 às 23:02 BRT",
+  "atualizado_em_utc": "2026-12-21T02:02:29Z",
+  "boletim_emissao": "20/12/2026 às 22:55h",
   "data_alvo_iso": "2026-12-21",
   "data_alvo_br": "21/12/2026",
   "dia_semana": "Segunda-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-20_18h_INMET_2026122012.png_ca84bc45_chmb95308_7be5b9_4713c4a9",
-    "semanal_domingo": "sem_v3_2026-12-20_dea2c2f115b9",
+    "diario_06_18": "dia_v6_2026-12-20_18h_INMET_2026122012.png_ca84bc45_chmb95308_7be5b9_ac3c6224",
+    "semanal_domingo": "sem_v3_2026-12-20_7004f60eba0d",
     "balneabilidade": "b_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_b042d54d7c_2026-12-18",
@@ -52,9 +52,9 @@
       "data_iso": "2026-12-21",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Nesta segunda-feira, áreas de instabilidade no oceano ligada a um ciclone em alto-mar mantêm a umidade elevada, com variação de nuvens, calor, abafamento e pancadas de chuva com raios e trovoadas. Há previsão de pancadas de chuva moderada, com risco de tempestade, raios e granizo isolado. O tempo segue quente e abafado, com mínima de 26°C ao amanhecer e máxima de 32°C à tarde. Na região rural, oscilam entre 24°C e 30°C. A umidade relativa do ar oscila entre 76% no período da tarde e 98% na madrugada. Os ventos estarão fracos, com rajadas de até 67 km/h em caso de tempestade. O mar estará moderado a agitado.",
+      "texto_resumo": "Nesta segunda-feira, áreas de instabilidade no oceano mantêm a umidade elevada, com variação de nuvens, calor, abafamento e pancadas de chuva com raios e trovoadas. Há previsão de pancadas de chuva moderada, com risco de tempestade, raios e granizo isolado. O tempo segue quente e abafado, com mínima de 26°C ao amanhecer e máxima de 32°C à tarde. Na região rural, oscilam entre 24°C e 30°C. A umidade relativa do ar oscila entre 76% no período da tarde e 98% na madrugada. Os ventos estarão fracos, com rajadas de até 67 km/h em caso de tempestade. O mar estará moderado a agitado.",
       "paragrafos": [
-        "Nesta segunda-feira, áreas de instabilidade no oceano ligada a um ciclone em alto-mar mantêm a umidade elevada, com variação de nuvens, calor, abafamento e pancadas de chuva com raios e trovoadas.",
+        "Nesta segunda-feira, áreas de instabilidade no oceano mantêm a umidade elevada, com variação de nuvens, calor, abafamento e pancadas de chuva com raios e trovoadas.",
         "Há previsão de pancadas de chuva moderada, com risco de tempestade, raios e granizo isolado.",
         "O tempo segue quente e abafado, com mínima de 26°C ao amanhecer e máxima de 32°C à tarde. Na região rural, oscilam entre 24°C e 30°C.",
         "A umidade relativa do ar oscila entre 76% no período da tarde e 98% na madrugada.",
@@ -64,9 +64,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/diario_atual.png",
-      "tamanho_bytes": 753964,
+      "tamanho_bytes": 739761,
       "thumb_rel": "img/imagens_diarias/thumbs/diario_atual.webp",
-      "thumb_bytes": 118328
+      "thumb_bytes": 113328
     },
     {
       "id": "inmet_56774",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 3115525,
+      "tamanho_bytes": 2625251,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 91478
+      "thumb_bytes": 77672
     },
     {
       "id": "sensacao_termica_amanha",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 49,0 km/h e maior rajada de 55,1 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 480661,
+      "tamanho_bytes": 480712,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57406
+      "thumb_bytes": 57350
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 4,5 mm e pico de 16,3 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2147225,
+      "tamanho_bytes": 2146683,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 90122
+      "thumb_bytes": 90042
     },
     {
       "id": "carta_sinotica_01",
