@@ -3,35 +3,30 @@
   "fonte": "INEA — RadarTool / Alerta de Cheias RJ",
   "url": "https://radartool.inea.rj.gov.br/radar-tool/",
   "endpoint": "https://radartool.inea.rj.gov.br/radar-tool/status_municipios.php",
-  "disponivel": false,
-  "status_coleta": "degraded_cache",
-  "desatualizado": true,
-  "cached_fallback": true,
-  "estagio": "Atenção",
-  "estagio_indice": 1,
-  "estagio_ultimo_valido": "Atenção",
-  "estagio_indice_ultimo_valido": 1,
-  "atualizado_em": "2026-12-20T00:02:23-03:00",
-  "horario_dado_utc": "2026-12-20T03:02:23Z",
-  "horario_dado_brt": "20/12/2026 00:02 BRT",
-  "coletado_em_utc": "2026-12-21T19:12:43Z",
-  "coletado_em_brt": "21/12/2026 16:12 BRT",
-  "idade_minutos": 2410.3,
+  "disponivel": true,
+  "status_coleta": "ok",
+  "desatualizado": false,
+  "cached_fallback": false,
+  "estagio": "Vigilância",
+  "estagio_indice": 0,
+  "estagio_cor": "#70ad47",
+  "estagio_ultimo_valido": "Vigilância",
+  "estagio_indice_ultimo_valido": 0,
+  "atualizado_em": "2026-12-21T16:41:11-03:00",
+  "horario_dado_utc": "2026-12-21T19:41:11Z",
+  "horario_dado_brt": "21/12/2026 16:41 BRT",
+  "coletado_em_utc": "2026-12-21T19:41:05Z",
+  "coletado_em_brt": "21/12/2026 16:41 BRT",
+  "idade_minutos": 0.0,
   "validade_minutos": 120.0,
-  "rota_usada": null,
-  "erro_coleta": "direto: <urlopen error timed out> | proxy: HTTP 403: Forbidden target host: radartool.inea.rj.gov.br",
+  "rota_usada": "direto",
+  "erro_coleta": null,
   "tentativas_coleta": [
     {
       "rota": "direto",
-      "ok": false,
-      "http_status": null,
-      "erro": "<urlopen error timed out>"
-    },
-    {
-      "rota": "proxy",
-      "ok": false,
-      "http_status": 403,
-      "erro": "HTTP 403: Forbidden target host: radartool.inea.rj.gov.br"
+      "ok": true,
+      "http_status": 200,
+      "erro": null
     }
   ],
   "labels": [
@@ -50,14 +45,14 @@
   ],
   "vizinhos_bacia": {
     "MACAE": {
-      "estagio": "Atenção",
-      "estagio_indice": 1,
-      "cor": "#ffc000"
+      "estagio": "Vigilância",
+      "estagio_indice": 0,
+      "cor": "#70ad47"
     },
     "SILVA JARDIM": {
-      "estagio": "Atenção",
-      "estagio_indice": 1,
-      "cor": "#ffc000"
+      "estagio": "Alerta",
+      "estagio_indice": 2,
+      "cor": "#ec7c30"
     },
     "CAMPOS DOS GOYTACAZES": {
       "estagio": "Vigilância",
