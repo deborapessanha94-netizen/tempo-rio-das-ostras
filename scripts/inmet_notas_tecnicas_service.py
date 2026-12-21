@@ -656,7 +656,13 @@ def _extract_enos_panel(notas: list[dict], raw_texts: dict[str, str]) -> dict:
     elif "neutralidade" in low:
         fase = "Neutralidade"
     else:
-        fase = "El Niño" if "el nino" in _norm(src_note["titulo"]) else "Indefinida"
+        s_joined = _norm(" ".join(src_note.get("sistemas") or []) + " " + src_note.get("titulo", "") + " " + src_note.get("resumo_regiao", ""))
+        if "el nino" in s_joined:
+            fase = "El Niño"
+        elif "la nina" in s_joined:
+            fase = "La Niña"
+        else:
+            fase = "Neutralidade"
 
     anomalia = None
     m_an = re.search(r"(?:anomalia|tsm)[^.\n]{0,100}?atingiu[^.\n]{0,50}?([+-]?\d+[,\.]\d+)\s*°?\s*c", combined, re.I | re.S)
@@ -951,9 +957,12 @@ def collect_notas_tecnicas(
 
     # Carrega cache anterior para evitar re-download de PDFs inalterados (usando mesmo URL)
     prev_by_url: dict[str, dict] = {}
+    prev_enos: dict = {}
     if OUT_JSON.exists():
         try:
             prev = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+            if isinstance(prev.get("painel_enos"), dict):
+                prev_enos = prev["painel_enos"]
             for n in prev.get("notas_recentes") or []:
                 if isinstance(n, dict) and n.get("url_pdf"):
                     prev_by_url[n["url_pdf"]] = n
@@ -1022,6 +1031,9 @@ def collect_notas_tecnicas(
     )
 
     painel_enos = _extract_enos_panel(notas_parsed, raw_texts)
+    # Se os PDFs vieram do cache (sem raw_texts novo) e a extração voltou Indefinida/sem anomalia, preserva o painel_enos válido anterior
+    if (not painel_enos.get("disponivel") or painel_enos.get("fase") == "Indefinida" or not painel_enos.get("anomalia_nino34")) and prev_enos.get("disponivel") and prev_enos.get("fase") not in (None, "", "Indefinida"):
+        painel_enos = prev_enos
     destaque_mensal = next((n for n in notas_parsed if n.get("tipo") == "destaques_mes"), None)
     cruzamento = _build_portal_cross_check(destaque_vigente)
 

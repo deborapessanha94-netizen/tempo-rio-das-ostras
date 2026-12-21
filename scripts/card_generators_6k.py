@@ -2917,24 +2917,24 @@ def generate_nota_tecnica_cards(blue_tpl_path, notas_data, out_dir):
         anom_n34 = (painel_enos.get("anomalia_nino34") or "+2,29°C").replace(" °C", "°C")
         paras = [
             (
-                f"@@Período e El Niño:@@ o verão começa em @@21/12 às 17h50@@ e vai até @@20/03 às 17h25@@. "
+                f"**Período e El Niño:** o verão começa em 21/12 às 17h50 e vai até 20/03 às 17h25. "
                 f"No Pacífico Equatorial, o @@El Niño@@ aproxima-se do pico (Niño 3.4 em @@{anom_n34}@@), "
-                "com @@49% de chance de intensidade forte@@ e @@32% de muito forte@@ no trimestre jan–mar/2027 (NOAA/CPC)."
+                "com 49% de chance de intensidade forte e 32% de muito forte no trimestre jan–mar/2027 (NOAA/CPC)."
             ),
             (
-                "@@Previsão oficial INMET/INPE (Sudeste e RJ):@@ o consenso climático aponta @@chuvas acima da média@@ "
-                "em todos os estados do Sudeste — com risco de episódios de @@ZCAS@@ gerando volumes expressivos — "
-                "e @@temperaturas acima da média@@ em toda a região, com desvios positivos de até @@+2,0°C@@."
+                "**Previsão oficial INMET/INPE (Sudeste e RJ):** o consenso climático aponta **chuvas acima da média** "
+                "em todos os estados do Sudeste — com risco de episódios de ZCAS gerando volumes expressivos — "
+                "e **temperaturas acima da média** em toda a região, com desvios positivos de até @@+2,0°C@@."
             ),
             (
-                "@@Avaliação para Rio das Ostras:@@ os mapas oficiais JFM/2027 indicam anomalia positiva de chuva "
+                "**Avaliação para Rio das Ostras:** os mapas oficiais JFM/2027 indicam anomalia positiva de chuva "
                 "no litoral fluminense (faixa de +50 a +100 mm no trimestre) e calor persistente. A tendência local é de "
-                "@@tardes muito quentes e abafadas@@ (sensação térmica elevada), intercaladas com @@pancadas de verão, "
-                "trovoadas e episódios de chuva forte@@ por ZCAS e frentes frias — exigindo atenção ao @@Rio Jundiá@@, "
+                "tardes muito quentes e abafadas (sensação térmica elevada), intercaladas com pancadas de verão, "
+                "trovoadas e episódios de chuva forte por ZCAS e frentes frias — exigindo atenção ao **Rio Jundiá**, "
                 "áreas alagáveis e avisos diários."
             ),
             (
-                "@@Importante:@@ trata-se de tendência climática para o trimestre, não previsão de um dia específico. "
+                "**Importante:** trata-se de tendência climática para o trimestre, não previsão de um dia específico. "
                 "Acompanhe diariamente o boletim e os alertas do portal."
             ),
         ]
@@ -3056,8 +3056,12 @@ def generate_el_nino_cards(blue_tpl_path, now_brt, out_dir, notas_data=None):
     mes_nome = MONTHS_PT[now_brt.month].upper()
     ano = now_brt.year
 
-    fase = painel.get("fase") or "El Niño"
-    anom = painel.get("anomalia_nino34") or enso_noaa.get("nino34")
+    fase_raw = str(painel.get("fase") or "").strip()
+    if not fase_raw or fase_raw.lower() == "indefinida":
+        fase = "El Niño" if "niño" in str(enso_noaa.get("fase", "")).lower() or "+" in str(enso_noaa.get("nino34", "+")) else "Neutralidade"
+    else:
+        fase = fase_raw
+    anom = (painel.get("anomalia_nino34") or enso_noaa.get("nino34") or "").replace(" °C", "°C")
     tend = painel.get("intensidade_tendencia") or f"intensidade {enso_noaa.get('fase', 'forte a muito forte')}"
     chuva_se = painel.get("tendencia_sudeste_chuva")
     temp_se = painel.get("tendencia_sudeste_temp")
@@ -3072,14 +3076,14 @@ def generate_el_nino_cards(blue_tpl_path, now_brt, out_dir, notas_data=None):
     )
     if chuva_se or temp_se:
         p2 = " ".join(x for x in (chuva_se, temp_se) if x)
-        p2 = p2.replace("Na Região Sudeste,", "@@Para o Sudeste e Rio de Janeiro:@@")
+        p2 = p2.replace("Na Região Sudeste,", "**Para o Sudeste e Rio de Janeiro:**")
     else:
         p2 = (
-            f"@@Para o Sudeste e Rio de Janeiro:@@ o cenário de {fase} tende a favorecer períodos mais quentes "
+            f"**Para o Sudeste e Rio de Janeiro:** o cenário de {fase} tende a favorecer períodos mais quentes "
             "e episódios irregulares de chuva forte típicos da estação, conforme os boletins oficiais do INMET."
         )
     p3 = (
-        "@@Importante:@@ o painel ENOS representa tendência climática sazonal (média de meses), "
+        "**Importante:** o painel ENOS representa tendência climática sazonal (média de meses), "
         "e não previsão determinística do dia. Acompanhe diariamente os avisos e o boletim de curto prazo do portal."
     )
 
@@ -3228,16 +3232,16 @@ def generate_destaques_mes_cards(white_tpl_path, now_brt, historico_data, notas_
         dia_ch_pt = str(dia_ch).replace(".", ",") if dia_ch else ""
         raj_det_pt = str(raj_det).replace(".", ",") if raj_det else ""
         p1 = (
-            f"@@Rio das Ostras ({cob_txt}):@@ a rede local monitorada pelo portal acumulou média de "
+            f"**Rio das Ostras ({cob_txt}):** a rede local monitorada pelo portal acumulou média de "
             f"@@{_f1(chuva_med)} mm@@ em {dias_ch} dias com chuva"
-            + (f", com pico mensal de @@{_f1(maior_mm)} mm@@ em {maior_est}" if (maior_mm is not None and maior_est) else "")
+            + (f", com pico mensal de **{_f1(maior_mm)} mm** em {maior_est}" if (maior_mm is not None and maior_est) else "")
             + (f". Dia mais chuvoso: {dia_ch_pt}." if dia_ch_pt else ".")
         )
         p2_parts = []
         if tmin is not None and tmax is not None:
-            p2_parts.append(f"@@Extremos registrados na cidade:@@ temperaturas entre {_f1(tmin)} °C e @@{_f1(tmax)} °C@@")
+            p2_parts.append(f"**Extremos registrados na cidade:** temperaturas entre {_f1(tmin)}°C e @@{_f1(tmax)}°C@@")
         if raj_det_pt:
-            p2_parts.append(f"rajada máxima de @@{raj_det_pt}@@")
+            p2_parts.append(f"rajada máxima de **{raj_det_pt}**")
         if jundia_cobertura and jundia_max_m is not None:
             p2_parts.append(f"pico de nível do Rio Jundiá em {_f2(jundia_max_m)} m")
         else:
@@ -3250,14 +3254,14 @@ def generate_destaques_mes_cards(white_tpl_path, now_brt, historico_data, notas_
         paras.extend([p1, p2])
     else:
         paras.append(
-            f"@@Registro local em {target_mes_cap}/{target_ano}:@@ base mensal local incompleta no portal para este mês; "
+            f"**Registro local em {target_mes_cap}/{target_ano}:** base mensal local incompleta no portal para este mês; "
             "nenhum número local foi estimado."
         )
 
     if nota_mes and nota_mes.get("resumo_regiao"):
         pub_m = nota_mes.get("publicado_data_brt") or "--"
         paras.append(
-            f"@@Balanço oficial INMET ({pub_m}):@@ {nota_mes['resumo_regiao']}"
+            f"**Balanço oficial INMET ({pub_m}):** {nota_mes['resumo_regiao']}"
         )
 
     nota_pub = nota_mes.get("publicado_data_brt") or now_brt.strftime("%d/%m/%Y")
@@ -3426,28 +3430,28 @@ def generate_mudanca_estacao_cards(white_tpl_path, now_brt, notas_data, out_dir)
         est_nome = "Verão"
         title_lines = [f"CHEGADA DO VERÃO {ciclo}", "RIO DAS OSTRAS · DICAS E ORIENTAÇÕES"]
         enos_clause = (
-            f" Sob influência de @@{enos_fase}@@, o prognóstico INMET/INPE aponta temperaturas até +2,0°C acima da média "
-            "e chuvas acima da média no Sudeste/RJ, com possibilidade de episódios de @@ZCAS@@."
+            f" Sob influência de **{enos_fase}**, o prognóstico INMET/INPE aponta temperaturas até +2,0°C acima da média "
+            "e chuvas acima da média no Sudeste/RJ, com possibilidade de episódios de ZCAS."
             if enos_fase in ("El Niño", "La Niña")
-            else " O prognóstico sazonal INMET/INPE reforça atenção para episódios de @@ZCAS@@ e tempestades típicas da estação."
+            else " O prognóstico sazonal INMET/INPE reforça atenção para episódios de ZCAS e tempestades típicas da estação."
         )
         paras = [
             (
-                f"@@Chegada oficial:@@ o verão começa em @@{ini_lbl}@@ e segue até @@{fim_lbl}@@. "
-                "Com dias mais longos e maior radiação solar, a estação em Rio das Ostras traz @@calor intenso, "
-                "alto índice UV@@ e @@pancadas de chuva com trovoadas@@, sobretudo entre a tarde e a noite."
+                f"**Chegada oficial:** o verão começa em @@{ini_lbl}@@ e segue até {fim_lbl}. "
+                "Com dias mais longos e maior radiação solar, a estação em Rio das Ostras traz calor intenso, "
+                "alto índice UV e pancadas de chuva com trovoadas, sobretudo entre a tarde e a noite."
             ),
             (
-                f"@@Cenário da estação:@@ espere tardes muito quentes e abafadas intercaladas com mudanças rápidas no tempo.{enos_clause}"
+                f"**Cenário da estação:** espere tardes muito quentes e abafadas intercaladas com mudanças rápidas no tempo.{enos_clause}"
             ),
             (
-                "@@Dicas de saúde e bem-estar:@@ hidrate-se ao longo de todo o dia, evite exercícios físicos ao ar livre "
-                "entre @@11h e 15h@@, use protetor solar, óculos escuros e roupas leves, e redobre o cuidado com "
-                "@@crianças, idosos e animais@@ nos dias de sensação térmica elevada."
+                "**Dicas de saúde e bem-estar:** hidrate-se ao longo de todo o dia, evite exercícios físicos ao ar livre "
+                "entre **11h e 15h**, use protetor solar, óculos escuros e roupas leves, e redobre o cuidado com "
+                "crianças, idosos e animais nos dias de sensação térmica elevada."
             ),
             (
-                "@@Orientações na cidade e na orla:@@ ao sinal de trovoadas, saia imediatamente da praia e de áreas abertas; "
-                "não enfrente ruas alagadas e acompanhe o @@nível do Rio Jundiá@@ e os alertas do portal. "
+                "**Orientações na cidade e na orla:** ao sinal de trovoadas, saia imediatamente da praia e de áreas abertas; "
+                "não enfrente ruas alagadas e acompanhe o nível do Rio Jundiá e os alertas do portal. "
                 "Em emergências, acione a @@Defesa Civil (199)@@ ou os @@Bombeiros (193)@@."
             ),
         ]
@@ -3456,23 +3460,23 @@ def generate_mudanca_estacao_cards(white_tpl_path, now_brt, notas_data, out_dir)
         title_lines = [f"CHEGADA DO OUTONO {ciclo}", "RIO DAS OSTRAS · DICAS E ORIENTAÇÕES"]
         paras = [
             (
-                f"@@Chegada oficial:@@ o outono começa em @@{ini_lbl}@@ e segue até @@{fim_lbl}@@. "
+                f"**Chegada oficial:** o outono começa em @@{ini_lbl}@@ e segue até {fim_lbl}. "
                 "Estação de transição entre o verão chuvoso e o inverno seco, marcada em Rio das Ostras por "
-                "@@dias ainda quentes@@, @@noites gradualmente mais amenas@@ e redução progressiva das chuvas."
+                "dias ainda quentes, noites gradualmente mais amenas e redução progressiva das chuvas."
             ),
             (
-                "@@O que observar na cidade:@@ aumentam as chances de @@nevoeiro ao amanhecer@@ na Rodovia Amaral Peixoto "
-                "e na região rural, além da chegada de @@frentes frias@@ que podem provocar ventos mais fortes de sul "
-                "e @@ressaca@@ nas praias oceânicas (Costazul e Mar do Norte)."
+                "**O que observar na cidade:** aumentam as chances de nevoeiro ao amanhecer na Rodovia Amaral Peixoto "
+                "e na região rural, além da chegada de frentes frias que podem provocar ventos mais fortes de sul "
+                "e ressaca nas praias oceânicas (Costazul e Mar do Norte)."
             ),
             (
-                "@@Dicas de saúde e bem-estar:@@ mantenha a hidratação mesmo nos dias mais frescos, lave as narinas "
-                "com soro fisiológico quando o ar ficar mais seco e redobre o cuidado com @@mudanças bruscas de temperatura@@ "
+                "**Dicas de saúde e bem-estar:** mantenha a hidratação mesmo nos dias mais frescos, lave as narinas "
+                "com soro fisiológico quando o ar ficar mais seco e redobre o cuidado com mudanças bruscas de temperatura "
                 "entre o fim da tarde e a madrugada."
             ),
             (
-                "@@Orientações na cidade e no mar:@@ em dias de nevoeiro, reduza a velocidade e use farol baixo; "
-                "acompanhe os @@avisos da Marinha (Área Delta)@@ antes de navegar ou pescar e confira diariamente "
+                "**Orientações na cidade e no mar:** em dias de nevoeiro, reduza a velocidade e use farol baixo; "
+                "acompanhe os avisos da Marinha (Área Delta) antes de navegar ou pescar e confira diariamente "
                 "a previsão no portal. Emergências: @@Defesa Civil (199)@@."
             ),
         ]
@@ -3481,22 +3485,22 @@ def generate_mudanca_estacao_cards(white_tpl_path, now_brt, notas_data, out_dir)
         title_lines = [f"CHEGADA DO INVERNO {ciclo}", "RIO DAS OSTRAS · DICAS E ORIENTAÇÕES"]
         paras = [
             (
-                f"@@Chegada oficial:@@ o inverno começa em @@{ini_lbl}@@ e segue até @@{fim_lbl}@@. "
-                "Com dias mais curtos e menos chuva, Rio das Ostras registra @@manhãs e noites frias@@ — especialmente "
-                "na @@região rural (Cantagalo e Rocha Leão)@@ — e tardes geralmente ensolaradas e mais secas."
+                f"**Chegada oficial:** o inverno começa em @@{ini_lbl}@@ e segue até {fim_lbl}. "
+                "Com dias mais curtos e menos chuva, Rio das Ostras registra manhãs e noites frias — especialmente "
+                "na **região rural (Cantagalo e Rocha Leão)** — e tardes geralmente ensolaradas e mais secas."
             ),
             (
-                "@@Sistemas típicos da estação:@@ a passagem de @@frentes frias e massas de ar polar@@ provoca quedas "
-                "de temperatura, ventos de sul/sudoeste e @@episódios de mar agitado e ressaca@@ na orla, "
+                "**Sistemas típicos da estação:** a passagem de frentes frias e massas de ar polar provoca quedas "
+                "de temperatura, ventos de sul/sudoeste e episódios de mar agitado e ressaca na orla, "
                 "além de períodos de baixa umidade do ar à tarde."
             ),
             (
-                "@@Dicas de saúde e bem-estar:@@ agasalhe-se bem nas primeiras horas do dia e à noite, beba bastante água "
-                "para compensar o ar mais seco, mantenha ambientes ventilados e dê atenção especial a @@crianças, idosos "
-                "e pessoas com doenças respiratórias@@."
+                "**Dicas de saúde e bem-estar:** agasalhe-se bem nas primeiras horas do dia e à noite, beba bastante água "
+                "para compensar o ar mais seco, mantenha ambientes ventilados e dê atenção especial a crianças, idosos "
+                "e pessoas com doenças respiratórias."
             ),
             (
-                "@@Orientações e prevenção:@@ o tempo mais seco aumenta o risco de @@incêndios em vegetação@@ — não faça "
+                "**Orientações e prevenção:** o tempo mais seco aumenta o risco de incêndios em vegetação — não faça "
                 "queimadas nem descarte bitucas em terrenos ou rodovias. Na orla, respeite os avisos de ressaca da "
                 "Marinha. Emergências: @@Bombeiros (193)@@ e @@Defesa Civil (199)@@."
             ),
@@ -3506,23 +3510,23 @@ def generate_mudanca_estacao_cards(white_tpl_path, now_brt, notas_data, out_dir)
         title_lines = [f"CHEGADA DA PRIMAVERA {ciclo}", "RIO DAS OSTRAS · DICAS E ORIENTAÇÕES"]
         paras = [
             (
-                f"@@Chegada oficial:@@ a primavera começa em @@{ini_lbl}@@ e segue até @@{fim_lbl}@@. "
-                "Marca a transição para o período quente e úmido, trazendo em Rio das Ostras @@elevação gradual "
-                "das temperaturas@@, dias mais longos e o @@retorno progressivo das pancadas de chuva@@."
+                f"**Chegada oficial:** a primavera começa em @@{ini_lbl}@@ e segue até {fim_lbl}. "
+                "Marca a transição para o período quente e úmido, trazendo em Rio das Ostras elevação gradual "
+                "das temperaturas, dias mais longos e o retorno progressivo das pancadas de chuva."
             ),
             (
-                "@@O que observar na cidade:@@ são comuns @@ventos moderados a fortes de nordeste@@ na orla e "
-                "@@temporais de transição@@ com raios, rajadas de vento e eventual granizo isolado quando frentes frias "
+                "**O que observar na cidade:** são comuns ventos moderados a fortes de nordeste na orla e "
+                "temporais de transição com raios, rajadas de vento e eventual granizo isolado quando frentes frias "
                 "encontram o ar mais aquecido."
             ),
             (
-                "@@Dicas de saúde e prevenção:@@ retome o uso diário de @@protetor solar@@ com a subida do índice UV, "
-                "mantenha boa hidratação e aproveite o início da estação para fazer a @@limpeza de calhas, ralos e telhados@@ "
+                "**Dicas de saúde e prevenção:** retome o uso diário de protetor solar com a subida do índice UV, "
+                "mantenha boa hidratação e aproveite o início da estação para fazer a limpeza de calhas, ralos e telhados "
                 "antes do período mais chuvoso."
             ),
             (
-                "@@Orientações de segurança:@@ em dias de ventania ou trovoadas, evite abrigo sob árvores e estruturas "
-                "metálicas, recolha objetos soltos em varandas e acompanhe os @@alertas do INMET e da Marinha@@ no portal. "
+                "**Orientações de segurança:** em dias de ventania ou trovoadas, evite abrigo sob árvores e estruturas "
+                "metálicas, recolha objetos soltos em varandas e acompanhe os alertas do INMET e da Marinha no portal. "
                 "Emergências: @@Defesa Civil (199)@@ e @@Bombeiros (193)@@."
             ),
         ]
