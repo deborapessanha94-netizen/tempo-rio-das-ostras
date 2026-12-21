@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "20/12/2026 21:55",
-  "atualizacao_iso": "2026-12-20T21:55:34.986212-03:00",
+  "atualizacao_brt": "20/12/2026 22:33",
+  "atualizacao_iso": "2026-12-20T22:33:19.309350-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-20&modo=ehf",
@@ -8,7 +8,7 @@
     "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
   },
   "agora": {
-    "ic_rede_c": 26.3,
+    "ic_rede_c": 26.1,
     "temp_rede_c": 25.0,
     "ur_rede_pct": 92,
     "sensacao_rede_c": 30.4,
@@ -55,7 +55,7 @@
         "cor_pico_hoje": "#991B1B",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-20 21:48:39",
+        "ultima_leitura": "2026-12-20 22:08:38",
         "lat": -22.440357,
         "lon": -41.953913
       },
@@ -64,7 +64,7 @@
         "nome": "Escola Jacinto (Costazul)",
         "temp_c": 25.4,
         "ur_pct": 94,
-        "sensacao_c": 31.3,
+        "sensacao_c": 31.4,
         "ic_c": 26.6,
         "ic_max_hoje": 48.5,
         "hora_ic_max_hoje": "10:59",
@@ -76,17 +76,17 @@
         "cor_pico_hoje": "#991B1B",
         "faixa": "Conforto Térmico (< 27°C)",
         "cor_hex": "#10B981",
-        "ultima_leitura": "2026-12-20 21:48:54",
+        "ultima_leitura": "2026-12-20 22:08:38",
         "lat": -22.527074,
         "lon": -41.957646
       },
       {
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
-        "temp_c": 25.7,
+        "temp_c": 25.5,
         "ur_pct": 87,
-        "sensacao_c": 30.7,
-        "ic_c": 27.2,
+        "sensacao_c": 30.4,
+        "ic_c": 26.8,
         "ic_max_hoje": 42.2,
         "hora_ic_max_hoje": "10:39",
         "temp_max_hoje": 34.9,
@@ -95,9 +95,9 @@
         "ur_pico_ic_hoje": 60,
         "faixa_pico_hoje": "Muito Alto · COR (40–44°C)",
         "cor_pico_hoje": "#DC2626",
-        "faixa": "Cuidado (27–32°C)",
-        "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-20 21:49:03",
+        "faixa": "Conforto Térmico (< 27°C)",
+        "cor_hex": "#10B981",
+        "ultima_leitura": "2026-12-20 22:08:35",
         "lat": -22.531291,
         "lon": -41.957444
       }
@@ -1038,7 +1038,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-20 21:55"
+    "captura_brt": "2026-12-20 22:33"
   },
   "previsao_8dias_calor": [
     {
