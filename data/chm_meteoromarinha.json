@@ -14,21 +14,21 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-21T02:47:46Z",
-  "atualizado_em_brt": "20/12/2026 23:47 BRT",
+  "atualizado_em_utc": "2026-12-21T03:23:04Z",
+  "atualizado_em_brt": "21/12/2026 00:23 BRT",
   "emissao_utc": "2026-12-21T02:28:00Z",
   "emissao_brt": "20/12/2026 23:28 BRT",
   "validade_24h_inicio_utc": "2026-12-21T12:00:00Z",
   "validade_24h_fim_utc": "2026-12-22T12:00:00Z",
   "validade_24h_inicio_brt": "21/12/2026 09:00 BRT",
   "validade_24h_fim_brt": "22/12/2026 09:00 BRT",
-  "idade_horas": 0.3,
+  "idade_horas": 0.9,
   "vencido": false,
   "desatualizado": false,
   "boletim_atual": {
     "emissao_utc": "2026-12-21T02:28:00Z",
     "emissao_brt": "20/12/2026 23:28 BRT",
-    "idade_horas": 0.3,
+    "idade_horas": 0.9,
     "validade_24h": {
       "codigo_utc": "211200Z até 221200Z",
       "inicio_utc": "2026-12-21T12:00:00Z",
@@ -306,7 +306,7 @@
     "referencias": {
       "avisos_delta_ativos": 0,
       "open_meteo_onda_24h_min_m": 0.58,
-      "open_meteo_onda_24h_max_m": 0.72,
+      "open_meteo_onda_24h_max_m": 0.66,
       "boletim_vento_max_kmh": null,
       "boletim_rajada_max_kmh": null
     },
