@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-21T09:05:04Z",
-  "atualizado_em_brt": "21/12/2026 06:05 BRT",
+  "atualizado_em_utc": "2026-12-21T14:18:22Z",
+  "atualizado_em_brt": "21/12/2026 11:18 BRT",
   "emissao_utc": "2026-12-21T08:34:00Z",
   "emissao_brt": "21/12/2026 05:34 BRT",
-  "idade_horas": 0.5,
+  "idade_horas": 5.7,
   "horizonte": {
     "inicio_utc": "2026-12-21T03:00:00Z",
     "fim_utc": "2026-12-25T21:00:00Z",
@@ -951,8 +951,8 @@
     "status": "converge",
     "rotulo": "Convergência entre CHM (WW3), Open-Meteo Marine e CPTEC WW3",
     "referencias": {
-      "open_meteo_onda_24h_max_m": 0.66,
-      "open_meteo_onda_72h_max_m": 1.14,
+      "open_meteo_onda_24h_max_m": 0.62,
+      "open_meteo_onda_72h_max_m": 1.16,
       "open_meteo_periodo_24h_medio_s": 5.7,
       "cptec_ww3_ondas": "1,2 a 1,5 m",
       "cptec_ww3_periodo": "8 a 10 s",
@@ -962,6 +962,6 @@
       "mare_max_hoje_m": 1.44
     },
     "divergencias": [],
-    "resumo": "As fontes marítimas convergem para as próximas 24–72h: CHM WW3/ICON prevê ondas de 0.8 a 1.0 m em 24h (até 1.7 m em 72h, predomínio de SE) e vento até 9.0 nós (16.7 km/h), em sintonia com Open-Meteo Marine (24h até 0.66 m) e CPTEC WW3 (1,2 a 1,5 m). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~6 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
+    "resumo": "As fontes marítimas convergem para as próximas 24–72h: CHM WW3/ICON prevê ondas de 0.8 a 1.0 m em 24h (até 1.7 m em 72h, predomínio de SE) e vento até 9.0 nós (16.7 km/h), em sintonia com Open-Meteo Marine (24h até 0.62 m) e CPTEC WW3 (1,2 a 1,5 m). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~6 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
   }
 }
