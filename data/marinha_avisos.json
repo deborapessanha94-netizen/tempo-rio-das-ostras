@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "20/12/2026 às 20:57h BRT",
-  "atualizacao_utc": "2026-12-20T23:57:26.718887+00:00",
+  "atualizacao_brt": "20/12/2026 às 21:12h BRT",
+  "atualizacao_utc": "2026-12-21T00:12:03.994290+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 2,
   "avisos_ativos": [],
@@ -290,12 +290,12 @@
       "00HMG (00 UTC)",
       "12HMG (12 UTC)"
     ],
-    "carta_atual_arquivo": "INMET_2026121812.png",
-    "carta_atual_horario": "18/12 12 UTC",
-    "carta_atual_emitida_utc": "2026-12-18T12:00:00+00:00",
-    "idade_horas": 60.0,
-    "desatualizada": true,
-    "desatualizada_24h": true,
+    "carta_atual_arquivo": "INMET_2026122012.png",
+    "carta_atual_horario": "20/12 12 UTC",
+    "carta_atual_emitida_utc": "2026-12-20T12:00:00+00:00",
+    "idade_horas": 12.2,
+    "desatualizada": false,
+    "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
     "frente_fria_recente_rj_delta": false,
     "cavado_litoral_rj": true,
@@ -327,6 +327,11 @@
       {
         "via": "direto",
         "host": "www.marinha.mil.br",
+        "resultado": "HTTP 404"
+      },
+      {
+        "via": "direto",
+        "host": "www.marinha.mil.br",
         "resultado": "ok"
       },
       {
@@ -335,12 +340,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-20T23:57:26Z",
-    "atualizado_em_brt": "20/12/2026 20:57 BRT",
+    "atualizado_em_utc": "2026-12-21T00:12:03Z",
+    "atualizado_em_brt": "20/12/2026 21:12 BRT",
     "horario_carta_atual_utc": "2026-12-20T12:00:00Z",
     "horario_carta_atual_brt": "20/12/2026 09:00 BRT",
     "horario_carta_atual_rotulo": "20/12 12 UTC",
-    "idade_horas": 12.0,
+    "idade_horas": 12.2,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -354,7 +359,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-20T12:00:00Z",
       "horario_brt": "20/12/2026 09:00 BRT",
-      "idade_horas": 12.0,
+      "idade_horas": 12.2,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 165076,
@@ -488,7 +493,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-20T00:00:00Z",
       "horario_brt": "19/12/2026 21:00 BRT",
-      "idade_horas": 24.0,
+      "idade_horas": 24.2,
       "desatualizada": true,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 162111,
@@ -627,9 +632,9 @@
       "chm_horario": "20/12 12 UTC",
       "inmet_emitida_utc": "2026-12-20T12:00:00+00:00",
       "chm_emitida_utc": "2026-12-20T12:00:00Z",
-      "inmet_idade_horas": 60.0,
-      "chm_idade_horas": 12.0,
-      "inmet_desatualizada": true,
+      "inmet_idade_horas": 12.2,
+      "chm_idade_horas": 12.2,
+      "inmet_desatualizada": false,
       "chm_desatualizada": false,
       "defasagem_ciclos_horas": 0.0,
       "muda_leitura_12_24h": true,
@@ -650,9 +655,9 @@
     "chm_horario": "20/12 12 UTC",
     "inmet_emitida_utc": "2026-12-20T12:00:00+00:00",
     "chm_emitida_utc": "2026-12-20T12:00:00Z",
-    "inmet_idade_horas": 60.0,
-    "chm_idade_horas": 12.0,
-    "inmet_desatualizada": true,
+    "inmet_idade_horas": 12.2,
+    "chm_idade_horas": 12.2,
+    "inmet_desatualizada": false,
     "chm_desatualizada": false,
     "defasagem_ciclos_horas": 0.0,
     "muda_leitura_12_24h": true,
@@ -684,14 +689,14 @@
       "referencias": {
         "avisos_delta_ativos": 0,
         "open_meteo_onda_24h_min_m": 0.58,
-        "open_meteo_onda_24h_max_m": 0.82,
+        "open_meteo_onda_24h_max_m": 0.72,
         "boletim_vento_max_kmh": null,
         "boletim_rajada_max_kmh": null
       },
       "divergencias": [
-        "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.6–0.8 m)."
+        "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.6–0.7 m)."
       ],
-      "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.6–0.8 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
+      "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.6–0.7 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
     }
   }
 }

@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-20T23:54:45Z",
-  "atualizado_em_brt": "20/12/2026 20:54 BRT",
+  "atualizado_em_utc": "2026-12-21T00:12:03Z",
+  "atualizado_em_brt": "20/12/2026 21:12 BRT",
   "emissao_utc": "2026-12-20T08:29:00Z",
   "emissao_brt": "20/12/2026 05:29 BRT",
-  "idade_horas": 15.4,
+  "idade_horas": 15.7,
   "horizonte": {
     "inicio_utc": "2026-12-20T03:00:00Z",
     "fim_utc": "2026-12-24T21:00:00Z",
@@ -951,19 +951,19 @@
     "status": "diverge",
     "rotulo": "Divergência entre fontes marítimas (peso à Marinha/CHM)",
     "referencias": {
-      "open_meteo_onda_24h_max_m": 0.82,
-      "open_meteo_onda_72h_max_m": 0.92,
-      "open_meteo_periodo_24h_medio_s": 5.2,
+      "open_meteo_onda_24h_max_m": 0.72,
+      "open_meteo_onda_72h_max_m": 0.82,
+      "open_meteo_periodo_24h_medio_s": 5.3,
       "cptec_ww3_ondas": "1,2 a 1,5 m",
       "cptec_ww3_periodo": "8 a 10 s",
       "cptec_ww3_direcao": "SE / E (Sudeste / Leste)",
       "chm_meteoromarinha_onda_24h_max_m": 1.5,
       "avisos_delta_ativos": 0,
-      "mare_max_hoje_m": 1.38
+      "mare_max_hoje_m": 1.44
     },
     "divergencias": [
-      "Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.6 m × Open-Meteo até 0.9 m)."
+      "Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.6 m × Open-Meteo até 0.8 m)."
     ],
-    "resumo": "Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.6 m × Open-Meteo até 0.9 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
+    "resumo": "Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.6 m × Open-Meteo até 0.8 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
   }
 }
