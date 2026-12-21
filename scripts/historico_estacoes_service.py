@@ -503,7 +503,7 @@ def fetch_cemaden_station_history(pcd_id="18789"):
     Busca o historico horario oficial da PCD CEMADEN (PCD 18789 Palmital / Casimiro-Ostras)
     convertendo UTC para BRT (UTC-3) e agrupando por data_iso e hora.
     """
-    hours_needed = max(3500, ((date.today() - START_DATE).days + 7) * 24)
+    hours_needed = max(3500, ((datetime.now(BRT).date() - START_DATE).days + 7) * 24)
     data = None
     for hrs_try, to_sec in ((hours_needed, 28), (3200, 22), (2400, 18)):
         url = f"https://mapservices.cemaden.gov.br/MapaInterativoWS/resources/horario/{pcd_id}/{hrs_try}"
@@ -599,7 +599,7 @@ def fetch_open_meteo_reference(start_dt, end_dt):
             }
 
     # 1. Historico completo via Archive API (cobre Agosto, Setembro, Outubro, Novembro...)
-    today_local = date.today()
+    today_local = datetime.now(BRT).date()
     archive_end = min(end_dt, today_local - timedelta(days=2))
     if start_dt <= archive_end:
         arch_url = (

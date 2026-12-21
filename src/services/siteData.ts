@@ -6,6 +6,7 @@ import {
 } from './liveTelemetry';
 import { normalizeLiveInmetAlerts, reconcileLiveRainConsensus } from './liveRainConsensus';
 import { calibrateOpenMeteoHourlyToBoletim } from './forecastHarmonizer';
+import { parseTimestampBrtOrUtcMs } from './timezoneUtils';
 import type { HeatIndicesDataset } from './heatIndex';
 import type { WindRoseDataset, WindSampleRaw } from './windRose';
 
@@ -877,9 +878,7 @@ const RAW_REPO_DATA_BASE =
   'https://raw.githubusercontent.com/deborapessanha94-netizen/tempo-rio-das-ostras/main';
 
 function parseIsoMs(val?: string | null): number {
-  if (!val) return 0;
-  const ms = Date.parse(val);
-  return Number.isNaN(ms) ? 0 : ms;
+  return parseTimestampBrtOrUtcMs(val);
 }
 
 async function fetchLatestRepoJson<T>(
@@ -923,13 +922,7 @@ export async function fetchInmetAvisosLive(): Promise<InmetAviso[] | null> {
 }
 
 function parseBrOrIsoMs(val?: string | null): number {
-  if (!val) return 0;
-  const s = String(val).trim();
-  const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
-  if (m) return Date.parse(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}:00-03:00`) || 0;
-  const mIso = s.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2})$/);
-  if (mIso) return Date.parse(`${mIso[1]}T${mIso[2]}-03:00`) || 0;
-  return parseIsoMs(s);
+  return parseTimestampBrtOrUtcMs(val);
 }
 
 export async function fetchBoletimMetaLive(): Promise<BoletimMetadata | null> {

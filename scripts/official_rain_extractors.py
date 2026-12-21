@@ -99,8 +99,20 @@ def _fetch_bytes(url, headers=None, timeout=14, retries=3):
     raise last_err
 
 
-def _fetch_json(url, headers=None, timeout=14):
-    return json.loads(_fetch_bytes(url, headers=headers, timeout=timeout).decode("utf-8"))
+def _build_optional_proxy_url(target_url: str):
+    proxy_base = os.environ.get("INEA_PROXY_URL", "").strip()
+    if not proxy_base:
+        return None
+    import urllib.parse as _up
+    quoted = _up.quote(target_url, safe="")
+    if "{url}" in proxy_base:
+        return proxy_base.replace("{url}", quoted)
+    sep = "&url=" if "?" in proxy_base else "?url="
+    return f"{proxy_base}{sep}{quoted}"
+
+
+def _fetch_json(url, headers=None, timeout=14, retries=3):
+    return json.loads(_fetch_bytes(url, headers=headers, timeout=timeout, retries=retries).decode("utf-8"))
 
 
 def _ocr_stitched(crops_list):
@@ -514,10 +526,26 @@ def extract_inmet_cosmo_meteograma(img_dir, data_dir):
     ]
 
     cache_json = Path(data_dir) / "inmet_cosmo_cache.json"
+    direct_timed_out = False
     for d_str, rodada in candidates:
         url = f"https://apiprevmet3.inmet.gov.br/meteograma/3304524/{d_str}/{rodada}"
+        payload = None
+        if not direct_timed_out:
+            try:
+                payload = _fetch_json(url, timeout=8, retries=1)
+            except Exception as _exc_dir:
+                if "timed out" in str(_exc_dir).lower():
+                    direct_timed_out = True
+        if payload is None:
+            purl = _build_optional_proxy_url(url)
+            if purl:
+                try:
+                    payload = _fetch_json(purl, timeout=12, retries=1)
+                except Exception:
+                    payload = None
         try:
-            payload = _fetch_json(url, timeout=12)
+            if payload is None:
+                continue
             b64_str = payload.get("base64") if isinstance(payload, dict) else (payload[0].get("base64") if isinstance(payload, list) and payload else None)
             if not b64_str:
                 continue
@@ -595,15 +623,24 @@ _VIME_BINS = {
 }
 
 
-def _fetch_vime_json_retry(url, timeout=16, retries=3):
+def _fetch_vime_json_retry(url, timeout=12, retries=2):
+    """Busca JSON da apivime.inmet.gov.br sem retries aninhados (evita 3x3=9 tentativas) e com fallback de proxy."""
     last_err = None
-    for att in range(retries):
+    purl = _build_optional_proxy_url(url)
+    eff_retries = 1 if purl else retries
+    eff_timeout = min(timeout, 8) if purl else timeout
+    for att in range(eff_retries):
         try:
-            return _fetch_json(url, headers=VIME_HEADERS, timeout=timeout)
+            return _fetch_json(url, headers=VIME_HEADERS, timeout=eff_timeout, retries=1)
         except Exception as exc:
             last_err = exc
-            if att < retries - 1:
+            if att < eff_retries - 1:
                 time.sleep(0.9 + 0.8 * att)
+    if purl:
+        try:
+            return _fetch_json(purl, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=min(timeout, 12), retries=1)
+        except Exception as exc_p:
+            last_err = exc_p
     raise last_err
 
 
@@ -1002,22 +1039,30 @@ def extract_inmet_vime_data(data_dir):
     today_iso = now_brt.strftime("%Y-%m-%d")
     init_c28 = None
     init_c7 = None
+    vime_unreachable = False
+    vime_err_txt = None
     try:
-        inits28 = _fetch_vime_json_retry("https://apivime.inmet.gov.br/inicializacao/COSMO2P8/SE-RJ/prec24h", timeout=12, retries=3)
+        inits28 = _fetch_vime_json_retry("https://apivime.inmet.gov.br/inicializacao/COSMO2P8/SE-RJ/prec24h", timeout=9, retries=2)
         if inits28:
             init_c28 = max(inits28, key=lambda x: str(x.get("sigla", "")))["sigla"]
-    except Exception:
-        pass
+    except Exception as _e28:
+        vime_err_txt = str(_e28)[:180]
     try:
-        inits7 = _fetch_vime_json_retry("https://apivime.inmet.gov.br/inicializacao/COSMO7/SE/prec24h", timeout=12, retries=3)
+        inits7 = _fetch_vime_json_retry("https://apivime.inmet.gov.br/inicializacao/COSMO7/SE/prec24h", timeout=9, retries=2)
         if inits7:
             init_c7 = max(inits7, key=lambda x: str(x.get("sigla", "")))["sigla"]
-    except Exception:
-        pass
+    except Exception as _e7:
+        vime_err_txt = vime_err_txt or str(_e7)[:180]
+
+    # Circuit-breaker: se os dois endpoints de inicialização falharam com bloqueio/timeout, não desperdiça 10 probes extras
+    if not init_c28 and not init_c7 and vime_err_txt:
+        err_l = vime_err_txt.lower()
+        if any(tok in err_l for tok in ("timed out", "403", "forbidden", "connection refused", "unreachable")):
+            vime_unreachable = True
 
     # Fallback determinístico de rodada caso /inicializacao/ falhe transitoriamente
     now_utc = datetime.now(timezone.utc)
-    if not init_c28 or not init_c7:
+    if (not vime_unreachable) and (not init_c28 or not init_c7):
         for hrs_back in (0, 6, 12, 18, 24):
             dt_cand = now_utc - timedelta(hours=hrs_back)
             hh = "12:00" if dt_cand.hour >= 12 else "00:00"
@@ -1634,6 +1679,23 @@ def extract_inmet_vime_data(data_dir):
             pass
     elif cached and cached.get("disponivel"):
         cached["cached_fallback"] = True
+        cached["status_coleta"] = "degraded_cache"
+        cached["ultima_tentativa_utc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+        cached["ultima_tentativa_brt"] = now_brt.strftime("%d/%m/%Y %H:%M BRT")
+        if vime_err_txt:
+            cached["erro_coleta"] = vime_err_txt
+        if cached.get("atualizado_em_brt"):
+            try:
+                _dt_c = datetime.strptime(str(cached["atualizado_em_brt"])[:16], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+                _age_h = round(max(0.0, (now_brt - _dt_c).total_seconds() / 3600.0), 1)
+                cached["idade_horas"] = _age_h
+                cached["desatualizado"] = _age_h > 14.0
+            except Exception:
+                cached["desatualizado"] = True
+        try:
+            vime_path.write_text(json.dumps(cached, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:
+            pass
         return cached
     return result
 

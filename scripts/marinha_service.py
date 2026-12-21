@@ -1305,8 +1305,9 @@ def build_orla_e_tabua_dataset():
     """Gera datasets sincronizados de Tábua de Marés e Condições da Orla"""
     marinha_info = fetch_marinha_avisos()
 
-    today_str = datetime.now().strftime("%Y-%m-%d")
-    today_dt = datetime.now()
+    brt_tz = timezone(timedelta(hours=-3))
+    today_dt = datetime.now(brt_tz)
+    today_str = today_dt.strftime("%Y-%m-%d")
 
     # Monta Tábua de Marés para 7 dias a partir de hoje
     tabua_dias = []
@@ -1344,7 +1345,8 @@ def build_orla_e_tabua_dataset():
         "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
         "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
         "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-        "atualizado_em": datetime.now().isoformat(),
+        "atualizado_em": today_dt.isoformat(timespec="seconds"),
+        "atualizado_em_utc": today_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "proxima_mare": prox_mare,
         "dias": tabua_dias
     }

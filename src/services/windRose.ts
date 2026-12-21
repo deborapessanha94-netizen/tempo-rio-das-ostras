@@ -1,4 +1,5 @@
 import type { AcumuladosDataset, OpenMeteoData } from './siteData';
+import { getBrtDateParts } from './timezoneUtils';
 
 export interface WindSampleRaw {
   dt_iso: string;
@@ -167,19 +168,13 @@ export function degToCardinal16Pt(deg: number | null | undefined): string {
 }
 
 function getBrtDatePartsNow(): { dateIso: string; brtStr: string; hhmm: string; mesRef: string; brShort: string } {
-  const d = new Date(Date.now() - 3 * 3600 * 1000);
-  const yyyy = d.getUTCFullYear();
-  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
-  const dd = String(d.getUTCDate()).padStart(2, '0');
-  const hh = String(d.getUTCHours()).padStart(2, '0');
-  const mi = String(d.getUTCMinutes()).padStart(2, '0');
-  const ss = String(d.getUTCSeconds()).padStart(2, '0');
+  const p = getBrtDateParts(Date.now());
   return {
-    dateIso: `${yyyy}-${mm}-${dd}`,
-    brShort: `${dd}/${mm}/${yyyy}`,
-    brtStr: `${dd}/${mm}/${yyyy} ${hh}:${mi}:${ss}`,
-    hhmm: `${hh}:${mi}`,
-    mesRef: `${MESES_PT[d.getUTCMonth()]}/${yyyy}`,
+    dateIso: p.dateIso,
+    brShort: p.brShort,
+    brtStr: p.brtStr,
+    hhmm: p.hhmm,
+    mesRef: `${MESES_PT[p.month - 1]}/${p.year}`,
   };
 }
 

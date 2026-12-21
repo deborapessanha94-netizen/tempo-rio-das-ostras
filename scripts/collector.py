@@ -184,7 +184,7 @@ def collect_all_stations():
 
                     # Ponto de referência: o momento da previsão / dia da previsão
                     # A contagem é feita retroativa (1, 4, 6, 12, 24, 36, 48 e 96 horas antes)
-                    ref_dt = buckets[-1][0] if buckets else datetime.now()
+                    ref_dt = buckets[-1][0] if buckets else datetime.now(timezone(timedelta(hours=-3))).replace(tzinfo=None)
                     
                     def calc_accum(hours_count):
                         window_sec = hours_count * 3600

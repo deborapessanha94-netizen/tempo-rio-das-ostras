@@ -8,7 +8,9 @@ import os
 import re
 import json
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+BRT = timezone(timedelta(hours=-3))
 
 NOTICIAS_URL = "https://portal.inmet.gov.br/noticias"
 OUTPUT_JSON = os.path.join(os.path.dirname(__file__), "..", "data", "inmet_noticias.json")
@@ -39,7 +41,7 @@ def fetch_inmet_noticias():
             link = m_link.group(1) if m_link else ""
             title_raw = m_title.group(1) if m_title else ""
             title = re.sub(r'<[^>]+>', '', title_raw).strip()
-            data_str = m_date.group(1) if m_date else datetime.now().strftime("%d/%m/%Y")
+            data_str = m_date.group(1) if m_date else datetime.now(BRT).strftime("%d/%m/%Y")
             
             if title and len(title) > 5:
                 # Normaliza link relativo
@@ -63,13 +65,13 @@ def fetch_inmet_noticias():
         noticias = [
             {
                 "titulo": "Previsão aponta avanço de frente fria e temporais com queda de temperatura no Sudeste",
-                "data": datetime.now().strftime("%d/%m/%Y"),
+                "data": datetime.now(BRT).strftime("%d/%m/%Y"),
                 "url": "https://portal.inmet.gov.br/noticias",
                 "relevancia_sudeste": True
             },
             {
                 "titulo": "Informativo Meteorológico Semanal: Ciclone e frente fria organizam canal de umidade",
-                "data": datetime.now().strftime("%d/%m/%Y"),
+                "data": datetime.now(BRT).strftime("%d/%m/%Y"),
                 "url": "https://portal.inmet.gov.br/noticias",
                 "relevancia_sudeste": True
             }
@@ -78,7 +80,8 @@ def fetch_inmet_noticias():
     result = {
         "orgao": "Instituto Nacional de Meteorologia - INMET",
         "portal_url": NOTICIAS_URL,
-        "coleta_iso": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "coleta_iso": datetime.now(BRT).isoformat(timespec="seconds"),
+        "coleta_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "total_noticias": len(noticias),
         "noticias": noticias
     }

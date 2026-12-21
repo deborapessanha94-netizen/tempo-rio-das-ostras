@@ -307,12 +307,49 @@ def compute_destaques_mes_key(now_brt, notas_data):
     return f"dmes_v1_{last_closed}_{nid}"
 
 
-def compute_estacao_key(now_brt):
-    import card_generators_6k as _cg
-    ev = _cg.resolve_season_change_window(now_brt)
-    if not ev:
+_SEASON_EVENTS_LIGHT_BRT = {
+    2026: [
+        ("outono", 3, 20),
+        ("inverno", 6, 21),
+        ("primavera", 9, 22),
+        ("verao", 12, 21),
+    ],
+    2027: [
+        ("outono", 3, 20),
+        ("inverno", 6, 21),
+        ("primavera", 9, 23),
+        ("verao", 12, 21),
+    ],
+    2028: [
+        ("outono", 3, 20),
+        ("inverno", 6, 20),
+        ("primavera", 9, 22),
+        ("verao", 12, 21),
+    ],
+}
+
+
+def compute_estacao_key(now_brt, days_before=2, days_after=10):
+    """Calcula a chave da janela de mudança de estação em stdlib puro (sem importar matplotlib/card_generators_6k)."""
+    today = now_brt.date() if hasattr(now_brt, "date") else now_brt
+    candidates = []
+    for yr in (today.year - 1, today.year, today.year + 1):
+        evs = _SEASON_EVENTS_LIGHT_BRT.get(yr) or [
+            ("outono", 3, 20),
+            ("inverno", 6, 21),
+            ("primavera", 9, 22),
+            ("verao", 12, 21),
+        ]
+        for slug, mo, dy in evs:
+            ev_date = datetime(yr, mo, dy).date()
+            delta = (today - ev_date).days
+            if -days_before <= delta <= days_after:
+                candidates.append((abs(delta), slug, yr))
+    if not candidates:
         return "est_v1_none"
-    return f"est_v1_{ev['slug']}_{ev['ano']}"
+    candidates.sort(key=lambda item: item[0])
+    _, slug, yr = candidates[0]
+    return f"est_v1_{slug}_{yr}"
 
 
 def compute_group_needs(old_manifest, slot, baln_data, boletim_data=None, force=False, skip_guard=False):

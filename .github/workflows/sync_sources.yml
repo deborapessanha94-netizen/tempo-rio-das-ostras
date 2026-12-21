@@ -83,7 +83,7 @@ jobs:
           python scripts/cptec_monitoramento_brasil_service.py --min-interval-hours 6 || true
           python scripts/sync_inmet_luas.py || true
           python scripts/collector.py --skip-auto-bulletin || true
-          python scripts/auto_bulletin.py
+          python scripts/auto_bulletin.py || echo "::warning::auto_bulletin.py encerrou com falha; publicando demais fontes coletadas com sucesso"
 
       - name: Verificar e Recuperar Imagens Diárias 6K (Caso Janela 06h/18h ou Carta Sinótica Tenha Mudado)
         id: img_guard
@@ -92,7 +92,7 @@ jobs:
           INEA_PROXY_URL: ${{ secrets.INEA_PROXY_URL }}
         run: |
           python scripts/inmet_carta_service.py --update-json || true
-          python scripts/publish_daily_images_site.py --check-guard-only --turno=auto
+          python scripts/publish_daily_images_site.py --check-guard-only --turno=auto || echo "should_run=false" >> "$GITHUB_OUTPUT"
 
       - name: Gerar Imagens Diárias Pendentes (Auto-Recuperação)
         if: steps.img_guard.outputs.should_run == 'true'

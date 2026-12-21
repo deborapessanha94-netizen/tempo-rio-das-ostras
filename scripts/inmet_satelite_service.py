@@ -158,16 +158,19 @@ def _fetch_json_resilient(url: str, ctx, timeout: int = 20, retries: int = 2):
 
     last_err = None
     for via, cand in candidates:
-        for att in range(retries):
+        # Quando existe proxy configurado, falha rápido na rota direta (bloqueio de IP de nuvem sempre dá timeout)
+        eff_retries = 1 if (via == "direto" and proxy_url) else retries
+        eff_timeout = min(timeout, 8) if (via == "direto" and proxy_url) else timeout
+        for att in range(eff_retries):
             try:
                 socket.getaddrinfo = _ipv4_first
                 req = urllib.request.Request(cand, headers=REQ_HEADERS)
-                with urllib.request.urlopen(req, context=ctx, timeout=timeout) as resp:
+                with urllib.request.urlopen(req, context=ctx, timeout=eff_timeout) as resp:
                     raw = resp.read()
                     return json.loads(raw.decode("utf-8", errors="replace")), via
             except Exception as exc:
                 last_err = exc
-                if att + 1 < retries:
+                if att + 1 < eff_retries:
                     time.sleep(1.2 * (att + 1))
             finally:
                 socket.getaddrinfo = orig_getaddrinfo
@@ -816,8 +819,15 @@ def _degrade_existing_cache(err_msg: str, now_utc: datetime) -> dict:
             cached["erro_coleta"] = str(err_msg)[:300]
             cached["ultima_tentativa_utc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
             cached["ultima_tentativa_brt"] = now_brt.strftime("%d/%m/%Y %H:%M BRT")
-            # Recalcula idade real das imagens em cache
+            # Recalcula idade real das imagens em cache (top-level e por canal)
             max_age = 0.0
+            ref_age = None
+            if cached.get("horario_imagem_utc"):
+                try:
+                    dt_ref = datetime.strptime(cached["horario_imagem_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                    ref_age = round(max(0.0, (now_utc - dt_ref).total_seconds() / 60.0), 1)
+                except Exception:
+                    ref_age = None
             for p in (cached.get("parametros") or {}).values():
                 if isinstance(p, dict) and p.get("horario_utc"):
                     try:
@@ -829,14 +839,22 @@ def _degrade_existing_cache(err_msg: str, now_utc: datetime) -> dict:
                         max_age = max(max_age, age)
                     except Exception:
                         pass
+            if ref_age is None and max_age > 0:
+                ref_age = max_age
+            if ref_age is not None:
+                max_age = max(max_age, ref_age)
+            age_h = int(max_age // 60)
+            age_rem_m = int(round(max_age % 60))
+            age_human = f"{age_h}h {age_rem_m:02d}min" if age_h >= 1 else f"{max_age:.0f} min"
             cached["desatualizado"] = True
+            cached["idade_minutos"] = ref_age if ref_age is not None else max_age
             cached["idade_max_minutos"] = max_age
             cached["resumo_observacional"] = {
                 **(cached.get("resumo_observacional") or {}),
                 "observacao_atual_valida": False,
-                "aviso_desatualizado": f"Falha na coleta mais recente do satélite ({str(err_msg)[:120]}); exibindo última imagem em cache (idade ~{max_age:.0f} min) apenas como referência.",
+                "aviso_desatualizado": f"Falha na coleta mais recente do satélite ({str(err_msg)[:120]}); exibindo última imagem em cache (idade ~{age_human}) apenas como referência.",
                 "comparacao_modelos_1_3h": "indisponivel_cache_antigo",
-                "texto_resumo": f"Coleta do satélite GOES-19/INMET temporariamente indisponível ({str(err_msg)[:100]}). Mantida a última imagem válida em cache (~{max_age:.0f} min), sem uso como nowcast imediato.",
+                "texto_resumo": f"Coleta do satélite GOES-19/INMET temporariamente indisponível ({str(err_msg)[:100]}). Mantida a última imagem válida em cache (~{age_human}), sem uso como nowcast imediato.",
             }
             OUT_JSON.write_text(json.dumps(cached, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"[INMET SATELITE] Cache preservado em modo degraded_cache: {err_msg}")

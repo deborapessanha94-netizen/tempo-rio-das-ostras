@@ -953,7 +953,7 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
     fonte_tag = "INMET" if is_inmet else "CHM"
     fonte_label = "INMET (Análise Sinótica Oficial)" if is_inmet else "CHM (Marinha do Brasil)"
     header_label = f"Carta Sinótica {fonte_tag} - {hh}HMG {iso_part}".strip()
-    safe_date = (data_carta or datetime.now().strftime("%d/%m/%Y")).replace("/", "_")
+    safe_date = (data_carta or datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y")).replace("/", "_")
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1779,7 +1779,7 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
     box_png, proprias = _render_inea_proprias_box_3x(balneabilidade_data)
     boletim_num = (balneabilidade_data or {}).get("boletim_numero") or ""
     data_curta = str((balneabilidade_data or {}).get("data_boletim_curta") or "")
-    safe_date = (data_curta or datetime.now().strftime("%d/%m/%Y")).replace("/", "_")
+    safe_date = (data_curta or datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y")).replace("/", "_")
     sub_boletim = f"Boletim INEA nº {boletim_num} ({data_curta})" if boletim_num else f"Boletim INEA ({data_curta})"
     confirmacao_ig = (balneabilidade_data or {}).get("confirmacao_instagram_inea") or {}
     confirmacao_data = str(confirmacao_ig.get("data") or "").strip()

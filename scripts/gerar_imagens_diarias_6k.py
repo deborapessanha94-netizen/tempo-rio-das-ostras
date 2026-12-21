@@ -1768,10 +1768,13 @@ def _render_single_marinha_card(white_tpl_path, av, chm_html=None, out_dir=None,
     tipo_full = av.get("tipo_full") or "AVISO DE MAU TEMPO"
 
     def fmt_utc_to_brt(iso_str):
+        brt_tz = timezone(timedelta(hours=-3))
         if not iso_str:
-            return datetime.now().strftime("%d/%m/%Y %H:%M")
-        dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00")) - timedelta(hours=3)
-        return dt.strftime("%d/%m/%Y %H:%M")
+            return datetime.now(brt_tz).strftime("%d/%m/%Y %H:%M")
+        dt = datetime.fromisoformat(str(iso_str).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(brt_tz).strftime("%d/%m/%Y %H:%M")
 
     ini_str = fmt_utc_to_brt(av.get("inicio_utc"))
     fim_str = fmt_utc_to_brt(av.get("fim_utc"))

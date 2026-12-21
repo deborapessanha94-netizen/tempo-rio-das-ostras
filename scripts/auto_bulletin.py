@@ -1033,7 +1033,8 @@ def fetch_inmet_meteograma():
                     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
                     "imagem_disponivel": True,
                     "imagem_path": "img/meteograma_inmet.png",
-                    "atualizado_em": datetime.now().isoformat()
+                    "atualizado_em": datetime.now(BRT).isoformat(timespec="seconds"),
+                    "atualizado_em_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 }
                 with open(out_json, 'w', encoding='utf-8') as f:
                     json.dump(meteo_info, f, ensure_ascii=False, indent=2)

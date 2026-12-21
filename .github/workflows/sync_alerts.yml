@@ -70,7 +70,7 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
-          python scripts/publish_daily_images_site.py --check-guard-only --turno=auto
+          python scripts/publish_daily_images_site.py --check-guard-only --turno=auto || echo "should_run=false" >> "$GITHUB_OUTPUT"
 
       - name: Instalar Dependências Gráficas (Somente se Novo Card for Necessário)
         if: steps.img_guard.outputs.should_run == 'true'

@@ -128,6 +128,8 @@ def build_inea_macae_ostras_payload(stations: list) -> dict:
         'fonte': 'INEA - Sistema de Alerta de Cheias',
         'url_oficial': 'https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php',
         'atualizacao': now_dt.strftime('%d/%m/%Y %H:%M'),
+        'atualizacao_iso': now_dt.isoformat(timespec='seconds'),
+        'atualizacao_utc': now_dt.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'bacia': 'Rios Macaé e das Ostras',
         'alerta_macae': {
             'tem_elevacao_fora_limite': tem_elevacao,

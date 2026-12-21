@@ -6,6 +6,7 @@ import type {
   InmetAviso,
 } from './siteData';
 import { distributeTenthsExact, SHIFT_HOURLY_WEIGHTS } from './forecastHarmonizer';
+import { getBrtDateParts } from './timezoneUtils';
 
 const SHIFTS = [
   { name: 'Madrugada', startH: 0, endH: 6 },
@@ -704,7 +705,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       if (horaAtual.length >= 13 && horaAtual.includes('T')) {
         const parsedMs = Date.parse(horaAtual);
         if (Number.isFinite(parsedMs)) {
-          horaAtualBrtIso = new Date(parsedMs - 3 * 3600_000).toISOString().slice(0, 10);
+          horaAtualBrtIso = getBrtDateParts(parsedMs).dateIso;
         }
       }
       if (horaAtualBrtIso === dateIso) {
