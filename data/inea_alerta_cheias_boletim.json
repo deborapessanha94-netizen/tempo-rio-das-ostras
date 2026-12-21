@@ -4,8 +4,8 @@
   "sala_situacao": "Sala de Situação INEA",
   "titulo": "Boletim Hidrometeorológico Oficial",
   "regiao_hidrografica": "RH-VIII - Bacia dos Rios Macaé e Rio das Ostras",
-  "data_coleta": "2026-12-21 00:48:28 BRT",
-  "publicado_em": "20/12/2026 às 06h30",
+  "data_coleta": "2026-12-21 02:42:56 BRT",
+  "publicado_em": null,
   "boletim_desatualizado": false,
   "fonte_pdf_sha256": "b3fa09d145a1be14",
   "pdf_bytes": 868280,
@@ -20,7 +20,7 @@
   "previsao_rh8": {
     "hoje": {
       "data": "20/12/2026",
-      "intensidade": "Chuva Fraca com Pancadas Isoladas com Raios",
+      "intensidade": "Chuva Fraca (Normalidade PLANCON) com Raios",
       "faixa_chuva_mm": "1 a 10 mm",
       "faixa_municipio_mm": "1 a 10 mm",
       "faixa_bacia_mm": "1 a 10 mm",
@@ -31,16 +31,16 @@
       "chuva_referencia_mm": 3.2,
       "tem_raios_icone": true,
       "tem_chuva_icone": true,
-      "temp_max": 36,
-      "temp_min": 24,
-      "condicao": "Neste domingo, as condições do tempo no estado do Rio de Janeiro continuarão influenciadas por áreas de instabilidade devido a disponibilidade de calor e umidade. Ao longo do dia, o céu irá variar de parcialmente nublado a nublado e a partir da tarde, há previsão de pancadas isoladas de chuva, podendo vir acompanhada por raios, para todas as regiões hidrográficas do estado. Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados. As temperaturas estarão estáveis.",
-      "comportamento_rios": "Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados.",
+      "temp_max": null,
+      "temp_min": null,
+      "condicao": "Mapa oficial da Sala de Situação INEA indica faixa de precipitação de 1 a 10 mm para a Região Hidrográfica RH-VIII (Rio das Ostras e Macaé).",
+      "comportamento_rios": "Acompanhamento hidrometeorológico contínuo nos rios da Região Hidrográfica RH-VIII.",
       "modelo_meteorologico": "COSMO / INMET adaptado pela Sala de Situação INEA",
       "extraido_pdf": true
     },
     "amanha": {
       "data": "21/12/2026",
-      "intensidade": "Chuva Muito Fraca / Isolada com Raios",
+      "intensidade": "Sem Chuva Significativa / Chuvisco com Raios",
       "faixa_chuva_mm": "0 a 1 mm",
       "faixa_municipio_mm": "0 a 1 mm",
       "faixa_bacia_mm": "0 a 1 mm",
@@ -51,14 +51,15 @@
       "chuva_referencia_mm": 0.2,
       "tem_raios_icone": true,
       "tem_chuva_icone": true,
-      "temp_max": 34,
-      "temp_min": 25,
-      "condicao": "Na segunda-feira, as condições do tempo no estado do Rio de Janeiro permanecerão influenciadas por áreas e instabilidade devido a disponibilidade de calor e umidade. Ao longo do dia, o céu irá variar de parcialmente nublado a nublado e a partir da tarde, há previsão de pancadas isoladas de chuva, podendo vir acompanhada por raios, para todas as regiões hidrográficas do estado - Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados. As temperaturas estarão em leve declínio.",
-      "comportamento_rios": "Ao longo do dia, o céu irá variar de parcialmente nublado a nublado e a partir da tarde, há previsão de pancadas isoladas de chuva, podendo vir acompanhada por raios, para todas as regiões hidrográficas do estado - Em decorrência das chuvas, são esperadas elevações pontuais nos níveis dos rios monitorados.",
+      "temp_max": null,
+      "temp_min": null,
+      "condicao": "Mapa oficial da Sala de Situação INEA indica faixa de precipitação de 0 a 1 mm para a Região Hidrográfica RH-VIII (Rio das Ostras e Macaé).",
+      "comportamento_rios": "Acompanhamento hidrometeorológico contínuo nos rios da Região Hidrográfica RH-VIII.",
       "modelo_meteorologico": "COSMO / INMET adaptado pela Sala de Situação INEA",
       "extraido_pdf": true
     }
   },
   "contato_sala_situacao": "(21) 2334-9307",
-  "url_oficial": "https://alertadecheias.inea.rj.gov.br/analise.php"
+  "url_oficial": "https://alertadecheias.inea.rj.gov.br/analise.php",
+  "ultima_tentativa_coleta": "2026-12-21 02:50:01 BRT"
 }
