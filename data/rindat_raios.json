@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "21/12/2026 16h45min",
-  "coletado_em_brt": "21/12/2026 16:59",
-  "coletado_em_utc": "2026-12-21T19:59:38.384074+00:00",
+  "rindat_atualizacao": "21/12/2026 17h00min",
+  "coletado_em_brt": "21/12/2026 17:05",
+  "coletado_em_utc": "2026-12-21T20:05:27.431028+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -19,14 +19,14 @@
     "lat": -22.5269,
     "lon": -41.945
   },
-  "nivel_risco": "OBSERVAÇÃO",
-  "nivel_titulo": "Instabilidades elétricas detectadas na região (30 a 50 km)",
-  "nivel_descricao": "Raios registrados na última hora no entorno regional, sem núcleo imediato sobre a área urbana de Rio das Ostras.",
-  "tendencia_50km": "Estável",
+  "nivel_risco": "NORMAL",
+  "nivel_titulo": "Sem atividade elétrica na última hora (raio de 50 km)",
+  "nivel_descricao": "A rede RINDAT não detectou descargas atmosféricas próximas a Rio das Ostras nos últimos 60 minutos.",
+  "tendencia_50km": "Sem atividade",
   "intensidade_15km": "Sem atividade",
   "intensidade_30km": "Sem atividade",
-  "intensidade_50km": "Fraca",
-  "intensidade_100km": "Fraca",
+  "intensidade_50km": "Sem atividade",
+  "intensidade_100km": "Sem atividade",
   "resumo_raios": {
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
@@ -34,24 +34,16 @@
     "cobertura_15min_100km_pct": 0.0,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
-    "cobertura_60min_50km_pct": 0.1,
-    "cobertura_60min_100km_pct": 1.9
+    "cobertura_60min_50km_pct": 0.0,
+    "cobertura_60min_100km_pct": 0.0
   },
-  "foco_mais_proximo_15min": {
-    "dist_km": 164.5,
-    "direcao": "W",
-    "azimute": 276.1,
-    "lat": -22.3628,
-    "lon": -43.5361,
-    "janela": "Últimos 15 min",
-    "referencia": "Nova Friburgo"
-  },
+  "foco_mais_proximo_15min": null,
   "foco_mais_proximo_60min": {
-    "dist_km": 49.2,
-    "direcao": "W",
-    "azimute": 280.7,
-    "lat": -22.444,
-    "lon": -42.4155,
+    "dist_km": 128.2,
+    "direcao": "WNW",
+    "azimute": 289.4,
+    "lat": -22.1391,
+    "lon": -43.1186,
     "janela": "Última hora",
     "referencia": "Nova Friburgo"
   },
@@ -68,9 +60,9 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 164.5,
-      "mais_proximo_dir": "W",
-      "mais_proximo_ref": "Nova Friburgo"
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null
     },
     {
       "id": "15_30",
@@ -84,8 +76,8 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 163.7,
-      "mais_proximo_dir": "WNW",
+      "mais_proximo_km": 164.5,
+      "mais_proximo_dir": "W",
       "mais_proximo_ref": "Nova Friburgo"
     },
     {
@@ -100,7 +92,7 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 128.2,
+      "mais_proximo_km": 163.7,
       "mais_proximo_dir": "WNW",
       "mais_proximo_ref": "Nova Friburgo"
     },
@@ -111,13 +103,13 @@
       "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 0.1,
-      "cobertura_100km_pct": 1.9,
+      "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
-      "ativa_50km": true,
-      "mais_proximo_km": 49.2,
-      "mais_proximo_dir": "W",
+      "ativa_50km": false,
+      "mais_proximo_km": 128.2,
+      "mais_proximo_dir": "WNW",
       "mais_proximo_ref": "Nova Friburgo"
     }
   ],
@@ -134,19 +126,6 @@
       "intensidade": "Sem atividade",
       "intensidade_nivel": 0,
       "status": "Sem registros"
-    },
-    {
-      "nome": "Nova Friburgo",
-      "regiao": "Região Serrana",
-      "lat": -22.2819,
-      "lon": -42.5311,
-      "dist_ro_km": 66.1,
-      "direcao_ro": "WNW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 54.6,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Última hora"
     },
     {
       "nome": "Barra de São João",
@@ -194,58 +173,6 @@
       "lon": -42.2042,
       "dist_ro_km": 27.1,
       "direcao_ro": "W",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Sem registros"
-    },
-    {
-      "nome": "Silva Jardim",
-      "regiao": "Baixada Litorânea",
-      "lat": -22.6508,
-      "lon": -42.3917,
-      "dist_ro_km": 47.9,
-      "direcao_ro": "WSW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Sem registros"
-    },
-    {
-      "nome": "Barra de São João",
-      "regiao": "Divisa Sul",
-      "lat": -22.596,
-      "lon": -41.994,
-      "dist_ro_km": 9.2,
-      "direcao_ro": "SSW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Sem registros"
-    },
-    {
-      "nome": "Macaé",
-      "regiao": "Norte Fluminense",
-      "lat": -22.3708,
-      "lon": -41.7869,
-      "dist_ro_km": 23.8,
-      "direcao_ro": "NE",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Sem registros"
-    },
-    {
-      "nome": "Armação dos Búzios",
-      "regiao": "Região dos Lagos",
-      "lat": -22.7469,
-      "lon": -41.8817,
-      "dist_ro_km": 25.3,
-      "direcao_ro": "SSE",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
       "intensidade": "Sem atividade",
@@ -305,6 +232,19 @@
       "status": "Sem registros"
     },
     {
+      "nome": "Nova Friburgo",
+      "regiao": "Região Serrana",
+      "lat": -22.2819,
+      "lon": -42.5311,
+      "dist_ro_km": 66.1,
+      "direcao_ro": "WNW",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
       "nome": "Campos dos Goytacazes",
       "regiao": "Norte Fluminense",
       "lat": -21.7545,
@@ -338,7 +278,7 @@
     "menor_distancia_hora": "15:00",
     "primeiro_registro_ativo": "15:00",
     "ultimo_registro_ativo": "16:45",
-    "total_leituras": 9,
+    "total_leituras": 10,
     "leituras_com_raios": 3
   },
   "historico_hoje": [
@@ -502,6 +442,23 @@
       "mais_proximo_dir": "W",
       "mais_proximo_ref": "Nova Friburgo",
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-21",
+      "data_br": "21/12/2026",
+      "hora_brt": "17:00",
+      "rindat_atualizacao": "21/12/2026 17h00min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Sem atividade",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 128.2,
+      "mais_proximo_dir": "WNW",
+      "mais_proximo_ref": "Nova Friburgo",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -523,7 +480,7 @@
       "menor_distancia_hora": "15:00",
       "primeiro_registro_ativo": "15:00",
       "ultimo_registro_ativo": "16:45",
-      "total_leituras": 9,
+      "total_leituras": 10,
       "leituras_com_raios": 3
     },
     {

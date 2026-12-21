@@ -6,27 +6,33 @@
   "disponivel": true,
   "status_coleta": "ok",
   "desatualizado": false,
-  "cached_fallback": false,
+  "cached_fallback": true,
   "estagio": "Vigilância",
   "estagio_indice": 0,
-  "estagio_cor": "#70ad47",
   "estagio_ultimo_valido": "Vigilância",
   "estagio_indice_ultimo_valido": 0,
   "atualizado_em": "2026-12-21T17:00:43-03:00",
   "horario_dado_utc": "2026-12-21T20:00:43Z",
   "horario_dado_brt": "21/12/2026 17:00 BRT",
-  "coletado_em_utc": "2026-12-21T20:00:38Z",
-  "coletado_em_brt": "21/12/2026 17:00 BRT",
-  "idade_minutos": 0.0,
+  "coletado_em_utc": "2026-12-21T20:28:01Z",
+  "coletado_em_brt": "21/12/2026 17:28 BRT",
+  "idade_minutos": 27.3,
   "validade_minutos": 120.0,
   "rota_usada": "direto",
   "erro_coleta": null,
+  "erro_ultima_tentativa_nuvem": "direto: <urlopen error timed out> | proxy: HTTP 403: Forbidden target host: radartool.inea.rj.gov.br",
   "tentativas_coleta": [
     {
       "rota": "direto",
-      "ok": true,
-      "http_status": 200,
-      "erro": null
+      "ok": false,
+      "http_status": null,
+      "erro": "<urlopen error timed out>"
+    },
+    {
+      "rota": "proxy",
+      "ok": false,
+      "http_status": 403,
+      "erro": "HTTP 403: Forbidden target host: radartool.inea.rj.gov.br"
     }
   ],
   "labels": [
