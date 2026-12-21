@@ -6,33 +6,27 @@
   "disponivel": true,
   "status_coleta": "ok",
   "desatualizado": false,
-  "cached_fallback": true,
+  "cached_fallback": false,
   "estagio": "Vigilância",
   "estagio_indice": 0,
+  "estagio_cor": "#70ad47",
   "estagio_ultimo_valido": "Vigilância",
   "estagio_indice_ultimo_valido": 0,
-  "atualizado_em": "2026-12-21T17:00:43-03:00",
-  "horario_dado_utc": "2026-12-21T20:00:43Z",
-  "horario_dado_brt": "21/12/2026 17:00 BRT",
-  "coletado_em_utc": "2026-12-21T20:47:53Z",
-  "coletado_em_brt": "21/12/2026 17:47 BRT",
-  "idade_minutos": 47.2,
+  "atualizado_em": "2026-12-21T20:30:44-03:00",
+  "horario_dado_utc": "2026-12-21T23:30:44Z",
+  "horario_dado_brt": "21/12/2026 20:30 BRT",
+  "coletado_em_utc": "2026-12-21T23:30:38Z",
+  "coletado_em_brt": "21/12/2026 20:30 BRT",
+  "idade_minutos": 0.0,
   "validade_minutos": 120.0,
   "rota_usada": "direto",
   "erro_coleta": null,
-  "erro_ultima_tentativa_nuvem": "direto: <urlopen error timed out> | proxy: HTTP 403: Forbidden target host: radartool.inea.rj.gov.br",
   "tentativas_coleta": [
     {
       "rota": "direto",
-      "ok": false,
-      "http_status": null,
-      "erro": "<urlopen error timed out>"
-    },
-    {
-      "rota": "proxy",
-      "ok": false,
-      "http_status": 403,
-      "erro": "HTTP 403: Forbidden target host: radartool.inea.rj.gov.br"
+      "ok": true,
+      "http_status": 200,
+      "erro": null
     }
   ],
   "labels": [
@@ -56,9 +50,9 @@
       "cor": "#70ad47"
     },
     "SILVA JARDIM": {
-      "estagio": "Alerta",
-      "estagio_indice": 2,
-      "cor": "#ec7c30"
+      "estagio": "Atenção",
+      "estagio_indice": 1,
+      "cor": "#ffc000"
     },
     "CAMPOS DOS GOYTACAZES": {
       "estagio": "Vigilância",
