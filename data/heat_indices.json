@@ -1,6 +1,6 @@
 {
-  "atualizacao_brt": "21/12/2026 17:28",
-  "atualizacao_iso": "2026-12-21T17:28:47.252517-03:00",
+  "atualizacao_brt": "21/12/2026 17:48",
+  "atualizacao_iso": "2026-12-21T17:48:32.050829-03:00",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
     "clima_saude_ms": "https://clima.saude.gov.br/RJ/rio-das-ostras?data=2026-12-21&modo=ehf",
@@ -8,10 +8,10 @@
     "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
   },
   "agora": {
-    "ic_rede_c": 34.5,
-    "temp_rede_c": 28.9,
-    "ur_rede_pct": 81,
-    "sensacao_rede_c": 34.5,
+    "ic_rede_c": 33.9,
+    "temp_rede_c": 28.6,
+    "ur_rede_pct": 82,
+    "sensacao_rede_c": 33.7,
     "faixa_instantanea": {
       "faixa": "Cuidado Extremo (32–36°C)",
       "cor": "#F97316"
@@ -41,10 +41,10 @@
       {
         "codigo": "IRIODA6",
         "nome": "Escola Jacinto (Costazul)",
-        "temp_c": 29.0,
-        "ur_pct": 84,
-        "sensacao_c": 36.0,
-        "ic_c": 35.6,
+        "temp_c": 28.9,
+        "ur_pct": 83,
+        "sensacao_c": 35.0,
+        "ic_c": 35.1,
         "ic_max_hoje": 40.1,
         "hora_ic_max_hoje": "14:19",
         "temp_max_hoje": 31.4,
@@ -55,17 +55,17 @@
         "cor_pico_hoje": "#DC2626",
         "faixa": "Cuidado Extremo (32–36°C)",
         "cor_hex": "#F97316",
-        "ultima_leitura": "2026-12-21 17:13:31",
+        "ultima_leitura": "2026-12-21 17:40:52",
         "lat": -22.527074,
         "lon": -41.957646
       },
       {
         "codigo": "IRIODA16",
         "nome": "Cantagalo",
-        "temp_c": 29.8,
-        "ur_pct": 75,
-        "sensacao_c": 35.6,
-        "ic_c": 35.8,
+        "temp_c": 29.0,
+        "ur_pct": 79,
+        "sensacao_c": 35.3,
+        "ic_c": 34.5,
         "ic_max_hoje": 42.6,
         "hora_ic_max_hoje": "10:04",
         "temp_max_hoje": 32.8,
@@ -76,7 +76,7 @@
         "cor_pico_hoje": "#DC2626",
         "faixa": "Cuidado Extremo (32–36°C)",
         "cor_hex": "#F97316",
-        "ultima_leitura": "2026-12-21 17:14:34",
+        "ultima_leitura": "2026-12-21 17:41:24",
         "lat": -22.440357,
         "lon": -41.953913
       },
@@ -85,7 +85,7 @@
         "nome": "Praia da Tartaruga",
         "temp_c": 27.8,
         "ur_pct": 83,
-        "sensacao_c": 31.9,
+        "sensacao_c": 30.7,
         "ic_c": 32.0,
         "ic_max_hoje": 33.6,
         "hora_ic_max_hoje": "14:09",
@@ -97,7 +97,7 @@
         "cor_pico_hoje": "#F97316",
         "faixa": "Cuidado Extremo (32–36°C)",
         "cor_hex": "#F97316",
-        "ultima_leitura": "2026-12-21 17:14:53",
+        "ultima_leitura": "2026-12-21 17:40:53",
         "lat": -22.531291,
         "lon": -41.957444
       }
@@ -1039,7 +1039,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-21 17:28"
+    "captura_brt": "2026-12-21 17:48"
   },
   "previsao_8dias_calor": [
     {

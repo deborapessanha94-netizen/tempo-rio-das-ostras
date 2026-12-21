@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "21/12/2026",
     "previsao_ate_iso": "2026-12-25",
     "previsao_ate_br": "25/12/2026",
-    "resolvido_em_utc": "2026-12-21T19:29:21.562Z",
+    "resolvido_em_utc": "2026-12-21T20:29:28.941Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-21T20:13:14Z",
-  "atualizado_em_brt": "21/12/2026 17:13 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-21T20:13:14Z",
-  "idade_horas": 0.7,
+  "atualizado_em_utc": "2026-12-21T20:40:00Z",
+  "atualizado_em_brt": "21/12/2026 17:40 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-21T20:40:00Z",
+  "idade_horas": 0.2,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -289,7 +289,7 @@
   "cruzamento_portal": {
     "disponivel": true,
     "sensacao_termica_hoje_max_c": 42.6,
-    "sensacao_termica_prox_max_c": 45.5,
+    "sensacao_termica_prox_max_c": 46.2,
     "cor_nivel_hoje": "Calor 4 — Calor Muito Alto",
     "avisos_onda_calor_inmet": [],
     "estacoes_locais_apoio": {
@@ -319,23 +319,23 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-21T20:13:14Z",
-    "ultima_verificacao_brt": "21/12/2026 17:13 BRT",
+    "ultima_verificacao_utc": "2026-12-21T20:40:00Z",
+    "ultima_verificacao_brt": "21/12/2026 17:40 BRT",
     "disponivel": false,
-    "status_coleta": "upstream_unavailable",
+    "status_coleta": "online_pending_parser",
     "desatualizado": true,
     "rota_usada": "direto",
-    "http_status": null,
+    "http_status": 200,
     "idade_horas": null,
-    "erro_coleta": "URLError: <urlopen error timed out>",
-    "nota_status": "O painel oficial de Excesso de Calor da SES-RJ (cisshiny.saude.rj.gov.br/excesso_calor/) está temporariamente indisponível na origem (erro na inicialização do servidor Shiny). Enquanto o serviço estadual não é restabelecido, exibimos o EHF nacional oficial do Ministério da Saúde como referência ativa — sem inventar nível estadual.",
+    "erro_coleta": null,
+    "nota_status": "O aplicativo Shiny da SES-RJ voltou a responder HTTP 200 e está pronto para inspeção dos campos/escala oficiais e ativação do extrator estadual.",
     "hoje": null,
     "proximos_dias": [],
     "escala_oficial": [],
     "orientacoes_oficiais": []
   },
   "status_fontes": {
-    "ses_rj": "upstream_unavailable",
+    "ses_rj": "online_pending_parser",
     "nacional_ehf": "ok"
   },
   "comparativo_fontes": {
