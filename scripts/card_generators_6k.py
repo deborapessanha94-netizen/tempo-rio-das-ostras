@@ -1368,6 +1368,33 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
 # ==============================================================================
 # 4. ATENÇÃO - SENSAÇÃO TÉRMICA — POST 4:5 CONDICIONAL (IC >= 32°C / NC >= 2)
 # ==============================================================================
+def _get_high_ehf_clause(target_isos):
+    """Retorna cláusula curta de saúde (Clima e Saúde / MS) SOMENTE quando EHF está Severo ou Extremo e atualizado."""
+    try:
+        ehf_p = Path(__file__).resolve().parent.parent / "data/clima_saude_ehf.json"
+        if not ehf_p.exists():
+            return None
+        import json as _json
+        ehf_d = _json.loads(ehf_p.read_text(encoding="utf-8"))
+        if ehf_d.get("desatualizado") or ehf_d.get("status_coleta") != "ok":
+            return None
+        dias = [
+            d for d in (ehf_d.get("proximos_dias") or [])
+            if d.get("data_iso") in target_isos and int(d.get("severidade_ordem") or 0) >= 2
+        ]
+        if not dias:
+            return None
+        pior = max(dias, key=lambda x: (int(x.get("severidade_ordem") or 0), float(x.get("ehf") or 0.0)))
+        ehf_val = f"{float(pior.get('ehf') or 0.0):.1f}".replace(".", ",")
+        return (
+            f"**Alerta de Saúde (Clima e Saúde / MS):** o Fator de Excesso de Calor (EHF) atinge nível "
+            f"@@{pior.get('severidade_label', 'Severo')}@@ (EHF {ehf_val} em {pior.get('data_br', '')}), "
+            "refletindo calor acumulado e noites quentes."
+        )
+    except Exception:
+        return None
+
+
 def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_dir):
     previsao = list((heat_data or {}).get("previsao_8dias_calor") or [])
     if not previsao:
@@ -1415,7 +1442,12 @@ def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_d
         "se proteger do sol sempre que possível."
     )
 
-    im = _build_post_white_template(white_tpl_path, with_footer=True, footer_line1="Fontes: INMET e CPTEC")
+    ehf_clause = _get_high_ehf_clause({str(d.get("data_iso") or "")[:10] for d in win})
+    if ehf_clause:
+        paras.insert(-1, ehf_clause)
+
+    footer_src = "Fontes: INMET, CPTEC e Clima e Saúde (MS)" if ehf_clause else "Fontes: INMET e CPTEC"
+    im = _build_post_white_template(white_tpl_path, with_footer=True, footer_line1=footer_src)
     draw = ImageDraw.Draw(im)
     f_t = ImageFont.truetype(FONT_BOLD, 128)
     _draw_centered_multiline(draw, POST_W, 710, ["ATENÇÃO - SENSAÇÃO TÉRMICA"], f_t, BLUE)
@@ -1591,10 +1623,15 @@ def generate_sensacao_termica_amanha_card(white_tpl_path, heat_data, boletim_met
 
     paras = [p1, p2, p3, p4]
 
+    ehf_am_clause = _get_high_ehf_clause({alvo_iso})
+    if ehf_am_clause:
+        paras.insert(-1, ehf_am_clause)
+
+    footer_am_src = "Fontes: INMET, CPTEC e Clima e Saúde (MS)" if ehf_am_clause else "Fontes: INMET e CPTEC"
     im = _build_story_white_blank_template(
         white_tpl_path,
         with_footer=True,
-        footer_line1="Fontes: INMET e CPTEC",
+        footer_line1=footer_am_src,
     )
     draw = ImageDraw.Draw(im)
 

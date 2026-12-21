@@ -75,6 +75,8 @@ import {
   fetchIneaRadarToolLive,
   InmetNotasTecnicasDataset,
   fetchInmetNotasTecnicasLive,
+  ClimaSaudeEhfDataset,
+  fetchClimaSaudeEhfLive,
   ChmCartasDataset,
   fetchChmCartasLive,
   ChmMeteoromarinhaDataset,
@@ -164,6 +166,7 @@ import { GeoRiskCemadenSection } from './components/GeoRiskCemadenSection';
 import { QueimadasInpeSection } from './components/QueimadasInpeSection';
 import { RadarToolStatusCard } from './components/RadarToolStatusCard';
 import { NotasTecnicasInmetSection } from './components/NotasTecnicasInmetSection';
+import { ClimaSaudeEhfSection } from './components/ClimaSaudeEhfSection';
 import { ReindescHistorySection } from './components/ReindescHistorySection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
@@ -596,6 +599,7 @@ export default function App() {
   const [inpeQueimadas, setInpeQueimadas] = useState<InpeQueimadasDataset | null>(null);
   const [ineaRadarTool, setIneaRadarTool] = useState<IneaRadarToolDataset | null>(null);
   const [inmetNotasTecnicas, setInmetNotasTecnicas] = useState<InmetNotasTecnicasDataset | null>(null);
+  const [climaSaudeEhf, setClimaSaudeEhf] = useState<ClimaSaudeEhfDataset | null>(null);
   const [chmCartas, setChmCartas] = useState<ChmCartasDataset | null>(null);
   const [chmMeteoromarinha, setChmMeteoromarinha] = useState<ChmMeteoromarinhaDataset | null>(null);
   const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
@@ -967,6 +971,9 @@ export default function App() {
     fetchInmetNotasTecnicasLive().then((res) => {
       if (alive && res) setInmetNotasTecnicas(res);
     }).catch(() => {});
+    fetchClimaSaudeEhfLive().then((res) => {
+      if (alive && res) setClimaSaudeEhf(res);
+    }).catch(() => {});
     fetchChmCartasLive().then((res) => {
       if (alive && res) setChmCartas(res);
     }).catch(() => {});
@@ -1001,7 +1008,7 @@ export default function App() {
   const refreshAlertasLive = async () => {
     setSyncingMarinha(true);
     try {
-      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, queimLive, rtLive, ntLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
+      const [mLive, inmetLive, metaLive, basinLive, satLive, dsatLive, queimLive, rtLive, ntLive, ehfLive, chmLive, mmLive, ocLive, grLive, reindescLive] = await Promise.all([
         fetchMarinhaAvisosLive(),
         fetchInmetAvisosLive(),
         fetchBoletimMetaLive(),
@@ -1011,6 +1018,7 @@ export default function App() {
         fetchInpeQueimadasLive(),
         fetchIneaRadarToolLive(),
         fetchInmetNotasTecnicasLive(),
+        fetchClimaSaudeEhfLive(),
         fetchChmCartasLive(),
         fetchChmMeteoromarinhaLive(),
         fetchChmMeteoceanLive(),
@@ -1024,6 +1032,7 @@ export default function App() {
       if (queimLive) setInpeQueimadas(queimLive);
       if (rtLive) setIneaRadarTool(rtLive);
       if (ntLive) setInmetNotasTecnicas(ntLive);
+      if (ehfLive) setClimaSaudeEhf(ehfLive);
       if (chmLive) setChmCartas(chmLive);
       if (mmLive) setChmMeteoromarinha(mmLive);
       if (ocLive) setChmMeteocean(ocLive);
@@ -9294,6 +9303,12 @@ export default function App() {
                       </div>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {showSub('oficiais') && climaSaudeEhf && (
+                <div className="pt-4 border-t border-[#E5E5E5] dark:border-[#233354]">
+                  <ClimaSaudeEhfSection data={climaSaudeEhf} />
                 </div>
               )}
 
