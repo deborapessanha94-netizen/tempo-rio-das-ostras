@@ -1989,10 +1989,61 @@ export interface ClimaSaudeEhfDataset {
     sensacao_termica_prox_max_c?: number | null;
     cor_nivel_hoje?: string | null;
     avisos_onda_calor_inmet?: string[];
+    estacoes_locais_apoio?: {
+      dias_observados_base?: number | null;
+      t30d_estacoes_media_c?: number | null;
+      t3d_media_c?: number | null;
+      tmax_3d_media_c?: number | null;
+    } | null;
     explicacao_ehf_vs_sensacao?: string;
     texto?: string;
   } | null;
   orientacoes_saude?: string[];
+  ses_rj?: {
+    fonte?: string;
+    papel?: string;
+    portal_url?: string;
+    monitora_rj_url?: string;
+    municipio?: {
+      cd_mun?: string;
+      nome?: string;
+      uf?: string;
+      regiao_saude?: string;
+    };
+    disponivel?: boolean;
+    status_coleta?: string;
+    desatualizado?: boolean;
+    rota_usada?: string | null;
+    http_status?: number | null;
+    idade_horas?: number | null;
+    ultima_verificacao_utc?: string | null;
+    ultima_verificacao_brt?: string | null;
+    ultima_coleta_sucesso_utc?: string | null;
+    data_referencia_iso?: string | null;
+    data_referencia_br?: string | null;
+    erro_coleta?: string | null;
+    nota_status?: string | null;
+    hoje?: Partial<ClimaSaudeEhfDia> | null;
+    proximos_dias?: Partial<ClimaSaudeEhfDia>[];
+    escala_oficial?: Array<{
+      codigo: string;
+      rotulo: string;
+      cor_hex?: string;
+      severidade_ordem?: number;
+      descricao?: string;
+    }>;
+    orientacoes_oficiais?: string[];
+  } | null;
+  status_fontes?: {
+    ses_rj?: string | null;
+    nacional_ehf?: string | null;
+  } | null;
+  comparativo_fontes?: {
+    fonte_ativa_principal?: string;
+    ambas_disponiveis?: boolean;
+    divergem?: boolean;
+    resumo?: string;
+  } | null;
 }
 
 export async function fetchClimaSaudeEhfLive(): Promise<ClimaSaudeEhfDataset | null> {

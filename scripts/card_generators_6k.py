@@ -1369,13 +1369,30 @@ def generate_carta_sinotica_cards(white_tpl_path, marinha_data, boletim_meta, or
 # 4. ATENÇÃO - SENSAÇÃO TÉRMICA — POST 4:5 CONDICIONAL (IC >= 32°C / NC >= 2)
 # ==============================================================================
 def _get_high_ehf_clause(target_isos):
-    """Retorna cláusula curta de saúde (Clima e Saúde / MS) SOMENTE quando EHF está Severo ou Extremo e atualizado."""
+    """Retorna cláusula curta de saúde (SES-RJ principal; fallback Clima e Saúde / MS) SOMENTE em nível alto (Severo/Extremo) e atualizado."""
     try:
         ehf_p = Path(__file__).resolve().parent.parent / "data/clima_saude_ehf.json"
         if not ehf_p.exists():
             return None
         import json as _json
         ehf_d = _json.loads(ehf_p.read_text(encoding="utf-8"))
+
+        # 1. Prioriza o painel estadual da SES-RJ quando disponível e atualizado
+        ses = ehf_d.get("ses_rj") or {}
+        if ses.get("disponivel") and not ses.get("desatualizado") and ses.get("status_coleta") == "ok":
+            ses_dias = [
+                d for d in (ses.get("proximos_dias") or [])
+                if d.get("data_iso") in target_isos and int(d.get("severidade_ordem") or 0) >= 2
+            ]
+            if ses_dias:
+                pior_s = max(ses_dias, key=lambda x: (int(x.get("severidade_ordem") or 0), float(x.get("ehf") or 0.0)))
+                return (
+                    f"**Alerta de Saúde (SES-RJ — Excesso de Calor):** nível estadual "
+                    f"@@{pior_s.get('severidade_label', 'Severo')}@@ previsto para {pior_s.get('data_br', '')}, "
+                    "refletindo calor acumulado e noites quentes."
+                )
+
+        # 2. Conferência / contingência: EHF nacional do Ministério da Saúde
         if ehf_d.get("desatualizado") or ehf_d.get("status_coleta") != "ok":
             return None
         dias = [

@@ -1,21 +1,27 @@
 """
-Coletor oficial do Painel de Vigilância de Excesso de Calor — Clima e Saúde
-(Ministério da Saúde — SVSA/CNIE: https://clima.saude.gov.br/rj/rio-das-ostras?modo=ehf).
+Coletor oficial da camada de Saúde Pública — Excesso de Calor para Rio das Ostras (IBGE 3304524).
 
-Coleta o índice EHF (Excess Heat Factor — Fator de Excesso de Calor) para Rio das Ostras
-(IBGE 3304524) sempre buscando a data mais recente disponível no painel (nunca fixa data
-na URL), incluindo o dia atual e os próximos dias previstos (hoje + até 4 dias, base ECMWF IFS).
+Integra na mesma estrutura e sem duplicação:
+1. Referência Estadual (principal quando disponível):
+   Painel de Excesso de Calor da SES-RJ / CIS (https://cisshiny.saude.rj.gov.br/excesso_calor/).
+   - Monitora a disponibilidade real do aplicativo Shiny sem chutar endpoints nem contornar
+     qualquer proteção de acesso. Quando o aplicativo está fora do ar na origem (ex.: HTTP 500/502
+     ou timeout na inicialização do Shiny Server), registra explicitamente status
+     'upstream_unavailable' (ou preserva o último dado estadual bom marcado como desatualizado),
+     sem inventar nível estadual e sem afetar o EHF nacional.
+2. Conferência Nacional (Ministério da Saúde — SVSA/CNIE):
+   Painel Clima e Saúde — modo EHF (https://clima.saude.gov.br/rj/rio-das-ostras?modo=ehf).
+   - Busca sempre a data mais recente disponível (nunca fixa data na URL), coletando o dia atual
+     e os próximos dias previstos (hoje + até 4 dias, base ECMWF IFS).
 
 Regras operacionais:
-- Mantém a escala oficial do Ministério da Saúde (Monitoramento EHF99 com régua de alerta):
-  * Normal (Sem excesso): ratio < 0,85 (#D6EDC4)
-  * Baixo:                0,85 <= ratio < 1,0 (#E7C84A)
-  * Severo:               1,0 <= ratio < 3,0 (#F97316)
-  * Extremo:              ratio >= 3,0 (#C62828)
-- Usa sempre a classificação oficial devolvida pelo painel (sem reclassificar por conta própria).
+- Mantém compatibilidade integral com quem já lê data/clima_saude_ehf.json (schema_version 1 -> 2)
+  e com data/heat_indices.json.
+- Falha independente: se uma das duas fontes falhar, a outra segue funcionando normalmente,
+  com erro registrado e o dado antigo da fonte com falha marcado como desatualizado.
+- Nunca tira média entre índices de saúde; quando as duas fontes estiverem ativas e divergirem,
+  registra explicitamente a divergência em comparativo_fontes.
 - Rota direta -> fallback via INEA_PROXY_URL (sem expor token em log).
-- Em falha (ou se o dado do painel ficar velho > 48h), marca desatualizado=True preservando
-  o último dado bom com data visível, sem quebrar as sincronizações nem heat_indices.json.
 """
 
 from __future__ import annotations
@@ -26,6 +32,7 @@ import os
 import re
 import ssl
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -37,6 +44,8 @@ OUT_JSON = DATA_DIR / "clima_saude_ehf.json"
 
 PORTAL_HOME_URL = "https://clima.saude.gov.br/?modo=ehf"
 MUNICIPIO_URL = "https://clima.saude.gov.br/rj/rio-das-ostras?modo=ehf"
+SESRJ_URL = "https://cisshiny.saude.rj.gov.br/excesso_calor/"
+SESRJ_MONITORA_URL = "https://monitorar.saude.rj.gov.br/"
 CD_MUN_RO = "3304524"
 BRT = timezone(timedelta(hours=-3))
 
@@ -120,7 +129,7 @@ def _proxy_base() -> str:
     return (os.environ.get("INEA_PROXY_URL") or "").strip()
 
 
-def _sanitize_err(exc: Exception) -> str:
+def _sanitize_err(exc: Exception | str) -> str:
     msg = str(exc)
     pbase = _proxy_base()
     if pbase:
@@ -128,6 +137,15 @@ def _sanitize_err(exc: Exception) -> str:
     if "token=" in msg:
         msg = msg.split("token=")[0] + "token=[REDACTED]"
     return msg[:240]
+
+
+def _load_existing_cache() -> dict:
+    if OUT_JSON.exists():
+        try:
+            return json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
 
 
 def fetch_html(url: str, *, allow_proxy: bool = True, timeout: int = 25) -> tuple[str, str]:
@@ -192,19 +210,16 @@ def _extract_balanced_brace(text: str, start_brace_idx: int) -> str:
 
 def parse_clima_saude_html(html: str) -> dict:
     """Extrai operationalWindow, profile, risco e weeklySection de Rio das Ostras do SSR oficial."""
-    # 1. operationalWindow
     m_ow = re.search(r"operationalWindow:\$R\[\d+\]=(\{[^}]+\})", html)
     if not m_ow:
         raise ValueError("operationalWindow não encontrado no HTML do painel Clima e Saúde")
     op_win = _js_obj_to_dict(m_ow.group(1))
 
-    # 2. profile de Rio das Ostras (cd_mun:"3304524")
     m_prof = re.search(r'profile:\$R\[\d+\]=(\{cd_mun:"' + CD_MUN_RO + r'".*?\})', html)
     if not m_prof:
         raise ValueError(f"Perfil do município {CD_MUN_RO} não encontrado no HTML do painel Clima e Saúde")
     profile = _js_obj_to_dict(_extract_balanced_brace(html, m_prof.start(1)))
 
-    # 3. risco combinado (apenas referência informativa complementar)
     risco = {}
     m_risco = re.search(r'risco:\$R\[\d+\]=(\{cd_mun:"' + CD_MUN_RO + r'".*?\})', html)
     if m_risco:
@@ -213,7 +228,6 @@ def parse_clima_saude_html(html: str) -> dict:
         except Exception:
             risco = {}
 
-    # 4. weeklySection (série de dias recentes + hoje + previsão até forecastMaxDate)
     weekly_days: list[dict] = []
     m_wk = re.search(r"weeklySection:\$R\[\d+\]=\{data:\$R\[\d+\]=\[(.*?)\],error:", html, re.S)
     if m_wk:
@@ -227,7 +241,6 @@ def parse_clima_saude_html(html: str) -> dict:
     if not weekly_days:
         raise ValueError("weeklySection de Rio das Ostras não encontrada no HTML do painel Clima e Saúde")
 
-    # 5. Também coleta os últimos dias da timeSeriesSection (para pegar ehi_sig, ehi_accl, ratio, fonte)
     ts_by_date: dict[str, dict] = {}
     for m_ts in re.finditer(r'\{cd_mun:"' + CD_MUN_RO + r'",nm_mun:"Rio das Ostras"[^}]+\}', html):
         try:
@@ -255,6 +268,213 @@ def _round_or_none(v, ndigits=2):
         return None
 
 
+def _age_hours_from_iso(utc_iso: str | None, now_utc: datetime) -> float | None:
+    if not utc_iso:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(utc_iso).replace("Z", "+00:00"))
+        return round(max(0.0, (now_utc - dt).total_seconds() / 3600.0), 1)
+    except Exception:
+        return None
+
+
+def collect_ses_rj_status(
+    *,
+    old_ses: dict | None,
+    now_utc: datetime,
+    allow_proxy: bool = True,
+    simulate_failure: bool = False,
+    timeout: int = 18,
+) -> dict:
+    """
+    Verifica a disponibilidade real do painel Shiny estadual da SES-RJ
+    (https://cisshiny.saude.rj.gov.br/excesso_calor/) sem chutar endpoints nem contornar
+    proteções. Preserva cache anterior marcado como desatualizado se existir; nunca inventa nível.
+    """
+    old = dict(old_ses or {})
+    base_meta = {
+        "fonte": "Secretaria de Estado de Saúde do RJ (SES-RJ / CIS) — Painel Excesso de Calor",
+        "papel": "referencia_estadual_principal",
+        "portal_url": SESRJ_URL,
+        "monitora_rj_url": SESRJ_MONITORA_URL,
+        "municipio": {
+            "cd_mun": CD_MUN_RO,
+            "nome": "Rio das Ostras",
+            "uf": "RJ",
+            "regiao_saude": "Baixada Litorânea",
+        },
+        "ultima_verificacao_utc": _fmt_utc(now_utc),
+        "ultima_verificacao_brt": _fmt_brt(now_utc),
+    }
+
+    if simulate_failure:
+        has_prev = bool(old.get("hoje"))
+        return {
+            **old,
+            **base_meta,
+            "disponivel": has_prev,
+            "status_coleta": "degraded_cache" if has_prev else "upstream_unavailable",
+            "desatualizado": True,
+            "rota_usada": old.get("rota_usada") or "direto",
+            "http_status": None,
+            "idade_horas": _age_hours_from_iso(old.get("ultima_coleta_sucesso_utc"), now_utc),
+            "erro_coleta": "Falha simulada SES-RJ (--simulate-failure-sesrj) para teste de resiliência",
+            "nota_status": (
+                "Coleta estadual SES-RJ em falha simulada; o EHF nacional (Ministério da Saúde) segue ativo como conferência."
+            ),
+            "hoje": old.get("hoje"),
+            "proximos_dias": old.get("proximos_dias") or [],
+            "escala_oficial": old.get("escala_oficial") or [],
+            "orientacoes_oficiais": old.get("orientacoes_oficiais") or [],
+        }
+
+    ctx = _ssl_context()
+    http_status = None
+    rota = "direto"
+    err_msg = None
+    body = ""
+
+    try:
+        req = urllib.request.Request(SESRJ_URL, headers=REQ_HEADERS)
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+            http_status = getattr(resp, "status", 200)
+            body = resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        http_status = exc.code
+        snippet = ""
+        try:
+            raw_err = exc.read().decode("utf-8", errors="replace")
+            if "The application failed to start" in raw_err:
+                snippet = " (Shiny Server: The application failed to start / took too long to respond)"
+            elif "502 Bad Gateway" in raw_err:
+                snippet = " (nginx: 502 Bad Gateway na inicialização do Shiny)"
+        except Exception:
+            pass
+        err_msg = f"HTTP {exc.code} {exc.reason}{snippet}"
+        # Só tenta proxy se houver bloqueio de IP de nuvem (403/429), não para 500/502 do próprio Shiny
+        if exc.code in (403, 429) and allow_proxy and _proxy_base():
+            try:
+                body, rota = fetch_html(SESRJ_URL, allow_proxy=True, timeout=timeout)
+                http_status = 200
+                err_msg = None
+            except Exception as pexc:
+                err_msg = f"HTTP {exc.code} direto; proxy falhou: {_sanitize_err(pexc)}"
+    except Exception as exc:
+        err_msg = f"{type(exc).__name__}: {_sanitize_err(exc)}"
+
+    if err_msg is None and body:
+        if "The application failed to start" in body or "502 Bad Gateway" in body:
+            err_msg = "Shiny Server retornou página de erro de inicialização (The application failed to start)"
+        else:
+            # Painel respondeu HTTP 200 com HTML real! Não chutamos parser: sinalizamos para inspeção/ativação segura.
+            has_prev = bool(old.get("hoje"))
+            return {
+                **old,
+                **base_meta,
+                "disponivel": has_prev,
+                "status_coleta": "online_pending_parser",
+                "desatualizado": not has_prev,
+                "rota_usada": rota,
+                "http_status": http_status,
+                "idade_horas": _age_hours_from_iso(old.get("ultima_coleta_sucesso_utc"), now_utc),
+                "erro_coleta": None,
+                "nota_status": (
+                    "O aplicativo Shiny da SES-RJ voltou a responder HTTP 200 e está pronto para inspeção dos campos/escala oficiais e ativação do extrator estadual."
+                ),
+                "hoje": old.get("hoje"),
+                "proximos_dias": old.get("proximos_dias") or [],
+                "escala_oficial": old.get("escala_oficial") or [],
+                "orientacoes_oficiais": old.get("orientacoes_oficiais") or [],
+            }
+
+    # Origem indisponível: preserva último cache bom marcado como desatualizado, sem inventar nível
+    has_prev = bool(old.get("hoje"))
+    return {
+        **old,
+        **base_meta,
+        "disponivel": False,
+        "status_coleta": "degraded_cache" if has_prev else "upstream_unavailable",
+        "desatualizado": True,
+        "rota_usada": rota,
+        "http_status": http_status,
+        "idade_horas": _age_hours_from_iso(old.get("ultima_coleta_sucesso_utc"), now_utc),
+        "erro_coleta": err_msg or "Painel estadual SES-RJ indisponível na origem",
+        "nota_status": (
+            "O painel oficial de Excesso de Calor da SES-RJ (cisshiny.saude.rj.gov.br/excesso_calor/) "
+            "está temporariamente indisponível na origem (erro na inicialização do servidor Shiny). "
+            "Enquanto o serviço estadual não é restabelecido, exibimos o EHF nacional oficial do Ministério da Saúde "
+            "como referência ativa — sem inventar nível estadual."
+        ),
+        "hoje": old.get("hoje"),
+        "proximos_dias": old.get("proximos_dias") or [],
+        "escala_oficial": old.get("escala_oficial") or [],
+        "orientacoes_oficiais": old.get("orientacoes_oficiais") or [],
+    }
+
+
+def _build_sources_comparison(ses_rj: dict, ehf_hoje: dict | None, ehf_stale: bool) -> dict:
+    """Compara SES-RJ (principal) x Clima e Saúde MS (conferência) sem tirar média."""
+    ses_ok = bool(ses_rj.get("disponivel") and not ses_rj.get("desatualizado") and ses_rj.get("hoje"))
+    ehf_ok = bool(ehf_hoje and not ehf_stale)
+
+    if ses_ok and ehf_ok:
+        ses_ord = int((ses_rj.get("hoje") or {}).get("severidade_ordem") or 0)
+        ehf_ord = int((ehf_hoje or {}).get("severidade_ordem") or 0)
+        ses_lbl = (ses_rj.get("hoje") or {}).get("severidade_label") or "--"
+        ehf_lbl = (ehf_hoje or {}).get("severidade_label") or "--"
+        divergem = ses_ord != ehf_ord
+        if divergem:
+            resumo = (
+                f"Divergência entre as duas fontes oficiais: o painel estadual SES-RJ indica '{ses_lbl}' "
+                f"(referência principal para Rio das Ostras), enquanto o EHF nacional do Ministério da Saúde "
+                f"indica '{ehf_lbl}'. Os dois níveis são exibidos separadamente, sem média."
+            )
+        else:
+            resumo = (
+                f"Convergência entre o painel estadual SES-RJ ('{ses_lbl}') e o EHF nacional do Ministério da Saúde ('{ehf_lbl}') para Rio das Ostras."
+            )
+        return {
+            "fonte_ativa_principal": "ses_rj",
+            "ambas_disponiveis": True,
+            "divergem": divergem,
+            "resumo": resumo,
+        }
+
+    if ehf_ok and not ses_ok:
+        ehf_lbl = (ehf_hoje or {}).get("severidade_label") or "--"
+        return {
+            "fonte_ativa_principal": "nacional_ehf_contingencia",
+            "ambas_disponiveis": False,
+            "divergem": False,
+            "resumo": (
+                f"Painel estadual SES-RJ indisponível na origem no momento; a referência oficial ativa de saúde "
+                f"é o EHF nacional do Ministério da Saúde ('{ehf_lbl}' hoje)."
+            ),
+        }
+
+    if ses_ok and not ehf_ok:
+        ses_lbl = (ses_rj.get("hoje") or {}).get("severidade_label") or "--"
+        return {
+            "fonte_ativa_principal": "ses_rj",
+            "ambas_disponiveis": False,
+            "divergem": False,
+            "resumo": (
+                f"Referência estadual SES-RJ ativa ('{ses_lbl}' hoje); o EHF nacional do Ministério da Saúde "
+                f"está temporariamente desatualizado."
+            ),
+        }
+
+    return {
+        "fonte_ativa_principal": "nenhuma_atualizada",
+        "ambas_disponiveis": False,
+        "divergem": False,
+        "resumo": (
+            "As duas fontes oficiais de excesso de calor (SES-RJ e Ministério da Saúde) estão indisponíveis ou "
+            "desatualizadas nesta coleta; consulte a sensação térmica e os avisos do INMET enquanto a sincronização se normaliza."
+        ),
+    }
+
+
 def _build_portal_cross_check(
     hoje_rec: dict | None,
     proximos: list[dict],
@@ -264,6 +484,7 @@ def _build_portal_cross_check(
     heat_hoje = None
     heat_max_ic_prox = None
     heat_cor_hoje = None
+    local_stations = None
     try:
         hi = json.loads((DATA_DIR / "heat_indices.json").read_text(encoding="utf-8"))
         prev8 = hi.get("previsao_8dias_calor") or []
@@ -275,6 +496,14 @@ def _build_portal_cross_check(
         prox_ics = [float(d.get("ic_max_c")) for d in prev8 if d.get("data_iso") in prox_isos and d.get("ic_max_c") is not None]
         if prox_ics:
             heat_max_ic_prox = round(max(prox_ics), 1)
+        loc = hi.get("ses_rj_ehf_local") or {}
+        if loc:
+            local_stations = {
+                "dias_observados_base": loc.get("dias_observados_base"),
+                "t30d_estacoes_media_c": _round_or_none(loc.get("t30d_estacoes_media_c"), 1),
+                "t3d_media_c": _round_or_none((loc.get("hoje") or {}).get("t3d_media_c"), 1),
+                "tmax_3d_media_c": _round_or_none((loc.get("hoje") or {}).get("tmax_3d_media_c"), 1),
+            }
     except Exception:
         pass
 
@@ -337,6 +566,7 @@ def _build_portal_cross_check(
         "sensacao_termica_prox_max_c": heat_max_ic_prox,
         "cor_nivel_hoje": heat_cor_hoje,
         "avisos_onda_calor_inmet": avisos_calor_inmet,
+        "estacoes_locais_apoio": local_stations,
         "explicacao_ehf_vs_sensacao": (
             "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; "
             "já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) "
@@ -346,187 +576,206 @@ def _build_portal_cross_check(
     }
 
 
-def _degrade_cache(err_msg: str, now_utc: datetime) -> dict:
-    old = {}
-    if OUT_JSON.exists():
-        try:
-            old = json.loads(OUT_JSON.read_text(encoding="utf-8"))
-        except Exception:
-            old = {}
-
-    old["atualizado_em_utc"] = _fmt_utc(now_utc)
-    old["atualizado_em_brt"] = _fmt_brt(now_utc)
-    old["status_coleta"] = "degraded_cache" if old.get("hoje") else "error"
-    old["desatualizado"] = True
-    old["erro_coleta"] = err_msg
-    if old.get("ultima_coleta_sucesso_utc"):
-        try:
-            dt = datetime.fromisoformat(old["ultima_coleta_sucesso_utc"].replace("Z", "+00:00"))
-            old["idade_horas"] = round(max(0.0, (now_utc - dt).total_seconds() / 3600.0), 1)
-        except Exception:
-            pass
-
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return old
+def _build_degraded_national(old: dict, err_msg: str, now_utc: datetime) -> dict:
+    payload = dict(old)
+    payload["schema_version"] = 2
+    payload["atualizado_em_utc"] = _fmt_utc(now_utc)
+    payload["atualizado_em_brt"] = _fmt_brt(now_utc)
+    payload["status_coleta"] = "degraded_cache" if payload.get("hoje") else "error"
+    payload["desatualizado"] = True
+    payload["erro_coleta"] = err_msg
+    age = _age_hours_from_iso(payload.get("ultima_coleta_sucesso_utc"), now_utc)
+    if age is not None:
+        payload["idade_horas"] = age
+    return payload
 
 
-def collect_clima_saude_ehf(*, allow_proxy: bool = True, simulate_failure: bool = False) -> dict:
+def collect_clima_saude_ehf(
+    *,
+    allow_proxy: bool = True,
+    simulate_failure: bool = False,
+    simulate_failure_ehf: bool = False,
+    simulate_failure_sesrj: bool = False,
+) -> dict:
     now_utc = datetime.now(timezone.utc)
     now_brt_date = now_utc.astimezone(BRT).date()
+    old_cache = _load_existing_cache()
 
-    if simulate_failure:
-        return _degrade_cache("Falha simulada (--simulate-failure) para teste de resiliência", now_utc)
+    fail_ehf = simulate_failure or simulate_failure_ehf
+    fail_ses = simulate_failure or simulate_failure_sesrj
 
-    try:
-        html, rota = fetch_html(MUNICIPIO_URL, allow_proxy=allow_proxy, timeout=25)
-        parsed = parse_clima_saude_html(html)
-    except Exception as exc:
-        return _degrade_cache(f"Falha ao coletar {MUNICIPIO_URL}: {exc}", now_utc)
-
-    op_win = parsed["operational_window"]
-    profile = parsed["profile"]
-    risco = parsed["risco"]
-    weekly_days = parsed["weekly_days"]
-    ts_by_date = parsed["ts_by_date"]
-
-    ehf99 = float(profile.get("ehf99") or 9.3385)
-    limiares = {
-        "tmean_p95_c": _round_or_none(profile.get("tmean_p95"), 2),
-        "tmean_p99_c": _round_or_none(profile.get("tmean_p99"), 2),
-        "ehf99": _round_or_none(ehf99, 2),
-        "ehf85": _round_or_none(profile.get("ehf85"), 2),
-        "tmax_pico_p75_c": _round_or_none(risco.get("tmax_pico_p75") or profile.get("tmax_pico_p75"), 2),
-        "geoses": _round_or_none(profile.get("geoses"), 3),
-    }
-
-    serie_norm: list[dict] = []
-    for row in weekly_days:
-        iso = str(row.get("date") or "")
-        if not iso:
-            continue
-        ts_extra = ts_by_date.get(iso) or {}
-        ehf_val = round(float(row.get("ehf") or 0.0), 2)
-        ratio_val = ts_extra.get("ratio")
-        if ratio_val is None and ehf99 > 0:
-            ratio_val = ehf_val / ehf99
-        cls_code = str(row.get("classification") or ts_extra.get("classification_alerta") or "Normal")
-        meta = CLASSE_META.get(cls_code, CLASSE_META["Normal"])
-        serie_norm.append({
-            "data_iso": iso,
-            "data_br": _fmt_date_br(iso),
-            "ehf": ehf_val,
-            "ratio_ehf99": _round_or_none(ratio_val, 3),
-            "ehi_sig": _round_or_none(ts_extra.get("ehi_sig"), 2),
-            "ehi_accl": _round_or_none(ts_extra.get("ehi_accl"), 2),
-            "severidade_codigo": meta["codigo"],
-            "severidade_label": meta["rotulo"],
-            "severidade_cor": meta["cor_hex"],
-            "severidade_ordem": meta["severidade_ordem"],
-            "tmin_c": _round_or_none(row.get("tmin"), 1),
-            "tmean_c": _round_or_none(row.get("tmean"), 2),
-            "tmax_c": _round_or_none(row.get("tmax"), 1),
-            "regime": str(row.get("regime") or "operacional"),
-            "eh_hoje_painel": bool(row.get("isToday")),
-            "eh_previsao": bool(row.get("isForecast")),
-        })
-
-    serie_norm.sort(key=lambda x: x["data_iso"])
-
-    # Determina o dia atual de referência (preferindo hoje BRT se existir na série, senão isToday do painel, senão último dia)
-    hoje_iso_brt = now_brt_date.isoformat()
-    hoje_rec = (
-        next((x for x in serie_norm if x["data_iso"] == hoje_iso_brt), None)
-        or next((x for x in serie_norm if x["eh_hoje_painel"]), None)
-        or (serie_norm[-1] if serie_norm else None)
+    # 1. Coleta/monitoramento independente da SES-RJ (referência estadual)
+    ses_rj = collect_ses_rj_status(
+        old_ses=old_cache.get("ses_rj"),
+        now_utc=now_utc,
+        allow_proxy=allow_proxy,
+        simulate_failure=fail_ses,
     )
-    ref_iso = (hoje_rec or {}).get("data_iso") or str(profile.get("dataDate") or op_win.get("latestAvailableDate") or hoje_iso_brt)
-    proximos_dias = [x for x in serie_norm if x["data_iso"] >= ref_iso]
-    recentes_observados = [x for x in serie_norm if x["data_iso"] < ref_iso][-5:]
 
-    # Calcula idade do dado com base em resolvedAt / latestAvailableDate (dado > 48h marca como desatualizado!)
-    resolved_at_utc = op_win.get("resolvedAt")
-    idade_horas = 0.0
-    if resolved_at_utc:
+    # 2. Coleta independente do EHF Nacional (Ministério da Saúde)
+    if fail_ehf:
+        payload = _build_degraded_national(
+            old_cache,
+            "Falha simulada EHF nacional (--simulate-failure-ehf) para teste de resiliência",
+            now_utc,
+        )
+    else:
         try:
-            dt_res = datetime.fromisoformat(str(resolved_at_utc).replace("Z", "+00:00"))
-            idade_horas = round(max(0.0, (now_utc - dt_res).total_seconds() / 3600.0), 1)
-        except Exception:
-            idade_horas = 0.0
+            html, rota = fetch_html(MUNICIPIO_URL, allow_proxy=allow_proxy, timeout=25)
+            parsed = parse_clima_saude_html(html)
+        except Exception as exc:
+            payload = _build_degraded_national(
+                old_cache,
+                f"Falha ao coletar {MUNICIPIO_URL}: {exc}",
+                now_utc,
+            )
+        else:
+            op_win = parsed["operational_window"]
+            profile = parsed["profile"]
+            risco = parsed["risco"]
+            weekly_days = parsed["weekly_days"]
+            ts_by_date = parsed["ts_by_date"]
 
-    latest_avail = op_win.get("latestAvailableDate")
-    stale_by_date = False
-    if latest_avail:
-        try:
-            lag_days = (now_brt_date - date.fromisoformat(str(latest_avail)[:10])).days
-            if lag_days > 2:
-                stale_by_date = True
-                idade_horas = max(idade_horas, round(lag_days * 24.0, 1))
-        except Exception:
-            pass
+            ehf99 = float(profile.get("ehf99") or 9.3385)
+            limiares = {
+                "tmean_p95_c": _round_or_none(profile.get("tmean_p95"), 2),
+                "tmean_p99_c": _round_or_none(profile.get("tmean_p99"), 2),
+                "ehf99": _round_or_none(ehf99, 2),
+                "ehf85": _round_or_none(profile.get("ehf85"), 2),
+                "tmax_pico_p75_c": _round_or_none(risco.get("tmax_pico_p75") or profile.get("tmax_pico_p75"), 2),
+                "geoses": _round_or_none(profile.get("geoses"), 3),
+            }
 
-    max_ordem_prox = max((x["severidade_ordem"] for x in proximos_dias), default=0)
-    nivel_alto_ativo = max_ordem_prox >= 2  # Severo (2) ou Extremo (3)
-    nivel_elevado_ativo = max_ordem_prox >= 1  # Baixo (1), Severo (2) ou Extremo (3)
+            serie_norm: list[dict] = []
+            for row in weekly_days:
+                iso = str(row.get("date") or "")
+                if not iso:
+                    continue
+                ts_extra = ts_by_date.get(iso) or {}
+                ehf_val = round(float(row.get("ehf") or 0.0), 2)
+                ratio_val = ts_extra.get("ratio")
+                if ratio_val is None and ehf99 > 0:
+                    ratio_val = ehf_val / ehf99
+                cls_code = str(row.get("classification") or ts_extra.get("classification_alerta") or "Normal")
+                meta = CLASSE_META.get(cls_code, CLASSE_META["Normal"])
+                serie_norm.append({
+                    "data_iso": iso,
+                    "data_br": _fmt_date_br(iso),
+                    "ehf": ehf_val,
+                    "ratio_ehf99": _round_or_none(ratio_val, 3),
+                    "ehi_sig": _round_or_none(ts_extra.get("ehi_sig"), 2),
+                    "ehi_accl": _round_or_none(ts_extra.get("ehi_accl"), 2),
+                    "severidade_codigo": meta["codigo"],
+                    "severidade_label": meta["rotulo"],
+                    "severidade_cor": meta["cor_hex"],
+                    "severidade_ordem": meta["severidade_ordem"],
+                    "tmin_c": _round_or_none(row.get("tmin"), 1),
+                    "tmean_c": _round_or_none(row.get("tmean"), 2),
+                    "tmax_c": _round_or_none(row.get("tmax"), 1),
+                    "regime": str(row.get("regime") or "operacional"),
+                    "eh_hoje_painel": bool(row.get("isToday")),
+                    "eh_previsao": bool(row.get("isForecast")),
+                })
 
-    cruzamento = _build_portal_cross_check(hoje_rec, proximos_dias, limiares)
+            serie_norm.sort(key=lambda x: x["data_iso"])
 
-    payload = {
-        "schema_version": 1,
-        "fonte": "Ministério da Saúde (SVSA/CNIE) — Painel Clima e Saúde (clima.saude.gov.br)",
-        "portal_url": MUNICIPIO_URL,
-        "portal_home_url": PORTAL_HOME_URL,
-        "modo": "ehf",
-        "modo_descricao": "Excess Heat Factor (Fator de Excesso de Calor) — Monitoramento Operacional EHF99 com régua de alerta (ECMWF IFS)",
-        "municipio": {
-            "cd_mun": CD_MUN_RO,
-            "nome": profile.get("nm_mun") or "Rio das Ostras",
-            "uf": profile.get("sigla_uf") or "RJ",
-            "regiao": profile.get("nm_regiao") or "Sudeste",
-        },
-        "data_referencia_iso": ref_iso,
-        "data_referencia_br": _fmt_date_br(ref_iso),
-        "janela_operacional": {
-            "min_date": op_win.get("minDate"),
-            "ultima_consolidada_iso": op_win.get("latestAvailableDate"),
-            "ultima_consolidada_br": _fmt_date_br(op_win.get("latestAvailableDate")),
-            "previsao_ate_iso": op_win.get("forecastMaxDate"),
-            "previsao_ate_br": _fmt_date_br(op_win.get("forecastMaxDate")),
-            "resolvido_em_utc": resolved_at_utc,
-            "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)",
-        },
-        "atualizado_em_utc": _fmt_utc(now_utc),
-        "atualizado_em_brt": _fmt_brt(now_utc),
-        "ultima_coleta_sucesso_utc": _fmt_utc(now_utc),
-        "idade_horas": idade_horas,
-        "status_coleta": "stale_upstream" if stale_by_date else "ok",
-        "desatualizado": stale_by_date,
-        "rota_usada": rota,
-        "erro_coleta": (
-            f"Painel Clima e Saúde com data consolidada atrasada ({latest_avail})"
-            if stale_by_date
-            else None
-        ),
-        "nivel_alto_ativo": nivel_alto_ativo,
-        "nivel_elevado_ativo": nivel_elevado_ativo,
-        "limiares_municipio": limiares,
-        "hoje": hoje_rec,
-        "proximos_dias": proximos_dias,
-        "observados_recentes": recentes_observados,
-        "outros_modos_painel": {
-            "risco_combinado_disponivel": True,
-            "risco_combinado_url": "https://clima.saude.gov.br/rj/rio-das-ostras?modo=risco",
-            "descricao": "Modo Risco Combinado (50% EHF + 50% vulnerabilidade social GeoSES/FSP-USP, escala de 5 níveis: Sem Risco, Baixo, Moderado, Alto, Muito Alto).",
-            "snapshot_risco_hoje": {
-                "risco_classe": risco.get("risco_classe"),
-                "geoses": limiares.get("geoses"),
-                "vulnerabilidade": _round_or_none(risco.get("vulnerabilidade"), 3),
-            } if risco else None,
-        },
-        "escala_oficial_ehf": ESCALA_OFICIAL_EHF,
-        "cruzamento_portal": cruzamento,
-        "orientacoes_saude": ORIENTACOES_SAUDE_OFICIAIS,
+            hoje_iso_brt = now_brt_date.isoformat()
+            hoje_rec = (
+                next((x for x in serie_norm if x["data_iso"] == hoje_iso_brt), None)
+                or next((x for x in serie_norm if x["eh_hoje_painel"]), None)
+                or (serie_norm[-1] if serie_norm else None)
+            )
+            ref_iso = (hoje_rec or {}).get("data_iso") or str(profile.get("dataDate") or op_win.get("latestAvailableDate") or hoje_iso_brt)
+            proximos_dias = [x for x in serie_norm if x["data_iso"] >= ref_iso]
+            recentes_observados = [x for x in serie_norm if x["data_iso"] < ref_iso][-5:]
+
+            resolved_at_utc = op_win.get("resolvedAt")
+            idade_horas = _age_hours_from_iso(resolved_at_utc, now_utc) or 0.0
+
+            latest_avail = op_win.get("latestAvailableDate")
+            stale_by_date = False
+            if latest_avail:
+                try:
+                    lag_days = (now_brt_date - date.fromisoformat(str(latest_avail)[:10])).days
+                    if lag_days > 2:
+                        stale_by_date = True
+                        idade_horas = max(idade_horas, round(lag_days * 24.0, 1))
+                except Exception:
+                    pass
+
+            max_ordem_prox = max((x["severidade_ordem"] for x in proximos_dias), default=0)
+            nivel_alto_ativo = max_ordem_prox >= 2
+            nivel_elevado_ativo = max_ordem_prox >= 1
+            cruzamento = _build_portal_cross_check(hoje_rec, proximos_dias, limiares)
+
+            payload = {
+                "schema_version": 2,
+                "fonte": "Ministério da Saúde (SVSA/CNIE) — Painel Clima e Saúde (clima.saude.gov.br)",
+                "portal_url": MUNICIPIO_URL,
+                "portal_home_url": PORTAL_HOME_URL,
+                "modo": "ehf",
+                "modo_descricao": "Excess Heat Factor (Fator de Excesso de Calor) — Monitoramento Operacional EHF99 com régua de alerta (ECMWF IFS)",
+                "municipio": {
+                    "cd_mun": CD_MUN_RO,
+                    "nome": profile.get("nm_mun") or "Rio das Ostras",
+                    "uf": profile.get("sigla_uf") or "RJ",
+                    "regiao": profile.get("nm_regiao") or "Sudeste",
+                },
+                "data_referencia_iso": ref_iso,
+                "data_referencia_br": _fmt_date_br(ref_iso),
+                "janela_operacional": {
+                    "min_date": op_win.get("minDate"),
+                    "ultima_consolidada_iso": op_win.get("latestAvailableDate"),
+                    "ultima_consolidada_br": _fmt_date_br(op_win.get("latestAvailableDate")),
+                    "previsao_ate_iso": op_win.get("forecastMaxDate"),
+                    "previsao_ate_br": _fmt_date_br(op_win.get("forecastMaxDate")),
+                    "resolvido_em_utc": resolved_at_utc,
+                    "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)",
+                },
+                "atualizado_em_utc": _fmt_utc(now_utc),
+                "atualizado_em_brt": _fmt_brt(now_utc),
+                "ultima_coleta_sucesso_utc": _fmt_utc(now_utc),
+                "idade_horas": idade_horas,
+                "status_coleta": "stale_upstream" if stale_by_date else "ok",
+                "desatualizado": stale_by_date,
+                "rota_usada": rota,
+                "erro_coleta": (
+                    f"Painel Clima e Saúde com data consolidada atrasada ({latest_avail})"
+                    if stale_by_date
+                    else None
+                ),
+                "nivel_alto_ativo": nivel_alto_ativo,
+                "nivel_elevado_ativo": nivel_elevado_ativo,
+                "limiares_municipio": limiares,
+                "hoje": hoje_rec,
+                "proximos_dias": proximos_dias,
+                "observados_recentes": recentes_observados,
+                "outros_modos_painel": {
+                    "risco_combinado_disponivel": True,
+                    "risco_combinado_url": "https://clima.saude.gov.br/rj/rio-das-ostras?modo=risco",
+                    "descricao": "Modo Risco Combinado (50% EHF + 50% vulnerabilidade social GeoSES/FSP-USP, escala de 5 níveis: Sem Risco, Baixo, Moderado, Alto, Muito Alto).",
+                    "snapshot_risco_hoje": {
+                        "risco_classe": risco.get("risco_classe"),
+                        "geoses": limiares.get("geoses"),
+                        "vulnerabilidade": _round_or_none(risco.get("vulnerabilidade"), 3),
+                    } if risco else None,
+                },
+                "escala_oficial_ehf": ESCALA_OFICIAL_EHF,
+                "cruzamento_portal": cruzamento,
+                "orientacoes_saude": ORIENTACOES_SAUDE_OFICIAIS,
+            }
+
+    # 3. Anexa a camada estadual SES-RJ e o comparativo unificado sem alterar as chaves legadas
+    payload["ses_rj"] = ses_rj
+    payload["status_fontes"] = {
+        "ses_rj": ses_rj.get("status_coleta"),
+        "nacional_ehf": payload.get("status_coleta"),
     }
+    payload["comparativo_fontes"] = _build_sources_comparison(
+        ses_rj,
+        payload.get("hoje"),
+        bool(payload.get("desatualizado")),
+    )
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -534,25 +783,35 @@ def collect_clima_saude_ehf(*, allow_proxy: bool = True, simulate_failure: bool 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Coletor do Painel Clima e Saúde (EHF) para Rio das Ostras")
+    parser = argparse.ArgumentParser(description="Coletor unificado de Excesso de Calor (SES-RJ + Clima e Saúde/MS) para Rio das Ostras")
     parser.add_argument("--no-proxy", action="store_true", help="Desabilita fallback via INEA_PROXY_URL")
-    parser.add_argument("--simulate-failure", action="store_true", help="Simula falha de coleta para teste")
+    parser.add_argument("--simulate-failure", action="store_true", help="Simula falha das duas fontes para teste")
+    parser.add_argument("--simulate-failure-ehf", action="store_true", help="Simula falha apenas do EHF nacional (MS)")
+    parser.add_argument("--simulate-failure-sesrj", action="store_true", help="Simula falha apenas do painel estadual (SES-RJ)")
     args = parser.parse_args()
 
     res = collect_clima_saude_ehf(
         allow_proxy=not args.no_proxy,
         simulate_failure=args.simulate_failure,
+        simulate_failure_ehf=args.simulate_failure_ehf,
+        simulate_failure_sesrj=args.simulate_failure_sesrj,
     )
     h = res.get("hoje") or {}
     prox = res.get("proximos_dias") or []
     prox_str = ", ".join(f"{p['data_br']}={p['ehf']}({p['severidade_label']})" for p in prox)
+    ses = res.get("ses_rj") or {}
     print(
-        f"[CLIMA E SAUDE EHF] status={res.get('status_coleta')} rota={res.get('rota_usada')} "
+        f"[CLIMA E SAUDE EHF] nacional={res.get('status_coleta')}({res.get('rota_usada')}) "
         f"ref={res.get('data_referencia_br')} hoje={h.get('ehf')}({h.get('severidade_label')}) "
         f"dias=[{prox_str}] desatualizado={res.get('desatualizado')}"
     )
+    print(
+        f"[SES-RJ EXCESSO CALOR] status={ses.get('status_coleta')} http={ses.get('http_status')} "
+        f"disponivel={ses.get('disponivel')} desatualizado={ses.get('desatualizado')}"
+        + (f" erro={ses.get('erro_coleta')}" if ses.get("erro_coleta") else "")
+    )
     if res.get("erro_coleta"):
-        print(f"[CLIMA E SAUDE EHF] aviso: {res['erro_coleta']}")
+        print(f"[CLIMA E SAUDE EHF] aviso nacional: {res['erro_coleta']}")
     return 0
 
 

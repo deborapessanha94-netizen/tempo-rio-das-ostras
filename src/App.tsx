@@ -9306,107 +9306,17 @@ export default function App() {
                 </div>
               )}
 
-              {showSub('oficiais') && climaSaudeEhf && (
-                <div className="pt-4 border-t border-[#E5E5E5] dark:border-[#233354]">
-                  <ClimaSaudeEhfSection data={climaSaudeEhf} />
-                </div>
-              )}
-
-              {showSub('oficiais') && liveHeat && (
+              {showSub('oficiais') && (
                 <div className="space-y-4 pt-4 border-t border-[#E5E5E5] dark:border-[#233354]">
-                  <h2 className="font-display text-lg font-semibold text-[#14213D] dark:text-white">
-                    Monitoramento Oficial de Excesso de Calor (EHF — Clima e Saúde MS &amp; SES-RJ)
-                  </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#14213D] dark:text-white">
-                          Painel Nacional Clima e Saúde (MS · IBGE 3304524)
-                        </span>
-                        <span className="text-[10px] font-mono text-slate-400">
-                          {liveHeat.clima_saude_ms?.profile?.dataDate || '--'}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                        <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                          <span className="text-[10px] text-slate-400 block">EHF Oficial</span>
-                          <strong className="text-[#14213D] dark:text-white">
-                            {liveHeat.clima_saude_ms?.profile?.ehf ?? '--'} ({liveHeat.clima_saude_ms?.profile?.classification || '--'})
-                          </strong>
-                        </div>
-                        <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                          <span className="text-[10px] text-slate-400 block">IMEC / Risco MS</span>
-                          <strong className="text-[#14213D] dark:text-white">
-                            {liveHeat.clima_saude_ms?.risco?.risco_combinado !== undefined
-                              ? `${Number(liveHeat.clima_saude_ms.risco.risco_combinado).toFixed(2)} (${liveHeat.clima_saude_ms.risco.risco_classe})`
-                              : '--'}
-                          </strong>
-                        </div>
-                        <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                          <span className="text-[10px] text-slate-400 block">T95 Climatológica</span>
-                          <strong className="text-[#14213D] dark:text-white">
-                            {liveHeat.clima_saude_ms?.profile?.tmean_p95 !== undefined
-                              ? `${Number(liveHeat.clima_saude_ms.profile.tmean_p95).toFixed(2)}°C`
-                              : '28.79°C'}
-                          </strong>
-                        </div>
-                        <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                          <span className="text-[10px] text-slate-400 block">Limiar EHF99 / P75 Máx</span>
-                          <strong className="text-[#14213D] dark:text-white">
-                            {liveHeat.clima_saude_ms?.profile?.ehf99 !== undefined
-                              ? `${Number(liveHeat.clima_saude_ms.profile.ehf99).toFixed(2)} / ${Number(liveHeat.clima_saude_ms.profile.tmax_pico_p75 ?? 31.05).toFixed(1)}°C`
-                              : '9.34 / 31.1°C'}
-                          </strong>
-                        </div>
-                      </div>
-                      <p className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/75">
-                        Vulnerabilidade socioambiental MS (GeoSES): {liveHeat.clima_saude_ms?.risco?.vulnerabilidade !== undefined ? Number(liveHeat.clima_saude_ms.risco.vulnerabilidade).toFixed(3) : '0.405'}.
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#14213D] dark:text-white">
-                          Cálculo Local SES-RJ (Estações Rio das Ostras)
-                        </span>
-                        <span className="text-[10px] font-mono text-slate-400">
-                          Base {liveHeat.ses_rj_ehf_local.dias_observados_base}d locais
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                        <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                          <span className="text-[10px] text-slate-400 block">Média 30d Estações</span>
-                          <strong className="text-[#14213D] dark:text-white">
-                            {liveHeat.ses_rj_ehf_local.t30d_estacoes_media_c ?? '--'}°C
-                          </strong>
-                        </div>
-                        <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                          <span className="text-[10px] text-slate-400 block">Média 3 Dias (T_i..i+2)</span>
-                          <strong className="text-[#14213D] dark:text-white">
-                            {liveHeat.ses_rj_ehf_local.hoje?.t3d_media_c ?? '--'}°C (Tmáx {liveHeat.ses_rj_ehf_local.hoje?.tmax_3d_media_c ?? '--'}°C)
-                          </strong>
-                        </div>
-                        <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                          <span className="text-[10px] text-slate-400 block">EHI sig / EHI accl</span>
-                          <strong className="text-[#14213D] dark:text-white">
-                            {liveHeat.ses_rj_ehf_local.hoje?.ehi_sig ?? '--'} / {liveHeat.ses_rj_ehf_local.hoje?.ehi_accl ?? '--'}
-                          </strong>
-                        </div>
-                        <div className="p-2 rounded bg-white dark:bg-[#14213D] border border-[#E5E5E5] dark:border-[#233354]">
-                          <span className="text-[10px] text-slate-400 block">Status SES-RJ (&gt;35°C)</span>
-                          <strong className="text-[#14213D] dark:text-white">
-                            {liveHeat.ses_rj_ehf_local.hoje?.ses_rj_alerta || '--'}
-                          </strong>
-                        </div>
-                      </div>
-                      <p className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/75">
-                        Fórmula SES-RJ: EHF = EHI_sig × max(1, EHI_accl), com alerta estadual se Tmáx média de 3 dias &gt; 35°C e EHF Severo/Extremo.
-                      </p>
-                    </div>
-                  </div>
+                  {climaSaudeEhf && (
+                    <ClimaSaudeEhfSection
+                      data={climaSaudeEhf}
+                      localStations={liveHeat?.ses_rj_ehf_local}
+                    />
+                  )}
 
                   {/* Panorama Estadual RJ (clima.saude.gov.br/rj?modo=ehf — 92 municípios) */}
-                  {liveHeat.clima_saude_ms?.panorama_rj && (
+                  {liveHeat?.clima_saude_ms?.panorama_rj && (
                     <div className="p-4 sm:p-5 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E5E5E5] dark:border-[#233354]">
                         <div>
