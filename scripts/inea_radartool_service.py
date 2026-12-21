@@ -146,8 +146,15 @@ def _fetch_status_json(*, allow_proxy: bool = True) -> tuple[dict | None, str | 
     return None, None, tentativas
 
 
-def _build_degraded_payload(cache_path: Path, err_msg: str, tentativas: list[dict], now_utc: datetime) -> dict:
-    """Marca explicitamente o cache como desatualizado em disco (nunca silencia erro nem repete estágio velho como atual)."""
+def _build_degraded_payload(
+    cache_path: Path,
+    err_msg: str,
+    tentativas: list[dict],
+    now_utc: datetime,
+    *,
+    force_degraded: bool = False,
+) -> dict:
+    """Preserva cache recente dentro da janela oficial (ex.: coleta local) e marca desatualizado quando expirar."""
     old = {}
     if cache_path.exists():
         try:
@@ -162,15 +169,16 @@ def _build_degraded_payload(cache_path: Path, err_msg: str, tentativas: list[dic
     has_old = bool(old.get("estagio") or old.get("estagio_ultimo_valido"))
     ultimo_estagio = old.get("estagio_ultimo_valido") or old.get("estagio")
     ultimo_idx = old.get("estagio_indice_ultimo_valido") if old.get("estagio_indice_ultimo_valido") is not None else old.get("estagio_indice")
+    still_valid = (not force_degraded) and has_old and (idade_min is not None) and (idade_min <= VALIDADE_MINUTOS)
 
     payload = {
         "schema_version": 2,
         "fonte": "INEA — RadarTool / Alerta de Cheias RJ",
         "url": PORTAL_URL,
         "endpoint": STATUS_ENDPOINT,
-        "disponivel": False,
-        "status_coleta": "degraded_cache" if has_old else "error",
-        "desatualizado": True,
+        "disponivel": bool(still_valid),
+        "status_coleta": "ok" if still_valid else ("degraded_cache" if has_old else "error"),
+        "desatualizado": not still_valid,
         "cached_fallback": True,
         "estagio": ultimo_estagio if has_old else None,
         "estagio_indice": ultimo_idx if has_old else None,
@@ -183,8 +191,9 @@ def _build_degraded_payload(cache_path: Path, err_msg: str, tentativas: list[dic
         "coletado_em_brt": _fmt_brt(now_utc),
         "idade_minutos": idade_min,
         "validade_minutos": VALIDADE_MINUTOS,
-        "rota_usada": None,
-        "erro_coleta": err_msg,
+        "rota_usada": (old.get("rota_usada") or "cache_local") if still_valid else None,
+        "erro_coleta": None if still_valid else err_msg,
+        "erro_ultima_tentativa_nuvem": err_msg,
         "tentativas_coleta": tentativas,
         "labels": old.get("labels") or DEFAULT_LABELS,
         "palette": old.get("palette") or DEFAULT_PALETTE,
@@ -211,6 +220,7 @@ def collect_radartool(
             "Falha simulada (--simulate-failure) para teste de resiliência",
             [{"rota": "simulacao", "ok": False, "http_status": None, "erro": "Falha simulada"}],
             now_utc,
+            force_degraded=True,
         )
 
     data, route, tentativas = _fetch_status_json(allow_proxy=allow_proxy)

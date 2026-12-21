@@ -809,16 +809,15 @@ def _cleanup_extra_images():
                 pass
 
 
-def _degrade_existing_cache(err_msg: str, now_utc: datetime) -> dict:
-    """Em caso de falha de rede/API, preserva o último JSON e imagens válidas marcando como desatualizado."""
+def _degrade_existing_cache(err_msg: str, now_utc: datetime, *, force_degraded: bool = False) -> dict:
+    """Em caso de falha de rede/API, preserva o último JSON e recalcula idade real (mantendo válido se <= 60 min)."""
     now_brt = now_utc.astimezone(BRT)
     if OUT_JSON.exists():
         try:
             cached = json.loads(OUT_JSON.read_text(encoding="utf-8"))
-            cached["status_coleta"] = "degraded_cache"
-            cached["erro_coleta"] = str(err_msg)[:300]
             cached["ultima_tentativa_utc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
             cached["ultima_tentativa_brt"] = now_brt.strftime("%d/%m/%Y %H:%M BRT")
+            cached["erro_ultima_tentativa_nuvem"] = str(err_msg)[:300]
             # Recalcula idade real das imagens em cache (top-level e por canal)
             max_age = 0.0
             ref_age = None
@@ -843,19 +842,31 @@ def _degrade_existing_cache(err_msg: str, now_utc: datetime) -> dict:
                 ref_age = max_age
             if ref_age is not None:
                 max_age = max(max_age, ref_age)
+            eff_ref_age = ref_age if ref_age is not None else max_age
+            still_fresh = (not force_degraded) and (eff_ref_age is not None) and (eff_ref_age <= STALE_MINUTES) and bool(cached.get("parametros"))
             age_h = int(max_age // 60)
             age_rem_m = int(round(max_age % 60))
             age_human = f"{age_h}h {age_rem_m:02d}min" if age_h >= 1 else f"{max_age:.0f} min"
-            cached["desatualizado"] = True
-            cached["idade_minutos"] = ref_age if ref_age is not None else max_age
+            cached["idade_minutos"] = eff_ref_age
             cached["idade_max_minutos"] = max_age
-            cached["resumo_observacional"] = {
-                **(cached.get("resumo_observacional") or {}),
-                "observacao_atual_valida": False,
-                "aviso_desatualizado": f"Falha na coleta mais recente do satélite ({str(err_msg)[:120]}); exibindo última imagem em cache (idade ~{age_human}) apenas como referência.",
-                "comparacao_modelos_1_3h": "indisponivel_cache_antigo",
-                "texto_resumo": f"Coleta do satélite GOES-19/INMET temporariamente indisponível ({str(err_msg)[:100]}). Mantida a última imagem válida em cache (~{age_human}), sem uso como nowcast imediato.",
-            }
+            if still_fresh:
+                cached["status_coleta"] = cached.get("status_coleta") if cached.get("status_coleta") in ("ok", "partial_ok") else "ok"
+                cached["desatualizado"] = False
+                cached["erro_coleta"] = None
+                for p in (cached.get("parametros") or {}).values():
+                    if isinstance(p, dict) and p.get("idade_minutos") is not None and p["idade_minutos"] <= STALE_MINUTES:
+                        p["status_coleta"] = "ok"
+            else:
+                cached["status_coleta"] = "degraded_cache"
+                cached["erro_coleta"] = str(err_msg)[:300]
+                cached["desatualizado"] = True
+                cached["resumo_observacional"] = {
+                    **(cached.get("resumo_observacional") or {}),
+                    "observacao_atual_valida": False,
+                    "aviso_desatualizado": f"Falha na coleta mais recente do satélite ({str(err_msg)[:120]}); exibindo última imagem em cache (idade ~{age_human}) apenas como referência.",
+                    "comparacao_modelos_1_3h": "indisponivel_cache_antigo",
+                    "texto_resumo": f"Coleta do satélite GOES-19/INMET temporariamente indisponível ({str(err_msg)[:100]}). Mantida a última imagem válida em cache (~{age_human}), sem uso como nowcast imediato.",
+                }
             OUT_JSON.write_text(json.dumps(cached, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"[INMET SATELITE] Cache preservado em modo degraded_cache: {err_msg}")
             return cached
@@ -894,7 +905,7 @@ def sync_inmet_satelite(simulate_failure: bool = False) -> dict:
     now_brt = now_utc.astimezone(BRT)
 
     if simulate_failure:
-        return _degrade_existing_cache("Falha simulada (--simulate-failure) para teste de resiliência", now_utc)
+        return _degrade_existing_cache("Falha simulada (--simulate-failure) para teste de resiliência", now_utc, force_degraded=True)
 
     ctx = _make_ssl_ctx()
     params_map = {}

@@ -21,6 +21,7 @@ if str(ROOT / "scripts") not in sys.path:
 import tz_utils  # noqa: E402
 import publish_daily_images_site as pdis  # noqa: E402
 import inmet_satelite_service as sat_svc  # noqa: E402
+import inea_radartool_service as rt_svc  # noqa: E402
 
 
 class TestTimezoneAndAgePython(unittest.TestCase):
@@ -120,6 +121,45 @@ class TestTimezoneAndAgePython(unittest.TestCase):
             key_fora = pdis.compute_estacao_key(datetime(2026, 8, 10, 12, 0, tzinfo=tz_utils.BRT))
             self.assertEqual(key_verao, "est_v1_verao_2026")
             self.assertEqual(key_fora, "est_v1_none")
+
+    def test_radartool_preserva_cache_local_valido_e_degrada_quando_expira(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp_json = Path(td) / "radartool_cache.json"
+            tmp_json.write_text(
+                json.dumps({
+                    "estagio": "Vigilância",
+                    "estagio_indice": 0,
+                    "estagio_ultimo_valido": "Vigilância",
+                    "estagio_indice_ultimo_valido": 0,
+                    "horario_dado_utc": "2026-12-21T19:40:00Z",
+                    "horario_dado_brt": "21/12/2026 16:40 BRT",
+                    "rota_usada": "direto",
+                }),
+                encoding="utf-8",
+            )
+            # 15 min depois -> ainda dentro da validade oficial (120 min)
+            res_fresh = rt_svc._build_degraded_payload(
+                tmp_json,
+                "proxy: HTTP 403",
+                [],
+                datetime(2026, 12, 21, 19, 55, 0, tzinfo=timezone.utc),
+            )
+            self.assertTrue(res_fresh["disponivel"])
+            self.assertFalse(res_fresh["desatualizado"])
+            self.assertEqual(res_fresh["idade_minutos"], 15.0)
+            self.assertEqual(res_fresh["estagio"], "Vigilância")
+
+            # 180 min depois -> expirado (> 120 min), marca explicitamente desatualizado
+            res_stale = rt_svc._build_degraded_payload(
+                tmp_json,
+                "proxy: HTTP 403",
+                [],
+                datetime(2026, 12, 21, 22, 40, 0, tzinfo=timezone.utc),
+            )
+            self.assertFalse(res_stale["disponivel"])
+            self.assertTrue(res_stale["desatualizado"])
+            self.assertEqual(res_stale["status_coleta"], "degraded_cache")
+            self.assertEqual(res_stale["idade_minutos"], 180.0)
 
 
 if __name__ == "__main__":
