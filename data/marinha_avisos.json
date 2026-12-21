@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "20/12/2026 às 23:47h BRT",
-  "atualizacao_utc": "2026-12-21T02:47:46.569833+00:00",
+  "atualizacao_brt": "21/12/2026 às 00:10h BRT",
+  "atualizacao_utc": "2026-12-21T03:10:24.999977+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 2,
   "avisos_ativos": [],
@@ -282,21 +282,6 @@
       {
         "via": "direto",
         "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "direto",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "direto",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "proxy",
-        "host": "apiprevmet3.inmet.gov.br",
         "resultado": "ok (4313 bytes)"
       }
     ],
@@ -308,7 +293,7 @@
     "carta_atual_arquivo": "INMET_2026122012.png",
     "carta_atual_horario": "20/12 12 UTC",
     "carta_atual_emitida_utc": "2026-12-20T12:00:00+00:00",
-    "idade_horas": 15.1,
+    "idade_horas": 15.2,
     "desatualizada": false,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
@@ -350,12 +335,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-21T02:47:46Z",
-    "atualizado_em_brt": "20/12/2026 23:47 BRT",
+    "atualizado_em_utc": "2026-12-21T03:10:24Z",
+    "atualizado_em_brt": "21/12/2026 00:10 BRT",
     "horario_carta_atual_utc": "2026-12-21T00:00:00Z",
     "horario_carta_atual_brt": "20/12/2026 21:00 BRT",
     "horario_carta_atual_rotulo": "21/12 00 UTC",
-    "idade_horas": 2.8,
+    "idade_horas": 3.2,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -369,7 +354,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-21T00:00:00Z",
       "horario_brt": "20/12/2026 21:00 BRT",
-      "idade_horas": 2.8,
+      "idade_horas": 3.2,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 165399,
@@ -392,24 +377,6 @@
             "setor_rj": "sudeste — Atlântico ao largo do RJ",
             "origem": "texto_oficial_chm",
             "texto": "ALTA 1030 EM 34S024W"
-          },
-          {
-            "hpa": 1022,
-            "lat": -19.6,
-            "lon": -14.7,
-            "coord": "19.6°S/14.7°W",
-            "dist_rj_km": 2841.8,
-            "setor_rj": "nordeste — litoral ES/oceano",
-            "origem": "analise_png_chm"
-          },
-          {
-            "hpa": 1030,
-            "lat": -38.9,
-            "lon": -27.1,
-            "coord": "38.9°S/27.1°W",
-            "dist_rj_km": 2301.6,
-            "setor_rj": "sudeste — Atlântico ao largo do RJ",
-            "origem": "analise_png_chm"
           }
         ],
         "baixas": [
@@ -512,7 +479,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-20T12:00:00Z",
       "horario_brt": "20/12/2026 09:00 BRT",
-      "idade_horas": 14.8,
+      "idade_horas": 15.2,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 165076,
@@ -660,8 +627,8 @@
       "chm_horario": "21/12 00 UTC",
       "inmet_emitida_utc": "2026-12-20T12:00:00+00:00",
       "chm_emitida_utc": "2026-12-21T00:00:00Z",
-      "inmet_idade_horas": 15.1,
-      "chm_idade_horas": 3.1,
+      "inmet_idade_horas": 15.2,
+      "chm_idade_horas": 3.2,
       "inmet_desatualizada": false,
       "chm_desatualizada": false,
       "defasagem_ciclos_horas": 12.0,
@@ -683,8 +650,8 @@
     "chm_horario": "21/12 00 UTC",
     "inmet_emitida_utc": "2026-12-20T12:00:00+00:00",
     "chm_emitida_utc": "2026-12-21T00:00:00Z",
-    "inmet_idade_horas": 15.1,
-    "chm_idade_horas": 3.1,
+    "inmet_idade_horas": 15.2,
+    "chm_idade_horas": 3.2,
     "inmet_desatualizada": false,
     "chm_desatualizada": false,
     "defasagem_ciclos_horas": 12.0,
