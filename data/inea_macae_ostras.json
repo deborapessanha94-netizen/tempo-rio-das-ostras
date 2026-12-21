@@ -1,7 +1,7 @@
 {
   "fonte": "INEA - Sistema de Alerta de Cheias",
   "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-  "atualizacao": "20/12/2026 22:57",
+  "atualizacao": "20/12/2026 23:14",
   "bacia": "Rios Macaé e das Ostras",
   "alerta_macae": {
     "tem_elevacao_fora_limite": true,
@@ -13,42 +13,21 @@
         "curso_agua": "rio São Pedro",
         "estacao": "São Pedro",
         "codigo": "2241031",
-        "tendencia": "Estável",
-        "leitura": "20/12/2026 22:45",
+        "tendencia": "Subindo",
+        "leitura": "20/12/2026 23:00",
         "status_bruto": "ATENÇÃO",
         "status": "ATENÇÃO",
         "cor_badge": "warning",
         "fora_limite_seguranca": true,
-        "nivel_atual_m": "0.78",
+        "nivel_atual_m": "0.79",
         "nivel_15min_m": "0.78",
         "cota_atencao": "1.69 m",
         "cota_alerta": "1.93 m",
         "cota_transborda": "2.41 m",
-        "porcentagem_calha": 32,
+        "porcentagem_calha": 33,
         "chuva_24h_mm": "0",
         "chuva_96h_mm": "11.4",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103120.html"
-      },
-      {
-        "municipio": "Macaé",
-        "curso_agua": "rio Sana",
-        "estacao": "Barra do Sana",
-        "codigo": "BE708480",
-        "tendencia": "Subindo",
-        "leitura": "20/12/2026 22:00",
-        "status_bruto": "ATENÇÃO",
-        "status": "ATENÇÃO",
-        "cor_badge": "warning",
-        "fora_limite_seguranca": true,
-        "nivel_atual_m": "1.44",
-        "nivel_15min_m": "1.42",
-        "cota_atencao": "2.62 m",
-        "cota_alerta": "2.99 m",
-        "cota_transborda": "3.74 m",
-        "porcentagem_calha": 39,
-        "chuva_24h_mm": "2.4",
-        "chuva_96h_mm": "6.8",
-        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html"
       },
       {
         "municipio": "Macaé",
@@ -70,6 +49,27 @@
         "chuva_24h_mm": "0",
         "chuva_96h_mm": "0",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/22134203020.html"
+      },
+      {
+        "municipio": "Macaé",
+        "curso_agua": "rio Sana",
+        "estacao": "Barra do Sana",
+        "codigo": "BE708480",
+        "tendencia": "Subindo",
+        "leitura": "20/12/2026 22:00",
+        "status_bruto": "ATENÇÃO",
+        "status": "ATENÇÃO",
+        "cor_badge": "warning",
+        "fora_limite_seguranca": true,
+        "nivel_atual_m": "1.44",
+        "nivel_15min_m": "1.42",
+        "cota_atencao": "2.62 m",
+        "cota_alerta": "2.99 m",
+        "cota_transborda": "3.74 m",
+        "porcentagem_calha": 39,
+        "chuva_24h_mm": "2.4",
+        "chuva_96h_mm": "6.8",
+        "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html"
       },
       {
         "municipio": "Macaé",
@@ -114,7 +114,7 @@
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71501220.html"
       }
     ],
-    "resumo_texto": "5 estação(ões) em Macaé fora da cota de segurança (ATENÇÃO): São Pedro (ATENÇÃO: 0.78 m), Barra do Sana (ATENÇÃO: 1.44 m), Glicério (ATENÇÃO), Lagoa de Imboassica (ATENÇÃO: 1.1 m), Ponte do Baião (ATENÇÃO: 1.91 m)"
+    "resumo_texto": "5 estação(ões) em Macaé fora da cota de segurança (ATENÇÃO): São Pedro (ATENÇÃO: 0.79 m), Glicério (ATENÇÃO), Barra do Sana (ATENÇÃO: 1.44 m), Lagoa de Imboassica (ATENÇÃO: 1.1 m), Ponte do Baião (ATENÇÃO: 1.91 m)"
   },
   "alerta_friburgo_cabeceiras": {
     "tem_elevacao": true,
@@ -137,7 +137,7 @@
         "cota_transborda": "5.52 m",
         "porcentagem_calha": 9,
         "chuva_24h_mm": "10.4",
-        "chuva_96h_mm": "34.6",
+        "chuva_96h_mm": "34.4",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70677220.html"
       },
       {
@@ -158,7 +158,7 @@
         "cota_transborda": "2.90 m",
         "porcentagem_calha": 31,
         "chuva_24h_mm": "35.2",
-        "chuva_96h_mm": "45.6",
+        "chuva_96h_mm": "45.2",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70740420.html"
       },
       {
@@ -211,7 +211,7 @@
       "curso_agua": "rio Jundiá",
       "estacao": "Jundiá",
       "tendencia": "Estável",
-      "leitura": "20/12/2026 22:45",
+      "leitura": "20/12/2026 23:00",
       "status_bruto": "VIGILÂNCIA",
       "status": "VIGILÂNCIA",
       "cor_badge": "success",
@@ -224,7 +224,7 @@
       "cota_transborda": "2.84 m",
       "porcentagem_calha": 55,
       "chuva_24h_mm": "7.4",
-      "chuva_96h_mm": "22.2",
+      "chuva_96h_mm": "21.8",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
     }
   ],
@@ -234,7 +234,7 @@
       "curso_agua": "rio Jundiá",
       "estacao": "Jundiá",
       "tendencia": "Estável",
-      "leitura": "20/12/2026 22:45",
+      "leitura": "20/12/2026 23:00",
       "status_bruto": "VIGILÂNCIA",
       "status": "VIGILÂNCIA",
       "cor_badge": "success",
@@ -247,7 +247,7 @@
       "cota_transborda": "2.84 m",
       "porcentagem_calha": 55,
       "chuva_24h_mm": "7.4",
-      "chuva_96h_mm": "22.2",
+      "chuva_96h_mm": "21.8",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
     },
     {
@@ -255,18 +255,18 @@
       "curso_agua": "rio São Pedro",
       "estacao": "São Pedro",
       "codigo": "2241031",
-      "tendencia": "Estável",
-      "leitura": "20/12/2026 22:45",
+      "tendencia": "Subindo",
+      "leitura": "20/12/2026 23:00",
       "status_bruto": "ATENÇÃO",
       "status": "ATENÇÃO",
       "cor_badge": "warning",
       "fora_limite_seguranca": true,
-      "nivel_atual_m": "0.78",
+      "nivel_atual_m": "0.79",
       "nivel_15min_m": "0.78",
       "cota_atencao": "1.69 m",
       "cota_alerta": "1.93 m",
       "cota_transborda": "2.41 m",
-      "porcentagem_calha": 32,
+      "porcentagem_calha": 33,
       "chuva_24h_mm": "0",
       "chuva_96h_mm": "11.4",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103120.html"
@@ -289,7 +289,7 @@
       "cota_transborda": "5.52 m",
       "porcentagem_calha": 9,
       "chuva_24h_mm": "10.4",
-      "chuva_96h_mm": "34.6",
+      "chuva_96h_mm": "34.4",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70677220.html"
     },
     {
@@ -310,29 +310,8 @@
       "cota_transborda": "2.90 m",
       "porcentagem_calha": 31,
       "chuva_24h_mm": "35.2",
-      "chuva_96h_mm": "45.6",
+      "chuva_96h_mm": "45.2",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70740420.html"
-    },
-    {
-      "municipio": "Macaé",
-      "curso_agua": "rio Sana",
-      "estacao": "Barra do Sana",
-      "codigo": "BE708480",
-      "tendencia": "Subindo",
-      "leitura": "20/12/2026 22:00",
-      "status_bruto": "ATENÇÃO",
-      "status": "ATENÇÃO",
-      "cor_badge": "warning",
-      "fora_limite_seguranca": true,
-      "nivel_atual_m": "1.44",
-      "nivel_15min_m": "1.42",
-      "cota_atencao": "2.62 m",
-      "cota_alerta": "2.99 m",
-      "cota_transborda": "3.74 m",
-      "porcentagem_calha": 39,
-      "chuva_24h_mm": "2.4",
-      "chuva_96h_mm": "6.8",
-      "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html"
     },
     {
       "municipio": "Macaé",
@@ -354,6 +333,27 @@
       "chuva_24h_mm": "0",
       "chuva_96h_mm": "0",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/22134203020.html"
+    },
+    {
+      "municipio": "Macaé",
+      "curso_agua": "rio Sana",
+      "estacao": "Barra do Sana",
+      "codigo": "BE708480",
+      "tendencia": "Subindo",
+      "leitura": "20/12/2026 22:00",
+      "status_bruto": "ATENÇÃO",
+      "status": "ATENÇÃO",
+      "cor_badge": "warning",
+      "fora_limite_seguranca": true,
+      "nivel_atual_m": "1.44",
+      "nivel_15min_m": "1.42",
+      "cota_atencao": "2.62 m",
+      "cota_alerta": "2.99 m",
+      "cota_transborda": "3.74 m",
+      "porcentagem_calha": 39,
+      "chuva_24h_mm": "2.4",
+      "chuva_96h_mm": "6.8",
+      "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html"
     },
     {
       "municipio": "Macaé",

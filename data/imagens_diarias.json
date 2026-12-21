@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "20/12/2026 às 23:02 BRT",
-  "atualizado_em_utc": "2026-12-21T02:02:29Z",
-  "boletim_emissao": "20/12/2026 às 22:55h",
+  "atualizado_em_brt": "20/12/2026 às 23:18 BRT",
+  "atualizado_em_utc": "2026-12-21T02:18:15Z",
+  "boletim_emissao": "20/12/2026 às 23:12h",
   "data_alvo_iso": "2026-12-21",
   "data_alvo_br": "21/12/2026",
   "dia_semana": "Segunda-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-20_18h_INMET_2026122012.png_ca84bc45_chmb95308_7be5b9_ac3c6224",
-    "semanal_domingo": "sem_v3_2026-12-20_7004f60eba0d",
+    "diario_06_18": "dia_v6_2026-12-20_18h_INMET_2026122012.png_ca84bc45_chmb39611_7be5b9_361b2a08",
+    "semanal_domingo": "sem_v3_2026-12-20_2e7195e151ce",
     "balneabilidade": "b_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_b042d54d7c_2026-12-18",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2625251,
+      "tamanho_bytes": 2625311,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 77672
+      "thumb_bytes": 77558
     },
     {
       "id": "sensacao_termica_amanha",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 49,0 km/h e maior rajada de 55,1 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 480712,
+      "tamanho_bytes": 481517,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57350
+      "thumb_bytes": 57142
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 4,5 mm e pico de 16,3 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2146683,
+      "tamanho_bytes": 2144773,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 90042
+      "thumb_bytes": 90010
     },
     {
       "id": "carta_sinotica_01",
@@ -180,17 +180,17 @@
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica Marinha (CHM) — 20/12/2026 (12 UTC)",
+      "titulo": "Carta Sinótica Marinha (CHM) — 21/12/2026 (00 UTC)",
       "subtitulo": "Carta Sinótica oficial da Marinha do Brasil (CHM / METAREA V) · Slide 2/3 (6K)",
       "fonte": "Marinha do Brasil — CHM (METAREA V)",
-      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_20_12_2026.png",
+      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_21_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (20/12/2026 · 12HMG (12 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
+      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (21/12/2026 · 00HMG (00 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_chm_01.png",
-      "tamanho_bytes": 3471591,
+      "tamanho_bytes": 3509477,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_chm_01.webp",
-      "thumb_bytes": 141778
+      "thumb_bytes": 143426
     },
     {
       "id": "carta_sinotica_detalhamento",
@@ -203,11 +203,11 @@
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_20_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 20/12/2026, 12Z (análise de Larissa Campos), o litoral entre o Sul e Rio de Janeiro e Espírito Santo sofre influência de um cavado invertido sobre o Atlântico, enquanto a frente fria mais ativa atua ao sul (~4094 km). Esse cavado costeiro favorece o levantamento do ar e a formação de nuvens carregadas, mantendo o tempo abafado com chance de pancadas isoladas de chuva e trovoadas entre a tarde e a noite. No mar, os ventos sopram de NE/E, fracos a moderados, com mar calmo a moderado na orla. No Atlântico Sul, a ASAS (1029 hPa) posiciona-se em torno de 39°S/31°W. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (20/12 12 UTC): ALTA 1030 EM 40S030W. BAIXA 1010 EM 27S044W. CAVADO EM 28S043W, 30S038W E 32S033W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 03N020W, 02N030W E 01S040W. Comparativo INMET × CHM: Há diferença no posicionamento de frente/cavado próximo ao litoral fluminense — isso eleva a cautela para as próximas 12–24h (chance de aumento de nebulosidade, giro de vento e pancadas isoladas se prevalecer o cenário mais próximo). Mais ao sul, o sistema frontal com ciclone no Atlântico (59°S/49°W, 989 hPa, a ~4094 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 20/12/2026, 12Z (análise de Larissa Campos), o litoral entre o Sul e Rio de Janeiro e Espírito Santo sofre influência de um cavado invertido sobre o Atlântico, enquanto a frente fria mais ativa atua ao sul (~4094 km). Esse cavado costeiro favorece o levantamento do ar e a formação de nuvens carregadas, mantendo o tempo abafado com chance de pancadas isoladas de chuva e trovoadas entre a tarde e a noite. No mar, os ventos sopram de NE/E, fracos a moderados, com mar calmo a moderado na orla. No Atlântico Sul, a ASAS (1029 hPa) posiciona-se em torno de 39°S/31°W. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Mais ao sul, o sistema frontal com ciclone no Atlântico (59°S/49°W, 989 hPa, a ~4094 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 968519,
+      "tamanho_bytes": 918046,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 181716
+      "thumb_bytes": 170186
     },
     {
       "id": "semanal_story",
@@ -220,11 +220,11 @@
       "download_filename": "PANORAMA_SEMANAL_20_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Segunda-feira 21/12 (26°C a 32°C): Pancadas de Chuva com Raios e Trovoada· Rajadas até 67 km/h; pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (10,0 mm · 80% · Alerta INMET nº 56774). Ventos fracos, com rajadas de até 67 km/h em caso de tempestade. | Terça-feira 22/12 (25°C a 33°C): Muitas nuvens e alívio térmico; chuva fraca (chance de pancadas pontuais e trovoadas) entre madrugada e tarde (2,3 mm · 55%). Ventos fracos, com rajadas de até 67 km/h em caso de tempestade. | Quarta-feira 23/12 (25°C a 36°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro a partir da tarde (0,6 mm · 40%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h. | Quinta-feira 24/12 (25°C a 36°C): Muitas nuvens e nebulosidade variável; tempo firme e sem previsão de chuva (0,0 mm · 6%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h. | Sexta-feira 25/12 (25°C a 34°C): Poucas Nuvens; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas de até 38 km/h. | Sábado 26/12 (24°C a 36°C): Céu Limpo · Rajadas até 41 km/h; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h.",
+      "texto_resumo": "Segunda-feira 21/12 (26°C a 32°C): Pancadas de Chuva com Raios e Trovoada· Rajadas até 67 km/h; pancadas de chuva com risco de tempestade, raios e granizo isolado entre a tarde e a noite (10,0 mm · 80% · Alerta INMET nº 56774). Ventos fracos, com rajadas de até 67 km/h em caso de tempestade. | Terça-feira 22/12 (24°C a 33°C): Muitas nuvens e alívio térmico; chuva fraca (chance de pancadas pontuais e trovoadas) entre madrugada e tarde (2,3 mm · 55%). Ventos fracos, com rajadas de até 67 km/h em caso de tempestade. | Quarta-feira 23/12 (25°C a 36°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro a partir da tarde (0,6 mm · 40%). Ventos fracos, com rajadas moderadas a fortes de até 43 km/h. | Quinta-feira 24/12 (24°C a 36°C): Muitas nuvens e nebulosidade variável; tempo firme e sem previsão de chuva (0,0 mm · 6%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h. | Sexta-feira 25/12 (25°C a 35°C): Poucas Nuvens · Rajadas até 41 km/h; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h. | Sábado 26/12 (24°C a 36°C): Céu Limpo · Rajadas até 41 km/h; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 975816,
+      "tamanho_bytes": 976092,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 154228
+      "thumb_bytes": 156186
     },
     {
       "id": "post_sinotica_01",
@@ -237,11 +237,11 @@
       "download_filename": "CARROSSEL_01_SINOTICA_20_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 20/12 (Domingo) a 27/12 (Domingo) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Análise INMET (20/12/2026 12Z): cavado invertido ao largo da costa do RJ/SE favorece nuvens e instabilidades. Frente/ciclone no Sul a ~4094 km. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 35°C no domingo (20/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 7.9–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56780 do INMET).",
+      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 20/12 (Domingo) a 27/12 (Domingo) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Análise INMET (20/12/2026 12Z): cavado invertido ao largo da costa do RJ/SE favorece nuvens e instabilidades. Frente/ciclone no Sul a ~4094 km. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 35°C no domingo (20/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 8.0–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56780 do INMET).",
       "arquivo_rel": "img/imagens_diarias/post_sinotica_01.png",
-      "tamanho_bytes": 737056,
+      "tamanho_bytes": 736565,
       "thumb_rel": "img/imagens_diarias/thumbs/post_sinotica_01.webp",
-      "thumb_bytes": 131070
+      "thumb_bytes": 131082
     },
     {
       "id": "post_termodinamica_02",
