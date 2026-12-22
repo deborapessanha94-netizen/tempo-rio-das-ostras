@@ -14,21 +14,21 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-22T11:49:03Z",
-  "atualizado_em_brt": "22/12/2026 08:49 BRT",
+  "atualizado_em_utc": "2026-12-22T16:23:58Z",
+  "atualizado_em_brt": "22/12/2026 13:23 BRT",
   "emissao_utc": "2026-12-22T03:15:00Z",
   "emissao_brt": "22/12/2026 00:15 BRT",
   "validade_24h_inicio_utc": "2026-12-22T12:00:00Z",
   "validade_24h_fim_utc": "2026-12-23T12:00:00Z",
   "validade_24h_inicio_brt": "22/12/2026 09:00 BRT",
   "validade_24h_fim_brt": "23/12/2026 09:00 BRT",
-  "idade_horas": 8.6,
+  "idade_horas": 13.1,
   "vencido": false,
   "desatualizado": false,
   "boletim_atual": {
     "emissao_utc": "2026-12-22T03:15:00Z",
     "emissao_brt": "22/12/2026 00:15 BRT",
-    "idade_horas": 8.6,
+    "idade_horas": 13.1,
     "validade_24h": {
       "codigo_utc": "221200Z até 231200Z",
       "inicio_utc": "2026-12-22T12:00:00Z",
@@ -345,14 +345,14 @@
     "rotulo": "Divergência / Atenção no mar (prioridade ao CHM)",
     "referencias": {
       "avisos_delta_ativos": 0,
-      "open_meteo_onda_24h_min_m": 0.48,
-      "open_meteo_onda_24h_max_m": 0.88,
+      "open_meteo_onda_24h_min_m": 0.52,
+      "open_meteo_onda_24h_max_m": 0.72,
       "boletim_vento_max_kmh": null,
       "boletim_rajada_max_kmh": null
     },
     "divergencias": [
-      "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.9 m)."
+      "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.7 m)."
     ],
-    "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.9 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
+    "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.7 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
   }
 }

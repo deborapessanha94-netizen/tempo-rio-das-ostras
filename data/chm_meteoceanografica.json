@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-22T11:49:03Z",
-  "atualizado_em_brt": "22/12/2026 08:49 BRT",
+  "atualizado_em_utc": "2026-12-22T16:23:58Z",
+  "atualizado_em_brt": "22/12/2026 13:23 BRT",
   "emissao_utc": "2026-12-22T08:49:00Z",
   "emissao_brt": "22/12/2026 05:49 BRT",
-  "idade_horas": 3.0,
+  "idade_horas": 7.6,
   "horizonte": {
     "inicio_utc": "2026-12-22T03:00:00Z",
     "fim_utc": "2026-12-26T21:00:00Z",
@@ -91,14 +91,14 @@
       "horizonte_h": 24,
       "passos_considerados": 5,
       "onda_min_m": 1.0,
-      "onda_max_m": 1.4,
+      "onda_max_m": 1.7,
       "onda_direcao_predominante": "SE",
-      "vento_max_nos": 16.0,
-      "vento_max_kmh": 29.6,
-      "vento_beaufort_max": 4,
+      "vento_max_nos": 21.0,
+      "vento_max_kmh": 38.9,
+      "vento_beaufort_max": 5,
       "vento_direcao_predominante": "NE",
-      "rajada_max_nos": 22.0,
-      "rajada_max_kmh": 40.7,
+      "rajada_max_nos": 27.0,
+      "rajada_max_kmh": 50.0,
       "visibilidade_min_km": 3.6
     },
     "48h": {
@@ -107,12 +107,12 @@
       "onda_min_m": 1.0,
       "onda_max_m": 1.7,
       "onda_direcao_predominante": "E",
-      "vento_max_nos": 21.0,
-      "vento_max_kmh": 38.9,
-      "vento_beaufort_max": 5,
+      "vento_max_nos": 23.0,
+      "vento_max_kmh": 42.6,
+      "vento_beaufort_max": 6,
       "vento_direcao_predominante": "NE",
-      "rajada_max_nos": 27.0,
-      "rajada_max_kmh": 50.0,
+      "rajada_max_nos": 32.0,
+      "rajada_max_kmh": 59.3,
       "visibilidade_min_km": 3.6
     },
     "72h": {
@@ -951,9 +951,9 @@
     "status": "diverge",
     "rotulo": "Divergência entre fontes marítimas (peso à Marinha/CHM)",
     "referencias": {
-      "open_meteo_onda_24h_max_m": 0.88,
-      "open_meteo_onda_72h_max_m": 1.24,
-      "open_meteo_periodo_24h_medio_s": 5.5,
+      "open_meteo_onda_24h_max_m": 0.72,
+      "open_meteo_onda_72h_max_m": 1.16,
+      "open_meteo_periodo_24h_medio_s": 5.6,
       "cptec_ww3_ondas": "1,2 a 1,5 m",
       "cptec_ww3_periodo": "8 a 10 s",
       "cptec_ww3_direcao": "SE / E (Sudeste / Leste)",
@@ -962,8 +962,8 @@
       "mare_max_hoje_m": 1.45
     },
     "divergencias": [
-      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.4 m × Open-Meteo Marine até 0.9 m)."
+      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.7 m × Open-Meteo Marine até 0.7 m)."
     ],
-    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.4 m × Open-Meteo Marine até 0.9 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~6 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
+    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.7 m × Open-Meteo Marine até 0.7 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~6 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
   }
 }
