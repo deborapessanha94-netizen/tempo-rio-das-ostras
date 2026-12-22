@@ -173,6 +173,7 @@ import { CptecMonitoramentoBrasilSection } from './components/CptecMonitoramento
 import { RiskAlertBanner } from './components/RiskAlertBanner';
 import { evaluateRiskAlertBanner, evaluateSimulatedAlertScenario } from './services/riskAlertBannerEngine';
 import { ReindescHistorySection } from './components/ReindescHistorySection';
+import { ForecastVsObservedSection } from './components/ForecastVsObservedSection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
@@ -3955,6 +3956,19 @@ export default function App() {
                 </div>
                   );
                 })()}
+
+                <div className="mt-8">
+                  <ForecastVsObservedSection
+                    allHourlyPoints={allHourlyPoints}
+                    boletimMeta={boletimMeta}
+                    acumulados={acumulados}
+                    historico={historico}
+                    liveHeat={liveHeatForTruth}
+                    openMeteo={openMeteo}
+                    isDark={isDark}
+                    siteBase={SITE_BASE}
+                  />
+                </div>
               </section>
             )}
 
