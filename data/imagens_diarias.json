@@ -5,16 +5,16 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "21/12/2026 às 23:21 BRT",
-  "atualizado_em_utc": "2026-12-22T02:21:33Z",
-  "boletim_emissao": "21/12/2026 às 23:16h",
+  "atualizado_em_brt": "22/12/2026 às 00:00 BRT",
+  "atualizado_em_utc": "2026-12-22T03:00:26Z",
+  "boletim_emissao": "21/12/2026 às 23:55h",
   "data_alvo_iso": "2026-12-22",
   "data_alvo_br": "22/12/2026",
   "dia_semana": "Terça-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-21_18h_INMET_2026122100.png_e15e14f4_chm40a9d3_68433a_a2dac370",
+    "diario_06_18": "dia_v6_2026-12-21_18h_INMET_2026122100.png_e15e14f4_chmed5804_68433a_a2dac370",
     "semanal_domingo": "sem_v3_2026-12-22_8b4b650a5f6b",
     "balneabilidade": "b_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2792248,
+      "tamanho_bytes": 2792196,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 81974
+      "thumb_bytes": 82020
     },
     {
       "id": "sensacao_termica_amanha",
@@ -132,14 +132,14 @@
       "titulo": "Registro de Ventos — IRIODA17 - Praia da Tartaruga",
       "subtitulo": "Maior vento: 19,4 km/h · Maior rajada: 20,2 km/h · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
-      "download_filename": "VENTOS_21_12_2026.png",
+      "download_filename": "VENTOS_22_12_2026.png",
       "largura": 3375,
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 19,4 km/h e maior rajada de 20,2 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 481879,
+      "tamanho_bytes": 480028,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57224
+      "thumb_bytes": 57226
     },
     {
       "id": "acumulados_24h",
@@ -149,14 +149,14 @@
       "titulo": "Acumulados de Chuva (24h)",
       "subtitulo": "Estações da rede municipal + Rio Jundiá · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
-      "download_filename": "ACUMULADOS_CHUVA_24H_21_12_2026.png",
+      "download_filename": "ACUMULADOS_CHUVA_24H_22_12_2026.png",
       "largura": 3375,
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2152269,
+      "tamanho_bytes": 2152670,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89944
+      "thumb_bytes": 89960
     },
     {
       "id": "carta_sinotica_01",
@@ -180,17 +180,17 @@
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica Marinha (CHM) — 21/12/2026 (12 UTC)",
+      "titulo": "Carta Sinótica Marinha (CHM) — 22/12/2026 (00 UTC)",
       "subtitulo": "Carta Sinótica oficial da Marinha do Brasil (CHM / METAREA V) · Slide 2/3 (6K)",
       "fonte": "Marinha do Brasil — CHM (METAREA V)",
-      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_21_12_2026.png",
+      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_22_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (21/12/2026 · 12HMG (12 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
+      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (22/12/2026 · 00HMG (00 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_chm_01.png",
-      "tamanho_bytes": 3404555,
+      "tamanho_bytes": 3430058,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_chm_01.webp",
-      "thumb_bytes": 138750
+      "thumb_bytes": 139626
     },
     {
       "id": "carta_sinotica_detalhamento",
@@ -203,11 +203,11 @@
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_21_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 21/12/2026, 00Z (análise de Larissa Campos), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1031 hPa), centrada em 38°S/22°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1031 hPa) posiciona-se em torno de 38°S/22°W; cavados invertidos atuam entre o interior do Sudeste/Centro-Oeste/Nordeste concentrando calor e umidade. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (21/12 12 UTC): BAIXA 1010 EM 30S040W. CAVADO EM 30S040W, 31S035W E 31S029W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 03N020W, 03N030W, 04N040W. Comparativo INMET × CHM: A carta do INMET está desatualizada (21/12 00 UTC); a análise mais recente do CHM (21/12 12 UTC) assume prioridade para as próximas 12–24h. Mais ao sul, o sistema frontal com ciclone no Atlântico (48°S/56°W, a ~3095 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 21/12/2026, 00Z (análise de Larissa Campos), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1031 hPa), centrada em 38°S/22°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1031 hPa) posiciona-se em torno de 38°S/22°W; cavados invertidos atuam entre o interior do Sudeste/Centro-Oeste/Nordeste concentrando calor e umidade. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Mais ao sul, o sistema frontal com ciclone no Atlântico (48°S/56°W, a ~3095 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 995975,
+      "tamanho_bytes": 978065,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 177484
+      "thumb_bytes": 177268
     },
     {
       "id": "semanal_story",
