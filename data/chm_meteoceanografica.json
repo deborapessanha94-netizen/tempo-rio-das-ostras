@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-22T00:00:47Z",
-  "atualizado_em_brt": "21/12/2026 21:00 BRT",
+  "atualizado_em_utc": "2026-12-22T01:04:08Z",
+  "atualizado_em_brt": "21/12/2026 22:04 BRT",
   "emissao_utc": "2026-12-21T19:08:00Z",
   "emissao_brt": "21/12/2026 16:08 BRT",
-  "idade_horas": 4.9,
+  "idade_horas": 5.9,
   "horizonte": {
     "inicio_utc": "2026-12-21T15:00:00Z",
     "fim_utc": "2026-12-26T09:00:00Z",
@@ -951,9 +951,9 @@
     "status": "diverge",
     "rotulo": "Divergência entre fontes marítimas (peso à Marinha/CHM)",
     "referencias": {
-      "open_meteo_onda_24h_max_m": 0.62,
-      "open_meteo_onda_72h_max_m": 1.16,
-      "open_meteo_periodo_24h_medio_s": 5.7,
+      "open_meteo_onda_24h_max_m": 0.66,
+      "open_meteo_onda_72h_max_m": 1.18,
+      "open_meteo_periodo_24h_medio_s": 6.0,
       "cptec_ww3_ondas": "1,2 a 1,5 m",
       "cptec_ww3_periodo": "8 a 10 s",
       "cptec_ww3_direcao": "SE / E (Sudeste / Leste)",
@@ -962,8 +962,8 @@
       "mare_max_hoje_m": 1.44
     },
     "divergencias": [
-      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.3 m × Open-Meteo Marine até 0.6 m)."
+      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.3 m × Open-Meteo Marine até 0.7 m)."
     ],
-    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.3 m × Open-Meteo Marine até 0.6 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~6 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
+    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.3 m × Open-Meteo Marine até 0.7 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~6 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
   }
 }

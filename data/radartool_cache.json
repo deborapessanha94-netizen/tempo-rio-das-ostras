@@ -6,21 +6,21 @@
   "disponivel": true,
   "status_coleta": "ok",
   "desatualizado": false,
-  "cached_fallback": true,
+  "cached_fallback": false,
   "estagio": "Vigilância",
   "estagio_indice": 0,
+  "estagio_cor": "#70ad47",
   "estagio_ultimo_valido": "Vigilância",
   "estagio_indice_ultimo_valido": 0,
-  "atualizado_em": "2026-12-21T20:30:44-03:00",
-  "horario_dado_utc": "2026-12-21T23:30:44Z",
-  "horario_dado_brt": "21/12/2026 20:30 BRT",
-  "coletado_em_utc": "2026-12-22T00:01:00Z",
-  "coletado_em_brt": "21/12/2026 21:01 BRT",
-  "idade_minutos": 30.3,
+  "atualizado_em": "2026-12-21T22:05:24-03:00",
+  "horario_dado_utc": "2026-12-22T01:05:24Z",
+  "horario_dado_brt": "21/12/2026 22:05 BRT",
+  "coletado_em_utc": "2026-12-22T01:05:05Z",
+  "coletado_em_brt": "21/12/2026 22:05 BRT",
+  "idade_minutos": 0.0,
   "validade_minutos": 120.0,
-  "rota_usada": "direto",
+  "rota_usada": "proxy",
   "erro_coleta": null,
-  "erro_ultima_tentativa_nuvem": "direto: <urlopen error timed out> | proxy: The read operation timed out",
   "tentativas_coleta": [
     {
       "rota": "direto",
@@ -30,9 +30,9 @@
     },
     {
       "rota": "proxy",
-      "ok": false,
-      "http_status": null,
-      "erro": "The read operation timed out"
+      "ok": true,
+      "http_status": 200,
+      "erro": null
     }
   ],
   "labels": [

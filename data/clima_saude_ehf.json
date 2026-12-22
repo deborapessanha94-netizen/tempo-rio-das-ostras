@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "21/12/2026",
     "previsao_ate_iso": "2026-12-25",
     "previsao_ate_br": "25/12/2026",
-    "resolvido_em_utc": "2026-12-21T20:29:28.941Z",
+    "resolvido_em_utc": "2026-12-22T00:29:43.200Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-21T20:40:00Z",
-  "atualizado_em_brt": "21/12/2026 17:40 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-21T20:40:00Z",
-  "idade_horas": 0.2,
+  "atualizado_em_utc": "2026-12-22T00:56:56Z",
+  "atualizado_em_brt": "21/12/2026 21:56 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-22T00:56:56Z",
+  "idade_horas": 0.5,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -55,7 +55,7 @@
     "tmean_c": 28.25,
     "tmax_c": 32.2,
     "regime": "operacional",
-    "eh_hoje_painel": true,
+    "eh_hoje_painel": false,
     "eh_previsao": true
   },
   "proximos_dias": [
@@ -74,16 +74,16 @@
       "tmean_c": 28.25,
       "tmax_c": 32.2,
       "regime": "operacional",
-      "eh_hoje_painel": true,
+      "eh_hoje_painel": false,
       "eh_previsao": true
     },
     {
       "data_iso": "2026-12-22",
       "data_br": "22/12/2026",
       "ehf": 0.29,
-      "ratio_ehf99": 0.031,
-      "ehi_sig": null,
-      "ehi_accl": null,
+      "ratio_ehf99": 0.05,
+      "ehi_sig": 0.1,
+      "ehi_accl": 2.89,
       "severidade_codigo": "Normal",
       "severidade_label": "Sem excesso",
       "severidade_cor": "#D6EDC4",
@@ -92,7 +92,7 @@
       "tmean_c": 28.35,
       "tmax_c": 32.7,
       "regime": "operacional",
-      "eh_hoje_painel": false,
+      "eh_hoje_painel": true,
       "eh_previsao": true
     },
     {
@@ -295,8 +295,8 @@
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
       "t30d_estacoes_media_c": 25.9,
-      "t3d_media_c": 29.2,
-      "tmax_3d_media_c": 33.7
+      "t3d_media_c": 28.4,
+      "tmax_3d_media_c": 33.0
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
     "texto": "Hoje a sensação térmica/IC local chega a 43°C (Calor 4 — Calor Muito Alto) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 24/12/2026 (EHF 4.96). Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
@@ -319,8 +319,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-21T20:40:00Z",
-    "ultima_verificacao_brt": "21/12/2026 17:40 BRT",
+    "ultima_verificacao_utc": "2026-12-22T00:56:56Z",
+    "ultima_verificacao_brt": "21/12/2026 21:56 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
