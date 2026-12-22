@@ -19,17 +19,17 @@
     "ultima_consolidada_br": "22/12/2026",
     "previsao_ate_iso": "2026-12-26",
     "previsao_ate_br": "26/12/2026",
-    "resolvido_em_utc": "2026-12-22T15:29:57.715Z",
+    "resolvido_em_utc": "2026-12-22T17:30:00.587Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-22T16:56:34Z",
-  "atualizado_em_brt": "22/12/2026 13:56 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-22T16:16:58Z",
-  "idade_horas": 0.7,
-  "status_coleta": "degraded_cache",
-  "desatualizado": true,
+  "atualizado_em_utc": "2026-12-22T17:55:35Z",
+  "atualizado_em_brt": "22/12/2026 14:55 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-22T17:55:35Z",
+  "idade_horas": 0.4,
+  "status_coleta": "ok",
+  "desatualizado": false,
   "rota_usada": "direto",
-  "erro_coleta": "Falha ao coletar https://clima.saude.gov.br/rj/rio-das-ostras?modo=ehf: HTTP Error 403: Forbidden",
+  "erro_coleta": null,
   "nivel_alto_ativo": false,
   "nivel_elevado_ativo": true,
   "limiares_municipio": {
@@ -288,8 +288,8 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 47.5,
-    "sensacao_termica_prox_max_c": 47.5,
+    "sensacao_termica_hoje_max_c": 45.4,
+    "sensacao_termica_prox_max_c": 46.3,
     "cor_nivel_hoje": "Calor 5 — Calor Extremo",
     "avisos_onda_calor_inmet": [],
     "estacoes_locais_apoio": {
@@ -299,7 +299,7 @@
       "tmax_3d_media_c": 35.0
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 48°C (Calor 5 — Calor Extremo) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 25/12/2026 (EHF 5.45). Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
+    "texto": "Hoje a sensação térmica/IC local chega a 45°C (Calor 5 — Calor Extremo) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 25/12/2026 (EHF 5.45). Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -319,29 +319,29 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-22T16:56:34Z",
-    "ultima_verificacao_brt": "22/12/2026 13:56 BRT",
+    "ultima_verificacao_utc": "2026-12-22T17:55:35Z",
+    "ultima_verificacao_brt": "22/12/2026 14:55 BRT",
     "disponivel": false,
-    "status_coleta": "upstream_unavailable",
+    "status_coleta": "online_pending_parser",
     "desatualizado": true,
     "rota_usada": "direto",
-    "http_status": null,
+    "http_status": 200,
     "idade_horas": null,
-    "erro_coleta": "URLError: <urlopen error timed out>",
-    "nota_status": "O painel oficial de Excesso de Calor da SES-RJ (cisshiny.saude.rj.gov.br/excesso_calor/) está temporariamente indisponível na origem (erro na inicialização do servidor Shiny). Enquanto o serviço estadual não é restabelecido, exibimos o EHF nacional oficial do Ministério da Saúde como referência ativa — sem inventar nível estadual.",
+    "erro_coleta": null,
+    "nota_status": "O aplicativo Shiny da SES-RJ voltou a responder HTTP 200 e está pronto para inspeção dos campos/escala oficiais e ativação do extrator estadual.",
     "hoje": null,
     "proximos_dias": [],
     "escala_oficial": [],
     "orientacoes_oficiais": []
   },
   "status_fontes": {
-    "ses_rj": "upstream_unavailable",
-    "nacional_ehf": "degraded_cache"
+    "ses_rj": "online_pending_parser",
+    "nacional_ehf": "ok"
   },
   "comparativo_fontes": {
-    "fonte_ativa_principal": "nenhuma_atualizada",
+    "fonte_ativa_principal": "nacional_ehf_contingencia",
     "ambas_disponiveis": false,
     "divergem": false,
-    "resumo": "As duas fontes oficiais de excesso de calor (SES-RJ e Ministério da Saúde) estão indisponíveis ou desatualizadas nesta coleta; consulte a sensação térmica e os avisos do INMET enquanto a sincronização se normaliza."
+    "resumo": "Painel estadual SES-RJ indisponível na origem no momento; a referência oficial ativa de saúde é o EHF nacional do Ministério da Saúde ('Sem excesso' hoje)."
   }
 }

@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-22T17:42:36Z",
-  "atualizado_em_brt": "22/12/2026 14:42 BRT",
+  "atualizado_em_utc": "2026-12-22T17:51:45Z",
+  "atualizado_em_brt": "22/12/2026 14:51 BRT",
   "emissao_grade_utc": "2026-12-22T17:41:00Z",
   "emissao_grade_brt": "22/12/2026 14:41 BRT",
-  "idade_horas": 0.0,
+  "idade_horas": 0.2,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -353,19 +353,6 @@
           "prob_generalizados_pct": 0.0
         },
         {
-          "cd_mun": "3300258",
-          "nome": "Arraial do Cabo",
-          "destaque": false,
-          "indice_prob": 0.02,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
-        },
-        {
           "cd_mun": "3305208",
           "nome": "São Pedro da Aldeia",
           "destaque": false,
@@ -421,7 +408,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.14,
+          "indice_prob": 0.15,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -447,7 +434,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.14,
+            "indice_prob": 0.15,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -657,7 +644,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.08,
+          "indice_prob": 0.09,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -683,7 +670,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.08,
+            "indice_prob": 0.09,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -736,7 +723,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.06,
+        "indice_prob": 0.07,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -776,7 +763,7 @@
           "cd_mun": "3300209",
           "nome": "Araruama",
           "destaque": false,
-          "indice_prob": 0.06,
+          "indice_prob": 0.07,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -1117,20 +1104,22 @@
   },
   "cruzamento_riscos": {
     "comparacao_atual_valida": true,
-    "status": "alinhado",
-    "rotulo": "Alinhado às demais fontes de monitoramento",
+    "status": "atencao_diferenca",
+    "rotulo": "Diferença entre escalas/fontes — acompanhe o recorte",
     "referencias": {
-      "cemaden_rj_geologico": "BAIXO",
-      "cemaden_rj_hidrologico": "BAIXO",
-      "cemaden_nacional_geologico": "BAIXO",
-      "rio_jundia_cota": "1.47 m",
+      "cemaden_rj_geologico": "MODERADO",
+      "cemaden_rj_hidrologico": "MODERADO",
+      "cemaden_nacional_geologico": "MODERADO",
+      "rio_jundia_cota": "1.46 m",
       "rio_jundia_status": "VIGILÂNCIA",
       "chuva_acumulada_24h_max_mm": 0.0,
       "chuva_prevista_hoje_mm": null,
       "inmet_avisos_ativos": 0,
       "inmet_cor_destaque": null
     },
-    "diferencas": [],
-    "resumo": "O GeoRisk (Extremamente baixo, índice 0.16) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.47 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
+    "diferencas": [
+      "CEMADEN-RJ × GeoRisk: o painel estadual CEMADEN-RJ sinaliza risco geológico 'MODERADO' na região, enquanto o GeoRisk estima 'Extremamente baixo' sobre Rio das Ostras."
+    ],
+    "resumo": "CEMADEN-RJ × GeoRisk: o painel estadual CEMADEN-RJ sinaliza risco geológico 'MODERADO' na região, enquanto o GeoRisk estima 'Extremamente baixo' sobre Rio das Ostras. Lembrete: o GeoRisk estima probabilidade de deslizamentos em grade regional e não substitui vistorias nem alertas da Defesa Civil."
   }
 }
