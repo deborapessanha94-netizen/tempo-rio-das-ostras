@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-22T02:07:58Z",
-  "atualizado_em_brt": "21/12/2026 23:07 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-22T02:06:02Z",
-  "ultima_atualizacao_fonte_brt": "21/12/2026 23:06 BRT",
-  "idade_minutos": 1.9,
+  "atualizado_em_utc": "2026-12-22T02:26:08Z",
+  "atualizado_em_brt": "21/12/2026 23:26 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-22T02:20:06Z",
+  "ultima_atualizacao_fonte_brt": "21/12/2026 23:20 BRT",
+  "idade_minutos": 6.0,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -32,7 +32,7 @@
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261222_0200.csv"
+    "arquivo_10min_recente": "focos_10min_20261222_0220.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -154,7 +154,7 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-21T08:00:44Z",
     "ultima_atualizacao_brt": "21/12/2026 05:00 BRT",
-    "idade_horas": 18.1
+    "idade_horas": 18.4
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "discreto",
@@ -164,9 +164,9 @@
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 26.6,
-      "umidade_atual_pct": 91.0,
-      "vento_atual_kmh": 1.8,
+      "temp_atual_c": 26.4,
+      "umidade_atual_pct": 92.0,
+      "vento_atual_kmh": 0.3,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,
