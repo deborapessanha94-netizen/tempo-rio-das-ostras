@@ -343,13 +343,31 @@ export function buildHeatStationBreakdownRows(
   const offlineCount = rows.filter((r) => r.isOffline).length;
   const flaggedCount = rows.filter((r) => !r.aprovada && !r.isOffline).length;
 
-  const updTsRaw = heat?.atualizacao_utc || heat?.atualizacao_iso || heat?.atualizacao_brt || null;
-  const updAge = updTsRaw ? computeDataAgeMinutes(updTsRaw, refNowMs) : null;
-  const updatedBrt = heat?.atualizacao_brt
+  // Usa o carimbo mais recente entre o JSON de calor e as leituras ao vivo das estações online
+  let bestTsMs = 0;
+  let bestBrtLabel = heat?.atualizacao_brt
     ? heat.atualizacao_brt.includes('BRT')
       ? heat.atualizacao_brt
       : `${heat.atualizacao_brt} BRT`
     : 'sem dado';
+
+  const baseTsRaw = heat?.atualizacao_utc || heat?.atualizacao_iso || heat?.atualizacao_brt || null;
+  if (baseTsRaw) {
+    const ms = parseTimestampBrtOrUtcMs(baseTsRaw);
+    if (ms > 0) bestTsMs = ms;
+  }
+  for (const st of estList) {
+    if (st.online === false || st.qc?.status === 'offline') continue;
+    const rawTs = st.horario_leitura_utc || st.ultima_leitura || st.qc?.horario_leitura_utc || null;
+    if (!rawTs) continue;
+    const ms = parseTimestampBrtOrUtcMs(rawTs);
+    if (ms > bestTsMs) {
+      bestTsMs = ms;
+      bestBrtLabel = resolveHorarioBrt(st);
+    }
+  }
+  const updAge = bestTsMs > 0 ? Math.max(0, (refNowMs - bestTsMs) / 60000) : null;
+  const updatedBrt = bestBrtLabel;
 
   return {
     rows,
