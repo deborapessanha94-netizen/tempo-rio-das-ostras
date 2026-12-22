@@ -1,9 +1,9 @@
 {
   "fonte": "INEA - Sistema de Alerta de Cheias",
   "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-  "atualizacao": "21/12/2026 21:53",
-  "atualizacao_iso": "2026-12-21T21:53:38-03:00",
-  "atualizacao_utc": "2026-12-22T00:53:38Z",
+  "atualizacao": "21/12/2026 22:08",
+  "atualizacao_iso": "2026-12-21T22:08:56-03:00",
+  "atualizacao_utc": "2026-12-22T01:08:56Z",
   "bacia": "Rios Macaé e das Ostras",
   "alerta_macae": {
     "tem_elevacao_fora_limite": false,
@@ -33,7 +33,7 @@
         "cota_transborda": "5.52 m",
         "porcentagem_calha": 11,
         "chuva_24h_mm": "44",
-        "chuva_96h_mm": "72.2",
+        "chuva_96h_mm": "71.8",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70677220.html"
       },
       {
@@ -53,8 +53,8 @@
         "cota_alerta": "2.32 m",
         "cota_transborda": "2.90 m",
         "porcentagem_calha": 24,
-        "chuva_24h_mm": "1.8",
-        "chuva_96h_mm": "39",
+        "chuva_24h_mm": "1.6",
+        "chuva_96h_mm": "38.8",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70740420.html"
       },
       {
@@ -74,7 +74,7 @@
         "cota_alerta": "2.34 m",
         "cota_transborda": "2.92 m",
         "porcentagem_calha": 28,
-        "chuva_24h_mm": "21.6",
+        "chuva_24h_mm": "21.4",
         "chuva_96h_mm": "33.4",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71268220.html"
       },
@@ -96,7 +96,7 @@
         "cota_transborda": "2.72 m",
         "porcentagem_calha": 45,
         "chuva_24h_mm": "0.2",
-        "chuva_96h_mm": "32.6",
+        "chuva_96h_mm": "32.4",
         "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE7135F420.html"
       }
     ]
@@ -108,7 +108,7 @@
       "estacao": "Jundiá",
       "codigo": "2241036",
       "tendencia": "Estável",
-      "leitura": "21/12/2026 21:45",
+      "leitura": "21/12/2026 20:30",
       "status_bruto": "VIGILÂNCIA",
       "status": "VIGILÂNCIA",
       "cor_badge": "success",
@@ -119,8 +119,8 @@
       "cota_alerta": "2.27 m",
       "cota_transborda": "2.84 m",
       "porcentagem_calha": 53,
-      "chuva_24h_mm": "5.0",
-      "chuva_96h_mm": "19.0",
+      "chuva_24h_mm": "0.0",
+      "chuva_96h_mm": "12.8",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
     }
   ],
@@ -131,7 +131,7 @@
       "estacao": "Jundiá",
       "codigo": "2241036",
       "tendencia": "Estável",
-      "leitura": "21/12/2026 21:45",
+      "leitura": "21/12/2026 20:30",
       "status_bruto": "VIGILÂNCIA",
       "status": "VIGILÂNCIA",
       "cor_badge": "success",
@@ -142,8 +142,8 @@
       "cota_alerta": "2.27 m",
       "cota_transborda": "2.84 m",
       "porcentagem_calha": 53,
-      "chuva_24h_mm": "5.0",
-      "chuva_96h_mm": "19.0",
+      "chuva_24h_mm": "0.0",
+      "chuva_96h_mm": "12.8",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/224103620.html"
     },
     {
@@ -152,7 +152,7 @@
       "estacao": "São Pedro",
       "codigo": "2241031",
       "tendencia": "Estável",
-      "leitura": "21/12/2026 21:45",
+      "leitura": "21/12/2026 22:00",
       "status_bruto": "VIGILÂNCIA",
       "status": "VIGILÂNCIA",
       "cor_badge": "success",
@@ -185,7 +185,7 @@
       "cota_transborda": "5.52 m",
       "porcentagem_calha": 11,
       "chuva_24h_mm": "44",
-      "chuva_96h_mm": "72.2",
+      "chuva_96h_mm": "71.8",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70677220.html"
     },
     {
@@ -205,30 +205,9 @@
       "cota_alerta": "2.32 m",
       "cota_transborda": "2.90 m",
       "porcentagem_calha": 24,
-      "chuva_24h_mm": "1.8",
-      "chuva_96h_mm": "39",
+      "chuva_24h_mm": "1.6",
+      "chuva_96h_mm": "38.8",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70740420.html"
-    },
-    {
-      "municipio": "Macaé",
-      "curso_agua": "rio Sana",
-      "estacao": "Barra do Sana",
-      "codigo": "BE708480",
-      "tendencia": "Estável",
-      "leitura": "21/12/2026 21:00",
-      "status_bruto": "VIGILÂNCIA",
-      "status": "VIGILÂNCIA",
-      "cor_badge": "success",
-      "fora_limite_seguranca": false,
-      "nivel_atual_m": "1.36",
-      "nivel_15min_m": "1.36",
-      "cota_atencao": "2.62 m",
-      "cota_alerta": "2.99 m",
-      "cota_transborda": "3.74 m",
-      "porcentagem_calha": 36,
-      "chuva_24h_mm": "3.6",
-      "chuva_96h_mm": "7.8",
-      "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html"
     },
     {
       "municipio": "Macaé",
@@ -250,6 +229,27 @@
       "chuva_24h_mm": "0",
       "chuva_96h_mm": "0",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/22134203020.html"
+    },
+    {
+      "municipio": "Macaé",
+      "curso_agua": "rio Sana",
+      "estacao": "Barra do Sana",
+      "codigo": "BE708480",
+      "tendencia": "Estável",
+      "leitura": "21/12/2026 21:00",
+      "status_bruto": "VIGILÂNCIA",
+      "status": "VIGILÂNCIA",
+      "cor_badge": "success",
+      "fora_limite_seguranca": false,
+      "nivel_atual_m": "1.36",
+      "nivel_15min_m": "1.36",
+      "cota_atencao": "2.62 m",
+      "cota_alerta": "2.99 m",
+      "cota_transborda": "3.74 m",
+      "porcentagem_calha": 36,
+      "chuva_24h_mm": "3.4",
+      "chuva_96h_mm": "7.8",
+      "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE70848020.html"
     },
     {
       "municipio": "Macaé",
@@ -289,7 +289,7 @@
       "cota_alerta": "2.34 m",
       "cota_transborda": "2.92 m",
       "porcentagem_calha": 28,
-      "chuva_24h_mm": "21.6",
+      "chuva_24h_mm": "21.4",
       "chuva_96h_mm": "33.4",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71268220.html"
     },
@@ -311,7 +311,7 @@
       "cota_transborda": "2.72 m",
       "porcentagem_calha": 45,
       "chuva_24h_mm": "0.2",
-      "chuva_96h_mm": "32.6",
+      "chuva_96h_mm": "32.4",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE7135F420.html"
     },
     {
@@ -320,7 +320,7 @@
       "estacao": "Ponte do Baião",
       "codigo": "BE715012",
       "tendencia": "Estável",
-      "leitura": "21/12/2026 20:00",
+      "leitura": "21/12/2026 21:00",
       "status_bruto": "VIGILÂNCIA",
       "status": "VIGILÂNCIA",
       "cor_badge": "success",
@@ -332,7 +332,7 @@
       "cota_transborda": "4.42 m",
       "porcentagem_calha": 44,
       "chuva_24h_mm": "0.4",
-      "chuva_96h_mm": "10.6",
+      "chuva_96h_mm": "10",
       "link": "https://alertadecheias.inea.rj.gov.br/alertadecheias/BE71501220.html"
     }
   ]
