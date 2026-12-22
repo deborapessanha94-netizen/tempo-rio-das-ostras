@@ -3,24 +3,24 @@
   "fonte": "INEA — RadarTool / Alerta de Cheias RJ",
   "url": "https://radartool.inea.rj.gov.br/radar-tool/",
   "endpoint": "https://radartool.inea.rj.gov.br/radar-tool/status_municipios.php",
-  "disponivel": true,
-  "status_coleta": "ok",
-  "desatualizado": false,
-  "cached_fallback": false,
+  "disponivel": false,
+  "status_coleta": "degraded_cache",
+  "desatualizado": true,
+  "cached_fallback": true,
   "estagio": "Vigilância",
   "estagio_indice": 0,
-  "estagio_cor": "#70ad47",
   "estagio_ultimo_valido": "Vigilância",
   "estagio_indice_ultimo_valido": 0,
   "atualizado_em": "2026-12-22T00:39:23-03:00",
   "horario_dado_utc": "2026-12-22T03:39:23Z",
   "horario_dado_brt": "22/12/2026 00:39 BRT",
-  "coletado_em_utc": "2026-12-22T03:39:08Z",
-  "coletado_em_brt": "22/12/2026 00:39 BRT",
-  "idade_minutos": 0.0,
+  "coletado_em_utc": "2026-12-22T09:14:33Z",
+  "coletado_em_brt": "22/12/2026 06:14 BRT",
+  "idade_minutos": 335.2,
   "validade_minutos": 120.0,
-  "rota_usada": "proxy",
-  "erro_coleta": null,
+  "rota_usada": null,
+  "erro_coleta": "direto: <urlopen error timed out> | proxy: The read operation timed out",
+  "erro_ultima_tentativa_nuvem": "direto: <urlopen error timed out> | proxy: The read operation timed out",
   "tentativas_coleta": [
     {
       "rota": "direto",
@@ -30,9 +30,9 @@
     },
     {
       "rota": "proxy",
-      "ok": true,
-      "http_status": 200,
-      "erro": null
+      "ok": false,
+      "http_status": null,
+      "erro": "The read operation timed out"
     }
   ],
   "labels": [

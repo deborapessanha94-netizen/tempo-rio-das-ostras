@@ -121,39 +121,39 @@
     {
       "via": "direto",
       "host": "georisk.cemaden.gov.br",
-      "resultado": "Payload SSR GeoRisk ausente para grid=hexagonal dia=3"
-    },
-    {
-      "via": "proxy",
-      "host": "georisk.cemaden.gov.br",
-      "resultado": "Payload SSR GeoRisk ausente via proxy para grid=hexagonal dia=3"
+      "resultado": "ok"
     },
     {
       "via": "direto",
       "host": "georisk.cemaden.gov.br",
-      "resultado": "Payload SSR GeoRisk ausente para grid=municipal dia=3"
-    },
-    {
-      "via": "proxy",
-      "host": "georisk.cemaden.gov.br",
-      "resultado": "Payload SSR GeoRisk ausente via proxy para grid=municipal dia=3"
+      "resultado": "ok"
     },
     {
       "via": "direto",
       "host": "georisk.cemaden.gov.br",
-      "resultado": "Payload SSR GeoRisk ausente para grid=imediata dia=3"
+      "resultado": "ok"
     },
     {
-      "via": "proxy",
+      "via": "direto",
       "host": "georisk.cemaden.gov.br",
-      "resultado": "Payload SSR GeoRisk ausente via proxy para grid=imediata dia=3"
+      "resultado": "ok"
+    },
+    {
+      "via": "direto",
+      "host": "georisk.cemaden.gov.br",
+      "resultado": "ok"
+    },
+    {
+      "via": "direto",
+      "host": "georisk.cemaden.gov.br",
+      "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-22T03:26:55Z",
-  "atualizado_em_brt": "22/12/2026 00:26 BRT",
-  "emissao_grade_utc": "2026-12-22T00:03:00Z",
-  "emissao_grade_brt": "21/12/2026 21:03 BRT",
-  "idade_horas": 3.4,
+  "atualizado_em_utc": "2026-12-22T09:16:38Z",
+  "atualizado_em_brt": "22/12/2026 06:16 BRT",
+  "emissao_grade_utc": "2026-12-22T08:42:00Z",
+  "emissao_grade_brt": "22/12/2026 05:42 BRT",
+  "idade_horas": 0.6,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -161,9 +161,9 @@
       "dia": 0,
       "rotulo": "Hoje (D0)",
       "data_previsao": "2026-12-22",
-      "ultima_atualizacao_utc": "2026-12-22T00:03:00Z",
-      "ultima_atualizacao_brt": "21/12/2026 21:03 BRT",
-      "nruntimes": 5,
+      "ultima_atualizacao_utc": "2026-12-22T07:42:00Z",
+      "ultima_atualizacao_brt": "22/12/2026 04:42 BRT",
+      "nruntimes": 6,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -172,7 +172,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.17,
+          "indice_prob": 0.19,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -198,7 +198,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.17,
+            "indice_prob": 0.19,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -239,7 +239,7 @@
       "regiao_imediata_macae_ro": {
         "cd_ime": "330014",
         "nome": "Macaé - Rio das Ostras",
-        "indice_prob": 0.06,
+        "indice_prob": 0.07,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -251,7 +251,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.19,
+        "indice_prob": 0.14,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -278,7 +278,7 @@
           "cd_mun": "3305505",
           "nome": "Saquarema",
           "destaque": false,
-          "indice_prob": 0.22,
+          "indice_prob": 0.19,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -291,7 +291,7 @@
           "cd_mun": "3300209",
           "nome": "Araruama",
           "destaque": false,
-          "indice_prob": 0.19,
+          "indice_prob": 0.14,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -304,7 +304,7 @@
           "cd_mun": "3302403",
           "nome": "Macaé",
           "destaque": false,
-          "indice_prob": 0.06,
+          "indice_prob": 0.07,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -317,7 +317,7 @@
           "cd_mun": "3301306",
           "nome": "Casimiro de Abreu",
           "destaque": false,
-          "indice_prob": 0.06,
+          "indice_prob": 0.07,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -340,36 +340,10 @@
           "prob_generalizados_pct": 0.0
         },
         {
-          "cd_mun": "3300258",
-          "nome": "Arraial do Cabo",
-          "destaque": false,
-          "indice_prob": 0.03,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
-        },
-        {
           "cd_mun": "3305208",
           "nome": "São Pedro da Aldeia",
           "destaque": false,
-          "indice_prob": 0.03,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
-        },
-        {
-          "cd_mun": "3301876",
-          "nome": "Iguaba Grande",
-          "destaque": false,
-          "indice_prob": 0.03,
+          "indice_prob": 0.02,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -382,7 +356,33 @@
           "cd_mun": "3300233",
           "nome": "Armação dos Búzios",
           "destaque": false,
-          "indice_prob": 0.02,
+          "indice_prob": 0.01,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3300258",
+          "nome": "Arraial do Cabo",
+          "destaque": false,
+          "indice_prob": 0.01,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3301876",
+          "nome": "Iguaba Grande",
+          "destaque": false,
+          "indice_prob": 0.01,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -397,9 +397,9 @@
       "dia": 1,
       "rotulo": "Amanhã (D+1)",
       "data_previsao": "2026-12-23",
-      "ultima_atualizacao_utc": "2026-12-22T00:03:00Z",
-      "ultima_atualizacao_brt": "21/12/2026 21:03 BRT",
-      "nruntimes": 18,
+      "ultima_atualizacao_utc": "2026-12-22T08:42:00Z",
+      "ultima_atualizacao_brt": "22/12/2026 05:42 BRT",
+      "nruntimes": 20,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -487,7 +487,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.13,
+        "indice_prob": 0.11,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -514,7 +514,7 @@
           "cd_mun": "3305505",
           "nome": "Saquarema",
           "destaque": false,
-          "indice_prob": 0.14,
+          "indice_prob": 0.13,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -527,7 +527,7 @@
           "cd_mun": "3300209",
           "nome": "Araruama",
           "destaque": false,
-          "indice_prob": 0.13,
+          "indice_prob": 0.11,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -633,9 +633,9 @@
       "dia": 2,
       "rotulo": "Em 2 dias (D+2)",
       "data_previsao": "2026-12-24",
-      "ultima_atualizacao_utc": "2026-12-21T23:57:00Z",
-      "ultima_atualizacao_brt": "21/12/2026 20:57 BRT",
-      "nruntimes": 11,
+      "ultima_atualizacao_utc": "2026-12-22T07:57:00Z",
+      "ultima_atualizacao_brt": "22/12/2026 04:57 BRT",
+      "nruntimes": 14,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -644,7 +644,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.08,
+          "indice_prob": 0.09,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -670,7 +670,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.08,
+            "indice_prob": 0.09,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -723,7 +723,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.07,
+        "indice_prob": 0.06,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -763,7 +763,7 @@
           "cd_mun": "3300209",
           "nome": "Araruama",
           "destaque": false,
-          "indice_prob": 0.07,
+          "indice_prob": 0.06,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -776,7 +776,7 @@
           "cd_mun": "3302403",
           "nome": "Macaé",
           "destaque": false,
-          "indice_prob": 0.02,
+          "indice_prob": 0.03,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -789,7 +789,7 @@
           "cd_mun": "3301306",
           "nome": "Casimiro de Abreu",
           "destaque": false,
-          "indice_prob": 0.02,
+          "indice_prob": 0.03,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -864,6 +864,242 @@
           "prob_generalizados_pct": 0.0
         }
       ]
+    },
+    "dia_3": {
+      "dia": 3,
+      "rotulo": "Em 3 dias (D+3)",
+      "data_previsao": "2026-12-25",
+      "ultima_atualizacao_utc": "2026-12-22T07:21:00Z",
+      "ultima_atualizacao_brt": "22/12/2026 04:21 BRT",
+      "nruntimes": 3,
+      "fonte_chuva_observada": "PCD",
+      "rio_das_ostras_grade_hex": {
+        "nivel_maximo": {
+          "cd_hex": "6012",
+          "area_pct_municipio": 6.8,
+          "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
+          "centroide_lat": -22.3481,
+          "centroide_lon": -42.1759,
+          "indice_prob": 0.06,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        "nivel_predominante": {
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "percentual_area": 100.0
+        },
+        "percentual_area_por_nivel": {
+          "EXTREMAMENTE_BAIXO": 100.0
+        },
+        "celulas_municipio": [
+          {
+            "cd_hex": "6012",
+            "area_pct_municipio": 6.8,
+            "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
+            "centroide_lat": -22.3481,
+            "centroide_lon": -42.1759,
+            "indice_prob": 0.06,
+            "nivel_codigo": "EXTREMAMENTE_BAIXO",
+            "nivel_rotulo": "Extremamente baixo",
+            "nivel_ordem": 1,
+            "cor": "#4D9C4D",
+            "prob_pontuais_pct": 0.0,
+            "prob_esparsos_pct": 0.0,
+            "prob_generalizados_pct": 0.0
+          },
+          {
+            "cd_hex": "6071",
+            "area_pct_municipio": 93.2,
+            "setor_aproximado": "Maior parte do município / faixa costeira e sede",
+            "centroide_lat": -22.5151,
+            "centroide_lon": -41.8648,
+            "indice_prob": 0.01,
+            "nivel_codigo": "EXTREMAMENTE_BAIXO",
+            "nivel_rotulo": "Extremamente baixo",
+            "nivel_ordem": 1,
+            "cor": "#4D9C4D",
+            "prob_pontuais_pct": 0.0,
+            "prob_esparsos_pct": 0.0,
+            "prob_generalizados_pct": 0.0
+          }
+        ]
+      },
+      "rio_das_ostras_municipal": {
+        "cd_mun": "3304524",
+        "nome": "Rio das Ostras",
+        "indice_prob": 0.01,
+        "nivel_codigo": "EXTREMAMENTE_BAIXO",
+        "nivel_rotulo": "Extremamente baixo",
+        "nivel_ordem": 1,
+        "cor": "#4D9C4D",
+        "prob_pontuais_pct": 0.0,
+        "prob_esparsos_pct": 0.0,
+        "prob_generalizados_pct": 0.0
+      },
+      "regiao_imediata_macae_ro": {
+        "cd_ime": "330014",
+        "nome": "Macaé - Rio das Ostras",
+        "indice_prob": 0.02,
+        "nivel_codigo": "EXTREMAMENTE_BAIXO",
+        "nivel_rotulo": "Extremamente baixo",
+        "nivel_ordem": 1,
+        "cor": "#4D9C4D",
+        "prob_pontuais_pct": 0.0,
+        "prob_esparsos_pct": 0.0,
+        "prob_generalizados_pct": 0.0
+      },
+      "regiao_imediata_cabo_frio": {
+        "cd_ime": "330013",
+        "nome": "Cabo Frio",
+        "indice_prob": 0.03,
+        "nivel_codigo": "EXTREMAMENTE_BAIXO",
+        "nivel_rotulo": "Extremamente baixo",
+        "nivel_ordem": 1,
+        "cor": "#4D9C4D",
+        "prob_pontuais_pct": 0.0,
+        "prob_esparsos_pct": 0.0,
+        "prob_generalizados_pct": 0.0
+      },
+      "municipios_redec1": [
+        {
+          "cd_mun": "3304524",
+          "nome": "Rio das Ostras",
+          "destaque": true,
+          "indice_prob": 0.01,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3305505",
+          "nome": "Saquarema",
+          "destaque": false,
+          "indice_prob": 0.04,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3300209",
+          "nome": "Araruama",
+          "destaque": false,
+          "indice_prob": 0.03,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3302403",
+          "nome": "Macaé",
+          "destaque": false,
+          "indice_prob": 0.02,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3301306",
+          "nome": "Casimiro de Abreu",
+          "destaque": false,
+          "indice_prob": 0.02,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3300704",
+          "nome": "Cabo Frio",
+          "destaque": false,
+          "indice_prob": 0.01,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3300233",
+          "nome": "Armação dos Búzios",
+          "destaque": false,
+          "indice_prob": 0.0,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3300258",
+          "nome": "Arraial do Cabo",
+          "destaque": false,
+          "indice_prob": 0.0,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3305208",
+          "nome": "São Pedro da Aldeia",
+          "destaque": false,
+          "indice_prob": 0.0,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3301876",
+          "nome": "Iguaba Grande",
+          "destaque": false,
+          "indice_prob": 0.0,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        }
+      ]
     }
   },
   "cruzamento_riscos": {
@@ -874,7 +1110,7 @@
       "cemaden_rj_geologico": "MODERADO",
       "cemaden_rj_hidrologico": "MODERADO",
       "cemaden_nacional_geologico": "MODERADO",
-      "rio_jundia_cota": "1.50 m",
+      "rio_jundia_cota": "1.49 m",
       "rio_jundia_status": "VIGILÂNCIA",
       "chuva_acumulada_24h_max_mm": 0.0,
       "chuva_prevista_hoje_mm": null,
