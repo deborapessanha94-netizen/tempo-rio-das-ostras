@@ -198,7 +198,7 @@ export async function exportHeatIndicesToInstagramPng(opts: ExportHeatOptions): 
       color: textMain,
     },
     {
-      label: 'SENSAÇÃO',
+      label: 'STEADMAN (T/UR/V)',
       val:
         heat.agora.sensacao_rede_c !== null && heat.agora.sensacao_rede_c !== undefined
           ? `${Number(heat.agora.sensacao_rede_c).toFixed(1)}°C`
@@ -206,7 +206,7 @@ export async function exportHeatIndicesToInstagramPng(opts: ExportHeatOptions): 
       color: '#FF8244',
     },
     {
-      label: 'IC MÉDIO REDE',
+      label: 'IC NOAA (MEDIANA)',
       val:
         heat.agora.ic_rede_c !== null && heat.agora.ic_rede_c !== undefined
           ? `${Number(heat.agora.ic_rede_c).toFixed(1)}°C`
@@ -368,11 +368,12 @@ export async function exportHeatIndicesToInstagramPng(opts: ExportHeatOptions): 
       ctx.fillStyle = st.cor_hex;
       ctx.fill();
 
+      const qcFlagText = st.qc && !st.qc.aprovada ? ` · ⚠ ${st.qc.status_label.toUpperCase()}` : '';
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 ${Math.round(33 * scale)}px "JetBrains Mono", monospace`;
+      ctx.font = `800 ${Math.round(31 * scale)}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(st.faixa, cx + cardW / 2, y + pillH / 2 + 1, cardW - cPadX * 2 - 24);
+      ctx.fillText(`${st.faixa}${qcFlagText}`, cx + cardW / 2, y + pillH / 2 + 1, cardW - cPadX * 2 - 24);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
 
@@ -428,19 +429,19 @@ export async function exportHeatIndicesToInstagramPng(opts: ExportHeatOptions): 
           dashed: false,
         },
         {
-          label: 'Sensação Térmica:',
+          label: 'Temp. Aparente (Steadman):',
           val: sensStr,
-          lblFont: `600 ${Math.round(36 * scale)}px "JetBrains Mono", monospace`,
-          valFont: `700 ${Math.round(38 * scale)}px "JetBrains Mono", monospace`,
+          lblFont: `600 ${Math.round(31 * scale)}px "JetBrains Mono", monospace`,
+          valFont: `700 ${Math.round(36 * scale)}px "JetBrains Mono", monospace`,
           valColor: '#FF8244',
           divider: false,
           dashed: false,
         },
         {
-          label: 'Índice de Calor:',
+          label: 'Índice de Calor (NOAA):',
           val: icStr,
-          lblFont: `700 ${Math.round(38 * scale)}px "JetBrains Mono", monospace`,
-          valFont: `800 ${Math.round(46 * scale)}px "JetBrains Mono", monospace`,
+          lblFont: `700 ${Math.round(34 * scale)}px "JetBrains Mono", monospace`,
+          valFont: `800 ${Math.round(44 * scale)}px "JetBrains Mono", monospace`,
           valColor: st.cor_hex,
           divider: true,
           dashed: false,

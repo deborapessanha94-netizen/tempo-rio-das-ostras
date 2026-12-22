@@ -1,4 +1,11 @@
 import type { AcumuladosDataset, BoletimMetadata, OpenMeteoData } from './siteData';
+import {
+  evaluateStationsQc,
+  medianOf,
+  type StationQcDiagnostic,
+  type StationQcNetworkSummary,
+} from './stationQcEngine.ts';
+import { getBrtDateParts } from './timezoneUtils.ts';
 
 export interface CorHeatLevelSpec {
   nivel: 'NC1' | 'NC2' | 'NC3' | 'NC4' | 'NC5';
@@ -76,13 +83,23 @@ export interface HeatIndexDayRow {
   ses_rj_alerta?: string;
 }
 
+export const HEAT_INDEX_SHADE_NOTE =
+  'O Índice de Calor NOAA/Rothfusz usa temperatura do ar e umidade relativa para condições à sombra e com vento fraco; sob sol direto, a sensação pode ser maior.';
+
 export interface HeatStationReading {
   codigo: string;
   nome: string;
   temp_c: number;
   ur_pct: number;
+  vento_kmh?: number | null;
   sensacao_c?: number | null;
+  sensacao_metodo?: string;
+  feels_like_wu_c?: number | null;
+  feels_like_wu_max_hoje?: number | null;
+  feels_like_wu_fonte?: string | null;
+  feels_like_wu_sinalizado?: boolean;
   ic_c: number | null;
+  ic_metodo?: string;
   ic_max_hoje?: number | null;
   hora_ic_max_hoje?: string | null;
   temp_max_hoje?: number | null;
@@ -94,6 +111,11 @@ export interface HeatStationReading {
   faixa: string;
   cor_hex: string;
   ultima_leitura?: string;
+  horario_leitura_brt?: string | null;
+  horario_leitura_utc?: string | null;
+  idade_minutos?: number | null;
+  qc?: StationQcDiagnostic;
+  aprovada_qc?: boolean;
   lat?: number | null;
   lon?: number | null;
 }
@@ -101,11 +123,20 @@ export interface HeatStationReading {
 export interface HeatPeakTodaySummary {
   ic_max_c: number;
   hora: string;
+  horario_brt?: string | null;
+  horario_utc?: string | null;
   codigo: string;
   nome: string;
   temp_c: number | null;
   ur_pct: number | null;
+  vento_kmh?: number | null;
   temp_max_c: number | null;
+  feels_like_wu_max_hoje?: number | null;
+  metodo?: string;
+  fonte?: string;
+  qc_status?: string;
+  qc_motivo?: string | null;
+  aprovado_qc?: boolean;
   faixa: string;
   cor_hex: string;
 }
@@ -130,8 +161,11 @@ export interface ClimaSaudeRjMunicipio {
 export interface HeatIndicesDataset {
   atualizacao_brt: string;
   atualizacao_iso: string;
+  atualizacao_utc?: string;
+  nota_metodologia_sombra?: string;
   fontes_oficiais: {
     cor_rio: string;
+    noaa_wpc_heat_index?: string;
     clima_saude_ms: string;
     clima_saude_rj_ehf?: string;
     ses_rj_excesso_calor: string;
@@ -141,6 +175,9 @@ export interface HeatIndicesDataset {
     temp_rede_c?: number | null;
     ur_rede_pct?: number | null;
     sensacao_rede_c?: number | null;
+    ic_metodo?: string;
+    sensacao_metodo?: string;
+    limitacao_qc?: string | null;
     ic_openmeteo_c?: number | null;
     faixa_instantanea: { faixa: string; cor: string };
     cor_nivel: string;
@@ -152,6 +189,8 @@ export interface HeatIndicesDataset {
     ic_pico_hoje_c: number | null;
     hora_pico_hoje: string;
     maior_pico_hoje?: HeatPeakTodaySummary | null;
+    pico_sinalizado_excluido?: HeatPeakTodaySummary | null;
+    controle_qualidade?: StationQcNetworkSummary | null;
     horas_ge_36_hoje: number;
     dias_consecutivos_36: number;
     estacoes_tempo_real: HeatStationReading[];
@@ -262,10 +301,10 @@ export function computeHeatIndexBreakdown(tempC?: number | null, rhPct?: number 
     officialWpcF = tf;
     methodUsed = 'temp_abaixo_20';
     adjustmentNote = 'Temperatura < 20°C: índice acompanha a temperatura do ar.';
-  } else if (hiSimpleF <= 79) {
+  } else if (hiSimpleF < 80) {
     officialWpcF = hiSimpleF;
     methodUsed = 'steadman_simples';
-    adjustmentNote = 'IC preliminar (Steadman simples) ≤ 79°F (~26,1°C): calculadora NOAA utiliza equação linear simples.';
+    adjustmentNote = 'IC preliminar (Steadman simples) < 80°F (~26,7°C): especificação oficial NOAA/NWS utiliza equação linear simples.';
   } else if (rh <= 13 && tf >= 80 && tf <= 112) {
     adjustmentF = -((13 - rh) / 4) * Math.sqrt(Math.max(0, (17 - Math.abs(tf - 95)) / 17));
     officialWpcF = pureRothfuszF + adjustmentF;
@@ -353,20 +392,43 @@ export function recomputeLiveHeatIndices(params: {
     params.baseHeat || (params.boletimMeta?.indices_calor as HeatIndicesDataset | undefined) || null;
 
   // Data corrente BRT para garantir que o pico diário reinicie todo dia às 00:00 BRT
-  const todayBrtIso = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Sao_Paulo',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date());
+  const nowMs = Date.now();
+  const nowBrtParts = getBrtDateParts(nowMs);
+  const todayBrtIso = nowBrtParts.dateIso;
 
-  // 1. Estações em tempo real (Weather Underground / CEMADEN 20s)
+  // Referência municipal para o controle de qualidade das estações
+  const refTempNow =
+    params.openMeteo?.current?.temperature_2m != null && Number.isFinite(Number(params.openMeteo.current.temperature_2m))
+      ? Number(params.openMeteo.current.temperature_2m)
+      : null;
+  const refRhNow =
+    params.openMeteo?.current?.relative_humidity_2m != null && Number.isFinite(Number(params.openMeteo.current.relative_humidity_2m))
+      ? Number(params.openMeteo.current.relative_humidity_2m)
+      : null;
+  const refTmaxToday =
+    base?.previsao_8dias_calor?.[0]?.t_max_c != null && Number.isFinite(Number(base.previsao_8dias_calor[0].t_max_c))
+      ? Number(base.previsao_8dias_calor[0].t_max_c)
+      : null;
+
+  const rawStations = params.acumulados?.estacoes || [];
+  const pwsCandidates = rawStations.filter((st) => st.temp_atual != null || st.categoria === 'pws');
+  const qcResult = evaluateStationsQc({
+    stations: pwsCandidates,
+    nowMs,
+    refTempNowC: refTempNow,
+    refTmaxTodayC: refTmaxToday,
+    refRhNowPct: refRhNow,
+    refSourceLabel: 'Previsão municipal / Open-Meteo',
+  });
+
+  // 1. Estações em tempo real (Weather Underground / CEMADEN 20s) — dados brutos preservados + camada QC
   const estRows: HeatStationReading[] = [];
-  for (const st of params.acumulados?.estacoes || []) {
+  for (const st of rawStations) {
     if (st.temp_atual == null || st.umidade_atual == null) continue;
     const tc = Number(st.temp_atual);
     const ur = Math.round(Number(st.umidade_atual));
     if (!Number.isFinite(tc) || !Number.isFinite(ur)) continue;
+    const qcInfo = qcResult.byCode[st.codigo];
     const windVal = st.vento_atual !== null && st.vento_atual !== undefined && Number.isFinite(Number(st.vento_atual))
       ? Number(st.vento_atual)
       : 0;
@@ -402,13 +464,29 @@ export function recomputeLiveHeatIndices(params: {
     const horaTempMaxHoje = useStoredTempMax ? (st.hora_temp_max_hoje || currHhmm) : currHhmm;
     const peakBand = classifyInstantHeatBand(icMaxHoje);
 
+    const feelsWuNow =
+      st.sensacao_atual !== null && st.sensacao_atual !== undefined && Number.isFinite(Number(st.sensacao_atual))
+        ? Math.round(Number(st.sensacao_atual) * 10) / 10
+        : null;
+    const feelsWuMax =
+      isSameDay && st.sensacao_max_hoje !== null && st.sensacao_max_hoje !== undefined && Number.isFinite(Number(st.sensacao_max_hoje))
+        ? Math.round(Number(st.sensacao_max_hoje) * 10) / 10
+        : null;
+
     estRows.push({
       codigo: st.codigo,
       nome: st.nome_curto || st.nome,
       temp_c: Math.round(tc * 10) / 10,
       ur_pct: ur,
+      vento_kmh: Math.round(windVal * 10) / 10,
       sensacao_c: sensacao,
+      sensacao_metodo: 'Temperatura Aparente de Steadman (T, UR e vento)',
+      feels_like_wu_c: feelsWuNow,
+      feels_like_wu_max_hoje: feelsWuMax,
+      feels_like_wu_fonte: feelsWuNow !== null || feelsWuMax !== null ? 'Weather Underground (PWS)' : null,
+      feels_like_wu_sinalizado: qcInfo ? qcInfo.feels_like_wu_sinalizado : false,
       ic_c: ic,
+      ic_metodo: 'Índice de Calor NOAA/Rothfusz (sombra e vento fraco)',
       ic_max_hoje: icMaxHoje,
       hora_ic_max_hoje: horaIcMaxHoje,
       temp_max_hoje: tempMaxHoje,
@@ -420,6 +498,11 @@ export function recomputeLiveHeatIndices(params: {
       faixa: band.faixa,
       cor_hex: band.cor,
       ultima_leitura: st.ultima_leitura,
+      horario_leitura_brt: qcInfo?.horario_leitura_brt ?? null,
+      horario_leitura_utc: qcInfo?.horario_leitura_utc ?? null,
+      idade_minutos: qcInfo?.idade_minutos ?? null,
+      qc: qcInfo,
+      aprovada_qc: qcInfo ? qcInfo.aprovada : true,
       lat: latNum,
       lon: lonNum,
     });
@@ -505,29 +588,64 @@ export function recomputeLiveHeatIndices(params: {
     }
   }
 
-  const validStations = estRows.filter((s) => s.ic_c !== null);
+  const buildPeakRec = (s: HeatStationReading): HeatPeakTodaySummary | null => {
+    const pkVal = s.ic_max_hoje ?? s.ic_c;
+    const tPk = s.temp_pico_ic_hoje ?? s.temp_c;
+    const uPk = s.ur_pico_ic_hoje ?? s.ur_pct;
+    const hora =
+      s.hora_ic_max_hoje || (s.ultima_leitura && s.ultima_leitura.length >= 16 ? s.ultima_leitura.slice(11, 16) : '--');
+    if (pkVal === null || pkVal === undefined || !Number.isFinite(pkVal) || tPk == null || uPk == null || hora === '--') {
+      return null;
+    }
+    const pkBand = classifyInstantHeatBand(pkVal);
+    const pkIsoBrt = `${todayBrtIso}T${hora}:00-03:00`;
+    const pkMs = Date.parse(pkIsoBrt);
+    return {
+      ic_max_c: Math.round(pkVal * 10) / 10,
+      hora,
+      horario_brt: `${todayBrtIso.slice(8, 10)}/${todayBrtIso.slice(5, 7)}/${todayBrtIso.slice(0, 4)} ${hora} BRT`,
+      horario_utc: !Number.isNaN(pkMs) ? new Date(pkMs).toISOString().replace(/\.\d{3}Z$/, 'Z') : s.horario_leitura_utc ?? null,
+      codigo: s.codigo,
+      nome: s.nome,
+      temp_c: Math.round(Number(tPk) * 10) / 10,
+      ur_pct: Math.round(Number(uPk)),
+      vento_kmh: s.vento_kmh ?? null,
+      temp_max_c: s.temp_max_hoje ?? s.temp_c,
+      feels_like_wu_max_hoje: s.feels_like_wu_max_hoje ?? null,
+      metodo: 'Índice de Calor NOAA/Rothfusz (sombra e vento fraco)',
+      fonte: 'Estação local (PWS) + cálculo NOAA/NWS',
+      qc_status: s.qc?.status || 'ok',
+      qc_motivo: s.qc?.motivo ?? null,
+      aprovado_qc: s.qc ? s.qc.pode_comandar_pico : true,
+      faixa: pkBand.faixa,
+      cor_hex: pkBand.cor,
+    };
+  };
+
+  const approvedOkStations = estRows.filter((s) => s.ic_c !== null && (s.qc ? s.qc.pode_comandar_pico : true));
+  const approvedAnyStations = estRows.filter((s) => s.ic_c !== null && (s.qc ? s.qc.aprovada : true));
+  const flaggedStations = estRows.filter((s) => s.qc && !s.qc.aprovada);
 
   let maiorPicoHoje: HeatPeakTodaySummary | null = null;
-  for (const s of estRows) {
-    const pkVal = s.ic_max_hoje ?? s.ic_c;
-    if (pkVal === null || pkVal === undefined || !Number.isFinite(pkVal)) continue;
-    if (!maiorPicoHoje || pkVal > maiorPicoHoje.ic_max_c) {
-      const pkBand = classifyInstantHeatBand(pkVal);
-      maiorPicoHoje = {
-        ic_max_c: Math.round(pkVal * 10) / 10,
-        hora: s.hora_ic_max_hoje || (s.ultima_leitura && s.ultima_leitura.length >= 16 ? s.ultima_leitura.slice(11, 16) : '--'),
-        codigo: s.codigo,
-        nome: s.nome,
-        temp_c: s.temp_pico_ic_hoje ?? s.temp_c,
-        ur_pct: s.ur_pico_ic_hoje ?? s.ur_pct,
-        temp_max_c: s.temp_max_hoje ?? s.temp_c,
-        faixa: pkBand.faixa,
-        cor_hex: pkBand.cor,
-      };
+  for (const s of approvedOkStations) {
+    const rec = buildPeakRec(s);
+    if (rec && (!maiorPicoHoje || rec.ic_max_c > maiorPicoHoje.ic_max_c)) {
+      maiorPicoHoje = rec;
     }
   }
 
-  // Reaplica classificação oficial do COR (NC1..NC5) considerando também registro medido hoje nas estações
+  let picoSinalizadoExcluido: HeatPeakTodaySummary | null = null;
+  for (const s of flaggedStations) {
+    const rec = buildPeakRec(s);
+    if (rec && (!picoSinalizadoExcluido || rec.ic_max_c > picoSinalizadoExcluido.ic_max_c)) {
+      picoSinalizadoExcluido = rec;
+    }
+  }
+  if (picoSinalizadoExcluido && maiorPicoHoje && picoSinalizadoExcluido.ic_max_c <= maiorPicoHoje.ic_max_c) {
+    picoSinalizadoExcluido = null;
+  }
+
+  // Reaplica classificação oficial do COR (NC1..NC5) considerando SOMENTE pico aprovado no controle de qualidade
   if (baseDays.length > 0 && maiorPicoHoje) {
     const prevTodayIc = baseDays[0].ic_max_c;
     if (prevTodayIc === null || maiorPicoHoje.ic_max_c > prevTodayIc) {
@@ -552,38 +670,40 @@ export function recomputeLiveHeatIndices(params: {
     baseDays[i].dias_consecutivos_40 = r40[i];
     baseDays[i].dias_consecutivos_44 = r44[i];
   }
-  const icRede = validStations.length
-    ? Math.round((validStations.reduce((acc, s) => acc + (s.ic_c || 0), 0) / validStations.length) * 10) / 10
-    : omIcNow ?? base?.agora?.ic_rede_c ?? null;
-  const tempRede = validStations.length
-    ? Math.round((validStations.reduce((acc, s) => acc + s.temp_c, 0) / validStations.length) * 10) / 10
-    : params.openMeteo?.current?.temperature_2m ?? null;
-  const urRede = validStations.length
-    ? Math.round(validStations.reduce((acc, s) => acc + s.ur_pct, 0) / validStations.length)
-    : params.openMeteo?.current?.relative_humidity_2m ?? null;
-  const validSens = estRows.filter((s) => s.sensacao_c !== null && s.sensacao_c !== undefined);
-  const sensacaoRede = validSens.length
-    ? Math.round((validSens.reduce((acc, s) => acc + (s.sensacao_c || 0), 0) / validSens.length) * 10) / 10
-    : params.openMeteo?.current?.apparent_temperature ?? null;
+
+  // Mediana das estações aprovadas no QC (evita distorção por sensor divergente)
+  const summaryPool = approvedOkStations.length ? approvedOkStations : approvedAnyStations;
+  const hasAnyStations = estRows.length > 0;
+  const limitacaoQc =
+    hasAnyStations && summaryPool.length === 0
+      ? 'Nenhuma estação local aprovada no controle de qualidade neste momento (estações sinalizadas como suspeitas/divergentes ou offline). Usando referência oficial.'
+      : null;
+
+  const medIc = medianOf(summaryPool.map((s) => s.ic_c!).filter((v) => Number.isFinite(v)));
+  const medTemp = medianOf(summaryPool.map((s) => s.temp_c).filter((v) => Number.isFinite(v)));
+  const medUr = medianOf(summaryPool.map((s) => s.ur_pct).filter((v) => Number.isFinite(v)));
+  const medSens = medianOf(
+    summaryPool.map((s) => s.sensacao_c).filter((v): v is number => v !== null && v !== undefined && Number.isFinite(v))
+  );
+
+  const icRede = medIc !== null ? Math.round(medIc * 10) / 10 : omIcNow ?? base?.agora?.ic_rede_c ?? null;
+  const tempRede = medTemp !== null ? Math.round(medTemp * 10) / 10 : params.openMeteo?.current?.temperature_2m ?? null;
+  const urRede = medUr !== null ? Math.round(medUr) : params.openMeteo?.current?.relative_humidity_2m ?? null;
+  const sensacaoRede =
+    medSens !== null ? Math.round(medSens * 10) / 10 : params.openMeteo?.current?.apparent_temperature ?? null;
 
   const hojeRow = baseDays[0];
   const lvlHoje = hojeRow?.cor_nivel_num || 1;
   const specHoje = COR_HEAT_LEVELS[lvlHoje] || COR_HEAT_LEVELS[1];
 
   return {
-    atualizacao_brt:
-      base?.atualizacao_brt ||
-      new Intl.DateTimeFormat('pt-BR', {
-        timeZone: 'America/Sao_Paulo',
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      }).format(new Date()),
-    atualizacao_iso: base?.atualizacao_iso || new Date().toISOString(),
+    atualizacao_brt: base?.atualizacao_brt || `${nowBrtParts.brShort} ${nowBrtParts.hhmm}`,
+    atualizacao_iso: base?.atualizacao_iso || new Date(nowMs).toISOString(),
+    atualizacao_utc: base?.atualizacao_utc || new Date(nowMs).toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    nota_metodologia_sombra: HEAT_INDEX_SHADE_NOTE,
     fontes_oficiais: base?.fontes_oficiais || {
       cor_rio: 'https://cor.rio/niveis-de-calor/',
+      noaa_wpc_heat_index: 'https://www.wpc.ncep.noaa.gov/html/heatindex.shtml',
       clima_saude_ms: 'https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf',
       ses_rj_excesso_calor: 'https://cisshiny.saude.rj.gov.br/excesso_calor/',
     },
@@ -592,6 +712,9 @@ export function recomputeLiveHeatIndices(params: {
       temp_rede_c: tempRede,
       ur_rede_pct: urRede,
       sensacao_rede_c: sensacaoRede,
+      ic_metodo: 'Índice de Calor NOAA/Rothfusz (mediana das estações aprovadas · sombra e vento fraco)',
+      sensacao_metodo: 'Temperatura Aparente de Steadman (mediana das estações aprovadas · T, UR e vento)',
+      limitacao_qc: limitacaoQc,
       ic_openmeteo_c: omIcNow,
       faixa_instantanea: classifyInstantHeatBand(icRede),
       cor_nivel: specHoje.nivel,
@@ -602,7 +725,9 @@ export function recomputeLiveHeatIndices(params: {
       cor_acao: specHoje.acao,
       ic_pico_hoje_c: hojeRow?.ic_max_c ?? base?.agora?.ic_pico_hoje_c ?? null,
       hora_pico_hoje: hojeRow?.hora_pico_ic ?? base?.agora?.hora_pico_hoje ?? '--',
-      maior_pico_hoje: maiorPicoHoje ?? base?.agora?.maior_pico_hoje ?? null,
+      maior_pico_hoje: hasAnyStations ? maiorPicoHoje : base?.agora?.maior_pico_hoje ?? null,
+      pico_sinalizado_excluido: hasAnyStations ? picoSinalizadoExcluido : base?.agora?.pico_sinalizado_excluido ?? null,
+      controle_qualidade: hasAnyStations ? qcResult.summary : base?.agora?.controle_qualidade ?? null,
       horas_ge_36_hoje: hojeRow?.horas_ge_36 ?? 0,
       dias_consecutivos_36: hojeRow?.dias_consecutivos_36 ?? 0,
       estacoes_tempo_real: estRows.length ? estRows : base?.agora?.estacoes_tempo_real || [],

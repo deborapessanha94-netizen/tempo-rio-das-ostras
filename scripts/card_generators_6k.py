@@ -1435,7 +1435,7 @@ def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_d
     peak_round = int(round(peak_ic))
     p_intro = (
         f"Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e "
-        f"sensação térmica de até @@{peak_round}ºC@@."
+        f"**Índice de Calor (NOAA)** de até @@{peak_round}ºC@@ (referência à sombra com vento fraco; ao sol direto pode ser maior)."
     )
 
     paras = [p_intro]
@@ -1447,11 +1447,11 @@ def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_d
         tmax = int(round(float(d.get("t_max_c") or 0)))
         icmax = int(round(float(d.get("ic_max_c") or tmax)))
         if idx == 0:
-            paras.append(f"Na **{wname} {br}** as temperaturas podem chegar em até {tmax}ºC ao longo da tarde, com sensação de {icmax}ºC.")
+            paras.append(f"Na **{wname} {br}** as temperaturas podem chegar em até {tmax}ºC ao longo da tarde, com Índice de Calor (NOAA) de {icmax}ºC.")
         elif idx == 1:
-            paras.append(f"Já na **{wname} {br}** as temperaturas alcançam {tmax}ºC ao longo da tarde com sensação de {icmax}ºC.")
+            paras.append(f"Já na **{wname} {br}** as temperaturas alcançam {tmax}ºC ao longo da tarde com Índice de Calor (NOAA) de {icmax}ºC.")
         else:
-            paras.append(f"E na **{wname} {br}** as temperaturas alcançam {tmax}ºC ao longo da tarde com sensação de {icmax}ºC.")
+            paras.append(f"E na **{wname} {br}** as temperaturas alcançam {tmax}ºC ao longo da tarde com Índice de Calor (NOAA) de {icmax}ºC.")
 
     paras.append(
         "**Recomendações:** Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, "
@@ -1463,7 +1463,11 @@ def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_d
     if ehf_clause:
         paras.insert(-1, ehf_clause)
 
-    footer_src = "Fontes: INMET, CPTEC e Clima e Saúde (MS)" if ehf_clause else "Fontes: INMET e CPTEC"
+    footer_src = (
+        "Fontes: INMET, CPTEC, Clima e Saúde (MS) e Índice de Calor NOAA (sombra/vento fraco)"
+        if ehf_clause
+        else "Fontes: INMET, CPTEC e Índice de Calor NOAA (sombra/vento fraco)"
+    )
     im = _build_post_white_template(white_tpl_path, with_footer=True, footer_line1=footer_src)
     draw = ImageDraw.Draw(im)
     f_t = ImageFont.truetype(FONT_BOLD, 128)
@@ -1603,17 +1607,17 @@ def generate_sensacao_termica_amanha_card(white_tpl_path, heat_data, boletim_met
     if ic_max >= 40:
         p1 = (
             f"{art_cap} **{wname_lc} {data_br}** será {marc_adj} por calor intenso e forte "
-            f"abafamento em Rio das Ostras, com temperaturas elevadas e sensação térmica de até @@{ic_max}ºC@@."
+            f"abafamento em Rio das Ostras, com temperaturas elevadas e **Índice de Calor (NOAA)** de até @@{ic_max}ºC@@."
         )
     elif ic_max >= 32:
         p1 = (
             f"{art_cap} **{wname_lc} {data_br}** será {marc_adj} por calor e abafamento em "
-            f"Rio das Ostras, com temperaturas elevadas e sensação térmica de até @@{ic_max}ºC@@."
+            f"Rio das Ostras, com temperaturas elevadas e **Índice de Calor (NOAA)** de até @@{ic_max}ºC@@."
         )
     else:
         p1 = (
             f"{prep_no} **{wname_lc} {data_br}**, o cenário será de temperaturas mais amenas "
-            f"em Rio das Ostras, com sensação térmica máxima em torno de @@{ic_max}ºC@@."
+            f"em Rio das Ostras, com **Índice de Calor (NOAA)** máximo em torno de @@{ic_max}ºC@@."
         )
 
     p2 = (
@@ -1622,8 +1626,8 @@ def generate_sensacao_termica_amanha_card(white_tpl_path, heat_data, boletim_met
     )
 
     p3 = (
-        f"A sensação térmica oscila entre mínima de **{ic_min}ºC** nas primeiras horas do dia "
-        f"e máxima de @@{ic_max}ºC@@ por volta das **{hora_pico}h**{umid_clause}."
+        f"O Índice de Calor (NOAA, sombra e vento fraco) oscila entre mínima de **{ic_min}ºC** nas primeiras horas "
+        f"e máxima de @@{ic_max}ºC@@ por volta das **{hora_pico}h**{umid_clause} (ao sol direto pode ser maior)."
     )
 
     if ic_max >= 32:
@@ -1644,7 +1648,11 @@ def generate_sensacao_termica_amanha_card(white_tpl_path, heat_data, boletim_met
     if ehf_am_clause:
         paras.insert(-1, ehf_am_clause)
 
-    footer_am_src = "Fontes: INMET, CPTEC e Clima e Saúde (MS)" if ehf_am_clause else "Fontes: INMET e CPTEC"
+    footer_am_src = (
+        "Fontes: INMET, CPTEC, Clima e Saúde (MS) e Índice de Calor NOAA (sombra/vento fraco)"
+        if ehf_am_clause
+        else "Fontes: INMET, CPTEC e Índice de Calor NOAA (sombra/vento fraco)"
+    )
     im = _build_story_white_blank_template(
         white_tpl_path,
         with_footer=True,

@@ -218,13 +218,25 @@ export const HeatStationsMap: React.FC<HeatStationsMapProps> = ({ stations, isDa
         peakVal !== null && peakVal !== undefined && Number.isFinite(peakVal)
           ? `${Number(peakVal).toFixed(1)}°C${st.hora_ic_max_hoje ? ` (${st.hora_ic_max_hoje})` : ''}`
           : '—';
+      const qcFlagged = Boolean(st.qc && !st.qc.aprovada);
+      const qcWarnHtml = qcFlagged
+        ? `<div style="background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;font-size:10.5px;padding:4px 7px;border-radius:6px;margin-bottom:7px;line-height:1.35;"><strong>QC ${escapeHtml(st.qc!.status_label)}:</strong> ${escapeHtml(st.qc!.motivo)}</div>`
+        : '';
+      const wuFeelsHtml =
+        st.feels_like_wu_c !== null && st.feels_like_wu_c !== undefined
+          ? `<div style="display:flex;justify-content:space-between;gap:12px;">
+              <span style="color:#475569;">Feels Like (WU):</span>
+              <strong style="color:#64748B;">${Number(st.feels_like_wu_c).toFixed(1)}°C${st.feels_like_wu_sinalizado ? ' ⚠' : ''}</strong>
+            </div>`
+          : '';
       const popupHtml = `
-        <div style="min-width:190px;font-family:Inter,system-ui,sans-serif;color:#14213D;">
+        <div style="min-width:205px;font-family:Inter,system-ui,sans-serif;color:#14213D;">
           <div style="font-weight:700;font-size:13px;text-align:center;margin-bottom:6px;">${escapeHtml(st.nome)}</div>
           <div style="background:${escapeHtml(st.cor_hex)};color:#FFFFFF;font-weight:700;font-size:11px;text-align:center;padding:3px 8px;border-radius:6px;margin-bottom:8px;">
             ${escapeHtml(st.faixa)}
           </div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.55;">
+          ${qcWarnHtml}
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.55;">
             <div style="display:flex;justify-content:space-between;gap:12px;">
               <span style="color:#475569;">Temperatura:</span>
               <strong>${st.temp_c.toFixed(1)}°C</strong>
@@ -234,15 +246,16 @@ export const HeatStationsMap: React.FC<HeatStationsMapProps> = ({ stations, isDa
               <strong>${st.ur_pct}%</strong>
             </div>
             <div style="display:flex;justify-content:space-between;gap:12px;">
-              <span style="color:#475569;">Sensação Térmica:</span>
+              <span style="color:#475569;">Temp. Aparente (Steadman):</span>
               <strong style="color:#C2410C;">${escapeHtml(sensText)}</strong>
             </div>
             <div style="display:flex;justify-content:space-between;gap:12px;">
-              <span style="color:#475569;">Índice de Calor:</span>
+              <span style="color:#475569;">Índice de Calor (NOAA):</span>
               <strong style="color:${escapeHtml(st.cor_hex)};">${escapeHtml(icText)}</strong>
             </div>
+            ${wuFeelsHtml}
             <div style="display:flex;justify-content:space-between;gap:12px;margin-top:4px;padding-top:4px;border-top:1px dashed #CBD5E1;">
-              <span style="color:#475569;">Maior pico hoje:</span>
+              <span style="color:#475569;">Maior pico IC (NOAA):</span>
               <strong style="color:${escapeHtml(st.cor_pico_hoje || st.cor_hex)};">${escapeHtml(peakText)}</strong>
             </div>
           </div>

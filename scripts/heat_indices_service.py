@@ -12,7 +12,13 @@ import math
 from pathlib import Path
 import re
 import ssl
+from statistics import median
 import urllib.request
+
+try:
+    from scripts.station_qc_service import evaluate_stations_qc
+except ImportError:
+    from station_qc_service import evaluate_stations_qc
 
 BRT = timezone(timedelta(hours=-3))
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -64,8 +70,17 @@ COR_HEAT_LEVELS = {
 }
 
 
-def compute_heat_index_c(temp_c, rh_pct):
-    """Calcula o Índice de Calor (Heat Index NOAA/NWS Rothfusz) em °C."""
+HEAT_INDEX_SHADE_NOTE = (
+    "O Índice de Calor NOAA/Rothfusz usa temperatura do ar e umidade relativa para condições à sombra "
+    "e com vento fraco; sob sol direto, a sensação pode ser maior."
+)
+
+
+def compute_heat_index_details_c(temp_c, rh_pct):
+    """
+    Calcula o Índice de Calor oficial NOAA/NWS (Rothfusz 1990 / WPC) com diagnóstico completo.
+    Referência: https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml
+    """
     if temp_c is None or rh_pct is None:
         return None
     try:
@@ -74,15 +89,23 @@ def compute_heat_index_c(temp_c, rh_pct):
     except (TypeError, ValueError):
         return None
 
-    # Fórmula NOAA é definida a partir de ~20°C; abaixo disso o índice converge à temperatura do ar
-    if tc < 20.0:
-        return round(tc, 1)
-
     tf = tc * 9.0 / 5.0 + 32.0
+    if tc < 20.0:
+        return {
+            "hi_c": round(tc, 1),
+            "hi_f": round(tf, 1),
+            "metodo": "abaixo_20c",
+            "extrapolacao_extrema": False,
+        }
+
+    # Fórmula simplificada de Steadman já incorporando a média com T:
+    # 0.5 * (T + 61.0 + (T - 68.0) * 1.2 + RH * 0.094)
     hi_simple = 0.5 * (tf + 61.0 + (tf - 68.0) * 1.2 + rh * 0.094)
 
-    if hi_simple <= 79.0:
+    # Regra oficial NWS/WPC: abaixo de 80°F usa Steadman simples; >= 80°F aplica Rothfusz + ajustes
+    if hi_simple < 80.0:
         hi_f = hi_simple
+        metodo = "steadman_simples"
     else:
         hi_f = (
             -42.379
@@ -95,13 +118,27 @@ def compute_heat_index_c(temp_c, rh_pct):
             + 0.00085282 * tf * (rh ** 2)
             - 0.00000199 * (tf ** 2) * (rh ** 2)
         )
+        metodo = "rothfusz_direto"
         if rh <= 13.0 and 80.0 <= tf <= 112.0:
             hi_f -= ((13.0 - rh) / 4.0) * math.sqrt(max(0.0, (17.0 - abs(tf - 95.0)) / 17.0))
+            metodo = "rothfusz_ajuste_ur_baixa"
         elif rh > 85.0 and 80.0 <= tf <= 87.0:
             hi_f += ((rh - 85.0) / 10.0) * ((87.0 - tf) / 5.0)
+            metodo = "rothfusz_ajuste_ur_alta"
 
     hi_c = (hi_f - 32.0) * 5.0 / 9.0
-    return round(hi_c, 1)
+    return {
+        "hi_c": round(hi_c, 1),
+        "hi_f": round(hi_f, 1),
+        "metodo": metodo,
+        "extrapolacao_extrema": bool(tf > 112.0 or hi_f > 137.0),
+    }
+
+
+def compute_heat_index_c(temp_c, rh_pct):
+    """Calcula o Índice de Calor (Heat Index NOAA/NWS Rothfusz) em °C."""
+    det = compute_heat_index_details_c(temp_c, rh_pct)
+    return det["hi_c"] if det else None
 
 
 def compute_steadman_sensacao_c(temp_c, rh_pct, wind_kmh=0.0):
@@ -511,80 +548,165 @@ def compute_and_save_heat_indices(
         daily_rows[i]["ehf_classificacao"] = ehf_cls
         daily_rows[i]["ses_rj_alerta"] = ses_alerta
 
-    today_brt_iso = datetime.now(BRT).strftime("%Y-%m-%d")
+    now_u = datetime.now(timezone.utc)
+    now_b = now_u.astimezone(BRT)
+    today_brt_iso = now_b.strftime("%Y-%m-%d")
 
-    # Leitura instantânea + pico diário observado das estações de Rio das Ostras
+    # Referências externas independentes para o Controle de Qualidade (previsão municipal + hora atual)
+    ref_tmax_today = daily_rows[0].get("t_max_c") if daily_rows else None
+    ref_temp_now = None
+    ref_rh_now = None
+    cur_hh_key = now_b.strftime("%H:00")
+    for h_pt in by_day_hours.get(today_brt_iso, []):
+        if h_pt.get("hora") == cur_hh_key:
+            ref_temp_now = h_pt.get("temp_c")
+            ref_rh_now = h_pt.get("ur_pct")
+            break
+
+    raw_estacoes_all = list((acumulados or {}).get("estacoes") or [])
+    pws_candidates = [
+        st for st in raw_estacoes_all
+        if st.get("temp_atual") is not None or st.get("categoria") == "pws"
+    ]
+    qc_eval = evaluate_stations_qc(
+        pws_candidates,
+        now_utc=now_u,
+        ref_temp_now_c=ref_temp_now,
+        ref_tmax_today_c=ref_tmax_today,
+        ref_rh_now_pct=ref_rh_now,
+        ref_source_label="Previsão municipal (INMET/CPTEC/Open-Meteo)",
+    )
+    qc_by_code = qc_eval["by_code"]
+    qc_summary = qc_eval["summary"]
+
+    # Leitura instantânea + pico diário observado das estações (dados brutos 100% preservados + camada QC)
     est_rows = []
-    if acumulados and isinstance(acumulados.get("estacoes"), list):
-        for st in acumulados["estacoes"]:
-            tc = st.get("temp_atual")
-            ur = st.get("umidade_atual")
-            if tc is None or ur is None:
-                continue
-            wind_val = st.get("vento_atual") if st.get("vento_atual") is not None else 0.0
-            sens_now = compute_steadman_sensacao_c(tc, ur, wind_val)
-            ic_now = compute_heat_index_c(tc, ur)
-            band = classify_instant_heat_band(ic_now)
-            fb_coords = KNOWN_HEAT_STATION_COORDS.get(st.get("codigo"))
-            st_lat = st.get("lat") if st.get("lat") is not None else (fb_coords[0] if fb_coords else None)
-            st_lon = st.get("lon") if st.get("lon") is not None else (fb_coords[1] if fb_coords else None)
-            ul_str = str(st.get("ultima_leitura") or "")
-            same_day = (not ul_str[:10]) or ul_str.startswith(today_brt_iso)
-            curr_hhmm = ul_str[11:16] if len(ul_str) >= 16 else "--"
+    for st in raw_estacoes_all:
+        tc = st.get("temp_atual")
+        ur = st.get("umidade_atual")
+        if tc is None or ur is None:
+            continue
+        code = st.get("codigo")
+        qc_info = qc_by_code.get(code) or {}
+        wind_val = st.get("vento_atual") if st.get("vento_atual") is not None else 0.0
+        sens_steadman = compute_steadman_sensacao_c(tc, ur, wind_val)
+        ic_det = compute_heat_index_details_c(tc, ur)
+        ic_now = ic_det["hi_c"] if ic_det else None
+        band = classify_instant_heat_band(ic_now)
+        fb_coords = KNOWN_HEAT_STATION_COORDS.get(code)
+        st_lat = st.get("lat") if st.get("lat") is not None else (fb_coords[0] if fb_coords else None)
+        st_lon = st.get("lon") if st.get("lon") is not None else (fb_coords[1] if fb_coords else None)
+        ul_str = str(st.get("ultima_leitura") or "")
+        same_day = (not ul_str[:10]) or ul_str.startswith(today_brt_iso)
+        curr_hhmm = ul_str[11:16] if len(ul_str) >= 16 else "--"
 
-            st_ic_max = st.get("ic_max_hoje") if same_day else None
-            use_stored_ic = st_ic_max is not None and (ic_now is None or float(st_ic_max) > ic_now)
-            ic_max_hoje = round(float(st_ic_max), 1) if use_stored_ic else ic_now
-            hora_ic_max = (st.get("hora_ic_max_hoje") or curr_hhmm) if use_stored_ic else curr_hhmm
-            temp_pico_ic = st.get("temp_pico_ic_hoje") if use_stored_ic else round(float(tc), 1)
-            ur_pico_ic = st.get("ur_pico_ic_hoje") if use_stored_ic else int(round(float(ur)))
+        st_ic_max = st.get("ic_max_hoje") if same_day else None
+        use_stored_ic = st_ic_max is not None and (ic_now is None or float(st_ic_max) > ic_now)
+        ic_max_hoje = round(float(st_ic_max), 1) if use_stored_ic else ic_now
+        hora_ic_max = (st.get("hora_ic_max_hoje") or curr_hhmm) if use_stored_ic else curr_hhmm
+        temp_pico_ic = st.get("temp_pico_ic_hoje") if use_stored_ic else round(float(tc), 1)
+        ur_pico_ic = st.get("ur_pico_ic_hoje") if use_stored_ic else int(round(float(ur)))
 
-            st_t_max = st.get("temp_max_hoje") if same_day else None
-            use_stored_t = st_t_max is not None and float(st_t_max) > float(tc)
-            t_max_hoje = round(float(st_t_max), 1) if use_stored_t else round(float(tc), 1)
-            hora_t_max = (st.get("hora_temp_max_hoje") or curr_hhmm) if use_stored_t else curr_hhmm
-            pk_band = classify_instant_heat_band(ic_max_hoje)
+        st_t_max = st.get("temp_max_hoje") if same_day else None
+        use_stored_t = st_t_max is not None and float(st_t_max) > float(tc)
+        t_max_hoje = round(float(st_t_max), 1) if use_stored_t else round(float(tc), 1)
+        hora_t_max = (st.get("hora_temp_max_hoje") or curr_hhmm) if use_stored_t else curr_hhmm
+        pk_band = classify_instant_heat_band(ic_max_hoje)
 
-            est_rows.append({
-                "codigo": st.get("codigo"),
-                "nome": st.get("nome_curto") or st.get("nome"),
-                "temp_c": round(float(tc), 1),
-                "ur_pct": int(round(float(ur))),
-                "sensacao_c": sens_now,
-                "ic_c": ic_now,
-                "ic_max_hoje": ic_max_hoje,
-                "hora_ic_max_hoje": hora_ic_max,
-                "temp_max_hoje": t_max_hoje,
-                "hora_temp_max_hoje": hora_t_max,
-                "temp_pico_ic_hoje": temp_pico_ic,
-                "ur_pico_ic_hoje": ur_pico_ic,
-                "faixa_pico_hoje": pk_band["faixa"],
-                "cor_pico_hoje": pk_band["cor"],
-                "faixa": band["faixa"],
-                "cor_hex": band["cor"],
-                "ultima_leitura": st.get("ultima_leitura"),
-                "lat": st_lat,
-                "lon": st_lon,
-            })
+        # Campo externo feels like do Weather Underground (identificado separadamente e sujeito ao mesmo QC)
+        feels_wu_now = round(float(st["sensacao_atual"]), 1) if st.get("sensacao_atual") is not None else None
+        feels_wu_max = round(float(st["sensacao_max_hoje"]), 1) if (same_day and st.get("sensacao_max_hoje") is not None) else None
+
+        est_rows.append({
+            "codigo": code,
+            "nome": st.get("nome_curto") or st.get("nome"),
+            "temp_c": round(float(tc), 1),
+            "ur_pct": int(round(float(ur))),
+            "vento_kmh": round(float(wind_val), 1),
+            "sensacao_c": sens_steadman,
+            "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
+            "feels_like_wu_c": feels_wu_now,
+            "feels_like_wu_max_hoje": feels_wu_max,
+            "feels_like_wu_fonte": "Weather Underground (PWS)" if (feels_wu_now is not None or feels_wu_max is not None) else None,
+            "feels_like_wu_sinalizado": bool(qc_info.get("feels_like_wu_sinalizado", False)),
+            "ic_c": ic_now,
+            "ic_metodo": f"Índice de Calor NOAA/Rothfusz ({(ic_det or {}).get('metodo', 'rothfusz')}, sombra e vento fraco)",
+            "ic_max_hoje": ic_max_hoje,
+            "hora_ic_max_hoje": hora_ic_max,
+            "temp_max_hoje": t_max_hoje,
+            "hora_temp_max_hoje": hora_t_max,
+            "temp_pico_ic_hoje": temp_pico_ic,
+            "ur_pico_ic_hoje": ur_pico_ic,
+            "faixa_pico_hoje": pk_band["faixa"],
+            "cor_pico_hoje": pk_band["cor"],
+            "faixa": band["faixa"],
+            "cor_hex": band["cor"],
+            "ultima_leitura": st.get("ultima_leitura"),
+            "horario_leitura_brt": qc_info.get("horario_leitura_brt"),
+            "horario_leitura_utc": qc_info.get("horario_leitura_utc"),
+            "idade_minutos": qc_info.get("idade_minutos"),
+            "qc": qc_info,
+            "aprovada_qc": bool(qc_info.get("aprovada", True)),
+            "lat": st_lat,
+            "lon": st_lon,
+        })
+
+    def _build_peak_record(e_row):
+        pk_val = e_row.get("ic_max_hoje") if e_row.get("ic_max_hoje") is not None else e_row.get("ic_c")
+        t_pk = e_row.get("temp_pico_ic_hoje") if e_row.get("temp_pico_ic_hoje") is not None else e_row.get("temp_c")
+        u_pk = e_row.get("ur_pico_ic_hoje") if e_row.get("ur_pico_ic_hoje") is not None else e_row.get("ur_pct")
+        h_pk = e_row.get("hora_ic_max_hoje") or "--"
+        if pk_val is None or t_pk is None or u_pk is None or h_pk == "--":
+            return None
+        pk_b = classify_instant_heat_band(pk_val)
+        pk_dt_utc = None
+        pk_dt_brt = f"{today_brt_iso[8:10]}/{today_brt_iso[5:7]}/{today_brt_iso[0:4]} {h_pk} BRT"
+        try:
+            dt_pk = datetime.strptime(f"{today_brt_iso} {h_pk}", "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+            pk_dt_utc = dt_pk.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except Exception:
+            pk_dt_utc = e_row.get("horario_leitura_utc")
+        qc_st = (e_row.get("qc") or {}).get("status", "ok")
+        return {
+            "ic_max_c": round(float(pk_val), 1),
+            "hora": h_pk,
+            "horario_brt": pk_dt_brt,
+            "horario_utc": pk_dt_utc,
+            "codigo": e_row.get("codigo"),
+            "nome": e_row.get("nome"),
+            "temp_c": round(float(t_pk), 1),
+            "ur_pct": int(round(float(u_pk))),
+            "vento_kmh": e_row.get("vento_kmh"),
+            "temp_max_c": e_row.get("temp_max_hoje") if e_row.get("temp_max_hoje") is not None else e_row.get("temp_c"),
+            "feels_like_wu_max_hoje": e_row.get("feels_like_wu_max_hoje"),
+            "metodo": "Índice de Calor NOAA/Rothfusz (sombra e vento fraco)",
+            "fonte": "Estação local (PWS) + cálculo NOAA/NWS",
+            "qc_status": qc_st,
+            "qc_motivo": (e_row.get("qc") or {}).get("motivo"),
+            "aprovado_qc": bool((e_row.get("qc") or {}).get("pode_comandar_pico", True)),
+            "faixa": pk_b["faixa"],
+            "cor_hex": pk_b["cor"],
+        }
+
+    # Somente estações aprovadas no controle de qualidade comandam o pico principal e o nível COR da cidade
+    approved_ok_rows = [e for e in est_rows if (e.get("qc") or {}).get("pode_comandar_pico", False)]
+    approved_any_rows = [e for e in est_rows if e.get("aprovada_qc", False)]
+    flagged_rows = [e for e in est_rows if not e.get("aprovada_qc", False)]
 
     maior_pico_hoje = None
-    for e in est_rows:
-        pk_val = e.get("ic_max_hoje") if e.get("ic_max_hoje") is not None else e.get("ic_c")
-        if pk_val is None:
-            continue
-        if maior_pico_hoje is None or pk_val > maior_pico_hoje["ic_max_c"]:
-            pk_b = classify_instant_heat_band(pk_val)
-            maior_pico_hoje = {
-                "ic_max_c": round(float(pk_val), 1),
-                "hora": e.get("hora_ic_max_hoje") or "--",
-                "codigo": e.get("codigo"),
-                "nome": e.get("nome"),
-                "temp_c": e.get("temp_pico_ic_hoje") if e.get("temp_pico_ic_hoje") is not None else e.get("temp_c"),
-                "ur_pct": e.get("ur_pico_ic_hoje") if e.get("ur_pico_ic_hoje") is not None else e.get("ur_pct"),
-                "temp_max_c": e.get("temp_max_hoje") if e.get("temp_max_hoje") is not None else e.get("temp_c"),
-                "faixa": pk_b["faixa"],
-                "cor_hex": pk_b["cor"],
-            }
+    for e in approved_ok_rows:
+        rec = _build_peak_record(e)
+        if rec and (maior_pico_hoje is None or rec["ic_max_c"] > maior_pico_hoje["ic_max_c"]):
+            maior_pico_hoje = rec
+
+    # Preserva para auditoria se alguma estação sinalizada (suspeita/divergente) teve pico bruto maior
+    pico_sinalizado_excluido = None
+    for e in flagged_rows:
+        rec = _build_peak_record(e)
+        if rec and (pico_sinalizado_excluido is None or rec["ic_max_c"] > pico_sinalizado_excluido["ic_max_c"]):
+            pico_sinalizado_excluido = rec
+    if pico_sinalizado_excluido and maior_pico_hoje and pico_sinalizado_excluido["ic_max_c"] <= maior_pico_hoje["ic_max_c"]:
+        pico_sinalizado_excluido = None
 
     if daily_rows and maior_pico_hoje is not None:
         if daily_rows[0].get("ic_max_c") is None or maior_pico_hoje["ic_max_c"] > daily_rows[0]["ic_max_c"]:
@@ -595,19 +717,37 @@ def compute_and_save_heat_indices(
 
     classify_cor_daily_horizon(daily_rows)
 
-    ic_rede_agora = round(sum(e["ic_c"] for e in est_rows if e["ic_c"] is not None) / len(est_rows), 1) if est_rows else (daily_rows[0]["ic_max_c"] if daily_rows else None)
-    temp_rede_agora = round(sum(e["temp_c"] for e in est_rows) / len(est_rows), 1) if est_rows else None
-    ur_rede_agora = int(round(sum(e["ur_pct"] for e in est_rows) / len(est_rows))) if est_rows else None
-    sens_vals = [e["sensacao_c"] for e in est_rows if e.get("sensacao_c") is not None]
-    sensacao_rede_agora = round(sum(sens_vals) / len(sens_vals), 1) if sens_vals else None
+    # Resumo da cidade: mediana das estações aprovadas no controle de qualidade (nunca contaminada por divergentes)
+    summary_pool = approved_ok_rows if approved_ok_rows else approved_any_rows
+    if summary_pool:
+        ic_vals = [e["ic_c"] for e in summary_pool if e.get("ic_c") is not None]
+        t_vals = [e["temp_c"] for e in summary_pool if e.get("temp_c") is not None]
+        u_vals = [e["ur_pct"] for e in summary_pool if e.get("ur_pct") is not None]
+        s_vals = [e["sensacao_c"] for e in summary_pool if e.get("sensacao_c") is not None]
+        ic_rede_agora = round(median(ic_vals), 1) if ic_vals else (daily_rows[0]["ic_max_c"] if daily_rows else None)
+        temp_rede_agora = round(median(t_vals), 1) if t_vals else None
+        ur_rede_agora = int(round(median(u_vals))) if u_vals else None
+        sensacao_rede_agora = round(median(s_vals), 1) if s_vals else None
+        limitacao_qc = None
+    else:
+        ic_rede_agora = None
+        temp_rede_agora = None
+        ur_rede_agora = None
+        sensacao_rede_agora = None
+        limitacao_qc = (
+            "Nenhuma estação local aprovada no controle de qualidade neste momento "
+            "(estações offline ou sinalizadas como suspeitas/divergentes). Use a projeção oficial como referência."
+        )
     cor_hoje = daily_rows[0] if daily_rows else {}
 
-    now_b = datetime.now(BRT)
     payload = {
         "atualizacao_brt": now_b.strftime("%d/%m/%Y %H:%M"),
-        "atualizacao_iso": now_b.isoformat(),
+        "atualizacao_iso": now_b.isoformat(timespec="seconds"),
+        "atualizacao_utc": now_u.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "nota_metodologia_sombra": HEAT_INDEX_SHADE_NOTE,
         "fontes_oficiais": {
             "cor_rio": "https://cor.rio/niveis-de-calor/",
+            "noaa_wpc_heat_index": "https://www.wpc.ncep.noaa.gov/html/heatindex.shtml",
             "clima_saude_ms": clima_saude.get("url_ehf") or "https://clima.saude.gov.br/RJ/rio-das-ostras?modo=ehf",
             "clima_saude_rj_ehf": clima_saude.get("url_rj_ehf") or "https://clima.saude.gov.br/rj?modo=ehf",
             "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/",
@@ -617,6 +757,9 @@ def compute_and_save_heat_indices(
             "temp_rede_c": temp_rede_agora,
             "ur_rede_pct": ur_rede_agora,
             "sensacao_rede_c": sensacao_rede_agora,
+            "ic_metodo": "Índice de Calor NOAA/Rothfusz (mediana das estações aprovadas · sombra e vento fraco)",
+            "sensacao_metodo": "Temperatura Aparente de Steadman (mediana das estações aprovadas · T, UR e vento)",
+            "limitacao_qc": limitacao_qc,
             "faixa_instantanea": classify_instant_heat_band(ic_rede_agora),
             "cor_nivel": cor_hoje.get("cor_nivel", "NC1"),
             "cor_nivel_num": cor_hoje.get("cor_nivel_num", 1),
@@ -627,6 +770,8 @@ def compute_and_save_heat_indices(
             "ic_pico_hoje_c": cor_hoje.get("ic_max_c"),
             "hora_pico_hoje": cor_hoje.get("hora_pico_ic"),
             "maior_pico_hoje": maior_pico_hoje,
+            "pico_sinalizado_excluido": pico_sinalizado_excluido,
+            "controle_qualidade": qc_summary,
             "horas_ge_36_hoje": cor_hoje.get("horas_ge_36", 0),
             "dias_consecutivos_36": cor_hoje.get("dias_consecutivos_36", 0),
             "estacoes_tempo_real": est_rows,

@@ -5852,6 +5852,16 @@ export default function App() {
                                     <span>{shortClock ? `Leitura às ${shortClock}` : 'Ao vivo'}</span>
                                   </div>
 
+                                  {(() => {
+                                    const stQc = liveHeat?.agora?.estacoes_tempo_real?.find((hs) => hs.codigo === st.codigo)?.qc;
+                                    if (!stQc || stQc.aprovada) return null;
+                                    return (
+                                      <div className="rounded-md px-2 py-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-[10px] text-amber-900 dark:text-amber-200 leading-snug">
+                                        <strong>⚠ Qualidade ({stQc.status_label}):</strong> {stQc.motivo}
+                                      </div>
+                                    );
+                                  })()}
+
                                   <div className="grid grid-cols-4 gap-1 text-center font-mono">
                                     <div>
                                       <span className="text-[9.5px] uppercase text-slate-500 dark:text-[#E5E5E5]/65 block">Temp.</span>
@@ -5860,7 +5870,12 @@ export default function App() {
                                       </strong>
                                     </div>
                                     <div className="border-l border-[#E5E5E5] dark:border-[#233354] pl-1">
-                                      <span className="text-[9.5px] uppercase text-slate-500 dark:text-[#E5E5E5]/65 block">Sensação</span>
+                                      <span
+                                        className="text-[9.5px] uppercase text-slate-500 dark:text-[#E5E5E5]/65 block"
+                                        title="Campo externo 'feels like' informado pela estação no Weather Underground"
+                                      >
+                                        Feels Like (WU)
+                                      </span>
                                       <strong className="text-xs text-[#FF8244] tabular-nums">
                                         {formatNum1(st.sensacao_atual ?? st.temp_atual, '°C')}
                                       </strong>
@@ -8822,7 +8837,11 @@ export default function App() {
                   </p>
                   <p className="mt-2 text-xs text-slate-700 dark:text-[#E5E5E5]/90 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg px-3 py-2">
                     <strong className="text-[#C2410C] dark:text-[#FFA06B]">O que isso significa para você hoje:</strong>{' '}
-                    o Índice de Calor atual é de <strong>{liveHeat?.agora?.ic_rede_c != null ? `${liveHeat.agora.ic_rede_c.toFixed(1)}°C` : '—'}</strong> ({liveHeat?.agora?.faixa_instantanea?.faixa || 'em monitoramento'}; sensação de <strong>{currentSensacaoVal != null ? `${Number(currentSensacaoVal).toFixed(1)}°C` : '—'}</strong>; protocolo diário COR-Rio: <strong>{liveHeat?.agora?.cor_nivel || 'NC1'}</strong>). Hidrate-se e proteja-se do sol nos horários de pico.
+                    o <strong>Índice de Calor (NOAA · sombra e vento fraco)</strong> atual na mediana das estações aprovadas é de{' '}
+                    <strong>{liveHeat?.agora?.ic_rede_c != null ? `${liveHeat.agora.ic_rede_c.toFixed(1)}°C` : '—'}</strong>{' '}
+                    ({liveHeat?.agora?.faixa_instantanea?.faixa || 'em monitoramento'}; Temp. Aparente de Steadman com vento:{' '}
+                    <strong>{currentSensacaoVal != null ? `${Number(currentSensacaoVal).toFixed(1)}°C` : '—'}</strong>; protocolo diário COR-Rio:{' '}
+                    <strong>{liveHeat?.agora?.cor_nivel || 'NC1'}</strong>). Sob sol direto a sensação pode ser maior — hidrate-se e proteja-se nos horários de pico.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[11px]">
@@ -9048,7 +9067,7 @@ export default function App() {
                     <div className="min-w-0 lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="min-w-0 p-4 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354]">
                         <div className="text-[10px] font-mono uppercase text-slate-500 dark:text-[#E5E5E5]/70">
-                          Índice de Calor Agora
+                          Índice de Calor NOAA (Sombra)
                         </div>
                         <div className="text-3xl font-mono font-bold text-[#14213D] dark:text-white mt-1 tabular-nums">
                           {liveHeat.agora.ic_rede_c !== null ? `${liveHeat.agora.ic_rede_c.toFixed(1)}°C` : '--'}
@@ -9061,7 +9080,7 @@ export default function App() {
                         </div>
                         {liveHeat.agora.maior_pico_hoje && (
                           <div className="text-[10.5px] font-mono text-slate-500 dark:text-[#E5E5E5]/75 mt-2 pt-1.5 border-t border-[#E5E5E5]/70 dark:border-[#233354]">
-                            Pico hoje:{' '}
+                            Pico aprovado hoje:{' '}
                             <strong style={{ color: liveHeat.agora.maior_pico_hoje.cor_hex }}>
                               {liveHeat.agora.maior_pico_hoje.ic_max_c.toFixed(1)}°C
                             </strong>{' '}
@@ -9072,7 +9091,7 @@ export default function App() {
 
                       <div className="min-w-0 p-3.5 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] space-y-2.5">
                         <div className="text-[10px] font-mono uppercase text-slate-500 dark:text-[#E5E5E5]/70">
-                          Média Rede Municipal
+                          Mediana Rede Aprovada (QC)
                         </div>
                         <div className="space-y-1.5 text-[10.5px] font-mono">
                           <div className="flex items-center justify-between gap-2 whitespace-nowrap">
@@ -9090,7 +9109,9 @@ export default function App() {
                             </strong>
                           </div>
                           <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                            <span className="text-slate-500 dark:text-[#E5E5E5]/70">Sensação:</span>
+                            <span className="text-slate-500 dark:text-[#E5E5E5]/70" title="Temperatura Aparente de Steadman (usa temperatura, umidade e vento)">
+                              Steadman (T/UR/vento):
+                            </span>
                             <strong className="text-[#FF8244] tabular-nums">
                               {liveHeat.agora.sensacao_rede_c !== null && liveHeat.agora.sensacao_rede_c !== undefined
                                 ? `${Number(liveHeat.agora.sensacao_rede_c).toFixed(1)}°C`
@@ -9098,7 +9119,7 @@ export default function App() {
                             </strong>
                           </div>
                           <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#E5E5E5]/70 dark:border-[#233354] whitespace-nowrap">
-                            <span className="font-semibold text-slate-600 dark:text-[#E5E5E5]/85">Índice de Calor:</span>
+                            <span className="font-semibold text-slate-600 dark:text-[#E5E5E5]/85">IC NOAA (sombra):</span>
                             <strong className="tabular-nums" style={{ color: liveHeat.agora.faixa_instantanea.cor }}>
                               {liveHeat.agora.ic_rede_c !== null ? `${liveHeat.agora.ic_rede_c.toFixed(1)}°C` : '--'}
                             </strong>
@@ -9157,6 +9178,35 @@ export default function App() {
                       </span>
                     </div>
 
+                    {liveHeat.agora.controle_qualidade && (
+                      <div className="rounded-lg px-3.5 py-2.5 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-[11px] text-slate-600 dark:text-[#E5E5E5]/80 space-y-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
+                          <span>
+                            <strong className="text-[#14213D] dark:text-white">Controle de Qualidade das Estações:</strong>{' '}
+                            {liveHeat.agora.controle_qualidade.total_aprovadas}/{liveHeat.agora.controle_qualidade.total_avaliadas} aprovadas na mediana municipal
+                            {liveHeat.agora.controle_qualidade.estacoes_aprovadas.length > 0 && (
+                              <> ({liveHeat.agora.controle_qualidade.estacoes_aprovadas.map((e) => e.nome).join(', ')})</>
+                            )}
+                          </span>
+                          <span className="text-[10px] text-slate-500 dark:text-[#E5E5E5]/65">
+                            IC NOAA = sombra e vento fraco
+                          </span>
+                        </div>
+                        {liveHeat.agora.limitacao_qc && (
+                          <div className="text-amber-700 dark:text-amber-300 font-semibold">
+                            ⚠ {liveHeat.agora.limitacao_qc}
+                          </div>
+                        )}
+                        {liveHeat.agora.controle_qualidade.estacoes_sinalizadas
+                          .filter((s) => s.status !== 'offline')
+                          .map((s) => (
+                            <div key={s.codigo} className="text-amber-800 dark:text-amber-300">
+                              ⚠ <strong>{s.nome} ({s.codigo}) — {s.status_label}:</strong> {s.motivo} (mantida no detalhe da estação, fora do pico/média oficial).
+                            </div>
+                          ))}
+                      </div>
+                    )}
+
                     {liveHeat.agora.maior_pico_hoje && (
                       <div
                         className="rounded-xl p-4 sm:px-5 sm:py-4 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -9168,10 +9218,10 @@ export default function App() {
                               className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase text-white"
                               style={{ backgroundColor: liveHeat.agora.maior_pico_hoje.cor_hex }}
                             >
-                              Maior Pico do Dia (Tempo Real)
+                              Maior Pico Aprovado (IC NOAA)
                             </span>
                             <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-                              ● Atualização 20s · Zera às 00h
+                              ● Validado no QC · Sombra e vento fraco
                             </span>
                           </div>
                           <div className="text-sm sm:text-base font-display font-bold text-[#14213D] dark:text-white truncate">
@@ -9181,14 +9231,20 @@ export default function App() {
                             </span>
                           </div>
                           <div className="text-xs font-mono text-slate-600 dark:text-[#E5E5E5]/80">
-                            Registrado às <strong className="text-[#14213D] dark:text-white">{liveHeat.agora.maior_pico_hoje.hora}</strong>
+                            Às <strong className="text-[#14213D] dark:text-white">{liveHeat.agora.maior_pico_hoje.hora} BRT</strong>
                             {liveHeat.agora.maior_pico_hoje.temp_c !== null && (
-                              <> · Temp no pico: <strong className="text-[#14213D] dark:text-white">{liveHeat.agora.maior_pico_hoje.temp_c.toFixed(1)}°C</strong></>
+                              <> · Temp: <strong className="text-[#14213D] dark:text-white">{liveHeat.agora.maior_pico_hoje.temp_c.toFixed(1)}°C</strong></>
                             )}
                             {liveHeat.agora.maior_pico_hoje.ur_pct !== null && (
-                              <> · Umidade: <strong className="text-[#14213D] dark:text-white">{liveHeat.agora.maior_pico_hoje.ur_pct}%</strong></>
+                              <> · UR: <strong className="text-[#14213D] dark:text-white">{liveHeat.agora.maior_pico_hoje.ur_pct}%</strong></>
                             )}
                           </div>
+                          {liveHeat.agora.pico_sinalizado_excluido && (
+                            <div className="text-[10.5px] font-mono text-amber-800 dark:text-amber-300 pt-1">
+                              Nota de qualidade: {liveHeat.agora.pico_sinalizado_excluido.nome} marcou dado bruto de{' '}
+                              {liveHeat.agora.pico_sinalizado_excluido.ic_max_c.toFixed(1)}°C às {liveHeat.agora.pico_sinalizado_excluido.hora} BRT, excluído do destaque por divergência ({liveHeat.agora.pico_sinalizado_excluido.qc_status}).
+                            </div>
+                          )}
                         </div>
 
                         <div className="sm:text-right shrink-0 flex sm:flex-col items-baseline sm:items-end justify-between gap-2">
@@ -9244,8 +9300,15 @@ export default function App() {
                                   {st.ur_pct}%
                                 </span>
                               </div>
+                              {st.qc && !st.qc.aprovada && (
+                                <div className="rounded-md px-2 py-1.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-[10.5px] font-sans text-amber-900 dark:text-amber-200 leading-snug">
+                                  <strong>⚠ {st.qc.status_label}:</strong> {st.qc.motivo}
+                                </div>
+                              )}
                               <div className="flex items-center justify-between gap-3">
-                                <span className="text-slate-500 dark:text-[#E5E5E5]/70">Sensação Térmica:</span>
+                                <span className="text-slate-500 dark:text-[#E5E5E5]/70" title="Temperatura Aparente de Steadman (T, UR e vento)">
+                                  Temp. Aparente (Steadman):
+                                </span>
                                 <span className="font-semibold text-[#FF8244] tabular-nums">
                                   {st.sensacao_c !== null && st.sensacao_c !== undefined
                                     ? `${st.sensacao_c.toFixed(1)}°C`
@@ -9253,13 +9316,23 @@ export default function App() {
                                 </span>
                               </div>
                               <div className="flex items-center justify-between gap-3 pt-1 border-t border-[#E5E5E5]/70 dark:border-[#233354]">
-                                <span className="font-semibold text-slate-600 dark:text-[#E5E5E5]/85">Índice de Calor:</span>
+                                <span className="font-semibold text-slate-600 dark:text-[#E5E5E5]/85" title="Índice de Calor NOAA/Rothfusz (sombra e vento fraco)">
+                                  Índice de Calor (NOAA):
+                                </span>
                                 <span className="font-bold text-sm tabular-nums" style={{ color: st.cor_hex }}>
                                   {st.ic_c !== null ? `${st.ic_c.toFixed(1)}°C` : '--'}
                                 </span>
                               </div>
+                              {st.feels_like_wu_c !== null && st.feels_like_wu_c !== undefined && (
+                                <div className="flex items-center justify-between gap-3 text-[11px]">
+                                  <span className="text-slate-500 dark:text-[#E5E5E5]/70">Feels Like (Wunderground):</span>
+                                  <span className="font-semibold text-slate-600 dark:text-[#E5E5E5]/85 tabular-nums">
+                                    {st.feels_like_wu_c.toFixed(1)}°C{st.feels_like_wu_sinalizado ? ' ⚠' : ''}
+                                  </span>
+                                </div>
+                              )}
                               <div className="flex items-center justify-between gap-3 pt-1.5 border-t border-dashed border-[#E5E5E5] dark:border-[#233354] text-[11px]">
-                                <span className="text-slate-500 dark:text-[#E5E5E5]/70">Maior pico hoje:</span>
+                                <span className="text-slate-500 dark:text-[#E5E5E5]/70">Maior pico IC (NOAA):</span>
                                 <span className="font-bold tabular-nums" style={{ color: st.cor_pico_hoje || st.cor_hex }}>
                                   {st.ic_max_hoje !== null && st.ic_max_hoje !== undefined
                                     ? `${st.ic_max_hoje.toFixed(1)}°C`
