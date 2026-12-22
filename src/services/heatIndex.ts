@@ -89,8 +89,9 @@ export const HEAT_INDEX_SHADE_NOTE =
 export interface HeatStationReading {
   codigo: string;
   nome: string;
-  temp_c: number;
-  ur_pct: number;
+  online?: boolean;
+  temp_c: number | null;
+  ur_pct: number | null;
   vento_kmh?: number | null;
   sensacao_c?: number | null;
   sensacao_metodo?: string;
@@ -387,12 +388,13 @@ export function recomputeLiveHeatIndices(params: {
   acumulados?: AcumuladosDataset | null;
   openMeteo?: OpenMeteoData | null;
   boletimMeta?: (BoletimMetadata & Record<string, any>) | null;
+  nowMs?: number;
 }): HeatIndicesDataset | null {
   const base: HeatIndicesDataset | null =
     params.baseHeat || (params.boletimMeta?.indices_calor as HeatIndicesDataset | undefined) || null;
 
   // Data corrente BRT para garantir que o pico diário reinicie todo dia às 00:00 BRT
-  const nowMs = Date.now();
+  const nowMs = params.nowMs ?? Date.now();
   const nowBrtParts = getBrtDateParts(nowMs);
   const todayBrtIso = nowBrtParts.dateIso;
 
@@ -424,11 +426,57 @@ export function recomputeLiveHeatIndices(params: {
   // 1. Estações em tempo real (Weather Underground / CEMADEN 20s) — dados brutos preservados + camada QC
   const estRows: HeatStationReading[] = [];
   for (const st of rawStations) {
-    if (st.temp_atual == null || st.umidade_atual == null) continue;
+    const qcInfo = qcResult.byCode[st.codigo];
+    const isOfflineStation = st.online === false || qcInfo?.status === 'offline';
+    const hasLiveTempUr =
+      st.temp_atual != null &&
+      st.umidade_atual != null &&
+      Number.isFinite(Number(st.temp_atual)) &&
+      Number.isFinite(Number(st.umidade_atual));
+    if (!hasLiveTempUr) {
+      if (st.categoria === 'pws' || qcInfo?.status === 'offline') {
+        const coords = KNOWN_HEAT_STATION_COORDS[st.codigo];
+        const latNum = st.lat !== null && st.lat !== undefined && Number.isFinite(Number(st.lat)) ? Number(st.lat) : coords?.lat ?? null;
+        const lonNum = st.lon !== null && st.lon !== undefined && Number.isFinite(Number(st.lon)) ? Number(st.lon) : coords?.lon ?? null;
+        estRows.push({
+          codigo: st.codigo,
+          nome: st.nome_curto || st.nome,
+          online: false,
+          temp_c: null,
+          ur_pct: null,
+          vento_kmh: null,
+          sensacao_c: null,
+          sensacao_metodo: 'Temperatura Aparente de Steadman (T, UR e vento)',
+          feels_like_wu_c: null,
+          feels_like_wu_max_hoje: null,
+          feels_like_wu_fonte: null,
+          feels_like_wu_sinalizado: true,
+          ic_c: null,
+          ic_metodo: 'Índice de Calor NOAA/Rothfusz (sombra e vento fraco)',
+          ic_max_hoje: null,
+          hora_ic_max_hoje: null,
+          temp_max_hoje: null,
+          hora_temp_max_hoje: null,
+          temp_pico_ic_hoje: null,
+          ur_pico_ic_hoje: null,
+          faixa_pico_hoje: 'Estação offline',
+          cor_pico_hoje: '#64748B',
+          faixa: 'Estação offline',
+          cor_hex: '#64748B',
+          ultima_leitura: st.ultima_leitura,
+          horario_leitura_brt: qcInfo?.horario_leitura_brt ?? null,
+          horario_leitura_utc: qcInfo?.horario_leitura_utc ?? null,
+          idade_minutos: qcInfo?.idade_minutos ?? null,
+          qc: qcInfo,
+          aprovada_qc: false,
+          lat: latNum,
+          lon: lonNum,
+        });
+      }
+      continue;
+    }
     const tc = Number(st.temp_atual);
     const ur = Math.round(Number(st.umidade_atual));
-    if (!Number.isFinite(tc) || !Number.isFinite(ur)) continue;
-    const qcInfo = qcResult.byCode[st.codigo];
     const windVal = st.vento_atual !== null && st.vento_atual !== undefined && Number.isFinite(Number(st.vento_atual))
       ? Number(st.vento_atual)
       : 0;
@@ -476,6 +524,7 @@ export function recomputeLiveHeatIndices(params: {
     estRows.push({
       codigo: st.codigo,
       nome: st.nome_curto || st.nome,
+      online: !isOfflineStation,
       temp_c: Math.round(tc * 10) / 10,
       ur_pct: ur,
       vento_kmh: Math.round(windVal * 10) / 10,
@@ -679,9 +728,9 @@ export function recomputeLiveHeatIndices(params: {
       ? 'Nenhuma estação local aprovada no controle de qualidade neste momento (estações sinalizadas como suspeitas/divergentes ou offline). Usando referência oficial.'
       : null;
 
-  const medIc = medianOf(summaryPool.map((s) => s.ic_c!).filter((v) => Number.isFinite(v)));
-  const medTemp = medianOf(summaryPool.map((s) => s.temp_c).filter((v) => Number.isFinite(v)));
-  const medUr = medianOf(summaryPool.map((s) => s.ur_pct).filter((v) => Number.isFinite(v)));
+  const medIc = medianOf(summaryPool.map((s) => s.ic_c).filter((v): v is number => v !== null && Number.isFinite(v)));
+  const medTemp = medianOf(summaryPool.map((s) => s.temp_c).filter((v): v is number => v !== null && Number.isFinite(v)));
+  const medUr = medianOf(summaryPool.map((s) => s.ur_pct).filter((v): v is number => v !== null && Number.isFinite(v)));
   const medSens = medianOf(
     summaryPool.map((s) => s.sensacao_c).filter((v): v is number => v !== null && v !== undefined && Number.isFinite(v))
   );

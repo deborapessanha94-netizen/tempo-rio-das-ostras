@@ -222,15 +222,12 @@ export const HeatStationsMap: React.FC<HeatStationsMapProps> = ({ stations, isDa
       const qcWarnHtml = qcFlagged
         ? `<div style="background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;font-size:10.5px;padding:4px 7px;border-radius:6px;margin-bottom:7px;line-height:1.35;"><strong>QC ${escapeHtml(st.qc!.status_label)}:</strong> ${escapeHtml(st.qc!.motivo)}</div>`
         : '';
-      const wuFeelsHtml =
+      const wuFeelsText =
         st.feels_like_wu_c !== null && st.feels_like_wu_c !== undefined
-          ? `<div style="display:flex;justify-content:space-between;gap:12px;">
-              <span style="color:#475569;">Feels Like (WU):</span>
-              <strong style="color:#64748B;">${Number(st.feels_like_wu_c).toFixed(1)}°C${st.feels_like_wu_sinalizado ? ' ⚠' : ''}</strong>
-            </div>`
-          : '';
+          ? `${Number(st.feels_like_wu_c).toFixed(1)}°C${st.feels_like_wu_sinalizado ? ' ⚠' : ''}`
+          : 'sem dado';
       const popupHtml = `
-        <div style="min-width:205px;font-family:Inter,system-ui,sans-serif;color:#14213D;">
+        <div style="min-width:225px;font-family:Inter,system-ui,sans-serif;color:#14213D;">
           <div style="font-weight:700;font-size:13px;text-align:center;margin-bottom:6px;">${escapeHtml(st.nome)}</div>
           <div style="background:${escapeHtml(st.cor_hex)};color:#FFFFFF;font-weight:700;font-size:11px;text-align:center;padding:3px 8px;border-radius:6px;margin-bottom:8px;">
             ${escapeHtml(st.faixa)}
@@ -239,23 +236,26 @@ export const HeatStationsMap: React.FC<HeatStationsMapProps> = ({ stations, isDa
           <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.55;">
             <div style="display:flex;justify-content:space-between;gap:12px;">
               <span style="color:#475569;">Temperatura:</span>
-              <strong>${st.temp_c.toFixed(1)}°C</strong>
+              <strong>${st.temp_c != null ? `${st.temp_c.toFixed(1)}°C` : 'sem dado'}</strong>
             </div>
             <div style="display:flex;justify-content:space-between;gap:12px;">
               <span style="color:#475569;">Umidade:</span>
-              <strong>${st.ur_pct}%</strong>
+              <strong>${st.ur_pct != null ? `${st.ur_pct}%` : 'sem dado'}</strong>
             </div>
             <div style="display:flex;justify-content:space-between;gap:12px;">
-              <span style="color:#475569;">Temp. Aparente (Steadman):</span>
+              <span style="color:#475569;">Sensação · site (Steadman):</span>
               <strong style="color:#C2410C;">${escapeHtml(sensText)}</strong>
             </div>
             <div style="display:flex;justify-content:space-between;gap:12px;">
-              <span style="color:#475569;">Índice de Calor (NOAA):</span>
+              <span style="color:#475569;">IC · site (NOAA):</span>
               <strong style="color:${escapeHtml(st.cor_hex)};">${escapeHtml(icText)}</strong>
             </div>
-            ${wuFeelsHtml}
+            <div style="display:flex;justify-content:space-between;gap:12px;">
+              <span style="color:#475569;">Feels Like · estação (WU):</span>
+              <strong style="color:#1D4ED8;">${escapeHtml(wuFeelsText)}</strong>
+            </div>
             <div style="display:flex;justify-content:space-between;gap:12px;margin-top:4px;padding-top:4px;border-top:1px dashed #CBD5E1;">
-              <span style="color:#475569;">Maior pico IC (NOAA):</span>
+              <span style="color:#475569;">Pico IC · site (NOAA):</span>
               <strong style="color:${escapeHtml(st.cor_pico_hoje || st.cor_hex)};">${escapeHtml(peakText)}</strong>
             </div>
           </div>
@@ -531,22 +531,34 @@ export const HeatStationsMap: React.FC<HeatStationsMapProps> = ({ stations, isDa
                   <div className="space-y-1.5 pt-2 font-mono text-[11.5px]">
                     <div className="flex justify-between">
                       <span className="text-slate-500 dark:text-[#E5E5E5]/70">Temperatura:</span>
-                      <strong className="text-[#14213D] dark:text-white">{selectedStaticStation.temp_c.toFixed(1)}°C</strong>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-500 dark:text-[#E5E5E5]/70">Umidade:</span>
-                      <strong className="text-[#14213D] dark:text-white">{selectedStaticStation.ur_pct}%</strong>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-500 dark:text-[#E5E5E5]/70">Sensação Térmica:</span>
-                      <strong className="text-[#C2410C] dark:text-[#FFA06B]">
-                        {selectedStaticStation.sensacao_c != null ? `${selectedStaticStation.sensacao_c.toFixed(1)}°C` : '—'}
+                      <strong className="text-[#14213D] dark:text-white">
+                        {selectedStaticStation.temp_c != null ? `${selectedStaticStation.temp_c.toFixed(1)}°C` : 'sem dado'}
                       </strong>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-500 dark:text-[#E5E5E5]/70">Índice de Calor:</span>
+                      <span className="text-slate-500 dark:text-[#E5E5E5]/70">Umidade:</span>
+                      <strong className="text-[#14213D] dark:text-white">
+                        {selectedStaticStation.ur_pct != null ? `${selectedStaticStation.ur_pct}%` : 'sem dado'}
+                      </strong>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500 dark:text-[#E5E5E5]/70">Sensação · site (Steadman):</span>
+                      <strong className="text-[#C2410C] dark:text-[#FFA06B]">
+                        {selectedStaticStation.sensacao_c != null ? `${selectedStaticStation.sensacao_c.toFixed(1)}°C` : 'sem dado'}
+                      </strong>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500 dark:text-[#E5E5E5]/70">Índice de Calor · site (NOAA):</span>
                       <strong style={{ color: selectedStaticStation.cor_hex }}>
-                        {selectedStaticStation.ic_c != null ? `${selectedStaticStation.ic_c.toFixed(1)}°C` : '—'}
+                        {selectedStaticStation.ic_c != null ? `${selectedStaticStation.ic_c.toFixed(1)}°C` : 'sem dado'}
+                      </strong>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500 dark:text-[#E5E5E5]/70">Feels Like · estação (WU):</span>
+                      <strong className="text-blue-700 dark:text-blue-300">
+                        {selectedStaticStation.feels_like_wu_c != null
+                          ? `${selectedStaticStation.feels_like_wu_c.toFixed(1)}°C`
+                          : 'sem dado'}
                       </strong>
                     </div>
                   </div>

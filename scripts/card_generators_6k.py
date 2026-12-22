@@ -1435,10 +1435,30 @@ def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_d
     peak_round = int(round(peak_ic))
     p_intro = (
         f"Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e "
-        f"**Índice de Calor (NOAA)** de até @@{peak_round}ºC@@ (referência à sombra com vento fraco; ao sol direto pode ser maior)."
+        f"**Índice de Calor calculado pelo site (NOAA/Rothfusz)** de até @@{peak_round}ºC@@ "
+        f"(referência à sombra com vento fraco; ao sol direto pode ser maior)."
     )
 
     paras = [p_intro]
+    agora_block = (heat_data or {}).get("agora") or {}
+    obs_pk = agora_block.get("maior_pico_hoje")
+    if isinstance(obs_pk, dict) and obs_pk.get("aprovado_qc") is not False and obs_pk.get("ic_max_c") is not None:
+        pk_nome = str(obs_pk.get("nome") or obs_pk.get("codigo") or "estação local")
+        pk_hora = str(obs_pk.get("hora") or "--")
+        pk_ic_s = f"{float(obs_pk['ic_max_c']):.1f}".replace(".", ",")
+        wu_part = ""
+        if obs_pk.get("feels_like_wu_max_hoje") is not None:
+            wu_s = f"{float(obs_pk['feels_like_wu_max_hoje']):.1f}".replace(".", ",")
+            wu_part = f" (feels like coletado da estação/Weather Underground: {wu_s}ºC)"
+        excl_pk = agora_block.get("pico_sinalizado_excluido")
+        excl_part = ""
+        if isinstance(excl_pk, dict) and excl_pk.get("nome"):
+            excl_part = f" Estação {excl_pk['nome']} foi sinalizada como {excl_pk.get('qc_status', 'divergente')} e mantida fora do pico oficial."
+        paras.append(
+            f"**Observado hoje (estação aprovada no QC):** pico de **{pk_ic_s}ºC** no Índice de Calor "
+            f"calculado pelo site (NOAA) em **{pk_nome}** às **{pk_hora} BRT**{wu_part}.{excl_part}"
+        )
+
     for idx, d in enumerate(win):
         iso = str(d.get("data_iso") or "")
         br = str(d.get("data_br") or iso)
@@ -1464,9 +1484,9 @@ def generate_sensacao_termica_post(white_tpl_path, heat_data, target_date, out_d
         paras.insert(-1, ehf_clause)
 
     footer_src = (
-        "Fontes: INMET, CPTEC, Clima e Saúde (MS) e Índice de Calor NOAA (sombra/vento fraco)"
+        "Fontes: INMET, CPTEC, Clima e Saúde (MS) · Cálculo do site (NOAA) e estação (Weather Underground)"
         if ehf_clause
-        else "Fontes: INMET, CPTEC e Índice de Calor NOAA (sombra/vento fraco)"
+        else "Fontes: INMET, CPTEC · Cálculo do site (NOAA, sombra/vento fraco) e estação (Weather Underground)"
     )
     im = _build_post_white_template(white_tpl_path, with_footer=True, footer_line1=footer_src)
     draw = ImageDraw.Draw(im)
@@ -1626,8 +1646,8 @@ def generate_sensacao_termica_amanha_card(white_tpl_path, heat_data, boletim_met
     )
 
     p3 = (
-        f"O Índice de Calor (NOAA, sombra e vento fraco) oscila entre mínima de **{ic_min}ºC** nas primeiras horas "
-        f"e máxima de @@{ic_max}ºC@@ por volta das **{hora_pico}h**{umid_clause} (ao sol direto pode ser maior)."
+        f"O Índice de Calor **calculado pelo site** (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de **{ic_min}ºC** "
+        f"nas primeiras horas e máxima de @@{ic_max}ºC@@ por volta das **{hora_pico}h BRT**{umid_clause} (ao sol direto pode ser maior)."
     )
 
     if ic_max >= 32:
@@ -1649,9 +1669,9 @@ def generate_sensacao_termica_amanha_card(white_tpl_path, heat_data, boletim_met
         paras.insert(-1, ehf_am_clause)
 
     footer_am_src = (
-        "Fontes: INMET, CPTEC, Clima e Saúde (MS) e Índice de Calor NOAA (sombra/vento fraco)"
+        "Fontes: INMET, CPTEC, Clima e Saúde (MS) · Índice de Calor calculado pelo site (NOAA)"
         if ehf_am_clause
-        else "Fontes: INMET, CPTEC e Índice de Calor NOAA (sombra/vento fraco)"
+        else "Fontes: INMET, CPTEC · Índice de Calor calculado pelo site (NOAA, sombra/vento fraco)"
     )
     im = _build_story_white_blank_template(
         white_tpl_path,

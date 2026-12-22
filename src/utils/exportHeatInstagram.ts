@@ -261,7 +261,7 @@ export async function exportHeatIndicesToInstagramPng(opts: ExportHeatOptions): 
     ctx.fill();
 
     const rcPadX = 36;
-    const pkBadgeText = 'MAIOR PICO DE IC DO DIA';
+    const pkBadgeText = 'PICO OFICIAL · CÁLCULO DO SITE (NOAA)';
     ctx.font = '800 26px "JetBrains Mono", monospace';
     const pbW = ctx.measureText(pkBadgeText).width + 36;
     const pbH = 48;
@@ -291,14 +291,20 @@ export async function exportHeatIndicesToInstagramPng(opts: ExportHeatOptions): 
       rightCardW - rcPadX - 36
     );
 
-    const pkCond = `Às ${pk.hora}${pk.temp_c !== null ? ` · Temp ${pk.temp_c.toFixed(1)}°C` : ''}${pk.ur_pct !== null ? ` · UR ${pk.ur_pct}%` : ''}`;
+    const wuPkPart =
+      pk.feels_like_wu_max_hoje != null ? ` · WU est.: ${Number(pk.feels_like_wu_max_hoje).toFixed(1)}°C` : '';
+    const pkCond = `Às ${pk.hora} BRT${pk.temp_c !== null ? ` · T ${pk.temp_c.toFixed(1)}°C` : ''}${pk.ur_pct !== null ? ` · UR ${pk.ur_pct}%` : ''}${wuPkPart}`;
     ctx.fillStyle = textMuted;
-    ctx.font = '700 30px "JetBrains Mono", monospace';
-    ctx.fillText(pkCond, rightCardX + rcPadX, cursorY + (isStory ? 286 : 258), rightCardW - rcPadX - 36);
+    ctx.font = '700 27px "JetBrains Mono", monospace';
+    ctx.fillText(pkCond, rightCardX + rcPadX, cursorY + (isStory ? 284 : 254), rightCardW - rcPadX - 36);
 
+    const excl = heat.agora.pico_sinalizado_excluido;
+    const pkFooterLine = excl
+      ? `${pk.faixa} · ⚠ ${excl.nome} (${excl.ic_max_c.toFixed(1)}°C) fora por ${excl.qc_status}`
+      : `${pk.faixa} · Aprovado no QC (sombra/vento fraco)`;
     ctx.fillStyle = pk.cor_hex;
-    ctx.font = '700 28px "JetBrains Mono", monospace';
-    ctx.fillText(pk.faixa, rightCardX + rcPadX, cursorY + (isStory ? 324 : 286), rightCardW - rcPadX - 36);
+    ctx.font = '700 24px "JetBrains Mono", monospace';
+    ctx.fillText(pkFooterLine, rightCardX + rcPadX, cursorY + (isStory ? 324 : 288), rightCardW - rcPadX - 36);
     ctx.textBaseline = 'alphabetic';
   }
 
@@ -395,74 +401,85 @@ export async function exportHeatIndicesToInstagramPng(opts: ExportHeatOptions): 
       const valX = boxX + boxW - innerPadX;
       const lblX = boxX + innerPadX;
 
-      const icStr = st.ic_c !== null ? `${st.ic_c.toFixed(1)}°C` : '--';
+      const icStr = st.ic_c !== null ? `${st.ic_c.toFixed(1)}°C` : 'sem dado';
       const sensStr =
         st.sensacao_c !== null && st.sensacao_c !== undefined
           ? `${st.sensacao_c.toFixed(1)}°C`
-          : '--';
+          : 'sem dado';
+      const wuVal = st.feels_like_wu_max_hoje ?? st.feels_like_wu_c;
+      const wuStr =
+        wuVal !== null && wuVal !== undefined
+          ? `${Number(wuVal).toFixed(1)}°C${st.feels_like_wu_sinalizado ? ' ⚠' : ''}`
+          : 'sem dado';
       const peakIcVal = st.ic_max_hoje ?? st.ic_c;
-      const peakIcStr = `${peakIcVal !== null && peakIcVal !== undefined ? `${Number(peakIcVal).toFixed(1)}°C` : '--'}${
-        st.hora_ic_max_hoje && st.hora_ic_max_hoje !== '--' ? ` (${st.hora_ic_max_hoje})` : ''
+      const peakIcStr = `${peakIcVal !== null && peakIcVal !== undefined ? `${Number(peakIcVal).toFixed(1)}°C` : 'sem dado'}${
+        st.hora_ic_max_hoje && st.hora_ic_max_hoje !== '--' ? ` (${st.hora_ic_max_hoje} BRT)` : ''
       }`;
       const peakTempVal = st.temp_max_hoje ?? st.temp_c;
-      const peakTempStr = `${Number(peakTempVal).toFixed(1)}°C${
-        st.hora_temp_max_hoje && st.hora_temp_max_hoje !== '--' ? ` (${st.hora_temp_max_hoje})` : ''
-      }`;
+      const peakTempStr =
+        peakTempVal !== null && peakTempVal !== undefined
+          ? `${Number(peakTempVal).toFixed(1)}°C${
+              st.hora_temp_max_hoje && st.hora_temp_max_hoje !== '--' ? ` (${st.hora_temp_max_hoje} BRT)` : ''
+            }`
+          : 'sem dado';
 
       const metrics = [
         {
-          label: 'Temperatura:',
-          val: `${st.temp_c.toFixed(1)}°C`,
-          lblFont: `600 ${Math.round(36 * scale)}px "JetBrains Mono", monospace`,
-          valFont: `700 ${Math.round(38 * scale)}px "JetBrains Mono", monospace`,
-          valColor: textMain,
-          divider: false,
-          dashed: false,
-        },
-        {
-          label: 'Umidade:',
-          val: `${st.ur_pct}%`,
-          lblFont: `600 ${Math.round(36 * scale)}px "JetBrains Mono", monospace`,
-          valFont: `700 ${Math.round(38 * scale)}px "JetBrains Mono", monospace`,
-          valColor: textMain,
-          divider: false,
-          dashed: false,
-        },
-        {
-          label: 'Temp. Aparente (Steadman):',
-          val: sensStr,
+          label: 'Temp. / UR (sensor):',
+          val:
+            st.temp_c != null
+              ? `${st.temp_c.toFixed(1)}°C · ${st.ur_pct != null ? `${st.ur_pct}%` : '--'}`
+              : 'sem dado',
           lblFont: `600 ${Math.round(31 * scale)}px "JetBrains Mono", monospace`,
-          valFont: `700 ${Math.round(36 * scale)}px "JetBrains Mono", monospace`,
+          valFont: `700 ${Math.round(34 * scale)}px "JetBrains Mono", monospace`,
+          valColor: textMain,
+          divider: false,
+          dashed: false,
+        },
+        {
+          label: 'Temp. máx. hoje:',
+          val: peakTempStr,
+          lblFont: `600 ${Math.round(31 * scale)}px "JetBrains Mono", monospace`,
+          valFont: `700 ${Math.round(33 * scale)}px "JetBrains Mono", monospace`,
+          valColor: textMain,
+          divider: false,
+          dashed: false,
+        },
+        {
+          label: 'Feels Like · est. (WU):',
+          val: wuStr,
+          lblFont: `600 ${Math.round(30 * scale)}px "JetBrains Mono", monospace`,
+          valFont: `700 ${Math.round(34 * scale)}px "JetBrains Mono", monospace`,
+          valColor: darkTheme ? '#93C5FD' : '#1D4ED8',
+          divider: true,
+          dashed: false,
+        },
+        {
+          label: 'Sensação · site (Steadman):',
+          val: sensStr,
+          lblFont: `600 ${Math.round(28 * scale)}px "JetBrains Mono", monospace`,
+          valFont: `700 ${Math.round(34 * scale)}px "JetBrains Mono", monospace`,
           valColor: '#FF8244',
           divider: false,
           dashed: false,
         },
         {
-          label: 'Índice de Calor (NOAA):',
+          label: 'IC agora · site (NOAA):',
           val: icStr,
-          lblFont: `700 ${Math.round(34 * scale)}px "JetBrains Mono", monospace`,
-          valFont: `800 ${Math.round(44 * scale)}px "JetBrains Mono", monospace`,
+          lblFont: `700 ${Math.round(31 * scale)}px "JetBrains Mono", monospace`,
+          valFont: `800 ${Math.round(40 * scale)}px "JetBrains Mono", monospace`,
           valColor: st.cor_hex,
           divider: true,
           dashed: false,
         },
         {
-          label: 'Maior pico hoje:',
+          label: 'Pico IC · site (NOAA):',
           val: peakIcStr,
-          lblFont: `600 ${Math.round(33 * scale)}px "JetBrains Mono", monospace`,
-          valFont: `700 ${Math.round(35 * scale)}px "JetBrains Mono", monospace`,
+          lblFont: `600 ${Math.round(30 * scale)}px "JetBrains Mono", monospace`,
+          valFont: `700 ${Math.round(33 * scale)}px "JetBrains Mono", monospace`,
           valColor: st.cor_pico_hoje || st.cor_hex,
           divider: true,
           dashed: true,
-        },
-        {
-          label: 'Temp. máx. hoje:',
-          val: peakTempStr,
-          lblFont: `600 ${Math.round(32 * scale)}px "JetBrains Mono", monospace`,
-          valFont: `700 ${Math.round(34 * scale)}px "JetBrains Mono", monospace`,
-          valColor: textMain,
-          divider: false,
-          dashed: false,
         },
       ];
 
@@ -647,11 +664,16 @@ export async function exportHeatIndicesToInstagramPng(opts: ExportHeatOptions): 
     ctx.textBaseline = 'alphabetic';
   }
 
-  // Rodapé institucional
+  // Rodapé institucional com discriminação clara dos métodos
   const footY = H - botSafe - 18;
   ctx.fillStyle = textMuted;
-  ctx.font = '600 34px "JetBrains Mono", monospace';
-  ctx.fillText('Rio das Ostras · RJ  ·  @tempoemriodasostras', padX, footY);
+  ctx.font = '600 26px "JetBrains Mono", monospace';
+  ctx.fillText(
+    'Site: IC NOAA (sombra/vento fraco) e Steadman · Estação: Feels Like (Weather Underground)',
+    padX,
+    footY,
+    contentW - 430
+  );
 
   ctx.textAlign = 'right';
   ctx.fillStyle = textSoft;
