@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "21/12/2026 22h00min",
-  "coletado_em_brt": "21/12/2026 22:10",
-  "coletado_em_utc": "2026-12-22T01:10:08.001524+00:00",
+  "rindat_atualizacao": "21/12/2026 22h30min",
+  "coletado_em_brt": "21/12/2026 22:41",
+  "coletado_em_utc": "2026-12-22T01:41:19.314297+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -250,8 +250,8 @@
       "status": "Sem registros"
     }
   ],
-  "tiles_lidos": 34,
-  "tiles_erro": 2,
+  "tiles_lidos": 36,
+  "tiles_erro": 0,
   "resumo_hoje": {
     "data_iso": "2026-12-21",
     "data_br": "21/12/2026",
@@ -270,7 +270,7 @@
     "menor_distancia_hora": "15:00",
     "primeiro_registro_ativo": "15:00",
     "ultimo_registro_ativo": "16:45",
-    "total_leituras": 13,
+    "total_leituras": 14,
     "leituras_com_raios": 3
   },
   "historico_hoje": [
@@ -502,6 +502,23 @@
       "mais_proximo_dir": null,
       "mais_proximo_ref": null,
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-21",
+      "data_br": "21/12/2026",
+      "hora_brt": "22:30",
+      "rindat_atualizacao": "21/12/2026 22h30min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Sem atividade",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null,
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -523,7 +540,7 @@
       "menor_distancia_hora": "15:00",
       "primeiro_registro_ativo": "15:00",
       "ultimo_registro_ativo": "16:45",
-      "total_leituras": 13,
+      "total_leituras": 14,
       "leituras_com_raios": 3
     },
     {
