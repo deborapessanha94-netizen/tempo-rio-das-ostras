@@ -22,14 +22,14 @@
     "resolvido_em_utc": "2026-12-22T15:29:57.715Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-22T16:16:58Z",
-  "atualizado_em_brt": "22/12/2026 13:16 BRT",
+  "atualizado_em_utc": "2026-12-22T16:56:34Z",
+  "atualizado_em_brt": "22/12/2026 13:56 BRT",
   "ultima_coleta_sucesso_utc": "2026-12-22T16:16:58Z",
-  "idade_horas": 0.8,
-  "status_coleta": "ok",
-  "desatualizado": false,
+  "idade_horas": 0.7,
+  "status_coleta": "degraded_cache",
+  "desatualizado": true,
   "rota_usada": "direto",
-  "erro_coleta": null,
+  "erro_coleta": "Falha ao coletar https://clima.saude.gov.br/rj/rio-das-ostras?modo=ehf: HTTP Error 403: Forbidden",
   "nivel_alto_ativo": false,
   "nivel_elevado_ativo": true,
   "limiares_municipio": {
@@ -319,29 +319,29 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-22T16:16:58Z",
-    "ultima_verificacao_brt": "22/12/2026 13:16 BRT",
+    "ultima_verificacao_utc": "2026-12-22T16:56:34Z",
+    "ultima_verificacao_brt": "22/12/2026 13:56 BRT",
     "disponivel": false,
-    "status_coleta": "online_pending_parser",
+    "status_coleta": "upstream_unavailable",
     "desatualizado": true,
     "rota_usada": "direto",
-    "http_status": 200,
+    "http_status": null,
     "idade_horas": null,
-    "erro_coleta": null,
-    "nota_status": "O aplicativo Shiny da SES-RJ voltou a responder HTTP 200 e está pronto para inspeção dos campos/escala oficiais e ativação do extrator estadual.",
+    "erro_coleta": "URLError: <urlopen error timed out>",
+    "nota_status": "O painel oficial de Excesso de Calor da SES-RJ (cisshiny.saude.rj.gov.br/excesso_calor/) está temporariamente indisponível na origem (erro na inicialização do servidor Shiny). Enquanto o serviço estadual não é restabelecido, exibimos o EHF nacional oficial do Ministério da Saúde como referência ativa — sem inventar nível estadual.",
     "hoje": null,
     "proximos_dias": [],
     "escala_oficial": [],
     "orientacoes_oficiais": []
   },
   "status_fontes": {
-    "ses_rj": "online_pending_parser",
-    "nacional_ehf": "ok"
+    "ses_rj": "upstream_unavailable",
+    "nacional_ehf": "degraded_cache"
   },
   "comparativo_fontes": {
-    "fonte_ativa_principal": "nacional_ehf_contingencia",
+    "fonte_ativa_principal": "nenhuma_atualizada",
     "ambas_disponiveis": false,
     "divergem": false,
-    "resumo": "Painel estadual SES-RJ indisponível na origem no momento; a referência oficial ativa de saúde é o EHF nacional do Ministério da Saúde ('Sem excesso' hoje)."
+    "resumo": "As duas fontes oficiais de excesso de calor (SES-RJ e Ministério da Saúde) estão indisponíveis ou desatualizadas nesta coleta; consulte a sensação térmica e os avisos do INMET enquanto a sincronização se normaliza."
   }
 }
