@@ -14,18 +14,175 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-22T02:57:56Z",
-  "atualizado_em_brt": "21/12/2026 23:57 BRT",
-  "emissao_utc": "2026-12-21T19:15:00Z",
-  "emissao_brt": "21/12/2026 16:15 BRT",
-  "validade_24h_inicio_utc": "2026-12-22T00:00:00Z",
-  "validade_24h_fim_utc": "2026-12-23T00:00:00Z",
-  "validade_24h_inicio_brt": "21/12/2026 21:00 BRT",
-  "validade_24h_fim_brt": "22/12/2026 21:00 BRT",
-  "idade_horas": 7.7,
+  "atualizado_em_utc": "2026-12-22T03:38:20Z",
+  "atualizado_em_brt": "22/12/2026 00:38 BRT",
+  "emissao_utc": "2026-12-22T03:15:00Z",
+  "emissao_brt": "22/12/2026 00:15 BRT",
+  "validade_24h_inicio_utc": "2026-12-22T12:00:00Z",
+  "validade_24h_fim_utc": "2026-12-23T12:00:00Z",
+  "validade_24h_inicio_brt": "22/12/2026 09:00 BRT",
+  "validade_24h_fim_brt": "23/12/2026 09:00 BRT",
+  "idade_horas": 0.4,
   "vencido": false,
   "desatualizado": false,
   "boletim_atual": {
+    "emissao_utc": "2026-12-22T03:15:00Z",
+    "emissao_brt": "22/12/2026 00:15 BRT",
+    "idade_horas": 0.4,
+    "validade_24h": {
+      "codigo_utc": "221200Z até 231200Z",
+      "inicio_utc": "2026-12-22T12:00:00Z",
+      "fim_utc": "2026-12-23T12:00:00Z",
+      "inicio_brt": "22/12/2026 09:00 BRT",
+      "fim_brt": "23/12/2026 09:00 BRT"
+    },
+    "validade_48h": {
+      "codigo_utc": "231200Z até 241200Z",
+      "inicio_utc": "2026-12-23T12:00:00Z",
+      "fim_utc": "2026-12-24T12:00:00Z",
+      "inicio_brt": "23/12/2026 09:00 BRT",
+      "fim_brt": "24/12/2026 09:00 BRT"
+    },
+    "vencido": false,
+    "parte_dois_sinotica": {
+      "codigo_utc": "220000",
+      "referencia_utc": "2026-12-22T00:00:00Z",
+      "referencia_brt": "21/12/2026 21:00 BRT",
+      "texto": "BAIXA 1010 EM 32S031W. FRONTOGENESE EM 28S041W, 30S034W E 32S031W MOVENDO-SE PARA E/NE COM 5 NÓS. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 04N020W, 01N030W, 00N040W E 01N050W."
+    },
+    "area_delta": {
+      "nome_oficial": "ÁREA DELTA (De Arraial do Cabo até Caravelas — inclui Farol de São Tomé e Rio das Ostras)",
+      "previsao_24h": {
+        "texto_integral": "VENTO NE/NW 2/4 RONDANDO PARA NE/N 3/5 COM RAJADAS 6 A OESTE DE 039W. ONDAS DE SW/SE, OCASIONALMENTE NE/N A OESTE DE 039W, 0.5/1.5.",
+        "vento": {
+          "texto_boletim": "NE/NW 2/4 RONDANDO PARA NE/N 3/5 COM RAJADAS 6 A OESTE DE 039W",
+          "direcao": "NE/NW",
+          "forca_beaufort_min": 2,
+          "forca_beaufort_max": 4,
+          "forca_beaufort_texto": "Força 2/4 Beaufort",
+          "conversao_explicita": {
+            "escala_original": "Força 2/4 Beaufort",
+            "nos_min": 4,
+            "nos_max": 16,
+            "nos_texto": "4–16 nós",
+            "kmh_min": 6,
+            "kmh_max": 28,
+            "kmh_texto": "6–28 km/h",
+            "classificacao_omm": "Brisa leve a brisa moderada",
+            "nota_conversao": "Conversão explícita pela escala Beaufort padrão OMM (o boletim CHM publica em Força Beaufort)."
+          },
+          "rajadas_beaufort_min": 6,
+          "rajadas_beaufort_max": 6,
+          "rajadas_beaufort_texto": "Rajadas Força 6",
+          "rajadas_conversao_explicita": {
+            "escala_original": "Força 6",
+            "nos_min": 22,
+            "nos_max": 27,
+            "nos_texto": "22–27 nós",
+            "kmh_min": 39,
+            "kmh_max": 49,
+            "kmh_texto": "39–49 km/h",
+            "classificacao_omm": "Vento fresco",
+            "nota_conversao": "Conversão explícita pela escala Beaufort padrão OMM (o boletim CHM publica em Força Beaufort)."
+          }
+        },
+        "mar_ondas": {
+          "texto_boletim": "SW/SE, OCASIONALMENTE NE/N A OESTE DE 039W, 0.5/1.5",
+          "direcao": "SW/SE",
+          "altura_min_m": 0.5,
+          "altura_max_m": 1.5,
+          "altura_texto": "0.5 a 1.5 m",
+          "estado_mar_estimado_douglas": "Moderado (Douglas 4)"
+        },
+        "visibilidade": {
+          "escrita_no_texto_boletim": null,
+          "campo_oficial_mapa_chm": "Boa"
+        },
+        "tempo_previsto": {
+          "escrito_no_texto_boletim": null,
+          "campo_oficial_mapa_chm": "NIL",
+          "sem_fenomeno_adverso_destacado": true
+        },
+        "tendencia": "Vento: rondando para ne/n 3/5 com rajadas 6 a oeste de 039w"
+      },
+      "previsao_48h": {
+        "texto_integral": "VENTO NE/N 3/5 COM RAJADAS 6/7 A OESTE DE 039W. ONDAS DE SW/SE 0.5/1.5, PASSANDO NE/N 1.0/2.0 A OESTE DE 039W.",
+        "vento": {
+          "texto_boletim": "NE/N 3/5 COM RAJADAS 6/7 A OESTE DE 039W",
+          "direcao": "NE/N",
+          "forca_beaufort_min": 3,
+          "forca_beaufort_max": 5,
+          "forca_beaufort_texto": "Força 3/5 Beaufort",
+          "conversao_explicita": {
+            "escala_original": "Força 3/5 Beaufort",
+            "nos_min": 7,
+            "nos_max": 21,
+            "nos_texto": "7–21 nós",
+            "kmh_min": 12,
+            "kmh_max": 38,
+            "kmh_texto": "12–38 km/h",
+            "classificacao_omm": "Brisa fraca a brisa forte",
+            "nota_conversao": "Conversão explícita pela escala Beaufort padrão OMM (o boletim CHM publica em Força Beaufort)."
+          },
+          "rajadas_beaufort_min": 6,
+          "rajadas_beaufort_max": 7,
+          "rajadas_beaufort_texto": "Rajadas Força 6/7 Beaufort",
+          "rajadas_conversao_explicita": {
+            "escala_original": "Força 6/7 Beaufort",
+            "nos_min": 22,
+            "nos_max": 33,
+            "nos_texto": "22–33 nós",
+            "kmh_min": 39,
+            "kmh_max": 61,
+            "kmh_texto": "39–61 km/h",
+            "classificacao_omm": "Vento fresco a vento forte",
+            "nota_conversao": "Conversão explícita pela escala Beaufort padrão OMM (o boletim CHM publica em Força Beaufort)."
+          }
+        },
+        "mar_ondas": {
+          "texto_boletim": "SW/SE 0.5/1.5, PASSANDO NE/N 1.0/2.0 A OESTE DE 039W",
+          "direcao": "SW/SE",
+          "altura_min_m": 0.5,
+          "altura_max_m": 1.5,
+          "altura_texto": "0.5 a 1.5 m",
+          "estado_mar_estimado_douglas": "Moderado (Douglas 4)"
+        },
+        "visibilidade": {
+          "escrita_no_texto_boletim": null,
+          "campo_oficial_mapa_chm": "Boa"
+        },
+        "tempo_previsto": {
+          "escrito_no_texto_boletim": null,
+          "campo_oficial_mapa_chm": "NIL",
+          "sem_fenomeno_adverso_destacado": true
+        },
+        "tendencia": "Ondas: passando ne/n 1.0/2.0 a oeste de 039w"
+      }
+    },
+    "outras_areas_24h": {
+      "ALFA": "PANCADAS OCASIONALMENTE FORTES E TROVOADAS ISOLADAS. VENTO NE/NW 4/6 COM RAJADAS 7/8 AO SUL DE 32S PASSANDO 2/4. ONDAS DE E/NE, OCASIONALMENTE NE/NW, 1.0/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
+      "BRAVO": "VENTO E/NE 2/3 RONDANDO PARA NE/N 3/5. ONDAS DE S/SE 1.0/1.5.",
+      "CHARLIE": "PANCADAS ISOLADAS. VENTO SE/NE 2/4. ONDAS DE S/SE 0.5/1.0. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
+      "ECHO": "VENTO E/NE 3/4. ONDAS DE E/NE 0.5/1.5.",
+      "FOXTROT": "VENTO SE/E 3/4. ONDAS DE NE/N 1.0/2.0.",
+      "GOLF": "PANCADAS AO NORTE DE 02S. VENTO SE/E 3/5. ONDAS DE NE/N 1.5/2.0. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
+      "HOTEL": "PANCADAS AO NORTE DE 01S. VENTO E/NE 3/5. ONDAS DE NE 1.5/2.5. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
+      "SUL_OCEANICA": "SUL DE 30S - OESTE DE 030W PANCADAS A OESTE DE 040W E SUL DE 32S. VENTO NW/SW 2/4, RONDANDO PARA NE/NW 4/5 COM RAJADAS 6 A OESTE DE 038W. ONDAS DE SE/NE 1.0/2.0. VISIBILIDADE MODERADA DURANTE AS PANCADAS. SUL DE 30S - LESTE DE 030W PANCADAS OCASIONALMENTE FORTES E TROVOADAS ISOLADAS. VENTO NE/NW 6/7 COM RAJADAS 8 RONDANDO PARA NW/SW 3/5. ONDAS DE NE/NW 2.0/3.0 PASSANDO 1.5/2.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS. ENTRE 30S E 25S PANCADAS ISOLADAS A LESTE DE 030W. VENTO N/NW 2/4. ONDAS DE SW/W 1.0/2.0. VISIBILIDADE MODERADA DURANTE AS PANCADAS. NORTE DE 25S PANCADAS ISOLADAS AO SUL DE 17S. VENTO E/NE 2/4 RONDANDO PARA N/NW AO SUL DE 22S. ONDAS DE W/NW 1.0/1.5. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
+      "NORTE_OCEANICA": "PANCADAS OCASIONALMENTE FORTES E TROVOADAS ISOLADAS AO NORTE DE 02S. VENTO SE/E 3/5 AO SUL DE 0N E E/NE AO NORTE DE 0N. ONDAS DE NE/N 1.5/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS."
+    },
+    "outras_areas_48h": {
+      "ALFA": "PANCADAS OCASIONALMENTE FORTES E TROVOADAS ISOLADAS. VENTO NE/NW 3/5, COM RAJADAS 7/8 A OESTE DE 048W. ONDAS DE E/NE, OCASIONALMENTE NE/NW, 1.0/1.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
+      "BRAVO": "NÉVOA ÚMIDA AO SUL DE 27S. VENTO NE/N 3/5, COM RAJADAS 6 AO NORTE DE 26S. ONDAS DE SE/NE 1.0/1.5 1.0/2.0. VISIBILIDADE MODERADA DURANTE A NÉVOA.",
+      "CHARLIE": "PANCADAS ISOLADAS. VENTO SE/NE 2/4. ONDAS DE S/SE PASSANDO SE/NE 0.5/1.5. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
+      "ECHO": "VENTO E/NE 3/4. ONDAS DE E/NE 0.5/1.5.",
+      "FOXTROT": "VENTO SE/E 3/4. ONDAS DE E/NE 1.0/2.0.",
+      "GOLF": "PANCADAS AO NORTE DE 02S. VENTO SE/E 4/5. ONDAS DE E/NE 1.5/2.0. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
+      "HOTEL": "PANCADAS AO NORTE DE 01S. VENTO E/NE 3/5. ONDAS DE NE 1.5/2.0. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
+      "SUL_OCEANICA": "SUL DE 30S - OESTE DE 030W PANCADAS OCASIONALMENTE FORTES E TROVOADAS ISOLADAS AO SUL DE 32S. VENTO N/NW 3/5 COM RAJADAS. ONDAS DE SE/NE, OCASIONALMENTE N/NW, 1.0/1.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS. SUL DE 30S - LESTE DE 030W PANCADAS ISOLADAS A OESTE DE 025W. VENTO NW/SW 3/5 RONDANDO PARA NE/NW 1/3. ONDAS DE NE/NW 1.5/2.5 PASSANDO 1.0/1.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS. ENTRE 30S E 25S PANCADAS ISOLADAS A LESTE DE 030W. VENTO N/NW 2/4. ONDAS DE N 1.0/2.0. VISIBILIDADE MODERADA DURANTE AS PANCADAS. NORTE DE 25S PANCADAS ISOLADAS AO SUL DE 17S. VENTO E/NE RONDANDO PARA SE/E,2/4. ONDAS DE N/NW 1.0/1.5. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
+      "NORTE_OCEANICA": "PANCADAS OCASIONALMENTE FORTES E TROVOADAS ISOLADAS AO NORTE DE 02S. VENTO E/NE RONDANDO PARA SE/E,2/4. ONDAS DE N/NW 1.0/1.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS."
+    }
+  },
+  "boletim_anterior": {
     "emissao_utc": "2026-12-21T19:15:00Z",
     "emissao_brt": "21/12/2026 16:15 BRT",
     "idade_horas": 7.7,
@@ -182,157 +339,20 @@
       "NORTE_OCEANICA": "PANCADAS DA NORTE DE 02S. VENTO SE/E 3/5 AO SUL DE 0N E E/NE AO NORTE DE 0N. ONDAS DE NE/N 1.0/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS."
     }
   },
-  "boletim_anterior": {
-    "emissao_utc": "2026-12-21T02:28:00Z",
-    "emissao_brt": "20/12/2026 23:28 BRT",
-    "idade_horas": 16.7,
-    "validade_24h": {
-      "codigo_utc": "211200Z até 221200Z",
-      "inicio_utc": "2026-12-21T12:00:00Z",
-      "fim_utc": "2026-12-22T12:00:00Z",
-      "inicio_brt": "21/12/2026 09:00 BRT",
-      "fim_brt": "22/12/2026 09:00 BRT"
-    },
-    "validade_48h": {
-      "codigo_utc": "221200Z até 231200Z",
-      "inicio_utc": "2026-12-22T12:00:00Z",
-      "fim_utc": "2026-12-23T12:00:00Z",
-      "inicio_brt": "22/12/2026 09:00 BRT",
-      "fim_brt": "23/12/2026 09:00 BRT"
-    },
-    "vencido": false,
-    "parte_dois_sinotica": {
-      "codigo_utc": "210000",
-      "referencia_utc": "2026-12-21T00:00:00Z",
-      "referencia_brt": "20/12/2026 21:00 BRT",
-      "texto": "ALTA 1030 EM 34S024W. BAIXA 1010 EM 27S044W. CAVADO EM 23S042W, 28S041W E 30S036W MOVENDO-SE PARA E/NE COM 5 NÓS. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 02N020W, 00N030W, 02N040W E 03N050W."
-    },
-    "area_delta": {
-      "nome_oficial": "ÁREA DELTA (De Arraial do Cabo até Caravelas — inclui Farol de São Tomé e Rio das Ostras)",
-      "previsao_24h": {
-        "texto_integral": "PANCADAS AO SUL DE 22S. VENTO NE/N 2/4. ONDAS DE S/SE 0.5/1.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-        "vento": {
-          "texto_boletim": "NE/N 2/4",
-          "direcao": "NE/N",
-          "forca_beaufort_min": 2,
-          "forca_beaufort_max": 4,
-          "forca_beaufort_texto": "Força 2/4 Beaufort",
-          "conversao_explicita": {
-            "escala_original": "Força 2/4 Beaufort",
-            "nos_min": 4,
-            "nos_max": 16,
-            "nos_texto": "4–16 nós",
-            "kmh_min": 6,
-            "kmh_max": 28,
-            "kmh_texto": "6–28 km/h",
-            "classificacao_omm": "Brisa leve a brisa moderada",
-            "nota_conversao": "Conversão explícita pela escala Beaufort padrão OMM (o boletim CHM publica em Força Beaufort)."
-          },
-          "rajadas_beaufort_min": null,
-          "rajadas_beaufort_max": null,
-          "rajadas_beaufort_texto": null,
-          "rajadas_conversao_explicita": null
-        },
-        "mar_ondas": {
-          "texto_boletim": "S/SE 0.5/1.5",
-          "direcao": "S/SE",
-          "altura_min_m": 0.5,
-          "altura_max_m": 1.5,
-          "altura_texto": "0.5 a 1.5 m",
-          "estado_mar_estimado_douglas": "Moderado (Douglas 4)"
-        },
-        "visibilidade": {
-          "escrita_no_texto_boletim": "Moderada/restrita durante as pancadas",
-          "campo_oficial_mapa_chm": "Moderada/restrita durante as pancadas"
-        },
-        "tempo_previsto": {
-          "escrito_no_texto_boletim": "PANCADAS AO SUL DE 22S",
-          "campo_oficial_mapa_chm": "PANCADAS AO SUL DE 22S",
-          "sem_fenomeno_adverso_destacado": false
-        },
-        "tendencia": null
-      },
-      "previsao_48h": {
-        "texto_integral": "VENTO NE/N 4/5 COM RAJADAS JUNTO À COSTA. ONDAS DE S/SE PASSANDO NE/N, 1.5/2.5.",
-        "vento": {
-          "texto_boletim": "NE/N 4/5 COM RAJADAS JUNTO À COSTA",
-          "direcao": "NE/N",
-          "forca_beaufort_min": 4,
-          "forca_beaufort_max": 5,
-          "forca_beaufort_texto": "Força 4/5 Beaufort",
-          "conversao_explicita": {
-            "escala_original": "Força 4/5 Beaufort",
-            "nos_min": 11,
-            "nos_max": 21,
-            "nos_texto": "11–21 nós",
-            "kmh_min": 20,
-            "kmh_max": 38,
-            "kmh_texto": "20–38 km/h",
-            "classificacao_omm": "Brisa moderada a brisa forte",
-            "nota_conversao": "Conversão explícita pela escala Beaufort padrão OMM (o boletim CHM publica em Força Beaufort)."
-          },
-          "rajadas_beaufort_min": null,
-          "rajadas_beaufort_max": null,
-          "rajadas_beaufort_texto": null,
-          "rajadas_conversao_explicita": null
-        },
-        "mar_ondas": {
-          "texto_boletim": "S/SE PASSANDO NE/N, 1.5/2.5",
-          "direcao": "S/SE",
-          "altura_min_m": 1.5,
-          "altura_max_m": 2.5,
-          "altura_texto": "1.5 a 2.5 m",
-          "estado_mar_estimado_douglas": "Moderado (Douglas 4)"
-        },
-        "visibilidade": {
-          "escrita_no_texto_boletim": null,
-          "campo_oficial_mapa_chm": "Boa"
-        },
-        "tempo_previsto": {
-          "escrito_no_texto_boletim": null,
-          "campo_oficial_mapa_chm": "NIL",
-          "sem_fenomeno_adverso_destacado": true
-        },
-        "tendencia": "Ondas: passando ne/n"
-      }
-    },
-    "outras_areas_24h": {
-      "ALFA": "PANCADAS A OESTE DE 050W. VENTO NE/N 3/5. ONDAS DE SE/E 1.0/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "BRAVO": "VENTO SE/NE 2/3. ONDAS DE SE/E 1.0/2.0.",
-      "CHARLIE": "PANCADAS JUNTO À COSTA. VENTO E/NE 2/3. ONDAS DE S/SE 0.5/1.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "ECHO": "PANCADAS AO NORTE DE 16S. VENTO E/NE 3/4. ONDAS DE SE/NE 0.5/1.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "FOXTROT": "PANCADAS AO SUL DE 10S. VENTO SE/NE 3/4. ONDAS DE N 1.0/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "GOLF": "PANCADAS. VENTO SE/NE 3/4. ONDAS DE N 1.5/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "HOTEL": "PANCADAS. VENTO E/NE 3/4. ONDAS DE NE, 0.5/1.0 JUNTO À COSTA E 1.5/2.0 NO RESTANTE DA ÁREA. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "SUL_OCEANICA": "SUL DE 30S - OESTE DE 030W PANCADAS OCASIONALMENTE FORTES E TROVOADAS ISOLADAS A LESTE DE 035W. VENTO SE/NE 4/5 COM RAJADAS A LESTE DE 035W. ONDAS DE E/NE 2.0/3.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS. SUL DE 30S - LESTE DE 030W PANCADAS OCASIONALMENTE FORTES E TROVOADAS ISOLADAS. VENTO E/NE 5/6 COM RAJADAS 7/8. ONDAS DE S/SE 2.0/3.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS. ENTRE 30S E 25S PANCADAS. VENTO NE/NW 3/4. ONDAS DE SW/S 1.0/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS. NORTE DE 25S PANCADAS ISOLADAS AO SUL DE 20S. VENTO E/NE 2/4. ONDAS DE NW 1.0/1.5. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
-      "NORTE_OCEANICA": "PANCADAS AO NORTE DE 05S. VENTO E/NE AO NORTE DE 02N E SE/E NO RESTANTE DA ÁREA, 3/4. ONDAS DE N 1.5/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS."
-    },
-    "outras_areas_48h": {
-      "ALFA": "PANCADAS. VENTO NE/NW 3/5. ONDAS DE E 1.0/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "BRAVO": "PANCADAS A LESTE DE 040W. VENTO E/NE 2/4. ONDAS DE S/SE 1.0/1.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "CHARLIE": "PANCADAS JUNTO À COSTA. VENTO E/NE 2/3. ONDAS DE S/SE 0.5/1.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "ECHO": "VENTO E/NE 3/4. ONDAS DE NE 0.5/1.5.",
-      "FOXTROT": "PANCADAS JUNTO À COSTA AO NORTE DE 10S. VENTO SE/NE 3/4. ONDAS DE N 1.0/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "GOLF": "PANCADAS. VENTO SE/NE 3/4. ONDAS DE NE/N 1.5/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "HOTEL": "PANCADAS. VENTO E/NE 3/4. ONDAS DE NE, 0.5/1.0 JUNTO À COSTA E 1.5/2.0 NO RESTANTE DA ÁREA. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS.",
-      "SUL_OCEANICA": "SUL DE 30S - OESTE DE 030W PANCADAS A OESTE DE 040W. VENTO N/NW 2/3. ONDAS DE E/NE 1.0/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS. SUL DE 30S - LESTE DE 030W PANCADAS. VENTO N/NW 4/5 COM RAJADAS. ONDAS DE NE/N 1.5/2.5. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS. ENTRE 30S E 25S PANCADAS ISOLADAS. VENTO N/NW 2/3. ONDAS DE SW 1.0/2.0. VISIBILIDADE MODERADA DURANTE AS PANCADAS. NORTE DE 25S PANCADAS ISOLADAS AO SUL DE 20S. VENTO E/NE 2/4. ONDAS DE N/NW 1.0/1.5. VISIBILIDADE MODERADA DURANTE AS PANCADAS.",
-      "NORTE_OCEANICA": "PANCADAS AO NORTE DE 05S. VENTO E/NE AO NORTE DE 02N E SE/E NO RESTANTE DA ÁREA, 3/4. ONDAS DE NE/N 1.5/2.0. VISIBILIDADE MODERADA/RESTRITA DURANTE AS PANCADAS."
-    }
-  },
   "cruzamento_area_delta": {
     "comparacao_atual_valida": true,
     "status": "diverge",
     "rotulo": "Divergência / Atenção no mar (prioridade ao CHM)",
     "referencias": {
       "avisos_delta_ativos": 0,
-      "open_meteo_onda_24h_min_m": 0.52,
-      "open_meteo_onda_24h_max_m": 0.66,
+      "open_meteo_onda_24h_min_m": 0.48,
+      "open_meteo_onda_24h_max_m": 0.88,
       "boletim_vento_max_kmh": null,
       "boletim_rajada_max_kmh": null
     },
     "divergencias": [
-      "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.7 m)."
+      "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.9 m)."
     ],
-    "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.7 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
+    "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.9 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
   }
 }

@@ -3,9 +3,9 @@
   "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
   "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
-  "atualizado_em_utc": "2026-12-22T02:50:11Z",
-  "atualizado_em_brt": "21/12/2026 23:50 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-22T02:50:11Z",
+  "atualizado_em_utc": "2026-12-22T03:30:49Z",
+  "atualizado_em_brt": "22/12/2026 00:30 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-22T03:30:49Z",
   "ultima_publicacao_utc": "2026-12-21T18:56:15Z",
   "idade_horas": 0.0,
   "status_coleta": "ok",
@@ -127,53 +127,7 @@
     ],
     "deduplicacao": null
   },
-  "informativo_vigente": {
-    "id": "ff5a2edaa1",
-    "tipo_editorial": "informativo",
-    "tipo_editorial_label": "Informativo",
-    "titulo": "INFORMATIVO METEOROLÓGICO N° 50/2026",
-    "tipo": "informativo_semanal",
-    "tema": "Informativo Meteorológico Semanal",
-    "sistemas": [
-      "Chuva Intensa"
-    ],
-    "ano_listado": 2026,
-    "mes_listado": "Dezembro",
-    "publicado_em_utc": "2026-12-14T19:17:20Z",
-    "publicado_em_brt": "14/12/2026 16:17 BRT",
-    "publicado_data_brt": "14/12/2026",
-    "validade_inicio": "2026-12-14",
-    "validade_fim": "2026-12-21",
-    "validade_label": "Previsão de Tempo (14/12/2026 a 21/12/2026)",
-    "vigente": true,
-    "relevancia_ro": "rj_direto",
-    "regioes_citadas": [
-      "Rio de Janeiro (RJ)",
-      "Região Sudeste",
-      "Região Sul",
-      "Região Centro-Oeste",
-      "Região Nordeste",
-      "Região Norte"
-    ],
-    "paginas": 11,
-    "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-3.pdf",
-    "resumo_regiao": "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-sul de Minas Gerais, grande parte dos estados do Rio de Janeiro e de São Paulo, com exceção do trecho litorâneo sul paulista que tem previsão de acumulados menores (entre 20 e 40 mm). Nas áreas supracitadas, os volumes previstos variam entre 80 mm e 100 mm, podendo superar 150 mm no Vale do Paraíba e Região Serrana do Rio de Janeiro. Em temperatura no Sudeste: as temperaturas máximas previstas devem variar entre 24 °C e 38 °C.",
-    "frases_curtas_card": [
-      "Na Região Sudeste, os maiores acumulados devem se concentrar em uma faixa que atravessa o centro-sul de Minas Gerais, grande parte dos estados do Rio de Janeiro e de São Paulo, com exceção do trecho litorâneo sul paulista que tem previsão de acumulados menores (entre 20 e 40 mm).",
-      "Nas áreas supracitadas, os volumes previstos variam entre 80 mm e 100 mm, podendo superar 150 mm no Vale do Paraíba e Região Serrana do Rio de Janeiro.",
-      "Em temperatura no Sudeste: as temperaturas máximas previstas devem variar entre 24 °C e 38 °C."
-    ],
-    "links_oficiais": [
-      {
-        "tipo_editorial": "informativo",
-        "tipo_editorial_label": "Informativo",
-        "titulo": "INFORMATIVO METEOROLÓGICO N° 50/2026",
-        "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-3.pdf",
-        "publicado_data_brt": "14/12/2026"
-      }
-    ],
-    "deduplicacao": null
-  },
+  "informativo_vigente": null,
   "cruzamento_portal": {
     "disponivel": true,
     "avisos_inmet_ativos_ro": [
@@ -353,7 +307,7 @@
       "validade_inicio": "2026-12-14",
       "validade_fim": "2026-12-21",
       "validade_label": "Previsão de Tempo (14/12/2026 a 21/12/2026)",
-      "vigente": true,
+      "vigente": false,
       "relevancia_ro": "rj_direto",
       "regioes_citadas": [
         "Rio de Janeiro (RJ)",
