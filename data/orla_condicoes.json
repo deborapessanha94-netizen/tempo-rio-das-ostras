@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2026-12-22T23:55:36-03:00",
+  "atualizacao": "2026-12-23T00:02:25-03:00",
   "possui_previsao_por_dia": true,
   "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)",
   "status_geral": "Sem avisos de mau tempo vigentes na orla",
@@ -8,28 +8,28 @@
   "aviso_ativo": false,
   "aviso_numero": null,
   "aviso_tipo": "NORMALIDADE",
-  "mar_ondas": "0,7 a 1,1 m",
+  "mar_ondas": "1,0 a 1,6 m",
   "resumo_dias": {
     "d0": {
-      "abrigadas_ondas": "0,2 a 0,5 m",
-      "oceanicas_ondas": "0,7 a 1,1 m",
-      "swell_offshore_m": 0.8,
-      "direcao_predominante": "E",
-      "periodo_s": 6.1
-    },
-    "d1": {
       "abrigadas_ondas": "0,3 a 0,7 m",
       "oceanicas_ondas": "1,0 a 1,6 m",
       "swell_offshore_m": 1.12,
       "direcao_predominante": "ENE",
       "periodo_s": 5.35
     },
-    "d2": {
+    "d1": {
       "abrigadas_ondas": "0,3 a 0,7 m",
       "oceanicas_ondas": "1,1 a 1,7 m",
       "swell_offshore_m": 1.2,
       "direcao_predominante": "ENE",
       "periodo_s": 5.15
+    },
+    "d2": {
+      "abrigadas_ondas": "0,4 a 0,7 m",
+      "oceanicas_ondas": "1,1 a 1,8 m",
+      "swell_offshore_m": 1.28,
+      "direcao_predominante": "ENE",
+      "periodo_s": 5.3
     }
   },
   "fonte_marinha": "Marinha do Brasil (CHM / SMM - Área Delta)",
@@ -39,23 +39,23 @@
     {
       "key": "d0",
       "rotulo": "Hoje",
-      "data_iso": "2026-12-22",
-      "data_br": "22/12",
-      "dia_semana": "Terça"
-    },
-    {
-      "key": "d1",
-      "rotulo": "Amanhã",
       "data_iso": "2026-12-23",
       "data_br": "23/12",
       "dia_semana": "Quarta"
     },
     {
-      "key": "d2",
-      "rotulo": "Depois de amanhã",
+      "key": "d1",
+      "rotulo": "Amanhã",
       "data_iso": "2026-12-24",
       "data_br": "24/12",
       "dia_semana": "Quinta"
+    },
+    {
+      "key": "d2",
+      "rotulo": "Depois de amanhã",
+      "data_iso": "2026-12-25",
+      "data_br": "25/12",
+      "dia_semana": "Sexta"
     }
   ],
   "praias_condicoes": [
@@ -66,16 +66,6 @@
       "grupo": "oceanica",
       "dias": {
         "d0": {
-          "estado": "Moderado",
-          "ondas": "0,7 a 1,0 m",
-          "badge": "success",
-          "detalhe": "Swell de E (6.1s) · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.72,
-          "hi_m": 1.04,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
           "estado": "Moderado a Agitado",
           "ondas": "1,0 a 1,5 m",
           "badge": "warning",
@@ -85,7 +75,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Moderado a Agitado",
           "ondas": "1,1 a 1,6 m",
           "badge": "warning",
@@ -93,6 +83,16 @@
           "lo_m": 1.08,
           "hi_m": 1.56,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Moderado a Agitado",
+          "ondas": "1,2 a 1,7 m",
+          "badge": "warning",
+          "detalhe": "Swell de ENE (5.3s) · Sem avisos vigentes na Área Delta",
+          "lo_m": 1.15,
+          "hi_m": 1.66,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -105,16 +105,6 @@
       "dias": {
         "d0": {
           "estado": "Calmo",
-          "ondas": "0,4 a 0,6 m",
-          "badge": "success",
-          "detalhe": "Swell E (6.1s) na orla · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.36,
-          "hi_m": 0.58,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
-          "estado": "Calmo",
           "ondas": "0,5 a 0,8 m",
           "badge": "success",
           "detalhe": "Swell ENE (5.3s) na orla · Sem avisos vigentes na Área Delta",
@@ -123,7 +113,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Calmo",
           "ondas": "0,5 a 0,9 m",
           "badge": "success",
@@ -131,6 +121,16 @@
           "lo_m": 0.54,
           "hi_m": 0.86,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Calmo a Moderado",
+          "ondas": "0,6 a 0,9 m",
+          "badge": "success",
+          "detalhe": "Swell ENE (5.3s) na orla · Sem avisos vigentes na Área Delta",
+          "lo_m": 0.58,
+          "hi_m": 0.92,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -143,16 +143,6 @@
       "dias": {
         "d0": {
           "estado": "Mar Muito Calmo",
-          "ondas": "0,2 a 0,4 m",
-          "badge": "success",
-          "detalhe": "Enseada abrigada de swell (E, 6.1s) · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.22,
-          "hi_m": 0.42,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
-          "estado": "Mar Muito Calmo",
           "ondas": "0,3 a 0,5 m",
           "badge": "success",
           "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
@@ -161,7 +151,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Mar Muito Calmo",
           "ondas": "0,3 a 0,6 m",
           "badge": "success",
@@ -169,6 +159,16 @@
           "lo_m": 0.34,
           "hi_m": 0.58,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Mar Muito Calmo",
+          "ondas": "0,4 a 0,6 m",
+          "badge": "success",
+          "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
+          "lo_m": 0.36,
+          "hi_m": 0.61,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -181,16 +181,6 @@
       "dias": {
         "d0": {
           "estado": "Mar Muito Calmo",
-          "ondas": "0,2 a 0,4 m",
-          "badge": "success",
-          "detalhe": "Enseada abrigada de swell (E, 6.1s) · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.24,
-          "hi_m": 0.44,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
-          "estado": "Mar Muito Calmo",
           "ondas": "0,3 a 0,6 m",
           "badge": "success",
           "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
@@ -199,7 +189,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Mar Muito Calmo",
           "ondas": "0,4 a 0,6 m",
           "badge": "success",
@@ -207,6 +197,16 @@
           "lo_m": 0.36,
           "hi_m": 0.6,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Mar Muito Calmo",
+          "ondas": "0,4 a 0,6 m",
+          "badge": "success",
+          "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
+          "lo_m": 0.38,
+          "hi_m": 0.64,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -219,16 +219,6 @@
       "dias": {
         "d0": {
           "estado": "Mar Muito Calmo",
-          "ondas": "0,3 a 0,5 m",
-          "badge": "success",
-          "detalhe": "Enseada abrigada de swell (E, 6.1s) · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.29,
-          "hi_m": 0.49,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
-          "estado": "Mar Muito Calmo",
           "ondas": "0,4 a 0,6 m",
           "badge": "success",
           "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
@@ -237,7 +227,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Mar Muito Calmo",
           "ondas": "0,4 a 0,7 m",
           "badge": "success",
@@ -245,6 +235,16 @@
           "lo_m": 0.43,
           "hi_m": 0.7,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Calmo",
+          "ondas": "0,5 a 0,7 m",
+          "badge": "success",
+          "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
+          "lo_m": 0.46,
+          "hi_m": 0.74,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -257,16 +257,6 @@
       "dias": {
         "d0": {
           "estado": "Mar Muito Calmo",
-          "ondas": "0,3 a 0,5 m",
-          "badge": "success",
-          "detalhe": "Enseada abrigada de swell (E, 6.1s) · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.28,
-          "hi_m": 0.48,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
-          "estado": "Mar Muito Calmo",
           "ondas": "0,4 a 0,6 m",
           "badge": "success",
           "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
@@ -275,7 +265,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Mar Muito Calmo",
           "ondas": "0,4 a 0,7 m",
           "badge": "success",
@@ -283,6 +273,16 @@
           "lo_m": 0.42,
           "hi_m": 0.67,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Calmo",
+          "ondas": "0,4 a 0,7 m",
+          "badge": "success",
+          "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
+          "lo_m": 0.45,
+          "hi_m": 0.72,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -295,16 +295,6 @@
       "dias": {
         "d0": {
           "estado": "Mar Muito Calmo",
-          "ondas": "0,3 a 0,5 m",
-          "badge": "success",
-          "detalhe": "Enseada abrigada de swell (E, 6.1s) · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.27,
-          "hi_m": 0.47,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
-          "estado": "Mar Muito Calmo",
           "ondas": "0,4 a 0,6 m",
           "badge": "success",
           "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
@@ -313,7 +303,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Mar Muito Calmo",
           "ondas": "0,4 a 0,7 m",
           "badge": "success",
@@ -321,6 +311,16 @@
           "lo_m": 0.41,
           "hi_m": 0.66,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Calmo",
+          "ondas": "0,4 a 0,7 m",
+          "badge": "success",
+          "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
+          "lo_m": 0.44,
+          "hi_m": 0.7,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -332,16 +332,6 @@
       "grupo": "oceanica",
       "dias": {
         "d0": {
-          "estado": "Moderado",
-          "ondas": "0,8 a 1,1 m",
-          "badge": "success",
-          "detalhe": "Swell de E (6.1s) · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.76,
-          "hi_m": 1.12,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
           "estado": "Moderado a Agitado",
           "ondas": "1,1 a 1,6 m",
           "badge": "warning",
@@ -351,7 +341,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Moderado a Agitado",
           "ondas": "1,1 a 1,7 m",
           "badge": "warning",
@@ -359,6 +349,16 @@
           "lo_m": 1.14,
           "hi_m": 1.68,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Moderado a Agitado",
+          "ondas": "1,2 a 1,8 m",
+          "badge": "warning",
+          "detalhe": "Swell de ENE (5.3s) · Sem avisos vigentes na Área Delta",
+          "lo_m": 1.22,
+          "hi_m": 1.79,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -371,16 +371,6 @@
       "dias": {
         "d0": {
           "estado": "Mar Muito Calmo",
-          "ondas": "0,2 a 0,4 m",
-          "badge": "success",
-          "detalhe": "Enseada abrigada de swell (E, 6.1s) · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.22,
-          "hi_m": 0.42,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
-          "estado": "Mar Muito Calmo",
           "ondas": "0,3 a 0,5 m",
           "badge": "success",
           "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
@@ -389,7 +379,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Mar Muito Calmo",
           "ondas": "0,3 a 0,6 m",
           "badge": "success",
@@ -397,6 +387,16 @@
           "lo_m": 0.34,
           "hi_m": 0.55,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Mar Muito Calmo",
+          "ondas": "0,4 a 0,6 m",
+          "badge": "success",
+          "detalhe": "Enseada abrigada de swell (ENE, 5.3s) · Sem avisos vigentes na Área Delta",
+          "lo_m": 0.36,
+          "hi_m": 0.59,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -408,16 +408,6 @@
       "grupo": "foz",
       "dias": {
         "d0": {
-          "estado": "Moderado",
-          "ondas": "0,4 a 0,7 m",
-          "badge": "warning",
-          "detalhe": "Confluência fluvial sob troca de marés · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.44,
-          "hi_m": 0.68,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
           "estado": "Moderado / Correnteza",
           "ondas": "0,6 a 1,0 m",
           "badge": "warning",
@@ -427,7 +417,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Moderado / Correnteza",
           "ondas": "0,7 a 1,0 m",
           "badge": "warning",
@@ -435,6 +425,16 @@
           "lo_m": 0.66,
           "hi_m": 1.02,
           "periodo_s": 5.2,
+          "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Moderado / Correnteza",
+          "ondas": "0,7 a 1,1 m",
+          "badge": "warning",
+          "detalhe": "Confluência fluvial sob troca de marés · Sem avisos vigentes na Área Delta",
+          "lo_m": 0.7,
+          "hi_m": 1.09,
+          "periodo_s": 5.3,
           "direcao": "ENE"
         }
       }
@@ -446,16 +446,6 @@
       "grupo": "oceanica",
       "dias": {
         "d0": {
-          "estado": "Moderado",
-          "ondas": "0,7 a 1,0 m",
-          "badge": "success",
-          "detalhe": "Swell de E (6.1s) · Sem avisos vigentes na Área Delta",
-          "lo_m": 0.7,
-          "hi_m": 1.0,
-          "periodo_s": 6.1,
-          "direcao": "E"
-        },
-        "d1": {
           "estado": "Moderado a Agitado",
           "ondas": "1,0 a 1,4 m",
           "badge": "warning",
@@ -465,7 +455,7 @@
           "periodo_s": 5.3,
           "direcao": "ENE"
         },
-        "d2": {
+        "d1": {
           "estado": "Moderado a Agitado",
           "ondas": "1,1 a 1,5 m",
           "badge": "warning",
@@ -474,6 +464,16 @@
           "hi_m": 1.5,
           "periodo_s": 5.2,
           "direcao": "ENE"
+        },
+        "d2": {
+          "estado": "Moderado a Agitado",
+          "ondas": "1,1 a 1,6 m",
+          "badge": "warning",
+          "detalhe": "Swell de ENE (5.3s) · Sem avisos vigentes na Área Delta",
+          "lo_m": 1.13,
+          "hi_m": 1.6,
+          "periodo_s": 5.3,
+          "direcao": "ENE"
         }
       }
     }
@@ -481,85 +481,85 @@
   "praias": [
     {
       "praia": "Praia de Costazul",
-      "detalhes": "Ondas 0,7 a 1,0 m • Moderado",
-      "status": "Liberada",
-      "badge": "success",
+      "detalhes": "Ondas 1,0 a 1,5 m • Moderado a Agitado",
+      "status": "Atenção",
+      "badge": "warning",
       "icone": "waves"
     },
     {
       "praia": "Praia do Centro",
-      "detalhes": "Ondas 0,4 a 0,6 m • Calmo",
+      "detalhes": "Ondas 0,5 a 0,8 m • Calmo",
       "status": "Liberada",
       "badge": "success",
       "icone": "waves"
     },
     {
       "praia": "Praia da Tartaruga",
-      "detalhes": "Ondas 0,2 a 0,4 m • Mar Muito Calmo",
+      "detalhes": "Ondas 0,3 a 0,5 m • Mar Muito Calmo",
       "status": "Liberada",
       "badge": "success",
       "icone": "waves"
     },
     {
       "praia": "Praia do Bosque",
-      "detalhes": "Ondas 0,2 a 0,4 m • Mar Muito Calmo",
+      "detalhes": "Ondas 0,3 a 0,6 m • Mar Muito Calmo",
       "status": "Liberada",
       "badge": "success",
       "icone": "waves"
     },
     {
       "praia": "Praia da Joana",
-      "detalhes": "Ondas 0,3 a 0,5 m • Mar Muito Calmo",
+      "detalhes": "Ondas 0,4 a 0,6 m • Mar Muito Calmo",
       "status": "Liberada",
       "badge": "success",
       "icone": "waves"
     },
     {
       "praia": "Praia do Remanso",
-      "detalhes": "Ondas 0,3 a 0,5 m • Mar Muito Calmo",
+      "detalhes": "Ondas 0,4 a 0,6 m • Mar Muito Calmo",
       "status": "Liberada",
       "badge": "success",
       "icone": "waves"
     },
     {
       "praia": "Praia da Areia Negra",
-      "detalhes": "Ondas 0,3 a 0,5 m • Mar Muito Calmo",
+      "detalhes": "Ondas 0,4 a 0,6 m • Mar Muito Calmo",
       "status": "Liberada",
       "badge": "success",
       "icone": "waves"
     },
     {
       "praia": "Praia do Mar do Norte",
-      "detalhes": "Ondas 0,8 a 1,1 m • Moderado",
-      "status": "Liberada",
-      "badge": "success",
+      "detalhes": "Ondas 1,1 a 1,6 m • Moderado a Agitado",
+      "status": "Atenção",
+      "badge": "warning",
       "icone": "waves"
     },
     {
       "praia": "Praia do Cemitério",
-      "detalhes": "Ondas 0,2 a 0,4 m • Mar Muito Calmo",
+      "detalhes": "Ondas 0,3 a 0,5 m • Mar Muito Calmo",
       "status": "Liberada",
       "badge": "success",
       "icone": "waves"
     },
     {
       "praia": "Boca da Barra",
-      "detalhes": "Ondas 0,4 a 0,7 m • Moderado",
+      "detalhes": "Ondas 0,6 a 1,0 m • Moderado / Correnteza",
       "status": "Atenção",
       "badge": "warning",
       "icone": "waves"
     },
     {
       "praia": "Praia Virgem / Itapebussus",
-      "detalhes": "Ondas 0,7 a 1,0 m • Moderado",
-      "status": "Liberada",
-      "badge": "success",
+      "detalhes": "Ondas 1,0 a 1,4 m • Moderado a Agitado",
+      "status": "Atenção",
+      "badge": "warning",
       "icone": "waves"
     }
   ],
   "tabua_resumo": {
     "estacao": "Terminal de Imbetiba (Macaé / Rio das Ostras)",
-    "data": "2026-12-22",
+    "data": "2026-12-23",
     "proxima_mare": {
       "tipo": "PREAMAR",
       "hora": "01:49",
@@ -569,26 +569,26 @@
     "mares_do_dia": [
       {
         "tipo": "PREAMAR",
-        "hora": "00:58",
-        "altura": 1.45,
+        "hora": "01:49",
+        "altura": 1.42,
         "rotulo": "Preia-mar (1.4 m)"
       },
       {
         "tipo": "BAIXA-MAR",
-        "hora": "07:11",
-        "altura": 0.15,
-        "rotulo": "Baixa-mar (0.1 m)"
+        "hora": "08:02",
+        "altura": 0.17,
+        "rotulo": "Baixa-mar (0.2 m)"
       },
       {
         "tipo": "PREAMAR",
-        "hora": "13:24",
-        "altura": 1.44,
+        "hora": "14:14",
+        "altura": 1.39,
         "rotulo": "Preia-mar (1.4 m)"
       },
       {
         "tipo": "BAIXA-MAR",
-        "hora": "19:36",
-        "altura": 0.16,
+        "hora": "20:27",
+        "altura": 0.19,
         "rotulo": "Baixa-mar (0.2 m)"
       }
     ]

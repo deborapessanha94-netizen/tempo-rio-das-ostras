@@ -5,9 +5,9 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "23/12/2026 às 00:01 BRT",
-  "atualizado_em_utc": "2026-12-23T03:01:19Z",
-  "boletim_emissao": "22/12/2026 às 23:48h",
+  "atualizado_em_brt": "23/12/2026 às 00:03 BRT",
+  "atualizado_em_utc": "2026-12-23T03:03:57Z",
+  "boletim_emissao": "22/12/2026 às 16:31h",
   "data_alvo_iso": "2026-12-23",
   "data_alvo_br": "23/12/2026",
   "dia_semana": "Quarta-feira",
@@ -15,7 +15,7 @@
   "total_imagens": 28,
   "grupos_chaves": {
     "diario_06_18": "dia_v6_2026-12-22_18h_INMET_2026122212.png_b359c3ab_chm51e58b_d38111_e0bbc544",
-    "semanal_domingo": "sem_v3_2026-12-23_72124ce47374",
+    "semanal_domingo": "sem_v3_2026-12-23_1c8899f9c3d7",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_info_51f26b6f11_2026-12-21",
@@ -113,14 +113,14 @@
       "titulo": "Registro de Ventos — IRIODA17 - Praia da Tartaruga",
       "subtitulo": "Maior vento: 16,9 km/h · Maior rajada: 20,2 km/h · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
-      "download_filename": "VENTOS_22_12_2026.png",
+      "download_filename": "VENTOS_23_12_2026.png",
       "largura": 3375,
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 16,9 km/h e maior rajada de 20,2 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 488412,
+      "tamanho_bytes": 488812,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57444
+      "thumb_bytes": 57528
     },
     {
       "id": "acumulados_24h",
@@ -130,14 +130,14 @@
       "titulo": "Acumulados de Chuva (24h)",
       "subtitulo": "Estações da rede municipal + Rio Jundiá · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
-      "download_filename": "ACUMULADOS_CHUVA_24H_22_12_2026.png",
+      "download_filename": "ACUMULADOS_CHUVA_24H_23_12_2026.png",
       "largura": 3375,
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2150315,
+      "tamanho_bytes": 2151932,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89956
+      "thumb_bytes": 89952
     },
     {
       "id": "carta_sinotica_01",
@@ -184,11 +184,11 @@
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_22_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 22/12/2026, 12Z (análise de Elizabeth Carnevskis), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. Ao redor do país, áreas de alta pressão no oceano contrastam com cavados sobre o continente aquecido. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Mais ao sul, o sistema frontal com ciclone no Atlântico (34°S/27°W, 1010 hPa, a ~1938 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 22/12/2026, 12Z (análise de Elizabeth Carnevskis), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. Ao redor do país, áreas de alta pressão no oceano contrastam com cavados sobre o continente aquecido. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (23/12 00 UTC): ALTA 1018 EM 31S034W. BAIXA 1006 EM 36S019W. CAVADO EM 32S053W, 32S049W E 33S045W. FRENTE FRIA EM 25S036W, 28S024W E 35S018W MOVENDO-SE PARA NE/E COM 5 NÓS. Comparativo INMET × CHM: Não muda a leitura para as próximas 12–24h: ambas convergem para domínio de alta pressão sobre o Atlântico Sul e frentes afastadas do litoral de Rio das Ostras. Mais ao sul, o sistema frontal com ciclone no Atlântico (34°S/27°W, 1010 hPa, a ~1938 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 938281,
+      "tamanho_bytes": 960680,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 173900
+      "thumb_bytes": 174104
     },
     {
       "id": "semanal_story",
@@ -218,11 +218,11 @@
       "download_filename": "CARROSSEL_01_SINOTICA_23_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 22/12 (Terça-feira) a 29/12 (Terça-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Comparativo das 2 últimas Cartas Sinóticas do INMET (22/12 00 UTC → 22/12 12 UTC): sistema frontal se deslocou para longe da costa (~1302 km → ~1938 km). Análise INMET (22/12/2026 12Z): predomínio de circulação anticiclônica (ASAS) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~1938 km). Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 33°C na terça-feira (22/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 0.0–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56809 do INMET).",
+      "texto_resumo": "A configuração sinótica regional sobre o município de Rio das Ostras e o litoral da Bacia de Campos para o período de 22/12 (Terça-feira) a 29/12 (Terça-feira) é determinada pela aproximação e passagem de um sistema frontal (frente fria) associado a um ciclone extratropical no Atlântico Sul, que organiza um canal de umidade sobre o Sudeste brasileiro. Esse avanço frontal quebra o bloqueio anterior e estabelece convergência de ventos de quadrante Sul/Sudeste em superfície, provocando choques de massas de ar com a massa tropical quente que elevou as temperaturas diurnas a até 33°C na terça-feira (22/12). Em médios (500 hPa) e altos níveis (250 hPa), a propagação de cavados de onda curta e a difluência associada ao ramo polar/subtropical do jato intensificam a instabilidade dinâmica, promovendo convecção profunda com precipitação diária prevista em pancadas de chuva com risco de tempestade, raios e granizo isolado (10.0 mm (P50) • Faixa 0.0–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Amarelo de Tempestade nº 56809 do INMET).",
       "arquivo_rel": "img/imagens_diarias/post_sinotica_01.png",
-      "tamanho_bytes": 825370,
+      "tamanho_bytes": 671595,
       "thumb_rel": "img/imagens_diarias/thumbs/post_sinotica_01.webp",
-      "thumb_bytes": 147248
+      "thumb_bytes": 118636
     },
     {
       "id": "post_termodinamica_02",
@@ -235,11 +235,11 @@
       "download_filename": "CARROSSEL_02_TERMODINAMICA_23_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 60 a 80 mm, CAPE 2000 a 3500 J/kg, Índice K 40 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 67 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Nível 1 para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) projeta chuva de 1 a 10 mm no curto prazo com elevações pontuais nos rios monitorados, enquanto os Alertas Oficiais de Tempestade do INMET sinalizam risco de pancadas convectivas localizadas e pontuais. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,48 m (Status: Vigilância, ocupação de calha em 52% e ampla margem de segurança de 1,36 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 60 a 80 mm, CAPE 2000 a 3500 J/kg, Índice K 40 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 67 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Nível 1 para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) projeta chuva de 1 a 10 mm no curto prazo com elevações pontuais nos rios monitorados, enquanto os Alertas Oficiais de Tempestade do INMET sinalizam risco de pancadas convectivas localizadas e pontuais. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,43 m (Status: Vigilância, ocupação de calha em 50% e ampla margem de segurança de 1,41 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 797717,
+      "tamanho_bytes": 792433,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 142976
+      "thumb_bytes": 142868
     },
     {
       "id": "post_modelagem_03",
@@ -252,11 +252,11 @@
       "download_filename": "CARROSSEL_03_MODELAGEM_23_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na quarta-feira (23/12) atua o regime de alta subtropical do atlântico sul (asas), determinando contenção/declínio de temperatura (25°C a 36°C) e precipitação estimada em chuva muito fraca ou chuvisco (0.6 mm (P50) • P25–P90: 0.0–3.0 mm (43%)) (sem avisos meteorológicos vigentes). Na quinta-feira (24/12), o ingresso da alta pressão migratória na retaguarda do sistema frontal reduz gradualmente a nebulosidade (0.0 mm (P50) • P25–P90: 0.0–1.0 mm (5%), sem avisos meteorológicos vigentes), abrindo caminho para o domínio da Alta Subtropical do Atlântico Sul (ASAS) na sexta-feira (25/12) com predomínio de sol e rápida elevação térmica (0.6 mm (P50) • P25–P90: 0.0–1.0 mm (9%), sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.5 a 0.5 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na quarta-feira (23/12) atua o regime de alta subtropical do atlântico sul (asas), determinando contenção/declínio de temperatura (25°C a 36°C) e precipitação estimada em chuva muito fraca ou chuvisco (0.6 mm (P50) • P25–P90: 0.0–3.0 mm (45%)) (sem avisos meteorológicos vigentes). Na quinta-feira (24/12), o ingresso da alta pressão migratória na retaguarda do sistema frontal reduz gradualmente a nebulosidade (0.0 mm (P50) • P25–P90: 0.0–1.0 mm (5%), sem avisos meteorológicos vigentes), abrindo caminho para o domínio da Alta Subtropical do Atlântico Sul (ASAS) na sexta-feira (25/12) com predomínio de sol e rápida elevação térmica (0.6 mm (P50) • P25–P90: 0.0–1.0 mm (10%), sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.5 a 0.6 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
       "arquivo_rel": "img/imagens_diarias/post_modelagem_03.png",
-      "tamanho_bytes": 810403,
+      "tamanho_bytes": 811907,
       "thumb_rel": "img/imagens_diarias/thumbs/post_modelagem_03.webp",
-      "thumb_bytes": 137700
+      "thumb_bytes": 137722
     },
     {
       "id": "balneabilidade_story",

@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "22/12/2026 às 23:54h BRT",
-  "atualizacao_utc": "2026-12-23T02:54:16.039349+00:00",
+  "atualizacao_brt": "23/12/2026 às 00:02h BRT",
+  "atualizacao_utc": "2026-12-23T03:02:18.645533+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 2,
   "avisos_ativos": [],
@@ -334,21 +334,6 @@
       {
         "via": "direto",
         "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "direto",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "direto",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "proxy",
-        "host": "apiprevmet3.inmet.gov.br",
         "resultado": "ok (4615 bytes)"
       }
     ],
@@ -360,7 +345,7 @@
     "carta_atual_arquivo": "INMET_2026122212.png",
     "carta_atual_horario": "22/12 12 UTC",
     "carta_atual_emitida_utc": "2026-12-22T12:00:00+00:00",
-    "idade_horas": 15.0,
+    "idade_horas": 15.1,
     "desatualizada": false,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
@@ -402,12 +387,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-23T02:54:16Z",
-    "atualizado_em_brt": "22/12/2026 23:54 BRT",
+    "atualizado_em_utc": "2026-12-23T03:02:18Z",
+    "atualizado_em_brt": "23/12/2026 00:02 BRT",
     "horario_carta_atual_utc": "2026-12-23T00:00:00Z",
     "horario_carta_atual_brt": "22/12/2026 21:00 BRT",
     "horario_carta_atual_rotulo": "23/12 00 UTC",
-    "idade_horas": 2.9,
+    "idade_horas": 3.0,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -421,7 +406,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-23T00:00:00Z",
       "horario_brt": "22/12/2026 21:00 BRT",
-      "idade_horas": 2.9,
+      "idade_horas": 3.0,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 165246,
@@ -602,7 +587,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-22T12:00:00Z",
       "horario_brt": "22/12/2026 09:00 BRT",
-      "idade_horas": 14.9,
+      "idade_horas": 15.0,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 162323,

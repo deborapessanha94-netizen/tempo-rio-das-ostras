@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-23T02:54:16Z",
-  "atualizado_em_brt": "22/12/2026 23:54 BRT",
+  "atualizado_em_utc": "2026-12-23T03:02:18Z",
+  "atualizado_em_brt": "23/12/2026 00:02 BRT",
   "emissao_utc": "2026-12-22T17:41:00Z",
   "emissao_brt": "22/12/2026 14:41 BRT",
-  "idade_horas": 9.2,
+  "idade_horas": 9.4,
   "horizonte": {
     "inicio_utc": "2026-12-22T15:00:00Z",
     "fim_utc": "2026-12-27T09:00:00Z",
@@ -90,7 +90,7 @@
     "24h": {
       "horizonte_h": 24,
       "passos_considerados": 5,
-      "onda_min_m": 1.1,
+      "onda_min_m": 1.4,
       "onda_max_m": 1.7,
       "onda_direcao_predominante": "E",
       "vento_max_nos": 20.0,
@@ -99,12 +99,12 @@
       "vento_direcao_predominante": "NE",
       "rajada_max_nos": 26.0,
       "rajada_max_kmh": 48.2,
-      "visibilidade_min_km": 3.7
+      "visibilidade_min_km": 2.1
     },
     "48h": {
       "horizonte_h": 48,
       "passos_considerados": 9,
-      "onda_min_m": 1.1,
+      "onda_min_m": 1.4,
       "onda_max_m": 1.7,
       "onda_direcao_predominante": "E",
       "vento_max_nos": 22.0,
@@ -118,8 +118,8 @@
     "72h": {
       "horizonte_h": 72,
       "passos_considerados": 13,
-      "onda_min_m": 1.1,
-      "onda_max_m": 1.7,
+      "onda_min_m": 1.4,
+      "onda_max_m": 1.8,
       "onda_direcao_predominante": "E",
       "vento_max_nos": 22.0,
       "vento_max_kmh": 40.7,
@@ -962,8 +962,9 @@
       "mare_max_hoje_m": 1.45
     },
     "divergencias": [
-      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.7 m × Open-Meteo Marine até 0.8 m)."
+      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.7 m × Open-Meteo Marine até 0.8 m).",
+      "Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.8 m × Open-Meteo até 1.2 m)."
     ],
-    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.7 m × Open-Meteo Marine até 0.8 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~6 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
+    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.7 m × Open-Meteo Marine até 0.8 m). Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.8 m × Open-Meteo até 1.2 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~6 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
   }
 }
