@@ -2783,3 +2783,64 @@ export async function fetchBalneabilidadeHistoricoLive(): Promise<Balneabilidade
     15000
   );
 }
+
+export interface PrevotsDataset {
+  fonte: string;
+  credito: string;
+  url_oficial: string;
+  url_mapa_oficial?: string;
+  mapa_local?: string | null;
+  mapa_credito?: string;
+  carater_experimental: boolean;
+  aviso_enquadramento: string;
+  emissao_utc: string;
+  emissao_brt: string;
+  validade_inicio_utc: string;
+  validade_inicio_brt: string;
+  validade_fim_utc: string;
+  validade_fim_brt: string;
+  validade_rotulo: string;
+  vigente: boolean;
+  expirada: boolean;
+  idade_emissao_horas?: number | null;
+  rio_das_ostras: {
+    nivel_num: number;
+    nivel_codigo: string;
+    nivel_label: string;
+    nivel_curto: string;
+    cor_hex: string;
+    resumo_nivel: string;
+    metodo_determinacao: string;
+    metodo_determinacao_label: string;
+    citado_no_texto_niveis: boolean;
+    riscos_citados: string[];
+    observacao_area: string;
+  };
+  niveis_ativos_brasil?: Array<{
+    nivel_num: number;
+    nivel: string;
+    descricao: string;
+    cita_rj_ou_sudeste?: boolean;
+    cita_rio_das_ostras?: boolean;
+  }>;
+  discussao_resumo_sudeste_rj: string;
+  discussao_trecho_original?: string;
+  glossario_termos_citados?: Array<{ termo: string; explicacao: string }>;
+  prets_nota?: string;
+  coleta_status?: {
+    status: string;
+    atualizado_ok: boolean;
+    rota?: string;
+    ultima_tentativa_utc?: string;
+    ultima_tentativa_brt?: string;
+    erro?: string | null;
+  };
+}
+
+export async function fetchPrevotsLive(): Promise<PrevotsDataset | null> {
+  return fetchLatestRepoJson<PrevotsDataset>(
+    'data/prevots.json',
+    (item) => Math.max(parseIsoMs(item.emissao_utc), parseIsoMs(item.coleta_status?.ultima_tentativa_utc)),
+    15000
+  );
+}

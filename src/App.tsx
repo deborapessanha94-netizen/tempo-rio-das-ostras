@@ -91,6 +91,8 @@ import {
   fetchCemadenReindescLive,
   BalneabilidadeHistoricoDataset,
   fetchBalneabilidadeHistoricoLive,
+  PrevotsDataset,
+  fetchPrevotsLive,
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
@@ -178,6 +180,7 @@ import { ReindescHistorySection } from './components/ReindescHistorySection';
 import { ForecastVsObservedSection } from './components/ForecastVsObservedSection';
 import { HeatStationMethodBreakdown } from './components/HeatStationMethodBreakdown';
 import { BalneabilidadeHistoricoSection } from './components/BalneabilidadeHistoricoSection';
+import { PrevotsConvectiveSection } from './components/PrevotsConvectiveSection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
@@ -617,6 +620,7 @@ export default function App() {
   const [cemadenGeoRisk, setCemadenGeoRisk] = useState<CemadenGeoRiskDataset | null>(null);
   const [cemadenReindesc, setCemadenReindesc] = useState<CemadenReindescDataset | null>(null);
   const [balneabilidadeHistorico, setBalneabilidadeHistorico] = useState<BalneabilidadeHistoricoDataset | null>(null);
+  const [prevots, setPrevots] = useState<PrevotsDataset | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
@@ -1006,6 +1010,9 @@ export default function App() {
     }).catch(() => {});
     fetchBalneabilidadeHistoricoLive().then((res) => {
       if (alive && res) setBalneabilidadeHistorico(res);
+    }).catch(() => {});
+    fetchPrevotsLive().then((res) => {
+      if (alive && res) setPrevots(res);
     }).catch(() => {});
     return () => { alive = false; };
   }, []);
@@ -8613,6 +8620,14 @@ export default function App() {
                     </div>
                   );
                 })()}
+
+                <PrevotsConvectiveSection
+                  prevots={prevots}
+                  inmetOstrasVigentes={inmetOstrasVigentesHoje}
+                  boletimMeta={boletimMeta}
+                  nowMs={nowClockMs}
+                  siteBase={SITE_BASE}
+                />
 
                 {(boletimMeta?.alertas_estruturados || marinhaDeltaAtivos.length > 0 || marinhaDeltaFuturos.length > 0 || inmetOstrasVigentesHoje.length > 0 || inmetAvisosFuturosOstras.length > 0) && (() => {
                   const baseEstrut = boletimMeta?.alertas_estruturados || [];

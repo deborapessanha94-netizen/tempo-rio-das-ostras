@@ -612,6 +612,16 @@ if __name__ == '__main__':
         except Exception as e_pbi:
             print(f"Aviso ao sincronizar Balneabilidade Power BI INEA: {e_pbi}")
     
+    # Previsão convectiva experimental diária da PREVOTS (camada complementar, isolada de falhas)
+    try:
+        try:
+            from scripts.prevots_service import sync_prevots
+        except ImportError:
+            from prevots_service import sync_prevots
+        sync_prevots(DATA_DIR)
+    except Exception as e_prevots:
+        print(f"Aviso ao sincronizar PREVOTS (previsão convectiva experimental): {e_prevots}")
+
     # Atualiza a cota ao vivo do Rio Jundiá sem alterar a previsão oficial de chuva
     try:
         inea_file = os.path.join(DATA_DIR, 'inea_cheias.json')

@@ -1,0 +1,183 @@
+{
+  "fonte": "PREVOTS — Previsão Experimental de Tempo Severo",
+  "credito": "PREVOTS (prevots.org) — Grupo independente de meteorologistas",
+  "url_oficial": "https://prevots.org/previsao-convectiva/",
+  "url_mapa_oficial": "https://prevots.org/wp-content/uploads/previsao/previsao.png",
+  "mapa_local": "img/prevots_mapa_atual.webp",
+  "mapa_credito": "Mapa: PREVOTS (prevots.org) · Previsão de Caráter Experimental",
+  "carater_experimental": true,
+  "aviso_enquadramento": "Previsão convectiva experimental elaborada por grupo independente de meteorologistas (PREVOTS). NÃO é aviso meteorológico oficial e nunca substitui os avisos do INMET ou da Defesa Civil.",
+  "emissao_utc": "2026-12-22T16:13:16Z",
+  "emissao_brt": "22/12/2026 13:13 BRT",
+  "validade_inicio_utc": "2026-12-22T12:00:00Z",
+  "validade_inicio_brt": "22/12/2026 09:00 BRT",
+  "validade_fim_utc": "2026-12-23T12:00:00Z",
+  "validade_fim_brt": "23/12/2026 09:00 BRT",
+  "validade_rotulo": "12Z 22/12/2026 a 12Z 23/12/2026 (22/12 09h a 23/12 09h BRT)",
+  "vigente": true,
+  "expirada": false,
+  "idade_emissao_horas": 9.4,
+  "rio_das_ostras": {
+    "nivel_num": 0,
+    "nivel_codigo": "tempestades",
+    "nivel_label": "Tempestades (baixo risco severo)",
+    "nivel_curto": "Tempestades",
+    "cor_hex": "#22C55E",
+    "resumo_nivel": "Área verde no mapa PREVOTS: possibilidade de tempestades isoladas com baixo risco de tempo severo.",
+    "metodo_determinacao": "interpretacao_visual_mapa",
+    "metodo_determinacao_label": "Interpretação visual calibrada do mapa da PREVOTS (sem polígono/GeoJSON oficial) + conferência do texto da discussão.",
+    "citado_no_texto_niveis": false,
+    "riscos_citados": [
+      "Tempestades isoladas com baixo risco de tempo severo",
+      "Pancadas de chuva localizadas com descargas elétricas"
+    ],
+    "observacao_area": "Pela interpretação visual do mapa de 22/12/2026, Rio das Ostras e as Baixadas Litorâneas estão na faixa verde (Tempestades — baixo risco de tempo severo). Os níveis de severidade mais altos desta emissão concentram-se fora do RJ.",
+    "leitura_mapa_detalhes": {
+      "calibrado": true,
+      "nivel_num": 0,
+      "amostras": [
+        {
+          "ponto": "Rio das Ostras (sede/interior)",
+          "pixel": [
+            2081,
+            1011
+          ],
+          "rgb_mediana": [
+            212.0,
+            230.0,
+            201.0
+          ],
+          "nivel_detectado": 0
+        },
+        {
+          "ponto": "Rio das Ostras (norte/Mar do Norte)",
+          "pixel": [
+            2090,
+            1008
+          ],
+          "rgb_mediana": [
+            212.0,
+            230.0,
+            201.5
+          ],
+          "nivel_detectado": 0
+        },
+        {
+          "ponto": "Baixadas Litorâneas (Casimiro/Macaé)",
+          "pixel": [
+            2068,
+            1013
+          ],
+          "rgb_mediana": [
+            212.0,
+            230.0,
+            201.0
+          ],
+          "nivel_detectado": 0
+        }
+      ],
+      "nota": "Interpretação visual aproximada sobre o mapa PREVOTS (sem GeoJSON/polígono oficial)."
+    }
+  },
+  "niveis_ativos_brasil": [
+    {
+      "nivel_num": 2,
+      "nivel": "Nível 2",
+      "descricao": "Nível 2 previsto para o sul e Campanha do RS. A área inclui Uruguaiana/RS, Santana do Livramento/RS, Bagé/RS, Pelotas/RS, Santa Vitória do Palmar/RS.",
+      "cita_rj_ou_sudeste": false,
+      "cita_rio_das_ostras": false
+    },
+    {
+      "nivel_num": 1,
+      "nivel": "Nível 1",
+      "descricao": "Nível 1 previsto para o centro/oestedo RS. A área inclui Santa Maria/RS, Porto Alegre/RS, São Borja/RS, Santiago/RS, Santa Cruz do Sul/RS, Porto Alegre/RS.",
+      "cita_rj_ou_sudeste": false,
+      "cita_rio_das_ostras": false
+    }
+  ],
+  "discussao_resumo_sudeste_rj": "Na discussão sinótica da PREVOTS, o aquecimento diurno somado à alta umidade sobre o centro-sul do Brasil favorece tempestades mais isoladas e com baixo risco de tempo severo na nossa faixa do mapa (os destaques de Nível 2, Nível 1 desta emissão estão concentrados fora do RJ).",
+  "discussao_trecho_original": "O padrão de circulação atmosférica pouco se altera em relação ao dia anterior, com a persistência em médios e altos níveis (200 e 500 hPa, respectivamente) é de uma circulação anticiclônica que abrange parte centro-sul do Brasil enquanto um cavado de onde mais longa se encontra sobre o Pacífico oriental. Ainda durante o dia, com o intenso aquecimento e o alto conteúdo de umidade presente sobre centro-sul do Brasil (água precipitável > 40 mm), é esperado que algumas tempestades se desenvolvam de forma mais isolada e baixo risco de tempo severo.",
+  "glossario_termos_citados": [
+    {
+      "termo": "CAPE",
+      "explicacao": "Energia potencial convectiva disponível na atmosfera para alimentar nuvens de tempestade."
+    },
+    {
+      "termo": "Cisalhamento",
+      "explicacao": "Variação da velocidade ou direção do vento com a altura, que ajuda tempestades a se organizarem."
+    },
+    {
+      "termo": "Água precipitável",
+      "explicacao": "Quantidade total de vapor d'água disponível na coluna de ar para gerar chuva."
+    },
+    {
+      "termo": "JBN (Jato de Baixos Níveis)",
+      "explicacao": "Corrente de vento quente e úmido em baixas altitudes que transporta umidade para áreas de instabilidade."
+    },
+    {
+      "termo": "SCM (Sistema Convectivo de Mesoescala)",
+      "explicacao": "Conjunto organizado de tempestades que atua em grande escala por várias horas."
+    },
+    {
+      "termo": "Supercélula",
+      "explicacao": "Tempestade rotativa de longa duração, capaz de produzir granizo grande, vendavais ou tornados."
+    }
+  ],
+  "escala_oficial_prevots": [
+    {
+      "nivel_num": 0,
+      "codigo": "tempestades",
+      "label": "Tempestades (baixo risco severo)",
+      "curto": "Tempestades",
+      "cor_hex": "#22C55E",
+      "resumo": "Área verde no mapa PREVOTS: possibilidade de tempestades isoladas com baixo risco de tempo severo."
+    },
+    {
+      "nivel_num": 1,
+      "codigo": "nivel_1",
+      "label": "Nível 1 (Risco Isolado)",
+      "curto": "Nível 1",
+      "cor_hex": "#EAB308",
+      "resumo": "Área amarela (Nível 1) no mapa PREVOTS: potencial para ocorrências isoladas de tempo severo."
+    },
+    {
+      "nivel_num": 2,
+      "codigo": "nivel_2",
+      "label": "Nível 2 (Risco Moderado)",
+      "curto": "Nível 2",
+      "cor_hex": "#F97316",
+      "resumo": "Área laranja (Nível 2) no mapa PREVOTS: potencial mais organizado para tempestades severas."
+    },
+    {
+      "nivel_num": 3,
+      "codigo": "nivel_3",
+      "label": "Nível 3 (Risco Alto)",
+      "curto": "Nível 3",
+      "cor_hex": "#DC2626",
+      "resumo": "Área vermelha (Nível 3) no mapa PREVOTS: ambiente favorável a tempestades severas significativas."
+    },
+    {
+      "nivel_num": 4,
+      "codigo": "nivel_4",
+      "label": "Nível 4 (Risco Muito Alto)",
+      "curto": "Nível 4",
+      "cor_hex": "#C026D3",
+      "resumo": "Área magenta (Nível 4) no mapa PREVOTS: potencial elevado de tempo severo amplo ou intenso."
+    }
+  ],
+  "prets_nota": "A PREVOTS também mantém a base histórica PRETS (registros de tempo severo no Brasil desde 2018), restrita pelos termos do projeto a uso acadêmico e proibida para redistribuição — por isso não é coletada aqui.",
+  "mapa_meta": {
+    "last_modified": "Tue, 22 Dec 2026 16:13:16 GMT",
+    "etag": "\"43486e-6633b407a70b5\"",
+    "largura_web": 1400,
+    "altura_web": 1172
+  },
+  "coleta_status": {
+    "status": "ok",
+    "atualizado_ok": true,
+    "rota": "direto",
+    "ultima_tentativa_utc": "2026-12-23T01:34:47Z",
+    "ultima_tentativa_brt": "22/12/2026 22:34 BRT",
+    "erro": null
+  }
+}
