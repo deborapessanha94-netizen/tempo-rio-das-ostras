@@ -13,7 +13,7 @@
   "coletado_em_brt": "23/12/2026 19:54 BRT",
   "ultima_leitura_rede_rj_utc": "2026-12-23T23:00:00Z",
   "total_estacoes_rede_rj": 62,
-  "desatualizado": false,
+  "desatualizado": true,
   "estacao_principal_online": true,
   "aviso_estacao_principal": null,
   "estacao_principal": {
@@ -39,8 +39,8 @@
     "poluente_dominante_periodo_media": "8h",
     "medicao_utc": "2026-12-23T22:00:00Z",
     "medicao_brt": "23/12/2026 19:00 BRT",
-    "idade_medicao_horas": 0.91,
-    "desatualizado_medicao": false,
+    "idade_medicao_horas": 1.05,
+    "desatualizado_medicao": true,
     "poluentes_medidos": [
       "NO2",
       "CO",
@@ -2363,11 +2363,12 @@
     }
   ],
   "coleta_status": {
-    "atualizado_ok": true,
-    "rota": "direto",
-    "tentativa_utc": "2026-12-23T22:54:50Z",
-    "tentativa_brt": "23/12/2026 19:54 BRT",
+    "atualizado_ok": false,
+    "rota": "falha_direto_e_proxy",
+    "tentativa_utc": "2026-12-23T23:03:16Z",
+    "tentativa_brt": "23/12/2026 20:03 BRT",
     "ultima_coleta_sucesso_utc": "2026-12-23T22:54:50Z",
-    "erro": null
+    "erro": "direto=(URLError: <urlopen error timed out>); proxy=(HTTPError: HTTP Error 403: Forbidden)",
+    "aviso": "Último dado válido preservado e marcado como desatualizado devido a falha na coleta."
   }
 }
