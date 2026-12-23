@@ -53,32 +53,75 @@ export const PrevotsConvectiveSection: React.FC<PrevotsConvectiveSectionProps> =
   const [expanded, setExpanded] = useState<boolean>(isElevatedLocal);
   const [showOriginalExcerpt, setShowOriginalExcerpt] = useState<boolean>(false);
 
-  // Extrai contexto convectivo do CPTEC / VIME presentes em boletimMeta
+  // Extrai contexto convectivo do CPTEC (probabilístico tempo severo) e VIME (CAPE, cisalhamento, água precipitável)
   const convectiveContext = useMemo(() => {
     const hoje = boletimMeta?.dias_resumo?.[0];
     const insp =
       boletimMeta?.inspecao_minuciosa_tempo_severo?.hoje_inspecao ||
       boletimMeta?.inspecao_minuciosa_tempo_severo?.dias_inspecionados?.[0];
     const vime = boletimMeta?.vime_indices || boletimMeta?.vime_inmet || null;
+    const hojeIso = insp?.data_iso || hoje?.data_iso || null;
+    const dailyVimeMap = vime?.daily_vime_vars || {};
+    const dailyVime = (hojeIso && dailyVimeMap[hojeIso]) || Object.values(dailyVimeMap)[0] || null;
 
-    const capeVal = vime?.cape_max ?? vime?.cape ?? insp?.cape_max_jkg ?? null;
-    const pwVal = vime?.agua_precipitavel_mm ?? vime?.pw_mm ?? insp?.agua_precipitavel_mm ?? null;
-    const shearVal = vime?.cisalhamento_kt ?? vime?.shear_ms ?? insp?.cisalhamento ?? null;
-    const cptecProb =
-      hoje?.pilares?.chuva?.val ||
-      insp?.resumo_risco ||
-      boletimMeta?.cptec_probabilidade_resumo ||
-      null;
+    const formatRangeObj = (val: any, defaultUnit: string): string | null => {
+      if (val == null) return null;
+      if (typeof val === 'number' && Number.isFinite(val)) return `${val} ${defaultUnit}`;
+      if (typeof val === 'string' && val.trim()) return val.includes(defaultUnit) ? val.trim() : `${val.trim()} ${defaultUnit}`;
+      if (typeof val === 'object') {
+        if (val.faixa) {
+          const u = val.unidade || defaultUnit;
+          return String(val.faixa).includes(u) ? String(val.faixa) : `${val.faixa} ${u}`;
+        }
+        if (val.rep != null) return `${val.rep} ${val.unidade || defaultUnit}`;
+        if (val.max != null) return `${val.max} ${val.unidade || defaultUnit}`;
+      }
+      return null;
+    };
+
+    const cptecNowcast = boletimMeta?.cptec_oficial?.probabilistico_nowcast || null;
+    const cptecSevero24 = cptecNowcast?.tempo_severo?.['24h']?.rotulo || null;
+    const cptecChuva24 = cptecNowcast?.chuva_intensa?.['24h']?.rotulo || null;
+
+    const capeStr =
+      formatRangeObj(dailyVime?.cape_faixa, 'J/kg') ||
+      formatRangeObj(vime?.cape, 'J/kg') ||
+      formatRangeObj(dailyVime?.cape_max_jkg ?? vime?.cape_max ?? insp?.cape_max_jkg, 'J/kg');
+    const capeNum = Number(dailyVime?.cape_max_jkg ?? vime?.cape?.max ?? vime?.cape?.rep ?? vime?.cape_max ?? 0);
+
+    const pwStr =
+      formatRangeObj(dailyVime?.pwat_faixa, 'mm') ||
+      formatRangeObj(vime?.agua_precipitavel, 'mm') ||
+      formatRangeObj(dailyVime?.pwat_max_mm ?? vime?.agua_precipitavel_mm ?? vime?.pw_mm, 'mm');
+
+    const shearLow = dailyVime?.cisal_700_950_max_ms;
+    const shearHigh = dailyVime?.cisal_250_500_max_ms;
+    let shearStr: string | null = null;
+    if (typeof shearLow === 'number' || typeof shearHigh === 'number') {
+      const sParts: string[] = [];
+      if (typeof shearLow === 'number') sParts.push(`baixos níveis ${shearLow.toFixed(1)} m/s`);
+      if (typeof shearHigh === 'number') sParts.push(`altos níveis ${shearHigh.toFixed(1)} m/s`);
+      shearStr = sParts.join(' · ');
+    } else if (vime?.cisalhamento_kt != null) {
+      shearStr = `${vime.cisalhamento_kt} kt`;
+    } else if (vime?.shear_ms != null) {
+      shearStr = `${vime.shear_ms} m/s`;
+    }
 
     const parts: string[] = [];
-    if (capeVal != null) parts.push(`CAPE: ${capeVal} J/kg`);
-    if (pwVal != null) parts.push(`Água precipitável: ${pwVal} mm`);
-    if (shearVal != null) parts.push(`Cisalhamento: ${shearVal}`);
-    if (cptecProb) parts.push(`Chuva/CPTEC: ${cptecProb}`);
+    if (cptecSevero24) parts.push(`CPTEC Tempo Severo (24h): ${cptecSevero24}`);
+    if (cptecChuva24) parts.push(`CPTEC Chuva Intensa (24h): ${cptecChuva24}`);
+    if (capeStr) parts.push(`CAPE (VIME): ${capeStr}`);
+    if (pwStr) parts.push(`Água precipitável (VIME): ${pwStr}`);
+    if (shearStr) parts.push(`Cisalhamento (VIME): ${shearStr}`);
 
     return {
       summaryText: parts.length ? parts.join(' · ') : 'Consulte a aba Previsão e os índices VIME/CPTEC para detalhes horários.',
-      hasSevereSignal: Boolean((capeVal && Number(capeVal) >= 1200) || (insp?.risco_severo && !/baixo|sem/i.test(String(insp.risco_severo)))),
+      hasSevereSignal: Boolean(
+        capeNum >= 1200 ||
+        (cptecSevero24 && /nível\s*[1-4]/i.test(cptecSevero24)) ||
+        (insp?.risco_severo && !/baixo|sem/i.test(String(insp.risco_severo)))
+      ),
     };
   }, [boletimMeta]);
 
