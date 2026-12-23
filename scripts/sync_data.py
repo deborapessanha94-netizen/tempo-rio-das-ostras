@@ -622,6 +622,16 @@ if __name__ == '__main__':
     except Exception as e_prevots:
         print(f"Aviso ao sincronizar PREVOTS (previsão convectiva experimental): {e_prevots}")
 
+    # Índice de Qualidade do Ar (IQAr) oficial do INEA (camada de saúde, isolada de falhas)
+    try:
+        try:
+            from scripts.inea_iqar_service import sync_inea_iqar
+        except ImportError:
+            from inea_iqar_service import sync_inea_iqar
+        sync_inea_iqar(DATA_DIR)
+    except Exception as e_iqar:
+        print(f"Aviso ao sincronizar IQAr INEA (qualidade do ar): {e_iqar}")
+
     # Atualiza a cota ao vivo do Rio Jundiá sem alterar a previsão oficial de chuva
     try:
         inea_file = os.path.join(DATA_DIR, 'inea_cheias.json')

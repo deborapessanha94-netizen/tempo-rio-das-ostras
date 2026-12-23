@@ -2844,3 +2844,115 @@ export async function fetchPrevotsLive(): Promise<PrevotsDataset | null> {
     15000
   );
 }
+
+export interface IneaIqarPollutant {
+  codigo: string;
+  nome: string;
+  unidade: string;
+  periodo_media: string;
+  iqar_subindice: number | null;
+  classificacao_subindice: string;
+  concentracao_1h: number | null;
+  concentracao_media_periodo: number | null;
+  amostras_periodo?: number | null;
+  medicao_conc_brt?: string | null;
+  dominante: boolean;
+  explicacao_curta: string;
+}
+
+export interface IneaIqarHistoryPoint {
+  hora_brt: string;
+  medicao_brt: string;
+  medicao_utc: string;
+  iqar: number | null;
+  poluente_dominante: string | null;
+  subindices?: Record<string, number | null>;
+}
+
+export interface IneaIqarStation {
+  station_id: number;
+  nome: string;
+  municipio: string;
+  regiao: string;
+  lat: number;
+  lon: number;
+  distancia_rio_das_ostras_km: number;
+  papel: string;
+  justificativa_escolha?: string;
+  online: boolean;
+  status_estacao: 'online' | 'fora_do_ar' | string;
+  iqar: number | null;
+  nivel: string;
+  classificacao: string;
+  cor_hex: string;
+  orientacao_oficial: string;
+  poluente_dominante: string | null;
+  poluente_dominante_nome?: string | null;
+  poluente_dominante_explicacao?: string | null;
+  poluente_dominante_periodo_media?: string | null;
+  medicao_utc: string | null;
+  medicao_brt: string | null;
+  idade_medicao_horas: number | null;
+  desatualizado_medicao: boolean;
+  usando_ultimo_dado_bom?: boolean;
+  poluentes_medidos: string[];
+  poluentes: IneaIqarPollutant[];
+  tendencia_24h?: {
+    direcao: 'melhora' | 'estavel' | 'piora' | 'indisponivel' | string;
+    rotulo: string;
+    delta_iqar: number | null;
+    media_recente_3h: number | null;
+    media_anterior_3h: number | null;
+    amostras_validas: number;
+  } | null;
+  historico_24h: IneaIqarHistoryPoint[];
+}
+
+export interface IneaIqarScaleLevel {
+  nivel: string;
+  classificacao: string;
+  iqar_min: number;
+  iqar_max: number;
+  cor_hex: string;
+  orientacao_oficial: string;
+}
+
+export interface IneaIqarDataset {
+  schema_version?: number;
+  fonte: string;
+  credito: string;
+  base_legal?: string;
+  url_oficial: string;
+  url_painel_vivo?: string;
+  frequencia_fonte?: string;
+  municipio_referencia_portal?: string;
+  possui_estacao_em_rio_das_ostras: boolean;
+  aviso_representatividade: string;
+  coletado_em_utc: string;
+  coletado_em_brt: string;
+  ultima_leitura_rede_rj_utc?: string | null;
+  total_estacoes_rede_rj?: number | null;
+  desatualizado: boolean;
+  estacao_principal_online: boolean;
+  aviso_estacao_principal?: string | null;
+  estacao_principal: IneaIqarStation | null;
+  estacoes_vizinhas: IneaIqarStation[];
+  escala_oficial: IneaIqarScaleLevel[];
+  coleta_status?: {
+    atualizado_ok: boolean;
+    rota?: string;
+    tentativa_utc?: string;
+    tentativa_brt?: string;
+    ultima_coleta_sucesso_utc?: string;
+    erro?: string | null;
+    aviso?: string;
+  };
+}
+
+export async function fetchIneaIqarLive(): Promise<IneaIqarDataset | null> {
+  return fetchLatestRepoJson<IneaIqarDataset>(
+    'data/inea_iqar.json',
+    (item) => Math.max(parseIsoMs(item.coletado_em_utc), parseIsoMs(item.estacao_principal?.medicao_utc)),
+    15000
+  );
+}

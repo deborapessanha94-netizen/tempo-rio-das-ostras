@@ -93,6 +93,8 @@ import {
   fetchBalneabilidadeHistoricoLive,
   PrevotsDataset,
   fetchPrevotsLive,
+  IneaIqarDataset,
+  fetchIneaIqarLive,
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
@@ -181,6 +183,7 @@ import { ForecastVsObservedSection } from './components/ForecastVsObservedSectio
 import { HeatStationMethodBreakdown } from './components/HeatStationMethodBreakdown';
 import { BalneabilidadeHistoricoSection } from './components/BalneabilidadeHistoricoSection';
 import { PrevotsConvectiveSection } from './components/PrevotsConvectiveSection';
+import { IneaIqarSection } from './components/IneaIqarSection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
@@ -255,6 +258,7 @@ const TAB_SUBSECTIONS: Record<SectionTab, { id: string; label: string; shortLabe
     { id: 'agora', label: 'Nível COR & Estações Agora (Tempo Real)', shortLabel: 'Agora' },
     { id: 'previsao', label: 'Projeção 8 Dias (COR-Rio NC1–NC5)', shortLabel: '8 Dias COR' },
     { id: 'oficiais', label: 'Painel Oficial EHF (Clima & Saúde / SES-RJ)', shortLabel: 'EHF MS/RJ' },
+    { id: 'qualidade_ar', label: 'Qualidade do Ar (IQAr · INEA)', shortLabel: 'Qualidade do Ar' },
     { id: 'protocolo', label: 'Equação Rothfusz, Calculadora & Protocolo COR', shortLabel: 'Fórmula & COR' },
     { id: 'all', label: 'Ver Todas as Seções', shortLabel: 'Ver Tudo' },
   ],
@@ -621,6 +625,7 @@ export default function App() {
   const [cemadenReindesc, setCemadenReindesc] = useState<CemadenReindescDataset | null>(null);
   const [balneabilidadeHistorico, setBalneabilidadeHistorico] = useState<BalneabilidadeHistoricoDataset | null>(null);
   const [prevots, setPrevots] = useState<PrevotsDataset | null>(null);
+  const [ineaIqar, setIneaIqar] = useState<IneaIqarDataset | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
@@ -1013,6 +1018,9 @@ export default function App() {
     }).catch(() => {});
     fetchPrevotsLive().then((res) => {
       if (alive && res) setPrevots(res);
+    }).catch(() => {});
+    fetchIneaIqarLive().then((res) => {
+      if (alive && res) setIneaIqar(res);
     }).catch(() => {});
     return () => { alive = false; };
   }, []);
@@ -9482,6 +9490,22 @@ export default function App() {
                       </p>
                     )}
                   </div>
+                </div>
+              )}
+
+              {(showSub('qualidade_ar') || (showSub('agora') && subSection !== 'all')) && ineaIqar && (
+                <div className="pt-2">
+                  <IneaIqarSection
+                    iqar={ineaIqar}
+                    inpeQueimadas={inpeQueimadas}
+                    windSpeedKmh={currentWindVal != null ? Number(currentWindVal) : null}
+                    windDirLabel={currentWindDirLabel || null}
+                    windDirDeg={openMeteo?.current?.wind_direction_10m ?? null}
+                    humidityPct={liveHeat?.agora?.ur_rede_pct ?? openMeteo?.current?.relative_humidity_2m ?? null}
+                    rainForecastMm={boletimMeta?.dias_resumo?.[0]?.chuva_mm ?? null}
+                    nowMs={nowClockMs}
+                    defaultExpanded={subSection === 'qualidade_ar'}
+                  />
                 </div>
               )}
 
