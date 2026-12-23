@@ -362,7 +362,57 @@ def _build_opener() -> urllib.request.OpenerDirector:
     return op
 
 
-def _fetch_text(opener: urllib.request.OpenerDirector, url: str, ajax: bool = False, timeout: int = 20) -> str:
+def _build_proxy_url(proxy_base: str, target_url: str) -> str:
+    sep = "&" if "?" in proxy_base else "?"
+    return f"{proxy_base}{sep}url={urllib.parse.quote(target_url, safe='')}"
+
+
+class _AqmisClient:
+    """Cliente HTTP para o AQMIS/INEA com suporte a rota direta ou proxy (INEA_PROXY_URL) mantendo cookies de sessão."""
+
+    def __init__(self, proxy_url: Optional[str] = None) -> None:
+        self.proxy_url = (proxy_url or "").strip() or None
+        self.opener = _build_opener()
+        self.proxy_cookies: Dict[str, str] = {}
+
+    def fetch_text(self, url: str, ajax: bool = False, timeout: int = 20) -> str:
+        if not self.proxy_url:
+            headers = {}
+            if ajax:
+                headers["X-Requested-With"] = "XMLHttpRequest"
+                headers["Accept"] = "application/json, text/javascript, */*; q=0.01"
+            else:
+                headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+            req = urllib.request.Request(url, headers=headers)
+            with self.opener.open(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "ignore")
+
+        proxied = _build_proxy_url(self.proxy_url, url)
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/125.0 Safari/537.36",
+        }
+        if ajax:
+            headers["X-Proxy-Ajax"] = "1"
+            headers["Accept"] = "application/json, text/javascript, */*; q=0.01"
+        if self.proxy_cookies:
+            headers["X-Proxy-Cookie"] = "; ".join(f"{k}={v}" for k, v in self.proxy_cookies.items())
+        req = urllib.request.Request(proxied, headers=headers)
+        with self.opener.open(req, timeout=timeout) as r:
+            sc_hdr = r.headers.get("X-Proxy-Set-Cookie") or ""
+            if sc_hdr:
+                for pair in sc_hdr.split(";"):
+                    pair = pair.strip()
+                    if "=" in pair:
+                        ck, cv = pair.split("=", 1)
+                        ck = ck.strip()
+                        if ck and ck.lower() not in ("path", "domain", "expires", "max-age", "samesite", "secure", "httponly"):
+                            self.proxy_cookies[ck] = cv.strip()
+            return r.read().decode("utf-8", "ignore")
+
+
+def _fetch_text(client: Any, url: str, ajax: bool = False, timeout: int = 20) -> str:
+    if isinstance(client, _AqmisClient):
+        return client.fetch_text(url, ajax=ajax, timeout=timeout)
     headers = {}
     if ajax:
         headers["X-Requested-With"] = "XMLHttpRequest"
@@ -370,7 +420,7 @@ def _fetch_text(opener: urllib.request.OpenerDirector, url: str, ajax: bool = Fa
     else:
         headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
     req = urllib.request.Request(url, headers=headers)
-    with opener.open(req, timeout=timeout) as r:
+    with client.open(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "ignore")
 
 
@@ -451,11 +501,14 @@ def _fetch_station_concentrations(
     return out
 
 
-def fetch_regional_stations_live(now_utc: Optional[datetime] = None) -> Dict[str, Any]:
+def fetch_regional_stations_live(
+    now_utc: Optional[datetime] = None,
+    proxy_url: Optional[str] = None,
+) -> Dict[str, Any]:
     """Executa coleta ao vivo no AQMIS oficial do INEA para as estações da região de Rio das Ostras."""
     now_u = now_utc or datetime.now(timezone.utc)
     now_b = now_u.astimezone(BRT)
-    opener = _build_opener()
+    opener = _AqmisClient(proxy_url=proxy_url)
 
     # 1. Bootstrap de sessão pública (cookies ASP.NET + __RequestVerificationToken)
     _fetch_text(opener, f"{AQMIS_BASE_URL}/", ajax=False, timeout=20)
@@ -832,8 +885,17 @@ def build_iqar_payload(
     }
 
 
+def _sanitize_error(msg: str, proxy_url: Optional[str] = None) -> str:
+    """Remove qualquer vestígio da URL/token do proxy de mensagens de erro ou logs."""
+    out = str(msg or "")
+    if proxy_url:
+        out = out.replace(proxy_url, "[INEA_PROXY_URL]")
+    out = re.sub(r"token=[^&\s'\"]+", "token=[REDACTED]", out, flags=re.I)
+    return out
+
+
 def sync_inea_iqar(data_dir: str | Path, now_utc: Optional[datetime] = None) -> Dict[str, Any]:
-    """Sincroniza data/inea_iqar.json com preservação segura em caso de falha ou estação offline."""
+    """Sincroniza data/inea_iqar.json (direto + fallback via INEA_PROXY_URL) com preservação segura em falha."""
     data_path = Path(data_dir)
     data_path.mkdir(parents=True, exist_ok=True)
     out_file = data_path / "inea_iqar.json"
@@ -845,20 +907,42 @@ def sync_inea_iqar(data_dir: str | Path, now_utc: Optional[datetime] = None) -> 
         except Exception:
             previous = None
 
+    proxy_url = (os.environ.get("INEA_PROXY_URL") or "").strip() or None
+    live: Optional[Dict[str, Any]] = None
+    rota = "direto"
+    last_err: Optional[str] = None
+
     try:
-        live = fetch_regional_stations_live(now_utc=now_utc)
-        payload = build_iqar_payload(live, previous_payload=previous, rota="direto", erro=None, now_utc=now_utc)
+        live = fetch_regional_stations_live(now_utc=now_utc, proxy_url=None)
+        rota = "direto"
+    except Exception as exc_direct:
+        last_err = _sanitize_error(f"{type(exc_direct).__name__}: {exc_direct}", proxy_url)
+        if proxy_url:
+            try:
+                live = fetch_regional_stations_live(now_utc=now_utc, proxy_url=proxy_url)
+                rota = "proxy_cloudflare"
+                last_err = None
+            except Exception as exc_proxy:
+                last_err = _sanitize_error(
+                    f"direto=({last_err}); proxy=({type(exc_proxy).__name__}: {exc_proxy})",
+                    proxy_url,
+                )
+                rota = "falha_direto_e_proxy"
+        else:
+            rota = "falha_direto"
+
+    if live is not None:
+        payload = build_iqar_payload(live, previous_payload=previous, rota=rota, erro=None, now_utc=now_utc)
         princ = payload.get("estacao_principal") or {}
         print(
-            f"[INEA IQAr] OK (rota=direto) | {princ.get('nome')} ({princ.get('municipio')}, "
+            f"[INEA IQAr] OK (rota={rota}) | {princ.get('nome')} ({princ.get('municipio')}, "
             f"{princ.get('distancia_rio_das_ostras_km')} km): IQAr={princ.get('iqar')} "
             f"({princ.get('classificacao')}) · Pol={princ.get('poluente_dominante')} · "
             f"online={payload.get('estacao_principal_online')} · medicao={princ.get('medicao_brt')}"
         )
-    except Exception as exc:
-        err_msg = f"{type(exc).__name__}: {exc}"
-        payload = build_iqar_payload(None, previous_payload=previous, rota="falha_direto", erro=err_msg, now_utc=now_utc)
-        print(f"[INEA IQAr] Aviso: falha na coleta ({err_msg}). Último dado válido preservado (desatualizado=True).")
+    else:
+        payload = build_iqar_payload(None, previous_payload=previous, rota=rota, erro=last_err, now_utc=now_utc)
+        print(f"[INEA IQAr] Aviso: falha na coleta ({last_err}). Último dado válido preservado (desatualizado=True).")
 
     out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     return payload

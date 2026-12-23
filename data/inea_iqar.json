@@ -9,11 +9,11 @@
   "municipio_referencia_portal": "Rio das Ostras - RJ",
   "possui_estacao_em_rio_das_ostras": false,
   "aviso_representatividade": "Rio das Ostras não possui estação de monitoramento da qualidade do ar do INEA. O índice exibido refere-se à medição oficial da estação Mc - Pesagro em Macaé (21,6 km, faixa urbana/litorânea), acompanhada das estações vizinhas de Macaé (Fazenda Airis a 20,2 km e Cabiúnas a 31,3 km com MP₁₀) como conferência regional.",
-  "coletado_em_utc": "2026-12-23T22:22:40Z",
-  "coletado_em_brt": "23/12/2026 19:22 BRT",
+  "coletado_em_utc": "2026-12-23T22:54:50Z",
+  "coletado_em_brt": "23/12/2026 19:54 BRT",
   "ultima_leitura_rede_rj_utc": "2026-12-23T23:00:00Z",
   "total_estacoes_rede_rj": 62,
-  "desatualizado": true,
+  "desatualizado": false,
   "estacao_principal_online": true,
   "aviso_estacao_principal": null,
   "estacao_principal": {
@@ -39,8 +39,8 @@
     "poluente_dominante_periodo_media": "8h",
     "medicao_utc": "2026-12-23T22:00:00Z",
     "medicao_brt": "23/12/2026 19:00 BRT",
-    "idade_medicao_horas": 0.64,
-    "desatualizado_medicao": true,
+    "idade_medicao_horas": 0.91,
+    "desatualizado_medicao": false,
     "poluentes_medidos": [
       "NO2",
       "CO",
@@ -413,7 +413,7 @@
       "poluente_dominante_periodo_media": "8h",
       "medicao_utc": "2026-12-23T22:00:00Z",
       "medicao_brt": "23/12/2026 19:00 BRT",
-      "idade_medicao_horas": 0.38,
+      "idade_medicao_horas": 0.91,
       "desatualizado_medicao": false,
       "poluentes_medidos": [
         "NO2",
@@ -786,7 +786,7 @@
       "poluente_dominante_periodo_media": "24h",
       "medicao_utc": "2026-12-23T22:00:00Z",
       "medicao_brt": "23/12/2026 19:00 BRT",
-      "idade_medicao_horas": 0.38,
+      "idade_medicao_horas": 0.91,
       "desatualizado_medicao": false,
       "poluentes_medidos": [
         "SO2",
@@ -1237,7 +1237,7 @@
       "poluente_dominante_periodo_media": "8h",
       "medicao_utc": "2026-12-23T22:00:00Z",
       "medicao_brt": "23/12/2026 19:00 BRT",
-      "idade_medicao_horas": 0.38,
+      "idade_medicao_horas": 0.91,
       "desatualizado_medicao": false,
       "poluentes_medidos": [
         "NO2",
@@ -2363,12 +2363,11 @@
     }
   ],
   "coleta_status": {
-    "atualizado_ok": false,
-    "rota": "falha_direto",
-    "tentativa_utc": "2026-12-23T22:38:11Z",
-    "tentativa_brt": "23/12/2026 19:38 BRT",
-    "ultima_coleta_sucesso_utc": "2026-12-23T22:22:40Z",
-    "erro": "URLError: <urlopen error timed out>",
-    "aviso": "Último dado válido preservado e marcado como desatualizado devido a falha na coleta."
+    "atualizado_ok": true,
+    "rota": "direto",
+    "tentativa_utc": "2026-12-23T22:54:50Z",
+    "tentativa_brt": "23/12/2026 19:54 BRT",
+    "ultima_coleta_sucesso_utc": "2026-12-23T22:54:50Z",
+    "erro": null
   }
 }

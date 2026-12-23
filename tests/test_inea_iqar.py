@@ -139,6 +139,31 @@ class TestIneaIqar(unittest.TestCase):
         # Vizinhas continuam presentes para conferência transparente
         self.assertTrue(any(v["nome"] == "Mc - Cabiúnas" and v["online"] for v in res["estacoes_vizinhas"]))
 
+    def test_proxy_fallback_and_token_redaction(self):
+        live_sample = json.loads((ROOT / "data" / "inea_iqar.json").read_text(encoding="utf-8"))
+        secret_proxy = "https://tempo-ro-proxy.example.workers.dev/?token=SUPER_SECRET_TOKEN_999"
+        with tempfile.TemporaryDirectory() as td:
+            out_file = Path(td) / "inea_iqar.json"
+            out_file.write_text(json.dumps(live_sample, ensure_ascii=False), encoding="utf-8")
+
+            calls = []
+
+            def fake_fetch(now_utc=None, proxy_url=None):
+                calls.append(proxy_url)
+                if proxy_url is None:
+                    raise TimeoutError("timed out from cloud IP")
+                raise RuntimeError(f"proxy error at {proxy_url}")
+
+            with patch.dict("os.environ", {"INEA_PROXY_URL": secret_proxy}), patch.object(
+                iqar_svc, "fetch_regional_stations_live", side_effect=fake_fetch
+            ):
+                res = iqar_svc.sync_inea_iqar(td)
+
+            self.assertEqual(calls, [None, secret_proxy])
+            self.assertEqual(res["coleta_status"]["rota"], "falha_direto_e_proxy")
+            raw_saved = out_file.read_text(encoding="utf-8")
+            self.assertNotIn("SUPER_SECRET_TOKEN_999", raw_saved)
+
 
 if __name__ == "__main__":
     unittest.main()
