@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "23/12/2026 às 00:26h BRT",
-  "atualizacao_utc": "2026-12-23T03:26:42.323282+00:00",
+  "atualizacao_brt": "23/12/2026 às 00:31h BRT",
+  "atualizacao_utc": "2026-12-23T03:31:16.639533+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 2,
   "avisos_ativos": [],
@@ -345,7 +345,7 @@
     "carta_atual_arquivo": "INMET_2026122212.png",
     "carta_atual_horario": "22/12 12 UTC",
     "carta_atual_emitida_utc": "2026-12-22T12:00:00+00:00",
-    "idade_horas": 15.5,
+    "idade_horas": 15.6,
     "desatualizada": false,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
@@ -387,12 +387,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-23T03:26:42Z",
-    "atualizado_em_brt": "23/12/2026 00:26 BRT",
+    "atualizado_em_utc": "2026-12-23T03:31:16Z",
+    "atualizado_em_brt": "23/12/2026 00:31 BRT",
     "horario_carta_atual_utc": "2026-12-23T00:00:00Z",
     "horario_carta_atual_brt": "22/12/2026 21:00 BRT",
     "horario_carta_atual_rotulo": "23/12 00 UTC",
-    "idade_horas": 3.4,
+    "idade_horas": 3.5,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -406,7 +406,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-23T00:00:00Z",
       "horario_brt": "22/12/2026 21:00 BRT",
-      "idade_horas": 3.4,
+      "idade_horas": 3.5,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 165246,
@@ -587,7 +587,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-22T12:00:00Z",
       "horario_brt": "22/12/2026 09:00 BRT",
-      "idade_horas": 15.4,
+      "idade_horas": 15.5,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 162323,
@@ -832,17 +832,19 @@
     "area_delta_texto": "VENTO NE 3/5 COM RAJADAS 7 AO SUL DE 22S. ONDAS DE E/NE AO SUL DE 22S E A OESTE DE 040W E S/SE NO RESTANTE DA ÁREA, 0.5/1.5.",
     "cruzamento": {
       "comparacao_atual_valida": true,
-      "status": "converge",
-      "rotulo": "Converge com avisos CHM e modelos",
+      "status": "diverge",
+      "rotulo": "Divergência / Atenção no mar (prioridade ao CHM)",
       "referencias": {
         "avisos_delta_ativos": 0,
-        "open_meteo_onda_24h_min_m": 0.72,
-        "open_meteo_onda_24h_max_m": 1.12,
+        "open_meteo_onda_24h_min_m": 0.52,
+        "open_meteo_onda_24h_max_m": 0.8,
         "boletim_vento_max_kmh": null,
         "boletim_rajada_max_kmh": null
       },
-      "divergencias": [],
-      "resumo": "O boletim Meteoromarinha 24h da Área Delta converge com os modelos e com a ausência de avisos de mau tempo ativos no CHM: ondas em sintonia (CHM 0.5 a 1.5 m × Open-Meteo 0.7–1.1 m) e vento NE Força 3/5 Beaufort (7–21 nós / 12–38 km/h na escala Beaufort OMM)."
+      "divergencias": [
+        "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.8 m)."
+      ],
+      "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.5–0.8 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
     }
   }
 }
