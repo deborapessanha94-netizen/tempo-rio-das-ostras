@@ -3,9 +3,9 @@
   "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
   "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
-  "atualizado_em_utc": "2026-12-23T03:16:07Z",
-  "atualizado_em_brt": "23/12/2026 00:16 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-23T03:16:07Z",
+  "atualizado_em_utc": "2026-12-23T11:33:58Z",
+  "atualizado_em_brt": "23/12/2026 08:33 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-23T11:33:58Z",
   "ultima_publicacao_utc": "2026-12-21T18:56:15Z",
   "idade_horas": 0.0,
   "status_coleta": "ok",
@@ -130,11 +130,9 @@
   "informativo_vigente": null,
   "cruzamento_portal": {
     "disponivel": true,
-    "avisos_inmet_ativos_ro": [
-      "Tempestade (Perigo Potencial)"
-    ],
-    "chuva_consenso_hoje_mm": 10.0,
-    "texto": "Há aviso(s) vigente(s) do INMET para Rio das Ostras (Tempestade (Perigo Potencial)), coerente(s) com o padrão descrito no informativo (Informativo Meteorológico Semanal). O consenso VIME/modelos do portal indica cerca de 10.0 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto do informativo semanal."
+    "avisos_inmet_ativos_ro": [],
+    "chuva_consenso_hoje_mm": 0.6,
+    "texto": "No momento não há aviso severo ativo do INMET diretamente sobre Rio das Ostras. O consenso VIME/modelos do portal indica cerca de 0.6 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto do informativo semanal."
   },
   "painel_enos": {
     "disponivel": true,

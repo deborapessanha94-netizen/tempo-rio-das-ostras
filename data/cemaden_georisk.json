@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-23T10:33:06Z",
-  "atualizado_em_brt": "23/12/2026 07:33 BRT",
-  "emissao_grade_utc": "2026-12-23T10:27:00Z",
-  "emissao_grade_brt": "23/12/2026 07:27 BRT",
-  "idade_horas": 0.1,
+  "atualizado_em_utc": "2026-12-23T11:30:36Z",
+  "atualizado_em_brt": "23/12/2026 08:30 BRT",
+  "emissao_grade_utc": "2026-12-23T11:03:00Z",
+  "emissao_grade_brt": "23/12/2026 08:03 BRT",
+  "idade_horas": 0.5,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -161,9 +161,9 @@
       "dia": 0,
       "rotulo": "Hoje (D0)",
       "data_previsao": "2026-12-23",
-      "ultima_atualizacao_utc": "2026-12-23T10:07:00Z",
-      "ultima_atualizacao_brt": "23/12/2026 07:07 BRT",
-      "nruntimes": 7,
+      "ultima_atualizacao_utc": "2026-12-23T11:02:00Z",
+      "ultima_atualizacao_brt": "23/12/2026 08:02 BRT",
+      "nruntimes": 6,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -397,9 +397,9 @@
       "dia": 1,
       "rotulo": "Amanhã (D+1)",
       "data_previsao": "2026-12-24",
-      "ultima_atualizacao_utc": "2026-12-23T10:17:00Z",
-      "ultima_atualizacao_brt": "23/12/2026 07:17 BRT",
-      "nruntimes": 18,
+      "ultima_atualizacao_utc": "2026-12-23T11:03:00Z",
+      "ultima_atualizacao_brt": "23/12/2026 08:03 BRT",
+      "nruntimes": 19,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -869,9 +869,9 @@
       "dia": 3,
       "rotulo": "Em 3 dias (D+3)",
       "data_previsao": "2026-12-26",
-      "ultima_atualizacao_utc": "2026-12-23T10:27:00Z",
-      "ultima_atualizacao_brt": "23/12/2026 07:27 BRT",
-      "nruntimes": 4,
+      "ultima_atualizacao_utc": "2026-12-23T10:51:00Z",
+      "ultima_atualizacao_brt": "23/12/2026 07:51 BRT",
+      "nruntimes": 5,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -1110,7 +1110,7 @@
       "cemaden_rj_geologico": "MODERADO",
       "cemaden_rj_hidrologico": "ALTO",
       "cemaden_nacional_geologico": "MODERADO",
-      "rio_jundia_cota": "1.43 m",
+      "rio_jundia_cota": "1.42 m",
       "rio_jundia_status": "VIGILÂNCIA",
       "chuva_acumulada_24h_max_mm": 0.0,
       "chuva_prevista_hoje_mm": null,
