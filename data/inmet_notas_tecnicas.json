@@ -3,9 +3,9 @@
   "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
   "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
-  "atualizado_em_utc": "2026-12-23T14:33:29Z",
-  "atualizado_em_brt": "23/12/2026 11:33 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-23T14:33:29Z",
+  "atualizado_em_utc": "2026-12-23T16:05:29Z",
+  "atualizado_em_brt": "23/12/2026 13:05 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-23T16:05:29Z",
   "ultima_publicacao_utc": "2026-12-21T18:56:15Z",
   "idade_horas": 0.0,
   "status_coleta": "ok",
@@ -130,9 +130,11 @@
   "informativo_vigente": null,
   "cruzamento_portal": {
     "disponivel": true,
-    "avisos_inmet_ativos_ro": [],
+    "avisos_inmet_ativos_ro": [
+      "Onda de Calor (Grande Perigo)"
+    ],
     "chuva_consenso_hoje_mm": 0.6,
-    "texto": "No momento não há aviso severo ativo do INMET diretamente sobre Rio das Ostras. O consenso VIME/modelos do portal indica cerca de 0.6 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto do informativo semanal."
+    "texto": "Há aviso(s) vigente(s) do INMET para Rio das Ostras (Onda de Calor (Grande Perigo)), coerente(s) com o padrão descrito no informativo (Informativo Meteorológico Semanal). O consenso VIME/modelos do portal indica cerca de 0.6 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto do informativo semanal."
   },
   "painel_enos": {
     "disponivel": true,
