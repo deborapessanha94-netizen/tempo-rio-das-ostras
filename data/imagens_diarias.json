@@ -5,16 +5,16 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "23/12/2026 às 08:46 BRT",
-  "atualizado_em_utc": "2026-12-23T11:46:08Z",
+  "atualizado_em_brt": "23/12/2026 às 11:36 BRT",
+  "atualizado_em_utc": "2026-12-23T14:36:26Z",
   "boletim_emissao": "23/12/2026 às 08:39h",
   "data_alvo_iso": "2026-12-23",
   "data_alvo_br": "23/12/2026",
   "dia_semana": "Quarta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
-  "total_imagens": 28,
+  "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-23_06h_INMET_2026122212.png_b359c3ab_chm51e58b_63cc52_14e1ba4b",
+    "diario_06_18": "dia_v6_2026-12-23_06h_INMET_2026122212.png_b359c3ab_chm51e58b_d61ab1_14e1ba4b",
     "semanal_domingo": "sem_v3_2026-12-23_d7d40b420d30",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
@@ -25,7 +25,7 @@
   },
   "status_fontes": {
     "diario_gerado": true,
-    "inmet_ativos": 0,
+    "inmet_ativos": 1,
     "marinha_delta_ativos": 0,
     "carta_sinotica_gerada": true,
     "acumulados_gerado": true,
@@ -67,6 +67,25 @@
       "tamanho_bytes": 738756,
       "thumb_rel": "img/imagens_diarias/thumbs/diario_atual.webp",
       "thumb_bytes": 112490
+    },
+    {
+      "id": "inmet_56816",
+      "categoria": "inmet",
+      "titulo": "Alerta INMET — Onda de calor (Grande Perigo)",
+      "subtitulo": "Início: 23/12/2026 09:00 · Válido até 28/12/2026 23:59",
+      "fonte": "INMET - Avisos",
+      "severidade": "Grande Perigo",
+      "aviso_codigo": "56816",
+      "download_filename": "INMET_56816_23_12_2026.png",
+      "largura": 3375,
+      "altura": 6000,
+      "texto_resumo": "INMET publica aviso (alerta vermelho) de onda de calor iniciando em: 23/12/2026 09:00. Risco à saúde. Válido até 28/12/2026 23:59.",
+      "grupo": "diario_06_18",
+      "formato": "story",
+      "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
+      "tamanho_bytes": 2610509,
+      "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
+      "thumb_bytes": 71618
     },
     {
       "id": "sensacao_termica_amanha",
@@ -118,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 13,0 km/h e maior rajada de 16,6 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 490533,
+      "tamanho_bytes": 487964,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57404
+      "thumb_bytes": 57332
     },
     {
       "id": "acumulados_24h",
@@ -135,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2152210,
+      "tamanho_bytes": 2150166,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89984
+      "thumb_bytes": 89932
     },
     {
       "id": "carta_sinotica_01",
@@ -235,11 +254,11 @@
       "download_filename": "CARROSSEL_02_TERMODINAMICA_23_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 50 a 55 mm aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 1500 a 2000 J/kg, Índice K 35, Showalter mínimo de -3.5°C e nebulosidade média de 39% — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Nível 1 para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos em superfície e rajadas moderadas de até 48 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,43 m (Status: Vigilância, ocupação de calha em 50% e ampla margem de segurança de 1,41 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 50 a 55 mm aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 1500 a 2000 J/kg, Índice K 35, Showalter mínimo de -3.5°C e nebulosidade média de 39% — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Nível 1 para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos em superfície e rajadas moderadas de até 48 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,42 m (Status: Vigilância, ocupação de calha em 50% e ampla margem de segurança de 1,42 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 809179,
+      "tamanho_bytes": 809337,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 152642
+      "thumb_bytes": 152682
     },
     {
       "id": "post_modelagem_03",
@@ -305,9 +324,9 @@
       "altura": 4219,
       "texto_resumo": "**Chegada oficial:** o verão começa em 21/12/2026 às 17h50 e segue até 20/03/2027 às 17h25. Com dias mais longos e maior radiação solar, a estação em Rio das Ostras traz calor intenso, alto índice UV e pancadas de chuva com trovoadas, sobretudo entre a tarde e a noite. **Cenário da estação:** espere tardes muito quentes e abafadas intercaladas com mudanças rápidas no tempo. Sob influência de **El Niño**, o prognóstico INMET/INPE aponta temperaturas até +2,0°C acima da média e chuvas acima da média no Sudeste/RJ, com possibilidade de episódios de ZCAS. **Dicas de saúde e bem-estar:** hidrate-se ao longo de todo o dia, evite exercícios físicos ao ar livre entre **11h e 15h**, use protetor solar, óculos escuros e roupas leves, e redobre o cuidado com crianças, idosos e animais nos dias de sensação térmica elevada. **Orientações na cidade e na orla:** ao sinal de trovoadas, saia imediatamente da praia e de áreas abertas; não enfrente ruas alagadas e acompanhe o nível do Rio Jundiá e os alertas do portal. Em emergências, acione a Defesa Civil (199) ou os Bombeiros (193).",
       "arquivo_rel": "img/imagens_diarias/mudanca_estacao_post.png",
-      "tamanho_bytes": 632322,
+      "tamanho_bytes": 650011,
       "thumb_rel": "img/imagens_diarias/thumbs/mudanca_estacao_post.webp",
-      "thumb_bytes": 126544
+      "thumb_bytes": 111374
     },
     {
       "id": "mudanca_estacao_story",
@@ -322,9 +341,9 @@
       "altura": 6000,
       "texto_resumo": "**Chegada oficial:** o verão começa em 21/12/2026 às 17h50 e segue até 20/03/2027 às 17h25. Com dias mais longos e maior radiação solar, a estação em Rio das Ostras traz calor intenso, alto índice UV e pancadas de chuva com trovoadas, sobretudo entre a tarde e a noite. **Cenário da estação:** espere tardes muito quentes e abafadas intercaladas com mudanças rápidas no tempo. Sob influência de **El Niño**, o prognóstico INMET/INPE aponta temperaturas até +2,0°C acima da média e chuvas acima da média no Sudeste/RJ, com possibilidade de episódios de ZCAS. **Dicas de saúde e bem-estar:** hidrate-se ao longo de todo o dia, evite exercícios físicos ao ar livre entre **11h e 15h**, use protetor solar, óculos escuros e roupas leves, e redobre o cuidado com crianças, idosos e animais nos dias de sensação térmica elevada. **Orientações na cidade e na orla:** ao sinal de trovoadas, saia imediatamente da praia e de áreas abertas; não enfrente ruas alagadas e acompanhe o nível do Rio Jundiá e os alertas do portal. Em emergências, acione a Defesa Civil (199) ou os Bombeiros (193).",
       "arquivo_rel": "img/imagens_diarias/mudanca_estacao_story.png",
-      "tamanho_bytes": 739522,
+      "tamanho_bytes": 768289,
       "thumb_rel": "img/imagens_diarias/thumbs/mudanca_estacao_story.webp",
-      "thumb_bytes": 162712
+      "thumb_bytes": 140084
     },
     {
       "id": "nota_tecnica_post",
@@ -337,11 +356,11 @@
       "download_filename": "INFORMATIVO_INMET_POST_21-12-2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Validade / Cenário: Previsão de Tempo (21/12/2026 a 28/12/2026). Regiões citadas: Rio de Janeiro (RJ), Região Sudeste, Região Sul. na Região Sudeste, os acumulados podem alcançar 50 mm no extremo sul de São Paulo. No Nordeste e em grande parte do Centro- Oeste, a previsão indica volumes predominantemente baixos e distribuição irregular das chuvas, com áreas de precipitação inexpressiva, especialmente no sertão nordestino e em setores do interior do país. Na Região Sudeste, as temperaturas mínimas ficam abaixo dos 16 °C na serra da Mantiqueira, e abaixo de 18 °C no Vale do Jequitinhonha. Para Rio das Ostras e região: trata-se de referência oficial de escala regional (Informativo do INMET); acompanhe a previsão diária e os avisos vigentes no portal para o detalhamento hora a hora.",
+      "texto_resumo": "Validade / Cenário: Previsão de Tempo (21/12/2026 a 28/12/2026). Regiões citadas: Rio de Janeiro (RJ), Região Sudeste, Região Sul. na Região Sudeste, os acumulados podem alcançar 50 mm no extremo sul de São Paulo. No Nordeste e em grande parte do Centro- Oeste, a previsão indica volumes predominantemente baixos e distribuição irregular das chuvas, com áreas de precipitação inexpressiva, especialmente no sertão nordestino e em setores do interior do país. Na Região Sudeste, as temperaturas mínimas ficam abaixo dos 16 °C na serra da Mantiqueira, e abaixo de 18 °C no Vale do Jequitinhonha. Cruzamento local: No momento não há aviso severo ativo do INMET diretamente sobre Rio das Ostras. O consenso VIME/modelos do portal indica cerca de 0.6 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto do informativo semanal.",
       "arquivo_rel": "img/imagens_diarias/nota_tecnica_post.png",
-      "tamanho_bytes": 588200,
+      "tamanho_bytes": 620335,
       "thumb_rel": "img/imagens_diarias/thumbs/nota_tecnica_post.webp",
-      "thumb_bytes": 93542
+      "thumb_bytes": 98778
     },
     {
       "id": "nota_tecnica_story",
@@ -354,11 +373,11 @@
       "download_filename": "INFORMATIVO_INMET_STORY_21-12-2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Validade / Cenário: Previsão de Tempo (21/12/2026 a 28/12/2026). Regiões citadas: Rio de Janeiro (RJ), Região Sudeste, Região Sul. na Região Sudeste, os acumulados podem alcançar 50 mm no extremo sul de São Paulo. No Nordeste e em grande parte do Centro- Oeste, a previsão indica volumes predominantemente baixos e distribuição irregular das chuvas, com áreas de precipitação inexpressiva, especialmente no sertão nordestino e em setores do interior do país. Na Região Sudeste, as temperaturas mínimas ficam abaixo dos 16 °C na serra da Mantiqueira, e abaixo de 18 °C no Vale do Jequitinhonha. Para Rio das Ostras e região: trata-se de referência oficial de escala regional (Informativo do INMET); acompanhe a previsão diária e os avisos vigentes no portal para o detalhamento hora a hora.",
+      "texto_resumo": "Validade / Cenário: Previsão de Tempo (21/12/2026 a 28/12/2026). Regiões citadas: Rio de Janeiro (RJ), Região Sudeste, Região Sul. na Região Sudeste, os acumulados podem alcançar 50 mm no extremo sul de São Paulo. No Nordeste e em grande parte do Centro- Oeste, a previsão indica volumes predominantemente baixos e distribuição irregular das chuvas, com áreas de precipitação inexpressiva, especialmente no sertão nordestino e em setores do interior do país. Na Região Sudeste, as temperaturas mínimas ficam abaixo dos 16 °C na serra da Mantiqueira, e abaixo de 18 °C no Vale do Jequitinhonha. Cruzamento local: No momento não há aviso severo ativo do INMET diretamente sobre Rio das Ostras. O consenso VIME/modelos do portal indica cerca de 0.6 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto do informativo semanal.",
       "arquivo_rel": "img/imagens_diarias/nota_tecnica_story.png",
-      "tamanho_bytes": 723739,
+      "tamanho_bytes": 755844,
       "thumb_rel": "img/imagens_diarias/thumbs/nota_tecnica_story.webp",
-      "thumb_bytes": 118744
+      "thumb_bytes": 124916
     },
     {
       "id": "elnino_mensal",
@@ -373,9 +392,9 @@
       "altura": 4219,
       "texto_resumo": "O monitoramento conjunto do INMET, INPE e NOAA/CPC confirma a fase atual de El Niño no Oceano Pacífico Equatorial, com anomalia de temperatura da superfície do mar de +2,29°C na região Niño 3.4. A tendência probabilística aponta intensidade forte (1,5 °C a 2,0 °C) com 32% de chance de intensidade muito forte (> 2,0 °C) no próximo trimestre (RONI/NOAA-INMET). **Para o Sudeste e Rio de Janeiro:** a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais. Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C. **Monitoramento CPTEC/INPE (Novembro/2026 · Rio das Ostras):** anomalia de chuva de -44,8 mm (-25%), Tmáx -0,1°C e Tmín +1,1°C frente à normal histórica. **Importante:** tendência climática não é previsão do dia; acompanhe os boletins diários do portal.",
       "arquivo_rel": "img/imagens_diarias/elnino_post.png",
-      "tamanho_bytes": 700924,
+      "tamanho_bytes": 716261,
       "thumb_rel": "img/imagens_diarias/thumbs/elnino_post.webp",
-      "thumb_bytes": 143634
+      "thumb_bytes": 119374
     },
     {
       "id": "elnino_mensal_story",
@@ -390,9 +409,9 @@
       "altura": 6000,
       "texto_resumo": "O monitoramento conjunto do INMET, INPE e NOAA/CPC confirma a fase atual de El Niño no Oceano Pacífico Equatorial, com anomalia de temperatura da superfície do mar de +2,29°C na região Niño 3.4. A tendência probabilística aponta intensidade forte (1,5 °C a 2,0 °C) com 32% de chance de intensidade muito forte (> 2,0 °C) no próximo trimestre (RONI/NOAA-INMET). **Para o Sudeste e Rio de Janeiro:** a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais. Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C. **Monitoramento CPTEC/INPE (Novembro/2026 · Rio das Ostras):** anomalia de chuva de -44,8 mm (-25%), Tmáx -0,1°C e Tmín +1,1°C frente à normal histórica. **Importante:** tendência climática não é previsão do dia; acompanhe os boletins diários do portal.",
       "arquivo_rel": "img/imagens_diarias/elnino_story.png",
-      "tamanho_bytes": 818549,
+      "tamanho_bytes": 840732,
       "thumb_rel": "img/imagens_diarias/thumbs/elnino_story.webp",
-      "thumb_bytes": 177392
+      "thumb_bytes": 143002
     },
     {
       "id": "destaques_mes_post",
@@ -407,9 +426,9 @@
       "altura": 4219,
       "texto_resumo": "**Rio das Ostras (30/30 dias completos):** a rede local monitorada pelo portal acumulou média de 208,3 mm em 25 dias com chuva, com pico mensal de **291,3 mm** em Rocha Leão / REBIO União. Dia mais chuvoso: 16/11/2026 (23,8 mm na média / 40,9 mm máx). **Extremos registrados na cidade:** temperaturas entre 17,6°C e 34,0°C; rajada máxima de **73,4 km/h em 07/11/2026 às 17:00 (Praia da Tartaruga)**; série mensal completa do Rio Jundiá não disponível neste fechamento (sem estimativa). Sistemas atuantes em Novembro/2026 (30 dias): Alta Subtropical do Atlântico Sul (ASAS) (9 dias); Cavado Costeiro / Instabilidade Local (8 dias); Passagem de Frente Fria / Sistema Frontal (7 dias); Cavado Costeiro / Convergência de Umidade (5 dias); Circulação Marítima Pós-Frontal (SE/S) (1 dia). **Anomalia Climática CPTEC/INPE (Novembro/2026 · célula Rio das Ostras):** chuva de -44,8 mm (-25,3% sobre a normal 1998–2024), Tmáx -0,1°C e Tmín +1,1°C (normal 2000–2023). Balanço climático mensal (não é previsão do dia). **Balanço oficial INMET (08/12/2026):** Na Região Sudeste, predominaram volumes superiores a 200 mm na região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado do Rio de Janeiro. A distribuição das chuvas foi influenciada pelo canal de umidade vindo da Amazônia, sistema frontal e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos.",
       "arquivo_rel": "img/imagens_diarias/destaques_mes_post.png",
-      "tamanho_bytes": 814705,
+      "tamanho_bytes": 833975,
       "thumb_rel": "img/imagens_diarias/thumbs/destaques_mes_post.webp",
-      "thumb_bytes": 169302
+      "thumb_bytes": 140874
     },
     {
       "id": "destaques_mes_story",
@@ -424,9 +443,9 @@
       "altura": 6000,
       "texto_resumo": "**Rio das Ostras (30/30 dias completos):** a rede local monitorada pelo portal acumulou média de 208,3 mm em 25 dias com chuva, com pico mensal de **291,3 mm** em Rocha Leão / REBIO União. Dia mais chuvoso: 16/11/2026 (23,8 mm na média / 40,9 mm máx). **Extremos registrados na cidade:** temperaturas entre 17,6°C e 34,0°C; rajada máxima de **73,4 km/h em 07/11/2026 às 17:00 (Praia da Tartaruga)**; série mensal completa do Rio Jundiá não disponível neste fechamento (sem estimativa). Sistemas atuantes em Novembro/2026 (30 dias): Alta Subtropical do Atlântico Sul (ASAS) (9 dias); Cavado Costeiro / Instabilidade Local (8 dias); Passagem de Frente Fria / Sistema Frontal (7 dias); Cavado Costeiro / Convergência de Umidade (5 dias); Circulação Marítima Pós-Frontal (SE/S) (1 dia). **Anomalia Climática CPTEC/INPE (Novembro/2026 · célula Rio das Ostras):** chuva de -44,8 mm (-25,3% sobre a normal 1998–2024), Tmáx -0,1°C e Tmín +1,1°C (normal 2000–2023). Balanço climático mensal (não é previsão do dia). **Balanço oficial INMET (08/12/2026):** Na Região Sudeste, predominaram volumes superiores a 200 mm na região, com anomalias positivas acima de 100 mm, entre o Sul de Minas e o estado do Rio de Janeiro. A distribuição das chuvas foi influenciada pelo canal de umidade vindo da Amazônia, sistema frontal e cavados, que favoreceu a formação de áreas de instabilidade e contribuíram para os acumulados expressivos.",
       "arquivo_rel": "img/imagens_diarias/destaques_mes_story.png",
-      "tamanho_bytes": 991463,
+      "tamanho_bytes": 1017067,
       "thumb_rel": "img/imagens_diarias/thumbs/destaques_mes_story.webp",
-      "thumb_bytes": 218308
+      "thumb_bytes": 177318
     },
     {
       "id": "canal_whatsapp_story",
@@ -441,9 +460,9 @@
       "altura": 6000,
       "texto_resumo": "Siga o canal oficial TEMPO em Rio das Ostras no WhatsApp e receba alertas, previsão diária e monitoramento em tempo real: https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I",
       "arquivo_rel": "img/imagens_diarias/story_canal_whatsapp.png",
-      "tamanho_bytes": 2959687,
+      "tamanho_bytes": 2988088,
       "thumb_rel": "img/imagens_diarias/thumbs/story_canal_whatsapp.webp",
-      "thumb_bytes": 76378
+      "thumb_bytes": 81776
     },
     {
       "id": "canal_whatsapp_post",
@@ -458,9 +477,9 @@
       "altura": 4219,
       "texto_resumo": "Siga o canal oficial TEMPO em Rio das Ostras no WhatsApp e receba alertas, previsão diária e monitoramento em tempo real: https://whatsapp.com/channel/0029VbEgoPeIt5rwfpbUYI1I",
       "arquivo_rel": "img/imagens_diarias/post_canal_whatsapp.png",
-      "tamanho_bytes": 3504344,
+      "tamanho_bytes": 3545622,
       "thumb_rel": "img/imagens_diarias/thumbs/post_canal_whatsapp.webp",
-      "thumb_bytes": 57176
+      "thumb_bytes": 61896
     },
     {
       "id": "encerramento_azul",
@@ -475,9 +494,9 @@
       "altura": 4219,
       "texto_resumo": "Curte, comenta e compartilha.",
       "arquivo_rel": "img/imagens_diarias/post_encerramento_azul.png",
-      "tamanho_bytes": 347567,
+      "tamanho_bytes": 345036,
       "thumb_rel": "img/imagens_diarias/thumbs/post_encerramento_azul.webp",
-      "thumb_bytes": 18744
+      "thumb_bytes": 18762
     },
     {
       "id": "encerramento_branco",
@@ -492,9 +511,9 @@
       "altura": 4219,
       "texto_resumo": "Curte, comenta e compartilha.",
       "arquivo_rel": "img/imagens_diarias/post_encerramento_branco.png",
-      "tamanho_bytes": 319014,
+      "tamanho_bytes": 318484,
       "thumb_rel": "img/imagens_diarias/thumbs/post_encerramento_branco.webp",
-      "thumb_bytes": 18544
+      "thumb_bytes": 18550
     },
     {
       "id": "informativo_fontes",
@@ -509,9 +528,9 @@
       "altura": 4219,
       "texto_resumo": "TODAS as previsões e dados compartilhados pela página são exclusivamente retirados dos sites oficiais: INMET, CPTEC, CHM (Marinha), CEMADEN e INEA.",
       "arquivo_rel": "img/imagens_diarias/post_informativo_fontes.png",
-      "tamanho_bytes": 484038,
+      "tamanho_bytes": 494721,
       "thumb_rel": "img/imagens_diarias/thumbs/post_informativo_fontes.webp",
-      "thumb_bytes": 81132
+      "thumb_bytes": 81188
     },
     {
       "id": "cartao_portal",
@@ -526,7 +545,7 @@
       "altura": 1800,
       "texto_resumo": "PREVISÃO DO TEMPO — Monitoramento e Análises Atmosféricas • @tempoemriodasostras • @tempoemro",
       "arquivo_rel": "img/imagens_diarias/cartao_portal.png",
-      "tamanho_bytes": 606133,
+      "tamanho_bytes": 610326,
       "thumb_rel": "img/imagens_diarias/thumbs/cartao_portal.webp",
       "thumb_bytes": 16202
     }
