@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "22/12/2026 19h30min",
-  "coletado_em_brt": "22/12/2026 19:33",
-  "coletado_em_utc": "2026-12-22T22:33:07.144647+00:00",
+  "rindat_atualizacao": "22/12/2026 21h15min",
+  "coletado_em_brt": "22/12/2026 21:29",
+  "coletado_em_utc": "2026-12-23T00:29:27.473267+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -37,21 +37,13 @@
     "cobertura_60min_50km_pct": 0.0,
     "cobertura_60min_100km_pct": 0.0
   },
-  "foco_mais_proximo_15min": {
-    "dist_km": 151.3,
-    "direcao": "WSW",
-    "azimute": 238.4,
-    "lat": -23.2338,
-    "lon": -43.2065,
-    "janela": "Últimos 15 min",
-    "referencia": "Araruama"
-  },
+  "foco_mais_proximo_15min": null,
   "foco_mais_proximo_60min": {
-    "dist_km": 139.4,
+    "dist_km": 149.2,
     "direcao": "W",
-    "azimute": 263.3,
-    "lat": -22.6672,
-    "lon": -43.2944,
+    "azimute": 261.1,
+    "lat": -22.7281,
+    "lon": -43.3823,
     "janela": "Última hora",
     "referencia": "Nova Friburgo"
   },
@@ -68,9 +60,9 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 151.3,
-      "mais_proximo_dir": "WSW",
-      "mais_proximo_ref": "Araruama"
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null
     },
     {
       "id": "15_30",
@@ -84,9 +76,9 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 153.1,
-      "mais_proximo_dir": "WSW",
-      "mais_proximo_ref": "Araruama"
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null
     },
     {
       "id": "30_45",
@@ -100,9 +92,9 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 163.4,
-      "mais_proximo_dir": "WSW",
-      "mais_proximo_ref": "Silva Jardim"
+      "mais_proximo_km": 149.2,
+      "mais_proximo_dir": "W",
+      "mais_proximo_ref": "Nova Friburgo"
     },
     {
       "id": "45_60",
@@ -116,7 +108,7 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 139.4,
+      "mais_proximo_km": 149.2,
       "mais_proximo_dir": "W",
       "mais_proximo_ref": "Nova Friburgo"
     }
@@ -286,7 +278,7 @@
     "menor_distancia_hora": "14:45",
     "primeiro_registro_ativo": "14:30",
     "ultimo_registro_ativo": "16:15",
-    "total_leituras": 9,
+    "total_leituras": 10,
     "leituras_com_raios": 3
   },
   "historico_hoje": [
@@ -455,6 +447,23 @@
       "mais_proximo_dir": "WSW",
       "mais_proximo_ref": "Araruama",
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-22",
+      "data_br": "22/12/2026",
+      "hora_brt": "21:15",
+      "rindat_atualizacao": "22/12/2026 21h15min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Sem atividade",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 149.2,
+      "mais_proximo_dir": "W",
+      "mais_proximo_ref": "Nova Friburgo",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -476,7 +485,7 @@
       "menor_distancia_hora": "14:45",
       "primeiro_registro_ativo": "14:30",
       "ultimo_registro_ativo": "16:15",
-      "total_leituras": 9,
+      "total_leituras": 10,
       "leituras_com_raios": 3
     },
     {

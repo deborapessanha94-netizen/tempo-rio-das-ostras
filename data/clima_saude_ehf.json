@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "22/12/2026",
     "previsao_ate_iso": "2026-12-26",
     "previsao_ate_br": "26/12/2026",
-    "resolvido_em_utc": "2026-12-22T21:30:04.752Z",
+    "resolvido_em_utc": "2026-12-23T00:30:06.610Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-22T22:15:20Z",
-  "atualizado_em_brt": "22/12/2026 19:15 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-22T22:15:20Z",
-  "idade_horas": 0.8,
+  "atualizado_em_utc": "2026-12-23T00:40:52Z",
+  "atualizado_em_brt": "22/12/2026 21:40 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-23T00:40:52Z",
+  "idade_horas": 0.2,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -55,7 +55,7 @@
     "tmean_c": 28.15,
     "tmax_c": 32.7,
     "regime": "operacional",
-    "eh_hoje_painel": true,
+    "eh_hoje_painel": false,
     "eh_previsao": true
   },
   "proximos_dias": [
@@ -74,16 +74,16 @@
       "tmean_c": 28.15,
       "tmax_c": 32.7,
       "regime": "operacional",
-      "eh_hoje_painel": true,
+      "eh_hoje_painel": false,
       "eh_previsao": true
     },
     {
       "data_iso": "2026-12-23",
       "data_br": "23/12/2026",
       "ehf": 2.18,
-      "ratio_ehf99": 0.233,
-      "ehi_sig": null,
-      "ehi_accl": null,
+      "ratio_ehf99": 0.376,
+      "ehi_sig": 0.65,
+      "ehi_accl": 3.35,
       "severidade_codigo": "Normal",
       "severidade_label": "Sem excesso",
       "severidade_cor": "#D6EDC4",
@@ -92,7 +92,7 @@
       "tmean_c": 30.05,
       "tmax_c": 35.4,
       "regime": "operacional",
-      "eh_hoje_painel": false,
+      "eh_hoje_painel": true,
       "eh_previsao": true
     },
     {
@@ -290,7 +290,7 @@
     "disponivel": true,
     "sensacao_termica_hoje_max_c": 46.4,
     "sensacao_termica_prox_max_c": 46.4,
-    "cor_nivel_hoje": "Calor 5 — Calor Extremo",
+    "cor_nivel_hoje": "Calor 4 — Calor Muito Alto",
     "avisos_onda_calor_inmet": [],
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
@@ -299,7 +299,7 @@
       "tmax_3d_media_c": 35.0
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 46°C (Calor 5 — Calor Extremo) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 25/12/2026 (EHF 5.45). Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
+    "texto": "Hoje a sensação térmica/IC local chega a 46°C (Calor 4 — Calor Muito Alto) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 25/12/2026 (EHF 5.45). Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -319,8 +319,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-22T22:15:20Z",
-    "ultima_verificacao_brt": "22/12/2026 19:15 BRT",
+    "ultima_verificacao_utc": "2026-12-23T00:40:52Z",
+    "ultima_verificacao_brt": "22/12/2026 21:40 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
