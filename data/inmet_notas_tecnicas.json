@@ -3,26 +3,26 @@
   "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
   "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
-  "atualizado_em_utc": "2026-12-23T03:01:42Z",
-  "atualizado_em_brt": "23/12/2026 00:01 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-23T03:01:42Z",
+  "atualizado_em_utc": "2026-12-23T03:16:07Z",
+  "atualizado_em_brt": "23/12/2026 00:16 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-23T03:16:07Z",
   "ultima_publicacao_utc": "2026-12-21T18:56:15Z",
   "idade_horas": 0.0,
   "status_coleta": "ok",
   "desatualizado": false,
-  "rota_usada": "proxy",
+  "rota_usada": "direto",
   "erro_coleta": null,
   "status_fontes_editorial": {
     "notas_tecnicas": {
       "status": "ok",
-      "rota": "proxy",
+      "rota": "direto",
       "erro": null,
       "total_ano_atual_portal": 22,
       "total_coletados": 12
     },
     "informativos": {
       "status": "ok",
-      "rota": "proxy",
+      "rota": "direto",
       "erro": null,
       "total_ano_atual_portal": 51,
       "total_coletados": 6

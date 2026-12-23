@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2026-12-23 00:02:50",
+  "atualizacao": "2026-12-23 00:17:46",
   "total_estacoes": 8,
   "total_pluviometricas": 7,
   "total_hidrologicas": 1,
@@ -38,15 +38,15 @@
     "alerta_maximo_pct": 50.0,
     "status_rio": "VIGILÂNCIA",
     "tendencia_rio": "Estável",
-    "ultima_leitura": "22/12/2026 23:30",
+    "ultima_leitura": "23/12/2026 00:00",
     "online": true,
     "chuva_hoje": 0.0,
     "inicio_chuva_hoje": null,
     "chuva_pluvio_1h": 0.0,
     "chuva_pluvio_4h": 0.0,
     "chuva_pluvio_24h": 0.0,
-    "chuva_pluvio_96h": 0.0,
-    "chuva_pluvio_30d": 0.0,
+    "chuva_pluvio_96h": 7.6,
+    "chuva_pluvio_30d": 189.0,
     "ranking": null
   },
   "estacoes_pluviometricas": [
@@ -60,183 +60,57 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA6",
       "lat": -22.527074,
       "lon": -41.957646,
-      "temp_atual": 27.7,
-      "sensacao_atual": 32.5,
-      "temp_max_hoje": 34.0,
-      "hora_temp_max_hoje": "14:24",
-      "temp_min_hoje": 25.1,
-      "hora_temp_min_hoje": "03:54",
-      "temp_media_hoje": 29.4,
-      "sensacao_max_hoje": 46.6,
-      "hora_sensacao_max_hoje": "13:49",
-      "sensacao_min_hoje": 26.2,
-      "hora_sensacao_min_hoje": "03:54",
+      "temp_atual": 27.0,
+      "sensacao_atual": 30.9,
+      "temp_max_hoje": 27.2,
+      "hora_temp_max_hoje": "00:04",
+      "temp_min_hoje": 27.0,
+      "hora_temp_min_hoje": "00:17",
+      "temp_media_hoje": 27.2,
+      "sensacao_max_hoje": 31.5,
+      "hora_sensacao_max_hoje": "00:04",
+      "sensacao_min_hoje": 30.9,
+      "hora_sensacao_min_hoje": "00:17",
       "temp_max_24h": 34.0,
-      "hora_temp_max_24h": "14:24",
+      "hora_temp_max_24h": "22/12 14:59",
       "temp_min_24h": 25.1,
-      "hora_temp_min_24h": "03:54",
+      "hora_temp_min_24h": "22/12 03:59",
       "sensacao_max_24h": 46.6,
-      "hora_sensacao_max_24h": "13:49",
+      "hora_sensacao_max_24h": "22/12 13:59",
       "sensacao_min_24h": 26.2,
-      "hora_sensacao_min_24h": "03:54",
+      "hora_sensacao_min_24h": "22/12 03:59",
       "temp_curva_hoje": [
         {
           "hora": "00:00",
-          "temp": 26.1,
-          "temp_max": 26.2,
-          "temp_min": 25.9
-        },
-        {
-          "hora": "01:00",
-          "temp": 25.9,
-          "temp_max": 26.0,
-          "temp_min": 25.8
-        },
-        {
-          "hora": "02:00",
-          "temp": 25.6,
-          "temp_max": 25.8,
-          "temp_min": 25.3
-        },
-        {
-          "hora": "03:00",
-          "temp": 25.2,
-          "temp_max": 25.3,
-          "temp_min": 25.1
-        },
-        {
-          "hora": "04:00",
-          "temp": 25.1,
-          "temp_max": 25.2,
-          "temp_min": 25.1
-        },
-        {
-          "hora": "05:00",
-          "temp": 25.4,
-          "temp_max": 26.2,
-          "temp_min": 25.2
-        },
-        {
-          "hora": "06:00",
-          "temp": 27.5,
-          "temp_max": 28.7,
-          "temp_min": 26.2
-        },
-        {
-          "hora": "07:00",
-          "temp": 29.9,
-          "temp_max": 31.2,
-          "temp_min": 28.4
-        },
-        {
-          "hora": "08:00",
-          "temp": 31.8,
-          "temp_max": 32.6,
-          "temp_min": 30.5
-        },
-        {
-          "hora": "09:00",
-          "temp": 31.4,
-          "temp_max": 32.0,
-          "temp_min": 31.0
-        },
-        {
-          "hora": "10:00",
-          "temp": 31.4,
-          "temp_max": 32.2,
-          "temp_min": 30.6
-        },
-        {
-          "hora": "11:00",
-          "temp": 31.2,
-          "temp_max": 31.8,
-          "temp_min": 30.7
-        },
-        {
-          "hora": "12:00",
-          "temp": 31.6,
-          "temp_max": 32.0,
-          "temp_min": 31.1
-        },
-        {
-          "hora": "13:00",
-          "temp": 32.4,
-          "temp_max": 33.4,
-          "temp_min": 31.5
-        },
-        {
-          "hora": "14:00",
-          "temp": 33.2,
-          "temp_max": 34.0,
-          "temp_min": 32.7
-        },
-        {
-          "hora": "15:00",
-          "temp": 32.5,
-          "temp_max": 33.3,
-          "temp_min": 32.1
-        },
-        {
-          "hora": "16:00",
-          "temp": 32.4,
-          "temp_max": 33.2,
-          "temp_min": 31.8
-        },
-        {
-          "hora": "17:00",
-          "temp": 31.7,
-          "temp_max": 32.4,
-          "temp_min": 30.8
-        },
-        {
-          "hora": "18:00",
-          "temp": 30.4,
-          "temp_max": 31.3,
-          "temp_min": 29.9
-        },
-        {
-          "hora": "19:00",
-          "temp": 29.6,
-          "temp_max": 30.0,
-          "temp_min": 29.3
-        },
-        {
-          "hora": "20:00",
-          "temp": 29.8,
-          "temp_max": 30.0,
-          "temp_min": 29.4
-        },
-        {
-          "hora": "21:00",
-          "temp": 29.0,
-          "temp_max": 29.4,
-          "temp_min": 28.6
-        },
-        {
-          "hora": "22:00",
-          "temp": 28.2,
-          "temp_max": 28.6,
-          "temp_min": 28.0
-        },
-        {
-          "hora": "23:00",
-          "temp": 27.9,
-          "temp_max": 28.0,
-          "temp_min": 27.8
+          "temp": 27.2,
+          "temp_max": 27.2,
+          "temp_min": 27.1
         }
       ],
       "temp_ultimos_7d": [
         {
+          "data_iso": "2026-12-23",
+          "data_br": "23/12",
+          "temp_max": 27.2,
+          "hora_max": "00:04",
+          "temp_min": 27.0,
+          "hora_min": "00:17",
+          "sensacao_max": 31.5,
+          "hora_sens_max": "00:04",
+          "sensacao_min": 30.9,
+          "hora_sens_min": "00:17"
+        },
+        {
           "data_iso": "2026-12-22",
           "data_br": "22/12",
           "temp_max": 34.0,
-          "hora_max": "14:24",
+          "hora_max": "14:59",
           "temp_min": 25.1,
-          "hora_min": "03:54",
+          "hora_min": "03:59",
           "sensacao_max": 46.6,
-          "hora_sens_max": "13:49",
+          "hora_sens_max": "13:59",
           "sensacao_min": 26.2,
-          "hora_sens_min": "03:54"
+          "hora_sens_min": "03:59"
         },
         {
           "data_iso": "2026-12-21",
@@ -297,36 +171,24 @@
           "hora_sens_max": "09:59",
           "sensacao_min": 22.8,
           "hora_sens_min": "23:59"
-        },
-        {
-          "data_iso": "2026-12-16",
-          "data_br": "16/12",
-          "temp_max": 33.1,
-          "hora_max": "09:59",
-          "temp_min": 24.2,
-          "hora_min": "16:59",
-          "sensacao_max": 44.7,
-          "hora_sens_max": "09:59",
-          "sensacao_min": 25.2,
-          "hora_sens_min": "16:59"
         }
       ],
-      "ic_max_hoje": 46.4,
-      "hora_ic_max_hoje": "14:04",
-      "temp_pico_ic_hoje": 33.2,
-      "ur_pico_ic_hoje": 75,
-      "vento_atual": 0.2,
+      "ic_max_hoje": 31.5,
+      "hora_ic_max_hoje": "00:04",
+      "temp_pico_ic_hoje": 27.2,
+      "ur_pico_ic_hoje": 89,
+      "vento_atual": 0.3,
       "rajada_atual": 1.8,
-      "vento_dir_graus": 29,
+      "vento_dir_graus": 18,
       "vento_dir_cardinal": "NNE",
-      "vento_max_hoje": 14.8,
-      "hora_vento_max_hoje": "14:29",
-      "rajada_max_hoje": 20.1,
-      "hora_rajada_max_hoje": "14:34",
+      "vento_max_hoje": 2.6,
+      "hora_vento_max_hoje": "00:04",
+      "rajada_max_hoje": 3.5,
+      "hora_rajada_max_hoje": "00:04",
       "vento_max_24h": 14.8,
       "rajada_max_24h": 20.1,
-      "umidade_atual": 87.0,
-      "pressao_atual": 1007.01,
+      "umidade_atual": 89.0,
+      "pressao_atual": 1006.54,
       "uv_atual": 0.0,
       "radiacao_solar": 0.0,
       "chuva_hoje": 0.0,
@@ -340,7 +202,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 21.8,
-      "ultima_leitura": "2026-12-22 23:42:43",
+      "ultima_leitura": "2026-12-23 00:17:39",
       "online": true,
       "ranking": 1,
       "tipo": "pluviometrica",
@@ -356,183 +218,57 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA17",
       "lat": -22.531291,
       "lon": -41.957444,
-      "temp_atual": 27.9,
-      "sensacao_atual": 31.8,
-      "temp_max_hoje": 32.1,
-      "hora_temp_max_hoje": "14:34",
-      "temp_min_hoje": 25.5,
-      "hora_temp_min_hoje": "04:04",
-      "temp_media_hoje": 28.5,
-      "sensacao_max_hoje": 41.2,
-      "hora_sensacao_max_hoje": "14:34",
-      "sensacao_min_hoje": 26.5,
-      "hora_sensacao_min_hoje": "04:04",
+      "temp_atual": 27.3,
+      "sensacao_atual": 30.6,
+      "temp_max_hoje": 27.5,
+      "hora_temp_max_hoje": "00:04",
+      "temp_min_hoje": 27.3,
+      "hora_temp_min_hoje": "00:17",
+      "temp_media_hoje": 27.4,
+      "sensacao_max_hoje": 31.0,
+      "hora_sensacao_max_hoje": "00:04",
+      "sensacao_min_hoje": 30.6,
+      "hora_sensacao_min_hoje": "00:17",
       "temp_max_24h": 32.1,
-      "hora_temp_max_24h": "14:34",
+      "hora_temp_max_24h": "22/12 14:59",
       "temp_min_24h": 25.5,
-      "hora_temp_min_24h": "04:04",
+      "hora_temp_min_24h": "22/12 04:59",
       "sensacao_max_24h": 41.2,
-      "hora_sensacao_max_24h": "14:34",
+      "hora_sensacao_max_24h": "22/12 14:59",
       "sensacao_min_24h": 26.5,
-      "hora_sensacao_min_24h": "04:04",
+      "hora_sensacao_min_24h": "22/12 04:59",
       "temp_curva_hoje": [
         {
           "hora": "00:00",
-          "temp": 26.7,
-          "temp_max": 26.8,
-          "temp_min": 26.6
-        },
-        {
-          "hora": "01:00",
-          "temp": 26.5,
-          "temp_max": 26.7,
-          "temp_min": 26.2
-        },
-        {
-          "hora": "02:00",
-          "temp": 26.1,
-          "temp_max": 26.4,
-          "temp_min": 25.8
-        },
-        {
-          "hora": "03:00",
-          "temp": 25.7,
-          "temp_max": 25.8,
-          "temp_min": 25.6
-        },
-        {
-          "hora": "04:00",
-          "temp": 25.5,
-          "temp_max": 25.6,
-          "temp_min": 25.5
-        },
-        {
-          "hora": "05:00",
-          "temp": 25.9,
-          "temp_max": 26.8,
-          "temp_min": 25.5
-        },
-        {
-          "hora": "06:00",
-          "temp": 27.7,
-          "temp_max": 28.8,
-          "temp_min": 26.8
-        },
-        {
-          "hora": "07:00",
-          "temp": 29.5,
-          "temp_max": 30.5,
-          "temp_min": 28.6
-        },
-        {
-          "hora": "08:00",
-          "temp": 29.7,
-          "temp_max": 31.5,
-          "temp_min": 28.3
-        },
-        {
-          "hora": "09:00",
-          "temp": 28.3,
-          "temp_max": 28.6,
-          "temp_min": 28.1
-        },
-        {
-          "hora": "10:00",
-          "temp": 28.3,
-          "temp_max": 28.4,
-          "temp_min": 28.1
-        },
-        {
-          "hora": "11:00",
-          "temp": 28.2,
-          "temp_max": 28.4,
-          "temp_min": 28.1
-        },
-        {
-          "hora": "12:00",
-          "temp": 28.4,
-          "temp_max": 28.6,
-          "temp_min": 28.2
-        },
-        {
-          "hora": "13:00",
-          "temp": 28.9,
-          "temp_max": 29.6,
-          "temp_min": 28.4
-        },
-        {
-          "hora": "14:00",
-          "temp": 31.0,
-          "temp_max": 32.1,
-          "temp_min": 29.6
-        },
-        {
-          "hora": "15:00",
-          "temp": 31.2,
-          "temp_max": 31.8,
-          "temp_min": 30.8
-        },
-        {
-          "hora": "16:00",
-          "temp": 30.8,
-          "temp_max": 31.4,
-          "temp_min": 30.2
-        },
-        {
-          "hora": "17:00",
-          "temp": 29.8,
-          "temp_max": 30.1,
-          "temp_min": 29.6
-        },
-        {
-          "hora": "18:00",
-          "temp": 29.4,
-          "temp_max": 29.9,
-          "temp_min": 29.3
-        },
-        {
-          "hora": "19:00",
-          "temp": 29.6,
-          "temp_max": 30.2,
-          "temp_min": 29.0
-        },
-        {
-          "hora": "20:00",
-          "temp": 30.1,
-          "temp_max": 30.3,
-          "temp_min": 29.8
-        },
-        {
-          "hora": "21:00",
-          "temp": 29.4,
-          "temp_max": 29.8,
-          "temp_min": 28.9
-        },
-        {
-          "hora": "22:00",
-          "temp": 28.5,
-          "temp_max": 28.9,
-          "temp_min": 28.2
-        },
-        {
-          "hora": "23:00",
-          "temp": 28.1,
-          "temp_max": 28.2,
-          "temp_min": 28.0
+          "temp": 27.4,
+          "temp_max": 27.5,
+          "temp_min": 27.4
         }
       ],
       "temp_ultimos_7d": [
         {
+          "data_iso": "2026-12-23",
+          "data_br": "23/12",
+          "temp_max": 27.5,
+          "hora_max": "00:04",
+          "temp_min": 27.3,
+          "hora_min": "00:17",
+          "sensacao_max": 31.0,
+          "hora_sens_max": "00:04",
+          "sensacao_min": 30.6,
+          "hora_sens_min": "00:17"
+        },
+        {
           "data_iso": "2026-12-22",
           "data_br": "22/12",
           "temp_max": 32.1,
-          "hora_max": "14:34",
+          "hora_max": "14:59",
           "temp_min": 25.5,
-          "hora_min": "04:04",
+          "hora_min": "04:59",
           "sensacao_max": 41.2,
-          "hora_sens_max": "14:34",
+          "hora_sens_max": "14:59",
           "sensacao_min": 26.5,
-          "hora_sens_min": "04:04"
+          "hora_sens_min": "04:59"
         },
         {
           "data_iso": "2026-12-21",
@@ -593,36 +329,24 @@
           "hora_sens_max": "07:59",
           "sensacao_min": 23.0,
           "hora_sens_min": "23:59"
-        },
-        {
-          "data_iso": "2026-12-16",
-          "data_br": "16/12",
-          "temp_max": 31.4,
-          "hora_max": "08:59",
-          "temp_min": 24.7,
-          "hora_min": "16:59",
-          "sensacao_max": 39.0,
-          "hora_sens_max": "08:59",
-          "sensacao_min": 25.5,
-          "hora_sens_min": "16:59"
         }
       ],
-      "ic_max_hoje": 40.8,
-      "hora_ic_max_hoje": "14:39",
-      "temp_pico_ic_hoje": 32.0,
-      "ur_pico_ic_hoje": 71,
-      "vento_atual": 2.5,
+      "ic_max_hoje": 30.9,
+      "hora_ic_max_hoje": "00:04",
+      "temp_pico_ic_hoje": 27.4,
+      "ur_pico_ic_hoje": 82,
+      "vento_atual": 2.9,
       "rajada_atual": 7.2,
-      "vento_dir_graus": 14,
-      "vento_dir_cardinal": "NNE",
-      "vento_max_hoje": 16.9,
-      "hora_vento_max_hoje": "10:29",
-      "rajada_max_hoje": 20.2,
-      "hora_rajada_max_hoje": "10:29",
+      "vento_dir_graus": 34,
+      "vento_dir_cardinal": "NE",
+      "vento_max_hoje": 6.8,
+      "hora_vento_max_hoje": "00:04",
+      "rajada_max_hoje": 9.4,
+      "hora_rajada_max_hoje": "00:04",
       "vento_max_24h": 16.9,
       "rajada_max_24h": 20.2,
-      "umidade_atual": 80.0,
-      "pressao_atual": 1011.89,
+      "umidade_atual": 82.0,
+      "pressao_atual": 1011.21,
       "uv_atual": 0.0,
       "radiacao_solar": 0.8,
       "chuva_hoje": 0.0,
@@ -636,7 +360,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 18.8,
-      "ultima_leitura": "2026-12-22 23:42:41",
+      "ultima_leitura": "2026-12-23 00:17:29",
       "online": true,
       "ranking": 2,
       "tipo": "pluviometrica",
@@ -670,7 +394,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 10.2,
-      "ultima_leitura": "2026-12-22 23:10:00",
+      "ultima_leitura": "2026-12-23 00:10:00",
       "online": true,
       "ranking": 3,
       "tipo": "pluviometrica",
@@ -686,183 +410,57 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA16",
       "lat": -22.440357,
       "lon": -41.953913,
-      "temp_atual": 26.5,
-      "sensacao_atual": 29.3,
-      "temp_max_hoje": 36.7,
-      "hora_temp_max_hoje": "14:04",
-      "temp_min_hoje": 23.5,
-      "hora_temp_min_hoje": "03:29",
-      "temp_media_hoje": 30.1,
-      "sensacao_max_hoje": 52.8,
-      "hora_sensacao_max_hoje": "10:09",
-      "sensacao_min_hoje": 24.4,
-      "hora_sensacao_min_hoje": "03:29",
+      "temp_atual": 25.8,
+      "sensacao_atual": 27.5,
+      "temp_max_hoje": 26.0,
+      "hora_temp_max_hoje": "00:04",
+      "temp_min_hoje": 25.8,
+      "hora_temp_min_hoje": "00:17",
+      "temp_media_hoje": 26.0,
+      "sensacao_max_hoje": 28.1,
+      "hora_sensacao_max_hoje": "00:04",
+      "sensacao_min_hoje": 27.5,
+      "hora_sensacao_min_hoje": "00:17",
       "temp_max_24h": 36.7,
-      "hora_temp_max_24h": "14:04",
+      "hora_temp_max_24h": "22/12 14:59",
       "temp_min_24h": 23.5,
-      "hora_temp_min_24h": "03:29",
+      "hora_temp_min_24h": "22/12 03:59",
       "sensacao_max_24h": 52.8,
-      "hora_sensacao_max_24h": "10:09",
+      "hora_sensacao_max_24h": "22/12 10:59",
       "sensacao_min_24h": 24.4,
-      "hora_sensacao_min_24h": "03:29",
+      "hora_sensacao_min_24h": "22/12 03:59",
       "temp_curva_hoje": [
         {
           "hora": "00:00",
-          "temp": 24.8,
-          "temp_max": 25.2,
-          "temp_min": 24.4
-        },
-        {
-          "hora": "01:00",
-          "temp": 24.2,
-          "temp_max": 24.5,
-          "temp_min": 23.9
-        },
-        {
-          "hora": "02:00",
-          "temp": 23.8,
-          "temp_max": 24.0,
-          "temp_min": 23.7
-        },
-        {
-          "hora": "03:00",
-          "temp": 23.9,
-          "temp_max": 24.6,
-          "temp_min": 23.5
-        },
-        {
-          "hora": "04:00",
-          "temp": 25.0,
-          "temp_max": 25.3,
-          "temp_min": 24.6
-        },
-        {
-          "hora": "05:00",
-          "temp": 26.1,
-          "temp_max": 26.7,
-          "temp_min": 25.3
-        },
-        {
-          "hora": "06:00",
-          "temp": 27.5,
-          "temp_max": 29.0,
-          "temp_min": 26.7
-        },
-        {
-          "hora": "07:00",
-          "temp": 30.4,
-          "temp_max": 31.8,
-          "temp_min": 29.0
-        },
-        {
-          "hora": "08:00",
-          "temp": 33.5,
-          "temp_max": 35.0,
-          "temp_min": 31.9
-        },
-        {
-          "hora": "09:00",
-          "temp": 35.1,
-          "temp_max": 36.2,
-          "temp_min": 34.3
-        },
-        {
-          "hora": "10:00",
-          "temp": 35.1,
-          "temp_max": 36.5,
-          "temp_min": 34.1
-        },
-        {
-          "hora": "11:00",
-          "temp": 34.6,
-          "temp_max": 35.2,
-          "temp_min": 33.9
-        },
-        {
-          "hora": "12:00",
-          "temp": 34.9,
-          "temp_max": 36.0,
-          "temp_min": 34.2
-        },
-        {
-          "hora": "13:00",
-          "temp": 35.7,
-          "temp_max": 36.6,
-          "temp_min": 34.8
-        },
-        {
-          "hora": "14:00",
-          "temp": 35.8,
-          "temp_max": 36.7,
-          "temp_min": 35.0
-        },
-        {
-          "hora": "15:00",
-          "temp": 34.7,
-          "temp_max": 35.5,
-          "temp_min": 33.8
-        },
-        {
-          "hora": "16:00",
-          "temp": 33.5,
-          "temp_max": 33.9,
-          "temp_min": 33.1
-        },
-        {
-          "hora": "17:00",
-          "temp": 31.8,
-          "temp_max": 33.4,
-          "temp_min": 30.7
-        },
-        {
-          "hora": "18:00",
-          "temp": 29.1,
-          "temp_max": 30.7,
-          "temp_min": 28.0
-        },
-        {
-          "hora": "19:00",
-          "temp": 28.8,
-          "temp_max": 29.7,
-          "temp_min": 27.9
-        },
-        {
-          "hora": "20:00",
-          "temp": 29.3,
-          "temp_max": 29.7,
-          "temp_min": 28.9
-        },
-        {
-          "hora": "21:00",
-          "temp": 28.7,
-          "temp_max": 28.9,
-          "temp_min": 28.4
-        },
-        {
-          "hora": "22:00",
-          "temp": 27.8,
-          "temp_max": 28.4,
-          "temp_min": 26.7
-        },
-        {
-          "hora": "23:00",
-          "temp": 26.2,
-          "temp_max": 26.7,
-          "temp_min": 25.9
+          "temp": 26.0,
+          "temp_max": 26.0,
+          "temp_min": 26.0
         }
       ],
       "temp_ultimos_7d": [
         {
+          "data_iso": "2026-12-23",
+          "data_br": "23/12",
+          "temp_max": 26.0,
+          "hora_max": "00:04",
+          "temp_min": 25.8,
+          "hora_min": "00:17",
+          "sensacao_max": 28.1,
+          "hora_sens_max": "00:04",
+          "sensacao_min": 27.5,
+          "hora_sens_min": "00:17"
+        },
+        {
           "data_iso": "2026-12-22",
           "data_br": "22/12",
           "temp_max": 36.7,
-          "hora_max": "14:04",
+          "hora_max": "14:59",
           "temp_min": 23.5,
-          "hora_min": "03:29",
+          "hora_min": "03:59",
           "sensacao_max": 52.8,
-          "hora_sens_max": "10:09",
+          "hora_sens_max": "10:59",
           "sensacao_min": 24.4,
-          "hora_sens_min": "03:29"
+          "hora_sens_min": "03:59"
         },
         {
           "data_iso": "2026-12-21",
@@ -925,22 +523,22 @@
           "hora_sens_min": "23:59"
         }
       ],
-      "ic_max_hoje": 52.0,
-      "hora_ic_max_hoje": "10:14",
-      "temp_pico_ic_hoje": 36.1,
-      "ur_pico_ic_hoje": 66,
-      "vento_atual": 3.6,
-      "rajada_atual": 3.6,
-      "vento_dir_graus": 172,
-      "vento_dir_cardinal": "S",
-      "vento_max_hoje": 13.0,
-      "hora_vento_max_hoje": "11:49",
-      "rajada_max_hoje": 16.6,
-      "hora_rajada_max_hoje": "11:39",
+      "ic_max_hoje": 28.1,
+      "hora_ic_max_hoje": "00:04",
+      "temp_pico_ic_hoje": 26.0,
+      "ur_pico_ic_hoje": 91,
+      "vento_atual": 0.0,
+      "rajada_atual": 0.0,
+      "vento_dir_graus": 325,
+      "vento_dir_cardinal": "NO",
+      "vento_max_hoje": 0.0,
+      "hora_vento_max_hoje": "00:04",
+      "rajada_max_hoje": 0.0,
+      "hora_rajada_max_hoje": "00:04",
       "vento_max_24h": 13.0,
       "rajada_max_24h": 16.6,
-      "umidade_atual": 89.0,
-      "pressao_atual": 1010.9,
+      "umidade_atual": 92.0,
+      "pressao_atual": 1010.4,
       "uv_atual": 0.0,
       "radiacao_solar": 0.0,
       "chuva_hoje": 0.0,
@@ -954,7 +552,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 6.8,
-      "ultima_leitura": "2026-12-22 23:42:49",
+      "ultima_leitura": "2026-12-23 00:17:40",
       "online": true,
       "ranking": 4,
       "tipo": "pluviometrica",
@@ -970,135 +568,75 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA15",
       "lat": -22.426845,
       "lon": -42.020862,
-      "temp_atual": 25.3,
-      "sensacao_atual": 26.3,
-      "temp_max_hoje": 36.8,
-      "hora_temp_max_hoje": "12:24",
-      "temp_min_hoje": 25.3,
-      "hora_temp_min_hoje": "23:19",
-      "temp_media_hoje": 30.8,
-      "sensacao_max_hoje": 52.8,
-      "hora_sensacao_max_hoje": "12:29",
-      "sensacao_min_hoje": 26.3,
-      "hora_sensacao_min_hoje": "23:19",
+      "temp_atual": 25.0,
+      "sensacao_atual": 26.0,
+      "temp_max_hoje": 25.0,
+      "hora_temp_max_hoje": "00:04",
+      "temp_min_hoje": 25.0,
+      "hora_temp_min_hoje": "00:04",
+      "temp_media_hoje": 25.0,
+      "sensacao_max_hoje": 26.0,
+      "hora_sensacao_max_hoje": "00:04",
+      "sensacao_min_hoje": 26.0,
+      "hora_sensacao_min_hoje": "00:04",
       "temp_max_24h": 36.8,
-      "hora_temp_max_24h": "12:24",
-      "temp_min_24h": 25.3,
-      "hora_temp_min_24h": "23:19",
+      "hora_temp_max_24h": "22/12 12:59",
+      "temp_min_24h": 25.0,
+      "hora_temp_min_24h": "00:04",
       "sensacao_max_24h": 52.8,
-      "hora_sensacao_max_24h": "12:29",
-      "sensacao_min_24h": 26.3,
-      "hora_sensacao_min_24h": "23:19",
+      "hora_sensacao_max_24h": "22/12 12:59",
+      "sensacao_min_24h": 26.0,
+      "hora_sensacao_min_24h": "00:04",
       "temp_curva_hoje": [
         {
-          "hora": "11:00",
-          "temp": 35.8,
-          "temp_max": 36.4,
-          "temp_min": 35.1
-        },
-        {
-          "hora": "12:00",
-          "temp": 35.9,
-          "temp_max": 36.8,
-          "temp_min": 35.1
-        },
-        {
-          "hora": "13:00",
-          "temp": 36.1,
-          "temp_max": 36.7,
-          "temp_min": 35.0
-        },
-        {
-          "hora": "14:00",
-          "temp": 35.6,
-          "temp_max": 36.3,
-          "temp_min": 34.9
-        },
-        {
-          "hora": "15:00",
-          "temp": 34.9,
-          "temp_max": 35.7,
-          "temp_min": 33.1
-        },
-        {
-          "hora": "16:00",
-          "temp": 32.3,
-          "temp_max": 33.3,
-          "temp_min": 31.3
-        },
-        {
-          "hora": "17:00",
-          "temp": 30.4,
-          "temp_max": 31.5,
-          "temp_min": 29.5
-        },
-        {
-          "hora": "18:00",
-          "temp": 28.7,
-          "temp_max": 29.3,
-          "temp_min": 28.2
-        },
-        {
-          "hora": "19:00",
-          "temp": 27.4,
-          "temp_max": 28.1,
-          "temp_min": 26.8
-        },
-        {
-          "hora": "20:00",
-          "temp": 26.6,
-          "temp_max": 26.9,
-          "temp_min": 26.4
-        },
-        {
-          "hora": "21:00",
-          "temp": 26.2,
-          "temp_max": 26.5,
-          "temp_min": 26.0
-        },
-        {
-          "hora": "22:00",
-          "temp": 25.8,
-          "temp_max": 26.0,
-          "temp_min": 25.4
-        },
-        {
-          "hora": "23:00",
-          "temp": 25.4,
-          "temp_max": 25.7,
-          "temp_min": 25.3
+          "hora": "00:00",
+          "temp": 25.0,
+          "temp_max": 25.0,
+          "temp_min": 25.0
         }
       ],
       "temp_ultimos_7d": [
         {
+          "data_iso": "2026-12-23",
+          "data_br": "23/12",
+          "temp_max": 25.0,
+          "hora_max": "00:04",
+          "temp_min": 25.0,
+          "hora_min": "00:04",
+          "sensacao_max": 26.0,
+          "hora_sens_max": "00:04",
+          "sensacao_min": 26.0,
+          "hora_sens_min": "00:04"
+        },
+        {
           "data_iso": "2026-12-22",
           "data_br": "22/12",
           "temp_max": 36.8,
-          "hora_max": "12:24",
-          "temp_min": 25.3,
-          "hora_min": "23:19",
+          "hora_max": "12:59",
+          "temp_min": 25.1,
+          "hora_min": "23:59",
           "sensacao_max": 52.8,
-          "hora_sens_max": "12:29",
-          "sensacao_min": 26.3,
-          "hora_sens_min": "23:19"
+          "hora_sens_max": "12:59",
+          "sensacao_min": 26.1,
+          "hora_sens_min": "23:59"
         }
       ],
-      "ic_max_hoje": 51.0,
-      "hora_ic_max_hoje": "12:24",
-      "temp_pico_ic_hoje": 36.7,
-      "ur_pico_ic_hoje": 61,
+      "ic_max_hoje": 26.0,
+      "hora_ic_max_hoje": "00:04",
+      "temp_pico_ic_hoje": 25.0,
+      "ur_pico_ic_hoje": 94,
       "vento_atual": 0.0,
       "rajada_atual": 0.0,
-      "vento_dir_graus": 56,
-      "vento_dir_cardinal": "NE",
-      "vento_max_hoje": 11.5,
-      "hora_vento_max_hoje": "13:04",
-      "rajada_max_hoje": 14.8,
-      "hora_rajada_max_hoje": "13:04",
+      "vento_dir_graus": 8,
+      "vento_dir_cardinal": "N",
+      "vento_max_hoje": 0.0,
+      "hora_vento_max_hoje": "00:04",
+      "rajada_max_hoje": 0.0,
+      "hora_rajada_max_hoje": "00:04",
       "vento_max_24h": 11.5,
       "rajada_max_24h": 14.8,
       "umidade_atual": 94.0,
-      "pressao_atual": 1013.41,
+      "pressao_atual": 1012.7,
       "uv_atual": 0.0,
       "radiacao_solar": 0.0,
       "chuva_hoje": 0.0,
@@ -1112,7 +650,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 0.0,
-      "ultima_leitura": "2026-12-22 23:42:05",
+      "ultima_leitura": "2026-12-23 00:17:26",
       "online": true,
       "ranking": 5,
       "tipo": "pluviometrica",
@@ -1148,20 +686,7 @@
       "sensacao_min_24h": null,
       "hora_sensacao_min_24h": null,
       "temp_curva_hoje": [],
-      "temp_ultimos_7d": [
-        {
-          "data_iso": "2026-12-16",
-          "data_br": "16/12",
-          "temp_max": 32.3,
-          "hora_max": "11:33",
-          "temp_min": 30.4,
-          "hora_min": "11:33",
-          "sensacao_max": 42.4,
-          "hora_sens_max": "11:33",
-          "sensacao_min": 38.6,
-          "hora_sens_min": "11:33"
-        }
-      ],
+      "temp_ultimos_7d": [],
       "ic_max_hoje": null,
       "hora_ic_max_hoje": null,
       "temp_pico_ic_hoje": null,
@@ -1183,14 +708,14 @@
       "chuva_hoje": 0.0,
       "chuva_taxa_atual": 0.0,
       "inicio_chuva_hoje": null,
-      "chuva_1h": 0,
-      "chuva_4h": 0,
-      "chuva_6h": 0,
-      "chuva_12h": 0,
-      "chuva_24h": 0,
-      "chuva_36h": 0,
-      "chuva_48h": 0,
-      "chuva_96h": 0,
+      "chuva_1h": 0.0,
+      "chuva_4h": 0.0,
+      "chuva_6h": 0.0,
+      "chuva_12h": 0.0,
+      "chuva_24h": 0.0,
+      "chuva_36h": 0.0,
+      "chuva_48h": 0.0,
+      "chuva_96h": 0.0,
       "ultima_leitura": "Offline / Sem dados recentes",
       "online": false,
       "ranking": 6,
@@ -1270,7 +795,7 @@
     "url_estacao": "https://www.wunderground.com/dashboard/pws/IRIODA17",
     "uv": 0.0,
     "radiacao_solar": 0.8,
-    "hora_leitura": "2026-12-22 23:42:41"
+    "hora_leitura": "2026-12-23 00:17:29"
   },
   "resumo": {
     "media_chuva_24h": 0.0,
@@ -1297,183 +822,57 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA6",
       "lat": -22.527074,
       "lon": -41.957646,
-      "temp_atual": 27.7,
-      "sensacao_atual": 32.5,
-      "temp_max_hoje": 34.0,
-      "hora_temp_max_hoje": "14:24",
-      "temp_min_hoje": 25.1,
-      "hora_temp_min_hoje": "03:54",
-      "temp_media_hoje": 29.4,
-      "sensacao_max_hoje": 46.6,
-      "hora_sensacao_max_hoje": "13:49",
-      "sensacao_min_hoje": 26.2,
-      "hora_sensacao_min_hoje": "03:54",
+      "temp_atual": 27.0,
+      "sensacao_atual": 30.9,
+      "temp_max_hoje": 27.2,
+      "hora_temp_max_hoje": "00:04",
+      "temp_min_hoje": 27.0,
+      "hora_temp_min_hoje": "00:17",
+      "temp_media_hoje": 27.2,
+      "sensacao_max_hoje": 31.5,
+      "hora_sensacao_max_hoje": "00:04",
+      "sensacao_min_hoje": 30.9,
+      "hora_sensacao_min_hoje": "00:17",
       "temp_max_24h": 34.0,
-      "hora_temp_max_24h": "14:24",
+      "hora_temp_max_24h": "22/12 14:59",
       "temp_min_24h": 25.1,
-      "hora_temp_min_24h": "03:54",
+      "hora_temp_min_24h": "22/12 03:59",
       "sensacao_max_24h": 46.6,
-      "hora_sensacao_max_24h": "13:49",
+      "hora_sensacao_max_24h": "22/12 13:59",
       "sensacao_min_24h": 26.2,
-      "hora_sensacao_min_24h": "03:54",
+      "hora_sensacao_min_24h": "22/12 03:59",
       "temp_curva_hoje": [
         {
           "hora": "00:00",
-          "temp": 26.1,
-          "temp_max": 26.2,
-          "temp_min": 25.9
-        },
-        {
-          "hora": "01:00",
-          "temp": 25.9,
-          "temp_max": 26.0,
-          "temp_min": 25.8
-        },
-        {
-          "hora": "02:00",
-          "temp": 25.6,
-          "temp_max": 25.8,
-          "temp_min": 25.3
-        },
-        {
-          "hora": "03:00",
-          "temp": 25.2,
-          "temp_max": 25.3,
-          "temp_min": 25.1
-        },
-        {
-          "hora": "04:00",
-          "temp": 25.1,
-          "temp_max": 25.2,
-          "temp_min": 25.1
-        },
-        {
-          "hora": "05:00",
-          "temp": 25.4,
-          "temp_max": 26.2,
-          "temp_min": 25.2
-        },
-        {
-          "hora": "06:00",
-          "temp": 27.5,
-          "temp_max": 28.7,
-          "temp_min": 26.2
-        },
-        {
-          "hora": "07:00",
-          "temp": 29.9,
-          "temp_max": 31.2,
-          "temp_min": 28.4
-        },
-        {
-          "hora": "08:00",
-          "temp": 31.8,
-          "temp_max": 32.6,
-          "temp_min": 30.5
-        },
-        {
-          "hora": "09:00",
-          "temp": 31.4,
-          "temp_max": 32.0,
-          "temp_min": 31.0
-        },
-        {
-          "hora": "10:00",
-          "temp": 31.4,
-          "temp_max": 32.2,
-          "temp_min": 30.6
-        },
-        {
-          "hora": "11:00",
-          "temp": 31.2,
-          "temp_max": 31.8,
-          "temp_min": 30.7
-        },
-        {
-          "hora": "12:00",
-          "temp": 31.6,
-          "temp_max": 32.0,
-          "temp_min": 31.1
-        },
-        {
-          "hora": "13:00",
-          "temp": 32.4,
-          "temp_max": 33.4,
-          "temp_min": 31.5
-        },
-        {
-          "hora": "14:00",
-          "temp": 33.2,
-          "temp_max": 34.0,
-          "temp_min": 32.7
-        },
-        {
-          "hora": "15:00",
-          "temp": 32.5,
-          "temp_max": 33.3,
-          "temp_min": 32.1
-        },
-        {
-          "hora": "16:00",
-          "temp": 32.4,
-          "temp_max": 33.2,
-          "temp_min": 31.8
-        },
-        {
-          "hora": "17:00",
-          "temp": 31.7,
-          "temp_max": 32.4,
-          "temp_min": 30.8
-        },
-        {
-          "hora": "18:00",
-          "temp": 30.4,
-          "temp_max": 31.3,
-          "temp_min": 29.9
-        },
-        {
-          "hora": "19:00",
-          "temp": 29.6,
-          "temp_max": 30.0,
-          "temp_min": 29.3
-        },
-        {
-          "hora": "20:00",
-          "temp": 29.8,
-          "temp_max": 30.0,
-          "temp_min": 29.4
-        },
-        {
-          "hora": "21:00",
-          "temp": 29.0,
-          "temp_max": 29.4,
-          "temp_min": 28.6
-        },
-        {
-          "hora": "22:00",
-          "temp": 28.2,
-          "temp_max": 28.6,
-          "temp_min": 28.0
-        },
-        {
-          "hora": "23:00",
-          "temp": 27.9,
-          "temp_max": 28.0,
-          "temp_min": 27.8
+          "temp": 27.2,
+          "temp_max": 27.2,
+          "temp_min": 27.1
         }
       ],
       "temp_ultimos_7d": [
         {
+          "data_iso": "2026-12-23",
+          "data_br": "23/12",
+          "temp_max": 27.2,
+          "hora_max": "00:04",
+          "temp_min": 27.0,
+          "hora_min": "00:17",
+          "sensacao_max": 31.5,
+          "hora_sens_max": "00:04",
+          "sensacao_min": 30.9,
+          "hora_sens_min": "00:17"
+        },
+        {
           "data_iso": "2026-12-22",
           "data_br": "22/12",
           "temp_max": 34.0,
-          "hora_max": "14:24",
+          "hora_max": "14:59",
           "temp_min": 25.1,
-          "hora_min": "03:54",
+          "hora_min": "03:59",
           "sensacao_max": 46.6,
-          "hora_sens_max": "13:49",
+          "hora_sens_max": "13:59",
           "sensacao_min": 26.2,
-          "hora_sens_min": "03:54"
+          "hora_sens_min": "03:59"
         },
         {
           "data_iso": "2026-12-21",
@@ -1534,36 +933,24 @@
           "hora_sens_max": "09:59",
           "sensacao_min": 22.8,
           "hora_sens_min": "23:59"
-        },
-        {
-          "data_iso": "2026-12-16",
-          "data_br": "16/12",
-          "temp_max": 33.1,
-          "hora_max": "09:59",
-          "temp_min": 24.2,
-          "hora_min": "16:59",
-          "sensacao_max": 44.7,
-          "hora_sens_max": "09:59",
-          "sensacao_min": 25.2,
-          "hora_sens_min": "16:59"
         }
       ],
-      "ic_max_hoje": 46.4,
-      "hora_ic_max_hoje": "14:04",
-      "temp_pico_ic_hoje": 33.2,
-      "ur_pico_ic_hoje": 75,
-      "vento_atual": 0.2,
+      "ic_max_hoje": 31.5,
+      "hora_ic_max_hoje": "00:04",
+      "temp_pico_ic_hoje": 27.2,
+      "ur_pico_ic_hoje": 89,
+      "vento_atual": 0.3,
       "rajada_atual": 1.8,
-      "vento_dir_graus": 29,
+      "vento_dir_graus": 18,
       "vento_dir_cardinal": "NNE",
-      "vento_max_hoje": 14.8,
-      "hora_vento_max_hoje": "14:29",
-      "rajada_max_hoje": 20.1,
-      "hora_rajada_max_hoje": "14:34",
+      "vento_max_hoje": 2.6,
+      "hora_vento_max_hoje": "00:04",
+      "rajada_max_hoje": 3.5,
+      "hora_rajada_max_hoje": "00:04",
       "vento_max_24h": 14.8,
       "rajada_max_24h": 20.1,
-      "umidade_atual": 87.0,
-      "pressao_atual": 1007.01,
+      "umidade_atual": 89.0,
+      "pressao_atual": 1006.54,
       "uv_atual": 0.0,
       "radiacao_solar": 0.0,
       "chuva_hoje": 0.0,
@@ -1577,7 +964,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 21.8,
-      "ultima_leitura": "2026-12-22 23:42:43",
+      "ultima_leitura": "2026-12-23 00:17:39",
       "online": true,
       "ranking": 1,
       "tipo": "pluviometrica",
@@ -1593,183 +980,57 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA17",
       "lat": -22.531291,
       "lon": -41.957444,
-      "temp_atual": 27.9,
-      "sensacao_atual": 31.8,
-      "temp_max_hoje": 32.1,
-      "hora_temp_max_hoje": "14:34",
-      "temp_min_hoje": 25.5,
-      "hora_temp_min_hoje": "04:04",
-      "temp_media_hoje": 28.5,
-      "sensacao_max_hoje": 41.2,
-      "hora_sensacao_max_hoje": "14:34",
-      "sensacao_min_hoje": 26.5,
-      "hora_sensacao_min_hoje": "04:04",
+      "temp_atual": 27.3,
+      "sensacao_atual": 30.6,
+      "temp_max_hoje": 27.5,
+      "hora_temp_max_hoje": "00:04",
+      "temp_min_hoje": 27.3,
+      "hora_temp_min_hoje": "00:17",
+      "temp_media_hoje": 27.4,
+      "sensacao_max_hoje": 31.0,
+      "hora_sensacao_max_hoje": "00:04",
+      "sensacao_min_hoje": 30.6,
+      "hora_sensacao_min_hoje": "00:17",
       "temp_max_24h": 32.1,
-      "hora_temp_max_24h": "14:34",
+      "hora_temp_max_24h": "22/12 14:59",
       "temp_min_24h": 25.5,
-      "hora_temp_min_24h": "04:04",
+      "hora_temp_min_24h": "22/12 04:59",
       "sensacao_max_24h": 41.2,
-      "hora_sensacao_max_24h": "14:34",
+      "hora_sensacao_max_24h": "22/12 14:59",
       "sensacao_min_24h": 26.5,
-      "hora_sensacao_min_24h": "04:04",
+      "hora_sensacao_min_24h": "22/12 04:59",
       "temp_curva_hoje": [
         {
           "hora": "00:00",
-          "temp": 26.7,
-          "temp_max": 26.8,
-          "temp_min": 26.6
-        },
-        {
-          "hora": "01:00",
-          "temp": 26.5,
-          "temp_max": 26.7,
-          "temp_min": 26.2
-        },
-        {
-          "hora": "02:00",
-          "temp": 26.1,
-          "temp_max": 26.4,
-          "temp_min": 25.8
-        },
-        {
-          "hora": "03:00",
-          "temp": 25.7,
-          "temp_max": 25.8,
-          "temp_min": 25.6
-        },
-        {
-          "hora": "04:00",
-          "temp": 25.5,
-          "temp_max": 25.6,
-          "temp_min": 25.5
-        },
-        {
-          "hora": "05:00",
-          "temp": 25.9,
-          "temp_max": 26.8,
-          "temp_min": 25.5
-        },
-        {
-          "hora": "06:00",
-          "temp": 27.7,
-          "temp_max": 28.8,
-          "temp_min": 26.8
-        },
-        {
-          "hora": "07:00",
-          "temp": 29.5,
-          "temp_max": 30.5,
-          "temp_min": 28.6
-        },
-        {
-          "hora": "08:00",
-          "temp": 29.7,
-          "temp_max": 31.5,
-          "temp_min": 28.3
-        },
-        {
-          "hora": "09:00",
-          "temp": 28.3,
-          "temp_max": 28.6,
-          "temp_min": 28.1
-        },
-        {
-          "hora": "10:00",
-          "temp": 28.3,
-          "temp_max": 28.4,
-          "temp_min": 28.1
-        },
-        {
-          "hora": "11:00",
-          "temp": 28.2,
-          "temp_max": 28.4,
-          "temp_min": 28.1
-        },
-        {
-          "hora": "12:00",
-          "temp": 28.4,
-          "temp_max": 28.6,
-          "temp_min": 28.2
-        },
-        {
-          "hora": "13:00",
-          "temp": 28.9,
-          "temp_max": 29.6,
-          "temp_min": 28.4
-        },
-        {
-          "hora": "14:00",
-          "temp": 31.0,
-          "temp_max": 32.1,
-          "temp_min": 29.6
-        },
-        {
-          "hora": "15:00",
-          "temp": 31.2,
-          "temp_max": 31.8,
-          "temp_min": 30.8
-        },
-        {
-          "hora": "16:00",
-          "temp": 30.8,
-          "temp_max": 31.4,
-          "temp_min": 30.2
-        },
-        {
-          "hora": "17:00",
-          "temp": 29.8,
-          "temp_max": 30.1,
-          "temp_min": 29.6
-        },
-        {
-          "hora": "18:00",
-          "temp": 29.4,
-          "temp_max": 29.9,
-          "temp_min": 29.3
-        },
-        {
-          "hora": "19:00",
-          "temp": 29.6,
-          "temp_max": 30.2,
-          "temp_min": 29.0
-        },
-        {
-          "hora": "20:00",
-          "temp": 30.1,
-          "temp_max": 30.3,
-          "temp_min": 29.8
-        },
-        {
-          "hora": "21:00",
-          "temp": 29.4,
-          "temp_max": 29.8,
-          "temp_min": 28.9
-        },
-        {
-          "hora": "22:00",
-          "temp": 28.5,
-          "temp_max": 28.9,
-          "temp_min": 28.2
-        },
-        {
-          "hora": "23:00",
-          "temp": 28.1,
-          "temp_max": 28.2,
-          "temp_min": 28.0
+          "temp": 27.4,
+          "temp_max": 27.5,
+          "temp_min": 27.4
         }
       ],
       "temp_ultimos_7d": [
         {
+          "data_iso": "2026-12-23",
+          "data_br": "23/12",
+          "temp_max": 27.5,
+          "hora_max": "00:04",
+          "temp_min": 27.3,
+          "hora_min": "00:17",
+          "sensacao_max": 31.0,
+          "hora_sens_max": "00:04",
+          "sensacao_min": 30.6,
+          "hora_sens_min": "00:17"
+        },
+        {
           "data_iso": "2026-12-22",
           "data_br": "22/12",
           "temp_max": 32.1,
-          "hora_max": "14:34",
+          "hora_max": "14:59",
           "temp_min": 25.5,
-          "hora_min": "04:04",
+          "hora_min": "04:59",
           "sensacao_max": 41.2,
-          "hora_sens_max": "14:34",
+          "hora_sens_max": "14:59",
           "sensacao_min": 26.5,
-          "hora_sens_min": "04:04"
+          "hora_sens_min": "04:59"
         },
         {
           "data_iso": "2026-12-21",
@@ -1830,36 +1091,24 @@
           "hora_sens_max": "07:59",
           "sensacao_min": 23.0,
           "hora_sens_min": "23:59"
-        },
-        {
-          "data_iso": "2026-12-16",
-          "data_br": "16/12",
-          "temp_max": 31.4,
-          "hora_max": "08:59",
-          "temp_min": 24.7,
-          "hora_min": "16:59",
-          "sensacao_max": 39.0,
-          "hora_sens_max": "08:59",
-          "sensacao_min": 25.5,
-          "hora_sens_min": "16:59"
         }
       ],
-      "ic_max_hoje": 40.8,
-      "hora_ic_max_hoje": "14:39",
-      "temp_pico_ic_hoje": 32.0,
-      "ur_pico_ic_hoje": 71,
-      "vento_atual": 2.5,
+      "ic_max_hoje": 30.9,
+      "hora_ic_max_hoje": "00:04",
+      "temp_pico_ic_hoje": 27.4,
+      "ur_pico_ic_hoje": 82,
+      "vento_atual": 2.9,
       "rajada_atual": 7.2,
-      "vento_dir_graus": 14,
-      "vento_dir_cardinal": "NNE",
-      "vento_max_hoje": 16.9,
-      "hora_vento_max_hoje": "10:29",
-      "rajada_max_hoje": 20.2,
-      "hora_rajada_max_hoje": "10:29",
+      "vento_dir_graus": 34,
+      "vento_dir_cardinal": "NE",
+      "vento_max_hoje": 6.8,
+      "hora_vento_max_hoje": "00:04",
+      "rajada_max_hoje": 9.4,
+      "hora_rajada_max_hoje": "00:04",
       "vento_max_24h": 16.9,
       "rajada_max_24h": 20.2,
-      "umidade_atual": 80.0,
-      "pressao_atual": 1011.89,
+      "umidade_atual": 82.0,
+      "pressao_atual": 1011.21,
       "uv_atual": 0.0,
       "radiacao_solar": 0.8,
       "chuva_hoje": 0.0,
@@ -1873,7 +1122,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 18.8,
-      "ultima_leitura": "2026-12-22 23:42:41",
+      "ultima_leitura": "2026-12-23 00:17:29",
       "online": true,
       "ranking": 2,
       "tipo": "pluviometrica",
@@ -1907,7 +1156,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 10.2,
-      "ultima_leitura": "2026-12-22 23:10:00",
+      "ultima_leitura": "2026-12-23 00:10:00",
       "online": true,
       "ranking": 3,
       "tipo": "pluviometrica",
@@ -1923,183 +1172,57 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA16",
       "lat": -22.440357,
       "lon": -41.953913,
-      "temp_atual": 26.5,
-      "sensacao_atual": 29.3,
-      "temp_max_hoje": 36.7,
-      "hora_temp_max_hoje": "14:04",
-      "temp_min_hoje": 23.5,
-      "hora_temp_min_hoje": "03:29",
-      "temp_media_hoje": 30.1,
-      "sensacao_max_hoje": 52.8,
-      "hora_sensacao_max_hoje": "10:09",
-      "sensacao_min_hoje": 24.4,
-      "hora_sensacao_min_hoje": "03:29",
+      "temp_atual": 25.8,
+      "sensacao_atual": 27.5,
+      "temp_max_hoje": 26.0,
+      "hora_temp_max_hoje": "00:04",
+      "temp_min_hoje": 25.8,
+      "hora_temp_min_hoje": "00:17",
+      "temp_media_hoje": 26.0,
+      "sensacao_max_hoje": 28.1,
+      "hora_sensacao_max_hoje": "00:04",
+      "sensacao_min_hoje": 27.5,
+      "hora_sensacao_min_hoje": "00:17",
       "temp_max_24h": 36.7,
-      "hora_temp_max_24h": "14:04",
+      "hora_temp_max_24h": "22/12 14:59",
       "temp_min_24h": 23.5,
-      "hora_temp_min_24h": "03:29",
+      "hora_temp_min_24h": "22/12 03:59",
       "sensacao_max_24h": 52.8,
-      "hora_sensacao_max_24h": "10:09",
+      "hora_sensacao_max_24h": "22/12 10:59",
       "sensacao_min_24h": 24.4,
-      "hora_sensacao_min_24h": "03:29",
+      "hora_sensacao_min_24h": "22/12 03:59",
       "temp_curva_hoje": [
         {
           "hora": "00:00",
-          "temp": 24.8,
-          "temp_max": 25.2,
-          "temp_min": 24.4
-        },
-        {
-          "hora": "01:00",
-          "temp": 24.2,
-          "temp_max": 24.5,
-          "temp_min": 23.9
-        },
-        {
-          "hora": "02:00",
-          "temp": 23.8,
-          "temp_max": 24.0,
-          "temp_min": 23.7
-        },
-        {
-          "hora": "03:00",
-          "temp": 23.9,
-          "temp_max": 24.6,
-          "temp_min": 23.5
-        },
-        {
-          "hora": "04:00",
-          "temp": 25.0,
-          "temp_max": 25.3,
-          "temp_min": 24.6
-        },
-        {
-          "hora": "05:00",
-          "temp": 26.1,
-          "temp_max": 26.7,
-          "temp_min": 25.3
-        },
-        {
-          "hora": "06:00",
-          "temp": 27.5,
-          "temp_max": 29.0,
-          "temp_min": 26.7
-        },
-        {
-          "hora": "07:00",
-          "temp": 30.4,
-          "temp_max": 31.8,
-          "temp_min": 29.0
-        },
-        {
-          "hora": "08:00",
-          "temp": 33.5,
-          "temp_max": 35.0,
-          "temp_min": 31.9
-        },
-        {
-          "hora": "09:00",
-          "temp": 35.1,
-          "temp_max": 36.2,
-          "temp_min": 34.3
-        },
-        {
-          "hora": "10:00",
-          "temp": 35.1,
-          "temp_max": 36.5,
-          "temp_min": 34.1
-        },
-        {
-          "hora": "11:00",
-          "temp": 34.6,
-          "temp_max": 35.2,
-          "temp_min": 33.9
-        },
-        {
-          "hora": "12:00",
-          "temp": 34.9,
-          "temp_max": 36.0,
-          "temp_min": 34.2
-        },
-        {
-          "hora": "13:00",
-          "temp": 35.7,
-          "temp_max": 36.6,
-          "temp_min": 34.8
-        },
-        {
-          "hora": "14:00",
-          "temp": 35.8,
-          "temp_max": 36.7,
-          "temp_min": 35.0
-        },
-        {
-          "hora": "15:00",
-          "temp": 34.7,
-          "temp_max": 35.5,
-          "temp_min": 33.8
-        },
-        {
-          "hora": "16:00",
-          "temp": 33.5,
-          "temp_max": 33.9,
-          "temp_min": 33.1
-        },
-        {
-          "hora": "17:00",
-          "temp": 31.8,
-          "temp_max": 33.4,
-          "temp_min": 30.7
-        },
-        {
-          "hora": "18:00",
-          "temp": 29.1,
-          "temp_max": 30.7,
-          "temp_min": 28.0
-        },
-        {
-          "hora": "19:00",
-          "temp": 28.8,
-          "temp_max": 29.7,
-          "temp_min": 27.9
-        },
-        {
-          "hora": "20:00",
-          "temp": 29.3,
-          "temp_max": 29.7,
-          "temp_min": 28.9
-        },
-        {
-          "hora": "21:00",
-          "temp": 28.7,
-          "temp_max": 28.9,
-          "temp_min": 28.4
-        },
-        {
-          "hora": "22:00",
-          "temp": 27.8,
-          "temp_max": 28.4,
-          "temp_min": 26.7
-        },
-        {
-          "hora": "23:00",
-          "temp": 26.2,
-          "temp_max": 26.7,
-          "temp_min": 25.9
+          "temp": 26.0,
+          "temp_max": 26.0,
+          "temp_min": 26.0
         }
       ],
       "temp_ultimos_7d": [
         {
+          "data_iso": "2026-12-23",
+          "data_br": "23/12",
+          "temp_max": 26.0,
+          "hora_max": "00:04",
+          "temp_min": 25.8,
+          "hora_min": "00:17",
+          "sensacao_max": 28.1,
+          "hora_sens_max": "00:04",
+          "sensacao_min": 27.5,
+          "hora_sens_min": "00:17"
+        },
+        {
           "data_iso": "2026-12-22",
           "data_br": "22/12",
           "temp_max": 36.7,
-          "hora_max": "14:04",
+          "hora_max": "14:59",
           "temp_min": 23.5,
-          "hora_min": "03:29",
+          "hora_min": "03:59",
           "sensacao_max": 52.8,
-          "hora_sens_max": "10:09",
+          "hora_sens_max": "10:59",
           "sensacao_min": 24.4,
-          "hora_sens_min": "03:29"
+          "hora_sens_min": "03:59"
         },
         {
           "data_iso": "2026-12-21",
@@ -2162,22 +1285,22 @@
           "hora_sens_min": "23:59"
         }
       ],
-      "ic_max_hoje": 52.0,
-      "hora_ic_max_hoje": "10:14",
-      "temp_pico_ic_hoje": 36.1,
-      "ur_pico_ic_hoje": 66,
-      "vento_atual": 3.6,
-      "rajada_atual": 3.6,
-      "vento_dir_graus": 172,
-      "vento_dir_cardinal": "S",
-      "vento_max_hoje": 13.0,
-      "hora_vento_max_hoje": "11:49",
-      "rajada_max_hoje": 16.6,
-      "hora_rajada_max_hoje": "11:39",
+      "ic_max_hoje": 28.1,
+      "hora_ic_max_hoje": "00:04",
+      "temp_pico_ic_hoje": 26.0,
+      "ur_pico_ic_hoje": 91,
+      "vento_atual": 0.0,
+      "rajada_atual": 0.0,
+      "vento_dir_graus": 325,
+      "vento_dir_cardinal": "NO",
+      "vento_max_hoje": 0.0,
+      "hora_vento_max_hoje": "00:04",
+      "rajada_max_hoje": 0.0,
+      "hora_rajada_max_hoje": "00:04",
       "vento_max_24h": 13.0,
       "rajada_max_24h": 16.6,
-      "umidade_atual": 89.0,
-      "pressao_atual": 1010.9,
+      "umidade_atual": 92.0,
+      "pressao_atual": 1010.4,
       "uv_atual": 0.0,
       "radiacao_solar": 0.0,
       "chuva_hoje": 0.0,
@@ -2191,7 +1314,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 6.8,
-      "ultima_leitura": "2026-12-22 23:42:49",
+      "ultima_leitura": "2026-12-23 00:17:40",
       "online": true,
       "ranking": 4,
       "tipo": "pluviometrica",
@@ -2207,135 +1330,75 @@
       "url": "https://www.wunderground.com/dashboard/pws/IRIODA15",
       "lat": -22.426845,
       "lon": -42.020862,
-      "temp_atual": 25.3,
-      "sensacao_atual": 26.3,
-      "temp_max_hoje": 36.8,
-      "hora_temp_max_hoje": "12:24",
-      "temp_min_hoje": 25.3,
-      "hora_temp_min_hoje": "23:19",
-      "temp_media_hoje": 30.8,
-      "sensacao_max_hoje": 52.8,
-      "hora_sensacao_max_hoje": "12:29",
-      "sensacao_min_hoje": 26.3,
-      "hora_sensacao_min_hoje": "23:19",
+      "temp_atual": 25.0,
+      "sensacao_atual": 26.0,
+      "temp_max_hoje": 25.0,
+      "hora_temp_max_hoje": "00:04",
+      "temp_min_hoje": 25.0,
+      "hora_temp_min_hoje": "00:04",
+      "temp_media_hoje": 25.0,
+      "sensacao_max_hoje": 26.0,
+      "hora_sensacao_max_hoje": "00:04",
+      "sensacao_min_hoje": 26.0,
+      "hora_sensacao_min_hoje": "00:04",
       "temp_max_24h": 36.8,
-      "hora_temp_max_24h": "12:24",
-      "temp_min_24h": 25.3,
-      "hora_temp_min_24h": "23:19",
+      "hora_temp_max_24h": "22/12 12:59",
+      "temp_min_24h": 25.0,
+      "hora_temp_min_24h": "00:04",
       "sensacao_max_24h": 52.8,
-      "hora_sensacao_max_24h": "12:29",
-      "sensacao_min_24h": 26.3,
-      "hora_sensacao_min_24h": "23:19",
+      "hora_sensacao_max_24h": "22/12 12:59",
+      "sensacao_min_24h": 26.0,
+      "hora_sensacao_min_24h": "00:04",
       "temp_curva_hoje": [
         {
-          "hora": "11:00",
-          "temp": 35.8,
-          "temp_max": 36.4,
-          "temp_min": 35.1
-        },
-        {
-          "hora": "12:00",
-          "temp": 35.9,
-          "temp_max": 36.8,
-          "temp_min": 35.1
-        },
-        {
-          "hora": "13:00",
-          "temp": 36.1,
-          "temp_max": 36.7,
-          "temp_min": 35.0
-        },
-        {
-          "hora": "14:00",
-          "temp": 35.6,
-          "temp_max": 36.3,
-          "temp_min": 34.9
-        },
-        {
-          "hora": "15:00",
-          "temp": 34.9,
-          "temp_max": 35.7,
-          "temp_min": 33.1
-        },
-        {
-          "hora": "16:00",
-          "temp": 32.3,
-          "temp_max": 33.3,
-          "temp_min": 31.3
-        },
-        {
-          "hora": "17:00",
-          "temp": 30.4,
-          "temp_max": 31.5,
-          "temp_min": 29.5
-        },
-        {
-          "hora": "18:00",
-          "temp": 28.7,
-          "temp_max": 29.3,
-          "temp_min": 28.2
-        },
-        {
-          "hora": "19:00",
-          "temp": 27.4,
-          "temp_max": 28.1,
-          "temp_min": 26.8
-        },
-        {
-          "hora": "20:00",
-          "temp": 26.6,
-          "temp_max": 26.9,
-          "temp_min": 26.4
-        },
-        {
-          "hora": "21:00",
-          "temp": 26.2,
-          "temp_max": 26.5,
-          "temp_min": 26.0
-        },
-        {
-          "hora": "22:00",
-          "temp": 25.8,
-          "temp_max": 26.0,
-          "temp_min": 25.4
-        },
-        {
-          "hora": "23:00",
-          "temp": 25.4,
-          "temp_max": 25.7,
-          "temp_min": 25.3
+          "hora": "00:00",
+          "temp": 25.0,
+          "temp_max": 25.0,
+          "temp_min": 25.0
         }
       ],
       "temp_ultimos_7d": [
         {
+          "data_iso": "2026-12-23",
+          "data_br": "23/12",
+          "temp_max": 25.0,
+          "hora_max": "00:04",
+          "temp_min": 25.0,
+          "hora_min": "00:04",
+          "sensacao_max": 26.0,
+          "hora_sens_max": "00:04",
+          "sensacao_min": 26.0,
+          "hora_sens_min": "00:04"
+        },
+        {
           "data_iso": "2026-12-22",
           "data_br": "22/12",
           "temp_max": 36.8,
-          "hora_max": "12:24",
-          "temp_min": 25.3,
-          "hora_min": "23:19",
+          "hora_max": "12:59",
+          "temp_min": 25.1,
+          "hora_min": "23:59",
           "sensacao_max": 52.8,
-          "hora_sens_max": "12:29",
-          "sensacao_min": 26.3,
-          "hora_sens_min": "23:19"
+          "hora_sens_max": "12:59",
+          "sensacao_min": 26.1,
+          "hora_sens_min": "23:59"
         }
       ],
-      "ic_max_hoje": 51.0,
-      "hora_ic_max_hoje": "12:24",
-      "temp_pico_ic_hoje": 36.7,
-      "ur_pico_ic_hoje": 61,
+      "ic_max_hoje": 26.0,
+      "hora_ic_max_hoje": "00:04",
+      "temp_pico_ic_hoje": 25.0,
+      "ur_pico_ic_hoje": 94,
       "vento_atual": 0.0,
       "rajada_atual": 0.0,
-      "vento_dir_graus": 56,
-      "vento_dir_cardinal": "NE",
-      "vento_max_hoje": 11.5,
-      "hora_vento_max_hoje": "13:04",
-      "rajada_max_hoje": 14.8,
-      "hora_rajada_max_hoje": "13:04",
+      "vento_dir_graus": 8,
+      "vento_dir_cardinal": "N",
+      "vento_max_hoje": 0.0,
+      "hora_vento_max_hoje": "00:04",
+      "rajada_max_hoje": 0.0,
+      "hora_rajada_max_hoje": "00:04",
       "vento_max_24h": 11.5,
       "rajada_max_24h": 14.8,
       "umidade_atual": 94.0,
-      "pressao_atual": 1013.41,
+      "pressao_atual": 1012.7,
       "uv_atual": 0.0,
       "radiacao_solar": 0.0,
       "chuva_hoje": 0.0,
@@ -2349,7 +1412,7 @@
       "chuva_36h": 0.0,
       "chuva_48h": 0.0,
       "chuva_96h": 0.0,
-      "ultima_leitura": "2026-12-22 23:42:05",
+      "ultima_leitura": "2026-12-23 00:17:26",
       "online": true,
       "ranking": 5,
       "tipo": "pluviometrica",
@@ -2385,20 +1448,7 @@
       "sensacao_min_24h": null,
       "hora_sensacao_min_24h": null,
       "temp_curva_hoje": [],
-      "temp_ultimos_7d": [
-        {
-          "data_iso": "2026-12-16",
-          "data_br": "16/12",
-          "temp_max": 32.3,
-          "hora_max": "11:33",
-          "temp_min": 30.4,
-          "hora_min": "11:33",
-          "sensacao_max": 42.4,
-          "hora_sens_max": "11:33",
-          "sensacao_min": 38.6,
-          "hora_sens_min": "11:33"
-        }
-      ],
+      "temp_ultimos_7d": [],
       "ic_max_hoje": null,
       "hora_ic_max_hoje": null,
       "temp_pico_ic_hoje": null,
@@ -2420,14 +1470,14 @@
       "chuva_hoje": 0.0,
       "chuva_taxa_atual": 0.0,
       "inicio_chuva_hoje": null,
-      "chuva_1h": 0,
-      "chuva_4h": 0,
-      "chuva_6h": 0,
-      "chuva_12h": 0,
-      "chuva_24h": 0,
-      "chuva_36h": 0,
-      "chuva_48h": 0,
-      "chuva_96h": 0,
+      "chuva_1h": 0.0,
+      "chuva_4h": 0.0,
+      "chuva_6h": 0.0,
+      "chuva_12h": 0.0,
+      "chuva_24h": 0.0,
+      "chuva_36h": 0.0,
+      "chuva_48h": 0.0,
+      "chuva_96h": 0.0,
       "ultima_leitura": "Offline / Sem dados recentes",
       "online": false,
       "ranking": 6,
@@ -2535,15 +1585,15 @@
       "alerta_maximo_pct": 50.0,
       "status_rio": "VIGILÂNCIA",
       "tendencia_rio": "Estável",
-      "ultima_leitura": "22/12/2026 23:30",
+      "ultima_leitura": "23/12/2026 00:00",
       "online": true,
       "chuva_hoje": 0.0,
       "inicio_chuva_hoje": null,
       "chuva_pluvio_1h": 0.0,
       "chuva_pluvio_4h": 0.0,
       "chuva_pluvio_24h": 0.0,
-      "chuva_pluvio_96h": 0.0,
-      "chuva_pluvio_30d": 0.0,
+      "chuva_pluvio_96h": 7.6,
+      "chuva_pluvio_30d": 189.0,
       "ranking": null
     }
   ]

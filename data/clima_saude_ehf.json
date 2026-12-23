@@ -11,25 +11,25 @@
     "uf": "RJ",
     "regiao": "Sudeste"
   },
-  "data_referencia_iso": "2026-12-22",
-  "data_referencia_br": "22/12/2026",
+  "data_referencia_iso": "2026-12-23",
+  "data_referencia_br": "23/12/2026",
   "janela_operacional": {
     "min_date": "2009-01-01",
     "ultima_consolidada_iso": "2026-12-22",
     "ultima_consolidada_br": "22/12/2026",
     "previsao_ate_iso": "2026-12-26",
     "previsao_ate_br": "26/12/2026",
-    "resolvido_em_utc": "2026-12-23T00:30:06.610Z",
+    "resolvido_em_utc": "2026-12-23T02:30:10.493Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-23T02:41:01Z",
-  "atualizado_em_brt": "22/12/2026 23:41 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-23T01:28:35Z",
-  "idade_horas": 1.2,
-  "status_coleta": "degraded_cache",
-  "desatualizado": true,
+  "atualizado_em_utc": "2026-12-23T03:16:39Z",
+  "atualizado_em_brt": "23/12/2026 00:16 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-23T03:16:39Z",
+  "idade_horas": 0.8,
+  "status_coleta": "ok",
+  "desatualizado": false,
   "rota_usada": "direto",
-  "erro_coleta": "Falha ao coletar https://clima.saude.gov.br/rj/rio-das-ostras?modo=ehf: HTTP Error 403: Forbidden",
+  "erro_coleta": null,
   "nivel_alto_ativo": false,
   "nivel_elevado_ativo": true,
   "limiares_municipio": {
@@ -41,42 +41,24 @@
     "geoses": 0.19
   },
   "hoje": {
-    "data_iso": "2026-12-22",
-    "data_br": "22/12/2026",
-    "ehf": 0.09,
-    "ratio_ehf99": 0.016,
-    "ehi_sig": 0.03,
-    "ehi_accl": 2.83,
+    "data_iso": "2026-12-23",
+    "data_br": "23/12/2026",
+    "ehf": 2.18,
+    "ratio_ehf99": 0.376,
+    "ehi_sig": 0.65,
+    "ehi_accl": 3.35,
     "severidade_codigo": "Normal",
     "severidade_label": "Sem excesso",
     "severidade_cor": "#D6EDC4",
     "severidade_ordem": 0,
-    "tmin_c": 23.6,
-    "tmean_c": 28.15,
-    "tmax_c": 32.7,
+    "tmin_c": 24.7,
+    "tmean_c": 30.05,
+    "tmax_c": 35.4,
     "regime": "operacional",
-    "eh_hoje_painel": false,
+    "eh_hoje_painel": true,
     "eh_previsao": true
   },
   "proximos_dias": [
-    {
-      "data_iso": "2026-12-22",
-      "data_br": "22/12/2026",
-      "ehf": 0.09,
-      "ratio_ehf99": 0.016,
-      "ehi_sig": 0.03,
-      "ehi_accl": 2.83,
-      "severidade_codigo": "Normal",
-      "severidade_label": "Sem excesso",
-      "severidade_cor": "#D6EDC4",
-      "severidade_ordem": 0,
-      "tmin_c": 23.6,
-      "tmean_c": 28.15,
-      "tmax_c": 32.7,
-      "regime": "operacional",
-      "eh_hoje_painel": false,
-      "eh_previsao": true
-    },
     {
       "data_iso": "2026-12-23",
       "data_br": "23/12/2026",
@@ -148,27 +130,27 @@
       "regime": "operacional",
       "eh_hoje_painel": false,
       "eh_previsao": true
-    }
-  ],
-  "observados_recentes": [
+    },
     {
-      "data_iso": "2026-12-17",
-      "data_br": "17/12/2026",
+      "data_iso": "2026-12-27",
+      "data_br": "27/12/2026",
       "ehf": 0.0,
       "ratio_ehf99": 0.0,
-      "ehi_sig": -2.53,
-      "ehi_accl": 0.52,
+      "ehi_sig": null,
+      "ehi_accl": null,
       "severidade_codigo": "Normal",
       "severidade_label": "Sem excesso",
       "severidade_cor": "#D6EDC4",
       "severidade_ordem": 0,
-      "tmin_c": 22.8,
-      "tmean_c": 25.0,
-      "tmax_c": 27.2,
+      "tmin_c": null,
+      "tmean_c": null,
+      "tmax_c": null,
       "regime": "operacional",
       "eh_hoje_painel": false,
-      "eh_previsao": false
-    },
+      "eh_previsao": true
+    }
+  ],
+  "observados_recentes": [
     {
       "data_iso": "2026-12-18",
       "data_br": "18/12/2026",
@@ -240,6 +222,24 @@
       "regime": "operacional",
       "eh_hoje_painel": false,
       "eh_previsao": false
+    },
+    {
+      "data_iso": "2026-12-22",
+      "data_br": "22/12/2026",
+      "ehf": 0.09,
+      "ratio_ehf99": 0.016,
+      "ehi_sig": 0.03,
+      "ehi_accl": 2.83,
+      "severidade_codigo": "Normal",
+      "severidade_label": "Sem excesso",
+      "severidade_cor": "#D6EDC4",
+      "severidade_ordem": 0,
+      "tmin_c": 23.6,
+      "tmean_c": 28.15,
+      "tmax_c": 32.7,
+      "regime": "operacional",
+      "eh_hoje_painel": false,
+      "eh_previsao": false
     }
   ],
   "outros_modos_painel": {
@@ -288,7 +288,7 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 46.4,
+    "sensacao_termica_hoje_max_c": 48.3,
     "sensacao_termica_prox_max_c": 48.3,
     "cor_nivel_hoje": "Calor 5 — Calor Extremo",
     "avisos_onda_calor_inmet": [],
@@ -299,7 +299,7 @@
       "tmax_3d_media_c": 35.3
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 46°C (Calor 5 — Calor Extremo) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 25/12/2026 (EHF 5.45). Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
+    "texto": "Hoje a sensação térmica/IC local chega a 48°C (Calor 5 — Calor Extremo) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 25/12/2026 (EHF 5.45). Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -319,29 +319,29 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-23T02:41:01Z",
-    "ultima_verificacao_brt": "22/12/2026 23:41 BRT",
+    "ultima_verificacao_utc": "2026-12-23T03:16:39Z",
+    "ultima_verificacao_brt": "23/12/2026 00:16 BRT",
     "disponivel": false,
-    "status_coleta": "upstream_unavailable",
+    "status_coleta": "online_pending_parser",
     "desatualizado": true,
     "rota_usada": "direto",
-    "http_status": null,
+    "http_status": 200,
     "idade_horas": null,
-    "erro_coleta": "URLError: <urlopen error timed out>",
-    "nota_status": "O painel oficial de Excesso de Calor da SES-RJ (cisshiny.saude.rj.gov.br/excesso_calor/) está temporariamente indisponível na origem (erro na inicialização do servidor Shiny). Enquanto o serviço estadual não é restabelecido, exibimos o EHF nacional oficial do Ministério da Saúde como referência ativa — sem inventar nível estadual.",
+    "erro_coleta": null,
+    "nota_status": "O aplicativo Shiny da SES-RJ voltou a responder HTTP 200 e está pronto para inspeção dos campos/escala oficiais e ativação do extrator estadual.",
     "hoje": null,
     "proximos_dias": [],
     "escala_oficial": [],
     "orientacoes_oficiais": []
   },
   "status_fontes": {
-    "ses_rj": "upstream_unavailable",
-    "nacional_ehf": "degraded_cache"
+    "ses_rj": "online_pending_parser",
+    "nacional_ehf": "ok"
   },
   "comparativo_fontes": {
-    "fonte_ativa_principal": "nenhuma_atualizada",
+    "fonte_ativa_principal": "nacional_ehf_contingencia",
     "ambas_disponiveis": false,
     "divergem": false,
-    "resumo": "As duas fontes oficiais de excesso de calor (SES-RJ e Ministério da Saúde) estão indisponíveis ou desatualizadas nesta coleta; consulte a sensação térmica e os avisos do INMET enquanto a sincronização se normaliza."
+    "resumo": "Painel estadual SES-RJ indisponível na origem no momento; a referência oficial ativa de saúde é o EHF nacional do Ministério da Saúde ('Sem excesso' hoje)."
   }
 }
