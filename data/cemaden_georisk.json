@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-23T18:08:21Z",
-  "atualizado_em_brt": "23/12/2026 15:08 BRT",
-  "emissao_grade_utc": "2026-12-23T17:07:00Z",
-  "emissao_grade_brt": "23/12/2026 14:07 BRT",
-  "idade_horas": 1.0,
+  "atualizado_em_utc": "2026-12-23T19:02:25Z",
+  "atualizado_em_brt": "23/12/2026 16:02 BRT",
+  "emissao_grade_utc": "2026-12-23T18:11:00Z",
+  "emissao_grade_brt": "23/12/2026 15:11 BRT",
+  "idade_horas": 0.9,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -869,9 +869,9 @@
       "dia": 3,
       "rotulo": "Em 3 dias (D+3)",
       "data_previsao": "2026-12-26",
-      "ultima_atualizacao_utc": "2026-12-23T16:27:00Z",
-      "ultima_atualizacao_brt": "23/12/2026 13:27 BRT",
-      "nruntimes": 7,
+      "ultima_atualizacao_utc": "2026-12-23T18:11:00Z",
+      "ultima_atualizacao_brt": "23/12/2026 15:11 BRT",
+      "nruntimes": 8,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -947,7 +947,7 @@
       "regiao_imediata_macae_ro": {
         "cd_ime": "330014",
         "nome": "Macaé - Rio das Ostras",
-        "indice_prob": 0.0,
+        "indice_prob": 0.01,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -1012,7 +1012,7 @@
           "cd_mun": "3302403",
           "nome": "Macaé",
           "destaque": false,
-          "indice_prob": 0.0,
+          "indice_prob": 0.01,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -1025,7 +1025,7 @@
           "cd_mun": "3301306",
           "nome": "Casimiro de Abreu",
           "destaque": false,
-          "indice_prob": 0.0,
+          "indice_prob": 0.01,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -1038,7 +1038,7 @@
           "cd_mun": "3300704",
           "nome": "Cabo Frio",
           "destaque": false,
-          "indice_prob": 0.0,
+          "indice_prob": 0.01,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -1110,7 +1110,7 @@
       "cemaden_rj_geologico": "BAIXO",
       "cemaden_rj_hidrologico": "BAIXO",
       "cemaden_nacional_geologico": "BAIXO",
-      "rio_jundia_cota": "1.40 m",
+      "rio_jundia_cota": "1.39 m",
       "rio_jundia_status": "VIGILÂNCIA",
       "chuva_acumulada_24h_max_mm": 0.0,
       "chuva_prevista_hoje_mm": null,
@@ -1118,6 +1118,6 @@
       "inmet_cor_destaque": null
     },
     "diferencas": [],
-    "resumo": "O GeoRisk (Extremamente baixo, índice 0.03) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.40 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
+    "resumo": "O GeoRisk (Extremamente baixo, índice 0.03) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.39 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
   }
 }
