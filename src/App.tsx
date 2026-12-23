@@ -89,6 +89,8 @@ import {
   fetchCemadenGeoRiskLive,
   CemadenReindescDataset,
   fetchCemadenReindescLive,
+  BalneabilidadeHistoricoDataset,
+  fetchBalneabilidadeHistoricoLive,
   SITE_BASE,
   TabuaMares,
   WindRoseDataset,
@@ -175,6 +177,7 @@ import { evaluateRiskAlertBanner, evaluateSimulatedAlertScenario } from './servi
 import { ReindescHistorySection } from './components/ReindescHistorySection';
 import { ForecastVsObservedSection } from './components/ForecastVsObservedSection';
 import { HeatStationMethodBreakdown } from './components/HeatStationMethodBreakdown';
+import { BalneabilidadeHistoricoSection } from './components/BalneabilidadeHistoricoSection';
 
 type SectionTab = 'previsao' | 'chuva' | 'temperaturas' | 'rio' | 'orla' | 'alertas' | 'raios' | 'calor' | 'vento' | 'meteogramas' | 'telefones' | 'imagens' | 'panorama' | 'glossario';
 type PlanconSubTab = 'limiares' | 'bairros' | 'niveis' | 'resposta' | 'elnino';
@@ -613,6 +616,7 @@ export default function App() {
   const [chmMeteocean, setChmMeteocean] = useState<ChmMeteoceanDataset | null>(null);
   const [cemadenGeoRisk, setCemadenGeoRisk] = useState<CemadenGeoRiskDataset | null>(null);
   const [cemadenReindesc, setCemadenReindesc] = useState<CemadenReindescDataset | null>(null);
+  const [balneabilidadeHistorico, setBalneabilidadeHistorico] = useState<BalneabilidadeHistoricoDataset | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallModal, setShowInstallModal] = useState<boolean>(false);
   const [isAppInstalled, setIsAppInstalled] = useState<boolean>(false);
@@ -999,6 +1003,9 @@ export default function App() {
     }).catch(() => {});
     fetchCemadenReindescLive().then((res) => {
       if (alive && res) setCemadenReindesc(res);
+    }).catch(() => {});
+    fetchBalneabilidadeHistoricoLive().then((res) => {
+      if (alive && res) setBalneabilidadeHistorico(res);
     }).catch(() => {});
     return () => { alive = false; };
   }, []);
@@ -7752,34 +7759,43 @@ export default function App() {
                 <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#E5E5E5] dark:border-[#233354]">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-[#E5E5E5]/65">
-                      <span>{balneabilidade?.orgao || 'INEA'} · Coleta oficial: {balneabilidade?.data_amostragem || balneabilidade?.data_boletim || 'Indisponível'} · CONAMA nº 274/2000</span>
+                      <span>
+                        {balneabilidade?.orgao || 'INEA'}
+                        {balneabilidade?.boletim_numero ? ` · Boletim nº ${balneabilidade.boletim_numero}` : ''} · Coleta oficial: {balneabilidade?.data_amostragem || balneabilidade?.data_boletim || 'Indisponível'} · CONAMA nº 274/2000
+                      </span>
+                      {balneabilidade?.coleta_status && !balneabilidade.coleta_status.atualizado_ok && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10.5px] font-semibold bg-rose-500/15 text-rose-800 dark:text-rose-300 border border-rose-500/35">
+                          <AlertTriangle className="w-3 h-3 shrink-0" />
+                          Coleta não atualizada — exibindo último boletim válido ({balneabilidade?.data_amostragem || '--'})
+                        </span>
+                      )}
                       {balnearFreshness.isStaleOver24h ? (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10.5px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/35">
                           <AlertTriangle className="w-3 h-3 shrink-0" />
-                          Fonte INEA desatualizada ({balnearFreshness.ageLabel} — sem novo boletim semanal desde {balneabilidade?.data_amostragem || balneabilidade?.data_boletim})
+                          Boletim com {balnearFreshness.ageLabel} (retrato da coleta de {balneabilidade?.data_amostragem || balneabilidade?.data_boletim} — não é medição de hoje)
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10.5px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Boletim semanal recente ({balnearFreshness.ageLabel})
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Boletim recente ({balnearFreshness.ageLabel})
                         </span>
                       )}
                     </div>
                     <p className="mt-2 text-xs text-slate-700 dark:text-[#E5E5E5]/90 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg px-3 py-2">
-                      <strong className="text-[#C2410C] dark:text-[#FFA06B]">O que isso significa para você hoje:</strong>{' '}
-                      dos {balnearSummary.total} pontos monitorados pelo INEA em Rio das Ostras, {balnearSummary.proprias.length} ({balnearSummary.pctProprias}%) constam como próprios para banho na última coleta oficial ({balneabilidade?.data_amostragem || balneabilidade?.data_coleta_br || balneabilidade?.data_boletim || '24/11/2026'}). Evite banho próximo a galerias pluviais após chuvas.
+                      <strong className="text-[#C2410C] dark:text-[#FFA06B]">Retrato oficial do último boletim ({balneabilidade?.data_amostragem || balneabilidade?.data_coleta_br || '--'}):</strong>{' '}
+                      dos {balnearSummary.total} pontos monitorados pelo INEA em Rio das Ostras, {balnearSummary.proprias.length} ({balnearSummary.pctProprias}%) constam como próprios para banho. Balneabilidade é retrato da data da coleta oficial, não previsão; evite banho nas primeiras horas após chuvas fortes e perto de galerias pluviais.
                     </p>
                     <h2 className="font-display text-xl font-semibold text-[#14213D] dark:text-white mt-1">
                       Balneabilidade Oficial das Praias ({balnearSummary.proprias.length} de {balnearSummary.total} Próprias — {balnearSummary.pctProprias}%)
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-[#E5E5E5]/70 mt-1">
-                      Página oficial de referência:{' '}
+                      Página oficial do município no INEA:{' '}
                       <a
-                        href={balneabilidade?.url_portal_inea || 'https://www.inea.rj.gov.br/ar-agua-e-solo/balneabilidade-das-praias/'}
+                        href={balneabilidade?.url_pagina_municipio || 'https://www.inea.rj.gov.br/rio-das-ostras/'}
                         target="_blank"
                         rel="noreferrer"
                         className="underline hover:text-[#FF8244] text-[#14213D] dark:text-[#FF8244] font-medium transition-colors"
                       >
-                        inea.rj.gov.br/ar-agua-e-solo/balneabilidade-das-praias/
+                        inea.rj.gov.br/rio-das-ostras/
                       </a>
                     </p>
                   </div>
@@ -7931,28 +7947,28 @@ export default function App() {
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[640px] text-left border-collapse">
+                  <table className="w-full min-w-[760px] text-left border-collapse">
                     <thead>
                       <tr className="border-b border-[#E5E5E5] dark:border-[#233354] text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#E5E5E5]/65">
-                        <th className="py-3 pr-4 font-medium">Código INEA</th>
-                        <th className="py-3 px-3 font-medium">Praia</th>
-                        <th className="py-3 px-3 font-medium">Localização da Coleta</th>
-                        <th className="py-3 px-3 font-medium">Última Amostragem</th>
-                        <th className="py-3 pl-4 font-medium">Situação</th>
+                        <th className="py-3 pr-3 font-medium">Código</th>
+                        <th className="py-3 px-3 font-medium">Praia &amp; Localização</th>
+                        <th className="py-3 px-3 font-medium">Boletim ({balneabilidade?.data_amostragem || '--'})</th>
+                        <th className="py-3 px-3 font-medium">Histórico {balneabilidade?.pontos?.[0]?.ano_corrente || '2026'} &amp; Tendência</th>
+                        <th className="py-3 pl-3 font-medium">Qualificação Anual ({balneabilidade?.qualificacao_anual_resumo?.ano_referencia || '2025'})</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E5E5E5] dark:divide-[#233354] text-sm">
                       {(balneabilidade?.pontos ?? []).map((pt) => {
                         const isPropria = pt.status === 'PRÓPRIA';
+                        const last5 = pt.ultimas_5_coletas ?? [];
                         return (
                           <tr key={pt.codigo_seirhi || pt.codigo} className="hover:bg-[#F7F8FA] dark:hover:bg-[#0B1324]/60 transition-colors">
-                            <td className="py-3 pr-4 align-top font-mono text-xs text-slate-500 dark:text-[#E5E5E5]/70 whitespace-nowrap">{pt.codigo}</td>
-                            <td className="py-3 px-3 align-top font-medium text-[#14213D] dark:text-white whitespace-nowrap">{pt.praia}</td>
-                            <td className="py-3 px-3 align-top text-xs text-slate-600 dark:text-[#E5E5E5]/80">{pt.localizacao}</td>
-                            <td className="py-3 px-3 align-top font-mono text-xs text-slate-500 dark:text-[#E5E5E5]/70 whitespace-nowrap">
-                              {pt.data_coleta_br || balneabilidade?.data_amostragem || balneabilidade?.data_boletim || '24/11/2026'}
+                            <td className="py-3 pr-3 align-top font-mono text-xs text-slate-500 dark:text-[#E5E5E5]/70 whitespace-nowrap">{pt.codigo}</td>
+                            <td className="py-3 px-3 align-top">
+                              <div className="font-medium text-[#14213D] dark:text-white">{pt.praia}</div>
+                              <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70">{pt.localizacao}</div>
                             </td>
-                            <td className="py-3 pl-4 align-top text-xs font-medium whitespace-nowrap">
+                            <td className="py-3 px-3 align-top text-xs font-medium whitespace-nowrap">
                               {isPropria ? (
                                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
@@ -7965,10 +7981,60 @@ export default function App() {
                                     IMPRÓPRIA
                                   </span>
                                   {pt.motivo && (
-                                    <p className="text-[10px] text-slate-500 dark:text-[#E5E5E5]/60 max-w-[220px] whitespace-normal leading-tight">
+                                    <p className="text-[10px] text-slate-500 dark:text-[#E5E5E5]/60 max-w-[200px] whitespace-normal leading-tight">
                                       {pt.motivo}
                                     </p>
                                   )}
+                                </div>
+                              )}
+                              <div className="mt-1 font-mono text-[10px] text-slate-400">
+                                Coleta: {pt.data_coleta_br || balneabilidade?.data_amostragem || '--'}
+                              </div>
+                            </td>
+                            <td className="py-3 px-3 align-top text-xs">
+                              {pt.pct_proprios_ano_corrente !== null && pt.pct_proprios_ano_corrente !== undefined ? (
+                                <div className="space-y-1">
+                                  <div className="flex items-center gap-2">
+                                    <span className="font-mono font-bold text-[#14213D] dark:text-white">
+                                      {pt.pct_proprios_ano_corrente.toFixed(0)}% próprias
+                                    </span>
+                                    <span className="font-mono text-[10px] text-slate-500">
+                                      ({pt.ano_corrente_proprios}/{pt.ano_corrente_total_boletins})
+                                    </span>
+                                  </div>
+                                  {last5.length > 0 && (
+                                    <div className="flex items-center gap-1" title="Últimas 5 coletas oficiais">
+                                      {last5.map((c) => (
+                                        <span
+                                          key={`${pt.codigo}-${c.data_iso}`}
+                                          title={`${c.data_br}: ${c.status}`}
+                                          className={`w-2.5 h-2.5 rounded-[2px] inline-block ${
+                                            c.status === 'PRÓPRIA' ? 'bg-emerald-500' : 'bg-rose-500'
+                                          }`}
+                                        />
+                                      ))}
+                                      <span className="text-[10px] text-slate-500 dark:text-[#E5E5E5]/65 ml-1">
+                                        {pt.tendencia_label}
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+                              ) : (
+                                <span className="text-[11px] text-slate-400">Sem histórico anual</span>
+                              )}
+                            </td>
+                            <td className="py-3 pl-3 align-top text-xs whitespace-nowrap">
+                              <div className="font-semibold text-[#14213D] dark:text-white">
+                                {pt.categoria_anual || 'Sem qualificação'}{' '}
+                                {pt.ano_qualificacao && (
+                                  <span className="font-mono text-[10.5px] font-normal text-slate-500">
+                                    ({pt.ano_qualificacao})
+                                  </span>
+                                )}
+                              </div>
+                              {pt.pbp_anual_pct !== null && pt.pbp_anual_pct !== undefined && (
+                                <div className="font-mono text-[10.5px] text-slate-500 dark:text-[#E5E5E5]/70">
+                                  PBP {pt.ano_pbp || pt.ano_qualificacao}: {Number(pt.pbp_anual_pct).toFixed(0)}%
                                 </div>
                               )}
                             </td>
@@ -7978,6 +8044,15 @@ export default function App() {
                     </tbody>
                   </table>
                 </div>
+
+                <BalneabilidadeHistoricoSection
+                  balneabilidade={balneabilidade}
+                  historico={balneabilidadeHistorico}
+                  acumulados={acumulados}
+                  boletimMeta={boletimMeta}
+                  ineaCheias={ineaCheias}
+                  siteBase={SITE_BASE}
+                />
 
                 {/* Segurança na Orla & Navegantes */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#E5E5E5] dark:border-[#233354] text-xs">

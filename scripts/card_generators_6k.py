@@ -1805,15 +1805,21 @@ body {{
 
 def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
     box_png, proprias = _render_inea_proprias_box_3x(balneabilidade_data)
-    boletim_num = (balneabilidade_data or {}).get("boletim_numero") or ""
-    data_curta = str((balneabilidade_data or {}).get("data_boletim_curta") or "")
+    boletim_num = str((balneabilidade_data or {}).get("boletim_numero") or "").strip()
+    data_curta = str(
+        (balneabilidade_data or {}).get("data_boletim_curta")
+        or (balneabilidade_data or {}).get("data_amostragem")
+        or ""
+    ).strip()
     safe_date = (data_curta or datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y")).replace("/", "_")
+    boletim_tag = (
+        f"Boletim Oficial INEA nº {boletim_num} · Coleta {data_curta}"
+        if boletim_num and data_curta
+        else (f"Boletim Oficial INEA · Coleta {data_curta}" if data_curta else "Boletim Oficial INEA")
+    )
     sub_boletim = f"Boletim INEA nº {boletim_num} ({data_curta})" if boletim_num else f"Boletim INEA ({data_curta})"
-    confirmacao_ig = (balneabilidade_data or {}).get("confirmacao_instagram_inea") or {}
-    confirmacao_data = str(confirmacao_ig.get("data") or "").strip()
-    footer_fonte = f"Fonte: INEA (@rj_inea) — atualização de {confirmacao_data}" if confirmacao_data else "Fonte: INEA"
-    if confirmacao_data:
-        sub_boletim = f"{sub_boletim} · atualização INEA {confirmacao_data}"
+    footer_fonte = f"Fonte: INEA (inea.rj.gov.br/rio-das-ostras) · {sub_boletim}"
+    prudencia_line = "Retrato da coleta oficial (não é previsão). Evite banho após chuvas fortes e perto de galerias."
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1823,18 +1829,20 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
     # 1. STORIES 6K (3375x6000)
     im_s = _build_story_white_blank_template(white_tpl_path, with_footer=True, footer_line1=footer_fonte)
     ds = ImageDraw.Draw(im_s)
-    f_t_s = ImageFont.truetype(FONT_BOLD, 146)
-    _draw_centered_multiline(ds, STORY_W, 1460, ["Boletim de Balneabilidade"], f_t_s, BLUE)
+    f_t_s = ImageFont.truetype(FONT_BOLD, 144)
+    f_sub_s = ImageFont.truetype(FONT_BOLD, 82)
+    _draw_centered_multiline(ds, STORY_W, 1390, ["Boletim de Balneabilidade"], f_t_s, BLUE)
+    _draw_centered_multiline(ds, STORY_W, 1595, [boletim_tag], f_sub_s, ORANGE)
 
     _draw_rich_paragraphs_block(
         ds,
         ["Confira as praias próprias para banho em Rio das Ostras, de acordo com o INEA:"],
         x_left=300,
         x_right=STORY_W - 300,
-        avail_top=1880,
-        avail_bot=2620,
+        avail_top=1830,
+        avail_bot=2490,
         base_color=BLUE,
-        fs_range=(126, 98, -2),
+        fs_range=(118, 92, -2),
         line_mult=1.36,
         justify=True,
         center_vertical=True,
@@ -1845,7 +1853,11 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
     if bh_s > 2180:
         bh_s = 2180
         bw_s = int(round(im_box.width * (bh_s / im_box.height)))
-    im_s.paste(im_box.resize((bw_s, bh_s), Image.Resampling.LANCZOS), ((STORY_W - bw_s) // 2, 2820))
+    box_top_s = 2640
+    im_s.paste(im_box.resize((bw_s, bh_s), Image.Resampling.LANCZOS), ((STORY_W - bw_s) // 2, box_top_s))
+
+    f_note_s = ImageFont.truetype(FONT_ITALIC, 62)
+    _draw_centered_multiline(ds, STORY_W, box_top_s + bh_s + 115, [prudencia_line], f_note_s, BLUE)
 
     p_story = out_dir / "balneabilidade_story.png"
     im_s.save(p_story, format="PNG", optimize=False)
@@ -1859,7 +1871,7 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
             "formato": "story",
             "titulo": f"Balneabilidade (Stories) — {data_curta}",
             "subtitulo": f"{sub_boletim} · {len(proprias)} praias próprias · Stories 6K",
-            "fonte": "INEA (@rj_inea) / SEIRHI" if confirmacao_data else "INEA / SEIRHI",
+            "fonte": f"INEA (Boletim {data_curta})",
             "download_filename": f"BALNEABILIDADE_STORY_{safe_date}.png",
             "largura": STORY_W,
             "altura": STORY_H,
@@ -1870,29 +1882,35 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
     # 2. POST FEED 4:5 (3375x4219)
     im_p = _build_post_white_template(white_tpl_path, with_footer=True, footer_line1=footer_fonte)
     dp = ImageDraw.Draw(im_p)
-    f_t_p = ImageFont.truetype(FONT_BOLD, 128)
-    _draw_centered_multiline(dp, POST_W, 730, ["Boletim de Balneabilidade"], f_t_p, BLUE)
+    f_t_p = ImageFont.truetype(FONT_BOLD, 124)
+    f_sub_p = ImageFont.truetype(FONT_BOLD, 72)
+    _draw_centered_multiline(dp, POST_W, 685, ["Boletim de Balneabilidade"], f_t_p, BLUE)
+    _draw_centered_multiline(dp, POST_W, 855, [boletim_tag], f_sub_p, ORANGE)
 
     _draw_rich_paragraphs_block(
         dp,
         ["Confira as praias próprias para banho em Rio das Ostras, de acordo com o INEA:"],
         x_left=440,
         x_right=POST_W - 440,
-        avail_top=1050,
-        avail_bot=1520,
+        avail_top=1010,
+        avail_bot=1420,
         base_color=BLUE,
-        fs_range=(112, 88, -2),
+        fs_range=(104, 82, -2),
         line_mult=1.34,
         justify=True,
         center_vertical=True,
     )
 
-    bw_p = 1156
+    bw_p = 1140
     bh_p = int(round(im_box.height * (bw_p / im_box.width)))
-    if bh_p > 1860:
-        bh_p = 1860
+    if bh_p > 1840:
+        bh_p = 1840
         bw_p = int(round(im_box.width * (bh_p / im_box.height)))
-    im_p.paste(im_box.resize((bw_p, bh_p), Image.Resampling.LANCZOS), ((POST_W - bw_p) // 2, 1680))
+    box_top_p = 1525
+    im_p.paste(im_box.resize((bw_p, bh_p), Image.Resampling.LANCZOS), ((POST_W - bw_p) // 2, box_top_p))
+
+    f_note_p = ImageFont.truetype(FONT_ITALIC, 54)
+    _draw_centered_multiline(dp, POST_W, box_top_p + bh_p + 70, [prudencia_line], f_note_p, BLUE)
 
     p_post = out_dir / "balneabilidade_post.png"
     im_p.save(p_post, format="PNG", optimize=False)
@@ -1905,7 +1923,7 @@ def generate_balneabilidade_cards(white_tpl_path, balneabilidade_data, out_dir):
             "formato": "post",
             "titulo": f"Balneabilidade (Feed) — {data_curta}",
             "subtitulo": f"{sub_boletim} · Post Instagram 4:5 (3375×4219)",
-            "fonte": "INEA (@rj_inea) / SEIRHI" if confirmacao_data else "INEA / SEIRHI",
+            "fonte": f"INEA (Boletim {data_curta})",
             "download_filename": f"BALNEABILIDADE_POST_{safe_date}.png",
             "largura": POST_W,
             "altura": POST_H,

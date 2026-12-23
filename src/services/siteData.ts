@@ -532,6 +532,12 @@ export interface OrlaDataset {
   };
 }
 
+export interface BalneabilidadeSerieItem {
+  data_iso: string;
+  data_br: string;
+  status: 'PRÓPRIA' | 'IMPRÓPRIA' | string;
+}
+
 export interface BalneabilidadePonto {
   praia: string;
   codigo?: string;
@@ -544,29 +550,77 @@ export interface BalneabilidadePonto {
   data_coleta_br?: string;
   motivo?: string | null;
   enterococos_label?: string;
+  categoria_anual?: string | null;
+  ano_qualificacao?: string | null;
+  pbp_anual_pct?: number | null;
+  ano_pbp?: string | null;
+  ano_corrente?: string | null;
+  ano_corrente_total_boletins?: number | null;
+  ano_corrente_proprios?: number | null;
+  pct_proprios_ano_corrente?: number | null;
+  tendencia_recente?: string | null;
+  tendencia_label?: string | null;
+  ultimas_5_coletas?: BalneabilidadeSerieItem[];
+}
+
+export interface BalneabilidadeColetaStatus {
+  status: string;
+  atualizado_ok: boolean;
+  rota?: string;
+  ultima_tentativa_utc?: string;
+  ultima_tentativa_brt?: string;
+  erro?: string | null;
+  ultimo_boletim_bom_br?: string | null;
+  idade_boletim_dias?: number | null;
 }
 
 export interface BalneabilidadeDataset {
   orgao?: string;
   sistema?: string;
   norma_tecnica?: string;
+  url_pagina_municipio?: string;
   url_portal_inea?: string;
+  url_portal_estadual?: string;
   url_fonte?: string;
   url_boletim_pdf?: string;
+  url_boletim_municipio_pdf?: string;
+  url_boletim_estadual_pdf?: string;
+  url_historico_ano_pdf?: string;
+  url_qualificacao_anual_pdf?: string;
+  url_pbp_pdf?: string;
+  url_mapa_pontos_inea?: string;
+  mapa_pontos_local?: string | null;
+  mapa_pontos_credito?: string;
   url_seirhi?: string;
-  boletim_numero?: number;
+  boletim_numero?: number | string | null;
   pagina_boletim_pdf?: number;
   data_amostragem?: string;
   data_coleta_iso?: string;
   data_coleta_br?: string;
   data_boletim?: string;
   data_boletim_curta?: string;
+  idade_boletim_dias?: number | null;
   total_pontos?: number;
   total_proprias?: number;
   total_improprias?: number;
   percentual_proprias?: number;
   criterio_conama?: string;
   observacao_tecnica?: string;
+  qualificacao_anual_resumo?: {
+    ano_referencia?: string | null;
+    url_pdf?: string | null;
+    criterios_oficiais?: Record<string, string>;
+    por_praia_ultimo_ano?: Record<string, string>;
+  };
+  pbp_resumo?: {
+    ano_referencia?: string | null;
+    url_pdf?: string | null;
+    observacao_oficial?: string | null;
+    criterio?: string | null;
+    por_praia_ultimo_ano?: Record<string, number>;
+  };
+  historico_links_por_ano?: Record<string, string>;
+  coleta_status?: BalneabilidadeColetaStatus;
   portal_conectado?: boolean;
   seirhi_conectado?: boolean;
   powerbi_conectado?: boolean;
@@ -574,6 +628,62 @@ export interface BalneabilidadeDataset {
   ultima_sincronizacao_utc?: string;
   ultima_sincronizacao_brt?: string;
   pontos: BalneabilidadePonto[];
+}
+
+export interface BalneabilidadeHistoricoAnoResumo {
+  ano: string;
+  url_pdf?: string;
+  total_campanhas: number;
+  primeira_data_iso?: string | null;
+  ultima_data_iso?: string | null;
+  resumo_por_ponto: Record<
+    string,
+    {
+      total_boletins: number;
+      proprias: number;
+      improprias: number;
+      percentual_proprios: number | null;
+    }
+  >;
+}
+
+export interface BalneabilidadeHistoricoDataset {
+  fonte?: string;
+  url_pagina_municipio?: string;
+  atualizado_utc?: string;
+  atualizado_brt?: string;
+  boletim_vigente?: {
+    numero?: string | null;
+    data_iso?: string | null;
+    data_br?: string | null;
+    idade_dias?: number | null;
+    url_pdf?: string | null;
+  };
+  links_historicos_disponiveis?: Record<string, string>;
+  ano_corrente?: BalneabilidadeHistoricoAnoResumo & {
+    datas_iso?: string[];
+    series_por_ponto?: Record<string, BalneabilidadeSerieItem[]>;
+  };
+  anos_resumo?: Record<string, BalneabilidadeHistoricoAnoResumo>;
+  qualificacao_anual?: {
+    ano_referencia?: string | null;
+    anos_disponiveis?: string[];
+    url_pdf?: string | null;
+    criterios_oficiais?: Record<string, string>;
+    por_praia?: Record<string, Record<string, string>>;
+  };
+  pbp?: {
+    ano_referencia?: string | null;
+    url_pdf?: string | null;
+    observacao_oficial?: string | null;
+    criterio?: string | null;
+    por_praia?: Record<string, Record<string, number>>;
+  };
+  mapa_pontos?: {
+    url_oficial?: string | null;
+    local?: string | null;
+    credito?: string | null;
+  };
 }
 
 export interface TabuaMaresEvento {
@@ -2662,6 +2772,14 @@ export async function fetchCemadenReindescLive(): Promise<CemadenReindescDataset
   return fetchLatestRepoJson<CemadenReindescDataset>(
     'data/cemaden_reindesc.json',
     (item) => parseIsoMs(item.coletado_em_utc),
+    15000
+  );
+}
+
+export async function fetchBalneabilidadeHistoricoLive(): Promise<BalneabilidadeHistoricoDataset | null> {
+  return fetchLatestRepoJson<BalneabilidadeHistoricoDataset>(
+    'data/balneabilidade_historico.json',
+    (item) => parseIsoMs(item.atualizado_utc),
     15000
   );
 }

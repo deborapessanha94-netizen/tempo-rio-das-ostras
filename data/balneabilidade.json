@@ -1,13 +1,24 @@
 {
   "orgao": "Instituto Estadual do Ambiente - INEA",
-  "sistema": "Portal Oficial INEA & SEIRHI — Balneabilidade das Praias",
+  "sistema": "Portal Oficial INEA — Balneabilidade das Praias (Rio das Ostras)",
   "norma_tecnica": "Resolução CONAMA nº 274/2000 (Enterococos ≤ 100 NMP/100 mL em 4 de 5 coletas e < 400 NMP/100 mL na última coleta)",
-  "url_portal_inea": "https://www.inea.rj.gov.br/ar-agua-e-solo/balneabilidade-das-praias/",
-  "url_fonte": "https://www.inea.rj.gov.br/ar-agua-e-solo/balneabilidade-das-praias/",
-  "url_boletim_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/Site-Boletim-de-Balneabilidade-do-Estado-do-RJ-5-1.pdf",
+  "url_pagina_municipio": "https://www.inea.rj.gov.br/rio-das-ostras/",
+  "url_portal_inea": "https://www.inea.rj.gov.br/rio-das-ostras/",
+  "url_portal_estadual": "https://www.inea.rj.gov.br/ar-agua-e-solo/balneabilidade-das-praias/",
+  "url_fonte": "https://www.inea.rj.gov.br/rio-das-ostras/",
+  "url_boletim_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/Rio-das-Ostras-08-12-26.pdf",
+  "url_boletim_municipio_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/Rio-das-Ostras-08-12-26.pdf",
+  "url_boletim_estadual_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/221226-Boletim-de-Balneabilidade-do-Estado-do-RJ-.pdf",
+  "url_historico_ano_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico.pdf",
+  "url_qualificacao_anual_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/04/Qualificação-anual-das-praias.pdf_Rio-das-Ostras.pdf",
+  "url_pbp_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/03/Percentual-de-Boletins-Próprios-MRJ-Rio-das-Ostras-2025.pdf",
+  "url_mapa_pontos_inea": "https://www.inea.rj.gov.br/wp-content/uploads/2019/01/Pontos-de-Amotragem-Rio-das-Ostras.jpg",
+  "mapa_pontos_local": "img/inea_mapa_pontos_amostragem.jpg",
+  "mapa_pontos_credito": "INEA — Coordenadas Geográficas: SIRGAS 2000 · Fonte da Imagem: Google Earth",
   "url_seirhi": "https://seirhi.inea.rj.gov.br/publico",
   "url_powerbi": "https://app.powerbi.com/view?r=eyJrIjoiNWI4MDFiMzEtNGY0OS00M2Y1LWE5MWYtZWNlNzQyYmUwMjkwIiwidCI6IjZkYjc3YWU3LWQwYTQtNDYxNi1iNzM4LTg4ODE4NTQxOWIzOSJ9&pageName=64fcd9486da0b10c1015",
   "pagina_boletim_pdf": 13,
+  "boletim_numero": "24",
   "regiao_hidrografica": "RH-VIII (Macaé e das Ostras)",
   "circuito": "Macaé e Rio das Ostras",
   "data_amostragem": "08/12/2026",
@@ -15,16 +26,85 @@
   "data_coleta_br": "08/12/2026",
   "data_boletim": "08 de Dezembro de 2026",
   "data_boletim_curta": "08/12/2026",
+  "idade_boletim_dias": 14,
   "total_pontos": 12,
   "total_proprias": 7,
   "total_improprias": 5,
   "percentual_proprias": 58,
   "criterio_conama": "Segundo a Resolução CONAMA nº 274/2000, um ponto é considerado próprio para banho se, em pelo menos 4 das últimas 5 campanhas, a concentração de Enterococos estiver abaixo de 100 NMP/100 mL, e se o resultado da coleta mais recente for inferior a 400 NMP/100 mL.",
   "observacao_tecnica": "Evitar o banho de mar nas primeiras horas após a ocorrência de chuvas e próximo à saída de galerias de águas pluviais ou canais de drenagem.",
+  "qualificacao_anual_resumo": {
+    "ano_referencia": "2025",
+    "url_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/04/Qualificação-anual-das-praias.pdf_Rio-das-Ostras.pdf",
+    "criterios_oficiais": {
+      "ÓTIMA": "Máximo de 250 NMP/100 mL de coliformes fecais e/ou 25 NMP/100 mL de enterococos em 80% ou mais do tempo.",
+      "BOA": "Máximo de 1.000 NMP/100 mL de coliformes fecais e/ou 100 NMP/100 mL de enterococos em 80% ou mais do tempo, exceto as ótimas.",
+      "REGULAR": "Máximo de 1.000 NMP/100 mL de coliformes fecais e/ou 100 NMP/100 mL de enterococos em 70% a menos de 80% do tempo.",
+      "MÁ": "Máximo de 1.000 NMP/100 mL de coliformes fecais e/ou 25 NMP/100 mL de enterococos em 50% a menos de 70% do tempo.",
+      "PÉSSIMA": "Praias que não se enquadram nas categorias anteriores."
+    },
+    "por_praia_ultimo_ano": {
+      "Tartarugas": "Boa",
+      "Bosque": "Boa",
+      "Centro": "Boa",
+      "Cemitério": "Boa",
+      "Boca da Barra": "Má",
+      "Joana": "Boa",
+      "Areias Negras": "Ótima",
+      "Remanso": "Ótima",
+      "Costazul": "Ótima",
+      "Mar do Norte": "Ótima",
+      "Lagoa de Iriri": "Péssima"
+    }
+  },
+  "pbp_resumo": {
+    "ano_referencia": "2025",
+    "url_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/03/Percentual-de-Boletins-Próprios-MRJ-Rio-das-Ostras-2025.pdf",
+    "observacao_oficial": "OBS: Devido às medidas de contenção à COVID-19, que impactaram na execução da amostragem dessas praias, o monitoramento foi paralisado em março de 2020 e só retomado em 2023, tendo como consequência a não realização do cálculo do PBP entre 2020 e 2022.",
+    "criterio": "Razão do nº de classificações Próprias pelo nº de classificações emitidas no ano (mínimo de 10 boletins/ano, CONAMA 274/2000).",
+    "por_praia_ultimo_ano": {
+      "Tartarugas": 100.0,
+      "Bosque": 100.0,
+      "Centro": 67.0,
+      "Cemitério": 67.0,
+      "Boca da Barra": 43.0,
+      "Joana": 95.0,
+      "Areias Negras": 100.0,
+      "Remanso": 100.0,
+      "Costazul": 100.0,
+      "Mar do Norte": 100.0,
+      "Lagoa de Iriri": 33.0
+    }
+  },
+  "historico_links_por_ano": {
+    "2012": "https://www.inea.rj.gov.br/wp-content/uploads/2019/01/rio_das_ostras_historico_2012.pdf",
+    "2013": "https://www.inea.rj.gov.br/wp-content/uploads/2019/01/rio_das_ostras_historico_2013.pdf",
+    "2014": "https://www.inea.rj.gov.br/wp-content/uploads/2019/01/rio_das_ostras_historico_2014.pdf",
+    "2015": "https://www.inea.rj.gov.br/wp-content/uploads/2019/01/rio_das_ostras_historico_2015.pdf",
+    "2016": "https://www.inea.rj.gov.br/wp-content/uploads/2019/01/rio_das_ostras_historico_2016.pdf",
+    "2017": "https://www.inea.rj.gov.br/wp-content/uploads/2019/01/rio_das_ostras_historico_2017.pdf",
+    "2018": "https://www.inea.rj.gov.br/wp-content/uploads/2019/01/rio_das_ostras_historico_2018.pdf",
+    "2019": "https://www.inea.rj.gov.br/wp-content/uploads/2019/12/rio_das_ostras_historico_2019-1.pdf",
+    "2020": "https://www.inea.rj.gov.br/wp-content/uploads/2020/03/rio_das_ostras_historico_2020.pdf",
+    "2022": "https://www.inea.rj.gov.br/wp-content/uploads/2023/02/rio_das_ostras_historico_2022.pdf",
+    "2023": "https://www.inea.rj.gov.br/wp-content/uploads/2023/12/rio_das_ostras_historico-2.pdf",
+    "2024": "https://www.inea.rj.gov.br/wp-content/uploads/2024/11/rio_das_ostras_historico-1.pdf",
+    "2025": "https://www.inea.rj.gov.br/wp-content/uploads/2026/01/rio_das_ostras_historico.pdf",
+    "2026": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico.pdf"
+  },
   "portal_conectado": true,
-  "atualizado_em": "2026-12-22T17:59:42Z",
-  "ultima_sincronizacao_utc": "2026-12-22T17:59:42Z",
-  "ultima_sincronizacao_brt": "22/12/2026 14:59",
+  "atualizado_em": "2026-12-23T00:27:38Z",
+  "ultima_sincronizacao_utc": "2026-12-23T00:27:38Z",
+  "ultima_sincronizacao_brt": "22/12/2026 21:27",
+  "coleta_status": {
+    "status": "ok",
+    "atualizado_ok": true,
+    "rota": "direto",
+    "ultima_tentativa_utc": "2026-12-23T00:27:38Z",
+    "ultima_tentativa_brt": "22/12/2026 21:27 BRT",
+    "erro": null,
+    "idade_boletim_dias": 14
+  },
   "pontos": [
     {
       "praia": "Praia das Tartarugas",
@@ -40,8 +120,42 @@
       "praia_powerbi": "Tartarugas",
       "codigo_pbi": "RO007",
       "categoria_anual": "Boa",
-      "pbp_anual_pct": 90.9,
-      "ano_qualificacao": "2023",
+      "ano_qualificacao": "2025",
+      "pbp_anual_pct": 100.0,
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 18,
+      "pct_proprios_ano_corrente": 75.0,
+      "tendencia_recente": "estavel_propria",
+      "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.53166667,
@@ -60,9 +174,43 @@
       "motivo": null,
       "praia_powerbi": "Bosque",
       "codigo_pbi": "RO008",
-      "categoria_anual": "Excelente",
+      "categoria_anual": "Boa",
+      "ano_qualificacao": "2025",
       "pbp_anual_pct": 100.0,
-      "ano_qualificacao": "2023",
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 24,
+      "pct_proprios_ano_corrente": 100.0,
+      "tendencia_recente": "estavel_propria",
+      "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.5305,
@@ -78,12 +226,46 @@
       "tipo": "praia",
       "data_coleta_iso": "2026-12-08",
       "data_coleta_br": "08/12/2026",
-      "motivo": "Classificada como Imprópria no boletim semanal oficial do INEA",
+      "motivo": "Classificada como Imprópria no boletim oficial do INEA",
       "praia_powerbi": "Centro",
       "codigo_pbi": "RO001",
       "categoria_anual": "Boa",
-      "pbp_anual_pct": 81.8,
-      "ano_qualificacao": "2023",
+      "ano_qualificacao": "2025",
+      "pbp_anual_pct": 67.0,
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 20,
+      "pct_proprios_ano_corrente": 83.3,
+      "tendencia_recente": "piora",
+      "tendencia_label": "Tendência de piora (1/5 próprias nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.52823889,
@@ -99,12 +281,46 @@
       "tipo": "praia",
       "data_coleta_iso": "2026-12-08",
       "data_coleta_br": "08/12/2026",
-      "motivo": "Classificada como Imprópria no boletim semanal oficial do INEA",
+      "motivo": "Classificada como Imprópria no boletim oficial do INEA",
       "praia_powerbi": "Centro",
       "codigo_pbi": "RO002",
-      "categoria_anual": "Regular",
-      "pbp_anual_pct": 63.6,
-      "ano_qualificacao": "2023",
+      "categoria_anual": "Boa",
+      "ano_qualificacao": "2025",
+      "pbp_anual_pct": 67.0,
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 8,
+      "pct_proprios_ano_corrente": 33.3,
+      "tendencia_recente": "piora",
+      "tendencia_label": "Piora recente (0/5 próprias nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.52943333,
@@ -120,12 +336,46 @@
       "tipo": "praia",
       "data_coleta_iso": "2026-12-08",
       "data_coleta_br": "08/12/2026",
-      "motivo": "Classificada como Imprópria no boletim semanal oficial do INEA",
+      "motivo": "Classificada como Imprópria no boletim oficial do INEA",
       "praia_powerbi": "Cemitério",
       "codigo_pbi": "RO004",
-      "categoria_anual": "Péssima",
-      "pbp_anual_pct": 36.4,
-      "ano_qualificacao": "2023",
+      "categoria_anual": "Boa",
+      "ano_qualificacao": "2025",
+      "pbp_anual_pct": 67.0,
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 7,
+      "pct_proprios_ano_corrente": 29.2,
+      "tendencia_recente": "oscilante",
+      "tendencia_label": "Oscilante (4/5 próprias nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.53206944,
@@ -144,9 +394,43 @@
       "motivo": "Desembocadura do Rio das Ostras / vazante pluvial",
       "praia_powerbi": "Boca da Barra",
       "codigo_pbi": "RO003",
-      "categoria_anual": "Péssima",
-      "pbp_anual_pct": 0.0,
-      "ano_qualificacao": "2023",
+      "categoria_anual": "Má",
+      "ano_qualificacao": "2025",
+      "pbp_anual_pct": 43.0,
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 1,
+      "pct_proprios_ano_corrente": 4.2,
+      "tendencia_recente": "estavel_impropria",
+      "tendencia_label": "Estável imprópria (0/5 nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.53358611,
@@ -156,7 +440,7 @@
       "praia": "Praia da Joana",
       "codigo": "RO0009",
       "codigo_seirhi": "02RJ01RO0009",
-      "localizacao": "Em frente à Rua Maria Amélia",
+      "localizacao": "Em frente à Rua Maria Amália",
       "status": "PRÓPRIA",
       "badge": "success",
       "tipo": "praia",
@@ -165,16 +449,50 @@
       "motivo": null,
       "praia_powerbi": "Joana",
       "codigo_pbi": "RO009",
-      "categoria_anual": "Excelente",
-      "pbp_anual_pct": 100.0,
-      "ano_qualificacao": "2023",
+      "categoria_anual": "Boa",
+      "ano_qualificacao": "2025",
+      "pbp_anual_pct": 95.0,
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 14,
+      "pct_proprios_ano_corrente": 58.3,
+      "tendencia_recente": "estavel_propria",
+      "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.53638333,
       "longitude": -41.93636667
     },
     {
-      "praia": "Praia da Areia Negra",
+      "praia": "Praia de Areias Negras",
       "codigo": "RO0010",
       "codigo_seirhi": "02RJ01RO0010",
       "localizacao": "À esquerda da Rua Amaral, próximo às pedras",
@@ -186,9 +504,43 @@
       "motivo": null,
       "praia_powerbi": "Areias Negras",
       "codigo_pbi": "RO010",
-      "categoria_anual": "Excelente",
+      "categoria_anual": "Ótima",
+      "ano_qualificacao": "2025",
       "pbp_anual_pct": 100.0,
-      "ano_qualificacao": "2023",
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 24,
+      "pct_proprios_ano_corrente": 100.0,
+      "tendencia_recente": "estavel_propria",
+      "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.52975833,
@@ -207,9 +559,43 @@
       "motivo": null,
       "praia_powerbi": "Remanso",
       "codigo_pbi": "RO011",
-      "categoria_anual": "Excelente",
+      "categoria_anual": "Ótima",
+      "ano_qualificacao": "2025",
       "pbp_anual_pct": 100.0,
-      "ano_qualificacao": "2023",
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 24,
+      "pct_proprios_ano_corrente": 100.0,
+      "tendencia_recente": "estavel_propria",
+      "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.52638889,
@@ -228,33 +614,47 @@
       "motivo": null,
       "praia_powerbi": "Costazul",
       "codigo_pbi": "RO012",
-      "categoria_anual": "Excelente",
+      "categoria_anual": "Ótima",
+      "ano_qualificacao": "2025",
       "pbp_anual_pct": 100.0,
-      "ano_qualificacao": "2023",
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 24,
+      "pct_proprios_ano_corrente": 100.0,
+      "tendencia_recente": "estavel_propria",
+      "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.52214722,
       "longitude": -41.91944167
-    },
-    {
-      "praia": "Lagoa de Iriri (Coca-Cola)",
-      "codigo": "RO0013",
-      "codigo_seirhi": "01RJ01RO0013",
-      "localizacao": "Em frente à Rua Belém",
-      "status": "IMPRÓPRIA",
-      "badge": "danger",
-      "tipo": "lagoa",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
-      "motivo": "Corpo lagunar com baixa renovação hídrica",
-      "praia_powerbi": "Lagoa de Iriri",
-      "codigo_pbi": "RO013",
-      "categoria_anual": "Não Categorizada",
-      "ano_qualificacao": "2023",
-      "rh": "VIII",
-      "circuito": "Macaé e Rio das Ostras",
-      "latitude": -22.51139444,
-      "longitude": -41.91353333
     },
     {
       "praia": "Praia do Mar do Norte",
@@ -269,13 +669,102 @@
       "motivo": null,
       "praia_powerbi": "Mar do Norte",
       "codigo_pbi": "RO014",
-      "categoria_anual": "Excelente",
+      "categoria_anual": "Ótima",
+      "ano_qualificacao": "2025",
       "pbp_anual_pct": 100.0,
-      "ano_qualificacao": "2023",
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 24,
+      "pct_proprios_ano_corrente": 100.0,
+      "tendencia_recente": "estavel_propria",
+      "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        }
+      ],
       "rh": "VIII",
       "circuito": "Macaé e Rio das Ostras",
       "latitude": -22.49779444,
       "longitude": -41.90188889
+    },
+    {
+      "praia": "Lagoa de Iriri (Coca-Cola)",
+      "codigo": "RO0013",
+      "codigo_seirhi": "01RJ01RO0013",
+      "localizacao": "Em frente à Rua Belém",
+      "status": "IMPRÓPRIA",
+      "badge": "danger",
+      "tipo": "lagoa",
+      "data_coleta_iso": "2026-12-08",
+      "data_coleta_br": "08/12/2026",
+      "motivo": "Corpo lagunar com baixa renovação hídrica",
+      "praia_powerbi": "Lagoa de Iriri",
+      "codigo_pbi": "RO013",
+      "categoria_anual": "Péssima",
+      "ano_qualificacao": "2025",
+      "pbp_anual_pct": 33.0,
+      "ano_pbp": "2025",
+      "ano_corrente": "2026",
+      "ano_corrente_total_boletins": 24,
+      "ano_corrente_proprios": 3,
+      "pct_proprios_ano_corrente": 12.5,
+      "tendencia_recente": "piora",
+      "tendencia_label": "Piora recente (0/5 próprias nas últimas 5 coletas)",
+      "ultimas_5_coletas": [
+        {
+          "data_iso": "2026-09-29",
+          "data_br": "29/09/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-10-27",
+          "data_br": "27/10/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-10",
+          "data_br": "10/11/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-11-24",
+          "data_br": "24/11/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-08",
+          "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        }
+      ],
+      "rh": "VIII",
+      "circuito": "Macaé e Rio das Ostras",
+      "latitude": -22.51139444,
+      "longitude": -41.91353333
     }
   ],
   "confirmacao_instagram_inea": {
