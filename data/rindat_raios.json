@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "23/12/2026 13h00min",
-  "coletado_em_brt": "23/12/2026 13:00",
-  "coletado_em_utc": "2026-12-23T16:00:39.275843+00:00",
+  "rindat_atualizacao": "23/12/2026 13h30min",
+  "coletado_em_brt": "23/12/2026 13:31",
+  "coletado_em_utc": "2026-12-23T16:31:44.136852+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -38,7 +38,15 @@
     "cobertura_60min_100km_pct": 0.0
   },
   "foco_mais_proximo_15min": null,
-  "foco_mais_proximo_60min": null,
+  "foco_mais_proximo_60min": {
+    "dist_km": 153.6,
+    "direcao": "W",
+    "azimute": 277.4,
+    "lat": -22.3425,
+    "lon": -43.4262,
+    "janela": "Última hora",
+    "referencia": "Nova Friburgo"
+  },
   "janelas": [
     {
       "id": "0_15",
@@ -68,9 +76,9 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": null,
-      "mais_proximo_dir": null,
-      "mais_proximo_ref": null
+      "mais_proximo_km": 153.6,
+      "mais_proximo_dir": "W",
+      "mais_proximo_ref": "Nova Friburgo"
     },
     {
       "id": "30_45",
@@ -264,13 +272,13 @@
     "hora_pico_15km": null,
     "pico_cobertura_50km_pct": 0.0,
     "hora_pico_50km": null,
-    "menor_distancia_km": null,
-    "menor_distancia_dir": null,
-    "menor_distancia_ref": null,
-    "menor_distancia_hora": null,
+    "menor_distancia_km": 153.6,
+    "menor_distancia_dir": "W",
+    "menor_distancia_ref": "Nova Friburgo",
+    "menor_distancia_hora": "13:30",
     "primeiro_registro_ativo": null,
     "ultimo_registro_ativo": null,
-    "total_leituras": 4,
+    "total_leituras": 5,
     "leituras_com_raios": 0
   },
   "historico_hoje": [
@@ -341,6 +349,23 @@
       "mais_proximo_dir": null,
       "mais_proximo_ref": null,
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-23",
+      "data_br": "23/12/2026",
+      "hora_brt": "13:30",
+      "rindat_atualizacao": "23/12/2026 13h30min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Sem atividade",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 153.6,
+      "mais_proximo_dir": "W",
+      "mais_proximo_ref": "Nova Friburgo",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -356,13 +381,13 @@
       "hora_pico_15km": null,
       "pico_cobertura_50km_pct": 0.0,
       "hora_pico_50km": null,
-      "menor_distancia_km": null,
-      "menor_distancia_dir": null,
-      "menor_distancia_ref": null,
-      "menor_distancia_hora": null,
+      "menor_distancia_km": 153.6,
+      "menor_distancia_dir": "W",
+      "menor_distancia_ref": "Nova Friburgo",
+      "menor_distancia_hora": "13:30",
       "primeiro_registro_ativo": null,
       "ultimo_registro_ativo": null,
-      "total_leituras": 4,
+      "total_leituras": 5,
       "leituras_com_raios": 0
     },
     {
