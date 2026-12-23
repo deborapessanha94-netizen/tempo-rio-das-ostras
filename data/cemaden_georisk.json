@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-23T16:33:25Z",
-  "atualizado_em_brt": "23/12/2026 13:33 BRT",
-  "emissao_grade_utc": "2026-12-23T16:27:00Z",
-  "emissao_grade_brt": "23/12/2026 13:27 BRT",
-  "idade_horas": 0.1,
+  "atualizado_em_utc": "2026-12-23T17:17:08Z",
+  "atualizado_em_brt": "23/12/2026 14:17 BRT",
+  "emissao_grade_utc": "2026-12-23T17:07:00Z",
+  "emissao_grade_brt": "23/12/2026 14:07 BRT",
+  "idade_horas": 0.2,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -161,9 +161,9 @@
       "dia": 0,
       "rotulo": "Hoje (D0)",
       "data_previsao": "2026-12-23",
-      "ultima_atualizacao_utc": "2026-12-23T16:12:00Z",
-      "ultima_atualizacao_brt": "23/12/2026 13:12 BRT",
-      "nruntimes": 8,
+      "ultima_atualizacao_utc": "2026-12-23T17:01:00Z",
+      "ultima_atualizacao_brt": "23/12/2026 14:01 BRT",
+      "nruntimes": 4,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -172,7 +172,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.05,
+          "indice_prob": 0.03,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -198,7 +198,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.05,
+            "indice_prob": 0.03,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -213,7 +213,7 @@
             "setor_aproximado": "Maior parte do município / faixa costeira e sede",
             "centroide_lat": -22.5151,
             "centroide_lon": -41.8648,
-            "indice_prob": 0.02,
+            "indice_prob": 0.01,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -251,7 +251,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.06,
+        "indice_prob": 0.05,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -278,7 +278,7 @@
           "cd_mun": "3305505",
           "nome": "Saquarema",
           "destaque": false,
-          "indice_prob": 0.08,
+          "indice_prob": 0.07,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -291,7 +291,7 @@
           "cd_mun": "3300209",
           "nome": "Araruama",
           "destaque": false,
-          "indice_prob": 0.06,
+          "indice_prob": 0.05,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -340,10 +340,23 @@
           "prob_generalizados_pct": 0.0
         },
         {
+          "cd_mun": "3300233",
+          "nome": "Armação dos Búzios",
+          "destaque": false,
+          "indice_prob": 0.0,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
           "cd_mun": "3300258",
           "nome": "Arraial do Cabo",
           "destaque": false,
-          "indice_prob": 0.01,
+          "indice_prob": 0.0,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -356,7 +369,7 @@
           "cd_mun": "3305208",
           "nome": "São Pedro da Aldeia",
           "destaque": false,
-          "indice_prob": 0.01,
+          "indice_prob": 0.0,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -368,19 +381,6 @@
         {
           "cd_mun": "3301876",
           "nome": "Iguaba Grande",
-          "destaque": false,
-          "indice_prob": 0.01,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
-        },
-        {
-          "cd_mun": "3300233",
-          "nome": "Armação dos Búzios",
           "destaque": false,
           "indice_prob": 0.0,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
@@ -397,9 +397,9 @@
       "dia": 1,
       "rotulo": "Amanhã (D+1)",
       "data_previsao": "2026-12-24",
-      "ultima_atualizacao_utc": "2026-12-23T16:13:00Z",
-      "ultima_atualizacao_brt": "23/12/2026 13:13 BRT",
-      "nruntimes": 18,
+      "ultima_atualizacao_utc": "2026-12-23T16:37:00Z",
+      "ultima_atualizacao_brt": "23/12/2026 13:37 BRT",
+      "nruntimes": 19,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -408,7 +408,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.07,
+          "indice_prob": 0.06,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -434,7 +434,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.07,
+            "indice_prob": 0.06,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -633,9 +633,9 @@
       "dia": 2,
       "rotulo": "Em 2 dias (D+2)",
       "data_previsao": "2026-12-25",
-      "ultima_atualizacao_utc": "2026-12-23T16:22:00Z",
-      "ultima_atualizacao_brt": "23/12/2026 13:22 BRT",
-      "nruntimes": 18,
+      "ultima_atualizacao_utc": "2026-12-23T17:07:00Z",
+      "ultima_atualizacao_brt": "23/12/2026 14:07 BRT",
+      "nruntimes": 19,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -1118,6 +1118,6 @@
       "inmet_cor_destaque": null
     },
     "diferencas": [],
-    "resumo": "O GeoRisk (Extremamente baixo, índice 0.05) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.40 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
+    "resumo": "O GeoRisk (Extremamente baixo, índice 0.03) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.40 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
   }
 }

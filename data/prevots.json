@@ -173,11 +173,11 @@
     "altura_web": 1172
   },
   "coleta_status": {
-    "status": "ok_cache_inalterado",
-    "atualizado_ok": true,
+    "status": "erro_mantendo_cache",
+    "atualizado_ok": false,
     "rota": "direto",
-    "ultima_tentativa_utc": "2026-12-23T16:35:10Z",
-    "ultima_tentativa_brt": "23/12/2026 13:35 BRT",
-    "erro": null
+    "ultima_tentativa_utc": "2026-12-23T17:18:45Z",
+    "ultima_tentativa_brt": "23/12/2026 14:18 BRT",
+    "erro": "Validade da previsão convectiva não encontrada no HTML da PREVOTS."
   }
 }

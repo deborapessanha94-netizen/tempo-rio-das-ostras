@@ -21,11 +21,6 @@
     {
       "via": "direto",
       "host": "www.marinha.mil.br",
-      "resultado": "HTTP 404"
-    },
-    {
-      "via": "direto",
-      "host": "www.marinha.mil.br",
       "resultado": "ok"
     },
     {
@@ -34,26 +29,158 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-23T16:49:01Z",
-  "atualizado_em_brt": "23/12/2026 13:49 BRT",
-  "horario_carta_atual_utc": "2026-12-23T00:00:00Z",
-  "horario_carta_atual_brt": "22/12/2026 21:00 BRT",
-  "horario_carta_atual_rotulo": "23/12 00 UTC",
-  "idade_horas": 16.8,
+  "atualizado_em_utc": "2026-12-23T17:31:14Z",
+  "atualizado_em_brt": "23/12/2026 14:31 BRT",
+  "horario_carta_atual_utc": "2026-12-23T12:00:00Z",
+  "horario_carta_atual_brt": "23/12/2026 09:00 BRT",
+  "horario_carta_atual_rotulo": "23/12 12 UTC",
+  "idade_horas": 5.5,
   "desatualizada": false,
   "carta_atual": {
     "ordem": 1,
     "mais_recente": true,
     "fonte": "Marinha do Brasil (CHM)",
+    "arquivo": "C26122312.png",
+    "url_imagem": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-12/C26122312.png",
+    "caminho_local": "img/marinha/chm/carta_chm_atual.png",
+    "data_carta": "23/12/2026",
+    "horario_rotulo": "23/12 12 UTC",
+    "hora_utc": "12 UTC",
+    "horario_utc": "2026-12-23T12:00:00Z",
+    "horario_brt": "23/12/2026 09:00 BRT",
+    "idade_horas": 5.5,
+    "desatualizada": false,
+    "dimensoes_px": "1500x2219",
+    "tamanho_bytes": 159813,
+    "last_modified_http": "Wed, 23 Dec 2026 16:55:48 GMT",
+    "analise": {
+      "versao_analise": 1,
+      "fonte_analise": "CHM / Marinha do Brasil",
+      "confiabilidade_extracao": "alta_texto_oficial_chm_e_png",
+      "texto_oficial_chm_disponivel": true,
+      "descricao_oficial": "FRENTE FRIA EM 29S026W, 29S022W E 30S020W MOVENDO-SE PARA E/NE COM 5 NÓS. CAVADO EM 31S051W E 31S048W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 03N020W, 03N030W, 02S040W E 01S050W.",
+      "previsao_area_delta_24h": "PANCADAS ISOLADAS A LESTE DE 040W. VENTO NE/N 3/5, COM RAJADAS 6/7 A OESTE DE 040W. ONDAS DE SE/NE 0.5/1.5. VISIBILIDADE MODERADA DURANTE AS PANCADAS",
+      "previsao_validade_utc": "240000Z até 250000Z",
+      "altas": [],
+      "baixas": [
+        {
+          "hpa": 998,
+          "lat": -29.5,
+          "lon": -64.6,
+          "coord": "29.5°S/64.6°W",
+          "dist_rj_km": 2388.0,
+          "setor_rj": "sudoeste — SP/Sul do Brasil",
+          "origem": "analise_png_chm"
+        },
+        {
+          "hpa": 1002,
+          "lat": -40.8,
+          "lon": -12.6,
+          "coord": "40.8°S/12.6°W",
+          "dist_rj_km": 3413.7,
+          "setor_rj": "sudeste — Atlântico ao largo do RJ",
+          "origem": "analise_png_chm"
+        },
+        {
+          "hpa": 1002,
+          "lat": -44.4,
+          "lon": -40.4,
+          "coord": "44.4°S/40.4°W",
+          "dist_rj_km": 2436.3,
+          "setor_rj": "sudeste — Atlântico ao largo do RJ",
+          "origem": "analise_png_chm"
+        },
+        {
+          "hpa": 986,
+          "lat": -51.2,
+          "lon": -65.2,
+          "coord": "51.2°S/65.2°W",
+          "dist_rj_km": 3765.7,
+          "setor_rj": "sudoeste — SP/Sul do Brasil",
+          "origem": "analise_png_chm"
+        }
+      ],
+      "alta_dominante": null,
+      "frentes": [
+        {
+          "tipo": "fria",
+          "pontos": [
+            "29°S/26°W",
+            "29°S/22°W",
+            "30°S/20°W"
+          ],
+          "ponto_mais_proximo_rj": "29°S/26°W",
+          "lat_prox": -29.0,
+          "lon_prox": -26.0,
+          "dist_rj_km": 1749.3,
+          "setor_rj": "sudeste — Atlântico ao largo do RJ",
+          "movimento_texto": "MOVENDO-SE PARA E/NE COM 5 NÓS",
+          "movimento_classe": "afastamento_oceanico",
+          "na_area_delta": false,
+          "no_sudeste": false,
+          "origem": "texto_oficial_chm",
+          "texto": "FRENTE FRIA EM 29S026W, 29S022W E 30S020W MOVENDO-SE PARA E/NE COM 5 NÓS"
+        }
+      ],
+      "frente_fria_mais_proxima": {
+        "tipo": "fria",
+        "pontos": [
+          "29°S/26°W",
+          "29°S/22°W",
+          "30°S/20°W"
+        ],
+        "ponto_mais_proximo_rj": "29°S/26°W",
+        "lat_prox": -29.0,
+        "lon_prox": -26.0,
+        "dist_rj_km": 1749.3,
+        "setor_rj": "sudeste — Atlântico ao largo do RJ",
+        "movimento_texto": "MOVENDO-SE PARA E/NE COM 5 NÓS",
+        "movimento_classe": "afastamento_oceanico",
+        "na_area_delta": false,
+        "no_sudeste": false,
+        "origem": "texto_oficial_chm",
+        "texto": "FRENTE FRIA EM 29S026W, 29S022W E 30S020W MOVENDO-SE PARA E/NE COM 5 NÓS"
+      },
+      "frente_fria_dist_rj_km": 1749.3,
+      "frente_fria_na_area_delta": false,
+      "frente_fria_no_sudeste": false,
+      "frente_quente_detectada": false,
+      "frente_estacionaria_detectada": false,
+      "frente_oclusa_sul_detectada": true,
+      "cavados": [
+        {
+          "pontos": [
+            "31°S/51°W",
+            "31°S/48°W"
+          ],
+          "dist_rj_km": 1117.1,
+          "setor_rj": "sudoeste — SP/Sul do Brasil",
+          "proximo_rj": false,
+          "origem": "texto_oficial_chm",
+          "texto": "CAVADO EM 31S051W E 31S048W"
+        }
+      ],
+      "cavado_litoral_rj": false,
+      "cavados_nota": "Cavados avaliados a partir do texto oficial CHM (PARTE DOIS — Meteoromarinha); linhas tracejadas pretas na imagem PNG não são extraídas automaticamente para evitar falsos positivos com a grade/METAREA V.",
+      "zcit_ativa": true,
+      "zcit_texto": "ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 03N020W, 03N030W, 02S040W E 01S050W",
+      "classificacao_sinotica": "Sem Frente Ativa no Litoral RJ (CHM)",
+      "resumo_tecnico": "frente fria mais próxima afastada a ~1749 km (sudeste — Atlântico ao largo do RJ, 29°S/26°W, movendo-se para e/ne com 5 nós); cavado(s) descrito(s) na análise oficial CHM (1)."
+    }
+  },
+  "carta_anterior": {
+    "ordem": 2,
+    "mais_recente": false,
+    "fonte": "Marinha do Brasil (CHM)",
     "arquivo": "C26122300.png",
     "url_imagem": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-12/C26122300.png",
-    "caminho_local": "img/marinha/chm/carta_chm_atual.png",
+    "caminho_local": "img/marinha/chm/carta_chm_anterior.png",
     "data_carta": "23/12/2026",
     "horario_rotulo": "23/12 00 UTC",
     "hora_utc": "00 UTC",
     "horario_utc": "2026-12-23T00:00:00Z",
     "horario_brt": "22/12/2026 21:00 BRT",
-    "idade_horas": 16.8,
+    "idade_horas": 17.5,
     "desatualizada": false,
     "dimensoes_px": "1500x2219",
     "tamanho_bytes": 165246,
@@ -61,34 +188,23 @@
     "analise": {
       "versao_analise": 1,
       "fonte_analise": "CHM / Marinha do Brasil",
-      "confiabilidade_extracao": "alta_texto_oficial_chm_e_png",
-      "texto_oficial_chm_disponivel": true,
-      "descricao_oficial": "ALTA 1018 EM 31S034W. BAIXA 1006 EM 36S019W. CAVADO EM 32S053W, 32S049W E 33S045W. FRENTE FRIA EM 25S036W, 28S024W E 35S018W MOVENDO-SE PARA NE/E COM 5 NÓS. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 04N010W, 03N020W, 01N030W E 01S046W.",
-      "previsao_area_delta_24h": "VENTO NE 3/5 COM RAJADAS 7 AO SUL DE 22S. ONDAS DE E/NE AO SUL DE 22S E A OESTE DE 040W E S/SE NO RESTANTE DA ÁREA, 0.5/1.5",
-      "previsao_validade_utc": "231200Z até 241200Z",
+      "confiabilidade_extracao": "moderada_apenas_png",
+      "texto_oficial_chm_disponivel": false,
+      "descricao_oficial": null,
+      "previsao_area_delta_24h": null,
+      "previsao_validade_utc": null,
       "altas": [
         {
           "hpa": 1018,
-          "lat": -31.0,
-          "lon": -34.0,
-          "coord": "31°S/34°W",
-          "dist_rj_km": 1227.9,
+          "lat": -30.7,
+          "lon": -34.8,
+          "coord": "30.7°S/34.8°W",
+          "dist_rj_km": 1152.8,
           "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "origem": "texto_oficial_chm",
-          "texto": "ALTA 1018 EM 31S034W"
+          "origem": "analise_png_chm"
         }
       ],
       "baixas": [
-        {
-          "hpa": 1006,
-          "lat": -36.0,
-          "lon": -19.0,
-          "coord": "36°S/19°W",
-          "dist_rj_km": 2671.7,
-          "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "origem": "texto_oficial_chm",
-          "texto": "BAIXA 1006 EM 36S019W"
-        },
         {
           "hpa": 998,
           "lat": -26.3,
@@ -146,267 +262,52 @@
       ],
       "alta_dominante": {
         "hpa": 1018,
-        "lat": -31.0,
-        "lon": -34.0,
-        "coord": "31°S/34°W",
-        "dist_rj_km": 1227.9,
+        "lat": -30.7,
+        "lon": -34.8,
+        "coord": "30.7°S/34.8°W",
+        "dist_rj_km": 1152.8,
         "setor_rj": "sudeste — Atlântico ao largo do RJ",
-        "origem": "texto_oficial_chm",
-        "texto": "ALTA 1018 EM 31S034W"
-      },
-      "frentes": [
-        {
-          "tipo": "fria",
-          "pontos": [
-            "25°S/36°W",
-            "28°S/24°W",
-            "35°S/18°W"
-          ],
-          "ponto_mais_proximo_rj": "25°S/36°W",
-          "lat_prox": -25.0,
-          "lon_prox": -36.0,
-          "dist_rj_km": 664.5,
-          "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "movimento_texto": "MOVENDO-SE PARA NE/E COM 5 NÓS",
-          "movimento_classe": "afastamento_oceanico",
-          "na_area_delta": false,
-          "no_sudeste": true,
-          "origem": "texto_oficial_chm",
-          "texto": "FRENTE FRIA EM 25S036W, 28S024W E 35S018W MOVENDO-SE PARA NE/E COM 5 NÓS"
-        }
-      ],
-      "frente_fria_mais_proxima": {
-        "tipo": "fria",
-        "pontos": [
-          "25°S/36°W",
-          "28°S/24°W",
-          "35°S/18°W"
-        ],
-        "ponto_mais_proximo_rj": "25°S/36°W",
-        "lat_prox": -25.0,
-        "lon_prox": -36.0,
-        "dist_rj_km": 664.5,
-        "setor_rj": "sudeste — Atlântico ao largo do RJ",
-        "movimento_texto": "MOVENDO-SE PARA NE/E COM 5 NÓS",
-        "movimento_classe": "afastamento_oceanico",
-        "na_area_delta": false,
-        "no_sudeste": true,
-        "origem": "texto_oficial_chm",
-        "texto": "FRENTE FRIA EM 25S036W, 28S024W E 35S018W MOVENDO-SE PARA NE/E COM 5 NÓS"
-      },
-      "frente_fria_dist_rj_km": 664.5,
-      "frente_fria_na_area_delta": false,
-      "frente_fria_no_sudeste": true,
-      "frente_quente_detectada": false,
-      "frente_estacionaria_detectada": false,
-      "frente_oclusa_sul_detectada": true,
-      "cavados": [
-        {
-          "pontos": [
-            "32°S/53°W",
-            "32°S/49°W",
-            "33°S/45°W"
-          ],
-          "dist_rj_km": 1202.5,
-          "setor_rj": "sudoeste — SP/Sul do Brasil",
-          "proximo_rj": false,
-          "origem": "texto_oficial_chm",
-          "texto": "CAVADO EM 32S053W, 32S049W E 33S045W"
-        }
-      ],
-      "cavado_litoral_rj": false,
-      "cavados_nota": "Cavados avaliados a partir do texto oficial CHM (PARTE DOIS — Meteoromarinha); linhas tracejadas pretas na imagem PNG não são extraídas automaticamente para evitar falsos positivos com a grade/METAREA V.",
-      "zcit_ativa": true,
-      "zcit_texto": "ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 04N010W, 03N020W, 01N030W E 01S046W",
-      "classificacao_sinotica": "Frente Fria no Entorno do Sudeste (CHM)",
-      "resumo_tecnico": "Alta pressão de 1018 hPa em 31°S/34°W (sudeste — Atlântico ao largo do RJ, ~1228 km); frente fria no entorno do Sudeste (~664 km em 25°S/36°W, movendo-se para ne/e com 5 nós); cavado(s) descrito(s) na análise oficial CHM (1)."
-    }
-  },
-  "carta_anterior": {
-    "ordem": 2,
-    "mais_recente": false,
-    "fonte": "Marinha do Brasil (CHM)",
-    "arquivo": "C26122212.png",
-    "url_imagem": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-12/C26122212.png",
-    "caminho_local": "img/marinha/chm/carta_chm_anterior.png",
-    "data_carta": "22/12/2026",
-    "horario_rotulo": "22/12 12 UTC",
-    "hora_utc": "12 UTC",
-    "horario_utc": "2026-12-22T12:00:00Z",
-    "horario_brt": "22/12/2026 09:00 BRT",
-    "idade_horas": 28.8,
-    "desatualizada": true,
-    "dimensoes_px": "1500x2219",
-    "tamanho_bytes": 162323,
-    "last_modified_http": "Tue, 22 Dec 2026 19:28:25 GMT",
-    "analise": {
-      "versao_analise": 1,
-      "fonte_analise": "CHM / Marinha do Brasil",
-      "confiabilidade_extracao": "moderada_apenas_png",
-      "texto_oficial_chm_disponivel": false,
-      "descricao_oficial": null,
-      "previsao_area_delta_24h": null,
-      "previsao_validade_utc": null,
-      "altas": [
-        {
-          "hpa": 1018,
-          "lat": -29.6,
-          "lon": -41.6,
-          "coord": "29.6°S/41.6°W",
-          "dist_rj_km": 787.2,
-          "setor_rj": "sul — oceano/Sul do Brasil",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 1030,
-          "lat": -36.2,
-          "lon": -5.2,
-          "coord": "36.2°S/5.2°W",
-          "dist_rj_km": 3842.6,
-          "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 1006,
-          "lat": -50.2,
-          "lon": -56.2,
-          "coord": "50.2°S/56.2°W",
-          "dist_rj_km": 3318.2,
-          "setor_rj": "sudoeste — SP/Sul do Brasil",
-          "origem": "analise_png_chm"
-        }
-      ],
-      "baixas": [
-        {
-          "hpa": 1002,
-          "lat": -28.5,
-          "lon": -65.4,
-          "coord": "28.5°S/65.4°W",
-          "dist_rj_km": 2441.0,
-          "setor_rj": "sudoeste — SP/Sul do Brasil",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 1006,
-          "lat": -34.6,
-          "lon": -26.8,
-          "coord": "34.6°S/26.8°W",
-          "dist_rj_km": 1992.9,
-          "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 1006,
-          "lat": -40.0,
-          "lon": -75.9,
-          "coord": "40.0°S/75.9°W",
-          "dist_rj_km": 3733.0,
-          "setor_rj": "sudoeste — SP/Sul do Brasil",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 998,
-          "lat": -44.3,
-          "lon": -53.0,
-          "coord": "44.3°S/53.0°W",
-          "dist_rj_km": 2623.7,
-          "setor_rj": "sudoeste — SP/Sul do Brasil",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 998,
-          "lat": -49.3,
-          "lon": -39.2,
-          "coord": "49.3°S/39.2°W",
-          "dist_rj_km": 2986.8,
-          "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 998,
-          "lat": -56.0,
-          "lon": -69.9,
-          "coord": "56.0°S/69.9°W",
-          "dist_rj_km": 4369.6,
-          "setor_rj": "sudoeste — SP/Sul do Brasil",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 986,
-          "lat": -62.4,
-          "lon": -80.4,
-          "coord": "62.4°S/80.4°W",
-          "dist_rj_km": 5289.9,
-          "setor_rj": "sudoeste — SP/Sul do Brasil",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 962,
-          "lat": -63.6,
-          "lon": -14.2,
-          "coord": "63.6°S/14.2°W",
-          "dist_rj_km": 5007.9,
-          "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "origem": "analise_png_chm"
-        },
-        {
-          "hpa": 962,
-          "lat": -67.7,
-          "lon": -16.4,
-          "coord": "67.7°S/16.4°W",
-          "dist_rj_km": 5323.9,
-          "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "origem": "analise_png_chm"
-        }
-      ],
-      "alta_dominante": {
-        "hpa": 1018,
-        "lat": -29.6,
-        "lon": -41.6,
-        "coord": "29.6°S/41.6°W",
-        "dist_rj_km": 787.2,
-        "setor_rj": "sul — oceano/Sul do Brasil",
         "origem": "analise_png_chm"
       },
       "frentes": [
         {
           "tipo": "fria",
           "pontos": [
-            "24.3°S/41.7°W"
+            "24.9°S/34.4°W"
           ],
-          "ponto_mais_proximo_rj": "24.3°S/41.7°W",
-          "lat_prox": -24.3,
-          "lon_prox": -41.7,
-          "dist_rj_km": 213.0,
-          "setor_rj": "sobre/muito próximo ao litoral do RJ e Área Delta",
+          "ponto_mais_proximo_rj": "24.9°S/34.4°W",
+          "lat_prox": -24.9,
+          "lon_prox": -34.4,
+          "dist_rj_km": 702.0,
+          "setor_rj": "sudeste — Atlântico ao largo do RJ",
           "movimento_texto": null,
           "movimento_classe": "indefinido",
-          "na_area_delta": true,
-          "no_sudeste": true,
+          "na_area_delta": false,
+          "no_sudeste": false,
           "origem": "analise_png_chm",
-          "texto": "Frente fria detectada visualmente na carta PNG a ~213 km de Rio das Ostras."
+          "texto": "Frente fria detectada visualmente na carta PNG a ~702 km de Rio das Ostras."
         }
       ],
       "frente_fria_mais_proxima": {
         "tipo": "fria",
         "pontos": [
-          "24.3°S/41.7°W"
+          "24.9°S/34.4°W"
         ],
-        "ponto_mais_proximo_rj": "24.3°S/41.7°W",
-        "lat_prox": -24.3,
-        "lon_prox": -41.7,
-        "dist_rj_km": 213.0,
-        "setor_rj": "sobre/muito próximo ao litoral do RJ e Área Delta",
+        "ponto_mais_proximo_rj": "24.9°S/34.4°W",
+        "lat_prox": -24.9,
+        "lon_prox": -34.4,
+        "dist_rj_km": 702.0,
+        "setor_rj": "sudeste — Atlântico ao largo do RJ",
         "movimento_texto": null,
         "movimento_classe": "indefinido",
-        "na_area_delta": true,
-        "no_sudeste": true,
+        "na_area_delta": false,
+        "no_sudeste": false,
         "origem": "analise_png_chm",
-        "texto": "Frente fria detectada visualmente na carta PNG a ~213 km de Rio das Ostras."
+        "texto": "Frente fria detectada visualmente na carta PNG a ~702 km de Rio das Ostras."
       },
-      "frente_fria_dist_rj_km": 213.0,
-      "frente_fria_na_area_delta": true,
-      "frente_fria_no_sudeste": true,
+      "frente_fria_dist_rj_km": 702.0,
+      "frente_fria_na_area_delta": false,
+      "frente_fria_no_sudeste": false,
       "frente_quente_detectada": false,
       "frente_estacionaria_detectada": false,
       "frente_oclusa_sul_detectada": true,
@@ -415,8 +316,8 @@
       "cavados_nota": "Sem texto oficial PARTE DOIS para este ciclo; cavados tracejados na imagem PNG não são inferidos automaticamente para evitar falsos positivos.",
       "zcit_ativa": true,
       "zcit_texto": null,
-      "classificacao_sinotica": "Frente Fria na Área Delta / Litoral RJ (CHM)",
-      "resumo_tecnico": "Alta pressão de 1018 hPa em 29.6°S/41.6°W (sul — oceano/Sul do Brasil, ~787 km); frente fria atuando próximo/sobre o litoral do RJ e Área Delta (~213 km em 24.3°S/41.7°W)."
+      "classificacao_sinotica": "Alta no Atlântico (1018 hPa) — Frentes Afastadas (CHM)",
+      "resumo_tecnico": "Alta pressão de 1018 hPa em 30.7°S/34.8°W (sudeste — Atlântico ao largo do RJ, ~1153 km); frente fria mais próxima afastada a ~702 km (sudeste — Atlântico ao largo do RJ, 24.9°S/34.4°W)."
     }
   },
   "comparativo_inmet_chm": {
@@ -424,20 +325,19 @@
     "nivel_concordancia": "parcial_defasagem_horario",
     "rotulo_concordancia": "INMET desatualizada — referência CHM",
     "inmet_horario": "22/12 12 UTC",
-    "chm_horario": "23/12 00 UTC",
+    "chm_horario": "23/12 12 UTC",
     "inmet_emitida_utc": "2026-12-22T12:00:00+00:00",
-    "chm_emitida_utc": "2026-12-23T00:00:00Z",
-    "inmet_idade_horas": 28.8,
-    "chm_idade_horas": 16.8,
+    "chm_emitida_utc": "2026-12-23T12:00:00Z",
+    "inmet_idade_horas": 29.5,
+    "chm_idade_horas": 5.5,
     "inmet_desatualizada": true,
     "chm_desatualizada": false,
-    "defasagem_ciclos_horas": 12.0,
+    "defasagem_ciclos_horas": 24.0,
     "muda_leitura_12_24h": false,
-    "texto_comparativo": "INMET (22/12 12 UTC) × Marinha/CHM (23/12 00 UTC): INMET desatualizada — referência CHM. Atenção à defasagem de 12h entre ciclos (CHM está um ciclo à frente: CHM 23/12 00 UTC × INMET 22/12 12 UTC). No mesmo horário (22/12 12 UTC), a carta anterior do CHM mostrava a frente oceânica a ~213 km, afastando-se depois para ~664 km em 23/12 00 UTC. Alta no Atlântico (CHM): 1018 hPa em 31°S/34°W. Frentes: nenhuma das duas coloca frente fria sobre o litoral do RJ/Área Delta; no CHM, a frente mais próxima está a ~664 km (sudeste — Atlântico ao largo do RJ, movendo-se para NE/E com 5 nós). Para 12–24h: A carta do INMET está desatualizada (22/12 12 UTC); a análise mais recente do CHM (23/12 00 UTC) assume prioridade para as próximas 12–24h.",
-    "impacto_12_24h": "A carta do INMET está desatualizada (22/12 12 UTC); a análise mais recente do CHM (23/12 00 UTC) assume prioridade para as próximas 12–24h.",
+    "texto_comparativo": "INMET (22/12 12 UTC) × Marinha/CHM (23/12 12 UTC): INMET desatualizada — referência CHM. Atenção à defasagem de 24h entre ciclos (CHM está um ciclo à frente: CHM 23/12 12 UTC × INMET 22/12 12 UTC). Frentes: nenhuma das duas coloca frente fria sobre o litoral do RJ/Área Delta; no CHM, a frente mais próxima está a ~1749 km (sudeste — Atlântico ao largo do RJ, movendo-se para E/NE com 5 nós). Cavados: nenhuma das duas análises oficiais destaca cavado costeiro atuando diretamente sobre Rio das Ostras. Para 12–24h: A carta do INMET está desatualizada (22/12 12 UTC); a análise mais recente do CHM (23/12 12 UTC) assume prioridade para as próximas 12–24h.",
+    "impacto_12_24h": "A carta do INMET está desatualizada (22/12 12 UTC); a análise mais recente do CHM (23/12 12 UTC) assume prioridade para as próximas 12–24h.",
     "detalhes_sistemas": [
-      "Alta no Atlântico (CHM): 1018 hPa em 31°S/34°W.",
-      "Frentes: nenhuma das duas coloca frente fria sobre o litoral do RJ/Área Delta; no CHM, a frente mais próxima está a ~664 km (sudeste — Atlântico ao largo do RJ, movendo-se para NE/E com 5 nós).",
+      "Frentes: nenhuma das duas coloca frente fria sobre o litoral do RJ/Área Delta; no CHM, a frente mais próxima está a ~1749 km (sudeste — Atlântico ao largo do RJ, movendo-se para E/NE com 5 nós).",
       "Cavados: nenhuma das duas análises oficiais destaca cavado costeiro atuando diretamente sobre Rio das Ostras."
     ]
   }
