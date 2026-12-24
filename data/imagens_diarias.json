@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "23/12/2026 às 23:26 BRT",
-  "atualizado_em_utc": "2026-12-24T02:26:20Z",
-  "boletim_emissao": "23/12/2026 às 23:19h",
+  "atualizado_em_brt": "23/12/2026 às 23:57 BRT",
+  "atualizado_em_utc": "2026-12-24T02:57:35Z",
+  "boletim_emissao": "23/12/2026 às 23:49h",
   "data_alvo_iso": "2026-12-24",
   "data_alvo_br": "24/12/2026",
   "dia_semana": "Quinta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-23_18h_INMET_2026122312.png_82a9f83c_chmd23fa6_331406_1157390f",
-    "semanal_domingo": "sem_v3_2026-12-24_1c19085506c1",
+    "diario_06_18": "dia_v6_2026-12-23_18h_INMET_2026122312.png_82a9f83c_chm334862_331406_1157390f",
+    "semanal_domingo": "sem_v3_2026-12-24_6bfbd82cdfbd",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_info_51f26b6f11_2026-12-21",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2603607,
+      "tamanho_bytes": 2603770,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 71434
+      "thumb_bytes": 71474
     },
     {
       "id": "sensacao_termica_amanha",
@@ -118,11 +118,11 @@
       "download_filename": "SENSACAO_TERMICA_24_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 44ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Na quinta-feira 24/12/2026 as temperaturas podem chegar em até 36ºC ao longo da tarde, com Índice de Calor (NOAA) de 44ºC. Já na sexta-feira 25/12/2026 as temperaturas alcançam 36ºC ao longo da tarde com Índice de Calor (NOAA) de 43ºC. E na sábado 26/12/2026 as temperaturas alcançam 37ºC ao longo da tarde com Índice de Calor (NOAA) de 41ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 44ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Observado hoje (estação aprovada no QC): pico de 52,9ºC no Índice de Calor calculado pelo site (NOAA) em Escola Jacinto (Costazul) às 20:19 BRT (feels like coletado da estação/Weather Underground: 53,0ºC). Na quinta-feira 24/12/2026 as temperaturas podem chegar em até 36ºC ao longo da tarde, com Índice de Calor (NOAA) de 44ºC. Já na sexta-feira 25/12/2026 as temperaturas alcançam 36ºC ao longo da tarde com Índice de Calor (NOAA) de 43ºC. E na sábado 26/12/2026 as temperaturas alcançam 37ºC ao longo da tarde com Índice de Calor (NOAA) de 41ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 686852,
+      "tamanho_bytes": 773372,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_post.webp",
-      "thumb_bytes": 112828
+      "thumb_bytes": 122858
     },
     {
       "id": "vento_forte",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 27,7 km/h e maior rajada de 34,9 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 502717,
+      "tamanho_bytes": 505461,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58552
+      "thumb_bytes": 58516
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2151773,
+      "tamanho_bytes": 2151856,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89840
+      "thumb_bytes": 89952
     },
     {
       "id": "carta_sinotica_01",
@@ -180,17 +180,17 @@
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica Marinha (CHM) — 23/12/2026 (12 UTC)",
+      "titulo": "Carta Sinótica Marinha (CHM) — 24/12/2026 (00 UTC)",
       "subtitulo": "Carta Sinótica oficial da Marinha do Brasil (CHM / METAREA V) · Slide 2/3 (6K)",
       "fonte": "Marinha do Brasil — CHM (METAREA V)",
-      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_23_12_2026.png",
+      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_24_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (23/12/2026 · 12HMG (12 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
+      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (24/12/2026 · 00HMG (00 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_chm_01.png",
-      "tamanho_bytes": 3414686,
+      "tamanho_bytes": 3495864,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_chm_01.webp",
-      "thumb_bytes": 139982
+      "thumb_bytes": 142272
     },
     {
       "id": "carta_sinotica_detalhamento",
@@ -203,11 +203,11 @@
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_23_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 23/12/2026, 12Z (análise de Elizabeth Carnevskis), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. Ao redor do país, áreas de alta pressão no oceano contrastam com cavados sobre o continente aquecido. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (23/12 12 UTC): FRENTE FRIA EM 29S026W, 29S022W E 30S020W MOVENDO-SE PARA E/NE COM 5 NÓS. CAVADO EM 31S051W E 31S048W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 03N020W, 03N030W, 02S040W E 01S050W. Comparativo INMET × CHM: Ambas convergem para o mesmo padrão sinótico nas próximas 12–24h, sem frente fria ativa sobre Rio das Ostras. Mais ao sul, o sistema frontal com ciclone no Atlântico (4°S/41°W, 1003 hPa, a ~2063 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 23/12/2026, 12Z (análise de Elizabeth Carnevskis), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul, sobre o Atlântico Sul. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. Ao redor do país, áreas de alta pressão no oceano contrastam com cavados sobre o continente aquecido. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (24/12 00 UTC): FRENTE FRIA EM 28S026W E 33S012W MOVENDO-SE PARA E/NE COM 5 NÓS. CAVADO EM 30S061W, 32S055W E 31S049W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 05N010W, 03N020W, 03S030W E 01N045W. Comparativo INMET × CHM: Não muda o diagnóstico sinótico de grande escala para 12–24h (domínio de alta pressão no Atlântico e frentes afastadas da costa), mas o boletim CHM 24h indica pancadas isoladas de chuva na porção oeste da Área Delta (< 042°W) com vento NE/N moderado. Mais ao sul, o sistema frontal com ciclone no Atlântico (4°S/41°W, 1003 hPa, a ~2063 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 987377,
+      "tamanho_bytes": 958570,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 179472
+      "thumb_bytes": 179322
     },
     {
       "id": "semanal_story",
@@ -220,11 +220,11 @@
       "download_filename": "PANORAMA_SEMANAL_24_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Sexta-feira 25/12 (24°C a 36°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,6 mm · 10% · Alerta INMET nº 56826). Ventos fracos, com rajadas moderadas a fortes de até 43 km/h. | Sábado 26/12 (24°C a 37°C): Poucas nuvens; tempo seco e estável ao longo do dia, sem chuva significativa (0,0 mm · 5% · Alerta INMET nº 56826). Ventos fracos, com rajadas moderadas de até 39 km/h. | Domingo 27/12 (25°C a 36°C): Sol com poucas nuvens; chuva muito fraca ou chuvisco passageiro durante a madrugada (0,6 mm · 14% · Alerta INMET nº 56826). Ventos fracos, com rajadas moderadas de até 29 km/h. | Segunda-feira 28/12 (24°C a 31°C): Muitas nuvens e alívio térmico; tempo seco e estável ao longo do dia, sem chuva significativa (0,0 mm · 14% · Alerta INMET nº 56826). Ventos fracos, com rajadas moderadas de até 34 km/h. | Terça-feira 29/12 (24°C a 33°C): Céu Limpo · Rajadas até 51 km/h; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos a moderados, com rajadas moderadas a fortes de até 51 km/h. | Quarta-feira 30/12 (25°C a 37°C): Céu Limpo · Rajadas até 46 km/h; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos a moderados, com rajadas moderadas a fortes de até 46 km/h.",
+      "texto_resumo": "Sexta-feira 25/12 (24°C a 36°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,6 mm · 10% · Alerta INMET nº 56826). Ventos fracos, com rajadas moderadas a fortes de até 43 km/h. | Sábado 26/12 (24°C a 37°C): Poucas nuvens; tempo seco e estável ao longo do dia, sem chuva significativa (0,0 mm · 5% · Alerta INMET nº 56826). Ventos fracos, com rajadas moderadas de até 39 km/h. | Domingo 27/12 (25°C a 36°C): Sol com poucas nuvens; chuva muito fraca ou chuvisco passageiro durante a madrugada (0,6 mm · 15% · Alerta INMET nº 56826). Ventos fracos, com rajadas moderadas de até 29 km/h. | Segunda-feira 28/12 (24°C a 31°C): Muitas nuvens e alívio térmico; tempo seco e estável ao longo do dia, sem chuva significativa (0,0 mm · 12% · Alerta INMET nº 56826). Ventos fracos, com rajadas moderadas de até 34 km/h. | Terça-feira 29/12 (24°C a 33°C): Céu Limpo · Rajadas até 51 km/h; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos a moderados, com rajadas moderadas a fortes de até 51 km/h. | Quarta-feira 30/12 (25°C a 37°C): Céu Limpo · Rajadas até 46 km/h; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos a moderados, com rajadas moderadas a fortes de até 46 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 994443,
+      "tamanho_bytes": 995157,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 152908
+      "thumb_bytes": 152926
     },
     {
       "id": "post_sinotica_01",
@@ -254,11 +254,11 @@
       "download_filename": "CARROSSEL_02_TERMODINAMICA_24_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 50 a 55 mm aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 1500 a 2000 J/kg, Índice K 35, Showalter mínimo de -3.5°C e nebulosidade média de 39% — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos em superfície e rajadas moderadas de até 51 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,37 m (Status: Vigilância, ocupação de calha em 48% e ampla margem de segurança de 1,47 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 50 a 55 mm aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 1500 a 2000 J/kg, Índice K 35, Showalter mínimo de -3.5°C e nebulosidade média de 39% — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos em superfície e rajadas moderadas de até 51 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,36 m (Status: Vigilância, ocupação de calha em 48% e ampla margem de segurança de 1,48 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 810106,
+      "tamanho_bytes": 808399,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 153330
+      "thumb_bytes": 153440
     },
     {
       "id": "post_modelagem_03",
