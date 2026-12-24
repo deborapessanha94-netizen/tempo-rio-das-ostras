@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "23/12/2026 às 23:57 BRT",
-  "atualizado_em_utc": "2026-12-24T02:57:35Z",
+  "atualizado_em_brt": "24/12/2026 às 00:34 BRT",
+  "atualizado_em_utc": "2026-12-24T03:34:40Z",
   "boletim_emissao": "23/12/2026 às 23:49h",
   "data_alvo_iso": "2026-12-24",
   "data_alvo_br": "24/12/2026",
@@ -14,7 +14,7 @@
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-23_18h_INMET_2026122312.png_82a9f83c_chm334862_331406_1157390f",
+    "diario_06_18": "dia_v6_2026-12-23_18h_INMET_2026122312.png_82a9f83c_chm334862_331406_a9695e18",
     "semanal_domingo": "sem_v3_2026-12-24_6bfbd82cdfbd",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2603770,
+      "tamanho_bytes": 2603556,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 71474
+      "thumb_bytes": 71476
     },
     {
       "id": "sensacao_termica_amanha",
@@ -129,17 +129,17 @@
       "categoria": "vento",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Registro de Ventos — IRIODA6 - Escola Jacinto (Costazul)",
-      "subtitulo": "Maior vento: 27,7 km/h · Maior rajada: 34,9 km/h · Stories 6K",
+      "titulo": "Registro de Ventos do Dia — Rede Municipal",
+      "subtitulo": "Maior vento: 9,0 km/h (IRIODA17) · Maior rajada: 13,0 km/h (IRIODA6) · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
-      "download_filename": "VENTOS_23_12_2026.png",
+      "download_filename": "VENTOS_24_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 27,7 km/h e maior rajada de 34,9 km/h.",
+      "texto_resumo": "Maiores registros de vento hoje na rede: maior vento de 9,0 km/h (IRIODA17 - Praia da Tartaruga às 00:04) e maior rajada de 13,0 km/h (IRIODA6 - Escola Jacinto (Costazul) às 00:24).",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 505461,
+      "tamanho_bytes": 492007,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58516
+      "thumb_bytes": 59250
     },
     {
       "id": "acumulados_24h",
@@ -149,14 +149,14 @@
       "titulo": "Acumulados de Chuva (24h)",
       "subtitulo": "Estações da rede municipal + Rio Jundiá · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
-      "download_filename": "ACUMULADOS_CHUVA_24H_23_12_2026.png",
+      "download_filename": "ACUMULADOS_CHUVA_24H_24_12_2026.png",
       "largura": 3375,
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2151856,
+      "tamanho_bytes": 2151485,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89952
+      "thumb_bytes": 89902
     },
     {
       "id": "carta_sinotica_01",
