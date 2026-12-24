@@ -3,26 +3,26 @@
   "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
   "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
-  "atualizado_em_utc": "2026-12-24T01:31:14Z",
-  "atualizado_em_brt": "23/12/2026 22:31 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-24T01:31:14Z",
+  "atualizado_em_utc": "2026-12-24T02:13:48Z",
+  "atualizado_em_brt": "23/12/2026 23:13 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-24T02:13:48Z",
   "ultima_publicacao_utc": "2026-12-21T18:56:15Z",
   "idade_horas": 0.0,
   "status_coleta": "ok",
   "desatualizado": false,
-  "rota_usada": "proxy",
+  "rota_usada": "direto",
   "erro_coleta": null,
   "status_fontes_editorial": {
     "notas_tecnicas": {
       "status": "ok",
-      "rota": "proxy",
+      "rota": "direto",
       "erro": null,
       "total_ano_atual_portal": 22,
       "total_coletados": 12
     },
     "informativos": {
       "status": "ok",
-      "rota": "proxy",
+      "rota": "direto",
       "erro": null,
       "total_ano_atual_portal": 51,
       "total_coletados": 6
@@ -133,8 +133,8 @@
     "avisos_inmet_ativos_ro": [
       "Onda de Calor (Grande Perigo)"
     ],
-    "chuva_consenso_hoje_mm": 30.0,
-    "texto": "Há aviso(s) vigente(s) do INMET para Rio das Ostras (Onda de Calor (Grande Perigo)), coerente(s) com o padrão descrito no informativo (Informativo Meteorológico Semanal). O consenso VIME/modelos do portal indica cerca de 30.0 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto do informativo semanal."
+    "chuva_consenso_hoje_mm": 0.6,
+    "texto": "Há aviso(s) vigente(s) do INMET para Rio das Ostras (Onda de Calor (Grande Perigo)), coerente(s) com o padrão descrito no informativo (Informativo Meteorológico Semanal). O consenso VIME/modelos do portal indica cerca de 0.6 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto do informativo semanal."
   },
   "painel_enos": {
     "disponivel": true,

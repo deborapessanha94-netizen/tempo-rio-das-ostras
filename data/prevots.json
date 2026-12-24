@@ -16,7 +16,7 @@
   "validade_rotulo": "12Z 23/12/2026 a 12Z 24/12/2026 (23/12 09h a 24/12 09h BRT)",
   "vigente": true,
   "expirada": false,
-  "idade_emissao_horas": 9.1,
+  "idade_emissao_horas": 9.5,
   "rio_das_ostras": {
     "nivel_num": 0,
     "nivel_codigo": "tempestades",
@@ -172,11 +172,11 @@
     "altura_web": 1162
   },
   "coleta_status": {
-    "status": "ok",
+    "status": "ok_cache_inalterado",
     "atualizado_ok": true,
     "rota": "direto",
-    "ultima_tentativa_utc": "2026-12-24T01:49:45Z",
-    "ultima_tentativa_brt": "23/12/2026 22:49 BRT",
+    "ultima_tentativa_utc": "2026-12-24T02:11:43Z",
+    "ultima_tentativa_brt": "23/12/2026 23:11 BRT",
     "erro": null
   }
 }
