@@ -5,6 +5,7 @@ export interface PanoramaExportStationRank {
   code: string;
   nome: string;
   chuva_mm: number;
+  vento_max_kmh?: number;
   rajada_max_kmh: number;
   dias_chuva: number;
   dia_mais_chuvoso_mm: number;
@@ -22,10 +23,21 @@ export interface PanoramaExportData {
   maiorEstacaoNome: string;
   maiorEstacaoChuva: number;
   rankingEstacoes: PanoramaExportStationRank[];
+  avgWind?: number | null;
+  maxWind?: number;
+  maxWindInfo?: string;
+  predominantWindDir?: string | null;
   maxGust: number;
   gustInfo: string;
   minTemp: number | null;
+  avgTemp?: number | null;
   maxTemp: number | null;
+  minHumidity?: number | null;
+  avgHumidity?: number | null;
+  maxHumidity?: number | null;
+  minPressure?: number | null;
+  avgPressure?: number | null;
+  maxPressure?: number | null;
   sistemas: string[];
   isOutubroFull?: boolean;
 }
@@ -456,10 +468,13 @@ function renderPanoramaSlideFrame(
       ctx.fillText(diasTxt, W - padX - 30, metaY);
       ctx.textAlign = 'left';
 
-      if (isStory && st.rajada_max_kmh > 0 && rowH >= 170) {
+      if (isStory && ((st.vento_max_kmh ?? 0) > 0 || st.rajada_max_kmh > 0) && rowH >= 170) {
         ctx.fillStyle = '#94A3B8';
         ctx.font = '500 22px "JetBrains Mono", monospace';
-        ctx.fillText(`Rajada máxima: ${st.rajada_max_kmh.toFixed(1)} km/h`, padX + 30, metaY + 38);
+        const windParts: string[] = [];
+        if ((st.vento_max_kmh ?? 0) > 0) windParts.push(`Vento máx: ${(st.vento_max_kmh ?? 0).toFixed(1)} km/h`);
+        if (st.rajada_max_kmh > 0) windParts.push(`Rajada: ${st.rajada_max_kmh.toFixed(1)} km/h`);
+        ctx.fillText(windParts.join(' · '), padX + 30, metaY + 38);
       }
 
       cursorY += rowH + gap;
@@ -467,66 +482,147 @@ function renderPanoramaSlideFrame(
   } else if (slideIdx === 3) {
     ctx.fillStyle = '#FF8244';
     ctx.font = 'bold 26px "JetBrains Mono", monospace';
-    ctx.fillText('VENTOS E EXTREMOS TÉRMICOS', padX, cursorY);
-    cursorY += 58;
+    ctx.fillText('VENTO, TEMPERATURA, UMIDADE E PRESSÃO', padX, cursorY);
+    cursorY += 54;
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `900 ${isStory ? 58 : 50}px Inter, sans-serif`;
+    ctx.font = `900 ${isStory ? 56 : 48}px Inter, sans-serif`;
     ctx.fillText('Comportamento da Atmosfera', padX, cursorY);
-    cursorY += 44;
+    cursorY += 42;
 
     ctx.fillStyle = '#94A3B8';
     ctx.font = '500 26px Inter, sans-serif';
     ctx.fillText(data.labelPeriodo, padX, cursorY);
-    cursorY += isStory ? 76 : 52;
+    cursorY += isStory ? 58 : 38;
 
-    const card1H = isStory ? 350 : 285;
+    // Card 1: Vento Sustentado + Rajada Máxima
+    const card1H = isStory ? 340 : 262;
     drawCard(padX, cursorY, contentW, card1H, true);
     ctx.fillStyle = '#FF8244';
-    ctx.font = 'bold 24px "JetBrains Mono", monospace';
-    ctx.fillText('RAJADA MÁXIMA OBSERVADA', padX + 42, cursorY + 60);
+    ctx.font = 'bold 23px "JetBrains Mono", monospace';
+    ctx.fillText('VENTO SUSTENTADO E RAJADAS', padX + 40, cursorY + 54);
 
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = `900 ${isStory ? 96 : 82}px "JetBrains Mono", monospace`;
-    ctx.fillText(data.maxGust > 0 ? `${data.maxGust.toFixed(1)} km/h` : 'Ventos Normais', padX + 42, cursorY + (isStory ? 178 : 158));
+    const colHalfW = (contentW - 104) / 2;
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 22px Inter, sans-serif';
+    ctx.fillText('Sustentado Máximo', padX + 40, cursorY + (isStory ? 104 : 94));
+    ctx.fillStyle = '#38BDF8';
+    ctx.font = `900 ${isStory ? 66 : 56}px "JetBrains Mono", monospace`;
+    ctx.fillText(
+      (data.maxWind ?? 0) > 0 ? `${(data.maxWind ?? 0).toFixed(1)} km/h` : '--',
+      padX + 40,
+      cursorY + (isStory ? 180 : 156)
+    );
 
+    const rightX = padX + 40 + colHalfW + 24;
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 22px Inter, sans-serif';
+    ctx.fillText('Rajada Máxima', rightX, cursorY + (isStory ? 104 : 94));
+    ctx.fillStyle = '#FF8244';
+    ctx.font = `900 ${isStory ? 66 : 56}px "JetBrains Mono", monospace`;
+    ctx.fillText(
+      data.maxGust > 0 ? `${data.maxGust.toFixed(1)} km/h` : '--',
+      rightX,
+      cursorY + (isStory ? 180 : 156)
+    );
+
+    const windFootParts: string[] = [];
+    if (data.avgWind !== undefined && data.avgWind !== null) {
+      windFootParts.push(`Média sustentada: ${data.avgWind.toFixed(1)} km/h`);
+    }
+    if (data.predominantWindDir) {
+      windFootParts.push(`Dir. predom.: ${data.predominantWindDir}`);
+    }
+    if (data.gustInfo) {
+      windFootParts.push(`Pico rajada: ${data.gustInfo}`);
+    }
     ctx.fillStyle = '#CBD5E1';
-    ctx.font = '500 28px Inter, sans-serif';
+    ctx.font = '500 24px Inter, sans-serif';
     drawWrappedText(
       ctx,
-      data.gustInfo || 'Sem ocorrência de ventania severa registrada na rede.',
-      padX + 42,
-      cursorY + (isStory ? 245 : 212),
-      contentW - 84,
-      36,
-      2
+      windFootParts.join(' · ') || 'Ventos regulares observados na rede.',
+      padX + 40,
+      cursorY + (isStory ? 236 : 198),
+      contentW - 80,
+      32,
+      3
     );
-    cursorY += card1H + (isStory ? 44 : 32);
+    cursorY += card1H + (isStory ? 34 : 24);
 
-    const card2H = isStory ? 330 : 265;
-    drawCard(padX, cursorY, contentW, card2H);
+    // Card 2: Temperatura
+    const tempCardH = isStory ? 215 : 162;
+    drawCard(padX, cursorY, contentW, tempCardH);
     ctx.fillStyle = '#94A3B8';
-    ctx.font = 'bold 24px "JetBrains Mono", monospace';
-    ctx.fillText('EXTREMOS DE TEMPERATURA NA REDE', padX + 42, cursorY + 60);
+    ctx.font = 'bold 22px "JetBrains Mono", monospace';
+    ctx.fillText('TEMPERATURA NA REDE (MÍN · MÁX)', padX + 40, cursorY + 48);
 
     const tempStr =
       data.minTemp !== null && data.maxTemp !== null
         ? `${data.minTemp.toFixed(1)}°C a ${data.maxTemp.toFixed(1)}°C`
         : '--';
-    ctx.fillStyle = '#38BDF8';
-    ctx.font = `900 ${isStory ? 84 : 74}px "JetBrains Mono", monospace`;
-    ctx.fillText(tempStr, padX + 42, cursorY + (isStory ? 174 : 154));
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 ${isStory ? 64 : 52}px "JetBrains Mono", monospace`;
+    ctx.fillText(tempStr, padX + 40, cursorY + (isStory ? 132 : 108));
 
     ctx.fillStyle = '#CBD5E1';
-    ctx.font = '500 26px Inter, sans-serif';
-    drawWrappedText(
-      ctx,
-      'Amplitude térmica mínima e máxima consolidada nas estações de Rio das Ostras.',
-      padX + 42,
-      cursorY + (isStory ? 240 : 206),
-      contentW - 84,
-      34,
-      2
+    ctx.font = '500 24px Inter, sans-serif';
+    ctx.fillText(
+      data.avgTemp !== undefined && data.avgTemp !== null
+        ? `Temperatura média do período: ${data.avgTemp.toFixed(1)}°C`
+        : 'Amplitude térmica consolidada nas estações de Rio das Ostras.',
+      padX + 40,
+      cursorY + (isStory ? 182 : 144)
+    );
+    cursorY += tempCardH + (isStory ? 30 : 20);
+
+    // Cards 3 e 4 lado a lado: Umidade (%) e Pressão (hPa)
+    const duoGap = 24;
+    const duoW = (contentW - duoGap) / 2;
+    const duoH = isStory ? 245 : 185;
+
+    drawCard(padX, cursorY, duoW, duoH);
+    ctx.fillStyle = '#38BDF8';
+    ctx.font = 'bold 21px "JetBrains Mono", monospace';
+    ctx.fillText('UMIDADE RELATIVA', padX + 34, cursorY + 48);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 ${isStory ? 54 : 44}px "JetBrains Mono", monospace`;
+    const humRange =
+      data.minHumidity !== undefined && data.minHumidity !== null && data.maxHumidity !== undefined && data.maxHumidity !== null
+        ? `${Math.round(data.minHumidity)}%–${Math.round(data.maxHumidity)}%`
+        : '--';
+    ctx.fillText(humRange, padX + 34, cursorY + (isStory ? 132 : 106));
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = '500 23px Inter, sans-serif';
+    ctx.fillText(
+      data.avgHumidity !== undefined && data.avgHumidity !== null
+        ? `Média: ${Math.round(data.avgHumidity)}%`
+        : 'Sem registro',
+      padX + 34,
+      cursorY + (isStory ? 190 : 150)
+    );
+
+    const pressX = padX + duoW + duoGap;
+    drawCard(pressX, cursorY, duoW, duoH);
+    ctx.fillStyle = '#A5B4FC';
+    ctx.font = 'bold 21px "JetBrains Mono", monospace';
+    ctx.fillText('PRESSÃO ATMOSFÉRICA', pressX + 34, cursorY + 48);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 ${isStory ? 50 : 40}px "JetBrains Mono", monospace`;
+    ctx.fillText(
+      data.avgPressure !== undefined && data.avgPressure !== null
+        ? `${data.avgPressure.toFixed(1)} hPa`
+        : '--',
+      pressX + 34,
+      cursorY + (isStory ? 132 : 106)
+    );
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = '500 22px Inter, sans-serif';
+    ctx.fillText(
+      data.minPressure !== undefined && data.minPressure !== null && data.maxPressure !== undefined && data.maxPressure !== null
+        ? `Faixa: ${data.minPressure.toFixed(1)}–${data.maxPressure.toFixed(1)}`
+        : 'Sem registro',
+      pressX + 34,
+      cursorY + (isStory ? 190 : 150)
     );
   } else if (slideIdx === 4) {
     ctx.fillStyle = '#FF8244';
@@ -1145,7 +1241,7 @@ export async function exportPanoramaRankingCard4kPng(
   const panelPadY = 60;
   const headerH = 96;
   const gridGap = 36;
-  const cardH = 386;
+  const cardH = 442;
   const panelH = panelPadY * 2 + headerH + rows * cardH + Math.max(0, rows - 1) * gridGap;
   const H = panelH + outerMargin * 2;
 
@@ -1316,14 +1412,26 @@ export async function exportPanoramaRankingCard4kPng(
     ctx.fillText(`${st.dias_chuva} de ${data.totalDias} ${diaSuffix}`, cx + cardW - cardPadX, line2Y);
     ctx.textAlign = 'left';
 
-    if (st.rajada_max_kmh > 0) {
-      const line3Y = line2Y + lineStep;
+    let nextMetaY = line2Y + lineStep;
+    if ((st.vento_max_kmh ?? 0) > 0) {
       ctx.font = '500 34px Inter, sans-serif';
       ctx.fillStyle = palette.mutedText;
-      ctx.fillText('Rajada máxima:', cx + cardPadX, line3Y);
-      ctx.font = '500 34px "JetBrains Mono", monospace';
+      ctx.fillText('Vento sustentado máx:', cx + cardPadX, nextMetaY);
+      ctx.font = '600 34px "JetBrains Mono", monospace';
+      ctx.fillStyle = palette.titleText;
       ctx.textAlign = 'right';
-      ctx.fillText(`${st.rajada_max_kmh.toFixed(1)} km/h`, cx + cardW - cardPadX, line3Y);
+      ctx.fillText(`${(st.vento_max_kmh ?? 0).toFixed(1)} km/h`, cx + cardW - cardPadX, nextMetaY);
+      ctx.textAlign = 'left';
+      nextMetaY += lineStep;
+    }
+    if (st.rajada_max_kmh > 0) {
+      ctx.font = '500 34px Inter, sans-serif';
+      ctx.fillStyle = palette.mutedText;
+      ctx.fillText('Rajada máxima:', cx + cardPadX, nextMetaY);
+      ctx.font = '600 34px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#FF8244';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${st.rajada_max_kmh.toFixed(1)} km/h`, cx + cardW - cardPadX, nextMetaY);
       ctx.textAlign = 'left';
     }
   });

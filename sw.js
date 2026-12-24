@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tempo-ro-v20261223-alert-fix';
+const CACHE_NAME = 'tempo-ro-v20261223-panorama-clima';
 const STATIC_ASSETS = [
   './index.html',
   './assets/index-BDeEOtxv.js',

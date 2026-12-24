@@ -151,6 +151,8 @@ import {
 } from './utils/exportPanoramaInstagram';
 import { RiverChart } from './components/RiverChart';
 import { buildMergedDailyHistoryMap, HistoricoCalendarSection } from './components/HistoricoCalendarSection';
+import { buildPanoramaClimateData } from './services/panoramaClimateMetrics';
+import { PanoramaClimateHistorySection } from './components/PanoramaClimateHistorySection';
 import {
   COR_HEAT_LEVELS,
   ROTHFUSZ_COEFFICIENTS,
@@ -1631,162 +1633,16 @@ export default function App() {
 
   const bannerMes = mensalNovembro || mensalOutubro;
 
-  const panoramaData = useMemo(() => {
-    const diarios = historico?.resumo_diario || [];
-    if (diarios.length === 0) return null;
-
-    const start = panoramaStart <= panoramaEnd ? panoramaStart : panoramaEnd;
-    const end = panoramaStart <= panoramaEnd ? panoramaEnd : panoramaStart;
-
-    const filtered = diarios.filter((d) => d.data_iso >= start && d.data_iso <= end);
-    if (filtered.length === 0) return null;
-
-    const totalDias = filtered.length;
-    const diasComChuva = filtered.filter(
-      (d) => (d.chuva_total_media_mm ?? d.media_mm ?? 0) > 0.05 || (d.horas_com_chuva ?? 0) > 0
-    ).length;
-
-    // Station totals
-    const stationTotals: Record<
-      string,
-      {
-        nome: string;
-        chuva_mm: number;
-        rajada_max_kmh: number;
-        dias_chuva: number;
-        active_days: number;
-        dia_mais_chuvoso_mm: number;
-        dia_mais_chuvoso_iso: string | null;
-        dia_mais_chuvoso_label: string | null;
-      }
-    > = {};
-    filtered.forEach((d) => {
-      const ests = d.estacoes_totais_dia || {};
-      const dtParts = String(d.data_iso || '').split('-');
-      const dayLabel = dtParts.length === 3 ? `${dtParts[2]}/${dtParts[1]}` : d.data_br || d.data_iso;
-      Object.entries(ests).forEach(([code, info]) => {
-        if (!stationTotals[code]) {
-          stationTotals[code] = {
-            nome: info.nome || code,
-            chuva_mm: 0,
-            rajada_max_kmh: 0,
-            dias_chuva: 0,
-            active_days: 0,
-            dia_mais_chuvoso_mm: 0,
-            dia_mais_chuvoso_iso: null,
-            dia_mais_chuvoso_label: null,
-          };
-        }
-        const dayRain = Number(info.chuva_mm || 0);
-        const dayGust = Number(info.rajada_max_kmh || 0);
-        const dayWind = Number(info.vento_max_kmh || 0);
-        if (info.ativa !== false || dayRain > 0 || dayGust > 0 || dayWind > 0) {
-          stationTotals[code].active_days += 1;
-        }
-        stationTotals[code].chuva_mm += dayRain;
-        if (dayRain > 0.05) {
-          stationTotals[code].dias_chuva += 1;
-        }
-        if (dayRain > stationTotals[code].dia_mais_chuvoso_mm) {
-          stationTotals[code].dia_mais_chuvoso_mm = dayRain;
-          stationTotals[code].dia_mais_chuvoso_iso = d.data_iso;
-          stationTotals[code].dia_mais_chuvoso_label = dayLabel;
-        }
-        if (dayGust > stationTotals[code].rajada_max_kmh) {
-          stationTotals[code].rajada_max_kmh = dayGust;
-        }
-      });
-    });
-
-    const mediaMunicipal = filtered.reduce(
-      (acc, d) => acc + (d.chuva_total_media_mm ?? d.media_mm ?? 0),
-      0
-    );
-
-    const allStationsArr = Object.entries(stationTotals).map(([code, data]) => ({ code, ...data }));
-    const activeStationsArr = allStationsArr.filter((s) => s.active_days > 0);
-    const sortedStations = (activeStationsArr.length > 0 ? activeStationsArr : allStationsArr)
-      .sort((a, b) => b.chuva_mm - a.chuva_mm);
-
-    const maiorEstacao = sortedStations[0] || {
-      nome: 'Rede Municipal',
-      chuva_mm: 0,
-      code: 'NONE',
-    };
-
-    let maxGust = 0;
-    let gustInfo = '';
-    let minTemp = 999;
-    let maxTemp = -999;
-    const sistemasSet = new Set<string>();
-
-    filtered.forEach((d) => {
-      const g = d.vento_rajada_max_kmh || 0;
-      if (g > maxGust) {
-        maxGust = g;
-        gustInfo = `${g.toFixed(1)} km/h em ${d.data_br || d.data_iso}${
-          d.vento_rajada_max_horario ? ` às ${d.vento_rajada_max_horario}` : ''
-        }${d.vento_rajada_max_estacao ? ` (${d.vento_rajada_max_estacao})` : ''}`;
-      }
-      if (d.temp_min_c !== undefined && d.temp_min_c !== null && d.temp_min_c < minTemp) {
-        minTemp = d.temp_min_c;
-      }
-      if (d.temp_max_c !== undefined && d.temp_max_c !== null && d.temp_max_c > maxTemp) {
-        maxTemp = d.temp_max_c;
-      }
-      if (d.categoria_sistema) sistemasSet.add(d.categoria_sistema);
-      else if (d.sistema_atuante_dia) sistemasSet.add(d.sistema_atuante_dia);
-    });
-
-    const startParts = start.split('-');
-    const endParts = end.split('-');
-    const monthNames = [
-      '',
-      'Janeiro',
-      'Fevereiro',
-      'Março',
-      'Abril',
-      'Maio',
-      'Junho',
-      'Julho',
-      'Agosto',
-      'Setembro',
-      'Outubro',
-      'Novembro',
-      'Dezembro',
-    ];
-
-    let labelPeriodo = '';
-    if (start === end) {
-      labelPeriodo = `${startParts[2]}/${startParts[1]}/${startParts[0]} (Dia Único)`;
-    } else if (startParts[1] === endParts[1] && startParts[0] === endParts[0]) {
-      const mName = monthNames[parseInt(startParts[1], 10)];
-      labelPeriodo = `${startParts[2]} a ${endParts[2]} de ${mName}/${startParts[0]}`;
-    } else {
-      labelPeriodo = `${startParts[2]}/${startParts[1]} a ${endParts[2]}/${endParts[1]}/${endParts[0]}`;
-    }
-
-    const isOutubroFull = start === '2026-10-01' && end === '2026-10-31';
-
-    return {
-      start,
-      end,
-      labelPeriodo,
-      totalDias,
-      diasComChuva,
-      mediaMunicipal: Number(mediaMunicipal.toFixed(1)),
-      maiorEstacaoNome: maiorEstacao.nome,
-      maiorEstacaoChuva: Number(maiorEstacao.chuva_mm.toFixed(1)),
-      rankingEstacoes: sortedStations,
-      maxGust: Number(maxGust.toFixed(1)),
-      gustInfo,
-      minTemp: minTemp !== 999 ? Number(minTemp.toFixed(1)) : null,
-      maxTemp: maxTemp !== -999 ? Number(maxTemp.toFixed(1)) : null,
-      sistemas: Array.from(sistemasSet),
-      diasDetalhados: filtered,
-      isOutubroFull,
-    };
-  }, [historico, panoramaStart, panoramaEnd]);
+  const panoramaData = useMemo(
+    () =>
+      buildPanoramaClimateData(
+        historico?.resumo_diario || [],
+        historico?.registros_horarios || [],
+        panoramaStart,
+        panoramaEnd
+      ),
+    [historico, panoramaStart, panoramaEnd]
+  );
 
   const panoramaCaption = useMemo(() => {
     if (!panoramaData) return 'PANORAMA CLIMÁTICO • RIO DAS OSTRAS';
@@ -1808,11 +1664,25 @@ export default function App() {
           })`
       ),
       ``,
-      panoramaData.maxGust > 0
-        ? `💨 Vento Máximo / Rajada: ${panoramaData.gustInfo}`
+      panoramaData.maxWind > 0 || panoramaData.maxGust > 0
+        ? `💨 Vento Sustentado: médio ${panoramaData.avgWind !== null ? panoramaData.avgWind.toFixed(1) : '--'} km/h · máx ${panoramaData.maxWind.toFixed(1)} km/h${
+            panoramaData.predominantWindDir ? ` (Dir. pred.: ${panoramaData.predominantWindDir})` : ''
+          }${panoramaData.maxGust > 0 ? ` | Rajada máxima: ${panoramaData.gustInfo}` : ''}`
         : '',
-      panoramaData.minTemp && panoramaData.maxTemp
-        ? `🌡️ Extremos Térmicos: Mínima de ${panoramaData.minTemp.toFixed(1)}°C e Máxima de ${panoramaData.maxTemp.toFixed(1)}°C`
+      panoramaData.minTemp !== null && panoramaData.maxTemp !== null
+        ? `🌡️ Temperatura: Mín ${panoramaData.minTemp.toFixed(1)}°C · Méd ${
+            panoramaData.avgTemp !== null ? panoramaData.avgTemp.toFixed(1) : '--'
+          }°C · Máx ${panoramaData.maxTemp.toFixed(1)}°C`
+        : '',
+      panoramaData.minHumidity !== null && panoramaData.maxHumidity !== null
+        ? `💧 Umidade Relativa: Mín ${Math.round(panoramaData.minHumidity)}% · Méd ${
+            panoramaData.avgHumidity !== null ? Math.round(panoramaData.avgHumidity) : '--'
+          }% · Máx ${Math.round(panoramaData.maxHumidity)}%`
+        : '',
+      panoramaData.minPressure !== null && panoramaData.maxPressure !== null
+        ? `🧭 Pressão Atmosférica: Mín ${panoramaData.minPressure.toFixed(1)} hPa · Méd ${
+            panoramaData.avgPressure !== null ? panoramaData.avgPressure.toFixed(1) : '--'
+          } hPa · Máx ${panoramaData.maxPressure.toFixed(1)} hPa`
         : '',
       panoramaData.sistemas.length > 0
         ? `⛅ Sistemas Meteorológicos Atuantes: ${panoramaData.sistemas.join('; ')}`
@@ -11040,7 +10910,7 @@ export default function App() {
                   </p>
                   <p className="mt-2 text-xs text-slate-700 dark:text-[#E5E5E5]/90 bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] rounded-lg px-3 py-2">
                     <strong className="text-[#C2410C] dark:text-[#FFA06B]">O que isso significa para você hoje:</strong>{' '}
-                    no recorte selecionado ({panoramaData?.labelPeriodo || activePanoramaMonth.label}), o portal soma automaticamente chuva média, extremos de vento, dias chuvosos e exportações para redes sociais.
+                    no recorte selecionado ({panoramaData?.labelPeriodo || activePanoramaMonth.label}), o portal consolida chuva média, vento sustentado + rajadas, temperatura, umidade, pressão atmosférica e exportações para redes sociais.
                   </p>
                 </div>
               </div>
@@ -11213,21 +11083,25 @@ export default function App() {
 
                 <div className="p-5 rounded-xl bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] flex flex-col justify-between">
                   <div>
-                    <div className="text-xs text-slate-500 dark:text-[#E5E5E5]/65">Rajada Máx & Térmica</div>
+                    <div className="text-xs text-slate-500 dark:text-[#E5E5E5]/65">Vento Sustentado + Rajada</div>
                     <div className="font-mono text-xl sm:text-2xl font-semibold text-[#14213D] dark:text-white mt-2 tabular-nums">
-                      {panoramaData && panoramaData.maxGust > 0 ? `${panoramaData.maxGust} km/h` : 'Risco Baixo'}
+                      {panoramaData && (panoramaData.maxWind > 0 || panoramaData.maxGust > 0)
+                        ? `${panoramaData.maxWind.toFixed(1)} / ${panoramaData.maxGust.toFixed(1)} km/h`
+                        : 'Risco Baixo'}
                     </div>
                   </div>
                   <div className="text-[11px] text-slate-500 dark:text-[#E5E5E5]/70 mt-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-                    {panoramaData && panoramaData.maxGust > 0
-                      ? `${classifyWindPlancon(null, panoramaData.maxGust).gustTitulo} (${classifyWindPlancon(null, panoramaData.maxGust).riscoLabel}) · `
-                      : ''}
-                    {panoramaData && panoramaData.minTemp !== null
-                      ? `${panoramaData.minTemp}°C a ${panoramaData.maxTemp}°C`
-                      : 'Amplitude térmica normal'}
+                    {panoramaData && (panoramaData.maxWind > 0 || panoramaData.maxGust > 0)
+                      ? `Méd ${panoramaData.avgWind !== null ? panoramaData.avgWind.toFixed(1) : '--'} km/h${
+                          panoramaData.predominantWindDir ? ` (${panoramaData.predominantWindDir})` : ''
+                        } · ${classifyWindPlancon(panoramaData.maxWind, panoramaData.maxGust).riscoLabel}`
+                      : 'Ventos fracos no período'}
                   </div>
                 </div>
               </div>
+
+              {/* HISTÓRICO ATMOSFÉRICO COMPLETO: TEMPERATURA, UMIDADE, PRESSÃO E VENTO + RAJADAS */}
+              {panoramaData && <PanoramaClimateHistorySection data={panoramaData} />}
 
               {/* RANKING PLUVIOMÉTRICO DAS ESTAÇÕES NO PERÍODO */}
               {panoramaData && panoramaData.rankingEstacoes.length > 0 && (
@@ -11290,10 +11164,16 @@ export default function App() {
                                 {st.dias_chuva} de {panoramaData.totalDias} {panoramaData.totalDias === 1 ? 'dia' : 'dias'}
                               </span>
                             </div>
+                            {st.vento_max_kmh > 0 && (
+                              <div className="text-slate-600 dark:text-[#E5E5E5]/75 flex items-center justify-between gap-2">
+                                <span>Vento sustentado máx:</span>
+                                <span className="font-mono font-semibold text-[#14213D] dark:text-sky-300">{st.vento_max_kmh.toFixed(1)} km/h</span>
+                              </div>
+                            )}
                             {st.rajada_max_kmh > 0 && (
-                              <div className="text-slate-500 dark:text-[#E5E5E5]/60 flex items-center justify-between gap-2">
+                              <div className="text-slate-500 dark:text-[#E5E5E5]/65 flex items-center justify-between gap-2">
                                 <span>Rajada máxima:</span>
-                                <span className="font-mono font-medium">{st.rajada_max_kmh.toFixed(1)} km/h</span>
+                                <span className="font-mono font-semibold text-[#FF8244]">{st.rajada_max_kmh.toFixed(1)} km/h</span>
                               </div>
                             )}
                           </div>
@@ -11352,10 +11232,19 @@ export default function App() {
                         </div>
                       </div>
 
-                      {panoramaData && panoramaData.maxGust > 0 && (
-                        <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 text-center">
-                          <div className="text-[10px] text-slate-300">Rajada Máxima</div>
-                          <div className="text-sm font-bold text-[#FF8244] font-mono">{panoramaData.gustInfo}</div>
+                      {panoramaData && (panoramaData.maxWind > 0 || panoramaData.maxGust > 0) && (
+                        <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 text-center space-y-1">
+                          <div className="text-[10px] text-slate-300">Vento Sustentado + Rajada</div>
+                          <div className="text-xs font-bold font-mono text-white">
+                            <span className="text-sky-300">Vento {panoramaData.maxWind.toFixed(1)} km/h</span>
+                            {' · '}
+                            <span className="text-[#FF8244]">Rajada {panoramaData.maxGust.toFixed(1)} km/h</span>
+                          </div>
+                          {panoramaData.minTemp !== null && panoramaData.avgHumidity !== null && panoramaData.avgPressure !== null && (
+                            <div className="text-[10px] font-mono text-slate-300">
+                              {panoramaData.minTemp.toFixed(1)}°–{panoramaData.maxTemp?.toFixed(1)}°C · UR {Math.round(panoramaData.avgHumidity)}% · {panoramaData.avgPressure.toFixed(1)} hPa
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
@@ -11598,32 +11487,77 @@ export default function App() {
                       )}
 
                       {panoramaSlideIdx === 3 && (
-                        <div className="space-y-4 my-auto">
+                        <div className="space-y-3 my-auto">
                           <div>
-                            <div className="text-xs font-mono text-[#FF8244] uppercase tracking-wider font-bold">
-                              VENTOS E EXTREMOS TÉRMICOS
+                            <div className="text-[10.5px] font-mono text-[#FF8244] uppercase tracking-wider font-bold">
+                              VENTO, TEMPERATURA, UMIDADE E PRESSÃO
                             </div>
-                            <h3 className="text-xl sm:text-2xl font-black text-white leading-tight mt-1">
+                            <h3 className="text-lg sm:text-xl font-black text-white leading-tight mt-0.5">
                               Comportamento da Atmosfera
                             </h3>
                           </div>
 
-                          <div className="p-4 rounded-xl bg-white/10 border border-white/15 space-y-1">
-                            <div className="text-[10px] text-slate-300 font-mono uppercase">Rajada Máxima Observada</div>
-                            <div className="text-2xl sm:text-3xl font-black text-[#FF8244] font-mono">
-                              {panoramaData && panoramaData.maxGust > 0 ? `${panoramaData.maxGust} km/h` : 'Ventos Normais'}
+                          <div className="p-3.5 rounded-xl bg-white/10 border border-white/15 space-y-1.5">
+                            <div className="text-[10px] text-slate-300 font-mono uppercase">Vento Sustentado + Rajadas</div>
+                            <div className="grid grid-cols-2 gap-2">
+                              <div>
+                                <div className="text-[10px] text-slate-300">Sustentado Máx</div>
+                                <div className="text-lg sm:text-xl font-black text-sky-300 font-mono">
+                                  {panoramaData && panoramaData.maxWind > 0 ? `${panoramaData.maxWind.toFixed(1)} km/h` : '--'}
+                                </div>
+                              </div>
+                              <div>
+                                <div className="text-[10px] text-slate-300">Rajada Máxima</div>
+                                <div className="text-lg sm:text-xl font-black text-[#FF8244] font-mono">
+                                  {panoramaData && panoramaData.maxGust > 0 ? `${panoramaData.maxGust.toFixed(1)} km/h` : '--'}
+                                </div>
+                              </div>
                             </div>
-                            <div className="text-xs text-white">{panoramaData?.gustInfo || 'Sem ocorrência de ventania severa'}</div>
+                            <div className="text-[11px] text-slate-200 leading-snug">
+                              {panoramaData?.avgWind !== null && panoramaData?.avgWind !== undefined
+                                ? `Média sustentada: ${panoramaData.avgWind.toFixed(1)} km/h${panoramaData.predominantWindDir ? ` (${panoramaData.predominantWindDir})` : ''}`
+                                : ''}
+                              {panoramaData?.gustInfo ? ` · ${panoramaData.gustInfo}` : ''}
+                            </div>
                           </div>
 
-                          <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                            <div className="text-[10px] text-slate-300 font-mono uppercase">Extremos de Temperatura</div>
-                            <div className="text-xl sm:text-2xl font-black text-white font-mono">
-                              {panoramaData && panoramaData.minTemp !== null
-                                ? `${panoramaData.minTemp}°C a ${panoramaData.maxTemp}°C`
+                          <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-0.5">
+                            <div className="text-[10px] text-slate-300 font-mono uppercase">Temperatura (Mín · Máx)</div>
+                            <div className="text-lg sm:text-xl font-black text-white font-mono">
+                              {panoramaData && panoramaData.minTemp !== null && panoramaData.maxTemp !== null
+                                ? `${panoramaData.minTemp.toFixed(1)}°C a ${panoramaData.maxTemp.toFixed(1)}°C`
                                 : '--'}
                             </div>
-                            <div className="text-xs text-slate-300">Amplitude térmica registrada no período selecionado</div>
+                            <div className="text-[11px] text-slate-300">
+                              Média do período: {panoramaData?.avgTemp !== null && panoramaData?.avgTemp !== undefined ? `${panoramaData.avgTemp.toFixed(1)}°C` : '--'}
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2.5">
+                            <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                              <div className="text-[10px] text-sky-300 font-mono uppercase">Umidade</div>
+                              <div className="text-base font-black text-white font-mono mt-0.5">
+                                {panoramaData && panoramaData.minHumidity !== null && panoramaData.maxHumidity !== null
+                                  ? `${Math.round(panoramaData.minHumidity)}%–${Math.round(panoramaData.maxHumidity)}%`
+                                  : '--'}
+                              </div>
+                              <div className="text-[10px] text-slate-300">
+                                Méd {panoramaData?.avgHumidity !== null && panoramaData?.avgHumidity !== undefined ? `${Math.round(panoramaData.avgHumidity)}%` : '--'}
+                              </div>
+                            </div>
+                            <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                              <div className="text-[10px] text-indigo-300 font-mono uppercase">Pressão</div>
+                              <div className="text-base font-black text-white font-mono mt-0.5">
+                                {panoramaData?.avgPressure !== null && panoramaData?.avgPressure !== undefined
+                                  ? `${panoramaData.avgPressure.toFixed(1)} hPa`
+                                  : '--'}
+                              </div>
+                              <div className="text-[10px] text-slate-300">
+                                {panoramaData && panoramaData.minPressure !== null && panoramaData.maxPressure !== null
+                                  ? `${panoramaData.minPressure.toFixed(1)}–${panoramaData.maxPressure.toFixed(1)}`
+                                  : '--'}
+                              </div>
+                            </div>
                           </div>
                         </div>
                       )}
