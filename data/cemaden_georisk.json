@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-24T15:57:57Z",
-  "atualizado_em_brt": "24/12/2026 12:57 BRT",
-  "emissao_grade_utc": "2026-12-24T12:21:00Z",
-  "emissao_grade_brt": "24/12/2026 09:21 BRT",
-  "idade_horas": 3.6,
+  "atualizado_em_utc": "2026-12-24T16:26:58Z",
+  "atualizado_em_brt": "24/12/2026 13:26 BRT",
+  "emissao_grade_utc": "2026-12-24T16:21:00Z",
+  "emissao_grade_brt": "24/12/2026 13:21 BRT",
+  "idade_horas": 0.1,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -161,18 +161,18 @@
       "dia": 0,
       "rotulo": "Hoje (D0)",
       "data_previsao": "2026-12-24",
-      "ultima_atualizacao_utc": "2026-12-24T11:01:00Z",
-      "ultima_atualizacao_brt": "24/12/2026 08:01 BRT",
-      "nruntimes": 6,
+      "ultima_atualizacao_utc": "2026-12-24T16:11:00Z",
+      "ultima_atualizacao_brt": "24/12/2026 13:11 BRT",
+      "nruntimes": 8,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
-          "cd_hex": "6071",
-          "area_pct_municipio": 93.2,
-          "setor_aproximado": "Maior parte do município / faixa costeira e sede",
-          "centroide_lat": -22.5151,
-          "centroide_lon": -41.8648,
-          "indice_prob": 0.01,
+          "cd_hex": "6012",
+          "area_pct_municipio": 6.8,
+          "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
+          "centroide_lat": -22.3481,
+          "centroide_lon": -42.1759,
+          "indice_prob": 0.02,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -193,12 +193,12 @@
         },
         "celulas_municipio": [
           {
-            "cd_hex": "6071",
-            "area_pct_municipio": 93.2,
-            "setor_aproximado": "Maior parte do município / faixa costeira e sede",
-            "centroide_lat": -22.5151,
-            "centroide_lon": -41.8648,
-            "indice_prob": 0.01,
+            "cd_hex": "6012",
+            "area_pct_municipio": 6.8,
+            "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
+            "centroide_lat": -22.3481,
+            "centroide_lon": -42.1759,
+            "indice_prob": 0.02,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -208,11 +208,11 @@
             "prob_generalizados_pct": 0.0
           },
           {
-            "cd_hex": "6012",
-            "area_pct_municipio": 6.8,
-            "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
-            "centroide_lat": -22.3481,
-            "centroide_lon": -42.1759,
+            "cd_hex": "6071",
+            "area_pct_municipio": 93.2,
+            "setor_aproximado": "Maior parte do município / faixa costeira e sede",
+            "centroide_lat": -22.5151,
+            "centroide_lon": -41.8648,
             "indice_prob": 0.01,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
@@ -397,9 +397,9 @@
       "dia": 1,
       "rotulo": "Amanhã (D+1)",
       "data_previsao": "2026-12-25",
-      "ultima_atualizacao_utc": "2026-12-24T10:42:00Z",
-      "ultima_atualizacao_brt": "24/12/2026 07:42 BRT",
-      "nruntimes": 19,
+      "ultima_atualizacao_utc": "2026-12-24T16:17:00Z",
+      "ultima_atualizacao_brt": "24/12/2026 13:17 BRT",
+      "nruntimes": 18,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -633,9 +633,9 @@
       "dia": 2,
       "rotulo": "Em 2 dias (D+2)",
       "data_previsao": "2026-12-26",
-      "ultima_atualizacao_utc": "2026-12-24T11:21:00Z",
-      "ultima_atualizacao_brt": "24/12/2026 08:21 BRT",
-      "nruntimes": 17,
+      "ultima_atualizacao_utc": "2026-12-24T16:21:00Z",
+      "ultima_atualizacao_brt": "24/12/2026 13:21 BRT",
+      "nruntimes": 18,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -1118,6 +1118,6 @@
       "inmet_cor_destaque": null
     },
     "diferencas": [],
-    "resumo": "O GeoRisk (Extremamente baixo, índice 0.01) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.37 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
+    "resumo": "O GeoRisk (Extremamente baixo, índice 0.02) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.37 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
   }
 }

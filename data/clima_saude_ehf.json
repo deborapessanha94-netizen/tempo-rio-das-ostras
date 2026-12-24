@@ -22,10 +22,10 @@
     "resolvido_em_utc": "2026-12-24T15:36:44.548Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-24T16:03:54Z",
-  "atualizado_em_brt": "24/12/2026 13:03 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-24T16:03:54Z",
-  "idade_horas": 0.5,
+  "atualizado_em_utc": "2026-12-24T16:31:18Z",
+  "atualizado_em_brt": "24/12/2026 13:31 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-24T16:31:18Z",
+  "idade_horas": 0.9,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -288,20 +288,20 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 44.4,
-    "sensacao_termica_prox_max_c": 44.4,
+    "sensacao_termica_hoje_max_c": 43.3,
+    "sensacao_termica_prox_max_c": 43.3,
     "cor_nivel_hoje": "Calor 4 — Calor Muito Alto",
     "avisos_onda_calor_inmet": [
       "Onda de Calor (Grande Perigo)"
     ],
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
-      "t30d_estacoes_media_c": 25.9,
-      "t3d_media_c": 30.2,
-      "tmax_3d_media_c": 36.0
+      "t30d_estacoes_media_c": 26.1,
+      "t3d_media_c": 30.0,
+      "tmax_3d_media_c": 35.7
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 44°C (Calor 4 — Calor Muito Alto) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 26/12/2026 (EHF 4.76, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
+    "texto": "Hoje a sensação térmica/IC local chega a 43°C (Calor 4 — Calor Muito Alto) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 26/12/2026 (EHF 4.76, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-24T16:03:54Z",
-    "ultima_verificacao_brt": "24/12/2026 13:03 BRT",
+    "ultima_verificacao_utc": "2026-12-24T16:31:18Z",
+    "ultima_verificacao_brt": "24/12/2026 13:31 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
