@@ -39,7 +39,7 @@
     "poluente_dominante_periodo_media": "8h",
     "medicao_utc": "2026-12-23T22:00:00Z",
     "medicao_brt": "23/12/2026 19:00 BRT",
-    "idade_medicao_horas": 2.86,
+    "idade_medicao_horas": 3.49,
     "desatualizado_medicao": true,
     "poluentes_medidos": [
       "NO2",
@@ -2365,8 +2365,8 @@
   "coleta_status": {
     "atualizado_ok": false,
     "rota": "falha_direto_e_proxy",
-    "tentativa_utc": "2026-12-24T00:51:36Z",
-    "tentativa_brt": "23/12/2026 21:51 BRT",
+    "tentativa_utc": "2026-12-24T01:29:20Z",
+    "tentativa_brt": "23/12/2026 22:29 BRT",
     "ultima_coleta_sucesso_utc": "2026-12-23T22:54:50Z",
     "erro": "direto=(URLError: <urlopen error timed out>); proxy=(HTTPError: HTTP Error 403: Forbidden)",
     "aviso": "Último dado válido preservado e marcado como desatualizado devido a falha na coleta."
