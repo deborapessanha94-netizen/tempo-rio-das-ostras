@@ -13,6 +13,7 @@ Integra, analisa e calcula distribuição probabilística (P25 / P50 / P75 / P90
 """
 
 from datetime import datetime, timedelta
+import re
 
 TURNOS_ORDER = [
     ("Madrugada", 0, 6, "Mad"),
@@ -20,6 +21,41 @@ TURNOS_ORDER = [
     ("Tarde", 12, 18, "Tar"),
     ("Noite", 18, 24, "Noi"),
 ]
+
+
+def is_rain_or_storm_alert(alert):
+    """
+    Retorna True APENAS se o aviso oficial do INMET envolver precipitação/tempestade/granizo.
+    Avisos como 'Onda de Calor', 'Baixa Umidade', 'Declínio de Temperatura', 'Geada',
+    'Ressaca' ou 'Vendaval/Vento Costeiro' puro NÃO devem injetar chuva, probabilidade
+    de chuva, tetos convectivos nem textos de tempestade.
+    """
+    if not alert or not isinstance(alert, dict):
+        return False
+    desc = str(alert.get("descricao") or alert.get("tipo") or "").strip().lower()
+    riscos = alert.get("riscos") or []
+    riscos_txt = (" ".join(riscos) if isinstance(riscos, list) else str(riscos)).lower()
+    if any(k in desc for k in ("chuva", "tempestad", "acumulado", "granizo", "alagament", "enxurrad", "tormenta")):
+        return True
+    if any(
+        k in desc
+        for k in (
+            "onda de calor",
+            "calor",
+            "baixa umidade",
+            "umidade",
+            "declínio",
+            "declinio",
+            "geada",
+            "friagem",
+            "frio",
+            "ressaca",
+            "vendaval",
+            "vento costeiro",
+        )
+    ):
+        return False
+    return bool(re.search(r"mm/h|mm/dia|chuva|tempestad|granizo|alagament", riscos_txt, re.I))
 
 
 def index_cptec_multimodel_brt(cptec_multi_list):
@@ -427,11 +463,14 @@ def compute_daily_rain_consensus(
     if mar_frente_rj and day_idx <= 1:
         prob_day = max(prob_day, 55.0) if esperanca_modelos >= 1.0 else prob_day + 4.0
 
+    # Separa avisos de chuva/tempestade de avisos não-pluviométricos (ex.: Onda de Calor, Baixa Umidade)
+    rain_alerts = [a for a in (day_alerts or []) if is_rain_or_storm_alert(a)]
+
     if inmet_day_level >= 3:
         prob_day = max(prob_day, 65.0)
     elif inmet_day_level == 2:
         prob_day = max(prob_day, 50.0)
-    if day_alerts:
+    if rain_alerts:
         prob_day = max(prob_day, 80.0)
     if day_idx == 0 and obs_today_info.get("media_mm", 0.0) > 0:
         prob_day = max(prob_day, 85.0)
@@ -453,13 +492,13 @@ def compute_daily_rain_consensus(
     if inea_raios and consensus_mm < 1.8:
         consensus_mm = max(consensus_mm, 1.8)
 
-    # Alertas oficiais INMET ativos para 3304524 (Rio das Ostras)
+    # Alertas oficiais INMET de CHUVA/TEMPESTADE ativos para 3304524 (Rio das Ostras)
     alert_ceil_mm = None
     alert_p75_floor = 0.0
     if nc_ci_lvl >= 2.0:
         alert_p75_floor = max(alert_p75_floor, 18.0)
-    if day_alerts:
-        sev = day_alerts[0].get("cor_nome", "Amarelo")
+    if rain_alerts:
+        sev = rain_alerts[0].get("cor_nome", "Amarelo")
         strong_conv = (
             (vime_pwat is not None and float(vime_pwat) >= 55.0 and vime_cape is not None and float(vime_cape) >= 1500.0)
             or max([float(v) for v, _w in model_pairs] or [0.0]) >= 8.0
@@ -475,8 +514,7 @@ def compute_daily_rain_consensus(
             alert_p75_floor = 25.0 if strong_conv else 15.0
         consensus_mm = max(consensus_mm, alert_floor)
         # Extrai teto do alerta (ex: "até 50 mm/dia")
-        import re
-        txt_r = " ".join(day_alerts[0].get("riscos", []) or [])
+        txt_r = " ".join(rain_alerts[0].get("riscos", []) or [])
         m_d = re.search(r"(?:at[eé]|entre)?\s*(\d+)\s*(?:e|a|-)?\s*(\d+)?\s*mm/dia", txt_r, re.I)
         alert_ceil_mm = float(m_d.group(2) or m_d.group(1)) if m_d else 50.0
 
@@ -638,9 +676,9 @@ def compute_daily_rain_consensus(
             conv_cue = 0.65 if t_name in ("Tarde", "Noite") else 0.3
         elif inm_lvl == 1:
             conv_cue = 0.2
-        if day_alerts and t_name == "Tarde":
+        if rain_alerts and t_name == "Tarde":
             conv_cue += 1.5
-        elif day_alerts and t_name == "Noite":
+        elif rain_alerts and t_name == "Noite":
             conv_cue += 0.9
 
         mm_pb = mm_turn_probs.get(t_name, 0.0) if has_mm_day else float(prob_day_int)
@@ -651,7 +689,7 @@ def compute_daily_rain_consensus(
             pb_t = max(pb_t, 50)
         elif inm_lvl == 1:
             pb_t = max(pb_t, 35)
-        if day_alerts and t_name in ("Tarde", "Noite"):
+        if rain_alerts and t_name in ("Tarde", "Noite"):
             pb_t = max(pb_t, 80 if t_name == "Tarde" else 70)
         turn_probs[t_name] = min(100, int(pb_t))
 
@@ -667,9 +705,9 @@ def compute_daily_rain_consensus(
         conv_cue = (1.0 if inm_lvl >= 3 else 0.65 if inm_lvl == 2 else 0.2 if inm_lvl == 1 else 0.0)
         if t_name in ("Madrugada", "Manhã") and inm_lvl >= 2:
             conv_cue *= 0.45
-        if day_alerts and t_name == "Tarde":
+        if rain_alerts and t_name == "Tarde":
             conv_cue += 1.4
-        elif day_alerts and t_name == "Noite":
+        elif rain_alerts and t_name == "Noite":
             conv_cue += 0.9
         turn_weights[t_name] = max(0.0, nwp_t + conv_cue * 0.45 + (turn_probs[t_name] / 100.0) * 0.15)
 
@@ -784,6 +822,7 @@ def compute_daily_rain_consensus(
             "inmet_aviso_id": day_alerts[0].get("id") if day_alerts else None,
             "inmet_aviso_cor": day_alerts[0].get("cor_nome") if day_alerts else None,
             "inmet_aviso_desc": day_alerts[0].get("descricao") if day_alerts else None,
+            "inmet_aviso_eh_chuva": bool(rain_alerts),
             "inea_faixa_municipio_mm": inea_prev_dia.get("faixa_municipio_mm") if inea_valid else None,
             "inea_faixa_bacia_mm": inea_prev_dia.get("faixa_chuva_mm") if inea_valid else None,
             "inea_referencia_mm": inea_prev_dia.get("chuva_referencia_mm") if inea_valid else None,

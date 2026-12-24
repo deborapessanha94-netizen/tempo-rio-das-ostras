@@ -721,9 +721,25 @@ def fetch_inmet_alerts():
         return None
 
 
+def is_rain_or_storm_alert(alert):
+    """Retorna True APENAS se o aviso oficial do INMET envolver chuva/tempestade/granizo.
+    Avisos como 'Onda de Calor', 'Baixa Umidade', 'Declínio de Temperatura', 'Geada' ou 'Ressaca'
+    NÃO devem injetar chuva, tetos convectivos, rajadas de tempestade nem textos de trovoada."""
+    if not alert or not isinstance(alert, dict):
+        return False
+    desc = str(alert.get('descricao') or alert.get('tipo') or '').strip().lower()
+    riscos = alert.get('riscos') or []
+    riscos_txt = (' '.join(riscos) if isinstance(riscos, list) else str(riscos)).lower()
+    if any(k in desc for k in ('chuva', 'tempestad', 'acumulado', 'granizo', 'alagament', 'enxurrad', 'tormenta')):
+        return True
+    if any(k in desc for k in ('onda de calor', 'calor', 'baixa umidade', 'umidade', 'declínio', 'declinio', 'geada', 'friagem', 'frio', 'ressaca', 'vendaval', 'vento costeiro')):
+        return False
+    return bool(re.search(r'mm/h|mm/dia|chuva|tempestad|granizo|alagament', riscos_txt, re.I))
+
+
 def extract_alert_precipitation_limits(alert):
     """Extrai os limites quantitativos de chuva, ventos e riscos especificados no aviso oficial do INMET."""
-    if not alert:
+    if not alert or not is_rain_or_storm_alert(alert):
         return None
     riscos = alert.get('riscos', [])
     txt = " ".join(riscos) if isinstance(riscos, list) else str(riscos)
@@ -775,7 +791,7 @@ def analisar_inspecao_minuciosa_tempo_severo(dias_3, records_12_turnos, inmet_al
     horários de pico, rotação de quadrante e distribuição geográfica no município.
     """
     now_iso = now_brt().strftime("%Y-%m-%d")
-    direct_alerts = [a for a in inmet_alerts if a.get('eh_direto_ostras')] if inmet_alerts else []
+    direct_alerts = [a for a in inmet_alerts if a.get('eh_direto_ostras') and is_rain_or_storm_alert(a)] if inmet_alerts else []
     tem_alerta_inmet_geral = len(direct_alerts) > 0
     tem_alerta_hoje = any(str(a.get('inicio', ''))[:10] <= now_iso <= str(a.get('fim', ''))[:10] for a in direct_alerts)
     tem_marinha = bool(tem_aviso_marinha and m_data and m_data.get('aviso_ativo'))
@@ -1942,8 +1958,11 @@ def run_auto_bulletin_pipeline():
             day_t_max = day_t_min + 2
 
         day_alerts = get_day_alerts(day_date_iso)
+        rain_day_alerts = [a for a in day_alerts if is_rain_or_storm_alert(a)]
         tem_alerta_inmet_dia = len(day_alerts) > 0
+        tem_alerta_chuva_dia = len(rain_day_alerts) > 0
         alerta_dia = day_alerts[0] if day_alerts else None
+        alerta_chuva_dia = rain_day_alerts[0] if rain_day_alerts else None
         inea_prev_dia = _find_inea_for_date(dt_br_format)
         c_item_next = c_item if day_idx > 0 else None
 
@@ -2245,10 +2264,10 @@ def run_auto_bulletin_pipeline():
                 else:
                     tempo_desc = tempo_desc_wmo
 
-            # Alerta INMET ativo no dia ajusta rajadas e descrição convectiva da Tarde/Noite
-            if tem_alerta_inmet_dia and alerta_dia:
-                alerta_num = alerta_dia.get('id', '')
-                a_limits_t = extract_alert_precipitation_limits(alerta_dia)
+            # Alerta INMET de CHUVA/TEMPESTADE ativo no dia ajusta rajadas e descrição convectiva da Tarde/Noite
+            if tem_alerta_chuva_dia and alerta_chuva_dia:
+                alerta_num = alerta_chuva_dia.get('id', '')
+                a_limits_t = extract_alert_precipitation_limits(alerta_chuva_dia)
                 v_alert_min = a_limits_t['vento_min'] if a_limits_t else 45
                 if turno_nome == 'Tarde':
                     rajada_max = max(rajada_max, v_alert_min)
@@ -2295,12 +2314,12 @@ def run_auto_bulletin_pipeline():
             dia_prefix = dia_semana_nome[:3]
             rotulo_eixo = f"{dia_prefix} {sigla}"
 
-            # Extração e síntese precisa da precipitação sob alerta INMET
-            limites_alerta_turno = extract_alert_precipitation_limits(alerta_dia) if alerta_dia else None
-            if tem_alerta_inmet_dia and turno_nome in ['Tarde', 'Noite'] and limites_alerta_turno:
+            # Extração e síntese precisa da precipitação sob alerta INMET de chuva/tempestade
+            limites_alerta_turno = extract_alert_precipitation_limits(alerta_chuva_dia) if alerta_chuva_dia else None
+            if tem_alerta_chuva_dia and turno_nome in ['Tarde', 'Noite'] and limites_alerta_turno:
                 chuva_max_turno = float(limites_alerta_turno['taxa_h_max'])
                 taxa_h_txt = f"{limites_alerta_turno['taxa_h_min']} a {limites_alerta_turno['taxa_h_max']} mm/h"
-                alerta_tempestade_turno = f"Alerta INMET nº {alerta_dia.get('id')} ({taxa_h_txt})"
+                alerta_tempestade_turno = f"Alerta INMET nº {alerta_chuva_dia.get('id')} ({taxa_h_txt})"
                 chuva_faixa_turno = f"{chuva_sum:.1f} mm (pico até {chuva_max_turno:.0f} mm/h)"
                 taxa_horaria_max_turno = limites_alerta_turno['taxa_h_max']
             else:
@@ -2353,9 +2372,16 @@ def run_auto_bulletin_pipeline():
             dias_3[d_idx]['t_max'] = max(r['temp_max'] for r in d_turnos)
 
         d_alerts = get_day_alerts(dias_3[d_idx]['date_iso'])
+        d_rain_alerts = [a for a in d_alerts if is_rain_or_storm_alert(a)]
         tem_alert = len(d_alerts) > 0
+        tem_rain_alert = len(d_rain_alerts) > 0
         a_first = d_alerts[0] if tem_alert else None
-        a_limits = extract_alert_precipitation_limits(a_first) if a_first else None
+        a_rain_first = d_rain_alerts[0] if tem_rain_alert else None
+        a_limits = extract_alert_precipitation_limits(a_rain_first) if a_rain_first else None
+
+        alerta_id_dia = a_first.get('id') if a_first else None
+        alerta_cor_dia = a_first.get('cor_nome', 'Amarelo') if a_first else None
+        alerta_desc_dia = a_first.get('descricao', 'Alerta Meteorológico') if a_first else None
 
         d_prob = dias_3[d_idx].get('probabilistico') or {}
         d_p25 = float(d_prob.get('p25_mm', 0.0))
@@ -2365,23 +2391,18 @@ def run_auto_bulletin_pipeline():
             pico_max = max(float(a_limits['acum_dia_max']), d_p90)
             faixa_txt = f"{dias_3[d_idx]['chuva_tot']:.1f} mm (P50) • Faixa {d_p25:.1f}–{d_p90:.1f} mm • Até {pico_max:.0f} mm (Alerta INMET)"
             card_pill = f"{dias_3[d_idx]['chuva_tot']:.1f} mm ({d_prob_pct}% • P25–P90: {d_p25:.1f}–{d_p90:.1f} mm • Teto {pico_max:.0f} mm)"
-            alerta_id_dia = a_first.get('id')
-            alerta_cor_dia = a_first.get('cor_nome', 'Amarelo')
-            alerta_desc_dia = a_first.get('descricao', 'Tempestade')
             taxa_pico_dia = f"{a_limits['taxa_h_min']} a {a_limits['taxa_h_max']} mm/h"
         else:
             pico_max = d_p90
             faixa_txt = f"{dias_3[d_idx]['chuva_tot']:.1f} mm (P50) • P25–P90: {d_p25:.1f}–{d_p90:.1f} mm ({d_prob_pct}%)"
             card_pill = f"{dias_3[d_idx]['chuva_tot']:.1f} mm ({d_prob_pct}% • P25–P90: {d_p25:.1f}–{d_p90:.1f} mm)"
-            alerta_id_dia = None
-            alerta_cor_dia = None
-            alerta_desc_dia = None
-            taxa_pico_dia = "< 5 mm/h"
+            taxa_pico_dia = "< 5 mm/h" if dias_3[d_idx]['chuva_tot'] > 0 else "0 mm/h"
 
         dias_3[d_idx]['chuva_pico_max'] = pico_max
         dias_3[d_idx]['chuva_faixa_txt'] = faixa_txt
         dias_3[d_idx]['chuva_card_pill'] = card_pill
         dias_3[d_idx]['tem_alerta_inmet'] = tem_alert
+        dias_3[d_idx]['tem_alerta_chuva_inmet'] = tem_rain_alert
         dias_3[d_idx]['alerta_id'] = alerta_id_dia
         dias_3[d_idx]['alerta_cor'] = alerta_cor_dia
         dias_3[d_idx]['alerta_desc'] = alerta_desc_dia
@@ -2477,9 +2498,15 @@ def run_auto_bulletin_pipeline():
 
     if today_alerts:
         t_cor = today_alerts[0].get('cor_nome', 'Amarelo')
-        t_descs = " e ".join(dict.fromkeys(str(a.get('descricao', 'Chuvas Intensas')) for a in today_alerts))
+        t_descs = " e ".join(dict.fromkeys(str(a.get('descricao', 'Alerta Meteorológico')) for a in today_alerts))
+        if any(is_rain_or_storm_alert(a) for a in today_alerts):
+            t_sufixo = "com previsão de pancadas de chuva e trovoadas"
+        elif "calor" in t_descs.lower():
+            t_sufixo = "com temperaturas muito acima da média e risco de calor extremo à saúde"
+        else:
+            t_sufixo = "vigente para Rio das Ostras"
         alerta_partes.append(
-            f"Alerta {t_cor} de {t_descs} do INMET ({today_ids_str}) vigente hoje com previsão de pancadas de chuva e trovoadas"
+            f"Alerta {t_cor} de {t_descs} do INMET ({today_ids_str}) vigente hoje {t_sufixo}"
         )
     else:
         alerta_partes.append("Sem avisos meteorológicos severos do INMET vigentes para hoje" if not future_alerts else "Tempo sem alertas severos do INMET para hoje")
@@ -2673,14 +2700,15 @@ def run_auto_bulletin_pipeline():
         """Classifica precipitação diária (mm/24h) condizente com volume, envelope P90, trovoadas, PLANCON e Alertas INMET."""
         mm = float(chuva_mm or 0.0)
         p90 = float(p90_mm or 0.0)
-        extra = " (com possibilidade de pancadas pontuais e trovoadas)" if (has_thunder or has_alert) else ""
+        is_rain_alert = bool(has_alert and (not alert_desc or is_rain_or_storm_alert({'descricao': alert_desc})))
+        extra = " (com possibilidade de pancadas pontuais e trovoadas)" if (has_thunder or is_rain_alert) else ""
         if mm > 130.0:
             return {"titulo": "Chuva muito forte", "frase": f"chuva extrema / muito forte{extra}", "curto": "muito forte"}
         if mm >= 100.0:
             return {"titulo": "Chuva muito forte", "frase": f"chuva muito forte{extra}", "curto": "muito forte"}
         if mm >= 70.0:
             return {"titulo": "Chuva forte", "frase": f"chuva significativa a forte{extra}", "curto": "forte"}
-        if has_alert:
+        if is_rain_alert:
             cor_l = str(alert_color or "Amarelo").lower()
             desc_l = str(alert_desc or "").lower()
             is_temp = "tempestad" in desc_l
@@ -2770,6 +2798,7 @@ def run_auto_bulletin_pipeline():
         inea_d = get_inea_prev_for_date(d['date_br'], dia_idx)
         inmet_d = get_inmet_dia_signals(d['date_br'])
         alerts_d = get_day_alerts(d['date_iso'])
+        rain_alerts_d = [a for a in alerts_d if is_rain_or_storm_alert(a)]
         marinha_status = get_marinha_dia_status(d['date_iso'], dia_idx)
         marinha_d = (marinha_status == 'ativa')
 
@@ -2810,7 +2839,7 @@ def run_auto_bulletin_pipeline():
             and chuva_tot >= 2.0
         )
         has_thunder = (
-            len(alerts_d) > 0
+            len(rain_alerts_d) > 0
             or d.get('wmo') in (95, 96, 99)
             or 'trovoad' in inmet_d['resumo_str']
             or 'raios' in inea_cond
@@ -2842,17 +2871,17 @@ def run_auto_bulletin_pipeline():
             codigo = 'pos_frontal'
             rotulo = 'Sistema Pós-Frontal / Transporte de Umidade Oceânica'
         elif 'frente fria' in inea_cond or mar_carta_frontal_hoje or (
-            giro_frontal and (chuva_tot >= 3.0 or len(alerts_d) > 0 or next_delta_tmax <= -3 or vime_cavado_ativo)
+            giro_frontal and (chuva_tot >= 3.0 or len(rain_alerts_d) > 0 or next_delta_tmax <= -3 or vime_cavado_ativo)
         ):
             codigo = 'frente_fria'
             rotulo = 'Aproximação / Passagem de Frente Fria'
-        elif (prev_codigo in ('pos_frontal', 'frente_fria') or delta_tmax <= -3) and chuva_tot < 5.0 and len(alerts_d) == 0:
+        elif (prev_codigo in ('pos_frontal', 'frente_fria') or delta_tmax <= -3) and chuva_tot < 5.0 and len(rain_alerts_d) == 0:
             codigo = 'alta_migratoria'
             rotulo = 'Alta Pressão Migratória / Transição Pós-Frontal'
-        elif (next_codigo == 'frente_fria' or next_delta_tmax <= -3) and (inmet_has_n or d['t_max'] >= 31) and chuva_tot < 4.0 and len(alerts_d) == 0:
+        elif (next_codigo == 'frente_fria' or next_delta_tmax <= -3) and (inmet_has_n or d['t_max'] >= 31) and chuva_tot < 4.0 and len(rain_alerts_d) == 0:
             codigo = 'pre_frontal_asas'
             rotulo = 'Escoamento Pré-Frontal Quente (Borda da ASAS)'
-        elif len(alerts_d) > 0 or chuva_tot >= 5.0 or (has_thunder and chuva_tot >= 2.0) or (vime_cavado_ativo and chuva_tot >= 2.0):
+        elif len(rain_alerts_d) > 0 or chuva_tot >= 5.0 or (has_thunder and chuva_tot >= 2.0) or (vime_cavado_ativo and chuva_tot >= 2.0):
             codigo = 'conveccao_cavado'
             rotulo = 'Cavado em Médios Níveis / Convecção Úmida'
         elif sw_count <= 1 and ne_e_count >= 3 and chuva_tot < 4.0 and ('elevação' in inmet_tende or delta_tmax >= 1 or d['t_max'] >= 29):
@@ -3002,18 +3031,19 @@ def run_auto_bulletin_pipeline():
         else:
             vento_txt = f"Ventos {wind_info['wind_adj']} predominantes de {dir_inicio} ({v_band}), com {wind_info['raj_adj']} de até {rajada_max:.0f} km/h na orla{vento_aviso_suf}."
 
-        tem_alerta_dia = len(day_alerts) > 0
-        alerta_cor_dia = d.get('alerta_cor', 'Amarelo')
-        alerta_desc_card = (day_alerts[0].get('descricao') if day_alerts else d.get('alerta_desc'))
+        rain_day_alerts = [a for a in day_alerts if is_rain_or_storm_alert(a)]
+        tem_alerta_chuva_dia = len(rain_day_alerts) > 0
+        alerta_cor_dia = (rain_day_alerts[0].get('cor_nome') if rain_day_alerts else d.get('alerta_cor', 'Amarelo'))
+        alerta_desc_card = (rain_day_alerts[0].get('descricao') if rain_day_alerts else (day_alerts[0].get('descricao') if day_alerts else d.get('alerta_desc')))
         d_p90_inf = (d.get('probabilistico') or {}).get('p90_teto_mm')
-        rain_info = _classify_rain_nomenclature(chuva_tot, tem_alerta_dia, alerta_cor_dia, has_thunder, alerta_desc_card, d_p90_inf)
+        rain_info = _classify_rain_nomenclature(chuva_tot, tem_alerta_chuva_dia, alerta_cor_dia, has_thunder, alerta_desc_card, d_p90_inf)
         prob_d = int(d.get('chuva_prob_dia', 25))
         prob_clause = f"consenso de {chuva_tot:.1f} mm no dia; probabilidade de {prob_d}%"
 
         t1 = sys_info['t1']
 
         if dia_idx == 0:
-            if tem_alerta_dia or chuva_tot >= 1.0:
+            if tem_alerta_chuva_dia or chuva_tot >= 1.0:
                 t2 = f"Previsão de {rain_info['frase']} {janela_chuva} ({prob_clause})."
             elif chuva_tot >= 0.2:
                 t2 = f"Previsão de {rain_info['frase']} e isolada {janela_chuva} ({prob_clause})."
@@ -3021,11 +3051,11 @@ def run_auto_bulletin_pipeline():
                 t2 = f"Previsão de tempo firme e {rain_info['frase']} ({prob_clause})."
         else:
             if sys_cod == 'pos_frontal':
-                if has_thunder and (tem_alerta_dia or chuva_tot >= 20.0):
+                if has_thunder and (tem_alerta_chuva_dia or chuva_tot >= 20.0):
                     t2 = f"Previsão de chuva pós-frontal, com {rain_info['frase']} {janela_chuva} ({prob_clause})."
                 else:
                     t2 = f"Previsão de chuva pós-frontal {rain_info['curto']} e intermitente {janela_chuva} sustentada pela umidade oceânica ({prob_clause})."
-            elif tem_alerta_dia or chuva_tot >= 1.0:
+            elif tem_alerta_chuva_dia or chuva_tot >= 1.0:
                 t2 = f"Previsão de {rain_info['frase']} {janela_chuva} ({prob_clause})."
             elif chuva_tot >= 0.2:
                 t2 = f"Previsão de {rain_info['frase']} e passageira {janela_chuva} ({prob_clause})."
@@ -3052,7 +3082,12 @@ def run_auto_bulletin_pipeline():
             elev_tipo = "rápida" if (delta_tmax >= 3 or amp_t >= 9 or 'elevação' in inmet_tende) else ("gradual" if delta_tmax >= 1 else "moderada")
             t3_cab = f"Temperaturas variam entre mínima de {t_min:.0f}°C ao amanhecer e máxima de {t_max:.0f}°C à tarde em {elev_tipo} elevação"
 
-        t3 = f"{t3_cab}{sens_txt}. Na região rural, oscilam entre {t_min_rural:.0f}°C e {t_max_rural:.0f}°C."
+        heat_alerts_dia = [a for a in day_alerts if 'calor' in str(a.get('descricao', '')).lower()]
+        heat_alert_suf = (
+            f" Vigora Alerta {heat_alerts_dia[0].get('cor_nome', 'Vermelho')} de {heat_alerts_dia[0].get('descricao', 'Onda de Calor')} nº {heat_alerts_dia[0].get('id', '')} do INMET."
+            if heat_alerts_dia else ""
+        )
+        t3 = f"{t3_cab}{sens_txt}. Na região rural, oscilam entre {t_min_rural:.0f}°C e {t_max_rural:.0f}°C.{heat_alert_suf}"
         t4 = f"A umidade relativa do ar oscila entre {u_min:.0f}% nas horas mais quentes da tarde e {u_max:.0f}% na madrugada ({ar_classificacao})."
         t5 = vento_txt
 
@@ -3109,8 +3144,10 @@ def run_auto_bulletin_pipeline():
     prep2 = prep_dia(d2['dia_semana'])
     prep3 = prep_dia(d3['dia_semana'])
 
-    d0_r_info = _classify_rain_nomenclature(d0['chuva_tot'], d0.get('tem_alerta_inmet', False), d0.get('alerta_cor'), True if d0_alerts else False, d0.get('alerta_desc'), (d0.get('probabilistico') or {}).get('p90_teto_mm'))
-    d1_r_info = _classify_rain_nomenclature(d1['chuva_tot'], d1.get('tem_alerta_inmet', False), d1.get('alerta_cor'), True if d1_alerts else False, d1.get('alerta_desc'), (d1.get('probabilistico') or {}).get('p90_teto_mm'))
+    d0_rain_alerts = [a for a in d0_alerts if is_rain_or_storm_alert(a)]
+    d1_rain_alerts = [a for a in d1_alerts if is_rain_or_storm_alert(a)]
+    d0_r_info = _classify_rain_nomenclature(d0['chuva_tot'], d0.get('tem_alerta_chuva_inmet', False), d0.get('alerta_cor'), bool(d0_rain_alerts), d0.get('alerta_desc'), (d0.get('probabilistico') or {}).get('p90_teto_mm'))
+    d1_r_info = _classify_rain_nomenclature(d1['chuva_tot'], d1.get('tem_alerta_chuva_inmet', False), d1.get('alerta_cor'), bool(d1_rain_alerts), d1.get('alerta_desc'), (d1.get('probabilistico') or {}).get('p90_teto_mm'))
     d0_turnos_syn = [r for r in records_12_turnos if r['data_iso'] == d0['date_iso']]
     d0_w_info = _classify_wind_nomenclature(d0_turnos_syn, d0.get('rajada_max', 25.0))
     d0_vol_txt = d0.get('chuva_faixa_txt') or f"{d0['chuva_tot']:.1f} mm"
@@ -3150,7 +3187,7 @@ def run_auto_bulletin_pipeline():
         or sys0.get('codigo') in ('frente_fria', 'pos_frontal')
         or sys1.get('codigo') in ('frente_fria', 'pos_frontal')
         or any('frente fria' in n.get('titulo', '').lower() or 'ciclone' in n.get('titulo', '').lower() for n in inmet_noticias_data.get('noticias', []))
-        or d0.get('tem_alerta_inmet') or d1.get('tem_alerta_inmet')
+        or d0.get('tem_alerta_chuva_inmet') or d1.get('tem_alerta_chuva_inmet')
     )
 
     if tem_frente_fria:
@@ -3167,14 +3204,15 @@ def run_auto_bulletin_pipeline():
         inea_a_syn = inea_rh8_syn.get('amanha') or {}
         inea_max_syn = max(float(inea_h_syn.get('chuva_max_mm') or 0.0), float(inea_a_syn.get('chuva_max_mm') or 0.0))
         inea_faixa_syn = inea_a_syn.get('faixa_municipio_mm') or inea_h_syn.get('faixa_municipio_mm') or 'chuva isolada'
-        alerts_desc_syn = ' e '.join(dict.fromkeys(str(a.get('descricao', 'Chuvas Intensas')) for a in direct_alerts_sorted)) or 'Tempestade'
+        rain_direct_alerts_sorted = [a for a in direct_alerts_sorted if is_rain_or_storm_alert(a)]
+        alerts_desc_syn = ' e '.join(dict.fromkeys(str(a.get('descricao', 'Chuvas Intensas')) for a in rain_direct_alerts_sorted)) or 'Tempestade'
         max_chuva_janela = max([float(x.get('chuva_tot') or 0.0) for x in dias_3] or [0.0])
         if inea_max_syn >= 15.0:
             inea_inmet_clause = (
                 f"O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) "
                 f"e os Alertas Oficiais de {alerts_desc_syn} do INMET convergem na indicação de pancadas moderadas a fortes, com previsão de elevações pontuais nos rios monitorados."
             )
-        elif direct_alerts_sorted:
+        elif rain_direct_alerts_sorted:
             tend_conv_txt = "que se intensificam nos próximos dias" if max_chuva_janela >= 20.0 else "e pontuais"
             inea_inmet_clause = (
                 f"O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) "
@@ -3268,7 +3306,9 @@ def run_auto_bulletin_pipeline():
         wmo_desc, icon_n, res_txt = WMO_MAP.get(wmo_c, ("Instável", "cloud", "Tempo variável"))
 
         d_alerts = get_day_alerts(d['date_iso'])
+        d_rain_alerts = [a for a in d_alerts if is_rain_or_storm_alert(a)]
         tem_alerta_card = len(d_alerts) > 0
+        tem_alerta_chuva_card = len(d_rain_alerts) > 0
 
         if dia_chuva > 130.0 or dia_rajada > 75.0 or (tem_alerta_rio and d == dias_3[0]):
             badge = "ALERTA MÁXIMO / CHEIAS"
@@ -3279,7 +3319,13 @@ def run_auto_bulletin_pipeline():
         elif dia_rajada >= 56.0:
             badge = "ALERTA / VENTO ALTO"
             badge_tipo = "danger"
-        elif dia_chuva >= 70.0 or tem_alerta_card:
+        elif tem_alerta_card and not tem_alerta_chuva_card:
+            a_non_rain = d_alerts[0]
+            a_nr_desc = str(a_non_rain.get('descricao', 'INMET')).upper()
+            a_nr_cor = str(a_non_rain.get('cor_nome', 'Amarelo'))
+            badge = f"ALERTA • {a_nr_desc}" if a_nr_cor in ('Vermelho', 'Laranja') else f"AVISO • {a_nr_desc}"
+            badge_tipo = "danger" if a_nr_cor in ('Vermelho', 'Laranja') else "warning"
+        elif dia_chuva >= 70.0 or tem_alerta_chuva_card:
             badge = "AVISO / ATENÇÃO"
             badge_tipo = "warning"
         elif dia_rajada >= 41.0:
@@ -3297,7 +3343,7 @@ def run_auto_bulletin_pipeline():
         card_prob_obj = d.get('probabilistico') or {}
         sys_info_c = sistemas_8dias.get(d_idx) or classificar_sistema_dia(d_idx)
         d_has_thunder_c = bool(sys_info_c.get('has_thunder') or d.get('wmo') in (95, 96, 99) or 'trovoad' in str(d.get('resumo', '')).lower())
-        card_rain_info = _classify_rain_nomenclature(dia_chuva, tem_alerta_card, d.get('alerta_cor'), d_has_thunder_c, (d_alerts[0].get('descricao') if d_alerts else d.get('alerta_desc')), card_prob_obj.get('p90_teto_mm'))
+        card_rain_info = _classify_rain_nomenclature(dia_chuva, tem_alerta_chuva_card, d.get('alerta_cor'), d_has_thunder_c, (d_rain_alerts[0].get('descricao') if d_rain_alerts else d.get('alerta_desc')), card_prob_obj.get('p90_teto_mm'))
         card_wind_info = _classify_wind_nomenclature(day_turnos, dia_rajada)
         d_p25_c = float(card_prob_obj.get('p25_mm', 0.0))
         d_p90_c = float(card_prob_obj.get('p90_teto_mm', dia_chuva))
@@ -3352,7 +3398,7 @@ def run_auto_bulletin_pipeline():
                 "sensacao": { "label": "SENSAÇÃO TÉRMICA", "val": f"Menor: {sens_min}°C • Maior: {sens_max}°C", "sensacao_min": sens_min, "sensacao_max": sens_max, "icon": "flame" },
                 "umid": { "label": "UMIDADE", "val": f"{min([r['umid_min'] for r in day_turnos])}% a {max([r['umid_max'] for r in day_turnos])}%", "icon": "droplets" },
                 "vento": { "label": "VENTO & RAJADAS", "val": f"{card_wind_info['wind_lbl']} • Rajadas {dia_rajada:.0f} km/h ({card_wind_info['raj_lbl']})", "icon": "wind" },
-                "chuva": { "label": "CHUVA", "val": ch_card_val, "icon": "cloud-rain" if dia_chuva > 5 or d.get('tem_alerta_inmet') else "cloud-drizzle" },
+                "chuva": { "label": "CHUVA", "val": ch_card_val, "icon": "cloud-rain" if dia_chuva > 5 or tem_alerta_chuva_card else "cloud-drizzle" },
                 "mar": { "label": "MAR E PRAIA", "val": day_turnos[1]['mar_ondas'] if len(day_turnos) > 1 else "1.4 m", "icon": "waves" },
                 "uv": { "label": "ÍNDICE UV (CPTEC)", "val": f"UV {d.get('uv_max', 11)} (Extremo)", "icon": "sun" },
                 "agua_precipitavel": { "label": "ÁGUA PRECIPITÁVEL / CAPE (VIME)", "val": f"{(d.get('fontes_chuva') or {}).get('inmet_vime_pwat_faixa') or (str(day_turnos[2].get('agua_precipitavel_mm', 32.0)) + ' mm')}" + (f" • CAPE {(d.get('fontes_chuva') or {}).get('inmet_vime_cape_faixa')}" if (d.get('fontes_chuva') or {}).get('inmet_vime_cape_faixa') else ""), "icon": "droplets" }
@@ -3600,7 +3646,11 @@ def run_auto_bulletin_pipeline():
                 if (len(today_alerts) == 0 and len(future_alerts) > 0)
                 else (
                     (
-                        f"Hoje sob Alerta {today_alerts[0].get('cor_nome', 'Amarelo')} de {today_alerts[0].get('descricao', 'Chuvas Intensas')} (20–30 mm/h ou até 50 mm/dia)."
+                        (
+                            f"Hoje sob Alerta {today_alerts[0].get('cor_nome', 'Amarelo')} de {today_alerts[0].get('descricao', 'Chuvas Intensas')} (20–30 mm/h ou até 50 mm/dia)."
+                            if is_rain_or_storm_alert(today_alerts[0])
+                            else f"Hoje sob Alerta {today_alerts[0].get('cor_nome', 'Amarelo')} de {today_alerts[0].get('descricao', 'Alerta Meteorológico')}: {(today_alerts[0].get('riscos') or ['Atenção às orientações oficiais do INMET.'])[0]}"
+                        )
                         + (
                             f" Próximos dias com Alerta de {' e '.join(dict.fromkeys(str(fa.get('descricao', 'Tempestade')) for fa in future_alerts))} ({future_ids_str})."
                             if future_alerts else ""
@@ -3790,7 +3840,7 @@ def run_auto_bulletin_pipeline():
                 "data_iso": d['date_iso'],
                 "data_br": d['date_br'],
                 "dia_semana": d['dia_semana'],
-                "intensidade_chuva": (dias_resumo[idx_p]['intensidade_chuva'] if idx_p < len(dias_resumo) else _classify_rain_nomenclature(d['chuva_tot'], d.get('tem_alerta_inmet', False), d.get('alerta_cor'), bool(d.get('wmo') in (95, 96, 99) or 'trovoad' in str(d.get('resumo', '')).lower()), d.get('alerta_desc'), (d.get('probabilistico') or {}).get('p90_teto_mm'))['titulo']),
+                "intensidade_chuva": (dias_resumo[idx_p]['intensidade_chuva'] if idx_p < len(dias_resumo) else _classify_rain_nomenclature(d['chuva_tot'], d.get('tem_alerta_chuva_inmet', False), d.get('alerta_cor'), bool(d.get('wmo') in (95, 96, 99) or 'trovoad' in str(d.get('resumo', '')).lower()), d.get('alerta_desc'), (d.get('probabilistico') or {}).get('p90_teto_mm'))['titulo']),
                 "chuva_media_modelos_mm": d['chuva_tot'],
                 "chuva_p25_mm": (d.get('probabilistico') or {}).get('p25_mm', 0.0),
                 "chuva_p50_mm": (d.get('probabilistico') or {}).get('p50_mm', d['chuva_tot']),
@@ -3801,6 +3851,7 @@ def run_auto_bulletin_pipeline():
                 "faixa_oficial": d.get('chuva_faixa_txt') or f"{d['chuva_tot']:.1f} mm",
                 "chuva_prob_pct": d.get('chuva_prob_dia'),
                 "tem_alerta_inmet": d.get('tem_alerta_inmet', False),
+                "tem_alerta_chuva_inmet": d.get('tem_alerta_chuva_inmet', False),
                 "alerta_inmet_id": d.get('alerta_id'),
                 "alerta_inmet_desc": d.get('alerta_desc'),
                 "alerta_inmet_cor": d.get('alerta_cor'),

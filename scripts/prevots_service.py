@@ -170,9 +170,9 @@ def parse_prevots_html(html_text: str) -> dict:
     lines = [ln for ln in lines if ln and ln != "\xa0"]
     joined = "\n".join(lines)
 
-    # Validade: "Válido: 12Z 22/12/2026 a 12Z 23/12/2026"
+    # Validade: "Válido: 12Z 22/12/2026 a 12Z 23/12/2026" ou "Válido de: 12Z 23/12/2026 até 12Z 24/12/2026."
     m_val = re.search(
-        r"V[áa]lido\s*:\s*(\d{1,2})Z\s+(\d{2})/(\d{2})/(\d{4})\s+a\s+(\d{1,2})Z\s+(\d{2})/(\d{2})/(\d{4})",
+        r"V[áa]lido(?:\s+de)?\s*:?\s*(\d{1,2})Z\s+(\d{2})/(\d{2})/(\d{4})\s+(?:a|at[ée]|-)\s+(\d{1,2})Z\s+(\d{2})/(\d{2})/(\d{4})",
         joined,
         re.I,
     )
@@ -182,33 +182,52 @@ def parse_prevots_html(html_text: str) -> dict:
         val_ini_utc = datetime.datetime(y1, mo1, d1, h1, 0, tzinfo=datetime.timezone.utc)
         val_fim_utc = datetime.datetime(y2, mo2, d2, h2, 0, tzinfo=datetime.timezone.utc)
 
-    # Blocos de Níveis 1..4 listados no texto
+    # Blocos de Níveis 1..4 listados no texto (tanto em linhas próprias quanto inline após "Válido...")
     niveis_ativos = []
     rj_pat = re.compile(
         r"rio\s+das\s+ostras|baixadas?\s+litor[aâ]neas?|regi[aã]o\s+dos\s+lagos|maca[eé]|norte\s+fluminense|rio\s+de\s+janeiro|/rj\b|\brj\b|sudeste",
         re.I,
     )
-    for ln in lines:
-        m_lv = re.match(r"^N[íi]vel\s+([1-4])\s*(?:[:\-]|previsto)?\s*(.+)$", ln, re.I)
-        if m_lv:
-            lv_num = int(m_lv.group(1))
-            desc = ln.strip()
-            niveis_ativos.append({
-                "nivel_num": lv_num,
-                "nivel": f"Nível {lv_num}",
-                "descricao": desc,
-                "cita_rj_ou_sudeste": bool(rj_pat.search(desc)),
-                "cita_rio_das_ostras": bool(re.search(r"rio\s+das\s+ostras|baixadas?\s+litor[aâ]neas?|maca[eé]", desc, re.I)),
-            })
+    disc_hdr_pat = re.compile(r"^Discuss[ãa]o(?:\s*:|\s+|$)", re.I)
 
-    # Discussão completa (parágrafos após "Discussão:")
+    pre_disc_lines = []
+    for ln in lines:
+        if disc_hdr_pat.match(ln):
+            break
+        pre_disc_lines.append(ln)
+
+    for ln in pre_disc_lines:
+        # Remove trecho de validade no início da linha caso os níveis venham inline na mesma frase
+        ln_body = re.sub(
+            r"^V[áa]lido(?:\s+de)?\s*:?\s*\d{1,2}Z\s+\d{2}/\d{2}/\d{4}\s+(?:a|at[ée]|-)\s+\d{1,2}Z\s+\d{2}/\d{2}/\d{4}\.?\s*",
+            "",
+            ln,
+            flags=re.I,
+        ).strip()
+        if not ln_body:
+            continue
+        chunks = [c.strip() for c in re.split(r"(?=N[íi]vel\s+[1-4]\b)", ln_body, flags=re.I) if c.strip()]
+        for chunk in chunks:
+            m_lv = re.match(r"^N[íi]vel\s+([1-4])\s*(?:[:\-,]|previsto)?\s*(.+)$", chunk, re.I)
+            if m_lv:
+                lv_num = int(m_lv.group(1))
+                desc = chunk.strip()
+                niveis_ativos.append({
+                    "nivel_num": lv_num,
+                    "nivel": f"Nível {lv_num}",
+                    "descricao": desc,
+                    "cita_rj_ou_sudeste": bool(rj_pat.search(desc)),
+                    "cita_rio_das_ostras": bool(re.search(r"rio\s+das\s+ostras|baixadas?\s+litor[aâ]neas?|maca[eé]", desc, re.I)),
+                })
+
+    # Discussão completa (parágrafos após "Discussão:" ou "Discussão ...")
     disc_paras = []
     in_disc = False
     for ln in lines:
         if not in_disc:
-            if re.match(r"^Discuss[ãa]o\s*:", ln, re.I):
+            if disc_hdr_pat.match(ln):
                 in_disc = True
-                cleaned = re.sub(r"^Discuss[ãa]o\s*:\s*", "", ln, flags=re.I).strip()
+                cleaned = re.sub(r"^Discuss[ãa]o\s*:?\s*", "", ln, flags=re.I).strip()
                 if cleaned:
                     disc_paras.append(cleaned)
         else:
@@ -479,8 +498,9 @@ def sync_prevots(data_dir=None, force=False) -> dict:
         prev_lm = (prev_data.get("mapa_meta") or {}).get("last_modified")
         prev_img_ok = (base_dir / "img" / "prevots_mapa_atual.webp").exists()
 
-        # Reaproveita se o mapa não mudou, imagem local existe e validade ainda não mudou
-        if not force and prev_data and prev_img_ok and head_etag and prev_etag == head_etag and prev_lm == head_lm:
+        # Reaproveita se o mapa não mudou, a coleta anterior teve sucesso, imagem local existe e validade ainda não mudou
+        prev_ok = bool((prev_data.get("coleta_status") or {}).get("atualizado_ok", True))
+        if not force and prev_data and prev_ok and prev_img_ok and head_etag and prev_etag == head_etag and prev_lm == head_lm:
             val_fim_iso = prev_data.get("validade_fim_utc")
             expirada = False
             if val_fim_iso:

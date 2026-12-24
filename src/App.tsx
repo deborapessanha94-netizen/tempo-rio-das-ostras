@@ -159,7 +159,7 @@ import {
   recomputeLiveHeatIndices,
 } from './services/heatIndex';
 import { recomputeLiveWindRose, type WindRosePeriodKey } from './services/windRose';
-import { classifyRainPlancon, classifyWindPlancon, isIneaBoletimFreshForDate,
+import { classifyRainPlancon, classifyWindPlancon, isIneaBoletimFreshForDate, isRainOrStormAlert,
 } from './services/liveRainConsensus';
 import { SocialExportModal } from './components/SocialExportModal';
 import { PwaInstallModal } from './components/PwaInstallModal';
@@ -3101,16 +3101,27 @@ export default function App() {
                           </div>
                         )}
 
-                        {(hojeInspecao?.alerta_ativo || prevHoje?.tem_alerta_inmet || inmetOstrasVigentesHoje.length > 0) && (
-                          <div className="text-xs font-medium text-[#C2410C] dark:text-[#FFAD85] flex flex-wrap items-center gap-1.5">
-                            <AlertTriangle className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
-                            <span>
-                              {consensusDayMm < 15
-                                ? `Aviso preventivo (${inmetOstrasVigentesHoje[0]?.descricao || prevHoje?.fontes?.inmet_aviso_desc || 'INMET'}): pico isolado possível de ${hojeInspecao?.chuva?.taxa_horaria_pico || prevHoje?.taxa_horaria_pico || '< 5 mm/h'} · Teto P90 ${Number(prevHoje?.chuva_pico_convectivo_mm ?? hojeInspecao?.chuva?.teto_tempestade_alerta_mm ?? 10).toFixed(0)} mm (média geral prevista: ${consensusDayMm.toFixed(1)} mm).`
-                                : `${inmetOstrasVigentesHoje[0]?.descricao || prevHoje?.fontes?.inmet_aviso_desc || 'Alerta INMET'}: ${hojeInspecao?.chuva?.taxa_horaria_pico || prevHoje?.taxa_horaria_pico || '20 a 30 mm/h'} · Teto ${Number(prevHoje?.chuva_pico_convectivo_mm ?? hojeInspecao?.chuva?.teto_tempestade_alerta_mm ?? 50).toFixed(0)} mm`}
-                            </span>
-                          </div>
-                        )}
+                        {(() => {
+                          const rainAlertsHoje = inmetOstrasVigentesHoje.filter((a) => isRainOrStormAlert(a));
+                          const hasRainAlertHoje = Boolean(
+                            hojeInspecao?.alerta_ativo ||
+                            (prevHoje as any)?.tem_alerta_chuva_inmet ||
+                            rainAlertsHoje.length > 0 ||
+                            (prevHoje?.tem_alerta_inmet && isRainOrStormAlert({ descricao: prevHoje?.fontes?.inmet_aviso_desc || prevHoje?.alerta_inmet_desc }))
+                          );
+                          if (!hasRainAlertHoje) return null;
+                          const descChuvaHoje = rainAlertsHoje[0]?.descricao || prevHoje?.fontes?.inmet_aviso_desc || 'Alerta INMET';
+                          return (
+                            <div className="text-xs font-medium text-[#C2410C] dark:text-[#FFAD85] flex flex-wrap items-center gap-1.5">
+                              <AlertTriangle className="w-3.5 h-3.5 text-[#FF8244] shrink-0" />
+                              <span>
+                                {consensusDayMm < 15
+                                  ? `Aviso preventivo (${descChuvaHoje}): pico isolado possível de ${hojeInspecao?.chuva?.taxa_horaria_pico || prevHoje?.taxa_horaria_pico || '< 5 mm/h'} · Teto P90 ${Number(prevHoje?.chuva_pico_convectivo_mm ?? hojeInspecao?.chuva?.teto_tempestade_alerta_mm ?? 10).toFixed(0)} mm (média geral prevista: ${consensusDayMm.toFixed(1)} mm).`
+                                  : `${descChuvaHoje}: ${hojeInspecao?.chuva?.taxa_horaria_pico || prevHoje?.taxa_horaria_pico || '20 a 30 mm/h'} · Teto ${Number(prevHoje?.chuva_pico_convectivo_mm ?? hojeInspecao?.chuva?.teto_tempestade_alerta_mm ?? 50).toFixed(0)} mm`}
+                              </span>
+                            </div>
+                          );
+                        })()}
                       </div>
 
                       {/* Sub-faixa Hidrológica: Medidor Rio Jundiá + 4 dias */}
@@ -4173,7 +4184,7 @@ export default function App() {
                                 {intensLabel && (
                                   <span
                                     className={`px-1.5 py-0.5 rounded-full text-[9.5px] font-mono font-semibold border whitespace-nowrap leading-none ${
-                                      prevDiaObj?.tem_alerta_inmet
+                                      ((prevDiaObj as any)?.tem_alerta_chuva_inmet ?? (prevDiaObj?.tem_alerta_inmet && isRainOrStormAlert({ descricao: prevDiaObj?.fontes?.inmet_aviso_desc || (d as any)?.alerta_inmet_desc })))
                                         ? 'bg-[#FF8244]/15 text-[#9A3412] dark:text-[#FFAD85] border-[#FF8244]/40'
                                         : 'bg-[#F7F8FA] dark:bg-[#0B1324] text-slate-700 dark:text-[#E5E5E5]/85 border-[#E5E5E5] dark:border-[#233354]'
                                     }`}
@@ -4187,7 +4198,7 @@ export default function App() {
                                 <div className="flex flex-wrap items-center gap-1">
                                   {(prevDiaObj?.tem_alerta_inmet || probObj) && (
                                     <div className="px-2 py-0.5 rounded text-[10px] font-mono leading-tight bg-[#F7F8FA] dark:bg-[#0B1324] border border-[#E5E5E5] dark:border-[#233354] text-slate-600 dark:text-[#E5E5E5]/80 inline-block max-w-full">
-                                      {prevDiaObj?.tem_alerta_inmet
+                                      {((prevDiaObj as any)?.tem_alerta_chuva_inmet ?? (prevDiaObj?.tem_alerta_inmet && isRainOrStormAlert({ descricao: prevDiaObj?.fontes?.inmet_aviso_desc || (d as any)?.alerta_inmet_desc })))
                                         ? `Alerta ${prevDiaObj?.fontes?.inmet_aviso_desc || (d as any)?.alerta_inmet_desc || 'INMET'} nº ${prevDiaObj?.alerta_inmet_id || '--'} · Teto ${Number(prevDiaObj?.chuva_pico_convectivo_mm ?? 50).toFixed(0)} mm (${prevDiaObj?.taxa_horaria_pico || '20 a 30 mm/h'})`
                                         : `P25–P90: ${Number(probObj?.p25_mm ?? 0).toFixed(1)}–${Number(probObj?.p90_teto_mm ?? 0).toFixed(1)} mm`}
                                     </div>

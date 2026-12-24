@@ -1,42 +1,42 @@
 {
-  "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
-  "status_geral_cor": "danger",
-  "tem_alerta_severo": true,
-  "tem_alerta_hoje": true,
-  "atualizacao_hora": "23/12/2026 às 22:53h",
+  "status_geral_badge": "CONDIÇÕES REGULARES • SEM ALERTAS SEVEROS",
+  "status_geral_cor": "info",
+  "tem_alerta_severo": false,
+  "tem_alerta_hoje": false,
+  "atualizacao_hora": "23/12/2026 às 23:03h",
   "cidade": "Rio das Ostras - RJ",
   "dias_inspecionados": [
     {
       "data_iso": "2026-12-23",
       "data_br": "23/12/2026",
       "dia_semana": "Quarta-feira",
-      "alerta_ativo": true,
-      "alerta_rotulo": "Alerta Vermelho de Onda de Calor nº 56826",
-      "alerta_id": 56826,
-      "alerta_cor": "Vermelho",
-      "alerta_riscos": "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. ",
+      "alerta_ativo": false,
+      "alerta_rotulo": "Sem alertas severos vigentes",
+      "alerta_id": null,
+      "alerta_cor": null,
+      "alerta_riscos": null,
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 30.0,
-        "teto_tempestade_alerta_mm": 50.0,
-        "faixa_completa_txt": "30.0 mm (Média) • Até 50 mm (Teto Alerta)",
-        "taxa_horaria_pico": "20 a 30 mm/h",
-        "janela_critica_horaria": "00:00 às 24:00h",
+        "media_continua_modelos_mm": 0.6,
+        "teto_tempestade_alerta_mm": 3.0,
+        "faixa_completa_txt": "0.6 mm",
+        "taxa_horaria_pico": "< 5 mm/h",
+        "janela_critica_horaria": "12:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "22.5 a 42.5 mm",
+            "volume_estimado": "0.4 a 0.7 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "30.0 a 50.0 mm",
-            "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
+            "volume_estimado": "0.6 a 3.0 mm",
+            "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "37.5 a 67.5 mm",
+            "volume_estimado": "0.8 a 0.9 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -49,12 +49,12 @@
         }
       },
       "vento": {
-        "rajada_faixa": "40 a 60 km/h",
+        "rajada_faixa": "Até 39 km/h",
         "rajada_pico_modelado_kmh": 38.7,
         "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
-        "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
+        "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
       },
       "instrucoes_seguranca": [
@@ -67,33 +67,33 @@
       "data_iso": "2026-12-24",
       "data_br": "24/12/2026",
       "dia_semana": "Quinta-feira",
-      "alerta_ativo": true,
-      "alerta_rotulo": "Alerta Vermelho de Onda de Calor nº 56826",
-      "alerta_id": 56826,
-      "alerta_cor": "Vermelho",
-      "alerta_riscos": "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. ",
+      "alerta_ativo": false,
+      "alerta_rotulo": "Sem alertas severos vigentes",
+      "alerta_id": null,
+      "alerta_cor": null,
+      "alerta_riscos": null,
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 30.0,
-        "teto_tempestade_alerta_mm": 50.0,
-        "faixa_completa_txt": "30.0 mm (Média) • Até 50 mm (Teto Alerta)",
-        "taxa_horaria_pico": "20 a 30 mm/h",
-        "janela_critica_horaria": "00:00 às 24:00h",
+        "media_continua_modelos_mm": 1.5,
+        "teto_tempestade_alerta_mm": 1.5,
+        "faixa_completa_txt": "1.5 mm",
+        "taxa_horaria_pico": "< 5 mm/h",
+        "janela_critica_horaria": "12:00 às 18:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "22.5 a 42.5 mm",
+            "volume_estimado": "1.1 a 1.7 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "30.0 a 50.0 mm",
-            "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
+            "volume_estimado": "1.5 a 1.5 mm",
+            "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "37.5 a 67.5 mm",
+            "volume_estimado": "1.9 a 2.2 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -106,12 +106,12 @@
         }
       },
       "vento": {
-        "rajada_faixa": "40 a 60 km/h",
+        "rajada_faixa": "Até 38 km/h",
         "rajada_pico_modelado_kmh": 38.0,
         "horario_pico": "Entre 14h e 18h (pico por volta das 17:00)",
         "direcao_pico": "Leste-Nordeste (ENE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
-        "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
+        "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
       },
       "instrucoes_seguranca": [
@@ -124,33 +124,33 @@
       "data_iso": "2026-12-25",
       "data_br": "25/12/2026",
       "dia_semana": "Sexta-feira",
-      "alerta_ativo": true,
-      "alerta_rotulo": "Alerta Vermelho de Onda de Calor nº 56826",
-      "alerta_id": 56826,
-      "alerta_cor": "Vermelho",
-      "alerta_riscos": "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. ",
+      "alerta_ativo": false,
+      "alerta_rotulo": "Sem alertas severos vigentes",
+      "alerta_id": null,
+      "alerta_cor": null,
+      "alerta_riscos": null,
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 30.0,
-        "teto_tempestade_alerta_mm": 50.0,
-        "faixa_completa_txt": "30.0 mm (Média) • Até 50 mm (Teto Alerta)",
-        "taxa_horaria_pico": "20 a 30 mm/h",
-        "janela_critica_horaria": "00:00 às 24:00h",
+        "media_continua_modelos_mm": 0.6,
+        "teto_tempestade_alerta_mm": 3.0,
+        "faixa_completa_txt": "0.6 mm",
+        "taxa_horaria_pico": "< 5 mm/h",
+        "janela_critica_horaria": "18:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "22.5 a 42.5 mm",
+            "volume_estimado": "0.4 a 0.7 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "30.0 a 50.0 mm",
-            "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
+            "volume_estimado": "0.6 a 3.0 mm",
+            "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "37.5 a 67.5 mm",
+            "volume_estimado": "0.8 a 0.9 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -163,12 +163,12 @@
         }
       },
       "vento": {
-        "rajada_faixa": "40 a 60 km/h",
+        "rajada_faixa": "Até 43 km/h",
         "rajada_pico_modelado_kmh": 42.8,
         "horario_pico": "Entre 14h e 18h (pico por volta das 18:00)",
         "direcao_pico": "Leste-Nordeste (ENE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
-        "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
+        "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
       },
       "instrucoes_seguranca": [
@@ -181,34 +181,34 @@
       "data_iso": "2026-12-26",
       "data_br": "26/12/2026",
       "dia_semana": "Sábado",
-      "alerta_ativo": true,
-      "alerta_rotulo": "Alerta Vermelho de Onda de Calor nº 56826",
-      "alerta_id": 56826,
-      "alerta_cor": "Vermelho",
-      "alerta_riscos": "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. ",
+      "alerta_ativo": false,
+      "alerta_rotulo": "Sem alertas severos vigentes",
+      "alerta_id": null,
+      "alerta_cor": null,
+      "alerta_riscos": null,
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 30.0,
-        "teto_tempestade_alerta_mm": 50.0,
-        "faixa_completa_txt": "30.0 mm (Média) • Até 50 mm (Teto Alerta)",
-        "taxa_horaria_pico": "20 a 30 mm/h",
-        "janela_critica_horaria": "00:00 às 24:00h",
+        "media_continua_modelos_mm": 0.0,
+        "teto_tempestade_alerta_mm": 1.0,
+        "faixa_completa_txt": "0.0 mm",
+        "taxa_horaria_pico": "0 mm/h",
+        "janela_critica_horaria": "13:00 às 19:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "22.5 a 42.5 mm",
-            "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
+            "volume_estimado": "0,0 mm (Sem chuva)",
+            "caracteristica": "Sem expectativa de acumulados significativos na faixa litorânea."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "30.0 a 50.0 mm",
-            "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
+            "volume_estimado": "0.0 a 1.0 mm",
+            "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "37.5 a 67.5 mm",
-            "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
+            "volume_estimado": "0,0 mm (Sem chuva)",
+            "caracteristica": "Condições estáveis nos setores rurais e de transição serrana."
           }
         },
         "hidrologia_jundia": {
@@ -220,12 +220,12 @@
         }
       },
       "vento": {
-        "rajada_faixa": "40 a 60 km/h",
+        "rajada_faixa": "Até 39 km/h",
         "rajada_pico_modelado_kmh": 39.0,
         "horario_pico": "Entre 14h e 18h (pico por volta das 20:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
-        "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
+        "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
       },
       "instrucoes_seguranca": [
@@ -238,33 +238,33 @@
       "data_iso": "2026-12-27",
       "data_br": "27/12/2026",
       "dia_semana": "Domingo",
-      "alerta_ativo": true,
-      "alerta_rotulo": "Alerta Vermelho de Onda de Calor nº 56826",
-      "alerta_id": 56826,
-      "alerta_cor": "Vermelho",
-      "alerta_riscos": "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. ",
+      "alerta_ativo": false,
+      "alerta_rotulo": "Sem alertas severos vigentes",
+      "alerta_id": null,
+      "alerta_cor": null,
+      "alerta_riscos": null,
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 30.0,
-        "teto_tempestade_alerta_mm": 50.0,
-        "faixa_completa_txt": "30.0 mm (Média) • Até 50 mm (Teto Alerta)",
-        "taxa_horaria_pico": "20 a 30 mm/h",
-        "janela_critica_horaria": "00:00 às 24:00h",
+        "media_continua_modelos_mm": 0.6,
+        "teto_tempestade_alerta_mm": 3.0,
+        "faixa_completa_txt": "0.6 mm",
+        "taxa_horaria_pico": "< 5 mm/h",
+        "janela_critica_horaria": "13:00 às 19:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "22.5 a 42.5 mm",
+            "volume_estimado": "0.4 a 0.7 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "30.0 a 50.0 mm",
-            "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
+            "volume_estimado": "0.6 a 3.0 mm",
+            "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "37.5 a 67.5 mm",
+            "volume_estimado": "0.8 a 0.9 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -277,12 +277,12 @@
         }
       },
       "vento": {
-        "rajada_faixa": "40 a 60 km/h",
+        "rajada_faixa": "Até 29 km/h",
         "rajada_pico_modelado_kmh": 29.4,
         "horario_pico": "Entre 14h e 18h (pico por volta das 13:00)",
         "direcao_pico": "Leste-Sudeste (ESE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
-        "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
+        "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
       },
       "instrucoes_seguranca": [
@@ -295,33 +295,33 @@
       "data_iso": "2026-12-28",
       "data_br": "28/12/2026",
       "dia_semana": "Segunda-feira",
-      "alerta_ativo": true,
-      "alerta_rotulo": "Alerta Vermelho de Onda de Calor nº 56826",
-      "alerta_id": 56826,
-      "alerta_cor": "Vermelho",
-      "alerta_riscos": "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. ",
+      "alerta_ativo": false,
+      "alerta_rotulo": "Sem alertas severos vigentes",
+      "alerta_id": null,
+      "alerta_cor": null,
+      "alerta_riscos": null,
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 30.0,
-        "teto_tempestade_alerta_mm": 50.0,
-        "faixa_completa_txt": "30.0 mm (Média) • Até 50 mm (Teto Alerta)",
-        "taxa_horaria_pico": "20 a 30 mm/h",
-        "janela_critica_horaria": "00:00 às 24:00h",
+        "media_continua_modelos_mm": 0.3,
+        "teto_tempestade_alerta_mm": 3.0,
+        "faixa_completa_txt": "0.3 mm",
+        "taxa_horaria_pico": "< 5 mm/h",
+        "janela_critica_horaria": "13:00 às 19:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "22.5 a 42.5 mm",
+            "volume_estimado": "0.2 a 0.3 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "30.0 a 50.0 mm",
-            "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
+            "volume_estimado": "0.3 a 3.0 mm",
+            "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "37.5 a 67.5 mm",
+            "volume_estimado": "0.4 a 0.4 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
@@ -334,12 +334,12 @@
         }
       },
       "vento": {
-        "rajada_faixa": "40 a 60 km/h",
+        "rajada_faixa": "Até 34 km/h",
         "rajada_pico_modelado_kmh": 34.1,
         "horario_pico": "Entre 14h e 18h (pico por volta das 13:00)",
         "direcao_pico": "Leste-Sudeste (ESE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
-        "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
+        "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
       },
       "instrucoes_seguranca": [
@@ -361,7 +361,7 @@
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
         "media_continua_modelos_mm": 0.0,
-        "teto_tempestade_alerta_mm": 0.0,
+        "teto_tempestade_alerta_mm": 1.0,
         "faixa_completa_txt": "0.0 mm",
         "taxa_horaria_pico": "0 mm/h",
         "janela_critica_horaria": "13:00 às 19:00h",
@@ -373,8 +373,8 @@
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "0,0 mm (Sem chuva)",
-            "caracteristica": "Tempo seco predominante no perímetro urbano."
+            "volume_estimado": "0.0 a 1.0 mm",
+            "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
@@ -418,7 +418,7 @@
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
         "media_continua_modelos_mm": 0.0,
-        "teto_tempestade_alerta_mm": 0.0,
+        "teto_tempestade_alerta_mm": 1.0,
         "faixa_completa_txt": "0.0 mm",
         "taxa_horaria_pico": "0 mm/h",
         "janela_critica_horaria": "13:00 às 19:00h",
@@ -430,8 +430,8 @@
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "0,0 mm (Sem chuva)",
-            "caracteristica": "Tempo seco predominante no perímetro urbano."
+            "volume_estimado": "0.0 a 1.0 mm",
+            "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
@@ -467,33 +467,33 @@
     "data_iso": "2026-12-23",
     "data_br": "23/12/2026",
     "dia_semana": "Quarta-feira",
-    "alerta_ativo": true,
-    "alerta_rotulo": "Alerta Vermelho de Onda de Calor nº 56826",
-    "alerta_id": 56826,
-    "alerta_cor": "Vermelho",
-    "alerta_riscos": "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. ",
+    "alerta_ativo": false,
+    "alerta_rotulo": "Sem alertas severos vigentes",
+    "alerta_id": null,
+    "alerta_cor": null,
+    "alerta_riscos": null,
     "granizo": false,
     "granizo_detalhe": "Sem previsão de granizo.",
     "chuva": {
-      "media_continua_modelos_mm": 30.0,
-      "teto_tempestade_alerta_mm": 50.0,
-      "faixa_completa_txt": "30.0 mm (Média) • Até 50 mm (Teto Alerta)",
-      "taxa_horaria_pico": "20 a 30 mm/h",
-      "janela_critica_horaria": "00:00 às 24:00h",
+      "media_continua_modelos_mm": 0.6,
+      "teto_tempestade_alerta_mm": 3.0,
+      "faixa_completa_txt": "0.6 mm",
+      "taxa_horaria_pico": "< 5 mm/h",
+      "janela_critica_horaria": "12:00 às 24:00h",
       "distribuicao_geografica": {
         "orla_costeira": {
           "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-          "volume_estimado": "22.5 a 42.5 mm",
+          "volume_estimado": "0.4 a 0.7 mm",
           "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
         },
         "centro_urbano": {
           "regiao": "Centro Urbano & Baixadas",
-          "volume_estimado": "30.0 a 50.0 mm",
-          "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
+          "volume_estimado": "0.6 a 3.0 mm",
+          "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
         },
         "regiao_rural": {
           "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-          "volume_estimado": "37.5 a 67.5 mm",
+          "volume_estimado": "0.8 a 0.9 mm",
           "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
         }
       },
@@ -506,12 +506,12 @@
       }
     },
     "vento": {
-      "rajada_faixa": "40 a 60 km/h",
+      "rajada_faixa": "Até 39 km/h",
       "rajada_pico_modelado_kmh": 38.7,
       "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
       "direcao_pico": "Nordeste (NE)",
       "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
-      "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
+      "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
       "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
     },
     "instrucoes_seguranca": [
@@ -524,33 +524,33 @@
     "data_iso": "2026-12-24",
     "data_br": "24/12/2026",
     "dia_semana": "Quinta-feira",
-    "alerta_ativo": true,
-    "alerta_rotulo": "Alerta Vermelho de Onda de Calor nº 56826",
-    "alerta_id": 56826,
-    "alerta_cor": "Vermelho",
-    "alerta_riscos": "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. ",
+    "alerta_ativo": false,
+    "alerta_rotulo": "Sem alertas severos vigentes",
+    "alerta_id": null,
+    "alerta_cor": null,
+    "alerta_riscos": null,
     "granizo": false,
     "granizo_detalhe": "Sem previsão de granizo.",
     "chuva": {
-      "media_continua_modelos_mm": 30.0,
-      "teto_tempestade_alerta_mm": 50.0,
-      "faixa_completa_txt": "30.0 mm (Média) • Até 50 mm (Teto Alerta)",
-      "taxa_horaria_pico": "20 a 30 mm/h",
-      "janela_critica_horaria": "00:00 às 24:00h",
+      "media_continua_modelos_mm": 1.5,
+      "teto_tempestade_alerta_mm": 1.5,
+      "faixa_completa_txt": "1.5 mm",
+      "taxa_horaria_pico": "< 5 mm/h",
+      "janela_critica_horaria": "12:00 às 18:00h",
       "distribuicao_geografica": {
         "orla_costeira": {
           "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-          "volume_estimado": "22.5 a 42.5 mm",
+          "volume_estimado": "1.1 a 1.7 mm",
           "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
         },
         "centro_urbano": {
           "regiao": "Centro Urbano & Baixadas",
-          "volume_estimado": "30.0 a 50.0 mm",
-          "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
+          "volume_estimado": "1.5 a 1.5 mm",
+          "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
         },
         "regiao_rural": {
           "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-          "volume_estimado": "37.5 a 67.5 mm",
+          "volume_estimado": "1.9 a 2.2 mm",
           "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
         }
       },
@@ -563,12 +563,12 @@
       }
     },
     "vento": {
-      "rajada_faixa": "40 a 60 km/h",
+      "rajada_faixa": "Até 38 km/h",
       "rajada_pico_modelado_kmh": 38.0,
       "horario_pico": "Entre 14h e 18h (pico por volta das 17:00)",
       "direcao_pico": "Leste-Nordeste (ENE)",
       "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
-      "impacto_infraestrutura": "Baixo risco de corte de energia elétrica, oscilação na rede e queda isolada de pequenos galhos sob rajadas de 40 a 60 km/h.",
+      "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
       "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
     },
     "instrucoes_seguranca": [
@@ -577,5 +577,5 @@
       "Em caso de emergência ou alagamentos pontuais, acione a Defesa Civil Municipal pelo telefone 199 ou o Corpo de Bombeiros pelo 193."
     ]
   },
-  "sintese_tecnica_precisao": "Atenção para Alerta Vermelho de Onda de Calor nº 56826 na janela 00:00 às 24:00h: média contínua estimada em 30.0 mm com teto convectivo de até 50 mm e rajadas de 40 a 60 km/h."
+  "sintese_tecnica_precisao": "Sem alertas meteorológicos severos para o município no momento. Volume diário médio projetado hoje em 0.6 mm e rajadas Até 39 km/h."
 }

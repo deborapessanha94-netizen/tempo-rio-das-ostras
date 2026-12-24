@@ -273,6 +273,19 @@ export function classifyWindPlancon(windKmh?: number | null, gustKmh?: number | 
   return { windTitulo, gustTitulo, riscoLabel: 'Risco Baixo (PLANCON)', beaufort: 'Beaufort 0–5', tone: 'baixo' };
 }
 
+export function isRainOrStormAlert(
+  alert?: { descricao?: string | null; tipo?: string | null; riscos?: string[] | string | null } | null
+): boolean {
+  if (!alert || typeof alert !== 'object') return false;
+  const desc = String(alert.descricao || alert.tipo || '').trim().toLowerCase();
+  const riscosTxt = (Array.isArray(alert.riscos) ? alert.riscos.join(' ') : String(alert.riscos || '')).toLowerCase();
+  if (/(chuva|tempestad|acumulado|granizo|alagament|enxurrad|tormenta)/i.test(desc)) return true;
+  if (/(onda de calor|calor|baixa umidade|umidade|decl[íi]nio|geada|friagem|frio|ressaca|vendaval|vento costeiro)/i.test(desc)) {
+    return false;
+  }
+  return /(mm\/h|mm\/dia|chuva|tempestad|granizo|alagament)/i.test(riscosTxt);
+}
+
 export function classifyRainIntensityLabel(
   chuvaMm: number,
   hasAlert?: boolean,
@@ -282,7 +295,8 @@ export function classifyRainIntensityLabel(
   p90Mm?: number | null
 ): string {
   const mm = Number.isFinite(chuvaMm) ? Math.max(0, chuvaMm) : 0;
-  if (mm >= 70 || !hasAlert) {
+  const isRainAlert = Boolean(hasAlert && (!alertDesc || isRainOrStormAlert({ descricao: alertDesc })));
+  if (mm >= 70 || !isRainAlert) {
     const p90 = p90Mm !== null && p90Mm !== undefined && Number.isFinite(Number(p90Mm)) ? Number(p90Mm) : 0;
     if (mm < 70) {
       if (mm >= 35 && (hasThunder || p90 >= 70)) return 'Chuva moderada a forte';
@@ -769,7 +783,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     }
     const inmetDayLevel = Math.max(0, ...Object.values(inmetTurnLevels));
 
-    // 5. Alertas INMET diretos (ao vivo)
+    // 5. Alertas INMET diretos (ao vivo) — separa avisos de chuva/tempestade de avisos não-pluviométricos (ex.: Onda de Calor)
     const dayAlerts = (mergedAlerts || []).filter((a: any) => {
       if (!a?.eh_direto_ostras) return false;
       const ini = String(a.inicio || '').slice(0, 10);
@@ -777,6 +791,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       if (ini && fim) return ini <= dateIso && dateIso <= fim;
       return ini === dateIso;
     });
+    const dayRainAlerts = dayAlerts.filter((a: any) => isRainOrStormAlert(a));
 
     // 6. INEA Boletim RH-VIII (extração real do PDF, descartando boletim de dias anteriores)
     const ineaFresh = isIneaBoletimFreshForDate(meta.inea_boletim_hidrometeorologico, dateBr);
@@ -861,8 +876,8 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     }
 
     let alertP75Floor = 0;
-    if (dayAlerts.length > 0) {
-      const sev = String((dayAlerts[0] as any).cor_nome || 'Amarelo');
+    if (dayRainAlerts.length > 0) {
+      const sev = String((dayRainAlerts[0] as any).cor_nome || 'Amarelo');
       const strongConv =
         (pwatVal !== null && pwatVal >= 55 && capeVal !== null && capeVal >= 1500) ||
         samples.some(([v]) => v >= 8.0);
@@ -879,7 +894,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       }
       p50 = Math.max(p50, floor);
       p75 = Math.max(p75, p50, alertP75Floor);
-      const alertLimits = extractAlertMaxRain(dayAlerts[0]);
+      const alertLimits = extractAlertMaxRain(dayRainAlerts[0]);
       p90 = Math.max(p90, alertLimits.diaMax);
     }
 
@@ -1034,7 +1049,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     }
     if (inmetDayLevel >= 3) probPct = Math.max(probPct, 65);
     else if (inmetDayLevel === 2) probPct = Math.max(probPct, 50);
-    if (dayAlerts.length > 0) probPct = Math.max(probPct, 80);
+    if (dayRainAlerts.length > 0) probPct = Math.max(probPct, 80);
     const vimeK = vimeDia?.k_index_max !== undefined && vimeDia?.k_index_max !== null ? Number(vimeDia.k_index_max) : null;
     const vimeVort500 = vimeDia?.vort500_min !== undefined && vimeDia?.vort500_min !== null ? Number(vimeDia.vort500_min) : null;
     const cptecIntNivel = prevFontes.cptec_chuva_intensa_nivel !== undefined && prevFontes.cptec_chuva_intensa_nivel !== null ? Number(prevFontes.cptec_chuva_intensa_nivel) : 0;
@@ -1066,9 +1081,10 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     }
 
     const activeAlert = dayAlerts[0] as any;
-    const alertLimits = activeAlert ? extractAlertMaxRain(activeAlert) : null;
+    const activeRainAlert = dayRainAlerts[0] as any;
+    const alertLimits = activeRainAlert ? extractAlertMaxRain(activeRainAlert) : null;
     const newPicoMax = alertLimits ? Math.max(alertLimits.diaMax, p90) : p90;
-    const newFaixaOficial = activeAlert
+    const newFaixaOficial = activeRainAlert
       ? `${p50.toFixed(1)} mm (P50) • Faixa ${p25.toFixed(1)}–${p90.toFixed(1)} mm • Até ${newPicoMax.toFixed(0)} mm (Alerta INMET)`
       : `${p50.toFixed(1)} mm (P50) • P25–P90: ${p25.toFixed(1)}–${p90.toFixed(1)} mm (${probPct}%)`;
 
@@ -1086,7 +1102,15 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       `${inmetResumoStr || ''} ${cardPre?.subtitulo || ''} ${cardPre?.pilares?.ceu?.val || ''}`
     );
     const alertDescStr = activeAlert?.descricao || prevDia.alerta_inmet_desc || prevFontes.inmet_aviso_desc || null;
-    const rainIntensityLabel = classifyRainIntensityLabel(p50, Boolean(activeAlert), activeAlert?.cor_nome, alertDescStr, hasThunderDay, p90);
+    const rainAlertDescStr = activeRainAlert?.descricao || null;
+    const rainIntensityLabel = classifyRainIntensityLabel(
+      p50,
+      Boolean(activeRainAlert),
+      activeRainAlert?.cor_nome,
+      rainAlertDescStr,
+      hasThunderDay,
+      p90
+    );
     prevDia.intensidade_chuva = rainIntensityLabel;
     prevDia.chuva_media_modelos_mm = p50;
     prevDia.chuva_p25_mm = p25;
@@ -1098,6 +1122,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     prevDia.faixa_oficial = newFaixaOficial;
     prevDia.chuva_prob_pct = probPct;
     prevDia.tem_alerta_inmet = Boolean(activeAlert);
+    (prevDia as any).tem_alerta_chuva_inmet = Boolean(activeRainAlert);
     prevDia.alerta_inmet_id = activeAlert ? activeAlert.id : null;
     prevDia.alerta_inmet_desc = alertDescStr;
     prevDia.alerta_inmet_cor = activeAlert ? activeAlert.cor_nome : null;
@@ -1151,7 +1176,12 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       } else if (dayGust >= 56) {
         card.badge = 'ALERTA / VENTO ALTO';
         card.badge_tipo = 'danger';
-      } else if (p50 >= 70 || Boolean(activeAlert)) {
+      } else if (activeAlert && !activeRainAlert) {
+        const nrDesc = String(activeAlert.descricao || 'INMET').toUpperCase();
+        const nrCor = String(activeAlert.cor_nome || 'Amarelo');
+        card.badge = nrCor === 'Vermelho' || nrCor === 'Laranja' ? `ALERTA • ${nrDesc}` : `AVISO • ${nrDesc}`;
+        card.badge_tipo = nrCor === 'Vermelho' || nrCor === 'Laranja' ? 'danger' : 'warning';
+      } else if (p50 >= 70 || Boolean(activeRainAlert)) {
         card.badge = 'AVISO / ATENÇÃO';
         card.badge_tipo = 'warning';
       } else if (dayGust >= 41) {
@@ -1166,7 +1196,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       }
     }
     if (card?.pilares?.chuva) {
-      card.pilares.chuva.val = activeAlert
+      card.pilares.chuva.val = activeRainAlert
         ? `${p50.toFixed(1)} mm (${probPct}% • P25–P90: ${p25.toFixed(1)}–${p90.toFixed(1)} mm • Teto ${newPicoMax.toFixed(0)} mm)`
         : `${p50.toFixed(1)} mm (${probPct}% • P25–P90: ${p25.toFixed(1)}–${p90.toFixed(1)} mm)`;
     }
@@ -1180,13 +1210,13 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
       }
       if (p50 >= 0.2) {
         const adjShort = rainIntensityLabel.replace(/^Chuva\s+/i, '').toLowerCase();
-        const phraseLabel = activeAlert
-          ? (String(alertDescStr || '').toLowerCase().includes('tempestad')
+        const phraseLabel = activeRainAlert
+          ? (String(rainAlertDescStr || '').toLowerCase().includes('tempestad')
               ? 'pancadas de chuva com risco de tempestade e trovoadas'
               : 'chuvas intensas em forma de pancadas')
           : `${rainIntensityLabel.toLowerCase()}${hasThunderDay ? ' (com possibilidade de pancadas pontuais e trovoadas)' : ''}`;
 
-        if (/(chuva\s+p[oó]s-frontal\s+)(?:extrema\s*\/\s*muito\s+forte|muito\s+forte|significativa\s+a\s+forte|moderada\s+a\s+forte|fraca\s+a\s+moderada|muito\s+fraca|forte|moderada|fraca)/i.test(updatedP2) && !activeAlert) {
+        if (/(chuva\s+p[oó]s-frontal\s+)(?:extrema\s*\/\s*muito\s+forte|muito\s+forte|significativa\s+a\s+forte|moderada\s+a\s+forte|fraca\s+a\s+moderada|muito\s+fraca|forte|moderada|fraca)/i.test(updatedP2) && !activeRainAlert) {
           updatedP2 = updatedP2.replace(
             /(chuva\s+p[oó]s-frontal\s+)(?:extrema\s*\/\s*muito\s+forte|muito\s+forte|significativa\s+a\s+forte|moderada\s+a\s+forte|fraca\s+a\s+moderada|muito\s+fraca|forte|moderada|fraca)/i,
             `$1${adjShort}`
@@ -1221,7 +1251,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
     if (inspDia?.chuva) {
       inspDia.chuva.media_continua_modelos_mm = p50;
       inspDia.chuva.teto_tempestade_alerta_mm = newPicoMax;
-      inspDia.chuva.faixa_completa_txt = activeAlert
+      inspDia.chuva.faixa_completa_txt = activeRainAlert
         ? `${p50.toFixed(1)} mm (Média) • Até ${newPicoMax.toFixed(0)} mm (Teto Alerta)`
         : `${p50.toFixed(1)} mm`;
     }
@@ -1248,7 +1278,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
           const offHVal = Number(shiftHourSum[tName] ?? 0);
           const inmLvl = inmetTurnLevels[tName] ?? 0;
           const convBoost = inmLvl >= 3 ? (tName === 'Tarde' || tName === 'Noite' ? 0.5 : 0.2) : inmLvl === 2 ? 0.25 : 0.05;
-          const alertBoost = activeAlert && tName === 'Tarde' ? 0.8 : activeAlert && tName === 'Noite' ? 0.5 : 0;
+          const alertBoost = activeRainAlert && tName === 'Tarde' ? 0.8 : activeRainAlert && tName === 'Noite' ? 0.5 : 0;
           weights[tName] = Math.max(0.01, oldVal * 0.5 + offHVal * 0.5 + convBoost + alertBoost);
         }
         const wSum = Object.values(weights).reduce((a, b) => a + b, 0);
@@ -1329,7 +1359,7 @@ export function reconcileLiveRainConsensus(inputs: LiveConsensusInputs): LiveCon
             }
           }
           for (const r of dayTurnRows) {
-            if (activeAlert && (r.turno === 'Tarde' || r.turno === 'Noite')) {
+            if (activeRainAlert && (r.turno === 'Tarde' || r.turno === 'Noite')) {
               r.chuva_faixa_turno = `${Number(r.chuva_media ?? 0).toFixed(1)} mm (pico até ${alertLimits?.taxaMax ?? 30} mm/h)`;
               r.chuva_prob = Math.max(Number(r.chuva_prob ?? 0), r.turno === 'Tarde' ? 80 : 70);
             } else {

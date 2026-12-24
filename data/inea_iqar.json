@@ -9,11 +9,11 @@
   "municipio_referencia_portal": "Rio das Ostras - RJ",
   "possui_estacao_em_rio_das_ostras": false,
   "aviso_representatividade": "Rio das Ostras não possui estação de monitoramento da qualidade do ar do INEA. O índice exibido refere-se à medição oficial da estação Mc - Pesagro em Macaé (21,6 km, faixa urbana/litorânea), acompanhada das estações vizinhas de Macaé (Fazenda Airis a 20,2 km e Cabiúnas a 31,3 km com MP₁₀) como conferência regional.",
-  "coletado_em_utc": "2026-12-23T22:54:50Z",
-  "coletado_em_brt": "23/12/2026 19:54 BRT",
-  "ultima_leitura_rede_rj_utc": "2026-12-23T23:00:00Z",
+  "coletado_em_utc": "2026-12-24T01:52:09Z",
+  "coletado_em_brt": "23/12/2026 22:52 BRT",
+  "ultima_leitura_rede_rj_utc": "2026-12-24T02:00:00Z",
   "total_estacoes_rede_rj": 62,
-  "desatualizado": true,
+  "desatualizado": false,
   "estacao_principal_online": true,
   "aviso_estacao_principal": null,
   "estacao_principal": {
@@ -28,19 +28,19 @@
     "justificativa_escolha": "Estação ativa do INEA na faixa urbana/litorânea de Macaé (21,6 km do centro de Rio das Ostras), mais representativa das condições costeiras urbanas da região — já que Rio das Ostras não tem estação própria e Mc - Imboassica encontra-se indisponível no INEA.",
     "online": true,
     "status_estacao": "online",
-    "iqar": 31,
+    "iqar": 29,
     "nivel": "N1",
     "classificacao": "Boa",
     "cor_hex": "#00a24d",
     "orientacao_oficial": "A qualidade do ar é satisfatória e a poluição do ar representa pouco ou nenhum risco.",
-    "poluente_dominante": "O3",
-    "poluente_dominante_nome": "Ozônio troposférico (O₃)",
-    "poluente_dominante_explicacao": "Gás formado perto do solo quando poluentes de veículos e indústrias reagem com a luz solar forte; em excesso irrita olhos e vias respiratórias.",
+    "poluente_dominante": "CO",
+    "poluente_dominante_nome": "Monóxido de carbono (CO)",
+    "poluente_dominante_explicacao": "Gás incolor gerado pela queima incompleta de combustíveis e biomassa; em níveis altos reduz o transporte de oxigênio no sangue.",
     "poluente_dominante_periodo_media": "8h",
-    "medicao_utc": "2026-12-23T22:00:00Z",
-    "medicao_brt": "23/12/2026 19:00 BRT",
-    "idade_medicao_horas": 3.49,
-    "desatualizado_medicao": true,
+    "medicao_utc": "2026-12-24T01:00:00Z",
+    "medicao_brt": "23/12/2026 22:00 BRT",
+    "idade_medicao_horas": 0.87,
+    "desatualizado_medicao": false,
     "poluentes_medidos": [
       "NO2",
       "CO",
@@ -66,13 +66,13 @@
         "nome": "Monóxido de carbono (CO)",
         "unidade": "ppm",
         "periodo_media": "8h",
-        "iqar_subindice": 15,
+        "iqar_subindice": 29,
         "classificacao_subindice": "Boa",
-        "concentracao_1h": 6.08,
-        "concentracao_media_periodo": 2.76,
+        "concentracao_1h": 9.37,
+        "concentracao_media_periodo": 5.45,
         "amostras_periodo": 8,
-        "medicao_conc_brt": "23/12/2026 17:00 BRT",
-        "dominante": false,
+        "medicao_conc_brt": "23/12/2026 20:00 BRT",
+        "dominante": true,
         "explicacao_curta": "Gás incolor gerado pela queima incompleta de combustíveis e biomassa; em níveis altos reduz o transporte de oxigênio no sangue."
       },
       {
@@ -80,61 +80,25 @@
         "nome": "Ozônio troposférico (O₃)",
         "unidade": "µg/m³",
         "periodo_media": "8h",
-        "iqar_subindice": 31,
+        "iqar_subindice": 25,
         "classificacao_subindice": "Boa",
-        "concentracao_1h": 72.45,
-        "concentracao_media_periodo": 75.48,
+        "concentracao_1h": 38.81,
+        "concentracao_media_periodo": 68.48,
         "amostras_periodo": 8,
-        "medicao_conc_brt": "23/12/2026 17:00 BRT",
-        "dominante": true,
+        "medicao_conc_brt": "23/12/2026 20:00 BRT",
+        "dominante": false,
         "explicacao_curta": "Gás formado perto do solo quando poluentes de veículos e indústrias reagem com a luz solar forte; em excesso irrita olhos e vias respiratórias."
       }
     ],
     "tendencia_24h": {
       "direcao": "estavel",
-      "rotulo": "Estável nas últimas horas (+2.0 pts)",
-      "delta_iqar": 2.0,
-      "media_recente_3h": 30.7,
-      "media_anterior_3h": 28.7,
+      "rotulo": "Estável nas últimas horas (-2.0 pts)",
+      "delta_iqar": -2.0,
+      "media_recente_3h": 27.7,
+      "media_anterior_3h": 29.7,
       "amostras_validas": 24
     },
     "historico_24h": [
-      {
-        "hora_brt": "22/12 20:00",
-        "medicao_brt": "22/12/2026 20:00 BRT",
-        "medicao_utc": "2026-12-22T23:00:00Z",
-        "iqar": 25,
-        "poluente_dominante": "O3",
-        "subindices": {
-          "NO2": null,
-          "CO": 8,
-          "O3": 25
-        }
-      },
-      {
-        "hora_brt": "22/12 21:00",
-        "medicao_brt": "22/12/2026 21:00 BRT",
-        "medicao_utc": "2026-12-23T00:00:00Z",
-        "iqar": 23,
-        "poluente_dominante": "O3",
-        "subindices": {
-          "NO2": null,
-          "CO": 8,
-          "O3": 23
-        }
-      },
-      {
-        "hora_brt": "22/12 22:00",
-        "medicao_brt": "22/12/2026 22:00 BRT",
-        "medicao_utc": "2026-12-23T01:00:00Z",
-        "iqar": 21,
-        "poluente_dominante": "O3",
-        "subindices": {
-          "NO2": null,
-          "CO": 8,
-          "O3": 21
-        }
-      },
       {
         "hora_brt": "22/12 23:00",
         "medicao_brt": "22/12/2026 23:00 BRT",
@@ -367,24 +331,60 @@
         "hora_brt": "23/12 18:00",
         "medicao_brt": "23/12/2026 18:00 BRT",
         "medicao_utc": "2026-12-23T21:00:00Z",
-        "iqar": 31,
+        "iqar": 30,
         "poluente_dominante": "O3",
         "subindices": {
           "NO2": null,
-          "CO": 13,
-          "O3": 31
+          "CO": 16,
+          "O3": 30
         }
       },
       {
         "hora_brt": "23/12 19:00",
         "medicao_brt": "23/12/2026 19:00 BRT",
         "medicao_utc": "2026-12-23T22:00:00Z",
-        "iqar": 31,
+        "iqar": 29,
         "poluente_dominante": "O3",
         "subindices": {
           "NO2": null,
-          "CO": 15,
-          "O3": 31
+          "CO": 20,
+          "O3": 29
+        }
+      },
+      {
+        "hora_brt": "23/12 20:00",
+        "medicao_brt": "23/12/2026 20:00 BRT",
+        "medicao_utc": "2026-12-23T23:00:00Z",
+        "iqar": 27,
+        "poluente_dominante": "O3",
+        "subindices": {
+          "NO2": null,
+          "CO": 24,
+          "O3": 27
+        }
+      },
+      {
+        "hora_brt": "23/12 21:00",
+        "medicao_brt": "23/12/2026 21:00 BRT",
+        "medicao_utc": "2026-12-24T00:00:00Z",
+        "iqar": 27,
+        "poluente_dominante": "O3",
+        "subindices": {
+          "NO2": null,
+          "CO": 26,
+          "O3": 27
+        }
+      },
+      {
+        "hora_brt": "23/12 22:00",
+        "medicao_brt": "23/12/2026 22:00 BRT",
+        "medicao_utc": "2026-12-24T01:00:00Z",
+        "iqar": 29,
+        "poluente_dominante": "CO",
+        "subindices": {
+          "NO2": null,
+          "CO": 29,
+          "O3": 25
         }
       }
     ]
@@ -402,7 +402,7 @@
       "justificativa_escolha": "Estação ativa mais próxima em linha reta (20,2 km), situada no interior de Macaé (conferência de gases O₃, CO, NO₂).",
       "online": true,
       "status_estacao": "online",
-      "iqar": 24,
+      "iqar": 21,
       "nivel": "N1",
       "classificacao": "Boa",
       "cor_hex": "#00a24d",
@@ -411,9 +411,9 @@
       "poluente_dominante_nome": "Ozônio troposférico (O₃)",
       "poluente_dominante_explicacao": "Gás formado perto do solo quando poluentes de veículos e indústrias reagem com a luz solar forte; em excesso irrita olhos e vias respiratórias.",
       "poluente_dominante_periodo_media": "8h",
-      "medicao_utc": "2026-12-23T22:00:00Z",
-      "medicao_brt": "23/12/2026 19:00 BRT",
-      "idade_medicao_horas": 0.91,
+      "medicao_utc": "2026-12-24T01:00:00Z",
+      "medicao_brt": "23/12/2026 22:00 BRT",
+      "idade_medicao_horas": 0.87,
       "desatualizado_medicao": false,
       "poluentes_medidos": [
         "NO2",
@@ -426,12 +426,12 @@
           "nome": "Dióxido de nitrogênio (NO₂)",
           "unidade": "µg/m³",
           "periodo_media": "1h",
-          "iqar_subindice": 1,
+          "iqar_subindice": 0,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 2.6,
-          "concentracao_media_periodo": 2.6,
+          "concentracao_1h": 2.36,
+          "concentracao_media_periodo": 2.36,
           "amostras_periodo": 1,
-          "medicao_conc_brt": "23/12/2026 17:00 BRT",
+          "medicao_conc_brt": "23/12/2026 20:00 BRT",
           "dominante": false,
           "explicacao_curta": "Gás emitido por escapamentos de veículos, termelétricas e indústrias, associado a irritação das vias aéreas."
         },
@@ -442,10 +442,10 @@
           "periodo_media": "8h",
           "iqar_subindice": 2,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 0.49,
-          "concentracao_media_periodo": 0.53,
+          "concentracao_1h": 0.36,
+          "concentracao_media_periodo": 0.48,
           "amostras_periodo": 8,
-          "medicao_conc_brt": "23/12/2026 17:00 BRT",
+          "medicao_conc_brt": "23/12/2026 20:00 BRT",
           "dominante": false,
           "explicacao_curta": "Gás incolor gerado pela queima incompleta de combustíveis e biomassa; em níveis altos reduz o transporte de oxigênio no sangue."
         },
@@ -454,61 +454,25 @@
           "nome": "Ozônio troposférico (O₃)",
           "unidade": "µg/m³",
           "periodo_media": "8h",
-          "iqar_subindice": 24,
+          "iqar_subindice": 21,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 56.08,
-          "concentracao_media_periodo": 57.09,
+          "concentracao_1h": 37.03,
+          "concentracao_media_periodo": 56.38,
           "amostras_periodo": 8,
-          "medicao_conc_brt": "23/12/2026 17:00 BRT",
+          "medicao_conc_brt": "23/12/2026 20:00 BRT",
           "dominante": true,
           "explicacao_curta": "Gás formado perto do solo quando poluentes de veículos e indústrias reagem com a luz solar forte; em excesso irrita olhos e vias respiratórias."
         }
       ],
       "tendencia_24h": {
         "direcao": "estavel",
-        "rotulo": "Estável nas últimas horas (+2.7 pts)",
-        "delta_iqar": 2.7,
-        "media_recente_3h": 23.3,
-        "media_anterior_3h": 20.7,
+        "rotulo": "Estável nas últimas horas (-1.3 pts)",
+        "delta_iqar": -1.3,
+        "media_recente_3h": 21.7,
+        "media_anterior_3h": 23.0,
         "amostras_validas": 24
       },
       "historico_24h": [
-        {
-          "hora_brt": "22/12 20:00",
-          "medicao_brt": "22/12/2026 20:00 BRT",
-          "medicao_utc": "2026-12-22T23:00:00Z",
-          "iqar": 27,
-          "poluente_dominante": "O3",
-          "subindices": {
-            "NO2": 1,
-            "CO": 4,
-            "O3": 27
-          }
-        },
-        {
-          "hora_brt": "22/12 21:00",
-          "medicao_brt": "22/12/2026 21:00 BRT",
-          "medicao_utc": "2026-12-23T00:00:00Z",
-          "iqar": 24,
-          "poluente_dominante": "O3",
-          "subindices": {
-            "NO2": 1,
-            "CO": 3,
-            "O3": 24
-          }
-        },
-        {
-          "hora_brt": "22/12 22:00",
-          "medicao_brt": "22/12/2026 22:00 BRT",
-          "medicao_utc": "2026-12-23T01:00:00Z",
-          "iqar": 22,
-          "poluente_dominante": "O3",
-          "subindices": {
-            "NO2": 1,
-            "CO": 3,
-            "O3": 22
-          }
-        },
         {
           "hora_brt": "22/12 23:00",
           "medicao_brt": "22/12/2026 23:00 BRT",
@@ -753,12 +717,48 @@
           "hora_brt": "23/12 19:00",
           "medicao_brt": "23/12/2026 19:00 BRT",
           "medicao_utc": "2026-12-23T22:00:00Z",
-          "iqar": 24,
+          "iqar": 23,
           "poluente_dominante": "O3",
           "subindices": {
             "NO2": 1,
             "CO": 2,
-            "O3": 24
+            "O3": 23
+          }
+        },
+        {
+          "hora_brt": "23/12 20:00",
+          "medicao_brt": "23/12/2026 20:00 BRT",
+          "medicao_utc": "2026-12-23T23:00:00Z",
+          "iqar": 22,
+          "poluente_dominante": "O3",
+          "subindices": {
+            "NO2": 0,
+            "CO": 2,
+            "O3": 22
+          }
+        },
+        {
+          "hora_brt": "23/12 21:00",
+          "medicao_brt": "23/12/2026 21:00 BRT",
+          "medicao_utc": "2026-12-24T00:00:00Z",
+          "iqar": 22,
+          "poluente_dominante": "O3",
+          "subindices": {
+            "NO2": 0,
+            "CO": 2,
+            "O3": 22
+          }
+        },
+        {
+          "hora_brt": "23/12 22:00",
+          "medicao_brt": "23/12/2026 22:00 BRT",
+          "medicao_utc": "2026-12-24T01:00:00Z",
+          "iqar": 21,
+          "poluente_dominante": "O3",
+          "subindices": {
+            "NO2": 0,
+            "CO": 2,
+            "O3": 21
           }
         }
       ]
@@ -775,7 +775,7 @@
       "justificativa_escolha": "Única estação ativa de Macaé (31,3 km) que monitora material particulado (MP₁₀) e SO₂, além de O₃, CO e NO₂ — essencial para conferência de poeira/fumaça.",
       "online": true,
       "status_estacao": "online",
-      "iqar": 21,
+      "iqar": 22,
       "nivel": "N1",
       "classificacao": "Boa",
       "cor_hex": "#00a24d",
@@ -784,9 +784,9 @@
       "poluente_dominante_nome": "Partículas inaláveis (MP₁₀)",
       "poluente_dominante_explicacao": "Poeira fina e fuligem menores que 10 micrômetros (poeira de vias, queimadas e obras) que podem alcançar os brônquios.",
       "poluente_dominante_periodo_media": "24h",
-      "medicao_utc": "2026-12-23T22:00:00Z",
-      "medicao_brt": "23/12/2026 19:00 BRT",
-      "idade_medicao_horas": 0.91,
+      "medicao_utc": "2026-12-24T01:00:00Z",
+      "medicao_brt": "23/12/2026 22:00 BRT",
+      "idade_medicao_horas": 0.87,
       "desatualizado_medicao": false,
       "poluentes_medidos": [
         "SO2",
@@ -803,10 +803,10 @@
           "periodo_media": "24h",
           "iqar_subindice": 2,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 2.36,
+          "concentracao_1h": 1.68,
           "concentracao_media_periodo": 1.95,
           "amostras_periodo": 24,
-          "medicao_conc_brt": "23/12/2026 19:00 BRT",
+          "medicao_conc_brt": "23/12/2026 22:00 BRT",
           "dominante": false,
           "explicacao_curta": "Gás gerado na queima de combustíveis fósseis com enxofre e atividades industriais, que pode agravar sintomas de asma."
         },
@@ -817,10 +817,10 @@
           "periodo_media": "1h",
           "iqar_subindice": 0,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 1.82,
-          "concentracao_media_periodo": 1.82,
+          "concentracao_1h": 2.33,
+          "concentracao_media_periodo": 2.33,
           "amostras_periodo": 1,
-          "medicao_conc_brt": "23/12/2026 19:00 BRT",
+          "medicao_conc_brt": "23/12/2026 22:00 BRT",
           "dominante": false,
           "explicacao_curta": "Gás emitido por escapamentos de veículos, termelétricas e indústrias, associado a irritação das vias aéreas."
         },
@@ -831,10 +831,10 @@
           "periodo_media": "8h",
           "iqar_subindice": 1,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 0.34,
-          "concentracao_media_periodo": 0.3,
+          "concentracao_1h": 0.3,
+          "concentracao_media_periodo": 0.31,
           "amostras_periodo": 8,
-          "medicao_conc_brt": "23/12/2026 19:00 BRT",
+          "medicao_conc_brt": "23/12/2026 22:00 BRT",
           "dominante": false,
           "explicacao_curta": "Gás incolor gerado pela queima incompleta de combustíveis e biomassa; em níveis altos reduz o transporte de oxigênio no sangue."
         },
@@ -845,10 +845,10 @@
           "periodo_media": "8h",
           "iqar_subindice": 20,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 60.98,
-          "concentracao_media_periodo": 51.35,
+          "concentracao_1h": 20.89,
+          "concentracao_media_periodo": 51.34,
           "amostras_periodo": 8,
-          "medicao_conc_brt": "23/12/2026 19:00 BRT",
+          "medicao_conc_brt": "23/12/2026 22:00 BRT",
           "dominante": false,
           "explicacao_curta": "Gás formado perto do solo quando poluentes de veículos e indústrias reagem com a luz solar forte; em excesso irrita olhos e vias respiratórias."
         },
@@ -857,67 +857,25 @@
           "nome": "Partículas inaláveis (MP₁₀)",
           "unidade": "µg/m³",
           "periodo_media": "24h",
-          "iqar_subindice": 21,
+          "iqar_subindice": 22,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 38.0,
-          "concentracao_media_periodo": 23.57,
+          "concentracao_1h": 19.0,
+          "concentracao_media_periodo": 24.91,
           "amostras_periodo": 23,
-          "medicao_conc_brt": "23/12/2026 19:00 BRT",
+          "medicao_conc_brt": "23/12/2026 22:00 BRT",
           "dominante": true,
           "explicacao_curta": "Poeira fina e fuligem menores que 10 micrômetros (poeira de vias, queimadas e obras) que podem alcançar os brônquios."
         }
       ],
       "tendencia_24h": {
         "direcao": "estavel",
-        "rotulo": "Estável nas últimas horas (+1.0 pts)",
-        "delta_iqar": 1.0,
-        "media_recente_3h": 20.3,
-        "media_anterior_3h": 19.3,
+        "rotulo": "Estável nas últimas horas (+1.3 pts)",
+        "delta_iqar": 1.3,
+        "media_recente_3h": 21.7,
+        "media_anterior_3h": 20.3,
         "amostras_validas": 24
       },
       "historico_24h": [
-        {
-          "hora_brt": "22/12 20:00",
-          "medicao_brt": "22/12/2026 20:00 BRT",
-          "medicao_utc": "2026-12-22T23:00:00Z",
-          "iqar": 23,
-          "poluente_dominante": "MP10",
-          "subindices": {
-            "SO2": 2,
-            "NO2": 1,
-            "CO": 1,
-            "O3": 19,
-            "MP10": 23
-          }
-        },
-        {
-          "hora_brt": "22/12 21:00",
-          "medicao_brt": "22/12/2026 21:00 BRT",
-          "medicao_utc": "2026-12-23T00:00:00Z",
-          "iqar": 22,
-          "poluente_dominante": "MP10",
-          "subindices": {
-            "SO2": 2,
-            "NO2": 1,
-            "CO": 1,
-            "O3": 18,
-            "MP10": 22
-          }
-        },
-        {
-          "hora_brt": "22/12 22:00",
-          "medicao_brt": "22/12/2026 22:00 BRT",
-          "medicao_utc": "2026-12-23T01:00:00Z",
-          "iqar": 21,
-          "poluente_dominante": "MP10",
-          "subindices": {
-            "SO2": 2,
-            "NO2": 1,
-            "CO": 1,
-            "O3": 16,
-            "MP10": 21
-          }
-        },
         {
           "hora_brt": "22/12 23:00",
           "medicao_brt": "22/12/2026 23:00 BRT",
@@ -1211,6 +1169,48 @@
             "O3": 20,
             "MP10": 21
           }
+        },
+        {
+          "hora_brt": "23/12 20:00",
+          "medicao_brt": "23/12/2026 20:00 BRT",
+          "medicao_utc": "2026-12-23T23:00:00Z",
+          "iqar": 21,
+          "poluente_dominante": "O3",
+          "subindices": {
+            "SO2": 2,
+            "NO2": 1,
+            "CO": 1,
+            "O3": 21,
+            "MP10": 21
+          }
+        },
+        {
+          "hora_brt": "23/12 21:00",
+          "medicao_brt": "23/12/2026 21:00 BRT",
+          "medicao_utc": "2026-12-24T00:00:00Z",
+          "iqar": 22,
+          "poluente_dominante": "MP10",
+          "subindices": {
+            "SO2": 2,
+            "NO2": 1,
+            "CO": 1,
+            "O3": 21,
+            "MP10": 22
+          }
+        },
+        {
+          "hora_brt": "23/12 22:00",
+          "medicao_brt": "23/12/2026 22:00 BRT",
+          "medicao_utc": "2026-12-24T01:00:00Z",
+          "iqar": 22,
+          "poluente_dominante": "MP10",
+          "subindices": {
+            "SO2": 2,
+            "NO2": 0,
+            "CO": 1,
+            "O3": 20,
+            "MP10": 22
+          }
         }
       ]
     },
@@ -1235,9 +1235,9 @@
       "poluente_dominante_nome": "Ozônio troposférico (O₃)",
       "poluente_dominante_explicacao": "Gás formado perto do solo quando poluentes de veículos e indústrias reagem com a luz solar forte; em excesso irrita olhos e vias respiratórias.",
       "poluente_dominante_periodo_media": "8h",
-      "medicao_utc": "2026-12-23T22:00:00Z",
-      "medicao_brt": "23/12/2026 19:00 BRT",
-      "idade_medicao_horas": 0.91,
+      "medicao_utc": "2026-12-24T01:00:00Z",
+      "medicao_brt": "23/12/2026 22:00 BRT",
+      "idade_medicao_horas": 0.87,
       "desatualizado_medicao": false,
       "poluentes_medidos": [
         "NO2",
@@ -1252,10 +1252,10 @@
           "periodo_media": "1h",
           "iqar_subindice": 2,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 10.1,
-          "concentracao_media_periodo": 10.1,
+          "concentracao_1h": 10.44,
+          "concentracao_media_periodo": 10.44,
           "amostras_periodo": 1,
-          "medicao_conc_brt": "23/12/2026 17:00 BRT",
+          "medicao_conc_brt": "23/12/2026 20:00 BRT",
           "dominante": false,
           "explicacao_curta": "Gás emitido por escapamentos de veículos, termelétricas e indústrias, associado a irritação das vias aéreas."
         },
@@ -1266,10 +1266,10 @@
           "periodo_media": "8h",
           "iqar_subindice": 1,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 0.21,
-          "concentracao_media_periodo": 0.15,
+          "concentracao_1h": 0.15,
+          "concentracao_media_periodo": 0.16,
           "amostras_periodo": 8,
-          "medicao_conc_brt": "23/12/2026 17:00 BRT",
+          "medicao_conc_brt": "23/12/2026 20:00 BRT",
           "dominante": false,
           "explicacao_curta": "Gás incolor gerado pela queima incompleta de combustíveis e biomassa; em níveis altos reduz o transporte de oxigênio no sangue."
         },
@@ -1280,59 +1280,23 @@
           "periodo_media": "8h",
           "iqar_subindice": 14,
           "classificacao_subindice": "Boa",
-          "concentracao_1h": 39.81,
-          "concentracao_media_periodo": 34.86,
+          "concentracao_1h": 22.66,
+          "concentracao_media_periodo": 35.31,
           "amostras_periodo": 8,
-          "medicao_conc_brt": "23/12/2026 17:00 BRT",
+          "medicao_conc_brt": "23/12/2026 20:00 BRT",
           "dominante": true,
           "explicacao_curta": "Gás formado perto do solo quando poluentes de veículos e indústrias reagem com a luz solar forte; em excesso irrita olhos e vias respiratórias."
         }
       ],
       "tendencia_24h": {
         "direcao": "estavel",
-        "rotulo": "Estável nas últimas horas (+2.3 pts)",
-        "delta_iqar": 2.3,
+        "rotulo": "Estável nas últimas horas (+0.0 pts)",
+        "delta_iqar": 0.0,
         "media_recente_3h": 14.0,
-        "media_anterior_3h": 11.7,
+        "media_anterior_3h": 14.0,
         "amostras_validas": 24
       },
       "historico_24h": [
-        {
-          "hora_brt": "22/12 20:00",
-          "medicao_brt": "22/12/2026 20:00 BRT",
-          "medicao_utc": "2026-12-22T23:00:00Z",
-          "iqar": 11,
-          "poluente_dominante": "O3",
-          "subindices": {
-            "NO2": 2,
-            "CO": 2,
-            "O3": 11
-          }
-        },
-        {
-          "hora_brt": "22/12 21:00",
-          "medicao_brt": "22/12/2026 21:00 BRT",
-          "medicao_utc": "2026-12-23T00:00:00Z",
-          "iqar": 12,
-          "poluente_dominante": "O3",
-          "subindices": {
-            "NO2": 2,
-            "CO": 1,
-            "O3": 12
-          }
-        },
-        {
-          "hora_brt": "22/12 22:00",
-          "medicao_brt": "22/12/2026 22:00 BRT",
-          "medicao_utc": "2026-12-23T01:00:00Z",
-          "iqar": 10,
-          "poluente_dominante": "O3",
-          "subindices": {
-            "NO2": 3,
-            "CO": 1,
-            "O3": 10
-          }
-        },
         {
           "hora_brt": "22/12 23:00",
           "medicao_brt": "22/12/2026 23:00 BRT",
@@ -1584,6 +1548,42 @@
             "CO": 1,
             "O3": 14
           }
+        },
+        {
+          "hora_brt": "23/12 20:00",
+          "medicao_brt": "23/12/2026 20:00 BRT",
+          "medicao_utc": "2026-12-23T23:00:00Z",
+          "iqar": 14,
+          "poluente_dominante": "O3",
+          "subindices": {
+            "NO2": 2,
+            "CO": 1,
+            "O3": 14
+          }
+        },
+        {
+          "hora_brt": "23/12 21:00",
+          "medicao_brt": "23/12/2026 21:00 BRT",
+          "medicao_utc": "2026-12-24T00:00:00Z",
+          "iqar": 14,
+          "poluente_dominante": "O3",
+          "subindices": {
+            "NO2": 2,
+            "CO": 1,
+            "O3": 14
+          }
+        },
+        {
+          "hora_brt": "23/12 22:00",
+          "medicao_brt": "23/12/2026 22:00 BRT",
+          "medicao_utc": "2026-12-24T01:00:00Z",
+          "iqar": 14,
+          "poluente_dominante": "O3",
+          "subindices": {
+            "NO2": 2,
+            "CO": 1,
+            "O3": 14
+          }
         }
       ]
     },
@@ -1670,42 +1670,6 @@
         "amostras_validas": 0
       },
       "historico_24h": [
-        {
-          "hora_brt": "22/12 20:00",
-          "medicao_brt": "22/12/2026 20:00 BRT",
-          "medicao_utc": "2026-12-22T23:00:00Z",
-          "iqar": null,
-          "poluente_dominante": null,
-          "subindices": {
-            "NO2": null,
-            "CO": null,
-            "O3": null
-          }
-        },
-        {
-          "hora_brt": "22/12 21:00",
-          "medicao_brt": "22/12/2026 21:00 BRT",
-          "medicao_utc": "2026-12-23T00:00:00Z",
-          "iqar": null,
-          "poluente_dominante": null,
-          "subindices": {
-            "NO2": null,
-            "CO": null,
-            "O3": null
-          }
-        },
-        {
-          "hora_brt": "22/12 22:00",
-          "medicao_brt": "22/12/2026 22:00 BRT",
-          "medicao_utc": "2026-12-23T01:00:00Z",
-          "iqar": null,
-          "poluente_dominante": null,
-          "subindices": {
-            "NO2": null,
-            "CO": null,
-            "O3": null
-          }
-        },
         {
           "hora_brt": "22/12 23:00",
           "medicao_brt": "22/12/2026 23:00 BRT",
@@ -1957,6 +1921,42 @@
             "CO": null,
             "O3": null
           }
+        },
+        {
+          "hora_brt": "23/12 20:00",
+          "medicao_brt": "23/12/2026 20:00 BRT",
+          "medicao_utc": "2026-12-23T23:00:00Z",
+          "iqar": null,
+          "poluente_dominante": null,
+          "subindices": {
+            "NO2": null,
+            "CO": null,
+            "O3": null
+          }
+        },
+        {
+          "hora_brt": "23/12 21:00",
+          "medicao_brt": "23/12/2026 21:00 BRT",
+          "medicao_utc": "2026-12-24T00:00:00Z",
+          "iqar": null,
+          "poluente_dominante": null,
+          "subindices": {
+            "NO2": null,
+            "CO": null,
+            "O3": null
+          }
+        },
+        {
+          "hora_brt": "23/12 22:00",
+          "medicao_brt": "23/12/2026 22:00 BRT",
+          "medicao_utc": "2026-12-24T01:00:00Z",
+          "iqar": null,
+          "poluente_dominante": null,
+          "subindices": {
+            "NO2": null,
+            "CO": null,
+            "O3": null
+          }
         }
       ]
     }
@@ -1966,17 +1966,17 @@
     "nome": "Mc - Pesagro",
     "municipio": "Macaé",
     "distancia_rio_das_ostras_km": 21.6,
-    "iqar": 31,
+    "iqar": 29,
     "nivel": "N1",
     "classificacao": "Boa",
     "cor_hex": "#00a24d",
     "orientacao_oficial": "A qualidade do ar é satisfatória e a poluição do ar representa pouco ou nenhum risco.",
-    "poluente_dominante": "O3",
-    "poluente_dominante_nome": "Ozônio troposférico (O₃)",
-    "poluente_dominante_explicacao": "Gás formado perto do solo quando poluentes de veículos e indústrias reagem com a luz solar forte; em excesso irrita olhos e vias respiratórias.",
+    "poluente_dominante": "CO",
+    "poluente_dominante_nome": "Monóxido de carbono (CO)",
+    "poluente_dominante_explicacao": "Gás incolor gerado pela queima incompleta de combustíveis e biomassa; em níveis altos reduz o transporte de oxigênio no sangue.",
     "poluente_dominante_periodo_media": "8h",
-    "medicao_utc": "2026-12-23T22:00:00Z",
-    "medicao_brt": "23/12/2026 19:00 BRT",
+    "medicao_utc": "2026-12-24T01:00:00Z",
+    "medicao_brt": "23/12/2026 22:00 BRT",
     "poluentes": [
       {
         "codigo": "NO2",
@@ -1997,13 +1997,13 @@
         "nome": "Monóxido de carbono (CO)",
         "unidade": "ppm",
         "periodo_media": "8h",
-        "iqar_subindice": 15,
+        "iqar_subindice": 29,
         "classificacao_subindice": "Boa",
-        "concentracao_1h": 6.08,
-        "concentracao_media_periodo": 2.76,
+        "concentracao_1h": 9.37,
+        "concentracao_media_periodo": 5.45,
         "amostras_periodo": 8,
-        "medicao_conc_brt": "23/12/2026 17:00 BRT",
-        "dominante": false,
+        "medicao_conc_brt": "23/12/2026 20:00 BRT",
+        "dominante": true,
         "explicacao_curta": "Gás incolor gerado pela queima incompleta de combustíveis e biomassa; em níveis altos reduz o transporte de oxigênio no sangue."
       },
       {
@@ -2011,61 +2011,25 @@
         "nome": "Ozônio troposférico (O₃)",
         "unidade": "µg/m³",
         "periodo_media": "8h",
-        "iqar_subindice": 31,
+        "iqar_subindice": 25,
         "classificacao_subindice": "Boa",
-        "concentracao_1h": 72.45,
-        "concentracao_media_periodo": 75.48,
+        "concentracao_1h": 38.81,
+        "concentracao_media_periodo": 68.48,
         "amostras_periodo": 8,
-        "medicao_conc_brt": "23/12/2026 17:00 BRT",
-        "dominante": true,
+        "medicao_conc_brt": "23/12/2026 20:00 BRT",
+        "dominante": false,
         "explicacao_curta": "Gás formado perto do solo quando poluentes de veículos e indústrias reagem com a luz solar forte; em excesso irrita olhos e vias respiratórias."
       }
     ],
     "tendencia_24h": {
       "direcao": "estavel",
-      "rotulo": "Estável nas últimas horas (+2.0 pts)",
-      "delta_iqar": 2.0,
-      "media_recente_3h": 30.7,
-      "media_anterior_3h": 28.7,
+      "rotulo": "Estável nas últimas horas (-2.0 pts)",
+      "delta_iqar": -2.0,
+      "media_recente_3h": 27.7,
+      "media_anterior_3h": 29.7,
       "amostras_validas": 24
     },
     "historico_24h": [
-      {
-        "hora_brt": "22/12 20:00",
-        "medicao_brt": "22/12/2026 20:00 BRT",
-        "medicao_utc": "2026-12-22T23:00:00Z",
-        "iqar": 25,
-        "poluente_dominante": "O3",
-        "subindices": {
-          "NO2": null,
-          "CO": 8,
-          "O3": 25
-        }
-      },
-      {
-        "hora_brt": "22/12 21:00",
-        "medicao_brt": "22/12/2026 21:00 BRT",
-        "medicao_utc": "2026-12-23T00:00:00Z",
-        "iqar": 23,
-        "poluente_dominante": "O3",
-        "subindices": {
-          "NO2": null,
-          "CO": 8,
-          "O3": 23
-        }
-      },
-      {
-        "hora_brt": "22/12 22:00",
-        "medicao_brt": "22/12/2026 22:00 BRT",
-        "medicao_utc": "2026-12-23T01:00:00Z",
-        "iqar": 21,
-        "poluente_dominante": "O3",
-        "subindices": {
-          "NO2": null,
-          "CO": 8,
-          "O3": 21
-        }
-      },
       {
         "hora_brt": "22/12 23:00",
         "medicao_brt": "22/12/2026 23:00 BRT",
@@ -2298,24 +2262,60 @@
         "hora_brt": "23/12 18:00",
         "medicao_brt": "23/12/2026 18:00 BRT",
         "medicao_utc": "2026-12-23T21:00:00Z",
-        "iqar": 31,
+        "iqar": 30,
         "poluente_dominante": "O3",
         "subindices": {
           "NO2": null,
-          "CO": 13,
-          "O3": 31
+          "CO": 16,
+          "O3": 30
         }
       },
       {
         "hora_brt": "23/12 19:00",
         "medicao_brt": "23/12/2026 19:00 BRT",
         "medicao_utc": "2026-12-23T22:00:00Z",
-        "iqar": 31,
+        "iqar": 29,
         "poluente_dominante": "O3",
         "subindices": {
           "NO2": null,
-          "CO": 15,
-          "O3": 31
+          "CO": 20,
+          "O3": 29
+        }
+      },
+      {
+        "hora_brt": "23/12 20:00",
+        "medicao_brt": "23/12/2026 20:00 BRT",
+        "medicao_utc": "2026-12-23T23:00:00Z",
+        "iqar": 27,
+        "poluente_dominante": "O3",
+        "subindices": {
+          "NO2": null,
+          "CO": 24,
+          "O3": 27
+        }
+      },
+      {
+        "hora_brt": "23/12 21:00",
+        "medicao_brt": "23/12/2026 21:00 BRT",
+        "medicao_utc": "2026-12-24T00:00:00Z",
+        "iqar": 27,
+        "poluente_dominante": "O3",
+        "subindices": {
+          "NO2": null,
+          "CO": 26,
+          "O3": 27
+        }
+      },
+      {
+        "hora_brt": "23/12 22:00",
+        "medicao_brt": "23/12/2026 22:00 BRT",
+        "medicao_utc": "2026-12-24T01:00:00Z",
+        "iqar": 29,
+        "poluente_dominante": "CO",
+        "subindices": {
+          "NO2": null,
+          "CO": 29,
+          "O3": 25
         }
       }
     ]
@@ -2363,12 +2363,11 @@
     }
   ],
   "coleta_status": {
-    "atualizado_ok": false,
-    "rota": "falha_direto_e_proxy",
-    "tentativa_utc": "2026-12-24T01:29:20Z",
-    "tentativa_brt": "23/12/2026 22:29 BRT",
-    "ultima_coleta_sucesso_utc": "2026-12-23T22:54:50Z",
-    "erro": "direto=(URLError: <urlopen error timed out>); proxy=(HTTPError: HTTP Error 403: Forbidden)",
-    "aviso": "Último dado válido preservado e marcado como desatualizado devido a falha na coleta."
+    "atualizado_ok": true,
+    "rota": "direto",
+    "tentativa_utc": "2026-12-24T01:52:09Z",
+    "tentativa_brt": "23/12/2026 22:52 BRT",
+    "ultima_coleta_sucesso_utc": "2026-12-24T01:52:09Z",
+    "erro": null
   }
 }

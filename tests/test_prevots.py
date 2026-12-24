@@ -30,6 +30,22 @@ class TestPrevotsService(unittest.TestCase):
         self.assertTrue(parsed["niveis_ativos"][1]["cita_rio_das_ostras"])
         self.assertIn("água precipitável", parsed["discussao_paragrafos"][0])
 
+    def test_parse_html_validity_valido_de_ate(self):
+        sample = """
+        <article>
+          <p><strong>Válido de: </strong>12Z 23/12/2026 até 12Z 24/12/2026. Nível 2, no RS: Pelotas. Nível 1, no RS: Porto Alegre.</p>
+          <p>Discussão Um máximo de escoamento com MLCAPE alto e CVV efetivo no Sul.</p>
+        </article>
+        """
+        parsed = pv.parse_prevots_html(sample)
+        self.assertEqual(parsed["validade_inicio_utc"].strftime("%Y-%m-%dT%H:%MZ"), "2026-12-23T12:00Z")
+        self.assertEqual(parsed["validade_fim_utc"].strftime("%Y-%m-%dT%H:%MZ"), "2026-12-24T12:00Z")
+        self.assertEqual(len(parsed["niveis_ativos"]), 2)
+        self.assertEqual(parsed["niveis_ativos"][0]["nivel_num"], 2)
+        self.assertEqual(parsed["niveis_ativos"][1]["nivel_num"], 1)
+        self.assertEqual(len(parsed["discussao_paragrafos"]), 1)
+        self.assertIn("MLCAPE", parsed["discussao_paragrafos"][0])
+
     def test_classify_map_colors(self):
         self.assertEqual(pv._classify_map_rgb(np.array([234, 234, 234])), -1)  # Sem nível
         self.assertEqual(pv._classify_map_rgb(np.array([212, 230, 201])), 0)   # Tempestades
