@@ -10,12 +10,12 @@
   "status_coleta": "ok",
   "via_coleta": "direto",
   "erro_coleta": null,
-  "atualizado_em_utc": "2026-12-24T13:45:30Z",
-  "atualizado_em_brt": "24/12/2026 10:45 BRT",
-  "horario_imagem_utc": "2026-12-24T13:30:00Z",
-  "horario_imagem_brt": "24/12/2026 10:30 BRT",
-  "idade_minutos": 15.5,
-  "idade_max_minutos": 25.5,
+  "atualizado_em_utc": "2026-12-24T14:30:36Z",
+  "atualizado_em_brt": "24/12/2026 11:30 BRT",
+  "horario_imagem_utc": "2026-12-24T14:10:00Z",
+  "horario_imagem_brt": "24/12/2026 11:10 BRT",
+  "idade_minutos": 20.6,
+  "idade_max_minutos": 20.6,
   "desatualizado": false,
   "regiao_interesse": {
     "referencia": "Rio das Ostras - RJ (-22.5269, -41.9450)",
@@ -35,18 +35,18 @@
       "uso": "principal_conveccao",
       "satelite_produto": "GOES",
       "area": "SE",
-      "horario_utc": "2026-12-24T13:30:00Z",
-      "horario_brt": "24/12/2026 10:30 BRT",
-      "idade_minutos": 15.5,
+      "horario_utc": "2026-12-24T14:10:00Z",
+      "horario_brt": "24/12/2026 11:10 BRT",
+      "idade_minutos": 20.6,
       "desatualizado": false,
       "caminho_local": "img/satelite/goes_se_tn.jpg",
       "dimensoes_px": "1000x778",
-      "tamanho_bytes": 219667,
+      "tamanho_bytes": 223908,
       "status_coleta": "ok",
       "via_coleta": "direto",
       "erro": null,
       "roi_local": {
-        "cobertura_nuvens_pct": 4.1,
+        "cobertura_nuvens_pct": 4.0,
         "topo_quente_pct": 100.0,
         "topo_morno_pct": 0.0,
         "topo_frio_pct": 0.0,
@@ -54,7 +54,7 @@
         "topo_extremo_pct": 0.0,
         "fracao_topos_frios_pct": 0.0,
         "classe_predominante": "topo_quente",
-        "brilho_medio_0_255": 61.5
+        "brilho_medio_0_255": 60.3
       },
       "roi_entorno": {
         "cobertura_nuvens_pct": 2.0,
@@ -65,7 +65,7 @@
         "topo_extremo_pct": 0.0,
         "fracao_topos_frios_pct": 0.0,
         "classe_predominante": "topo_quente",
-        "brilho_medio_0_255": 60.5
+        "brilho_medio_0_255": 59.6
       },
       "quadrantes_entorno": {
         "NO": {
@@ -88,36 +88,12 @@
       "tendencia": {
         "janela_minutos": 60,
         "quadros_analisados": 6,
-        "variacao_brilho_local": -1.1,
+        "variacao_brilho_local": -1.6,
         "variacao_topos_frios_local_pct": 0.0,
         "variacao_topos_frios_entorno_pct": 0.0,
         "tendencia_topos": "estavel"
       },
       "serie_tendencia": [
-        {
-          "horario_utc": "2026-12-24T12:30:00Z",
-          "horario_brt": "24/12/2026 09:30 BRT",
-          "brilho_local": 62.6,
-          "cobertura_local_pct": 4.0,
-          "topos_frios_local_pct": 0.0,
-          "topos_frios_entorno_pct": 0.0
-        },
-        {
-          "horario_utc": "2026-12-24T12:40:00Z",
-          "horario_brt": "24/12/2026 09:40 BRT",
-          "brilho_local": 62.5,
-          "cobertura_local_pct": 4.1,
-          "topos_frios_local_pct": 0.0,
-          "topos_frios_entorno_pct": 0.0
-        },
-        {
-          "horario_utc": "2026-12-24T13:00:00Z",
-          "horario_brt": "24/12/2026 10:00 BRT",
-          "brilho_local": 62.2,
-          "cobertura_local_pct": 4.0,
-          "topos_frios_local_pct": 0.0,
-          "topos_frios_entorno_pct": 0.0
-        },
         {
           "horario_utc": "2026-12-24T13:10:00Z",
           "horario_brt": "24/12/2026 10:10 BRT",
@@ -141,6 +117,30 @@
           "cobertura_local_pct": 4.1,
           "topos_frios_local_pct": 0.0,
           "topos_frios_entorno_pct": 0.0
+        },
+        {
+          "horario_utc": "2026-12-24T13:40:00Z",
+          "horario_brt": "24/12/2026 10:40 BRT",
+          "brilho_local": 61.2,
+          "cobertura_local_pct": 4.1,
+          "topos_frios_local_pct": 0.0,
+          "topos_frios_entorno_pct": 0.0
+        },
+        {
+          "horario_utc": "2026-12-24T14:00:00Z",
+          "horario_brt": "24/12/2026 11:00 BRT",
+          "brilho_local": 60.6,
+          "cobertura_local_pct": 4.0,
+          "topos_frios_local_pct": 0.0,
+          "topos_frios_entorno_pct": 0.0
+        },
+        {
+          "horario_utc": "2026-12-24T14:10:00Z",
+          "horario_brt": "24/12/2026 11:10 BRT",
+          "brilho_local": 60.3,
+          "cobertura_local_pct": 4.0,
+          "topos_frios_local_pct": 0.0,
+          "topos_frios_entorno_pct": 0.0
         }
       ]
     },
@@ -151,13 +151,13 @@
       "uso": "principal_nebulosidade_tendencia",
       "satelite_produto": "GOES",
       "area": "SE",
-      "horario_utc": "2026-12-24T13:30:00Z",
-      "horario_brt": "24/12/2026 10:30 BRT",
-      "idade_minutos": 15.5,
+      "horario_utc": "2026-12-24T14:10:00Z",
+      "horario_brt": "24/12/2026 11:10 BRT",
+      "idade_minutos": 20.6,
       "desatualizado": false,
       "caminho_local": "img/satelite/goes_se_iv.jpg",
       "dimensoes_px": "1000x778",
-      "tamanho_bytes": 182113,
+      "tamanho_bytes": 187700,
       "status_coleta": "ok",
       "via_coleta": "direto",
       "erro": null,
@@ -165,50 +165,26 @@
         "cobertura_nuvens_pct": 4.6,
         "fracao_topos_frios_pct": 3.0,
         "fracao_topos_muito_frios_pct": 1.8,
-        "brilho_medio_0_255": 78.9,
-        "brilho_p90_0_255": 84.0
+        "brilho_medio_0_255": 78.0,
+        "brilho_p90_0_255": 85.0
       },
       "roi_entorno": {
         "cobertura_nuvens_pct": 2.5,
-        "fracao_topos_frios_pct": 1.8,
+        "fracao_topos_frios_pct": 1.9,
         "fracao_topos_muito_frios_pct": 1.2,
-        "brilho_medio_0_255": 78.8,
+        "brilho_medio_0_255": 77.9,
         "brilho_p90_0_255": 84.0
       },
       "quadrantes_entorno": null,
       "tendencia": {
         "janela_minutos": 60,
         "quadros_analisados": 6,
-        "variacao_brilho_local": -2.9,
+        "variacao_brilho_local": -1.6,
         "variacao_topos_frios_local_pct": -0.1,
-        "variacao_topos_frios_entorno_pct": -0.1,
+        "variacao_topos_frios_entorno_pct": 0.0,
         "tendencia_topos": "estavel"
       },
       "serie_tendencia": [
-        {
-          "horario_utc": "2026-12-24T12:30:00Z",
-          "horario_brt": "24/12/2026 09:30 BRT",
-          "brilho_local": 81.8,
-          "cobertura_local_pct": 4.7,
-          "topos_frios_local_pct": 3.1,
-          "topos_frios_entorno_pct": 1.9
-        },
-        {
-          "horario_utc": "2026-12-24T12:40:00Z",
-          "horario_brt": "24/12/2026 09:40 BRT",
-          "brilho_local": 81.1,
-          "cobertura_local_pct": 4.6,
-          "topos_frios_local_pct": 3.0,
-          "topos_frios_entorno_pct": 1.9
-        },
-        {
-          "horario_utc": "2026-12-24T13:00:00Z",
-          "horario_brt": "24/12/2026 10:00 BRT",
-          "brilho_local": 80.1,
-          "cobertura_local_pct": 4.6,
-          "topos_frios_local_pct": 3.1,
-          "topos_frios_entorno_pct": 1.9
-        },
         {
           "horario_utc": "2026-12-24T13:10:00Z",
           "horario_brt": "24/12/2026 10:10 BRT",
@@ -232,6 +208,30 @@
           "cobertura_local_pct": 4.6,
           "topos_frios_local_pct": 3.0,
           "topos_frios_entorno_pct": 1.8
+        },
+        {
+          "horario_utc": "2026-12-24T13:40:00Z",
+          "horario_brt": "24/12/2026 10:40 BRT",
+          "brilho_local": 78.6,
+          "cobertura_local_pct": 4.6,
+          "topos_frios_local_pct": 3.1,
+          "topos_frios_entorno_pct": 1.9
+        },
+        {
+          "horario_utc": "2026-12-24T14:00:00Z",
+          "horario_brt": "24/12/2026 11:00 BRT",
+          "brilho_local": 78.2,
+          "cobertura_local_pct": 4.6,
+          "topos_frios_local_pct": 3.1,
+          "topos_frios_entorno_pct": 1.9
+        },
+        {
+          "horario_utc": "2026-12-24T14:10:00Z",
+          "horario_brt": "24/12/2026 11:10 BRT",
+          "brilho_local": 78.0,
+          "cobertura_local_pct": 4.6,
+          "topos_frios_local_pct": 3.0,
+          "topos_frios_entorno_pct": 1.9
         }
       ]
     },
@@ -242,13 +242,13 @@
       "uso": "apoio_umidade_media_troposfera",
       "satelite_produto": "GOES",
       "area": "SE",
-      "horario_utc": "2026-12-24T13:30:00Z",
-      "horario_brt": "24/12/2026 10:30 BRT",
-      "idade_minutos": 15.5,
+      "horario_utc": "2026-12-24T14:10:00Z",
+      "horario_brt": "24/12/2026 11:10 BRT",
+      "idade_minutos": 20.6,
       "desatualizado": false,
       "caminho_local": "img/satelite/goes_se_vp.jpg",
       "dimensoes_px": "1000x778",
-      "tamanho_bytes": 217452,
+      "tamanho_bytes": 217312,
       "status_coleta": "ok",
       "via_coleta": "direto",
       "erro": null,
@@ -258,7 +258,7 @@
         "fracao_umido_pct": 0.0,
         "fracao_moderado_pct": 100.0,
         "fracao_seco_pct": 0.0,
-        "brilho_medio_0_255": 139.7
+        "brilho_medio_0_255": 138.6
       },
       "roi_entorno": {
         "umidade_media_troposfera": "moderada",
@@ -266,40 +266,16 @@
         "fracao_umido_pct": 0.0,
         "fracao_moderado_pct": 100.0,
         "fracao_seco_pct": 0.0,
-        "brilho_medio_0_255": 139.5
+        "brilho_medio_0_255": 138.2
       },
       "quadrantes_entorno": null,
       "tendencia": {
         "janela_minutos": 60,
         "quadros_analisados": 6,
-        "variacao_brilho_local": -2.5,
+        "variacao_brilho_local": -1.9,
         "tendencia_umidade": "estavel"
       },
       "serie_tendencia": [
-        {
-          "horario_utc": "2026-12-24T12:30:00Z",
-          "horario_brt": "24/12/2026 09:30 BRT",
-          "brilho_local": 142.2,
-          "cobertura_local_pct": null,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
-        {
-          "horario_utc": "2026-12-24T12:40:00Z",
-          "horario_brt": "24/12/2026 09:40 BRT",
-          "brilho_local": 141.6,
-          "cobertura_local_pct": null,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
-        {
-          "horario_utc": "2026-12-24T13:00:00Z",
-          "horario_brt": "24/12/2026 10:00 BRT",
-          "brilho_local": 140.8,
-          "cobertura_local_pct": null,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
         {
           "horario_utc": "2026-12-24T13:10:00Z",
           "horario_brt": "24/12/2026 10:10 BRT",
@@ -323,6 +299,30 @@
           "cobertura_local_pct": null,
           "topos_frios_local_pct": null,
           "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T13:40:00Z",
+          "horario_brt": "24/12/2026 10:40 BRT",
+          "brilho_local": 139.5,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T14:00:00Z",
+          "horario_brt": "24/12/2026 11:00 BRT",
+          "brilho_local": 138.9,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T14:10:00Z",
+          "horario_brt": "24/12/2026 11:10 BRT",
+          "brilho_local": 138.6,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
         }
       ]
     },
@@ -333,58 +333,34 @@
       "uso": "apoio_umidade_media_troposfera",
       "satelite_produto": "GOES",
       "area": "SE",
-      "horario_utc": "2026-12-24T13:30:00Z",
-      "horario_brt": "24/12/2026 10:30 BRT",
-      "idade_minutos": 15.5,
+      "horario_utc": "2026-12-24T14:10:00Z",
+      "horario_brt": "24/12/2026 11:10 BRT",
+      "idade_minutos": 20.6,
       "desatualizado": false,
       "caminho_local": "img/satelite/goes_se_va.jpg",
       "dimensoes_px": "1000x778",
-      "tamanho_bytes": 154652,
+      "tamanho_bytes": 154560,
       "status_coleta": "ok",
       "via_coleta": "direto",
       "erro": null,
       "roi_local": {
         "umidade_media_troposfera": "moderada",
-        "brilho_medio_0_255": 101.3,
+        "brilho_medio_0_255": 100.0,
         "fracao_umido_pct": 3.9
       },
       "roi_entorno": {
         "umidade_media_troposfera": "moderada",
-        "brilho_medio_0_255": 102.8,
+        "brilho_medio_0_255": 101.1,
         "fracao_umido_pct": 2.3
       },
       "quadrantes_entorno": null,
       "tendencia": {
         "janela_minutos": 60,
         "quadros_analisados": 6,
-        "variacao_brilho_local": -3.2,
+        "variacao_brilho_local": -2.4,
         "tendencia_umidade": "estavel"
       },
       "serie_tendencia": [
-        {
-          "horario_utc": "2026-12-24T12:30:00Z",
-          "horario_brt": "24/12/2026 09:30 BRT",
-          "brilho_local": 104.5,
-          "cobertura_local_pct": null,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
-        {
-          "horario_utc": "2026-12-24T12:40:00Z",
-          "horario_brt": "24/12/2026 09:40 BRT",
-          "brilho_local": 103.7,
-          "cobertura_local_pct": null,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
-        {
-          "horario_utc": "2026-12-24T13:00:00Z",
-          "horario_brt": "24/12/2026 10:00 BRT",
-          "brilho_local": 102.7,
-          "cobertura_local_pct": null,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
         {
           "horario_utc": "2026-12-24T13:10:00Z",
           "horario_brt": "24/12/2026 10:10 BRT",
@@ -408,6 +384,30 @@
           "cobertura_local_pct": null,
           "topos_frios_local_pct": null,
           "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T13:40:00Z",
+          "horario_brt": "24/12/2026 10:40 BRT",
+          "brilho_local": 101.2,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T14:00:00Z",
+          "horario_brt": "24/12/2026 11:00 BRT",
+          "brilho_local": 100.3,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T14:10:00Z",
+          "horario_brt": "24/12/2026 11:10 BRT",
+          "brilho_local": 100.0,
+          "cobertura_local_pct": null,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
         }
       ]
     },
@@ -418,29 +418,29 @@
       "uso": "apoio_diurno_nebulosidade_baixa",
       "satelite_produto": "GOES",
       "area": "SE",
-      "horario_utc": "2026-12-24T13:20:00Z",
-      "horario_brt": "24/12/2026 10:20 BRT",
-      "idade_minutos": 25.5,
+      "horario_utc": "2026-12-24T14:10:00Z",
+      "horario_brt": "24/12/2026 11:10 BRT",
+      "idade_minutos": 20.6,
       "desatualizado": false,
       "caminho_local": "img/satelite/goes_se_vi.jpg",
       "dimensoes_px": "1000x778",
-      "tamanho_bytes": 280314,
+      "tamanho_bytes": 290323,
       "status_coleta": "ok",
       "via_coleta": "direto",
       "erro": null,
       "roi_local": {
         "disponivel_para_analise": true,
         "status_diurno": "diurno_valido",
-        "elevacao_solar_graus": 70.0,
+        "elevacao_solar_graus": 81.4,
         "cobertura_nuvens_pct": 5.0,
-        "brilho_medio_0_255": 57.8
+        "brilho_medio_0_255": 57.4
       },
       "roi_entorno": {
         "disponivel_para_analise": true,
         "status_diurno": "diurno_valido",
-        "elevacao_solar_graus": 70.0,
+        "elevacao_solar_graus": 81.4,
         "cobertura_nuvens_pct": 2.8,
-        "brilho_medio_0_255": 56.6
+        "brilho_medio_0_255": 54.9
       },
       "quadrantes_entorno": null,
       "tendencia": {
@@ -448,38 +448,6 @@
         "quadros_analisados": 6
       },
       "serie_tendencia": [
-        {
-          "horario_utc": "2026-12-24T12:20:00Z",
-          "horario_brt": "24/12/2026 09:20 BRT",
-          "brilho_local": 64.5,
-          "cobertura_local_pct": 5.1,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
-        {
-          "horario_utc": "2026-12-24T12:30:00Z",
-          "horario_brt": "24/12/2026 09:30 BRT",
-          "brilho_local": 62.9,
-          "cobertura_local_pct": 4.9,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
-        {
-          "horario_utc": "2026-12-24T12:40:00Z",
-          "horario_brt": "24/12/2026 09:40 BRT",
-          "brilho_local": 61.6,
-          "cobertura_local_pct": 5.1,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
-        {
-          "horario_utc": "2026-12-24T13:00:00Z",
-          "horario_brt": "24/12/2026 10:00 BRT",
-          "brilho_local": 59.3,
-          "cobertura_local_pct": 4.9,
-          "topos_frios_local_pct": null,
-          "topos_frios_entorno_pct": null
-        },
         {
           "horario_utc": "2026-12-24T13:10:00Z",
           "horario_brt": "24/12/2026 10:10 BRT",
@@ -492,6 +460,38 @@
           "horario_utc": "2026-12-24T13:20:00Z",
           "horario_brt": "24/12/2026 10:20 BRT",
           "brilho_local": 57.8,
+          "cobertura_local_pct": 5.0,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T13:30:00Z",
+          "horario_brt": "24/12/2026 10:30 BRT",
+          "brilho_local": 57.1,
+          "cobertura_local_pct": 5.0,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T13:40:00Z",
+          "horario_brt": "24/12/2026 10:40 BRT",
+          "brilho_local": 57.0,
+          "cobertura_local_pct": 5.0,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T14:00:00Z",
+          "horario_brt": "24/12/2026 11:00 BRT",
+          "brilho_local": 57.1,
+          "cobertura_local_pct": 5.0,
+          "topos_frios_local_pct": null,
+          "topos_frios_entorno_pct": null
+        },
+        {
+          "horario_utc": "2026-12-24T14:10:00Z",
+          "horario_brt": "24/12/2026 11:10 BRT",
+          "brilho_local": 57.4,
           "cobertura_local_pct": 5.0,
           "topos_frios_local_pct": null,
           "topos_frios_entorno_pct": null
@@ -530,7 +530,7 @@
     "observacao_atual_valida": true,
     "aviso_desatualizado": null,
     "nebulosidade_local": "poucas nuvens / aberto",
-    "cobertura_nuvens_local_pct": 4.1,
+    "cobertura_nuvens_local_pct": 4.0,
     "classe_topo_predominante": "topo_quente",
     "calibracao_temperatura": "classes_relativas_escala_inmet",
     "tendencia_topos_60m": "estavel",
@@ -538,7 +538,7 @@
     "quadrante_mais_ativo": null,
     "umidade_media_troposfera": "moderada",
     "comparacao_modelos_1_3h": "confirma",
-    "texto_resumo": "GOES-19 (24/12/2026 10:30 BRT): poucas nuvens / aberto sobre Rio das Ostras (~4% de cobertura estimada, classe predominante 'topo quente'), com topos estáveis na última hora; sem núcleos convectivos profundos sobre Rio das Ostras ou no entorno imediato. O canal de vapor d'água indica umidade moderada em média troposfera. O satélite confirma o cenário mais estável indicado pelo VIME/boletim para as próximas 1 a 3 horas.",
+    "texto_resumo": "GOES-19 (24/12/2026 11:10 BRT): poucas nuvens / aberto sobre Rio das Ostras (~4% de cobertura estimada, classe predominante 'topo quente'), com topos estáveis na última hora; sem núcleos convectivos profundos sobre Rio das Ostras ou no entorno imediato. O canal de vapor d'água indica umidade moderada em média troposfera. O satélite confirma o cenário mais estável indicado pelo VIME/boletim para as próximas 1 a 3 horas.",
     "modelo_1_3h_referencia": {
       "vime_chuva_1_3h_mm": 0.0,
       "vime_fonte": "VIME COSMO 7 km (2026-12-18H12:00)",
