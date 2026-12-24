@@ -1,7 +1,9 @@
 {
   "fonte": "INEA - Sistema de Alerta de Cheias",
   "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-  "atualizacao": "24/12/2026 16:08",
+  "atualizacao": "24/12/2026 16:21",
+  "atualizacao_iso": "2026-12-24T16:22:30-03:00",
+  "atualizacao_utc": "2026-12-24T19:22:30Z",
   "bacia": "Rios Macaé e das Ostras",
   "alerta_macae": {
     "tem_elevacao_fora_limite": false,
@@ -31,7 +33,7 @@
         "cota_transborda": "5.52 m",
         "porcentagem_calha": 8,
         "chuva_24h_mm": "0",
-        "chuva_96h_mm": "20.8",
+        "chuva_96h_mm": "17.8",
         "link": "https://alertadecheias.inea.rj.gov.br/dados/dados/regiao/BE70677220.html"
       },
       {
@@ -94,7 +96,7 @@
         "cota_transborda": "2.72 m",
         "porcentagem_calha": 23,
         "chuva_24h_mm": "0",
-        "chuva_96h_mm": "30.8",
+        "chuva_96h_mm": "9.8",
         "link": "https://alertadecheias.inea.rj.gov.br/dados/dados/regiao/BE7135F420.html"
       }
     ]
@@ -149,18 +151,18 @@
       "curso_agua": "rio São Pedro",
       "estacao": "São Pedro",
       "codigo": "2241031",
-      "tendencia": "Descendo",
-      "leitura": "24/12/2026 15:45",
+      "tendencia": "Subindo",
+      "leitura": "24/12/2026 16:00",
       "status_bruto": "VIGILÂNCIA",
       "status": "VIGILÂNCIA",
       "cor_badge": "success",
       "fora_limite_seguranca": false,
-      "nivel_atual_m": "0.73",
-      "nivel_15min_m": "0.74",
+      "nivel_atual_m": "0.74",
+      "nivel_15min_m": "0.73",
       "cota_atencao": "1.69 m",
       "cota_alerta": "1.93 m",
       "cota_transborda": "2.41 m",
-      "porcentagem_calha": 30,
+      "porcentagem_calha": 31,
       "chuva_24h_mm": "0",
       "chuva_96h_mm": "0",
       "link": "https://alertadecheias.inea.rj.gov.br/dados/dados/regiao/224103120.html"
@@ -183,7 +185,7 @@
       "cota_transborda": "5.52 m",
       "porcentagem_calha": 8,
       "chuva_24h_mm": "0",
-      "chuva_96h_mm": "20.8",
+      "chuva_96h_mm": "17.8",
       "link": "https://alertadecheias.inea.rj.gov.br/dados/dados/regiao/BE70677220.html"
     },
     {
@@ -288,7 +290,7 @@
       "cota_transborda": "2.72 m",
       "porcentagem_calha": 23,
       "chuva_24h_mm": "0",
-      "chuva_96h_mm": "30.8",
+      "chuva_96h_mm": "9.8",
       "link": "https://alertadecheias.inea.rj.gov.br/dados/dados/regiao/BE7135F420.html"
     },
     {
