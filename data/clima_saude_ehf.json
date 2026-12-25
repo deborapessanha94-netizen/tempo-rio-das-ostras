@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "25/12/2026",
     "previsao_ate_iso": "2026-12-29",
     "previsao_ate_br": "29/12/2026",
-    "resolvido_em_utc": "2026-12-25T16:40:34.592Z",
+    "resolvido_em_utc": "2026-12-25T18:41:05.261Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-25T17:33:10Z",
-  "atualizado_em_brt": "25/12/2026 14:33 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-25T17:33:10Z",
-  "idade_horas": 0.9,
+  "atualizado_em_utc": "2026-12-25T18:51:57Z",
+  "atualizado_em_brt": "25/12/2026 15:51 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-25T18:51:57Z",
+  "idade_horas": 0.2,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -288,8 +288,8 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 51.3,
-    "sensacao_termica_prox_max_c": 51.3,
+    "sensacao_termica_hoje_max_c": 43.7,
+    "sensacao_termica_prox_max_c": 46.8,
     "cor_nivel_hoje": "Calor 4 — Calor Muito Alto",
     "avisos_onda_calor_inmet": [
       "Onda de Calor (Grande Perigo)"
@@ -301,7 +301,7 @@
       "tmax_3d_media_c": 36.3
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 51°C (Calor 4 — Calor Muito Alto) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 26/12/2026 (EHF 5.19). Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
+    "texto": "Hoje a sensação térmica/IC local chega a 44°C (Calor 4 — Calor Muito Alto) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 26/12/2026 (EHF 5.19). Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -321,23 +321,23 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-25T17:33:10Z",
-    "ultima_verificacao_brt": "25/12/2026 14:33 BRT",
+    "ultima_verificacao_utc": "2026-12-25T18:51:57Z",
+    "ultima_verificacao_brt": "25/12/2026 15:51 BRT",
     "disponivel": false,
-    "status_coleta": "online_pending_parser",
+    "status_coleta": "upstream_unavailable",
     "desatualizado": true,
     "rota_usada": "direto",
-    "http_status": 200,
+    "http_status": null,
     "idade_horas": null,
-    "erro_coleta": null,
-    "nota_status": "O aplicativo Shiny da SES-RJ voltou a responder HTTP 200 e está pronto para inspeção dos campos/escala oficiais e ativação do extrator estadual.",
+    "erro_coleta": "URLError: <urlopen error timed out>",
+    "nota_status": "O painel oficial de Excesso de Calor da SES-RJ (cisshiny.saude.rj.gov.br/excesso_calor/) está temporariamente indisponível na origem (erro na inicialização do servidor Shiny). Enquanto o serviço estadual não é restabelecido, exibimos o EHF nacional oficial do Ministério da Saúde como referência ativa — sem inventar nível estadual.",
     "hoje": null,
     "proximos_dias": [],
     "escala_oficial": [],
     "orientacoes_oficiais": []
   },
   "status_fontes": {
-    "ses_rj": "online_pending_parser",
+    "ses_rj": "upstream_unavailable",
     "nacional_ehf": "ok"
   },
   "comparativo_fontes": {
