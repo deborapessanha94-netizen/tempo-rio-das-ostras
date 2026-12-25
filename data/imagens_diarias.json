@@ -5,16 +5,16 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "25/12/2026 às 13:22 BRT",
-  "atualizado_em_utc": "2026-12-25T16:22:51Z",
-  "boletim_emissao": "25/12/2026 às 13:13h",
+  "atualizado_em_brt": "25/12/2026 às 13:51 BRT",
+  "atualizado_em_utc": "2026-12-25T16:51:29Z",
+  "boletim_emissao": "25/12/2026 às 13:43h",
   "data_alvo_iso": "2026-12-25",
   "data_alvo_br": "25/12/2026",
   "dia_semana": "Sexta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-25_06h_INMET_2026122412.png_368ba61c_chmdadf90_331406_f03e29ed",
+    "diario_06_18": "dia_v6_2026-12-25_06h_INMET_2026122412.png_368ba61c_chmdadf90_331406_8358d8cc",
     "semanal_domingo": "sem_v3_2026-12-25_7d2cc359fe5b",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2603660,
+      "tamanho_bytes": 2603587,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 71402
+      "thumb_bytes": 71418
     },
     {
       "id": "sensacao_termica_amanha",
@@ -118,11 +118,11 @@
       "download_filename": "SENSACAO_TERMICA_25_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 51ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Observado hoje (estação aprovada no QC): pico de 51,0ºC no Índice de Calor calculado pelo site (NOAA) em Cantagalo às 11:24 BRT (feels like coletado da estação/Weather Underground: 51,4ºC). Na sexta-feira 25/12/2026 as temperaturas podem chegar em até 35ºC ao longo da tarde, com Índice de Calor (NOAA) de 51ºC. Já na sábado 26/12/2026 as temperaturas alcançam 36ºC ao longo da tarde com Índice de Calor (NOAA) de 43ºC. E na domingo 27/12/2026 as temperaturas alcançam 38ºC ao longo da tarde com Índice de Calor (NOAA) de 47ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 51ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Observado hoje (estação aprovada no QC): pico de 51,3ºC no Índice de Calor calculado pelo site (NOAA) em Rocha Leão / REBIO União às 11:44 BRT (feels like coletado da estação/Weather Underground: 52,5ºC). Na sexta-feira 25/12/2026 as temperaturas podem chegar em até 35ºC ao longo da tarde, com Índice de Calor (NOAA) de 51ºC. Já na sábado 26/12/2026 as temperaturas alcançam 36ºC ao longo da tarde com Índice de Calor (NOAA) de 43ºC. E na domingo 27/12/2026 as temperaturas alcançam 38ºC ao longo da tarde com Índice de Calor (NOAA) de 47ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 754924,
+      "tamanho_bytes": 766582,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_post.webp",
-      "thumb_bytes": 120620
+      "thumb_bytes": 122606
     },
     {
       "id": "vento_forte",
@@ -130,16 +130,16 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "titulo": "Registro de Ventos — IRIODA6 - Escola Jacinto (Costazul)",
-      "subtitulo": "Maior vento: 16,3 km/h · Maior rajada: 20,1 km/h · Stories 6K",
+      "subtitulo": "Maior vento: 18,0 km/h · Maior rajada: 23,8 km/h · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
       "download_filename": "VENTOS_25_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 16,3 km/h e maior rajada de 20,1 km/h.",
+      "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 18,0 km/h e maior rajada de 23,8 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 506835,
+      "tamanho_bytes": 512199,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58416
+      "thumb_bytes": 58636
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2152673,
+      "tamanho_bytes": 2152594,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89938
+      "thumb_bytes": 89966
     },
     {
       "id": "carta_sinotica_01",
