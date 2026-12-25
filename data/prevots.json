@@ -7,31 +7,34 @@
   "mapa_credito": "Mapa: PREVOTS (prevots.org) · Previsão de Caráter Experimental",
   "carater_experimental": true,
   "aviso_enquadramento": "Previsão convectiva experimental elaborada por grupo independente de meteorologistas (PREVOTS). NÃO é aviso meteorológico oficial e nunca substitui os avisos do INMET ou da Defesa Civil.",
-  "emissao_utc": "2026-12-24T15:53:34Z",
-  "emissao_brt": "24/12/2026 12:53 BRT",
-  "validade_inicio_utc": "2026-12-24T12:00:00Z",
-  "validade_inicio_brt": "24/12/2026 09:00 BRT",
-  "validade_fim_utc": "2026-12-25T12:00:00Z",
-  "validade_fim_brt": "25/12/2026 09:00 BRT",
-  "validade_rotulo": "12Z 24/12/2026 a 12Z 25/12/2026 (24/12 09h a 25/12 09h BRT)",
+  "emissao_utc": "2026-12-25T14:48:24Z",
+  "emissao_brt": "25/12/2026 11:48 BRT",
+  "validade_inicio_utc": "2026-12-25T12:00:00Z",
+  "validade_inicio_brt": "25/12/2026 09:00 BRT",
+  "validade_fim_utc": "2026-12-26T12:00:00Z",
+  "validade_fim_brt": "26/12/2026 09:00 BRT",
+  "validade_rotulo": "12Z 25/12/2026 a 12Z 26/12/2026 (25/12 09h a 26/12 09h BRT)",
   "vigente": true,
   "expirada": false,
-  "idade_emissao_horas": 19.7,
+  "idade_emissao_horas": 1.3,
   "rio_das_ostras": {
-    "nivel_num": -1,
-    "nivel_codigo": "sem_nivel",
-    "nivel_label": "Sem área de tempestade prevista",
-    "nivel_curto": "Sem nível",
-    "cor_hex": "#64748B",
-    "resumo_nivel": "Rio das Ostras fora das áreas demarcadas no mapa experimental da PREVOTS.",
+    "nivel_num": 0,
+    "nivel_codigo": "tempestades",
+    "nivel_label": "Tempestades (baixo risco severo)",
+    "nivel_curto": "Tempestades",
+    "cor_hex": "#22C55E",
+    "resumo_nivel": "Área verde no mapa PREVOTS: possibilidade de tempestades isoladas com baixo risco de tempo severo.",
     "metodo_determinacao": "interpretacao_visual_mapa",
     "metodo_determinacao_label": "Interpretação visual calibrada do mapa da PREVOTS (sem polígono/GeoJSON oficial) + conferência do texto da discussão.",
     "citado_no_texto_niveis": false,
-    "riscos_citados": [],
-    "observacao_area": "Rio das Ostras não aparece dentro das áreas demarcadas no mapa experimental da PREVOTS para o período 24/12 09:00–25/12 09:00 BRT.",
+    "riscos_citados": [
+      "Tempestades isoladas com baixo risco de tempo severo",
+      "Pancadas de chuva localizadas com descargas elétricas"
+    ],
+    "observacao_area": "Pela interpretação visual do mapa de 25/12/2026, Rio das Ostras e as Baixadas Litorâneas estão na faixa verde (Tempestades — baixo risco de tempo severo). Os níveis de severidade mais altos desta emissão concentram-se fora do RJ.",
     "leitura_mapa_detalhes": {
       "calibrado": true,
-      "nivel_num": -1,
+      "nivel_num": 0,
       "amostras": [
         {
           "ponto": "Rio das Ostras (sede/interior)",
@@ -40,11 +43,11 @@
             1011
           ],
           "rgb_mediana": [
-            237.0,
-            231.0,
-            230.0
+            212.0,
+            229.0,
+            200.0
           ],
-          "nivel_detectado": -1
+          "nivel_detectado": 0
         },
         {
           "ponto": "Rio das Ostras (norte/Mar do Norte)",
@@ -53,11 +56,11 @@
             1008
           ],
           "rgb_mediana": [
-            238.0,
-            233.0,
-            231.5
+            212.0,
+            229.0,
+            201.0
           ],
-          "nivel_detectado": -1
+          "nivel_detectado": 0
         },
         {
           "ponto": "Baixadas Litorâneas (Casimiro/Macaé)",
@@ -66,11 +69,11 @@
             1013
           ],
           "rgb_mediana": [
-            233.0,
-            230.0,
-            225.0
+            212.0,
+            229.0,
+            200.0
           ],
-          "nivel_detectado": -1
+          "nivel_detectado": 0
         }
       ],
       "nota": "Interpretação visual aproximada sobre o mapa PREVOTS (sem GeoJSON/polígono oficial)."
@@ -78,33 +81,37 @@
   },
   "niveis_ativos_brasil": [
     {
-      "nivel_num": 2,
-      "nivel": "Nível 2",
-      "descricao": "Nível 2 previsto para o oeste, sudoeste e centro do RS. A área inclui as cidades de Uruguaiana - RS, Santa Maria - RS, Alegrete - RS e Santana do Livramento - RS.",
-      "cita_rj_ou_sudeste": false,
-      "cita_rio_das_ostras": false
-    },
-    {
-      "nivel_num": 1,
-      "nivel": "Nível 1",
-      "descricao": "Nível 1 previsto para o sudeste, centro, Grande Porto Alegre, noroeste e nordeste do RS; Planalto Sul, Litoral Sul, Grande Florianópolis, Planalto Norte, Vale do Itajaí e Litoral Norte de SC; Grande Curitiba no PR. A área inclui as cidades de Pelotas - RS, Porto Alegre - RS, Santa Rosa - RS, Passo Fundo - RS, Caxias do Sul - RS, Lages - SC, Criciúma - SC, Caçador - SC, Blumenau - SC, Florianópolis - SC, Joinville - SC e Curitiba - PR.",
+      "nivel_num": 3,
+      "nivel": "Nível 3",
+      "descricao": "Nível 3 previsto para o sudeste do RS. A área inclui as cidades de Santana do Livramento - RS, Santa Maria - RS, Alegrete - RS, Bagé - RS, Pelotas - RS e Santa Vitória do Palmar - RS.",
       "cita_rj_ou_sudeste": true,
       "cita_rio_das_ostras": false
     },
     {
+      "nivel_num": 2,
+      "nivel": "Nível 2",
+      "descricao": "Nível 2 previsto para o sudoeste, centro e Grande Porto Alegre no RS. A área inclui as cidades de Uruguaiana - RS, São Borja - RS, Cruz Alta - RS e Porto Alegre - RS.",
+      "cita_rj_ou_sudeste": false,
+      "cita_rio_das_ostras": false
+    },
+    {
       "nivel_num": 1,
       "nivel": "Nível 1",
-      "descricao": "Nível 1 previsto para o oeste do PR; sul, centro, sudoeste e oeste do MS. A área inclui as cidades de Foz do Iguaçu - PR, Marechal Cândido Rondon - PR, Naviraí - MS, Dourados - MS, Ponta Porã - MS e Porto Murtinho - MS.",
+      "descricao": "Nível 1 previsto para o noroeste e nordeste do RS; SC; sul, sudoeste, oeste e noroeste do PR; e sul do MS. A área inclui as cidades de Santa Rosa - RS, Passo Fundo - RS, Caxias do Sul - RS, Lages - SC, Criciúma - SC, Florianópolis - SC, Blumenau - SC, Caçador - SC, Chapecó - SC, Guarapuava - PR, Cascavel - PR, Foz do Iguaçu - PR, Umuarama - PR, Naviraí - MS e Dourados - MS.",
       "cita_rj_ou_sudeste": false,
       "cita_rio_das_ostras": false
     }
   ],
-  "discussao_resumo_sudeste_rj": "A discussão da PREVOTS concentra o potencial de tempestades em outras áreas do Centro-Sul do país, sem demarcação de risco severo para Rio das Ostras nesta validade.",
-  "discussao_trecho_original": "Um cavado migratório de inclinação positiva em 300 hPa promove o deslocamento da corrente de jato de altos níveis sobre a Bacia do Prata, com um máximo de momento horizontal estendendo-se da Argentina até o Atlântico, observando-se fraca difluência de ventos entre o Uruguai e o RS.",
+  "discussao_resumo_sudeste_rj": "Na discussão sinótica da PREVOTS, o aquecimento diurno somado à alta umidade sobre o centro-sul do Brasil favorece tempestades mais isoladas e com baixo risco de tempo severo na nossa faixa do mapa (os destaques de Nível 2, Nível 1 desta emissão estão concentrados fora do RJ).",
+  "discussao_trecho_original": "Ainda durante este evento, um amplo setor quente configura-se entre o Paraguai, NE da Argentina e RS, elevando valores de Água Precipitável para em torno de 50 mm. Por outra via, a inclinação negativa e rápida passagem da onda curta deve limitar a atividade de maior severidade sobre o território uruguaio, sendo o sudeste do RS atingido por mais tempestades ao longo da frente de convergência do SCM.",
   "glossario_termos_citados": [
     {
       "termo": "Cisalhamento",
       "explicacao": "Variação da velocidade ou direção do vento com a altura, que ajuda tempestades a se organizarem."
+    },
+    {
+      "termo": "Água precipitável",
+      "explicacao": "Quantidade total de vapor d'água disponível na coluna de ar para gerar chuva."
     },
     {
       "termo": "SCM (Sistema Convectivo de Mesoescala)",
@@ -167,17 +174,17 @@
   ],
   "prets_nota": "A PREVOTS também mantém a base histórica PRETS (registros de tempo severo no Brasil desde 2018), restrita pelos termos do projeto a uso acadêmico e proibida para redistribuição — por isso não é coletada aqui.",
   "mapa_meta": {
-    "last_modified": "Thu, 24 Dec 2026 15:53:34 GMT",
-    "etag": "\"45bad1-6636335b8beba\"",
+    "last_modified": "Fri, 25 Dec 2026 14:48:24 GMT",
+    "etag": "\"45bd78-663766a7cc994\"",
     "largura_web": 1400,
     "altura_web": 1251
   },
   "coleta_status": {
-    "status": "ok_cache_inalterado",
+    "status": "ok",
     "atualizado_ok": true,
     "rota": "direto",
-    "ultima_tentativa_utc": "2026-12-25T11:36:18Z",
-    "ultima_tentativa_brt": "25/12/2026 08:36 BRT",
+    "ultima_tentativa_utc": "2026-12-25T16:05:08Z",
+    "ultima_tentativa_brt": "25/12/2026 13:05 BRT",
     "erro": null
   }
 }
