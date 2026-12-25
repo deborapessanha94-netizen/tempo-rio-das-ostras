@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-25T01:30:54Z",
-  "atualizado_em_brt": "24/12/2026 22:30 BRT",
+  "atualizado_em_utc": "2026-12-25T03:02:50Z",
+  "atualizado_em_brt": "25/12/2026 00:02 BRT",
   "emissao_utc": "2026-12-24T21:32:00Z",
   "emissao_brt": "24/12/2026 18:32 BRT",
-  "idade_horas": 4.0,
+  "idade_horas": 5.5,
   "horizonte": {
     "inicio_utc": "2026-12-24T15:00:00Z",
     "fim_utc": "2026-12-29T09:00:00Z",
@@ -91,7 +91,7 @@
       "horizonte_h": 24,
       "passos_considerados": 5,
       "onda_min_m": 1.3,
-      "onda_max_m": 1.7,
+      "onda_max_m": 1.9,
       "onda_direcao_predominante": "E",
       "vento_max_nos": 21.0,
       "vento_max_kmh": 38.9,
@@ -99,7 +99,7 @@
       "vento_direcao_predominante": "NE",
       "rajada_max_nos": 28.0,
       "rajada_max_kmh": 51.9,
-      "visibilidade_min_km": 6.6
+      "visibilidade_min_km": 2.9
     },
     "48h": {
       "horizonte_h": 48,
@@ -118,7 +118,7 @@
     "72h": {
       "horizonte_h": 72,
       "passos_considerados": 13,
-      "onda_min_m": 1.3,
+      "onda_min_m": 1.2,
       "onda_max_m": 1.9,
       "onda_direcao_predominante": "E",
       "vento_max_nos": 22.0,
@@ -127,7 +127,7 @@
       "vento_direcao_predominante": "NE",
       "rajada_max_nos": 29.0,
       "rajada_max_kmh": 53.7,
-      "visibilidade_min_km": 2.9
+      "visibilidade_min_km": 2.8
     }
   },
   "passos_6h": [
@@ -962,10 +962,10 @@
       "mare_max_hoje_m": 1.35
     },
     "divergencias": [
-      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.7 m × Open-Meteo Marine até 1.0 m).",
+      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.9 m × Open-Meteo Marine até 1.0 m).",
       "Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.9 m × Open-Meteo até 1.2 m).",
-      "Dentro do próprio CHM: grade WW3 offshore prevê até 1.7 m enquanto o Meteoromarinha 24h resume até 2.5 m na Área Delta."
+      "Dentro do próprio CHM: grade WW3 offshore prevê até 1.9 m enquanto o Meteoromarinha 24h resume até 2.5 m na Área Delta."
     ],
-    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.7 m × Open-Meteo Marine até 1.0 m). Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.9 m × Open-Meteo até 1.2 m). Dentro do próprio CHM: grade WW3 offshore prevê até 1.7 m enquanto o Meteoromarinha 24h resume até 2.5 m na Área Delta. Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
+    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.9 m × Open-Meteo Marine até 1.0 m). Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.9 m × Open-Meteo até 1.2 m). Dentro do próprio CHM: grade WW3 offshore prevê até 1.9 m enquanto o Meteoromarinha 24h resume até 2.5 m na Área Delta. Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
   }
 }
