@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "25/12/2026",
     "previsao_ate_iso": "2026-12-29",
     "previsao_ate_br": "29/12/2026",
-    "resolvido_em_utc": "2026-12-25T15:40:27.796Z",
+    "resolvido_em_utc": "2026-12-25T16:40:34.592Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-25T16:37:50Z",
-  "atualizado_em_brt": "25/12/2026 13:37 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-25T16:37:50Z",
-  "idade_horas": 1.0,
+  "atualizado_em_utc": "2026-12-25T17:33:10Z",
+  "atualizado_em_brt": "25/12/2026 14:33 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-25T17:33:10Z",
+  "idade_horas": 0.9,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -288,8 +288,8 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 51.0,
-    "sensacao_termica_prox_max_c": 51.0,
+    "sensacao_termica_hoje_max_c": 51.3,
+    "sensacao_termica_prox_max_c": 51.3,
     "cor_nivel_hoje": "Calor 4 — Calor Muito Alto",
     "avisos_onda_calor_inmet": [
       "Onda de Calor (Grande Perigo)"
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-25T16:37:50Z",
-    "ultima_verificacao_brt": "25/12/2026 13:37 BRT",
+    "ultima_verificacao_utc": "2026-12-25T17:33:10Z",
+    "ultima_verificacao_brt": "25/12/2026 14:33 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
