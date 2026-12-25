@@ -1,7 +1,7 @@
 {
-  "atualizacao_brt": "24/12/2026 21:27",
-  "atualizacao_iso": "2026-12-24T21:27:57-03:00",
-  "atualizacao_utc": "2026-12-25T00:27:57Z",
+  "atualizacao_brt": "24/12/2026 22:00",
+  "atualizacao_iso": "2026-12-24T22:00:42-03:00",
+  "atualizacao_utc": "2026-12-25T01:00:42Z",
   "nota_metodologia_sombra": "O Índice de Calor NOAA/Rothfusz usa temperatura do ar e umidade relativa para condições à sombra e com vento fraco; sob sol direto, a sensação pode ser maior.",
   "fontes_oficiais": {
     "cor_rio": "https://cor.rio/niveis-de-calor/",
@@ -40,7 +40,7 @@
       "nome": "Cantagalo",
       "temp_c": 40.5,
       "ur_pct": 46,
-      "vento_kmh": 2.5,
+      "vento_kmh": 0.4,
       "temp_max_c": 40.6,
       "feels_like_wu_max_hoje": 54.9,
       "metodo": "Índice de Calor NOAA/Rothfusz (sombra e vento fraco)",
@@ -52,8 +52,8 @@
       "cor_hex": "#991B1B"
     },
     "controle_qualidade": {
-      "avaliado_em_utc": "2026-12-25T00:27:57Z",
-      "avaliado_em_brt": "24/12/2026 21:27 BRT",
+      "avaliado_em_utc": "2026-12-25T01:00:42Z",
+      "avaliado_em_brt": "24/12/2026 22:00 BRT",
       "total_avaliadas": 6,
       "total_aprovadas": 0,
       "total_ok": 0,
@@ -68,8 +68,8 @@
           "status_label": "Divergente",
           "motivo": "Divergência persistente ao longo do dia: 4h acima da faixa comparável (pico de -7.0°C às 11:00 frente às vizinhas).",
           "diferenca_referencia_c": -7.0,
-          "idade_minutos": 9.0,
-          "horario_leitura_brt": "24/12/2026 21:18 BRT"
+          "idade_minutos": 8.8,
+          "horario_leitura_brt": "24/12/2026 21:51 BRT"
         },
         {
           "codigo": "IRIODA16",
@@ -78,8 +78,8 @@
           "status_label": "Divergente",
           "motivo": "Máxima do dia (40.6°C) +5.6°C acima da referência municipal/vizinhas (35.0°C).",
           "diferenca_referencia_c": 5.6,
-          "idade_minutos": 9.0,
-          "horario_leitura_brt": "24/12/2026 21:18 BRT"
+          "idade_minutos": 8.9,
+          "horario_leitura_brt": "24/12/2026 21:51 BRT"
         },
         {
           "codigo": "IRIODA15",
@@ -89,7 +89,7 @@
           "motivo": "Máxima do dia (39.3°C) +4.3°C acima das estações comparáveis (35.0°C).",
           "diferenca_referencia_c": 4.3,
           "idade_minutos": 9.6,
-          "horario_leitura_brt": "24/12/2026 21:18 BRT"
+          "horario_leitura_brt": "24/12/2026 21:51 BRT"
         },
         {
           "codigo": "IRIODA6",
@@ -99,7 +99,7 @@
           "motivo": "Estação offline ou sem leitura válida de temperatura.",
           "diferenca_referencia_c": -2.9,
           "idade_minutos": 9.0,
-          "horario_leitura_brt": "24/12/2026 21:18 BRT"
+          "horario_leitura_brt": "24/12/2026 21:51 BRT"
         },
         {
           "codigo": "ICASIM5",
@@ -122,7 +122,7 @@
           "horario_leitura_brt": "Offline / Sem dados recentes"
         }
       ],
-      "referencia_municipal_atual_c": 28.4,
+      "referencia_municipal_atual_c": 27.6,
       "referencia_municipal_tmax_c": 35.0,
       "referencia_fonte": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
       "limiares_resumo": {
@@ -140,16 +140,16 @@
       {
         "codigo": "IRIODA17",
         "nome": "Praia da Tartaruga",
-        "temp_c": 28.4,
-        "ur_pct": 68,
-        "vento_kmh": 7.9,
-        "sensacao_c": 31.5,
+        "temp_c": 28.1,
+        "ur_pct": 69,
+        "vento_kmh": 5.0,
+        "sensacao_c": 31.8,
         "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-        "feels_like_wu_c": 31.1,
+        "feels_like_wu_c": 30.7,
         "feels_like_wu_max_hoje": 40.2,
         "feels_like_wu_fonte": "Weather Underground (PWS)",
         "feels_like_wu_sinalizado": true,
-        "ic_c": 31.2,
+        "ic_c": 30.7,
         "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_direto, sombra e vento fraco)",
         "ic_max_hoje": 39.8,
         "hora_ic_max_hoje": "10:49",
@@ -161,10 +161,10 @@
         "cor_pico_hoje": "#EA580C",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-24 21:18:55",
-        "horario_leitura_brt": "24/12/2026 21:18 BRT",
-        "horario_leitura_utc": "2026-12-25T00:18:55Z",
-        "idade_minutos": 9.0,
+        "ultima_leitura": "2026-12-24 21:51:54",
+        "horario_leitura_brt": "24/12/2026 21:51 BRT",
+        "horario_leitura_utc": "2026-12-25T00:51:54Z",
+        "idade_minutos": 8.8,
         "qc": {
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
@@ -181,21 +181,21 @@
           "motivos": [
             "Divergência persistente ao longo do dia: 4h acima da faixa comparável (pico de -7.0°C às 11:00 frente às vizinhas)."
           ],
-          "temp_bruta_c": 28.4,
+          "temp_bruta_c": 28.1,
           "temp_max_bruta_c": 33.5,
-          "ur_bruta_pct": 68,
+          "ur_bruta_pct": 69,
           "ponto_orvalho_c": 21.9,
-          "ponto_orvalho_diff_c": -0.7,
-          "referencia_temp_c": 27.7,
+          "ponto_orvalho_diff_c": -0.6,
+          "referencia_temp_c": 27.6,
           "diferenca_referencia_c": -7.0,
-          "diferenca_atual_c": 0.7,
+          "diferenca_atual_c": 0.5,
           "diferenca_tmax_c": -5.8,
           "horas_divergentes_dia": 4,
           "vizinhas_comparadas": 2,
           "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-          "horario_leitura_brt": "24/12/2026 21:18 BRT",
-          "horario_leitura_utc": "2026-12-25T00:18:55Z",
-          "idade_minutos": 9.0,
+          "horario_leitura_brt": "24/12/2026 21:51 BRT",
+          "horario_leitura_utc": "2026-12-25T00:51:54Z",
+          "idade_minutos": 8.8,
           "data_ref_brt": "2026-12-24"
         },
         "aprovada_qc": false,
@@ -205,16 +205,16 @@
       {
         "codigo": "IRIODA16",
         "nome": "Cantagalo",
-        "temp_c": 27.7,
+        "temp_c": 27.6,
         "ur_pct": 74,
-        "vento_kmh": 2.5,
-        "sensacao_c": 32.3,
+        "vento_kmh": 0.4,
+        "sensacao_c": 32.5,
         "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-        "feels_like_wu_c": 30.6,
+        "feels_like_wu_c": 30.4,
         "feels_like_wu_max_hoje": 54.9,
         "feels_like_wu_fonte": "Weather Underground (PWS)",
         "feels_like_wu_sinalizado": true,
-        "ic_c": 30.6,
+        "ic_c": 30.4,
         "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_direto, sombra e vento fraco)",
         "ic_max_hoje": 53.5,
         "hora_ic_max_hoje": "11:59",
@@ -226,10 +226,10 @@
         "cor_pico_hoje": "#991B1B",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-24 21:18:59",
-        "horario_leitura_brt": "24/12/2026 21:18 BRT",
-        "horario_leitura_utc": "2026-12-25T00:18:59Z",
-        "idade_minutos": 9.0,
+        "ultima_leitura": "2026-12-24 21:51:48",
+        "horario_leitura_brt": "24/12/2026 21:51 BRT",
+        "horario_leitura_utc": "2026-12-25T00:51:48Z",
+        "idade_minutos": 8.9,
         "qc": {
           "codigo": "IRIODA16",
           "nome": "Cantagalo",
@@ -246,21 +246,21 @@
           "motivos": [
             "Máxima do dia (40.6°C) +5.6°C acima da referência municipal/vizinhas (35.0°C)."
           ],
-          "temp_bruta_c": 27.7,
+          "temp_bruta_c": 27.6,
           "temp_max_bruta_c": 40.6,
           "ur_bruta_pct": 74,
-          "ponto_orvalho_c": 22.6,
-          "ponto_orvalho_diff_c": 0.2,
+          "ponto_orvalho_c": 22.5,
+          "ponto_orvalho_diff_c": 0.3,
           "referencia_temp_c": 35.0,
           "diferenca_referencia_c": 5.6,
-          "diferenca_atual_c": -0.7,
+          "diferenca_atual_c": 0.0,
           "diferenca_tmax_c": 5.6,
           "horas_divergentes_dia": 1,
           "vizinhas_comparadas": 2,
           "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-          "horario_leitura_brt": "24/12/2026 21:18 BRT",
-          "horario_leitura_utc": "2026-12-25T00:18:59Z",
-          "idade_minutos": 9.0,
+          "horario_leitura_brt": "24/12/2026 21:51 BRT",
+          "horario_leitura_utc": "2026-12-25T00:51:48Z",
+          "idade_minutos": 8.9,
           "data_ref_brt": "2026-12-24"
         },
         "aprovada_qc": false,
@@ -270,16 +270,16 @@
       {
         "codigo": "IRIODA15",
         "nome": "Rocha Leão / REBIO União",
-        "temp_c": 27.7,
-        "ur_pct": 73,
-        "vento_kmh": 2.2,
-        "sensacao_c": 32.2,
+        "temp_c": 27.0,
+        "ur_pct": 75,
+        "vento_kmh": 0.4,
+        "sensacao_c": 31.7,
         "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-        "feels_like_wu_c": 30.5,
+        "feels_like_wu_c": 29.3,
         "feels_like_wu_max_hoje": 49.4,
         "feels_like_wu_fonte": "Weather Underground (PWS)",
         "feels_like_wu_sinalizado": true,
-        "ic_c": 30.5,
+        "ic_c": 29.3,
         "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_direto, sombra e vento fraco)",
         "ic_max_hoje": 48.9,
         "hora_ic_max_hoje": "12:14",
@@ -291,9 +291,9 @@
         "cor_pico_hoje": "#991B1B",
         "faixa": "Cuidado (27–32°C)",
         "cor_hex": "#CA8A04",
-        "ultima_leitura": "2026-12-24 21:18:23",
-        "horario_leitura_brt": "24/12/2026 21:18 BRT",
-        "horario_leitura_utc": "2026-12-25T00:18:23Z",
+        "ultima_leitura": "2026-12-24 21:51:05",
+        "horario_leitura_brt": "24/12/2026 21:51 BRT",
+        "horario_leitura_utc": "2026-12-25T00:51:05Z",
         "idade_minutos": 9.6,
         "qc": {
           "codigo": "IRIODA15",
@@ -311,20 +311,20 @@
           "motivos": [
             "Máxima do dia (39.3°C) +4.3°C acima das estações comparáveis (35.0°C)."
           ],
-          "temp_bruta_c": 27.7,
+          "temp_bruta_c": 27.0,
           "temp_max_bruta_c": 39.3,
-          "ur_bruta_pct": 73,
-          "ponto_orvalho_c": 22.4,
-          "ponto_orvalho_diff_c": -0.2,
+          "ur_bruta_pct": 75,
+          "ponto_orvalho_c": 22.2,
+          "ponto_orvalho_diff_c": -0.3,
           "referencia_temp_c": 35.0,
           "diferenca_referencia_c": 4.3,
-          "diferenca_atual_c": -0.7,
+          "diferenca_atual_c": -0.6,
           "diferenca_tmax_c": 4.3,
           "horas_divergentes_dia": 0,
           "vizinhas_comparadas": 2,
           "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-          "horario_leitura_brt": "24/12/2026 21:18 BRT",
-          "horario_leitura_utc": "2026-12-25T00:18:23Z",
+          "horario_leitura_brt": "24/12/2026 21:51 BRT",
+          "horario_leitura_utc": "2026-12-25T00:51:05Z",
           "idade_minutos": 9.6,
           "data_ref_brt": "2026-12-24"
         },
@@ -1272,7 +1272,7 @@
         }
       ]
     },
-    "captura_brt": "2026-12-24 21:27"
+    "captura_brt": "2026-12-24 22:00"
   },
   "previsao_8dias_calor": [
     {
