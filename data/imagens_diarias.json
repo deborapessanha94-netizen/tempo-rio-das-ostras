@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "26/12/2026 às 15:03 BRT",
-  "atualizado_em_utc": "2026-12-26T18:03:23Z",
+  "atualizado_em_brt": "26/12/2026 às 16:03 BRT",
+  "atualizado_em_utc": "2026-12-26T19:03:22Z",
   "boletim_emissao": "26/12/2026 às 08:12h",
   "data_alvo_iso": "2026-12-26",
   "data_alvo_br": "26/12/2026",
@@ -14,8 +14,8 @@
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-26_06h_INMET_2026122600.png_c320f559_chmc2aa53_331406_58e0deaa",
-    "semanal_domingo": "sem_v3_2026-12-26_48cb21dcec8f",
+    "diario_06_18": "dia_v6_2026-12-26_06h_INMET_2026122600.png_c320f559_chmc2aa53_331406_9b3aeb6f",
+    "semanal_domingo": "sem_v3_2026-12-26_aa9f843c4e8b",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_info_51f26b6f11_2026-12-21",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 3062236,
+      "tamanho_bytes": 2603557,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 81842
+      "thumb_bytes": 71402
     },
     {
       "id": "sensacao_termica_amanha",
@@ -101,11 +101,11 @@
       "download_filename": "SENSACAO_TERMICA_AMANHA_27_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "O domingo 27/12/2026 será marcado por calor intenso e forte abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 48ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 38ºC ao longo da tarde. Na região rural, oscilam entre 21ºC e 36ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 24ºC nas primeiras horas e máxima de 48ºC por volta das 13:00h BRT, com umidade relativa do ar entre 38% e 99% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "O domingo 27/12/2026 será marcado por calor intenso e forte abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 48ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 38ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 36ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 24ºC nas primeiras horas e máxima de 48ºC por volta das 13:00h BRT, com umidade relativa do ar entre 38% e 92% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 847647,
+      "tamanho_bytes": 848900,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 140190
+      "thumb_bytes": 140222
     },
     {
       "id": "sensacao_termica",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 23,3 km/h e maior rajada de 33,2 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 500302,
+      "tamanho_bytes": 497094,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58442
+      "thumb_bytes": 58728
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2152594,
+      "tamanho_bytes": 2154695,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89924
+      "thumb_bytes": 89984
     },
     {
       "id": "carta_sinotica_01",
@@ -254,11 +254,11 @@
       "download_filename": "CARROSSEL_02_TERMODINAMICA_26_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de sem chuva significativa sobre a região, sob ventos fracos em superfície e rajadas moderadas a fortes de até 50 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,29 m (Status: Vigilância, ocupação de calha em 45% e ampla margem de segurança de 1,55 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de sem chuva significativa sobre a região, sob ventos fracos em superfície e rajadas moderadas a fortes de até 50 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,48 m (Status: Vigilância, ocupação de calha em 52% e ampla margem de segurança de 1,36 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 775880,
+      "tamanho_bytes": 779274,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 146120
+      "thumb_bytes": 146338
     },
     {
       "id": "post_modelagem_03",

@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "26/12/2026 às 15:01h BRT",
-  "atualizacao_utc": "2026-12-26T18:01:15.914151+00:00",
+  "atualizacao_brt": "26/12/2026 às 15:59h BRT",
+  "atualizacao_utc": "2026-12-26T18:59:15.409008+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 4,
   "avisos_ativos": [],
@@ -219,118 +219,56 @@
         "classificacao_sinotica": "ASAS (1018 hPa) / Circulação Marítima (INMET)",
         "resumo_tecnico": "Análise INMET (26/12/2026 00Z): predomínio de circulação anticiclônica (ASAS (1018 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~3974 km)."
       }
-    },
-    {
-      "ordem": 2,
-      "mais_recente": false,
-      "fonte": "INMET",
-      "arquivo": "INMET_2026122512.png",
-      "data_carta": "25/12/2026",
-      "horario": "25/12 12 UTC",
-      "hora_utc": "12 UTC",
-      "emitida_em_utc": "2026-12-25T12:00:00+00:00",
-      "responsavel": "Larissa Campos",
-      "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
-      "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-25/12:00",
-      "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
-      "imagem_local": "img/marinha/carta_sinotica_2.png",
-      "analise": {
-        "versao_analise": 3,
-        "fonte_carta": "INMET (Análise Sinótica Oficial)",
-        "responsavel": "Larissa Campos",
-        "descricao_oficial": "Na análise da carta sinótica de superfície das 12Z, observa-se que a Zona de Convergência Intertropical (ZCIT) atuando aproximadamente entre 1°N e 4°N sobre o Oceano Atlântico e entre 0° e 2°S sobre o Oceano Pacífico. Sobre o Oceano Pacífico, observam-se dois cavados invertidos próximos à costa do Peru. É possível observar a crista proveniente da Alta Subtropical do Pacífico Sul (ASPS), cujo centro se encontra a oeste de 94°W, fora do domínio desta carta. Sobre o Atlântico, nota-se um sistema frontal próximo à costa sul da Argentina, centrado em 58°S/62°W, com núcleo de 978 hPa. Ainda sobre o Oceano Atlântico, identifica-se um cavado próximo ao litoral do Rio de Janeiro e do Espírito Santo e um cavado invertido próximo a costa leste da Região Nordeste brasileira, entre o Rio Grande do Norte e Pernambuco. A Alta Subtropical do Atlântico Sul (ASAS), encontra-se centrada em 23°S/21°W, com núcleo de 1017 hPa. Sobre o continente, identificam-se três cavados: o primeiro, atuando entre o oeste do Paraguai e a Bolívia; o segundo, entre o norte da Argentina e o Uruguai; e o terceiro, entre o extremo leste da porção central da Argentina e o Atlântico adjacente.",
-        "dimensoes": "900x999",
-        "frente_fria_pixels_se": null,
-        "frente_fria_pixels_rj_delta": null,
-        "frente_fria_dist_rj_km": 4259.5,
-        "frente_fria_na_area_delta": false,
-        "frente_fria_no_sudeste": false,
-        "cavado_litoral_rj": true,
-        "cavado_sudeste": true,
-        "cavado_rj_texto": "Ainda sobre o Oceano Atlântico, identifica-se um cavado próximo ao litoral do Rio de Janeiro e do Espírito Santo e um cavado invertido próximo a costa leste da Região Nordeste brasileira, entre o Rio Grande do Norte e Pernambuco.",
-        "frente_rj_texto": "",
-        "frente_sul_texto": "Sobre o Atlântico, nota-se um sistema frontal próximo à costa sul da Argentina, centrado em 58°S/62°W, com núcleo de 978 hPa.",
-        "pos_frontal_texto": "",
-        "zcit_ativa": true,
-        "zcit_faixa": "1°N e 4°N sobre o Oceano Atlântico",
-        "altas": [
-          {
-            "hpa": 1017,
-            "lat": -23.0,
-            "lon": -21.0,
-            "nome": "ASAS"
-          }
-        ],
-        "baixas": [
-          {
-            "hpa": 978,
-            "lat": -58.0,
-            "lon": -62.0,
-            "nome": "Ciclone Frontal"
-          }
-        ],
-        "alta_dominante": {
-          "hpa": 1017,
-          "lat": -23.0,
-          "lon": -21.0,
-          "nome": "ASAS"
-        },
-        "alta_inibidora": null,
-        "bch_info": null,
-        "asas_info": {
-          "coord": "23°S/21°W",
-          "lat": -23.0,
-          "lon": -21.0,
-          "hpa": 1017,
-          "texto": "A Alta Subtropical do Atlântico Sul (ASAS), encontra-se centrada em 23°S/21°W, com núcleo de 1017 hPa."
-        },
-        "asps_info": {
-          "coord": null,
-          "lat": null,
-          "lon": null,
-          "hpa": null,
-          "texto": "É possível observar a crista proveniente da Alta Subtropical do Pacífico Sul (ASPS), cujo centro se encontra a oeste de 94°W, fora do domínio desta carta."
-        },
-        "baixa_continental_hpa": [],
-        "ciclones_frontais": [
-          {
-            "coord": "58°S/62°W",
-            "lat": -58.0,
-            "lon": -62.0,
-            "hpa": 978,
-            "dist_rj_km": 4259.5,
-            "texto": "Sobre o Atlântico, nota-se um sistema frontal próximo à costa sul da Argentina, centrado em 58°S/62°W, com núcleo de 978 hPa."
-          }
-        ],
-        "ciclones_sul_profundos": [
-          {
-            "coord": "58°S/62°W",
-            "lat": -58.0,
-            "lon": -62.0,
-            "hpa": 978,
-            "dist_rj_km": 4259.5,
-            "texto": "Sobre o Atlântico, nota-se um sistema frontal próximo à costa sul da Argentina, centrado em 58°S/62°W, com núcleo de 978 hPa."
-          }
-        ],
-        "cavados_interior_texto": [],
-        "classificacao_sinotica": "Cavado costeiro no litoral do RJ/Sudeste (INMET)",
-        "resumo_tecnico": "Análise INMET (25/12/2026 12Z): cavado invertido ao largo da costa do RJ/SE favorece nuvens e instabilidades. Frente/ciclone no Sul a ~4260 km."
-      }
     }
   ],
   "cartas_sinoticas_resumo": {
     "disponivel": true,
-    "total_cartas": 2,
+    "total_cartas": 1,
     "fonte_cartas": "INMET (Análise Sinótica Oficial)",
     "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
-    "portal_status": "ok",
+    "portal_status": "degraded_cache",
     "portal_bloqueado_cloudflare": false,
-    "erro_coleta": null,
+    "erro_coleta": "HTTP Error 403: Forbidden",
     "tentativas_coleta": [
       {
         "via": "direto",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "ok (3792 bytes)"
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "direto",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "proxy",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "proxy",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "proxy",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "direto",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "direto",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "direto",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
       }
     ],
     "responsavel": "Lady Custodio",
@@ -341,7 +279,7 @@
     "carta_atual_arquivo": "INMET_2026122600.png",
     "carta_atual_horario": "26/12 00 UTC",
     "carta_atual_emitida_utc": "2026-12-26T00:00:00+00:00",
-    "idade_horas": 18.0,
+    "idade_horas": 19.0,
     "desatualizada": false,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
@@ -349,8 +287,8 @@
     "cavado_litoral_rj": false,
     "frente_fria_no_sudeste": false,
     "frente_fria_dist_atual_km": 3974.3,
-    "frente_fria_dist_anterior_km": 4259.5,
-    "evolucao_sinotica": "Comparativo das 2 últimas Cartas Sinóticas do INMET (25/12 12 UTC → 26/12 00 UTC): sistema frontal avançou ~285 km em direção ao Sudeste (de ~4260 km para ~3974 km). Análise INMET (26/12/2026 00Z): predomínio de circulação anticiclônica (ASAS (1018 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~3974 km)."
+    "frente_fria_dist_anterior_km": null,
+    "evolucao_sinotica": "Análise INMET (26/12/2026 00Z): predomínio de circulação anticiclônica (ASAS (1018 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~3974 km)."
   },
   "cartas_sinoticas_chm": {
     "schema_version": 1,
@@ -383,12 +321,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-26T18:01:15Z",
-    "atualizado_em_brt": "26/12/2026 15:01 BRT",
+    "atualizado_em_utc": "2026-12-26T18:59:15Z",
+    "atualizado_em_brt": "26/12/2026 15:59 BRT",
     "horario_carta_atual_utc": "2026-12-26T12:00:00Z",
     "horario_carta_atual_brt": "26/12/2026 09:00 BRT",
     "horario_carta_atual_rotulo": "26/12 12 UTC",
-    "idade_horas": 6.0,
+    "idade_horas": 7.0,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -402,7 +340,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-26T12:00:00Z",
       "horario_brt": "26/12/2026 09:00 BRT",
-      "idade_horas": 6.0,
+      "idade_horas": 7.0,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 161522,
@@ -514,7 +452,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-26T00:00:00Z",
       "horario_brt": "25/12/2026 21:00 BRT",
-      "idade_horas": 18.0,
+      "idade_horas": 19.0,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 163088,
@@ -644,8 +582,8 @@
       "chm_horario": "26/12 12 UTC",
       "inmet_emitida_utc": "2026-12-26T00:00:00+00:00",
       "chm_emitida_utc": "2026-12-26T12:00:00Z",
-      "inmet_idade_horas": 18.0,
-      "chm_idade_horas": 6.0,
+      "inmet_idade_horas": 19.0,
+      "chm_idade_horas": 7.0,
       "inmet_desatualizada": false,
       "chm_desatualizada": false,
       "defasagem_ciclos_horas": 12.0,
@@ -667,8 +605,8 @@
     "chm_horario": "26/12 12 UTC",
     "inmet_emitida_utc": "2026-12-26T00:00:00+00:00",
     "chm_emitida_utc": "2026-12-26T12:00:00Z",
-    "inmet_idade_horas": 18.0,
-    "chm_idade_horas": 6.0,
+    "inmet_idade_horas": 19.0,
+    "chm_idade_horas": 7.0,
     "inmet_desatualizada": false,
     "chm_desatualizada": false,
     "defasagem_ciclos_horas": 12.0,
