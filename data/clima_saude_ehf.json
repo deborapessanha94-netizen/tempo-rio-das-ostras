@@ -11,21 +11,21 @@
     "uf": "RJ",
     "regiao": "Sudeste"
   },
-  "data_referencia_iso": "2026-12-25",
-  "data_referencia_br": "25/12/2026",
+  "data_referencia_iso": "2026-12-26",
+  "data_referencia_br": "26/12/2026",
   "janela_operacional": {
     "min_date": "2009-01-01",
-    "ultima_consolidada_iso": "2026-12-25",
-    "ultima_consolidada_br": "25/12/2026",
+    "ultima_consolidada_iso": "2026-12-26",
+    "ultima_consolidada_br": "26/12/2026",
     "previsao_ate_iso": "2026-12-29",
     "previsao_ate_br": "29/12/2026",
-    "resolvido_em_utc": "2026-12-26T01:41:41.873Z",
+    "resolvido_em_utc": "2026-12-26T05:42:10.535Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-26T02:30:06Z",
-  "atualizado_em_brt": "25/12/2026 23:30 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-26T02:30:06Z",
-  "idade_horas": 0.8,
+  "atualizado_em_utc": "2026-12-26T05:53:07Z",
+  "atualizado_em_brt": "26/12/2026 02:53 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-26T05:53:07Z",
+  "idade_horas": 0.2,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -41,42 +41,24 @@
     "geoses": 0.19
   },
   "hoje": {
-    "data_iso": "2026-12-25",
-    "data_br": "25/12/2026",
-    "ehf": 3.97,
-    "ratio_ehf99": 0.687,
-    "ehi_sig": 1.07,
-    "ehi_accl": 3.73,
-    "severidade_codigo": "Normal",
-    "severidade_label": "Sem excesso",
-    "severidade_cor": "#D6EDC4",
-    "severidade_ordem": 0,
-    "tmin_c": 24.3,
-    "tmean_c": 29.4,
-    "tmax_c": 34.5,
+    "data_iso": "2026-12-26",
+    "data_br": "26/12/2026",
+    "ehf": 5.19,
+    "ratio_ehf99": 0.896,
+    "ehi_sig": 1.37,
+    "ehi_accl": 3.8,
+    "severidade_codigo": "Baixo",
+    "severidade_label": "Baixo",
+    "severidade_cor": "#E7C84A",
+    "severidade_ordem": 1,
+    "tmin_c": 24.6,
+    "tmean_c": 30.75,
+    "tmax_c": 36.9,
     "regime": "operacional",
-    "eh_hoje_painel": false,
+    "eh_hoje_painel": true,
     "eh_previsao": true
   },
   "proximos_dias": [
-    {
-      "data_iso": "2026-12-25",
-      "data_br": "25/12/2026",
-      "ehf": 3.97,
-      "ratio_ehf99": 0.687,
-      "ehi_sig": 1.07,
-      "ehi_accl": 3.73,
-      "severidade_codigo": "Normal",
-      "severidade_label": "Sem excesso",
-      "severidade_cor": "#D6EDC4",
-      "severidade_ordem": 0,
-      "tmin_c": 24.3,
-      "tmean_c": 29.4,
-      "tmax_c": 34.5,
-      "regime": "operacional",
-      "eh_hoje_painel": false,
-      "eh_previsao": true
-    },
     {
       "data_iso": "2026-12-26",
       "data_br": "26/12/2026",
@@ -148,27 +130,27 @@
       "regime": "operacional",
       "eh_hoje_painel": false,
       "eh_previsao": true
-    }
-  ],
-  "observados_recentes": [
+    },
     {
-      "data_iso": "2026-12-20",
-      "data_br": "20/12/2026",
+      "data_iso": "2026-12-30",
+      "data_br": "30/12/2026",
       "ehf": 0.0,
       "ratio_ehf99": 0.0,
-      "ehi_sig": -0.32,
-      "ehi_accl": 2.49,
+      "ehi_sig": null,
+      "ehi_accl": null,
       "severidade_codigo": "Normal",
       "severidade_label": "Sem excesso",
       "severidade_cor": "#D6EDC4",
       "severidade_ordem": 0,
-      "tmin_c": 23.9,
-      "tmean_c": 29.5,
-      "tmax_c": 35.1,
+      "tmin_c": null,
+      "tmean_c": null,
+      "tmax_c": null,
       "regime": "operacional",
       "eh_hoje_painel": false,
-      "eh_previsao": false
-    },
+      "eh_previsao": true
+    }
+  ],
+  "observados_recentes": [
     {
       "data_iso": "2026-12-21",
       "data_br": "21/12/2026",
@@ -240,6 +222,24 @@
       "regime": "operacional",
       "eh_hoje_painel": false,
       "eh_previsao": false
+    },
+    {
+      "data_iso": "2026-12-25",
+      "data_br": "25/12/2026",
+      "ehf": 3.97,
+      "ratio_ehf99": 0.687,
+      "ehi_sig": 1.07,
+      "ehi_accl": 3.73,
+      "severidade_codigo": "Normal",
+      "severidade_label": "Sem excesso",
+      "severidade_cor": "#D6EDC4",
+      "severidade_ordem": 0,
+      "tmin_c": 24.3,
+      "tmean_c": 29.4,
+      "tmax_c": 34.5,
+      "regime": "operacional",
+      "eh_hoje_painel": false,
+      "eh_previsao": false
     }
   ],
   "outros_modos_painel": {
@@ -288,8 +288,8 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 51.0,
-    "sensacao_termica_prox_max_c": 51.0,
+    "sensacao_termica_hoje_max_c": 42.5,
+    "sensacao_termica_prox_max_c": 47.6,
     "cor_nivel_hoje": "Calor 4 — Calor Muito Alto",
     "avisos_onda_calor_inmet": [
       "Onda de Calor (Grande Perigo)"
@@ -301,7 +301,7 @@
       "tmax_3d_media_c": 37.0
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 51°C (Calor 4 — Calor Muito Alto) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 26/12/2026 (EHF 5.19). Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
+    "texto": "Sensação térmica prevista de até 42°C (Calor 4 — Calor Muito Alto) em sintonia com o EHF oficial (Baixo). Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 26/12/2026 (EHF 5.19). Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-26T02:30:06Z",
-    "ultima_verificacao_brt": "25/12/2026 23:30 BRT",
+    "ultima_verificacao_utc": "2026-12-26T05:53:07Z",
+    "ultima_verificacao_brt": "26/12/2026 02:53 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
@@ -344,6 +344,6 @@
     "fonte_ativa_principal": "nacional_ehf_contingencia",
     "ambas_disponiveis": false,
     "divergem": false,
-    "resumo": "Painel estadual SES-RJ indisponível na origem no momento; a referência oficial ativa de saúde é o EHF nacional do Ministério da Saúde ('Sem excesso' hoje)."
+    "resumo": "Painel estadual SES-RJ indisponível na origem no momento; a referência oficial ativa de saúde é o EHF nacional do Ministério da Saúde ('Baixo' hoje)."
   }
 }
