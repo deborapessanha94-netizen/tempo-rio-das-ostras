@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "26/12/2026 às 13:02 BRT",
-  "atualizado_em_utc": "2026-12-26T16:02:49Z",
+  "atualizado_em_brt": "26/12/2026 às 13:05 BRT",
+  "atualizado_em_utc": "2026-12-26T16:05:48Z",
   "boletim_emissao": "26/12/2026 às 08:12h",
   "data_alvo_iso": "2026-12-26",
   "data_alvo_br": "26/12/2026",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 3062236,
+      "tamanho_bytes": 2603575,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 81842
+      "thumb_bytes": 71368
     },
     {
       "id": "sensacao_termica_amanha",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maiores registros de vento hoje na rede: maior vento de 22,4 km/h (IRIODA6 - Escola Jacinto (Costazul) às 12:24) e maior rajada de 31,3 km/h (IRIODA17 - Praia da Tartaruga às 09:04).",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 485160,
+      "tamanho_bytes": 486465,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57478
+      "thumb_bytes": 57374
     },
     {
       "id": "acumulados_24h",
@@ -154,7 +154,7 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2154106,
+      "tamanho_bytes": 2153327,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
       "thumb_bytes": 89976
     },
