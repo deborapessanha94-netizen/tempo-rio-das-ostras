@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "26/12/2026 às 12:36 BRT",
-  "atualizado_em_utc": "2026-12-26T15:36:59Z",
-  "boletim_emissao": "26/12/2026 às 08:12h",
+  "atualizado_em_brt": "26/12/2026 às 12:59 BRT",
+  "atualizado_em_utc": "2026-12-26T15:59:12Z",
+  "boletim_emissao": "26/12/2026 às 12:52h",
   "data_alvo_iso": "2026-12-26",
   "data_alvo_br": "26/12/2026",
   "dia_semana": "Sábado",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-26_06h_INMET_2026122600.png_c320f559_chmc2aa53_331406_48ea58a4",
-    "semanal_domingo": "sem_v3_2026-12-26_f64a8b749a7d",
+    "diario_06_18": "dia_v6_2026-12-26_06h_INMET_2026122600.png_c320f559_chmc2aa53_331406_9bd4c3f5",
+    "semanal_domingo": "sem_v3_2026-12-26_530573d0a9ad",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_info_51f26b6f11_2026-12-21",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2603557,
+      "tamanho_bytes": 2603675,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 71402
+      "thumb_bytes": 71442
     },
     {
       "id": "sensacao_termica_amanha",
@@ -101,11 +101,11 @@
       "download_filename": "SENSACAO_TERMICA_AMANHA_27_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "O domingo 27/12/2026 será marcado por calor intenso e forte abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 48ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 38ºC ao longo da tarde. Na região rural, oscilam entre 21ºC e 36ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 24ºC nas primeiras horas e máxima de 48ºC por volta das 13:00h BRT, com umidade relativa do ar entre 36% e 99% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "O domingo 27/12/2026 será marcado por calor intenso e forte abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 48ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 38ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 36ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 24ºC nas primeiras horas e máxima de 48ºC por volta das 13:00h BRT, com umidade relativa do ar entre 38% e 99% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 847145,
+      "tamanho_bytes": 847441,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 140200
+      "thumb_bytes": 140242
     },
     {
       "id": "sensacao_termica",
@@ -129,17 +129,17 @@
       "categoria": "vento",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Registro de Ventos — IRIODA17 - Praia da Tartaruga",
-      "subtitulo": "Maior vento: 22,3 km/h · Maior rajada: 31,3 km/h · Stories 6K",
+      "titulo": "Registro de Ventos do Dia — Rede Municipal",
+      "subtitulo": "Maior vento: 22,4 km/h (IRIODA6) · Maior rajada: 31,3 km/h (IRIODA17) · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
       "download_filename": "VENTOS_26_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 22,3 km/h e maior rajada de 31,3 km/h.",
+      "texto_resumo": "Maiores registros de vento hoje na rede: maior vento de 22,4 km/h (IRIODA6 - Escola Jacinto (Costazul) às 12:24) e maior rajada de 31,3 km/h (IRIODA17 - Praia da Tartaruga às 09:04).",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 485281,
+      "tamanho_bytes": 485203,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57494
+      "thumb_bytes": 59542
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2150888,
+      "tamanho_bytes": 2148751,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89972
+      "thumb_bytes": 89896
     },
     {
       "id": "carta_sinotica_01",
@@ -203,11 +203,11 @@
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_26_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 26/12/2026, 00Z (análise de Lady Custodio), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1018 hPa), centrada em 23°S/20°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1018 hPa) posiciona-se em torno de 23°S/20°W. Mais ao norte, a ZCIT atua entre 1°N e 5°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. No continente, a Baixa do Chaco (BCH) sobre o interior sul-americano conecta-se a áreas de cavado pelo oeste da América do Sul, reforçando a convergência de ar quente e úmido do Norte/Centro-Oeste para o Centro-Sul e sustentando o aquecimento pré-frontal no Sudeste. Mais ao sul, o sistema frontal com ciclone no Atlântico (58°S/48°W, 980 hPa, a ~3974 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 26/12/2026, 00Z (análise de Lady Custodio), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1018 hPa), centrada em 23°S/20°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1018 hPa) posiciona-se em torno de 23°S/20°W. Mais ao norte, a ZCIT atua entre 1°N e 5°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (26/12 12 UTC): BAIXA 996 EM 36S048W. ALTA 1018 EM 20S012W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 00N020W, 03N030W E 04N040W. Comparativo INMET × CHM: Não muda a leitura para as próximas 12–24h: ambas convergem para domínio de alta pressão sobre o Atlântico Sul e frentes afastadas do litoral de Rio das Ostras. Mais ao sul, o sistema frontal com ciclone no Atlântico (58°S/48°W, 980 hPa, a ~3974 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 966284,
+      "tamanho_bytes": 989652,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 172760
+      "thumb_bytes": 173740
     },
     {
       "id": "semanal_story",
@@ -237,11 +237,11 @@
       "download_filename": "CARROSSEL_01_SINOTICA_26_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 26/12 (Sábado) a 02/01 (Sábado) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Comparativo das 2 últimas Cartas Sinóticas do INMET (25/12 12 UTC → 26/12 00 UTC): sistema frontal avançou ~285 km em direção ao Sudeste (de ~4260 km para ~3974 km). Análise INMET (26/12/2026 00Z): predomínio de circulação anticiclônica (ASAS (1018 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~3974 km). Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 24°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 37°C no sábado (26/12), com precipitação diária prevista em sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (18%)) (sob Alerta Vermelho de Onda de Calor nº 56826 do INMET).",
+      "texto_resumo": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 26/12 (Sábado) a 02/01 (Sábado) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Comparativo das 2 últimas Cartas Sinóticas do INMET (25/12 12 UTC → 26/12 00 UTC): sistema frontal avançou ~285 km em direção ao Sudeste (de ~4260 km para ~3974 km). Análise INMET (26/12/2026 00Z): predomínio de circulação anticiclônica (ASAS (1018 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~3974 km). Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 24°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 37°C no sábado (26/12), com precipitação diária prevista em sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (17%)) (sob Alerta Vermelho de Onda de Calor nº 56826 do INMET).",
       "arquivo_rel": "img/imagens_diarias/post_sinotica_01.png",
-      "tamanho_bytes": 893651,
+      "tamanho_bytes": 892523,
       "thumb_rel": "img/imagens_diarias/thumbs/post_sinotica_01.webp",
-      "thumb_bytes": 158096
+      "thumb_bytes": 158036
     },
     {
       "id": "post_termodinamica_02",
