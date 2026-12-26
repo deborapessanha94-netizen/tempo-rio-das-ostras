@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "26/12/2026 às 13:58h BRT",
-  "atualizacao_utc": "2026-12-26T16:58:48.435968+00:00",
+  "atualizacao_brt": "26/12/2026 às 14:01h BRT",
+  "atualizacao_utc": "2026-12-26T17:01:47.541667+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 4,
   "avisos_ativos": [],
@@ -330,21 +330,6 @@
       {
         "via": "direto",
         "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "direto",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "direto",
-        "host": "apiprevmet3.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "proxy",
-        "host": "apiprevmet3.inmet.gov.br",
         "resultado": "ok (3792 bytes)"
       }
     ],
@@ -356,7 +341,7 @@
     "carta_atual_arquivo": "INMET_2026122600.png",
     "carta_atual_horario": "26/12 00 UTC",
     "carta_atual_emitida_utc": "2026-12-26T00:00:00+00:00",
-    "idade_horas": 17.0,
+    "idade_horas": 17.1,
     "desatualizada": false,
     "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
@@ -398,8 +383,8 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-26T16:58:48Z",
-    "atualizado_em_brt": "26/12/2026 13:58 BRT",
+    "atualizado_em_utc": "2026-12-26T17:01:47Z",
+    "atualizado_em_brt": "26/12/2026 14:01 BRT",
     "horario_carta_atual_utc": "2026-12-26T12:00:00Z",
     "horario_carta_atual_brt": "26/12/2026 09:00 BRT",
     "horario_carta_atual_rotulo": "26/12 12 UTC",
