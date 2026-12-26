@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-26T15:41:15Z",
-  "atualizado_em_brt": "26/12/2026 12:41 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-26T15:40:02Z",
-  "ultima_atualizacao_fonte_brt": "26/12/2026 12:40 BRT",
-  "idade_minutos": 1.2,
+  "atualizado_em_utc": "2026-12-26T16:25:06Z",
+  "atualizado_em_brt": "26/12/2026 13:25 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-26T16:20:02Z",
+  "ultima_atualizacao_fonte_brt": "26/12/2026 13:20 BRT",
+  "idade_minutos": 5.1,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -31,7 +31,7 @@
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261226_1540.csv"
+    "arquivo_10min_recente": "focos_10min_20261226_1620.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -42,16 +42,16 @@
       "raio_50km_satelite_referencia": 0,
       "raio_50km_deteccoes_brutas": 0,
       "estado_rj_satelite_referencia": 0,
-      "estado_rj_deteccoes_brutas": 5
+      "estado_rj_deteccoes_brutas": 2
     },
     "ultimas_48h": {
       "rio_das_ostras_eventos_unicos": 1,
       "rio_das_ostras_satelite_referencia": 0,
       "raio_50km_eventos_unicos": 1,
       "raio_50km_satelite_referencia": 0,
-      "raio_50km_deteccoes_brutas": 5,
+      "raio_50km_deteccoes_brutas": 3,
       "estado_rj_satelite_referencia": 0,
-      "estado_rj_deteccoes_brutas": 26
+      "estado_rj_deteccoes_brutas": 19
     },
     "lista_recentes_48h": [
       {
@@ -72,10 +72,9 @@
         "risco_fogo_ponto": 0.26,
         "satelite_principal": "NOAA-21",
         "satelites_detectores": [
-          "NOAA-21",
-          "NOAA-20"
+          "NOAA-21"
         ],
-        "deteccoes_agrupadas": 5,
+        "deteccoes_agrupadas": 3,
         "inclui_satelite_referencia": false
       }
     ]
@@ -178,7 +177,7 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-26T08:00:38Z",
     "ultima_atualizacao_brt": "26/12/2026 05:00 BRT",
-    "idade_horas": 7.7
+    "idade_horas": 8.4
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
@@ -188,9 +187,9 @@
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 31.0,
-      "umidade_atual_pct": 60.0,
-      "vento_atual_kmh": 11.9,
+      "temp_atual_c": 31.9,
+      "umidade_atual_pct": 55.0,
+      "vento_atual_kmh": 9.7,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,
