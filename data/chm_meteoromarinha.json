@@ -14,21 +14,21 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-25T22:00:47Z",
-  "atualizado_em_brt": "25/12/2026 19:00 BRT",
+  "atualizado_em_utc": "2026-12-26T00:36:35Z",
+  "atualizado_em_brt": "25/12/2026 21:36 BRT",
   "emissao_utc": "2026-12-25T14:57:00Z",
   "emissao_brt": "25/12/2026 11:57 BRT",
   "validade_24h_inicio_utc": "2026-12-26T00:00:00Z",
   "validade_24h_fim_utc": "2026-12-27T00:00:00Z",
   "validade_24h_inicio_brt": "25/12/2026 21:00 BRT",
   "validade_24h_fim_brt": "26/12/2026 21:00 BRT",
-  "idade_horas": 7.1,
+  "idade_horas": 9.7,
   "vencido": false,
   "desatualizado": false,
   "boletim_atual": {
     "emissao_utc": "2026-12-25T14:57:00Z",
     "emissao_brt": "25/12/2026 11:57 BRT",
-    "idade_horas": 7.1,
+    "idade_horas": 9.7,
     "validade_24h": {
       "codigo_utc": "260000Z até 270000Z",
       "inicio_utc": "2026-12-26T00:00:00Z",
@@ -335,8 +335,8 @@
     "rotulo": "Converge com avisos CHM e modelos",
     "referencias": {
       "avisos_delta_ativos": 0,
-      "open_meteo_onda_24h_min_m": 0.82,
-      "open_meteo_onda_24h_max_m": 1.14,
+      "open_meteo_onda_24h_min_m": 0.84,
+      "open_meteo_onda_24h_max_m": 1.1,
       "boletim_vento_max_kmh": null,
       "boletim_rajada_max_kmh": null
     },

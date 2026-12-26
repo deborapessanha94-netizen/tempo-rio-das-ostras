@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-25T20:44:34Z",
-  "atualizado_em_brt": "25/12/2026 17:44 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-25T20:40:02Z",
-  "ultima_atualizacao_fonte_brt": "25/12/2026 17:40 BRT",
-  "idade_minutos": 4.5,
+  "atualizado_em_utc": "2026-12-26T00:03:46Z",
+  "atualizado_em_brt": "25/12/2026 21:03 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-26T00:00:02Z",
+  "ultima_atualizacao_fonte_brt": "25/12/2026 21:00 BRT",
+  "idade_minutos": 3.7,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -32,7 +32,7 @@
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261225_2040.csv"
+    "arquivo_10min_recente": "focos_10min_20261226_0000.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -43,7 +43,7 @@
       "raio_50km_satelite_referencia": 0,
       "raio_50km_deteccoes_brutas": 0,
       "estado_rj_satelite_referencia": 0,
-      "estado_rj_deteccoes_brutas": 5
+      "estado_rj_deteccoes_brutas": 6
     },
     "ultimas_48h": {
       "rio_das_ostras_eventos_unicos": 2,
@@ -52,7 +52,7 @@
       "raio_50km_satelite_referencia": 0,
       "raio_50km_deteccoes_brutas": 6,
       "estado_rj_satelite_referencia": 0,
-      "estado_rj_deteccoes_brutas": 26
+      "estado_rj_deteccoes_brutas": 27
     },
     "lista_recentes_48h": [
       {
@@ -202,7 +202,7 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-25T08:00:44Z",
     "ultima_atualizacao_brt": "25/12/2026 05:00 BRT",
-    "idade_horas": 12.7
+    "idade_horas": 16.1
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
@@ -212,9 +212,9 @@
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 28.5,
-      "umidade_atual_pct": 71.0,
-      "vento_atual_kmh": 5.4,
+      "temp_atual_c": 28.6,
+      "umidade_atual_pct": 72.0,
+      "vento_atual_kmh": 10.4,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,

@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "25/12/2026 às 20:56h BRT",
-  "atualizacao_utc": "2026-12-25T23:56:06.336262+00:00",
+  "atualizacao_brt": "25/12/2026 às 21:36h BRT",
+  "atualizacao_utc": "2026-12-26T00:36:35.399523+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 2,
   "avisos_ativos": [],
@@ -39,7 +39,7 @@
       "fim_utc": "2026-12-27T03:00:00Z",
       "inicio_br": "25/12 às 21:00h",
       "fim_br": "27/12 às 00:00h",
-      "status_vigencia": "Programado",
+      "status_vigencia": "Em Vigor",
       "periodo": "De 25/12 às 21:00h até 27/12 às 00:00h",
       "validade": "Aviso nº 867/2026 válido até 27/12 às 00:00h",
       "restricao": "Atenção a pescadores, navegantes e banhistas: NE/N FORÇA 7 COM RAJADAS FORÇA 8 (62 a 74 km/h) e ondas estimadas em 2,0 a 2,5 m (Agitado).",
@@ -243,7 +243,7 @@
     "carta_atual_arquivo": "INMET_2026122412.png",
     "carta_atual_horario": "24/12 12 UTC",
     "carta_atual_emitida_utc": "2026-12-24T12:00:00+00:00",
-    "idade_horas": 35.9,
+    "idade_horas": 36.8,
     "desatualizada": true,
     "desatualizada_24h": true,
     "frente_fria_ativa_rj_delta": false,
@@ -277,6 +277,11 @@
       {
         "via": "direto",
         "host": "www.marinha.mil.br",
+        "resultado": "HTTP 404"
+      },
+      {
+        "via": "direto",
+        "host": "www.marinha.mil.br",
         "resultado": "ok"
       },
       {
@@ -285,12 +290,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-25T23:56:06Z",
-    "atualizado_em_brt": "25/12/2026 20:56 BRT",
+    "atualizado_em_utc": "2026-12-26T00:36:35Z",
+    "atualizado_em_brt": "25/12/2026 21:36 BRT",
     "horario_carta_atual_utc": "2026-12-25T12:00:00Z",
     "horario_carta_atual_brt": "25/12/2026 09:00 BRT",
     "horario_carta_atual_rotulo": "25/12 12 UTC",
-    "idade_horas": 11.9,
+    "idade_horas": 12.6,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -304,7 +309,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-25T12:00:00Z",
       "horario_brt": "25/12/2026 09:00 BRT",
-      "idade_horas": 11.9,
+      "idade_horas": 12.6,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 161379,
@@ -329,7 +334,71 @@
             "texto": "ALTA 1022 EM 23S022W"
           }
         ],
-        "baixas": [],
+        "baixas": [
+          {
+            "hpa": 1002,
+            "lat": -28.4,
+            "lon": -62.2,
+            "coord": "28.4°S/62.2°W",
+            "dist_rj_km": 2132.5,
+            "setor_rj": "sudoeste — SP/Sul do Brasil",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 1010,
+            "lat": -33.7,
+            "lon": -18.6,
+            "coord": "33.7°S/18.6°W",
+            "dist_rj_km": 2595.8,
+            "setor_rj": "sudeste — Atlântico ao largo do RJ",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 1002,
+            "lat": -47.6,
+            "lon": -21.6,
+            "coord": "47.6°S/21.6°W",
+            "dist_rj_km": 3324.5,
+            "setor_rj": "sudeste — Atlântico ao largo do RJ",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 998,
+            "lat": -48.5,
+            "lon": -40.1,
+            "coord": "48.5°S/40.1°W",
+            "dist_rj_km": 2892.7,
+            "setor_rj": "sudeste — Atlântico ao largo do RJ",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 966,
+            "lat": -62.2,
+            "lon": -65.1,
+            "coord": "62.2°S/65.1°W",
+            "dist_rj_km": 4747.3,
+            "setor_rj": "sudoeste — SP/Sul do Brasil",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 970,
+            "lat": -64.0,
+            "lon": -38.8,
+            "coord": "64.0°S/38.8°W",
+            "dist_rj_km": 4617.5,
+            "setor_rj": "sudeste — Atlântico ao largo do RJ",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 970,
+            "lat": -65.7,
+            "lon": -76.1,
+            "coord": "65.7°S/76.1°W",
+            "dist_rj_km": 5383.5,
+            "setor_rj": "sudoeste — SP/Sul do Brasil",
+            "origem": "analise_png_chm"
+          }
+        ],
         "alta_dominante": {
           "hpa": 1022,
           "lat": -23.0,
@@ -347,7 +416,7 @@
         "frente_fria_no_sudeste": false,
         "frente_quente_detectada": false,
         "frente_estacionaria_detectada": false,
-        "frente_oclusa_sul_detectada": false,
+        "frente_oclusa_sul_detectada": true,
         "cavados": [
           {
             "pontos": [
@@ -382,7 +451,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-25T00:00:00Z",
       "horario_brt": "24/12/2026 21:00 BRT",
-      "idade_horas": 23.9,
+      "idade_horas": 24.6,
       "desatualizada": true,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 163426,
@@ -390,29 +459,145 @@
       "analise": {
         "versao_analise": 1,
         "fonte_analise": "CHM / Marinha do Brasil",
-        "confiabilidade_extracao": "imagem_sem_extracao",
+        "confiabilidade_extracao": "moderada_apenas_png",
         "texto_oficial_chm_disponivel": false,
         "descricao_oficial": null,
         "previsao_area_delta_24h": null,
         "previsao_validade_utc": null,
-        "altas": [],
-        "baixas": [],
-        "alta_dominante": null,
-        "frentes": [],
-        "frente_fria_mais_proxima": null,
-        "frente_fria_dist_rj_km": null,
+        "altas": [
+          {
+            "hpa": 1022,
+            "lat": -24.2,
+            "lon": -23.6,
+            "coord": "24.2°S/23.6°W",
+            "dist_rj_km": 1880.5,
+            "setor_rj": "sudeste — Atlântico ao largo do RJ",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 1022,
+            "lat": -42.2,
+            "lon": -5.8,
+            "coord": "42.2°S/5.8°W",
+            "dist_rj_km": 3993.2,
+            "setor_rj": "sudeste — Atlântico ao largo do RJ",
+            "origem": "analise_png_chm"
+          }
+        ],
+        "baixas": [
+          {
+            "hpa": 998,
+            "lat": -22.9,
+            "lon": -61.9,
+            "coord": "22.9°S/61.9°W",
+            "dist_rj_km": 2045.7,
+            "setor_rj": "oeste — interior/continente",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 1002,
+            "lat": -44.6,
+            "lon": -25.3,
+            "coord": "44.6°S/25.3°W",
+            "dist_rj_km": 2885.9,
+            "setor_rj": "sudeste — Atlântico ao largo do RJ",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 998,
+            "lat": -46.7,
+            "lon": -45.8,
+            "coord": "46.7°S/45.8°W",
+            "dist_rj_km": 2710.1,
+            "setor_rj": "sudoeste — SP/Sul do Brasil",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 966,
+            "lat": -61.4,
+            "lon": -67.9,
+            "coord": "61.4°S/67.9°W",
+            "dist_rj_km": 4757.2,
+            "setor_rj": "sudoeste — SP/Sul do Brasil",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 970,
+            "lat": -61.9,
+            "lon": -47.9,
+            "coord": "61.9°S/47.9°W",
+            "dist_rj_km": 4401.6,
+            "setor_rj": "sudoeste — SP/Sul do Brasil",
+            "origem": "analise_png_chm"
+          },
+          {
+            "hpa": 970,
+            "lat": -66.3,
+            "lon": -77.9,
+            "coord": "66.3°S/77.9°W",
+            "dist_rj_km": 5488.2,
+            "setor_rj": "sudoeste — SP/Sul do Brasil",
+            "origem": "analise_png_chm"
+          }
+        ],
+        "alta_dominante": {
+          "hpa": 1022,
+          "lat": -24.2,
+          "lon": -23.6,
+          "coord": "24.2°S/23.6°W",
+          "dist_rj_km": 1880.5,
+          "setor_rj": "sudeste — Atlântico ao largo do RJ",
+          "origem": "analise_png_chm"
+        },
+        "frentes": [
+          {
+            "tipo": "fria",
+            "pontos": [
+              "34.0°S/24.3°W"
+            ],
+            "ponto_mais_proximo_rj": "34.0°S/24.3°W",
+            "lat_prox": -34.0,
+            "lon_prox": -24.3,
+            "dist_rj_km": 1875.0,
+            "setor_rj": "sudeste — Atlântico ao largo do RJ",
+            "movimento_texto": null,
+            "movimento_classe": "indefinido",
+            "na_area_delta": false,
+            "no_sudeste": false,
+            "origem": "analise_png_chm",
+            "texto": "Frente fria detectada visualmente na carta PNG a ~1875 km de Rio das Ostras."
+          }
+        ],
+        "frente_fria_mais_proxima": {
+          "tipo": "fria",
+          "pontos": [
+            "34.0°S/24.3°W"
+          ],
+          "ponto_mais_proximo_rj": "34.0°S/24.3°W",
+          "lat_prox": -34.0,
+          "lon_prox": -24.3,
+          "dist_rj_km": 1875.0,
+          "setor_rj": "sudeste — Atlântico ao largo do RJ",
+          "movimento_texto": null,
+          "movimento_classe": "indefinido",
+          "na_area_delta": false,
+          "no_sudeste": false,
+          "origem": "analise_png_chm",
+          "texto": "Frente fria detectada visualmente na carta PNG a ~1875 km de Rio das Ostras."
+        },
+        "frente_fria_dist_rj_km": 1875.0,
         "frente_fria_na_area_delta": false,
         "frente_fria_no_sudeste": false,
         "frente_quente_detectada": false,
         "frente_estacionaria_detectada": false,
-        "frente_oclusa_sul_detectada": false,
+        "frente_oclusa_sul_detectada": true,
         "cavados": [],
         "cavado_litoral_rj": false,
         "cavados_nota": "Sem texto oficial PARTE DOIS para este ciclo; cavados tracejados na imagem PNG não são inferidos automaticamente para evitar falsos positivos.",
         "zcit_ativa": false,
         "zcit_texto": null,
-        "classificacao_sinotica": "Análise Visual CHM",
-        "resumo_tecnico": "Carta sinótica CHM coletada; confira a imagem oficial para detalhes de superfície."
+        "classificacao_sinotica": "Alta no Atlântico (1022 hPa) — Frentes Afastadas (CHM)",
+        "resumo_tecnico": "Alta pressão de 1022 hPa em 24.2°S/23.6°W (sudeste — Atlântico ao largo do RJ, ~1880 km); frente fria mais próxima afastada a ~1875 km (sudeste — Atlântico ao largo do RJ, 34.0°S/24.3°W)."
       }
     },
     "comparativo_inmet_chm": {
@@ -423,8 +608,8 @@
       "chm_horario": "25/12 12 UTC",
       "inmet_emitida_utc": "2026-12-24T12:00:00+00:00",
       "chm_emitida_utc": "2026-12-25T12:00:00Z",
-      "inmet_idade_horas": 35.9,
-      "chm_idade_horas": 11.9,
+      "inmet_idade_horas": 36.8,
+      "chm_idade_horas": 12.8,
       "inmet_desatualizada": true,
       "chm_desatualizada": false,
       "defasagem_ciclos_horas": 24.0,
@@ -446,8 +631,8 @@
     "chm_horario": "25/12 12 UTC",
     "inmet_emitida_utc": "2026-12-24T12:00:00+00:00",
     "chm_emitida_utc": "2026-12-25T12:00:00Z",
-    "inmet_idade_horas": 35.9,
-    "chm_idade_horas": 11.9,
+    "inmet_idade_horas": 36.8,
+    "chm_idade_horas": 12.8,
     "inmet_desatualizada": true,
     "chm_desatualizada": false,
     "defasagem_ciclos_horas": 24.0,
@@ -479,8 +664,8 @@
       "rotulo": "Converge com avisos CHM e modelos",
       "referencias": {
         "avisos_delta_ativos": 0,
-        "open_meteo_onda_24h_min_m": 0.82,
-        "open_meteo_onda_24h_max_m": 1.14,
+        "open_meteo_onda_24h_min_m": 0.84,
+        "open_meteo_onda_24h_max_m": 1.1,
         "boletim_vento_max_kmh": null,
         "boletim_rajada_max_kmh": null
       },

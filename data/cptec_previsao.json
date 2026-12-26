@@ -49,29 +49,11 @@
     "temperatura_min": "24",
     "vento": "7",
     "umidade": 60,
-    "temperatura_prev": "40",
-    "sensacao_termica": "31",
-    "hora_atual": "2026-12-25T18:00:00.000Z"
+    "temperatura_prev": "29",
+    "sensacao_termica": "27",
+    "hora_atual": "2026-12-26T00:00:00.000Z"
   },
   "proximos_dias": [
-    {
-      "data_atual": "26",
-      "semana_dia": "Sáb",
-      "probabilidade_chuva": 5,
-      "temperatura_max": "34",
-      "temperatura_min": "24",
-      "umidade": 60,
-      "indice_uv": 13
-    },
-    {
-      "data_atual": "27",
-      "semana_dia": "Dom",
-      "probabilidade_chuva": 5,
-      "temperatura_max": "35",
-      "temperatura_min": "24",
-      "umidade": 57,
-      "indice_uv": 13
-    },
     {
       "data_atual": "28",
       "semana_dia": "Seg",
@@ -107,6 +89,24 @@
       "temperatura_min": "24",
       "umidade": 62,
       "indice_uv": 14
+    },
+    {
+      "data_atual": "01",
+      "semana_dia": "Sex",
+      "probabilidade_chuva": null,
+      "temperatura_max": null,
+      "temperatura_min": null,
+      "umidade": null,
+      "indice_uv": null
+    },
+    {
+      "data_atual": "02",
+      "semana_dia": "Sáb",
+      "probabilidade_chuva": null,
+      "temperatura_max": null,
+      "temperatura_min": null,
+      "umidade": null,
+      "indice_uv": null
     }
   ],
   "meteograma_multimodel": {

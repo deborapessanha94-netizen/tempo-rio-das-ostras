@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-25T22:00:47Z",
-  "atualizado_em_brt": "25/12/2026 19:00 BRT",
+  "atualizado_em_utc": "2026-12-26T00:36:35Z",
+  "atualizado_em_brt": "25/12/2026 21:36 BRT",
   "emissao_utc": "2026-12-25T18:02:00Z",
   "emissao_brt": "25/12/2026 15:02 BRT",
-  "idade_horas": 4.0,
+  "idade_horas": 6.6,
   "horizonte": {
     "inicio_utc": "2026-12-25T15:00:00Z",
     "fim_utc": "2026-12-30T09:00:00Z",
@@ -951,8 +951,8 @@
     "status": "diverge",
     "rotulo": "Divergência entre fontes marítimas (peso à Marinha/CHM)",
     "referencias": {
-      "open_meteo_onda_24h_max_m": 1.14,
-      "open_meteo_onda_72h_max_m": 1.32,
+      "open_meteo_onda_24h_max_m": 1.1,
+      "open_meteo_onda_72h_max_m": 1.24,
       "open_meteo_periodo_24h_medio_s": 5.2,
       "cptec_ww3_ondas": "1,2 a 1,5 m",
       "cptec_ww3_periodo": "8 a 10 s",
@@ -962,8 +962,9 @@
       "mare_max_hoje_m": 1.23
     },
     "divergencias": [
-      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.9 m × Open-Meteo Marine até 1.1 m)."
+      "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.9 m × Open-Meteo Marine até 1.1 m).",
+      "Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.9 m × Open-Meteo até 1.2 m)."
     ],
-    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.9 m × Open-Meteo Marine até 1.1 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
+    "resumo": "Ondas 24h: CHM (WW3) indica ondas maiores (CHM WW3 até 1.9 m × Open-Meteo Marine até 1.1 m). Ondas 72h: CHM (WW3) indica pico de onda maior em 72h (CHM WW3 até 1.9 m × Open-Meteo até 1.2 m). Para navegação e pesca em Rio das Ostras/Área Delta, priorize a previsão oficial da Marinha (CHM). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
   }
 }
