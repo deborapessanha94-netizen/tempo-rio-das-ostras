@@ -6,16 +6,11 @@
     "cor_nome": "Vermelho",
     "cor_badge": "Alerta Vermelho • Grande Perigo",
     "cor_hex": "#EF4444",
-    "cor_inmet": "#EF4444",
     "eh_direto_ostras": true,
     "inicio": "2026-12-23 12:25",
     "fim": "2026-12-28 18:00",
-    "inicio_formatado": "23/12/2026 às 12:25h",
-    "fim_formatado": "28/12/2026 às 18:00h",
-    "data_inicio": "2026-12-23",
-    "hora_inicio": "12:25",
-    "data_fim": "2026-12-28",
-    "hora_fim": "18:00",
+    "inicio_formatado": "23/12/2026 às 12:25",
+    "fim_formatado": "28/12/2026 às 18:00",
     "riscos": [
       "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. "
     ],
@@ -25,22 +20,17 @@
     "estados": "Goiás,Minas Gerais,Ceará,Bahia,Piauí,São Paulo,Pernambuco,Espírito Santo,Alagoas,Paraíba,Mato Grosso do Sul,Mato Grosso,Maranhão,Rio de Janeiro,Tocantins,Distrito Federal,Rio Grande do Norte"
   },
   {
-    "id": 56815,
+    "id": 56869,
     "descricao": "Tempestade",
     "severidade": "Perigo Potencial",
     "cor_nome": "Amarelo",
     "cor_badge": "Alerta Amarelo • Perigo Potencial",
     "cor_hex": "#EAB308",
-    "cor_inmet": "#EAB308",
     "eh_direto_ostras": false,
-    "inicio": "2026-12-26 00:00",
+    "inicio": "2026-12-26 08:15",
     "fim": "2026-12-26 23:59",
-    "inicio_formatado": "26/12/2026 às 00:00h",
-    "fim_formatado": "26/12/2026 às 23:59h",
-    "data_inicio": "2026-12-26",
-    "hora_inicio": "00:00",
-    "data_fim": "2026-12-26",
-    "hora_fim": "23:59",
+    "inicio_formatado": "26/12/2026 às 08:15",
+    "fim_formatado": "26/12/2026 às 23:59",
     "riscos": [
       "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     ],
@@ -49,7 +39,7 @@
       "Evite usar aparelhos eletrônicos ligados à tomada. ",
       "Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193)."
     ],
-    "estados": "Paraná,Santa Catarina,Rio Grande do Sul,São Paulo,Mato Grosso do Sul,Rio de Janeiro,Minas Gerais"
+    "estados": "Paraná,Santa Catarina,Rio Grande do Sul,São Paulo,Mato Grosso do Sul,Minas Gerais,Mato Grosso,Rio de Janeiro,Goiás"
   },
   {
     "id": 56864,
@@ -58,16 +48,11 @@
     "cor_nome": "Amarelo",
     "cor_badge": "Alerta Amarelo • Perigo Potencial",
     "cor_hex": "#EAB308",
-    "cor_inmet": "#EAB308",
     "eh_direto_ostras": false,
     "inicio": "2026-12-27 00:00",
     "fim": "2026-12-27 23:59",
-    "inicio_formatado": "27/12/2026 às 00:00h",
-    "fim_formatado": "27/12/2026 às 23:59h",
-    "data_inicio": "2026-12-27",
-    "hora_inicio": "00:00",
-    "data_fim": "2026-12-27",
-    "hora_fim": "23:59",
+    "inicio_formatado": "27/12/2026 às 00:00",
+    "fim_formatado": "27/12/2026 às 23:59",
     "riscos": [
       "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     ],

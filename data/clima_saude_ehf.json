@@ -17,15 +17,15 @@
     "min_date": "2009-01-01",
     "ultima_consolidada_iso": "2026-12-26",
     "ultima_consolidada_br": "26/12/2026",
-    "previsao_ate_iso": "2026-12-29",
-    "previsao_ate_br": "29/12/2026",
-    "resolvido_em_utc": "2026-12-26T05:42:10.535Z",
+    "previsao_ate_iso": "2026-12-30",
+    "previsao_ate_br": "30/12/2026",
+    "resolvido_em_utc": "2026-12-26T10:43:10.484Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-26T05:53:07Z",
-  "atualizado_em_brt": "26/12/2026 02:53 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-26T05:53:07Z",
-  "idade_horas": 0.2,
+  "atualizado_em_utc": "2026-12-26T11:07:27Z",
+  "atualizado_em_brt": "26/12/2026 08:07 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-26T11:07:27Z",
+  "idade_horas": 0.4,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -290,18 +290,18 @@
     "disponivel": true,
     "sensacao_termica_hoje_max_c": 42.5,
     "sensacao_termica_prox_max_c": 47.6,
-    "cor_nivel_hoje": "Calor 4 — Calor Muito Alto",
+    "cor_nivel_hoje": "Calor 3 — Persistência de Calor",
     "avisos_onda_calor_inmet": [
       "Onda de Calor (Grande Perigo)"
     ],
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
       "t30d_estacoes_media_c": 26.1,
-      "t3d_media_c": 30.5,
-      "tmax_3d_media_c": 37.0
+      "t3d_media_c": 29.3,
+      "tmax_3d_media_c": 35.3
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Sensação térmica prevista de até 42°C (Calor 4 — Calor Muito Alto) em sintonia com o EHF oficial (Baixo). Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 26/12/2026 (EHF 5.19). Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
+    "texto": "Sensação térmica prevista de até 42°C (Calor 3 — Persistência de Calor) em sintonia com o EHF oficial (Baixo). Nos próximos dias, o maior nível EHF previsto é 'Baixo' em 26/12/2026 (EHF 5.19). Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-26T05:53:07Z",
-    "ultima_verificacao_brt": "26/12/2026 02:53 BRT",
+    "ultima_verificacao_utc": "2026-12-26T11:07:27Z",
+    "ultima_verificacao_brt": "26/12/2026 08:07 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,

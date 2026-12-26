@@ -29,12 +29,12 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-26T07:28:03Z",
-  "atualizado_em_brt": "26/12/2026 04:28 BRT",
+  "atualizado_em_utc": "2026-12-26T11:16:14Z",
+  "atualizado_em_brt": "26/12/2026 08:16 BRT",
   "horario_carta_atual_utc": "2026-12-26T00:00:00Z",
   "horario_carta_atual_brt": "25/12/2026 21:00 BRT",
   "horario_carta_atual_rotulo": "26/12 00 UTC",
-  "idade_horas": 7.5,
+  "idade_horas": 11.3,
   "desatualizada": false,
   "carta_atual": {
     "ordem": 1,
@@ -48,7 +48,7 @@
     "hora_utc": "00 UTC",
     "horario_utc": "2026-12-26T00:00:00Z",
     "horario_brt": "25/12/2026 21:00 BRT",
-    "idade_horas": 7.5,
+    "idade_horas": 11.3,
     "desatualizada": false,
     "dimensoes_px": "1500x2219",
     "tamanho_bytes": 163088,
@@ -163,8 +163,8 @@
     "hora_utc": "12 UTC",
     "horario_utc": "2026-12-25T12:00:00Z",
     "horario_brt": "25/12/2026 09:00 BRT",
-    "idade_horas": 19.5,
-    "desatualizada": false,
+    "idade_horas": 23.3,
+    "desatualizada": true,
     "dimensoes_px": "1500x2219",
     "tamanho_bytes": 161379,
     "last_modified_http": "Fri, 25 Dec 2026 14:32:21 GMT",
@@ -296,24 +296,24 @@
   },
   "comparativo_inmet_chm": {
     "comparacao_atual_valida": true,
-    "nivel_concordancia": "parcial_defasagem_horario",
-    "rotulo_concordancia": "INMET desatualizada — referência CHM",
-    "inmet_horario": "24/12 12 UTC",
+    "nivel_concordancia": "concordam",
+    "rotulo_concordancia": "Concordância entre INMET e CHM",
+    "inmet_horario": "26/12 00 UTC",
     "chm_horario": "26/12 00 UTC",
-    "inmet_emitida_utc": "2026-12-24T12:00:00+00:00",
+    "inmet_emitida_utc": "2026-12-26T00:00:00+00:00",
     "chm_emitida_utc": "2026-12-26T00:00:00Z",
-    "inmet_idade_horas": 43.5,
-    "chm_idade_horas": 7.5,
-    "inmet_desatualizada": true,
+    "inmet_idade_horas": 11.3,
+    "chm_idade_horas": 11.3,
+    "inmet_desatualizada": false,
     "chm_desatualizada": false,
-    "defasagem_ciclos_horas": 36.0,
+    "defasagem_ciclos_horas": 0.0,
     "muda_leitura_12_24h": false,
-    "texto_comparativo": "INMET (24/12 12 UTC) × Marinha/CHM (26/12 00 UTC): INMET desatualizada — referência CHM. Atenção à defasagem de 36h entre ciclos (CHM está um ciclo à frente: CHM 26/12 00 UTC × INMET 24/12 12 UTC). Alta no Atlântico (ASAS): INMET posiciona em 28°S/20°W (1019 hPa) e CHM em 23°S/22°W (1022 hPa). Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta. Para 12–24h: A carta do INMET está desatualizada (24/12 12 UTC); a análise mais recente do CHM (26/12 00 UTC) assume prioridade para as próximas 12–24h.",
-    "impacto_12_24h": "A carta do INMET está desatualizada (24/12 12 UTC); a análise mais recente do CHM (26/12 00 UTC) assume prioridade para as próximas 12–24h.",
+    "texto_comparativo": "INMET (26/12 00 UTC) × Marinha/CHM (26/12 00 UTC): Concordância entre INMET e CHM. Alta no Atlântico (ASAS): INMET posiciona em 23°S/20°W (1018 hPa) e CHM em 23°S/22°W (1022 hPa). Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta. Para 12–24h: Ambas convergem para o mesmo padrão sinótico nas próximas 12–24h, sem frente fria ativa sobre Rio das Ostras.",
+    "impacto_12_24h": "Ambas convergem para o mesmo padrão sinótico nas próximas 12–24h, sem frente fria ativa sobre Rio das Ostras.",
     "detalhes_sistemas": [
-      "Alta no Atlântico (ASAS): INMET posiciona em 28°S/20°W (1019 hPa) e CHM em 23°S/22°W (1022 hPa).",
+      "Alta no Atlântico (ASAS): INMET posiciona em 23°S/20°W (1018 hPa) e CHM em 23°S/22°W (1022 hPa).",
       "Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta.",
-      "Cavado: INMET sinaliza cavado em setor do Sudeste/interior; sem cavado costeiro destacado no RJ pelo CHM."
+      "Cavados: nenhuma das duas análises oficiais destaca cavado costeiro atuando diretamente sobre Rio das Ostras."
     ]
   }
 }
