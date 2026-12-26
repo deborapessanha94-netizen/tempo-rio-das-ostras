@@ -14,13 +14,13 @@
   "atualizado_em": "2026-12-22T00:39:23-03:00",
   "horario_dado_utc": "2026-12-22T03:39:23Z",
   "horario_dado_brt": "22/12/2026 00:39 BRT",
-  "coletado_em_utc": "2026-12-26T01:40:36Z",
-  "coletado_em_brt": "25/12/2026 22:40 BRT",
-  "idade_minutos": 5641.2,
+  "coletado_em_utc": "2026-12-26T01:46:32Z",
+  "coletado_em_brt": "25/12/2026 22:46 BRT",
+  "idade_minutos": 5647.2,
   "validade_minutos": 120.0,
   "rota_usada": null,
-  "erro_coleta": "direto: <urlopen error timed out> | proxy: The read operation timed out",
-  "erro_ultima_tentativa_nuvem": "direto: <urlopen error timed out> | proxy: The read operation timed out",
+  "erro_coleta": "Município RIO DAS OSTRAS ausente ou índice inválido (None) em status_municipios.php",
+  "erro_ultima_tentativa_nuvem": "Município RIO DAS OSTRAS ausente ou índice inválido (None) em status_municipios.php",
   "tentativas_coleta": [
     {
       "rota": "direto",
@@ -30,9 +30,9 @@
     },
     {
       "rota": "proxy",
-      "ok": false,
-      "http_status": null,
-      "erro": "The read operation timed out"
+      "ok": true,
+      "http_status": 200,
+      "erro": null
     }
   ],
   "labels": [

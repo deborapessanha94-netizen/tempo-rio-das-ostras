@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "25/12/2026 às 22:17 BRT",
-  "atualizado_em_utc": "2026-12-26T01:17:42Z",
+  "atualizado_em_brt": "25/12/2026 às 22:49 BRT",
+  "atualizado_em_utc": "2026-12-26T01:49:21Z",
   "boletim_emissao": "25/12/2026 às 22:10h",
   "data_alvo_iso": "2026-12-26",
   "data_alvo_br": "26/12/2026",
@@ -14,7 +14,7 @@
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-25_18h_INMET_2026122412.png_368ba61c_chmdadf90_331406_5b9a7fb9",
+    "diario_06_18": "dia_v6_2026-12-25_18h_INMET_2026122412.png_368ba61c_chm5bb202_331406_5b9a7fb9",
     "semanal_domingo": "sem_v3_2026-12-26_225728aeb5ef",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 18,0 km/h e maior rajada de 23,8 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 511542,
+      "tamanho_bytes": 513570,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58604
+      "thumb_bytes": 58712
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2150743,
+      "tamanho_bytes": 2149248,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89986
+      "thumb_bytes": 89970
     },
     {
       "id": "carta_sinotica_01",
@@ -180,17 +180,17 @@
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica Marinha (CHM) — 25/12/2026 (12 UTC)",
+      "titulo": "Carta Sinótica Marinha (CHM) — 26/12/2026 (00 UTC)",
       "subtitulo": "Carta Sinótica oficial da Marinha do Brasil (CHM / METAREA V) · Slide 2/3 (6K)",
       "fonte": "Marinha do Brasil — CHM (METAREA V)",
-      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_25_12_2026.png",
+      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_26_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (25/12/2026 · 12HMG (12 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
+      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (26/12/2026 · 00HMG (00 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_chm_01.png",
-      "tamanho_bytes": 3434248,
+      "tamanho_bytes": 3463022,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_chm_01.webp",
-      "thumb_bytes": 140382
+      "thumb_bytes": 140982
     },
     {
       "id": "carta_sinotica_detalhamento",
@@ -203,11 +203,11 @@
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_24_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 24/12/2026, 12Z (análise de Larissa Campos), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1019 hPa), centrada em 28°S/20°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1019 hPa) posiciona-se em torno de 28°S/20°W. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (25/12 12 UTC): ALTA 1022 EM 23S022W. CAVADO EM 32S050W, 32S056W E 29S061W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 09N020W, 07N030W, 06S040W E 05N050W. Comparativo INMET × CHM: A carta do INMET está desatualizada (24/12 12 UTC); a análise mais recente do CHM (25/12 12 UTC) assume prioridade para as próximas 12–24h. Mais ao sul, o sistema frontal com ciclone no Atlântico (44°S/30°W, 1004 hPa, a ~2627 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 24/12/2026, 12Z (análise de Larissa Campos), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1019 hPa), centrada em 28°S/20°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1019 hPa) posiciona-se em torno de 28°S/20°W. Mais ao norte, a ZCIT atua entre 1°N e 4°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (26/12 00 UTC): ALTA 1022 EM 23S022W. CAVADO EM 29S062W, 33S055W E 34S048W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 04N020W, 02N030W, 02N040W E 01N046W. Comparativo INMET × CHM: A carta do INMET está desatualizada (24/12 12 UTC); a análise mais recente do CHM (26/12 00 UTC) assume prioridade para as próximas 12–24h. Mais ao sul, o sistema frontal com ciclone no Atlântico (44°S/30°W, 1004 hPa, a ~2627 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 997240,
+      "tamanho_bytes": 999889,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 175466
+      "thumb_bytes": 175616
     },
     {
       "id": "semanal_story",
