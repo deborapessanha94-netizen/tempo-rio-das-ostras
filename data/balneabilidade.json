@@ -92,17 +92,18 @@
     "2025": "https://www.inea.rj.gov.br/wp-content/uploads/2026/01/rio_das_ostras_historico.pdf",
     "2026": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico.pdf"
   },
-  "portal_conectado": true,
+  "portal_conectado": false,
   "atualizado_em": "2026-12-26T16:41:11Z",
   "ultima_sincronizacao_utc": "2026-12-26T16:41:11Z",
   "ultima_sincronizacao_brt": "26/12/2026 13:41",
   "coleta_status": {
-    "status": "ok",
-    "atualizado_ok": true,
+    "status": "erro_mantendo_cache",
+    "atualizado_ok": false,
     "rota": "proxy_cloudflare",
-    "ultima_tentativa_utc": "2026-12-26T16:41:11Z",
-    "ultima_tentativa_brt": "26/12/2026 13:41 BRT",
-    "erro": null,
+    "ultima_tentativa_utc": "2026-12-26T17:50:53Z",
+    "ultima_tentativa_brt": "26/12/2026 14:50 BRT",
+    "erro": "HTTP Error 522: <none>",
+    "ultimo_boletim_bom_br": "08/12/2026",
     "idade_boletim_dias": 18
   },
   "pontos": [

@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-26T16:25:06Z",
-  "atualizado_em_brt": "26/12/2026 13:25 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-26T16:20:02Z",
-  "ultima_atualizacao_fonte_brt": "26/12/2026 13:20 BRT",
-  "idade_minutos": 5.1,
+  "atualizado_em_utc": "2026-12-26T17:43:10Z",
+  "atualizado_em_brt": "26/12/2026 14:43 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-26T17:40:02Z",
+  "ultima_atualizacao_fonte_brt": "26/12/2026 14:40 BRT",
+  "idade_minutos": 3.1,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -31,7 +31,7 @@
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261226_1620.csv"
+    "arquivo_10min_recente": "focos_10min_20261226_1740.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -42,42 +42,18 @@
       "raio_50km_satelite_referencia": 0,
       "raio_50km_deteccoes_brutas": 0,
       "estado_rj_satelite_referencia": 0,
-      "estado_rj_deteccoes_brutas": 2
+      "estado_rj_deteccoes_brutas": 1
     },
     "ultimas_48h": {
-      "rio_das_ostras_eventos_unicos": 1,
+      "rio_das_ostras_eventos_unicos": 0,
       "rio_das_ostras_satelite_referencia": 0,
-      "raio_50km_eventos_unicos": 1,
+      "raio_50km_eventos_unicos": 0,
       "raio_50km_satelite_referencia": 0,
-      "raio_50km_deteccoes_brutas": 3,
+      "raio_50km_deteccoes_brutas": 0,
       "estado_rj_satelite_referencia": 0,
-      "estado_rj_deteccoes_brutas": 19
+      "estado_rj_deteccoes_brutas": 7
     },
-    "lista_recentes_48h": [
-      {
-        "id": "2eaa6d05-e2c4-309e-b7b0-06a7e11e8c0e",
-        "lat": -22.40394,
-        "lon": -41.93154,
-        "horario_utc": "2026-12-24T16:34:00Z",
-        "horario_brt": "24/12/2026 13:34 BRT",
-        "municipio": "Rio Das Ostras",
-        "municipio_id": "3304524",
-        "estado": "Rio De Janeiro",
-        "bioma": "Mata Atlântica",
-        "em_rio_das_ostras": true,
-        "distancia_ro_km": 13.7,
-        "azimute_desde_ro_deg": 6.0,
-        "direcao_desde_ro": "N",
-        "frp_mw": 9.2,
-        "risco_fogo_ponto": 0.26,
-        "satelite_principal": "NOAA-21",
-        "satelites_detectores": [
-          "NOAA-21"
-        ],
-        "deteccoes_agrupadas": 3,
-        "inclui_satelite_referencia": false
-      }
-    ]
+    "lista_recentes_48h": []
   },
   "risco_fogo": {
     "disponivel": true,
@@ -177,7 +153,7 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-26T08:00:38Z",
     "ultima_atualizacao_brt": "26/12/2026 05:00 BRT",
-    "idade_horas": 8.4
+    "idade_horas": 9.7
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
@@ -187,15 +163,15 @@
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 31.9,
-      "umidade_atual_pct": 55.0,
-      "vento_atual_kmh": 9.7,
+      "temp_atual_c": 31.3,
+      "umidade_atual_pct": 60.0,
+      "vento_atual_kmh": 7.2,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,
       "chuva_prevista_hoje_mm": 0.0,
       "chuva_prevista_amanha_mm": 0.0
     },
-    "resumo_integrado": "Nenhum foco de calor detectado por satélite em Rio das Ostras ou no raio de 50 km nas últimas 24h (1 evento(s) em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1)."
+    "resumo_integrado": "Nenhum foco de calor detectado por satélite em Rio das Ostras ou no raio de 50 km nas últimas 24h (0 evento(s) em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1)."
   }
 }

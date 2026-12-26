@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "26/12/2026",
     "previsao_ate_iso": "2026-12-30",
     "previsao_ate_br": "30/12/2026",
-    "resolvido_em_utc": "2026-12-26T15:43:55.931Z",
+    "resolvido_em_utc": "2026-12-26T17:44:00.478Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-26T16:36:33Z",
-  "atualizado_em_brt": "26/12/2026 13:36 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-26T16:36:33Z",
-  "idade_horas": 0.9,
+  "atualizado_em_utc": "2026-12-26T17:48:03Z",
+  "atualizado_em_brt": "26/12/2026 14:48 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-26T17:48:03Z",
+  "idade_horas": 0.1,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -297,8 +297,8 @@
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
       "t30d_estacoes_media_c": 26.2,
-      "t3d_media_c": 29.7,
-      "tmax_3d_media_c": 35.7
+      "t3d_media_c": 29.8,
+      "tmax_3d_media_c": 36.0
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
     "texto": "Hoje a sensação térmica/IC local chega a 50°C (Calor 3 — Persistência de Calor) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 26/12/2026 (EHF 4.86, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-26T16:36:33Z",
-    "ultima_verificacao_brt": "26/12/2026 13:36 BRT",
+    "ultima_verificacao_utc": "2026-12-26T17:48:03Z",
+    "ultima_verificacao_brt": "26/12/2026 14:48 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
