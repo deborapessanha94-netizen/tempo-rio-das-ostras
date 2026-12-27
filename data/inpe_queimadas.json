@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-27T08:51:02Z",
-  "atualizado_em_brt": "27/12/2026 05:51 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-27T08:50:02Z",
-  "ultima_atualizacao_fonte_brt": "27/12/2026 05:50 BRT",
-  "idade_minutos": 1.0,
+  "atualizado_em_utc": "2026-12-27T10:35:20Z",
+  "atualizado_em_brt": "27/12/2026 07:35 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-27T10:30:02Z",
+  "ultima_atualizacao_fonte_brt": "27/12/2026 07:30 BRT",
+  "idade_minutos": 5.3,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -33,7 +33,7 @@
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261227_0850.csv"
+    "arquivo_10min_recente": "focos_10min_20261227_1030.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -94,57 +94,57 @@
     ],
     "hoje": {
       "valor_mediano": 1.0,
-      "valor_medio": 0.788,
-      "valor_minimo": 0.12,
+      "valor_medio": 0.798,
+      "valor_minimo": 0.15,
       "valor_maximo": 1.0,
       "nivel": "Crítico",
       "nivel_maximo": "Crítico",
       "celulas_validas_municipio": 160,
       "celulas_validas_regiao_15km": 483,
       "recorte": "poligono_ibge_3304524",
-      "ultima_atualizacao_utc": "2026-12-26T09:36:46Z",
-      "ultima_atualizacao_brt": "26/12/2026 06:36 BRT"
+      "ultima_atualizacao_utc": "2026-12-27T09:48:25Z",
+      "ultima_atualizacao_brt": "27/12/2026 06:48 BRT"
     },
     "amanha": {
       "valor_mediano": 1.0,
-      "valor_medio": 0.786,
-      "valor_minimo": 0.12,
+      "valor_medio": 0.795,
+      "valor_minimo": 0.15,
       "valor_maximo": 1.0,
       "nivel": "Crítico",
       "nivel_maximo": "Crítico",
       "celulas_validas_municipio": 160,
       "celulas_validas_regiao_15km": 483,
       "recorte": "poligono_ibge_3304524",
-      "ultima_atualizacao_utc": "2026-12-26T09:36:46Z",
-      "ultima_atualizacao_brt": "26/12/2026 06:36 BRT"
+      "ultima_atualizacao_utc": "2026-12-27T09:48:25Z",
+      "ultima_atualizacao_brt": "27/12/2026 06:48 BRT"
     },
     "dia2": {
       "valor_mediano": 1.0,
-      "valor_medio": 0.783,
-      "valor_minimo": 0.11,
+      "valor_medio": 0.798,
+      "valor_minimo": 0.16,
       "valor_maximo": 1.0,
       "nivel": "Crítico",
       "nivel_maximo": "Crítico",
       "celulas_validas_municipio": 160,
       "celulas_validas_regiao_15km": 483,
       "recorte": "poligono_ibge_3304524",
-      "ultima_atualizacao_utc": "2026-12-26T09:36:46Z",
-      "ultima_atualizacao_brt": "26/12/2026 06:36 BRT"
+      "ultima_atualizacao_utc": "2026-12-27T09:48:25Z",
+      "ultima_atualizacao_brt": "27/12/2026 06:48 BRT"
     },
     "dia3": {
       "valor_mediano": 1.0,
-      "valor_medio": 0.786,
-      "valor_minimo": 0.12,
+      "valor_medio": 0.799,
+      "valor_minimo": 0.16,
       "valor_maximo": 1.0,
       "nivel": "Crítico",
       "nivel_maximo": "Crítico",
       "celulas_validas_municipio": 160,
       "celulas_validas_regiao_15km": 483,
       "recorte": "poligono_ibge_3304524",
-      "ultima_atualizacao_utc": "2026-12-26T09:36:46Z",
-      "ultima_atualizacao_brt": "26/12/2026 06:36 BRT"
+      "ultima_atualizacao_utc": "2026-12-27T09:48:25Z",
+      "ultima_atualizacao_brt": "27/12/2026 06:48 BRT"
     },
-    "ultima_atualizacao_utc": "2026-12-26T09:36:46Z"
+    "ultima_atualizacao_utc": "2026-12-27T09:48:25Z"
   },
   "fumaca_aerossois": {
     "disponivel": true,
@@ -155,25 +155,25 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-27T08:00:44Z",
     "ultima_atualizacao_brt": "27/12/2026 05:00 BRT",
-    "idade_horas": 0.8
+    "idade_horas": 2.6
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
     "tempo_seco_quente_vento": false,
-    "periodo_chuvoso_umido": true,
+    "periodo_chuvoso_umido": false,
     "possibilidade_fumaca_vento": false,
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 25.4,
-      "umidade_atual_pct": 86.0,
-      "vento_atual_kmh": 2.5,
+      "temp_atual_c": 29.9,
+      "umidade_atual_pct": 72.0,
+      "vento_atual_kmh": 1.4,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,
-      "chuva_prevista_hoje_mm": 0.0,
-      "chuva_prevista_amanha_mm": 0.7
+      "chuva_prevista_hoje_mm": 0.1,
+      "chuva_prevista_amanha_mm": 2.8
     },
-    "resumo_integrado": "Nenhum foco de calor detectado por satélite em Rio das Ostras ou no raio de 50 km nas últimas 24h (0 evento(s) em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1). O cenário úmido/chuvoso (0.0 mm medidos em 24h) mantém o risco de propagação contido — lembrando que cobertura de nuvens também pode ocultar focos aos sensores orbitais."
+    "resumo_integrado": "Nenhum foco de calor detectado por satélite em Rio das Ostras ou no raio de 50 km nas últimas 24h (0 evento(s) em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1)."
   }
 }
