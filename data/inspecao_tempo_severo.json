@@ -3,7 +3,7 @@
   "status_geral_cor": "info",
   "tem_alerta_severo": false,
   "tem_alerta_hoje": false,
-  "atualizacao_hora": "26/12/2026 às 21:18h",
+  "atualizacao_hora": "26/12/2026 às 21:53h",
   "cidade": "Rio das Ostras - RJ",
   "dias_inspecionados": [
     {
@@ -41,17 +41,17 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.30",
+          "cota_atual_m": "1.31",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.54 m",
+          "margem_segura_m": "1.53 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
         "rajada_faixa": "Até 43 km/h",
-        "rajada_pico_modelado_kmh": 42.7,
-        "horario_pico": "Entre 14h e 18h (pico por volta das 11:00)",
+        "rajada_pico_modelado_kmh": 42.9,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 20:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
@@ -98,16 +98,16 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.30",
+          "cota_atual_m": "1.31",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.54 m",
+          "margem_segura_m": "1.53 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
-        "rajada_faixa": "Até 29 km/h",
-        "rajada_pico_modelado_kmh": 28.8,
+        "rajada_faixa": "Até 27 km/h",
+        "rajada_pico_modelado_kmh": 27.4,
         "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
         "direcao_pico": "Leste-Sudeste (ESE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -132,39 +132,39 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 0.3,
+        "media_continua_modelos_mm": 0.4,
         "teto_tempestade_alerta_mm": 2.4,
-        "faixa_completa_txt": "0.3 mm",
+        "faixa_completa_txt": "0.4 mm",
         "taxa_horaria_pico": "< 5 mm/h",
         "janela_critica_horaria": "06:00 às 12:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "0.2 a 0.3 mm",
+            "volume_estimado": "0.3 a 0.4 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "0.3 a 2.4 mm",
+            "volume_estimado": "0.4 a 2.4 mm",
             "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "0.4 a 0.4 mm",
+            "volume_estimado": "0.5 a 0.6 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.30",
+          "cota_atual_m": "1.31",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.54 m",
+          "margem_segura_m": "1.53 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
         "rajada_faixa": "Até 27 km/h",
-        "rajada_pico_modelado_kmh": 26.8,
+        "rajada_pico_modelado_kmh": 27.1,
         "horario_pico": "Entre 14h e 18h (pico por volta das 13:00)",
         "direcao_pico": "Leste-Sudeste (ESE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -212,17 +212,17 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.30",
+          "cota_atual_m": "1.31",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.54 m",
+          "margem_segura_m": "1.53 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
         "rajada_faixa": "Até 48 km/h",
-        "rajada_pico_modelado_kmh": 47.5,
-        "horario_pico": "Entre 14h e 18h (pico por volta das 16:00)",
+        "rajada_pico_modelado_kmh": 48.1,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 17:00)",
         "direcao_pico": "Leste-Nordeste (ENE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
@@ -269,16 +269,16 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.30",
+          "cota_atual_m": "1.31",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.54 m",
+          "margem_segura_m": "1.53 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
-        "rajada_faixa": "Até 51 km/h",
-        "rajada_pico_modelado_kmh": 50.9,
+        "rajada_faixa": "Até 50 km/h",
+        "rajada_pico_modelado_kmh": 50.4,
         "horario_pico": "Entre 14h e 18h (pico por volta das 18:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -326,17 +326,17 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.30",
+          "cota_atual_m": "1.31",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.54 m",
+          "margem_segura_m": "1.53 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
         "rajada_faixa": "Até 46 km/h",
-        "rajada_pico_modelado_kmh": 45.9,
-        "horario_pico": "Entre 14h e 18h (pico por volta das 21:00)",
+        "rajada_pico_modelado_kmh": 45.8,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 18:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
@@ -383,16 +383,16 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.30",
+          "cota_atual_m": "1.31",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.54 m",
+          "margem_segura_m": "1.53 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
-        "rajada_faixa": "Até 40 km/h",
-        "rajada_pico_modelado_kmh": 39.8,
+        "rajada_faixa": "Até 45 km/h",
+        "rajada_pico_modelado_kmh": 44.9,
         "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
         "direcao_pico": "Leste (E)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -440,9 +440,9 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.30",
+          "cota_atual_m": "1.31",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.54 m",
+          "margem_segura_m": "1.53 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
@@ -498,17 +498,17 @@
         }
       },
       "hidrologia_jundia": {
-        "cota_atual_m": "1.30",
+        "cota_atual_m": "1.31",
         "cota_transbordo_m": "2.84",
-        "margem_segura_m": "1.54 m",
+        "margem_segura_m": "1.53 m",
         "status": "Vigilância",
         "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
       }
     },
     "vento": {
       "rajada_faixa": "Até 43 km/h",
-      "rajada_pico_modelado_kmh": 42.7,
-      "horario_pico": "Entre 14h e 18h (pico por volta das 11:00)",
+      "rajada_pico_modelado_kmh": 42.9,
+      "horario_pico": "Entre 14h e 18h (pico por volta das 20:00)",
       "direcao_pico": "Nordeste (NE)",
       "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
       "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
@@ -555,16 +555,16 @@
         }
       },
       "hidrologia_jundia": {
-        "cota_atual_m": "1.30",
+        "cota_atual_m": "1.31",
         "cota_transbordo_m": "2.84",
-        "margem_segura_m": "1.54 m",
+        "margem_segura_m": "1.53 m",
         "status": "Vigilância",
         "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
       }
     },
     "vento": {
-      "rajada_faixa": "Até 29 km/h",
-      "rajada_pico_modelado_kmh": 28.8,
+      "rajada_faixa": "Até 27 km/h",
+      "rajada_pico_modelado_kmh": 27.4,
       "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
       "direcao_pico": "Leste-Sudeste (ESE)",
       "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
