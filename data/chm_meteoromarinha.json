@@ -14,21 +14,21 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-27T16:30:49Z",
-  "atualizado_em_brt": "27/12/2026 13:30 BRT",
+  "atualizado_em_utc": "2026-12-27T16:35:51Z",
+  "atualizado_em_brt": "27/12/2026 13:35 BRT",
   "emissao_utc": "2026-12-27T14:04:00Z",
   "emissao_brt": "27/12/2026 11:04 BRT",
   "validade_24h_inicio_utc": "2026-12-28T00:00:00Z",
   "validade_24h_fim_utc": "2026-12-29T00:00:00Z",
   "validade_24h_inicio_brt": "27/12/2026 21:00 BRT",
   "validade_24h_fim_brt": "28/12/2026 21:00 BRT",
-  "idade_horas": 2.4,
+  "idade_horas": 2.5,
   "vencido": false,
   "desatualizado": false,
   "boletim_atual": {
     "emissao_utc": "2026-12-27T14:04:00Z",
     "emissao_brt": "27/12/2026 11:04 BRT",
-    "idade_horas": 2.4,
+    "idade_horas": 2.5,
     "validade_24h": {
       "codigo_utc": "280000Z até 290000Z",
       "inicio_utc": "2026-12-28T00:00:00Z",
@@ -301,8 +301,8 @@
   },
   "cruzamento_area_delta": {
     "comparacao_atual_valida": true,
-    "status": "converge",
-    "rotulo": "Converge com avisos CHM e modelos",
+    "status": "diverge",
+    "rotulo": "Divergência / Atenção no mar (prioridade ao CHM)",
     "referencias": {
       "avisos_delta_ativos": 0,
       "open_meteo_onda_24h_min_m": 0.72,
@@ -310,7 +310,9 @@
       "boletim_vento_max_kmh": null,
       "boletim_rajada_max_kmh": null
     },
-    "divergencias": [],
-    "resumo": "O boletim Meteoromarinha 24h da Área Delta converge com os modelos e com a ausência de avisos de mau tempo ativos no CHM: ondas em sintonia (CHM 1.0 a 1.5 m × Open-Meteo 0.9–1.0 m) e vento NE/N Força 3/4 Beaufort (7–16 nós / 12–28 km/h na escala Beaufort OMM)."
+    "divergencias": [
+      "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.7–0.9 m)."
+    ],
+    "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.7–0.9 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
   }
 }
