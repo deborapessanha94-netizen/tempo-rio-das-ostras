@@ -11,20 +11,20 @@
     "uf": "RJ",
     "regiao": "Sudeste"
   },
-  "data_referencia_iso": "2026-12-26",
-  "data_referencia_br": "26/12/2026",
+  "data_referencia_iso": "2026-12-27",
+  "data_referencia_br": "27/12/2026",
   "janela_operacional": {
     "min_date": "2009-01-01",
-    "ultima_consolidada_iso": "2026-12-26",
-    "ultima_consolidada_br": "26/12/2026",
+    "ultima_consolidada_iso": "2026-12-27",
+    "ultima_consolidada_br": "27/12/2026",
     "previsao_ate_iso": "2026-12-30",
     "previsao_ate_br": "30/12/2026",
-    "resolvido_em_utc": "2026-12-27T00:44:26.394Z",
+    "resolvido_em_utc": "2026-12-27T04:44:42.082Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-27T01:44:57Z",
-  "atualizado_em_brt": "26/12/2026 22:44 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-27T01:44:57Z",
+  "atualizado_em_utc": "2026-12-27T05:43:49Z",
+  "atualizado_em_brt": "27/12/2026 02:43 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-27T05:43:49Z",
   "idade_horas": 1.0,
   "status_coleta": "ok",
   "desatualizado": false,
@@ -41,42 +41,24 @@
     "geoses": 0.19
   },
   "hoje": {
-    "data_iso": "2026-12-26",
-    "data_br": "26/12/2026",
-    "ehf": 4.86,
-    "ratio_ehf99": 0.84,
-    "ehi_sig": 1.3,
-    "ehi_accl": 3.74,
+    "data_iso": "2026-12-27",
+    "data_br": "27/12/2026",
+    "ehf": 2.13,
+    "ratio_ehf99": 0.368,
+    "ehi_sig": 0.73,
+    "ehi_accl": 2.91,
     "severidade_codigo": "Normal",
     "severidade_label": "Sem excesso",
     "severidade_cor": "#D6EDC4",
     "severidade_ordem": 0,
-    "tmin_c": 24.2,
-    "tmean_c": 30.45,
-    "tmax_c": 36.7,
+    "tmin_c": 23.1,
+    "tmean_c": 30.4,
+    "tmax_c": 37.7,
     "regime": "operacional",
-    "eh_hoje_painel": false,
+    "eh_hoje_painel": true,
     "eh_previsao": true
   },
   "proximos_dias": [
-    {
-      "data_iso": "2026-12-26",
-      "data_br": "26/12/2026",
-      "ehf": 4.86,
-      "ratio_ehf99": 0.84,
-      "ehi_sig": 1.3,
-      "ehi_accl": 3.74,
-      "severidade_codigo": "Normal",
-      "severidade_label": "Sem excesso",
-      "severidade_cor": "#D6EDC4",
-      "severidade_ordem": 0,
-      "tmin_c": 24.2,
-      "tmean_c": 30.45,
-      "tmax_c": 36.7,
-      "regime": "operacional",
-      "eh_hoje_painel": false,
-      "eh_previsao": true
-    },
     {
       "data_iso": "2026-12-27",
       "data_br": "27/12/2026",
@@ -148,27 +130,27 @@
       "regime": "operacional",
       "eh_hoje_painel": false,
       "eh_previsao": true
-    }
-  ],
-  "observados_recentes": [
+    },
     {
-      "data_iso": "2026-12-21",
-      "data_br": "21/12/2026",
+      "data_iso": "2026-12-31",
+      "data_br": "31/12/2026",
       "ehf": 0.0,
       "ratio_ehf99": 0.0,
-      "ehi_sig": -0.08,
-      "ehi_accl": 2.72,
+      "ehi_sig": null,
+      "ehi_accl": null,
       "severidade_codigo": "Normal",
       "severidade_label": "Sem excesso",
       "severidade_cor": "#D6EDC4",
       "severidade_ordem": 0,
-      "tmin_c": 24.3,
-      "tmean_c": 28.25,
-      "tmax_c": 32.2,
+      "tmin_c": null,
+      "tmean_c": null,
+      "tmax_c": null,
       "regime": "operacional",
       "eh_hoje_painel": false,
-      "eh_previsao": false
-    },
+      "eh_previsao": true
+    }
+  ],
+  "observados_recentes": [
     {
       "data_iso": "2026-12-22",
       "data_br": "22/12/2026",
@@ -240,6 +222,24 @@
       "regime": "operacional",
       "eh_hoje_painel": false,
       "eh_previsao": false
+    },
+    {
+      "data_iso": "2026-12-26",
+      "data_br": "26/12/2026",
+      "ehf": 4.86,
+      "ratio_ehf99": 0.84,
+      "ehi_sig": 1.3,
+      "ehi_accl": 3.74,
+      "severidade_codigo": "Normal",
+      "severidade_label": "Sem excesso",
+      "severidade_cor": "#D6EDC4",
+      "severidade_ordem": 0,
+      "tmin_c": 24.2,
+      "tmean_c": 30.45,
+      "tmax_c": 36.7,
+      "regime": "operacional",
+      "eh_hoje_painel": false,
+      "eh_previsao": false
     }
   ],
   "outros_modos_painel": {
@@ -288,7 +288,7 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 41.4,
+    "sensacao_termica_hoje_max_c": 47.1,
     "sensacao_termica_prox_max_c": 47.1,
     "cor_nivel_hoje": "Calor 3 — Persistência de Calor",
     "avisos_onda_calor_inmet": [
@@ -301,7 +301,7 @@
       "tmax_3d_media_c": 36.3
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 41°C (Calor 3 — Persistência de Calor) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 26/12/2026 (EHF 4.86, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
+    "texto": "Hoje a sensação térmica/IC local chega a 47°C (Calor 3 — Persistência de Calor) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 27/12/2026 (EHF 2.13, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-27T01:44:57Z",
-    "ultima_verificacao_brt": "26/12/2026 22:44 BRT",
+    "ultima_verificacao_utc": "2026-12-27T05:43:49Z",
+    "ultima_verificacao_brt": "27/12/2026 02:43 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
