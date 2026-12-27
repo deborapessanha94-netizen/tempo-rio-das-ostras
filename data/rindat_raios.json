@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "27/12/2026 14h45min",
-  "coletado_em_brt": "27/12/2026 15:00",
-  "coletado_em_utc": "2026-12-27T18:00:05.946570+00:00",
+  "rindat_atualizacao": "27/12/2026 18h30min",
+  "coletado_em_brt": "27/12/2026 18:40",
+  "coletado_em_utc": "2026-12-27T21:40:26.607182+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -31,21 +31,29 @@
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 0.0,
+    "cobertura_15min_100km_pct": 1.4,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 0.0,
-    "cobertura_60min_100km_pct": 2.3
+    "cobertura_60min_100km_pct": 1.4
   },
-  "foco_mais_proximo_15min": null,
+  "foco_mais_proximo_15min": {
+    "dist_km": 72.6,
+    "direcao": "WSW",
+    "azimute": 238.2,
+    "lat": -22.8698,
+    "lon": -42.5473,
+    "janela": "Últimos 15 min",
+    "referencia": "Araruama"
+  },
   "foco_mais_proximo_60min": {
-    "dist_km": 57.3,
-    "direcao": "W",
-    "azimute": 270.1,
-    "lat": -22.5252,
-    "lon": -42.5034,
+    "dist_km": 72.6,
+    "direcao": "WSW",
+    "azimute": 238.2,
+    "lat": -22.8698,
+    "lon": -42.5473,
     "janela": "Última hora",
-    "referencia": "Silva Jardim"
+    "referencia": "Araruama"
   },
   "janelas": [
     {
@@ -56,13 +64,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 0.0,
+      "cobertura_100km_pct": 1.4,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": null,
-      "mais_proximo_dir": null,
-      "mais_proximo_ref": null
+      "mais_proximo_km": 72.6,
+      "mais_proximo_dir": "WSW",
+      "mais_proximo_ref": "Araruama"
     },
     {
       "id": "15_30",
@@ -72,11 +80,11 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 2.3,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 120.5,
+      "mais_proximo_km": 136.9,
       "mais_proximo_dir": "W",
       "mais_proximo_ref": "Nova Friburgo"
     },
@@ -88,12 +96,12 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 1.4,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 109.3,
-      "mais_proximo_dir": "W",
+      "mais_proximo_km": 112.2,
+      "mais_proximo_dir": "WNW",
       "mais_proximo_ref": "Nova Friburgo"
     },
     {
@@ -104,13 +112,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 2.3,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 57.3,
+      "mais_proximo_km": 150.2,
       "mais_proximo_dir": "W",
-      "mais_proximo_ref": "Silva Jardim"
+      "mais_proximo_ref": "Nova Friburgo"
     }
   ],
   "municipios_entorno": [
@@ -128,19 +136,6 @@
       "status": "Sem registros"
     },
     {
-      "nome": "Nova Friburgo",
-      "regiao": "Região Serrana",
-      "lat": -22.2819,
-      "lon": -42.5311,
-      "dist_ro_km": 66.1,
-      "direcao_ro": "WNW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 22.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Última hora"
-    },
-    {
       "nome": "Silva Jardim",
       "regiao": "Baixada Litorânea",
       "lat": -22.6508,
@@ -148,10 +143,23 @@
       "dist_ro_km": 47.9,
       "direcao_ro": "WSW",
       "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 1.4,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Última hora"
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Fraca",
+      "intensidade_nivel": 1,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Nova Friburgo",
+      "regiao": "Região Serrana",
+      "lat": -22.2819,
+      "lon": -42.5311,
+      "dist_ro_km": 66.1,
+      "direcao_ro": "WNW",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Fraca",
+      "intensidade_nivel": 1,
+      "status": "Sem registros"
     },
     {
       "nome": "Barra de São João",
@@ -186,6 +194,19 @@
       "lon": -41.8817,
       "dist_ro_km": 25.3,
       "direcao_ro": "SSE",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Casimiro de Abreu",
+      "regiao": "Baixada Litorânea",
+      "lat": -22.4806,
+      "lon": -42.2042,
+      "dist_ro_km": 27.1,
+      "direcao_ro": "W",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
       "intensidade": "Sem atividade",
@@ -265,7 +286,7 @@
     "menor_distancia_hora": "14:45",
     "primeiro_registro_ativo": null,
     "ultimo_registro_ativo": null,
-    "total_leituras": 7,
+    "total_leituras": 8,
     "leituras_com_raios": 0
   },
   "historico_hoje": [
@@ -389,6 +410,23 @@
       "mais_proximo_dir": "W",
       "mais_proximo_ref": "Silva Jardim",
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-27",
+      "data_br": "27/12/2026",
+      "hora_brt": "18:30",
+      "rindat_atualizacao": "27/12/2026 18h30min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Fraca",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 72.6,
+      "mais_proximo_dir": "WSW",
+      "mais_proximo_ref": "Araruama",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -410,7 +448,7 @@
       "menor_distancia_hora": "14:45",
       "primeiro_registro_ativo": null,
       "ultimo_registro_ativo": null,
-      "total_leituras": 7,
+      "total_leituras": 8,
       "leituras_com_raios": 0
     },
     {

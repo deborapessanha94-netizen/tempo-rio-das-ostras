@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-27T18:01:46Z",
-  "atualizado_em_brt": "27/12/2026 15:01 BRT",
-  "emissao_grade_utc": "2026-12-27T17:17:00Z",
-  "emissao_grade_brt": "27/12/2026 14:17 BRT",
-  "idade_horas": 0.7,
+  "atualizado_em_utc": "2026-12-27T21:41:32Z",
+  "atualizado_em_brt": "27/12/2026 18:41 BRT",
+  "emissao_grade_utc": "2026-12-27T21:11:00Z",
+  "emissao_grade_brt": "27/12/2026 18:11 BRT",
+  "idade_horas": 0.5,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -161,9 +161,9 @@
       "dia": 0,
       "rotulo": "Hoje (D0)",
       "data_previsao": "2026-12-27",
-      "ultima_atualizacao_utc": "2026-12-27T17:01:00Z",
-      "ultima_atualizacao_brt": "27/12/2026 14:01 BRT",
-      "nruntimes": 4,
+      "ultima_atualizacao_utc": "2026-12-27T19:41:00Z",
+      "ultima_atualizacao_brt": "27/12/2026 16:41 BRT",
+      "nruntimes": 5,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -172,7 +172,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.09,
+          "indice_prob": 0.08,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -198,7 +198,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.09,
+            "indice_prob": 0.08,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -227,7 +227,7 @@
       "rio_das_ostras_municipal": {
         "cd_mun": "3304524",
         "nome": "Rio das Ostras",
-        "indice_prob": 0.01,
+        "indice_prob": 0.0,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -251,7 +251,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.06,
+        "indice_prob": 0.05,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -265,7 +265,7 @@
           "cd_mun": "3304524",
           "nome": "Rio das Ostras",
           "destaque": true,
-          "indice_prob": 0.01,
+          "indice_prob": 0.0,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -278,7 +278,7 @@
           "cd_mun": "3300209",
           "nome": "Araruama",
           "destaque": false,
-          "indice_prob": 0.06,
+          "indice_prob": 0.05,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -291,7 +291,7 @@
           "cd_mun": "3305505",
           "nome": "Saquarema",
           "destaque": false,
-          "indice_prob": 0.04,
+          "indice_prob": 0.03,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -397,9 +397,9 @@
       "dia": 1,
       "rotulo": "Amanhã (D+1)",
       "data_previsao": "2026-12-28",
-      "ultima_atualizacao_utc": "2026-12-27T16:47:00Z",
-      "ultima_atualizacao_brt": "27/12/2026 13:47 BRT",
-      "nruntimes": 18,
+      "ultima_atualizacao_utc": "2026-12-27T20:21:00Z",
+      "ultima_atualizacao_brt": "27/12/2026 17:21 BRT",
+      "nruntimes": 19,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -633,9 +633,9 @@
       "dia": 2,
       "rotulo": "Em 2 dias (D+2)",
       "data_previsao": "2026-12-29",
-      "ultima_atualizacao_utc": "2026-12-27T17:17:00Z",
-      "ultima_atualizacao_brt": "27/12/2026 14:17 BRT",
-      "nruntimes": 18,
+      "ultima_atualizacao_utc": "2026-12-27T21:11:00Z",
+      "ultima_atualizacao_brt": "27/12/2026 18:11 BRT",
+      "nruntimes": 19,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -812,8 +812,34 @@
           "prob_generalizados_pct": 0.0
         },
         {
+          "cd_mun": "3300258",
+          "nome": "Arraial do Cabo",
+          "destaque": false,
+          "indice_prob": 0.01,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
           "cd_mun": "3305208",
           "nome": "São Pedro da Aldeia",
+          "destaque": false,
+          "indice_prob": 0.01,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3301876",
+          "nome": "Iguaba Grande",
           "destaque": false,
           "indice_prob": 0.01,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
@@ -836,32 +862,6 @@
           "prob_pontuais_pct": 0.0,
           "prob_esparsos_pct": 0.0,
           "prob_generalizados_pct": 0.0
-        },
-        {
-          "cd_mun": "3300258",
-          "nome": "Arraial do Cabo",
-          "destaque": false,
-          "indice_prob": 0.0,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
-        },
-        {
-          "cd_mun": "3301876",
-          "nome": "Iguaba Grande",
-          "destaque": false,
-          "indice_prob": 0.0,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
         }
       ]
     },
@@ -869,9 +869,9 @@
       "dia": 3,
       "rotulo": "Em 3 dias (D+3)",
       "data_previsao": "2026-12-30",
-      "ultima_atualizacao_utc": "2026-12-27T16:27:00Z",
-      "ultima_atualizacao_brt": "27/12/2026 13:27 BRT",
-      "nruntimes": 7,
+      "ultima_atualizacao_utc": "2026-12-27T18:31:00Z",
+      "ultima_atualizacao_brt": "27/12/2026 15:31 BRT",
+      "nruntimes": 8,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -1118,6 +1118,6 @@
       "inmet_cor_destaque": null
     },
     "diferencas": [],
-    "resumo": "O GeoRisk (Extremamente baixo, índice 0.09) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.24 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
+    "resumo": "O GeoRisk (Extremamente baixo, índice 0.08) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.24 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
   }
 }
