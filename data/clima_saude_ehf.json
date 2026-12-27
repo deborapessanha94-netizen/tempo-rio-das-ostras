@@ -22,10 +22,10 @@
     "resolvido_em_utc": "2026-12-26T23:44:17.600Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-26T23:46:44Z",
-  "atualizado_em_brt": "26/12/2026 20:46 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-26T23:46:44Z",
-  "idade_horas": 0.0,
+  "atualizado_em_utc": "2026-12-27T00:08:06Z",
+  "atualizado_em_brt": "26/12/2026 21:08 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-27T00:08:06Z",
+  "idade_horas": 0.4,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -55,7 +55,7 @@
     "tmean_c": 30.45,
     "tmax_c": 36.7,
     "regime": "operacional",
-    "eh_hoje_painel": true,
+    "eh_hoje_painel": false,
     "eh_previsao": true
   },
   "proximos_dias": [
@@ -74,16 +74,16 @@
       "tmean_c": 30.45,
       "tmax_c": 36.7,
       "regime": "operacional",
-      "eh_hoje_painel": true,
+      "eh_hoje_painel": false,
       "eh_previsao": true
     },
     {
       "data_iso": "2026-12-27",
       "data_br": "27/12/2026",
       "ehf": 2.13,
-      "ratio_ehf99": 0.228,
-      "ehi_sig": null,
-      "ehi_accl": null,
+      "ratio_ehf99": 0.368,
+      "ehi_sig": 0.73,
+      "ehi_accl": 2.91,
       "severidade_codigo": "Normal",
       "severidade_label": "Sem excesso",
       "severidade_cor": "#D6EDC4",
@@ -92,7 +92,7 @@
       "tmean_c": 30.4,
       "tmax_c": 37.7,
       "regime": "operacional",
-      "eh_hoje_painel": false,
+      "eh_hoje_painel": true,
       "eh_previsao": true
     },
     {
@@ -288,8 +288,8 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 41.9,
-    "sensacao_termica_prox_max_c": 47.8,
+    "sensacao_termica_hoje_max_c": 42.6,
+    "sensacao_termica_prox_max_c": 47.7,
     "cor_nivel_hoje": "Calor 3 — Persistência de Calor",
     "avisos_onda_calor_inmet": [
       "Onda de Calor (Grande Perigo)"
@@ -297,11 +297,11 @@
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
       "t30d_estacoes_media_c": 26.2,
-      "t3d_media_c": 29.8,
+      "t3d_media_c": 30.0,
       "tmax_3d_media_c": 36.0
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 42°C (Calor 3 — Persistência de Calor) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 26/12/2026 (EHF 4.86, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
+    "texto": "Hoje a sensação térmica/IC local chega a 43°C (Calor 3 — Persistência de Calor) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 26/12/2026 (EHF 4.86, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-26T23:46:44Z",
-    "ultima_verificacao_brt": "26/12/2026 20:46 BRT",
+    "ultima_verificacao_utc": "2026-12-27T00:08:06Z",
+    "ultima_verificacao_brt": "26/12/2026 21:08 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,

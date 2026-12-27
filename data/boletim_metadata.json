@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "26/12 (Sábado) a 02/01 (Sábado)",
-  "emissao": "26/12/2026 às 20:51h",
-  "emissao_iso": "2026-12-26T20:51:20-03:00",
-  "generation_epoch_ms": 1798329080707,
-  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.30 m. Alerta Vermelho de Onda de Calor do INMET (nº 56826) vigente hoje com temperaturas muito acima da média e risco de calor extremo à saúde. Acumulado total de chuva previsto para os próximos 4 dias: 0.3 mm (e 1.4 mm nos 8 dias), com máxima alcançando 38°C.",
+  "emissao": "26/12/2026 às 21:13h",
+  "emissao_iso": "2026-12-26T21:13:12-03:00",
+  "generation_epoch_ms": 1798330392128,
+  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.30 m. Alerta Vermelho de Onda de Calor do INMET (nº 56826) vigente hoje com temperaturas muito acima da média e risco de calor extremo à saúde. Acumulado total de chuva previsto para os próximos 4 dias: 0.3 mm (e 1.4 mm nos 8 dias), com máxima alcançando 39°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "CONDIÇÕES REGULARES • SEM ALERTAS SEVEROS",
     "status_geral_cor": "info",
     "tem_alerta_severo": false,
     "tem_alerta_hoje": false,
-    "atualizacao_hora": "26/12/2026 às 20:56h",
+    "atualizacao_hora": "26/12/2026 às 21:18h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -401,7 +401,7 @@
           "rajada_faixa": "Até 40 km/h",
           "rajada_pico_modelado_kmh": 39.8,
           "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
-          "direcao_pico": "Leste-Sudeste (ESE)",
+          "direcao_pico": "Leste (E)",
           "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
           "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
           "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -587,9 +587,9 @@
     "sintese_tecnica_precisao": "Sem alertas meteorológicos severos para o município no momento. Volume diário médio projetado hoje em 0.0 mm e rajadas Até 43 km/h."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "26/12/2026 às 20:51h",
-    "emissao_iso": "2026-12-26T20:51:20-03:00",
-    "generation_epoch_ms": 1798329080707,
+    "emissao": "26/12/2026 às 21:13h",
+    "emissao_iso": "2026-12-26T21:13:12-03:00",
+    "generation_epoch_ms": 1798330392128,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Satélite GOES-19 SE, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
       "media_mm": 0.0,
@@ -3682,17 +3682,17 @@
       },
       "cached_fallback": true,
       "status_coleta": "degraded_cache",
-      "ultima_tentativa_utc": "2026-12-26T23:55:01Z",
-      "ultima_tentativa_brt": "26/12/2026 20:54 BRT",
+      "ultima_tentativa_utc": "2026-12-27T00:17:06Z",
+      "ultima_tentativa_brt": "26/12/2026 21:17 BRT",
       "erro_coleta": "HTTP Error 403: Forbidden",
-      "idade_horas": 188.6,
+      "idade_horas": 189.0,
       "desatualizado": true
     },
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-26T23:56:12Z",
-      "captura_brt": "2026-12-26 20:56",
+      "captura_utc": "2026-12-27T00:18:14Z",
+      "captura_brt": "2026-12-26 21:18",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -3710,7 +3710,7 @@
       "status_coleta": "degraded_cache",
       "horario_imagem_utc": "2026-12-26T20:10:00Z",
       "horario_imagem_brt": "26/12/2026 17:10 BRT",
-      "idade_minutos": 210.0,
+      "idade_minutos": 231.9,
       "desatualizado": true,
       "observacao_atual_valida": false,
       "nebulosidade_local": "poucas nuvens / aberto",
@@ -3720,15 +3720,15 @@
       "tendencia_topos_60m": "estavel",
       "umidade_media_troposfera": "baixa",
       "comparacao_modelos_1_3h": "indisponivel_cache_antigo",
-      "texto_resumo": "Coleta do satélite GOES-19/INMET temporariamente indisponível (IV: HTTP Error 403: Forbidden; VP: HTTP Error 403: Forbidden; TN: HTTP Error 403: Forbidden; VA: HTT). Mantida a última imagem válida em cache (~3h 30min), sem uso como nowcast imediato."
+      "texto_resumo": "Coleta do satélite GOES-19/INMET temporariamente indisponível (IV: HTTP Error 403: Forbidden; TN: HTTP Error 403: Forbidden; VP: HTTP Error 403: Forbidden; VA: HTT). Mantida a última imagem válida em cache (~3h 52min), sem uso como nowcast imediato."
     },
     "satelite_dsat_cptec": {
       "fonte": "DSAT / CPTEC-INPE (GOES-19)",
       "status_coleta": "ok",
       "rota_usada": "direto",
-      "horario_imagem_utc": "2026-12-26T23:30:00Z",
-      "horario_imagem_brt": "26/12/2026 20:30 BRT",
-      "idade_minutos": 10.1,
+      "horario_imagem_utc": "2026-12-27T00:00:00Z",
+      "horario_imagem_brt": "26/12/2026 21:00 BRT",
+      "idade_minutos": 2.0,
       "desatualizado": false,
       "hidroestimador_ro_mm_h": 0.0,
       "hidroestimador_25km_max_mm_h": 0.0,
@@ -3740,7 +3740,7 @@
       "fonte": "INPE — Programa Queimadas (BDQueimadas / Risco de Fogo)",
       "status_coleta": "ok",
       "desatualizado": false,
-      "ultima_atualizacao_fonte_brt": "26/12/2026 20:40 BRT",
+      "ultima_atualizacao_fonte_brt": "26/12/2026 21:00 BRT",
       "focos_24h_cidade": 0,
       "focos_24h_raio_50km": 0,
       "focos_48h_raio_50km": 0,
@@ -3752,9 +3752,9 @@
     "cemaden_georisk": {
       "fonte": "CEMADEN / MCTI — GeoRisk (Sistema de Previsão de Riscos de Deslizamentos)",
       "status_coleta": "ok",
-      "emissao_grade_utc": "2026-12-26T23:11:00Z",
-      "emissao_grade_brt": "26/12/2026 20:11 BRT",
-      "idade_horas": 0.5,
+      "emissao_grade_utc": "2026-12-26T23:41:00Z",
+      "emissao_grade_brt": "26/12/2026 20:41 BRT",
+      "idade_horas": 0.4,
       "desatualizado": false,
       "d0_hex_max": {
         "cd_hex": "6071",
@@ -3804,7 +3804,7 @@
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-26T20:56:12-03:00",
+      "atualizado_em": "2026-12-26T21:18:14-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -3874,6 +3874,7 @@
       },
       "prob_p05_pct": {
         "2026-12-27": 29,
+        "2026-12-28": 5,
         "2026-12-29": 5
       },
       "probabilistico_nowcast": {
@@ -3963,7 +3964,7 @@
         "carta_atual_arquivo": "INMET_2026122612.png",
         "carta_atual_horario": "26/12 12 UTC",
         "carta_atual_emitida_utc": "2026-12-26T12:00:00+00:00",
-        "idade_horas": 11.9,
+        "idade_horas": 12.3,
         "desatualizada": false,
         "desatualizada_24h": false,
         "frente_fria_ativa_rj_delta": false,
@@ -4193,6 +4194,11 @@
           {
             "via": "direto",
             "host": "www.marinha.mil.br",
+            "resultado": "HTTP 404"
+          },
+          {
+            "via": "direto",
+            "host": "www.marinha.mil.br",
             "resultado": "ok"
           },
           {
@@ -4201,12 +4207,12 @@
             "resultado": "ok"
           }
         ],
-        "atualizado_em_utc": "2026-12-26T23:54:48Z",
-        "atualizado_em_brt": "26/12/2026 20:54 BRT",
+        "atualizado_em_utc": "2026-12-27T00:16:48Z",
+        "atualizado_em_brt": "26/12/2026 21:16 BRT",
         "horario_carta_atual_utc": "2026-12-26T12:00:00Z",
         "horario_carta_atual_brt": "26/12/2026 09:00 BRT",
         "horario_carta_atual_rotulo": "26/12 12 UTC",
-        "idade_horas": 11.9,
+        "idade_horas": 12.3,
         "desatualizada": false,
         "carta_atual": {
           "ordem": 1,
@@ -4220,7 +4226,7 @@
           "hora_utc": "12 UTC",
           "horario_utc": "2026-12-26T12:00:00Z",
           "horario_brt": "26/12/2026 09:00 BRT",
-          "idade_horas": 11.9,
+          "idade_horas": 12.3,
           "desatualizada": false,
           "dimensoes_px": "1500x2219",
           "tamanho_bytes": 161522,
@@ -4332,7 +4338,7 @@
           "hora_utc": "00 UTC",
           "horario_utc": "2026-12-26T00:00:00Z",
           "horario_brt": "25/12/2026 21:00 BRT",
-          "idade_horas": 23.9,
+          "idade_horas": 24.3,
           "desatualizada": true,
           "dimensoes_px": "1500x2219",
           "tamanho_bytes": 163088,
@@ -4462,8 +4468,8 @@
           "chm_horario": "26/12 12 UTC",
           "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
           "chm_emitida_utc": "2026-12-26T12:00:00Z",
-          "inmet_idade_horas": 11.9,
-          "chm_idade_horas": 11.9,
+          "inmet_idade_horas": 12.3,
+          "chm_idade_horas": 12.3,
           "inmet_desatualizada": false,
           "chm_desatualizada": false,
           "defasagem_ciclos_horas": 0.0,
@@ -4485,8 +4491,8 @@
         "chm_horario": "26/12 12 UTC",
         "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
         "chm_emitida_utc": "2026-12-26T12:00:00Z",
-        "inmet_idade_horas": 11.9,
-        "chm_idade_horas": 11.9,
+        "inmet_idade_horas": 12.3,
+        "chm_idade_horas": 12.3,
         "inmet_desatualizada": false,
         "chm_desatualizada": false,
         "defasagem_ciclos_horas": 0.0,
@@ -4518,15 +4524,15 @@
           "rotulo": "Divergência / Atenção no mar (prioridade ao CHM)",
           "referencias": {
             "avisos_delta_ativos": 0,
-            "open_meteo_onda_24h_min_m": 0.82,
-            "open_meteo_onda_24h_max_m": 1.26,
+            "open_meteo_onda_24h_min_m": 0.84,
+            "open_meteo_onda_24h_max_m": 1.2,
             "boletim_vento_max_kmh": null,
             "boletim_rajada_max_kmh": null
           },
           "divergencias": [
-            "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 2.0 m × Open-Meteo Marine 0.8–1.3 m)."
+            "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 2.0 m × Open-Meteo Marine 0.8–1.2 m)."
           ],
-          "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 2.0 m × Open-Meteo Marine 0.8–1.3 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
+          "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 2.0 m × Open-Meteo Marine 0.8–1.2 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
         }
       }
     },
@@ -4546,9 +4552,9 @@
       "atualizado_em": "2026-12-22T00:39:23-03:00",
       "horario_dado_utc": "2026-12-22T03:39:23Z",
       "horario_dado_brt": "22/12/2026 00:39 BRT",
-      "coletado_em_utc": "2026-12-26T23:55:44Z",
-      "coletado_em_brt": "26/12/2026 20:55 BRT",
-      "idade_minutos": 6976.4,
+      "coletado_em_utc": "2026-12-27T00:17:45Z",
+      "coletado_em_brt": "26/12/2026 21:17 BRT",
+      "idade_minutos": 6998.4,
       "validade_minutos": 120.0,
       "rota_usada": null,
       "erro_coleta": "direto: <urlopen error timed out> | proxy: The read operation timed out",
@@ -4967,7 +4973,7 @@
         "dir": "NNE"
       },
       "2026-12-26T15": {
-        "vel_kmh": 17.4,
+        "vel_kmh": 17.5,
         "rajada_kmh": 29.6,
         "dir_graus": 45.6,
         "dir": "NE"
@@ -4979,63 +4985,63 @@
         "dir": "NE"
       },
       "2026-12-26T17": {
-        "vel_kmh": 18.8,
+        "vel_kmh": 18.9,
         "rajada_kmh": 34.8,
-        "dir_graus": 52.7,
+        "dir_graus": 51.5,
         "dir": "NE"
       },
       "2026-12-26T18": {
-        "vel_kmh": 19.0,
+        "vel_kmh": 19.1,
         "rajada_kmh": 36.3,
-        "dir_graus": 55.3,
+        "dir_graus": 54.5,
         "dir": "NE"
       },
       "2026-12-26T19": {
-        "vel_kmh": 19.3,
+        "vel_kmh": 19.6,
         "rajada_kmh": 36.6,
-        "dir_graus": 50.0,
+        "dir_graus": 48.1,
         "dir": "NE"
       },
       "2026-12-26T20": {
-        "vel_kmh": 19.1,
+        "vel_kmh": 19.3,
         "rajada_kmh": 39.9,
-        "dir_graus": 38.5,
+        "dir_graus": 37.7,
         "dir": "NE"
       },
       "2026-12-26T21": {
-        "vel_kmh": 16.9,
+        "vel_kmh": 17.0,
         "rajada_kmh": 37.8,
         "dir_graus": 35.3,
         "dir": "NE"
       },
       "2026-12-26T22": {
-        "vel_kmh": 15.7,
+        "vel_kmh": 15.8,
         "rajada_kmh": 33.8,
-        "dir_graus": 37.2,
+        "dir_graus": 36.8,
         "dir": "NE"
       },
       "2026-12-26T23": {
-        "vel_kmh": 14.5,
+        "vel_kmh": 14.6,
         "rajada_kmh": 26.8,
-        "dir_graus": 36.3,
+        "dir_graus": 35.9,
         "dir": "NE"
       },
       "2026-12-27T00": {
-        "vel_kmh": 13.1,
+        "vel_kmh": 13.3,
         "rajada_kmh": 23.7,
-        "dir_graus": 37.0,
+        "dir_graus": 36.2,
         "dir": "NE"
       },
       "2026-12-27T01": {
-        "vel_kmh": 12.2,
+        "vel_kmh": 12.6,
         "rajada_kmh": 19.8,
-        "dir_graus": 38.6,
+        "dir_graus": 37.4,
         "dir": "NE"
       },
       "2026-12-27T02": {
-        "vel_kmh": 11.6,
+        "vel_kmh": 11.8,
         "rajada_kmh": 17.0,
-        "dir_graus": 38.6,
+        "dir_graus": 37.8,
         "dir": "NE"
       },
       "2026-12-27T03": {
@@ -5051,9 +5057,9 @@
         "dir": "NNE"
       },
       "2026-12-27T05": {
-        "vel_kmh": 9.8,
+        "vel_kmh": 9.5,
         "rajada_kmh": 13.7,
-        "dir_graus": 26.7,
+        "dir_graus": 27.9,
         "dir": "NNE"
       },
       "2026-12-27T06": {
@@ -5063,141 +5069,141 @@
         "dir": "NNE"
       },
       "2026-12-27T07": {
-        "vel_kmh": 10.6,
+        "vel_kmh": 10.3,
         "rajada_kmh": 15.3,
-        "dir_graus": 21.5,
+        "dir_graus": 25.1,
         "dir": "NNE"
       },
       "2026-12-27T08": {
-        "vel_kmh": 9.6,
+        "vel_kmh": 9.4,
         "rajada_kmh": 15.8,
-        "dir_graus": 40.9,
+        "dir_graus": 50.8,
         "dir": "NE"
       },
       "2026-12-27T09": {
         "vel_kmh": 8.9,
         "rajada_kmh": 15.3,
-        "dir_graus": 70.9,
+        "dir_graus": 69.1,
         "dir": "ENE"
       },
       "2026-12-27T10": {
         "vel_kmh": 7.8,
         "rajada_kmh": 18.3,
-        "dir_graus": 35.5,
+        "dir_graus": 40.0,
         "dir": "NE"
       },
       "2026-12-27T11": {
-        "vel_kmh": 8.2,
+        "vel_kmh": 8.1,
         "rajada_kmh": 19.3,
-        "dir_graus": 59.5,
+        "dir_graus": 66.3,
         "dir": "ENE"
       },
       "2026-12-27T12": {
         "vel_kmh": 10.5,
         "rajada_kmh": 16.9,
-        "dir_graus": 76.5,
-        "dir": "ENE"
+        "dir_graus": 79.0,
+        "dir": "E"
       },
       "2026-12-27T13": {
         "vel_kmh": 12.5,
         "rajada_kmh": 20.6,
-        "dir_graus": 97.2,
+        "dir_graus": 98.4,
         "dir": "E"
       },
       "2026-12-27T14": {
-        "vel_kmh": 15.5,
+        "vel_kmh": 15.3,
         "rajada_kmh": 27.2,
-        "dir_graus": 110.4,
+        "dir_graus": 108.9,
         "dir": "ESE"
       },
       "2026-12-27T15": {
-        "vel_kmh": 15.3,
+        "vel_kmh": 15.0,
         "rajada_kmh": 28.8,
-        "dir_graus": 114.9,
+        "dir_graus": 110.9,
         "dir": "ESE"
       },
       "2026-12-27T16": {
-        "vel_kmh": 13.0,
+        "vel_kmh": 13.1,
         "rajada_kmh": 25.4,
-        "dir_graus": 114.0,
+        "dir_graus": 115.6,
         "dir": "ESE"
       },
       "2026-12-27T17": {
-        "vel_kmh": 10.3,
+        "vel_kmh": 10.5,
         "rajada_kmh": 18.9,
-        "dir_graus": 119.6,
-        "dir": "ESE"
+        "dir_graus": 124.5,
+        "dir": "SE"
       },
       "2026-12-27T18": {
-        "vel_kmh": 7.7,
+        "vel_kmh": 8.1,
         "rajada_kmh": 14.9,
-        "dir_graus": 130.1,
+        "dir_graus": 134.3,
         "dir": "SE"
       },
       "2026-12-27T19": {
-        "vel_kmh": 5.4,
+        "vel_kmh": 5.5,
         "rajada_kmh": 7.3,
-        "dir_graus": 145.1,
+        "dir_graus": 144.8,
         "dir": "SE"
       },
       "2026-12-27T20": {
-        "vel_kmh": 5.3,
-        "rajada_kmh": 7.4,
-        "dir_graus": 128.0,
+        "vel_kmh": 6.2,
+        "rajada_kmh": 7.5,
+        "dir_graus": 128.4,
         "dir": "SE"
       },
       "2026-12-27T21": {
-        "vel_kmh": 5.5,
+        "vel_kmh": 6.0,
         "rajada_kmh": 9.0,
-        "dir_graus": 118.6,
+        "dir_graus": 117.7,
         "dir": "ESE"
       },
       "2026-12-27T22": {
-        "vel_kmh": 5.4,
+        "vel_kmh": 5.3,
         "rajada_kmh": 10.1,
-        "dir_graus": 91.5,
+        "dir_graus": 91.0,
         "dir": "E"
       },
       "2026-12-27T23": {
-        "vel_kmh": 4.4,
+        "vel_kmh": 4.2,
         "rajada_kmh": 9.0,
-        "dir_graus": 156.3,
+        "dir_graus": 163.6,
         "dir": "SSE"
       },
       "2026-12-28T00": {
-        "vel_kmh": 3.9,
+        "vel_kmh": 3.7,
         "rajada_kmh": 7.2,
-        "dir_graus": 190.8,
-        "dir": "S"
+        "dir_graus": 196.1,
+        "dir": "SSW"
       },
       "2026-12-28T01": {
         "vel_kmh": 3.1,
         "rajada_kmh": 7.0,
-        "dir_graus": 206.4,
+        "dir_graus": 208.6,
         "dir": "SSW"
       },
       "2026-12-28T02": {
-        "vel_kmh": 3.2,
+        "vel_kmh": 3.1,
         "rajada_kmh": 6.2,
-        "dir_graus": 201.2,
+        "dir_graus": 208.6,
         "dir": "SSW"
       },
       "2026-12-28T03": {
-        "vel_kmh": 2.9,
+        "vel_kmh": 2.8,
         "rajada_kmh": 6.0,
-        "dir_graus": 193.9,
+        "dir_graus": 195.7,
         "dir": "SSW"
       },
       "2026-12-28T04": {
-        "vel_kmh": 2.4,
+        "vel_kmh": 2.1,
         "rajada_kmh": 5.0,
         "dir_graus": 170.4,
         "dir": "S"
       },
       "2026-12-28T05": {
-        "vel_kmh": 2.0,
+        "vel_kmh": 2.1,
         "rajada_kmh": 2.9,
-        "dir_graus": 242.5,
+        "dir_graus": 255.9,
         "dir": "WSW"
       },
       "2026-12-28T06": {
@@ -5207,141 +5213,141 @@
         "dir": "W"
       },
       "2026-12-28T07": {
-        "vel_kmh": 2.7,
+        "vel_kmh": 2.9,
         "rajada_kmh": 6.5,
-        "dir_graus": 229.4,
+        "dir_graus": 226.2,
         "dir": "SW"
       },
       "2026-12-28T08": {
-        "vel_kmh": 4.3,
+        "vel_kmh": 4.5,
         "rajada_kmh": 10.2,
-        "dir_graus": 208.6,
-        "dir": "SSW"
+        "dir_graus": 217.0,
+        "dir": "SW"
       },
       "2026-12-28T09": {
-        "vel_kmh": 5.7,
+        "vel_kmh": 4.9,
         "rajada_kmh": 13.3,
-        "dir_graus": 172.5,
-        "dir": "S"
+        "dir_graus": 198.3,
+        "dir": "SSW"
       },
       "2026-12-28T10": {
         "vel_kmh": 7.9,
         "rajada_kmh": 14.3,
-        "dir_graus": 126.6,
+        "dir_graus": 127.1,
         "dir": "SE"
       },
       "2026-12-28T11": {
-        "vel_kmh": 11.0,
+        "vel_kmh": 11.2,
         "rajada_kmh": 20.3,
-        "dir_graus": 113.1,
+        "dir_graus": 115.2,
         "dir": "ESE"
       },
       "2026-12-28T12": {
         "vel_kmh": 13.6,
         "rajada_kmh": 26.0,
-        "dir_graus": 106.8,
+        "dir_graus": 106.4,
         "dir": "ESE"
       },
       "2026-12-28T13": {
-        "vel_kmh": 14.6,
+        "vel_kmh": 14.5,
         "rajada_kmh": 26.8,
-        "dir_graus": 104.6,
+        "dir_graus": 102.2,
         "dir": "ESE"
       },
       "2026-12-28T14": {
-        "vel_kmh": 15.5,
+        "vel_kmh": 15.4,
         "rajada_kmh": 26.7,
-        "dir_graus": 103.7,
-        "dir": "ESE"
+        "dir_graus": 100.1,
+        "dir": "E"
       },
       "2026-12-28T15": {
         "vel_kmh": 15.2,
         "rajada_kmh": 26.4,
-        "dir_graus": 98.3,
+        "dir_graus": 95.4,
         "dir": "E"
       },
       "2026-12-28T16": {
         "vel_kmh": 13.1,
         "rajada_kmh": 25.7,
-        "dir_graus": 93.9,
+        "dir_graus": 91.1,
         "dir": "E"
       },
       "2026-12-28T17": {
-        "vel_kmh": 11.6,
+        "vel_kmh": 11.5,
         "rajada_kmh": 21.4,
-        "dir_graus": 86.8,
+        "dir_graus": 82.8,
         "dir": "E"
       },
       "2026-12-28T18": {
         "vel_kmh": 10.9,
         "rajada_kmh": 17.1,
-        "dir_graus": 79.9,
-        "dir": "E"
+        "dir_graus": 78.7,
+        "dir": "ENE"
       },
       "2026-12-28T19": {
-        "vel_kmh": 10.6,
+        "vel_kmh": 10.7,
         "rajada_kmh": 14.2,
-        "dir_graus": 79.4,
-        "dir": "E"
+        "dir_graus": 76.2,
+        "dir": "ENE"
       },
       "2026-12-28T20": {
-        "vel_kmh": 11.2,
+        "vel_kmh": 11.5,
         "rajada_kmh": 14.7,
-        "dir_graus": 70.9,
+        "dir_graus": 66.9,
         "dir": "ENE"
       },
       "2026-12-28T21": {
-        "vel_kmh": 11.7,
+        "vel_kmh": 12.1,
         "rajada_kmh": 16.2,
-        "dir_graus": 59.3,
-        "dir": "ENE"
+        "dir_graus": 54.9,
+        "dir": "NE"
       },
       "2026-12-28T22": {
-        "vel_kmh": 12.9,
+        "vel_kmh": 13.0,
         "rajada_kmh": 19.9,
-        "dir_graus": 52.1,
+        "dir_graus": 50.5,
         "dir": "NE"
       },
       "2026-12-28T23": {
-        "vel_kmh": 13.4,
+        "vel_kmh": 13.6,
         "rajada_kmh": 22.9,
-        "dir_graus": 48.4,
+        "dir_graus": 47.1,
         "dir": "NE"
       },
       "2026-12-29T00": {
         "vel_kmh": 13.2,
         "rajada_kmh": 23.7,
-        "dir_graus": 45.2,
+        "dir_graus": 44.8,
         "dir": "NE"
       },
       "2026-12-29T01": {
-        "vel_kmh": 12.8,
+        "vel_kmh": 12.9,
         "rajada_kmh": 22.9,
-        "dir_graus": 45.3,
+        "dir_graus": 44.9,
         "dir": "NE"
       },
       "2026-12-29T02": {
-        "vel_kmh": 13.2,
+        "vel_kmh": 13.1,
         "rajada_kmh": 23.8,
-        "dir_graus": 45.3,
+        "dir_graus": 46.1,
         "dir": "NE"
       },
       "2026-12-29T03": {
-        "vel_kmh": 14.2,
+        "vel_kmh": 13.8,
         "rajada_kmh": 25.6,
-        "dir_graus": 44.7,
+        "dir_graus": 46.3,
         "dir": "NE"
       },
       "2026-12-29T04": {
-        "vel_kmh": 14.9,
+        "vel_kmh": 14.6,
         "rajada_kmh": 33.6,
-        "dir_graus": 40.7,
+        "dir_graus": 42.3,
         "dir": "NE"
       },
       "2026-12-29T05": {
-        "vel_kmh": 15.2,
+        "vel_kmh": 15.1,
         "rajada_kmh": 35.2,
-        "dir_graus": 37.5,
+        "dir_graus": 37.9,
         "dir": "NE"
       },
       "2026-12-29T06": {
@@ -5351,81 +5357,81 @@
         "dir": "NE"
       },
       "2026-12-29T07": {
-        "vel_kmh": 18.3,
+        "vel_kmh": 18.0,
         "rajada_kmh": 44.0,
-        "dir_graus": 37.1,
+        "dir_graus": 38.3,
         "dir": "NE"
       },
       "2026-12-29T08": {
-        "vel_kmh": 19.4,
+        "vel_kmh": 18.9,
         "rajada_kmh": 46.3,
-        "dir_graus": 37.3,
+        "dir_graus": 38.9,
         "dir": "NE"
       },
       "2026-12-29T09": {
-        "vel_kmh": 19.4,
+        "vel_kmh": 19.0,
         "rajada_kmh": 45.6,
-        "dir_graus": 41.0,
+        "dir_graus": 42.6,
         "dir": "NE"
       },
       "2026-12-29T10": {
-        "vel_kmh": 19.0,
+        "vel_kmh": 18.8,
         "rajada_kmh": 43.4,
-        "dir_graus": 48.4,
+        "dir_graus": 49.2,
         "dir": "NE"
       },
       "2026-12-29T11": {
-        "vel_kmh": 19.0,
+        "vel_kmh": 18.9,
         "rajada_kmh": 41.6,
         "dir_graus": 57.5,
         "dir": "ENE"
       },
       "2026-12-29T12": {
-        "vel_kmh": 19.7,
+        "vel_kmh": 19.8,
         "rajada_kmh": 39.7,
-        "dir_graus": 66.0,
+        "dir_graus": 64.8,
         "dir": "ENE"
       },
       "2026-12-29T13": {
-        "vel_kmh": 22.5,
+        "vel_kmh": 22.6,
         "rajada_kmh": 39.1,
-        "dir_graus": 72.6,
+        "dir_graus": 71.8,
         "dir": "ENE"
       },
       "2026-12-29T14": {
         "vel_kmh": 24.3,
         "rajada_kmh": 43.2,
-        "dir_graus": 75.2,
+        "dir_graus": 74.8,
         "dir": "ENE"
       },
       "2026-12-29T15": {
         "vel_kmh": 25.5,
         "rajada_kmh": 46.1,
-        "dir_graus": 76.4,
+        "dir_graus": 75.6,
         "dir": "ENE"
       },
       "2026-12-29T16": {
         "vel_kmh": 26.3,
         "rajada_kmh": 47.5,
-        "dir_graus": 74.7,
+        "dir_graus": 74.3,
         "dir": "ENE"
       },
       "2026-12-29T17": {
-        "vel_kmh": 25.9,
+        "vel_kmh": 26.0,
         "rajada_kmh": 47.1,
-        "dir_graus": 68.6,
+        "dir_graus": 67.9,
         "dir": "ENE"
       },
       "2026-12-29T18": {
-        "vel_kmh": 24.3,
+        "vel_kmh": 24.4,
         "rajada_kmh": 46.7,
-        "dir_graus": 58.4,
+        "dir_graus": 57.6,
         "dir": "ENE"
       },
       "2026-12-29T19": {
-        "vel_kmh": 22.4,
+        "vel_kmh": 22.5,
         "rajada_kmh": 45.0,
-        "dir_graus": 46.8,
+        "dir_graus": 46.4,
         "dir": "NE"
       },
       "2026-12-29T20": {
@@ -5437,13 +5443,13 @@
       "2026-12-29T21": {
         "vel_kmh": 21.2,
         "rajada_kmh": 45.8,
-        "dir_graus": 39.4,
+        "dir_graus": 39.0,
         "dir": "NE"
       },
       "2026-12-29T22": {
-        "vel_kmh": 20.3,
+        "vel_kmh": 20.2,
         "rajada_kmh": 45.6,
-        "dir_graus": 36.9,
+        "dir_graus": 37.3,
         "dir": "NE"
       },
       "2026-12-29T23": {
@@ -5459,27 +5465,27 @@
         "dir": "NE"
       },
       "2026-12-30T01": {
-        "vel_kmh": 18.7,
+        "vel_kmh": 18.9,
         "rajada_kmh": 44.3,
-        "dir_graus": 38.8,
+        "dir_graus": 38.4,
         "dir": "NE"
       },
       "2026-12-30T02": {
-        "vel_kmh": 18.7,
+        "vel_kmh": 18.9,
         "rajada_kmh": 43.9,
-        "dir_graus": 39.5,
+        "dir_graus": 39.1,
         "dir": "NE"
       },
       "2026-12-30T03": {
-        "vel_kmh": 18.8,
+        "vel_kmh": 18.9,
         "rajada_kmh": 43.8,
-        "dir_graus": 40.3,
+        "dir_graus": 39.5,
         "dir": "NE"
       },
       "2026-12-30T04": {
-        "vel_kmh": 18.7,
+        "vel_kmh": 18.9,
         "rajada_kmh": 43.3,
-        "dir_graus": 39.9,
+        "dir_graus": 39.5,
         "dir": "NE"
       },
       "2026-12-30T05": {
@@ -5489,21 +5495,21 @@
         "dir": "NE"
       },
       "2026-12-30T06": {
-        "vel_kmh": 18.7,
+        "vel_kmh": 18.6,
         "rajada_kmh": 42.6,
-        "dir_graus": 39.4,
+        "dir_graus": 40.2,
         "dir": "NE"
       },
       "2026-12-30T07": {
-        "vel_kmh": 19.1,
+        "vel_kmh": 18.9,
         "rajada_kmh": 43.4,
-        "dir_graus": 39.9,
+        "dir_graus": 40.7,
         "dir": "NE"
       },
       "2026-12-30T08": {
-        "vel_kmh": 20.1,
+        "vel_kmh": 20.0,
         "rajada_kmh": 42.8,
-        "dir_graus": 40.2,
+        "dir_graus": 41.0,
         "dir": "NE"
       },
       "2026-12-30T09": {
@@ -5513,51 +5519,51 @@
         "dir": "NE"
       },
       "2026-12-30T10": {
-        "vel_kmh": 20.0,
+        "vel_kmh": 20.1,
         "rajada_kmh": 42.1,
-        "dir_graus": 40.2,
+        "dir_graus": 39.8,
         "dir": "NE"
       },
       "2026-12-30T11": {
-        "vel_kmh": 20.2,
+        "vel_kmh": 20.5,
         "rajada_kmh": 42.2,
-        "dir_graus": 40.4,
+        "dir_graus": 39.6,
         "dir": "NE"
       },
       "2026-12-30T12": {
-        "vel_kmh": 21.5,
+        "vel_kmh": 21.8,
         "rajada_kmh": 42.4,
-        "dir_graus": 43.4,
+        "dir_graus": 42.6,
         "dir": "NE"
       },
       "2026-12-30T13": {
-        "vel_kmh": 22.3,
+        "vel_kmh": 22.5,
         "rajada_kmh": 42.3,
-        "dir_graus": 51.6,
+        "dir_graus": 50.4,
         "dir": "NE"
       },
       "2026-12-30T14": {
-        "vel_kmh": 23.3,
+        "vel_kmh": 23.4,
         "rajada_kmh": 43.3,
-        "dir_graus": 60.7,
+        "dir_graus": 59.5,
         "dir": "ENE"
       },
       "2026-12-30T15": {
-        "vel_kmh": 24.3,
+        "vel_kmh": 24.4,
         "rajada_kmh": 44.2,
-        "dir_graus": 66.0,
+        "dir_graus": 65.2,
         "dir": "ENE"
       },
       "2026-12-30T16": {
         "vel_kmh": 24.5,
         "rajada_kmh": 47.6,
-        "dir_graus": 64.4,
+        "dir_graus": 64.0,
         "dir": "ENE"
       },
       "2026-12-30T17": {
         "vel_kmh": 24.7,
         "rajada_kmh": 49.8,
-        "dir_graus": 58.4,
+        "dir_graus": 58.0,
         "dir": "ENE"
       },
       "2026-12-30T18": {
@@ -5585,112 +5591,112 @@
         "dir": "NE"
       },
       "2026-12-30T22": {
-        "vel_kmh": 20.3,
+        "vel_kmh": 20.2,
         "rajada_kmh": 46.7,
-        "dir_graus": 36.3,
+        "dir_graus": 36.7,
         "dir": "NE"
       },
       "2026-12-30T23": {
-        "vel_kmh": 19.7,
+        "vel_kmh": 19.3,
         "rajada_kmh": 46.9,
-        "dir_graus": 36.9,
+        "dir_graus": 37.7,
         "dir": "NE"
       },
       "2026-12-31T00": {
-        "vel_kmh": 19.6,
+        "vel_kmh": 19.1,
         "rajada_kmh": 46.9,
-        "dir_graus": 37.8,
+        "dir_graus": 38.6,
         "dir": "NE"
       },
       "2026-12-31T01": {
-        "vel_kmh": 19.4,
+        "vel_kmh": 18.9,
         "rajada_kmh": 46.7,
-        "dir_graus": 37.9,
-        "dir": "NE"
-      },
-      "2026-12-31T02": {
-        "vel_kmh": 19.2,
-        "rajada_kmh": 46.7,
-        "dir_graus": 39.3,
-        "dir": "NE"
-      },
-      "2026-12-31T03": {
-        "vel_kmh": 19.4,
-        "rajada_kmh": 46.7,
-        "dir_graus": 39.2,
-        "dir": "NE"
-      },
-      "2026-12-31T04": {
-        "vel_kmh": 19.3,
-        "rajada_kmh": 47.3,
         "dir_graus": 39.5,
         "dir": "NE"
       },
-      "2026-12-31T05": {
-        "vel_kmh": 19.0,
-        "rajada_kmh": 47.0,
-        "dir_graus": 39.4,
-        "dir": "NE"
-      },
-      "2026-12-31T06": {
-        "vel_kmh": 18.6,
-        "rajada_kmh": 46.5,
-        "dir_graus": 39.9,
-        "dir": "NE"
-      },
-      "2026-12-31T07": {
+      "2026-12-31T02": {
         "vel_kmh": 18.7,
-        "rajada_kmh": 45.3,
+        "rajada_kmh": 46.7,
+        "dir_graus": 40.6,
+        "dir": "NE"
+      },
+      "2026-12-31T03": {
+        "vel_kmh": 18.9,
+        "rajada_kmh": 46.7,
+        "dir_graus": 40.8,
+        "dir": "NE"
+      },
+      "2026-12-31T04": {
+        "vel_kmh": 18.8,
+        "rajada_kmh": 47.3,
+        "dir_graus": 40.7,
+        "dir": "NE"
+      },
+      "2026-12-31T05": {
+        "vel_kmh": 18.5,
+        "rajada_kmh": 47.0,
         "dir_graus": 41.1,
         "dir": "NE"
       },
+      "2026-12-31T06": {
+        "vel_kmh": 18.1,
+        "rajada_kmh": 46.5,
+        "dir_graus": 41.5,
+        "dir": "NE"
+      },
+      "2026-12-31T07": {
+        "vel_kmh": 18.3,
+        "rajada_kmh": 45.3,
+        "dir_graus": 42.7,
+        "dir": "NE"
+      },
       "2026-12-31T08": {
-        "vel_kmh": 19.1,
+        "vel_kmh": 18.7,
         "rajada_kmh": 42.4,
-        "dir_graus": 42.5,
+        "dir_graus": 44.1,
         "dir": "NE"
       },
       "2026-12-31T09": {
-        "vel_kmh": 19.2,
+        "vel_kmh": 18.9,
         "rajada_kmh": 40.1,
-        "dir_graus": 43.4,
+        "dir_graus": 45.0,
         "dir": "NE"
       },
       "2026-12-31T10": {
-        "vel_kmh": 18.8,
+        "vel_kmh": 18.7,
         "rajada_kmh": 39.9,
-        "dir_graus": 43.8,
+        "dir_graus": 44.2,
         "dir": "NE"
       },
       "2026-12-31T11": {
-        "vel_kmh": 18.8,
+        "vel_kmh": 18.9,
         "rajada_kmh": 40.4,
-        "dir_graus": 42.9,
+        "dir_graus": 42.5,
         "dir": "NE"
       },
       "2026-12-31T12": {
-        "vel_kmh": 19.3,
+        "vel_kmh": 19.5,
         "rajada_kmh": 40.4,
-        "dir_graus": 43.4,
+        "dir_graus": 42.2,
         "dir": "NE"
       },
       "2026-12-31T13": {
-        "vel_kmh": 19.5,
+        "vel_kmh": 19.7,
         "rajada_kmh": 39.5,
-        "dir_graus": 45.7,
+        "dir_graus": 45.3,
         "dir": "NE"
       },
       "2026-12-31T14": {
-        "vel_kmh": 19.6,
+        "vel_kmh": 19.4,
         "rajada_kmh": 38.4,
-        "dir_graus": 50.1,
+        "dir_graus": 51.4,
         "dir": "NE"
       },
       "2026-12-31T15": {
-        "vel_kmh": 20.2,
+        "vel_kmh": 20.0,
         "rajada_kmh": 38.2,
-        "dir_graus": 55.5,
-        "dir": "NE"
+        "dir_graus": 57.5,
+        "dir": "ENE"
       },
       "2026-12-31T16": {
         "vel_kmh": 20.8,
@@ -5699,142 +5705,142 @@
         "dir": "NE"
       },
       "2026-12-31T17": {
-        "vel_kmh": 22.1,
+        "vel_kmh": 22.4,
         "rajada_kmh": 42.1,
-        "dir_graus": 59.4,
+        "dir_graus": 56.7,
         "dir": "ENE"
       },
       "2026-12-31T18": {
-        "vel_kmh": 22.3,
+        "vel_kmh": 22.8,
         "rajada_kmh": 42.3,
-        "dir_graus": 58.9,
-        "dir": "ENE"
+        "dir_graus": 55.7,
+        "dir": "NE"
       },
       "2026-12-31T19": {
-        "vel_kmh": 20.7,
+        "vel_kmh": 21.2,
         "rajada_kmh": 42.2,
-        "dir_graus": 53.0,
+        "dir_graus": 50.6,
         "dir": "NE"
       },
       "2026-12-31T20": {
-        "vel_kmh": 19.2,
+        "vel_kmh": 19.3,
         "rajada_kmh": 44.6,
-        "dir_graus": 42.5,
+        "dir_graus": 42.1,
         "dir": "NE"
       },
       "2026-12-31T21": {
-        "vel_kmh": 18.9,
+        "vel_kmh": 18.6,
         "rajada_kmh": 45.9,
-        "dir_graus": 34.9,
+        "dir_graus": 35.3,
         "dir": "NE"
       },
       "2026-12-31T22": {
-        "vel_kmh": 18.0,
+        "vel_kmh": 17.7,
         "rajada_kmh": 44.0,
-        "dir_graus": 34.8,
+        "dir_graus": 35.6,
         "dir": "NE"
       },
       "2026-12-31T23": {
-        "vel_kmh": 17.2,
+        "vel_kmh": 16.9,
         "rajada_kmh": 42.0,
-        "dir_graus": 37.6,
+        "dir_graus": 38.8,
         "dir": "NE"
       },
       "2027-01-01T00": {
-        "vel_kmh": 17.0,
+        "vel_kmh": 16.7,
         "rajada_kmh": 40.1,
-        "dir_graus": 40.4,
+        "dir_graus": 41.6,
         "dir": "NE"
       },
       "2027-01-01T01": {
-        "vel_kmh": 16.8,
+        "vel_kmh": 16.5,
         "rajada_kmh": 38.1,
-        "dir_graus": 41.1,
+        "dir_graus": 42.2,
         "dir": "NE"
       },
       "2027-01-01T02": {
-        "vel_kmh": 16.5,
+        "vel_kmh": 16.3,
         "rajada_kmh": 36.8,
-        "dir_graus": 41.8,
+        "dir_graus": 43.0,
         "dir": "NE"
       },
       "2027-01-01T03": {
-        "vel_kmh": 15.8,
+        "vel_kmh": 15.7,
         "rajada_kmh": 35.8,
-        "dir_graus": 40.9,
+        "dir_graus": 41.7,
         "dir": "NE"
       },
       "2027-01-01T04": {
-        "vel_kmh": 14.7,
+        "vel_kmh": 15.0,
         "rajada_kmh": 34.6,
-        "dir_graus": 38.5,
+        "dir_graus": 37.7,
         "dir": "NE"
       },
       "2027-01-01T05": {
-        "vel_kmh": 13.4,
+        "vel_kmh": 14.1,
         "rajada_kmh": 33.7,
-        "dir_graus": 34.3,
-        "dir": "NE"
+        "dir_graus": 31.5,
+        "dir": "NNE"
       },
       "2027-01-01T06": {
-        "vel_kmh": 11.9,
+        "vel_kmh": 13.1,
         "rajada_kmh": 32.4,
-        "dir_graus": 30.1,
+        "dir_graus": 26.3,
         "dir": "NNE"
       },
       "2027-01-01T07": {
-        "vel_kmh": 10.2,
+        "vel_kmh": 12.0,
         "rajada_kmh": 22.4,
-        "dir_graus": 29.7,
+        "dir_graus": 23.0,
         "dir": "NNE"
       },
       "2027-01-01T08": {
-        "vel_kmh": 9.2,
+        "vel_kmh": 10.9,
         "rajada_kmh": 21.3,
-        "dir_graus": 40.1,
+        "dir_graus": 33.8,
         "dir": "NE"
       },
       "2027-01-01T09": {
-        "vel_kmh": 9.3,
+        "vel_kmh": 10.8,
         "rajada_kmh": 21.1,
-        "dir_graus": 60.9,
-        "dir": "ENE"
+        "dir_graus": 51.6,
+        "dir": "NE"
       },
       "2027-01-01T10": {
-        "vel_kmh": 9.9,
+        "vel_kmh": 11.0,
         "rajada_kmh": 24.6,
-        "dir_graus": 72.5,
+        "dir_graus": 56.8,
         "dir": "ENE"
       },
       "2027-01-01T11": {
-        "vel_kmh": 11.6,
+        "vel_kmh": 12.3,
         "rajada_kmh": 26.0,
-        "dir_graus": 84.6,
-        "dir": "E"
+        "dir_graus": 64.7,
+        "dir": "ENE"
       },
       "2027-01-01T12": {
-        "vel_kmh": 14.1,
+        "vel_kmh": 14.4,
         "rajada_kmh": 27.6,
-        "dir_graus": 92.3,
-        "dir": "E"
+        "dir_graus": 74.6,
+        "dir": "ENE"
       },
       "2027-01-01T13": {
-        "vel_kmh": 16.4,
+        "vel_kmh": 16.5,
         "rajada_kmh": 38.9,
-        "dir_graus": 99.9,
+        "dir_graus": 82.8,
         "dir": "E"
       },
       "2027-01-01T14": {
         "vel_kmh": 18.6,
         "rajada_kmh": 39.5,
-        "dir_graus": 107.1,
-        "dir": "ESE"
+        "dir_graus": 89.8,
+        "dir": "E"
       },
       "2027-01-01T15": {
-        "vel_kmh": 20.1,
+        "vel_kmh": 20.2,
         "rajada_kmh": 39.8,
-        "dir_graus": 110.6,
-        "dir": "ESE"
+        "dir_graus": 92.5,
+        "dir": "E"
       },
       "2027-01-01T16": {
         "vel_kmh": 19.8,
@@ -6035,7 +6041,7 @@
         "chuva_1h": 0.0,
         "chuva_24h": 0.0,
         "chuva_96h": 0.0,
-        "leitura": "2026-12-26 20:10:00"
+        "leitura": "2026-12-26 21:10:00"
       },
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
@@ -6140,12 +6146,12 @@
           "p50_mm": 0.0,
           "p75_mm": 0.0,
           "p90_teto_mm": 0.0,
-          "probabilidade_pct": 17,
+          "probabilidade_pct": 18,
           "qtd_fontes_numericas": 6
         },
         "chuva_pico_convectivo_mm": 0.0,
-        "faixa_oficial": "0.0 mm (P50) • P25–P90: 0.0–0.0 mm (17%)",
-        "chuva_prob_pct": 17,
+        "faixa_oficial": "0.0 mm (P50) • P25–P90: 0.0–0.0 mm (18%)",
+        "chuva_prob_pct": 18,
         "tem_alerta_inmet": true,
         "tem_alerta_chuva_inmet": false,
         "alerta_inmet_id": 56826,
@@ -6171,7 +6177,7 @@
           "cptec_multimodel_prob_pct": 0,
           "cptec_multimodel_horas": 24,
           "cptec_municipal_mm": null,
-          "cptec_municipal_prob_pct": 5,
+          "cptec_municipal_prob_pct": null,
           "cptec_municipal_valido_hoje": null,
           "cptec_prob_p05_pct": 29,
           "cptec_chuva_intensa": "Tempestades",
@@ -6249,9 +6255,9 @@
           "cptec_multimodel_prob_pct": 0,
           "cptec_multimodel_horas": 24,
           "cptec_municipal_mm": null,
-          "cptec_municipal_prob_pct": 5,
+          "cptec_municipal_prob_pct": null,
           "cptec_municipal_valido_hoje": null,
-          "cptec_prob_p05_pct": null,
+          "cptec_prob_p05_pct": 5,
           "cptec_chuva_intensa": null,
           "cptec_chuva_intensa_nivel": null,
           "cptec_tempo_severo": null,
@@ -6716,7 +6722,7 @@
       "impacto": "Hoje sob Alerta Vermelho de Onda de Calor: Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. "
     }
   ],
-  "sinopse_geral": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 26/12 (Sábado) a 02/01 (Sábado) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Análise INMET (26/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1017 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~4056 km). Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 24°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 38°C no sábado (26/12), com precipitação diária prevista em sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (17%)) (sob Alerta Vermelho de Onda de Calor nº 56826 do INMET).\n\nO forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de sem chuva significativa sobre a região, sob ventos fracos em superfície e rajadas moderadas a fortes de até 51 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,30 m (Status: Vigilância, ocupação de calha em 46% e ampla margem de segurança de 1,54 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte de 72 horas (rodadas COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC e modelos globais ECMWF/GFS/ICON), projeta-se a passagem gradual da instabilidade pré-frontal e o restabelecimento progressivo de subsidência atmosférica com elevação bárica na retaguarda. Para no domingo (27/12), o escoamento de superfície passa por rotação gradativa dos ventos para Sudeste/Leste (rajadas regulares), com precipitação residual em declínio (sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (17%)), sob Alerta Vermelho de Onda de Calor nº 56826 do INMET). Na segunda-feira (28/12), consolida-se estabilização troposférica com redução expressiva da cobertura de nuvens, predomínio de sol e volumes pluviométricos residuais (0.3 mm (P50) • P25–P90: 0.0–2.4 mm (17%), sob Alerta Vermelho de Onda de Calor nº 56826 do INMET), estendendo-se para na terça-feira (29/12) com manutenção de gradiente térmico estável e chuva residual estimada em 0.0 mm (P50) • P25–P90: 0.0–0.0 mm (5%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - Farol de São Tomé a Cabo Frio, sob monitoramento do CHM/Marinha do Brasil), o estado do mar é caracterizado por ondas de 1,2 a 1,6 m formadas por vagas de vento sobrepostas a ondas de gravidade oceânicas superficiais (swell de E/SE), mantendo hidrodinâmica costeira favorável sem represamento de maré na desembocadura dos canais pluviais. A infraestrutura de telemetria meteorológica e hidrológica opera com processamento autônomo e contínuo 24h na nuvem, assegurando vigilância ininterrupta dos dados sinóticos municipais.",
+  "sinopse_geral": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 26/12 (Sábado) a 02/01 (Sábado) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Análise INMET (26/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1017 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~4056 km). Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 24°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 38°C no sábado (26/12), com precipitação diária prevista em sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (17%)) (sob Alerta Vermelho de Onda de Calor nº 56826 do INMET).\n\nO forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de sem chuva significativa sobre a região, sob ventos fracos em superfície e rajadas moderadas a fortes de até 51 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,30 m (Status: Vigilância, ocupação de calha em 46% e ampla margem de segurança de 1,54 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte de 72 horas (rodadas COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC e modelos globais ECMWF/GFS/ICON), projeta-se a passagem gradual da instabilidade pré-frontal e o restabelecimento progressivo de subsidência atmosférica com elevação bárica na retaguarda. Para no domingo (27/12), o escoamento de superfície passa por rotação gradativa dos ventos para Sudeste/Leste (rajadas regulares), com precipitação residual em declínio (sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (18%)), sob Alerta Vermelho de Onda de Calor nº 56826 do INMET). Na segunda-feira (28/12), consolida-se estabilização troposférica com redução expressiva da cobertura de nuvens, predomínio de sol e volumes pluviométricos residuais (0.3 mm (P50) • P25–P90: 0.0–2.4 mm (17%), sob Alerta Vermelho de Onda de Calor nº 56826 do INMET), estendendo-se para na terça-feira (29/12) com manutenção de gradiente térmico estável e chuva residual estimada em 0.0 mm (P50) • P25–P90: 0.0–0.0 mm (5%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - Farol de São Tomé a Cabo Frio, sob monitoramento do CHM/Marinha do Brasil), o estado do mar é caracterizado por ondas de 1,2 a 1,6 m formadas por vagas de vento sobrepostas a ondas de gravidade oceânicas superficiais (swell de E/SE), mantendo hidrodinâmica costeira favorável sem represamento de maré na desembocadura dos canais pluviais. A infraestrutura de telemetria meteorológica e hidrológica opera com processamento autônomo e contínuo 24h na nuvem, assegurando vigilância ininterrupta dos dados sinóticos municipais.",
   "sinopse_estruturada": {
     "periodo": "26/12 (Sábado) a 02/01 (Sábado)",
     "evolucao_3_dias": [
@@ -6793,11 +6799,11 @@
         "subtitulo": "Muitas nuvens",
         "badge": "ALERTA • ONDA DE CALOR",
         "badge_tipo": "danger",
-        "descricao": "Previsão de sem chuva significativa sobre Rio das Ostras (predomínio de sol e céu aberto). Temperaturas variando entre mínima de 24°C e máxima de 38°C. Consenso de 0.0 mm no dia (probabilidade de 17%) e ventos fracos com rajadas moderadas de até 29 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+        "descricao": "Previsão de sem chuva significativa sobre Rio das Ostras (predomínio de sol e céu aberto). Temperaturas variando entre mínima de 24°C e máxima de 39°C. Consenso de 0.0 mm no dia (probabilidade de 18%) e ventos fracos com rajadas moderadas de até 29 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos da Marinha do Brasil vigentes na Área Delta).",
         "informe_populacao": [
           "Neste domingo, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (fluxo de E-N em mesoescala e giro costeiro de E-N para NE-N), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
-          "Previsão de tempo seco e estável ao longo do dia, sem chuva significativa (consenso de 0.0 mm no dia; probabilidade de 17%).",
-          "Temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 38°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 26°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 22°C e 36°C. Vigora Alerta Vermelho de Onda de Calor nº 56826 do INMET.",
+          "Previsão de tempo seco e estável ao longo do dia, sem chuva significativa (consenso de 0.0 mm no dia; probabilidade de 18%).",
+          "Temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 39°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 26°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 22°C e 37°C. Vigora Alerta Vermelho de Onda de Calor nº 56826 do INMET.",
           "A umidade relativa do ar oscila entre 38% nas horas mais quentes da tarde e 92% na madrugada (Ar Úmido).",
           "Ventos fracos de E-N rondando para NE-N (6 a 13 km/h), com rajadas moderadas de até 29 km/h na orla.",
           "Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos da Marinha do Brasil vigentes na Área Delta)."
@@ -6810,7 +6816,7 @@
           },
           "temp": {
             "label": "TEMPERATURA",
-            "val": "24° a 38°C",
+            "val": "24° a 39°C",
             "icon": "thermometer"
           },
           "sensacao": {
@@ -6832,22 +6838,22 @@
           },
           "chuva": {
             "label": "CHUVA",
-            "val": "0.0 mm (17% • P25–P90: 0.0–0.0 mm)",
+            "val": "0.0 mm (18% • P25–P90: 0.0–0.0 mm)",
             "icon": "cloud-drizzle"
           },
           "mar": {
             "label": "MAR E PRAIA",
-            "val": "0.9 a 1.0 m",
+            "val": "0.9 a 0.9 m",
             "icon": "waves"
           },
           "uv": {
             "label": "ÍNDICE UV (CPTEC)",
-            "val": "UV 13.0 (Extremo)",
+            "val": "UV 11 (Extremo)",
             "icon": "sun"
           },
           "agua_precipitavel": {
             "label": "ÁGUA PRECIPITÁVEL / CAPE (VIME)",
-            "val": "14.2 mm",
+            "val": "15.1 mm",
             "icon": "droplets"
           }
         }
@@ -6859,11 +6865,11 @@
         "subtitulo": "Muitas nuvens",
         "badge": "ALERTA • ONDA DE CALOR",
         "badge_tipo": "danger",
-        "descricao": "Previsão de chuva muito fraca ou chuvisco sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 24°C e máxima de 32°C. Consenso de 0.3 mm no dia (probabilidade de 17%) e ventos fracos com rajadas fracas a moderadas de até 27 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+        "descricao": "Previsão de chuva muito fraca ou chuvisco sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 23°C e máxima de 32°C. Consenso de 0.3 mm no dia (probabilidade de 17%) e ventos fracos com rajadas fracas a moderadas de até 27 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta).",
         "informe_populacao": [
           "Nesta segunda-feira, o avanço de uma alta pressão costeira na retaguarda do cavado estabelece ventos de Leste/Nordeste (de SSW para E), promovendo alívio térmico, nebulosidade variável e possibilidade de chuva fraca ou garoa isolada.",
           "Previsão de chuva muito fraca ou chuvisco e passageira principalmente pela manhã (consenso de 0.3 mm no dia; probabilidade de 17%).",
-          "O tempo segue quente e abafado, com mínima de 24°C ao amanhecer e máxima de 32°C à tarde, com sensação térmica variando entre a menor de 26°C e a maior de 38°C no pico do calor. Na região rural, oscilam entre 22°C e 30°C. Vigora Alerta Vermelho de Onda de Calor nº 56826 do INMET.",
+          "Temperaturas variam entre mínima de 23°C ao amanhecer e máxima de 32°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 26°C e a maior de 38°C no pico do calor. Na região rural, oscilam entre 21°C e 30°C. Vigora Alerta Vermelho de Onda de Calor nº 56826 do INMET.",
           "A umidade relativa do ar oscila entre 65% nas horas mais quentes da tarde e 100% na madrugada (Ar Muito Úmido).",
           "Ventos fracos de SSW rondando para E (3 a 14 km/h), com rajadas fracas a moderadas de até 27 km/h na orla.",
           "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta)."
@@ -6876,7 +6882,7 @@
           },
           "temp": {
             "label": "TEMPERATURA",
-            "val": "24° a 32°C",
+            "val": "23° a 32°C",
             "icon": "thermometer"
           },
           "sensacao": {
@@ -6903,12 +6909,12 @@
           },
           "mar": {
             "label": "MAR E PRAIA",
-            "val": "0.8 a 0.8 m",
+            "val": "0.7 a 0.7 m",
             "icon": "waves"
           },
           "uv": {
             "label": "ÍNDICE UV (CPTEC)",
-            "val": "UV 13.0 (Extremo)",
+            "val": "UV 11 (Extremo)",
             "icon": "sun"
           },
           "agua_precipitavel": {
@@ -6996,11 +7002,11 @@
         },
         {
           "label": "Gradiente Térmico Oficial",
-          "val": "Mínima de 24°C até Máxima de 38°C"
+          "val": "Mínima de 23°C até Máxima de 39°C"
         },
         {
           "label": "Evolução Sinótica Oficial",
-          "val": "SÁBADO – 26/12/2026: Nublado/Estável (38°C) ➔ DOMINGO – 27/12/2026: Nublado/Estável (38°C) ➔ SEGUNDA-FEIRA – 28/12/2026: Nublado/Estável (32°C) ➔ TERÇA-FEIRA – 29/12/2026: Nublado/Estável (34°C)"
+          "val": "SÁBADO – 26/12/2026: Nublado/Estável (38°C) ➔ DOMINGO – 27/12/2026: Nublado/Estável (39°C) ➔ SEGUNDA-FEIRA – 28/12/2026: Nublado/Estável (32°C) ➔ TERÇA-FEIRA – 29/12/2026: Nublado/Estável (34°C)"
         }
       ]
     },
@@ -7034,7 +7040,7 @@
       "titulo": "3. Regime Operacional, Atualização Contínua em Nuvem & Telemetria 24/7",
       "badge": "SINCRONIZAÇÃO EM NUVEM 24/7",
       "badge_emergencia": "OPERAÇÃO 24/7",
-      "texto": "Na evolução do prognóstico numérico de mesoescala para o horizonte de 72 horas (rodadas COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC e modelos globais ECMWF/GFS/ICON), projeta-se a passagem gradual da instabilidade pré-frontal e o restabelecimento progressivo de subsidência atmosférica com elevação bárica na retaguarda. Para no domingo (27/12), o escoamento de superfície passa por rotação gradativa dos ventos para Sudeste/Leste (rajadas regulares), com precipitação residual em declínio (sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (17%)), sob Alerta Vermelho de Onda de Calor nº 56826 do INMET). Na segunda-feira (28/12), consolida-se estabilização troposférica com redução expressiva da cobertura de nuvens, predomínio de sol e volumes pluviométricos residuais (0.3 mm (P50) • P25–P90: 0.0–2.4 mm (17%), sob Alerta Vermelho de Onda de Calor nº 56826 do INMET), estendendo-se para na terça-feira (29/12) com manutenção de gradiente térmico estável e chuva residual estimada em 0.0 mm (P50) • P25–P90: 0.0–0.0 mm (5%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - Farol de São Tomé a Cabo Frio, sob monitoramento do CHM/Marinha do Brasil), o estado do mar é caracterizado por ondas de 1,2 a 1,6 m formadas por vagas de vento sobrepostas a ondas de gravidade oceânicas superficiais (swell de E/SE), mantendo hidrodinâmica costeira favorável sem represamento de maré na desembocadura dos canais pluviais. A infraestrutura de telemetria meteorológica e hidrológica opera com processamento autônomo e contínuo 24h na nuvem, assegurando vigilância ininterrupta dos dados sinóticos municipais.",
+      "texto": "Na evolução do prognóstico numérico de mesoescala para o horizonte de 72 horas (rodadas COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC e modelos globais ECMWF/GFS/ICON), projeta-se a passagem gradual da instabilidade pré-frontal e o restabelecimento progressivo de subsidência atmosférica com elevação bárica na retaguarda. Para no domingo (27/12), o escoamento de superfície passa por rotação gradativa dos ventos para Sudeste/Leste (rajadas regulares), com precipitação residual em declínio (sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (18%)), sob Alerta Vermelho de Onda de Calor nº 56826 do INMET). Na segunda-feira (28/12), consolida-se estabilização troposférica com redução expressiva da cobertura de nuvens, predomínio de sol e volumes pluviométricos residuais (0.3 mm (P50) • P25–P90: 0.0–2.4 mm (17%), sob Alerta Vermelho de Onda de Calor nº 56826 do INMET), estendendo-se para na terça-feira (29/12) com manutenção de gradiente térmico estável e chuva residual estimada em 0.0 mm (P50) • P25–P90: 0.0–0.0 mm (5%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - Farol de São Tomé a Cabo Frio, sob monitoramento do CHM/Marinha do Brasil), o estado do mar é caracterizado por ondas de 1,2 a 1,6 m formadas por vagas de vento sobrepostas a ondas de gravidade oceânicas superficiais (swell de E/SE), mantendo hidrodinâmica costeira favorável sem represamento de maré na desembocadura dos canais pluviais. A infraestrutura de telemetria meteorológica e hidrológica opera com processamento autônomo e contínuo 24h na nuvem, assegurando vigilância ininterrupta dos dados sinóticos municipais.",
       "pilares": [
         {
           "label": "Ciclo Sinótico Oficial",
@@ -7219,7 +7225,7 @@
       "badge_tipo": "danger",
       "intensidade_chuva": "Sem chuva significativa",
       "intensidade_vento": "Fraco (Moderadas)",
-      "descricao": "Previsão de sem chuva significativa sobre Rio das Ostras (predomínio de sol e céu aberto). Temperaturas variando entre mínima de 24°C e máxima de 38°C. Consenso de 0.0 mm no dia (probabilidade de 17%) e ventos fracos com rajadas moderadas de até 29 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de sem chuva significativa sobre Rio das Ostras (predomínio de sol e céu aberto). Temperaturas variando entre mínima de 24°C e máxima de 39°C. Consenso de 0.0 mm no dia (probabilidade de 18%) e ventos fracos com rajadas moderadas de até 29 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-27",
         "data_br": "27/12/2026",
@@ -7282,8 +7288,8 @@
       "sensacao_faixa": "26° a 39°C",
       "informe_populacao": [
         "Neste domingo, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (fluxo de E-N em mesoescala e giro costeiro de E-N para NE-N), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
-        "Previsão de tempo seco e estável ao longo do dia, sem chuva significativa (consenso de 0.0 mm no dia; probabilidade de 17%).",
-        "Temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 38°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 26°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 22°C e 36°C. Vigora Alerta Vermelho de Onda de Calor nº 56826 do INMET.",
+        "Previsão de tempo seco e estável ao longo do dia, sem chuva significativa (consenso de 0.0 mm no dia; probabilidade de 18%).",
+        "Temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 39°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 26°C e a maior de 39°C no pico do calor. Na região rural, oscilam entre 22°C e 37°C. Vigora Alerta Vermelho de Onda de Calor nº 56826 do INMET.",
         "A umidade relativa do ar oscila entre 38% nas horas mais quentes da tarde e 92% na madrugada (Ar Úmido).",
         "Ventos fracos de E-N rondando para NE-N (6 a 13 km/h), com rajadas moderadas de até 29 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,7 m nas enseadas abrigadas; e de 1,2 a 1,8 m em praias de mar aberto (Costazul e Mar do Norte), com mar moderado a agitado e intensificação de vento e ondulação (sem avisos da Marinha do Brasil vigentes na Área Delta)."
@@ -7296,7 +7302,7 @@
         },
         "temp": {
           "label": "TEMPERATURA",
-          "val": "24° a 38°C",
+          "val": "24° a 39°C",
           "icon": "thermometer"
         },
         "sensacao": {
@@ -7318,22 +7324,22 @@
         },
         "chuva": {
           "label": "CHUVA",
-          "val": "0.0 mm (17% • P25–P90: 0.0–0.0 mm)",
+          "val": "0.0 mm (18% • P25–P90: 0.0–0.0 mm)",
           "icon": "cloud-drizzle"
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "0.9 a 1.0 m",
+          "val": "0.9 a 0.9 m",
           "icon": "waves"
         },
         "uv": {
           "label": "ÍNDICE UV (CPTEC)",
-          "val": "UV 13.0 (Extremo)",
+          "val": "UV 11 (Extremo)",
           "icon": "sun"
         },
         "agua_precipitavel": {
           "label": "ÁGUA PRECIPITÁVEL / CAPE (VIME)",
-          "val": "14.2 mm",
+          "val": "15.1 mm",
           "icon": "droplets"
         }
       }
@@ -7349,7 +7355,7 @@
       "badge_tipo": "danger",
       "intensidade_chuva": "Chuva muito fraca",
       "intensidade_vento": "Fraco (Fracas a moderadas)",
-      "descricao": "Previsão de chuva muito fraca ou chuvisco sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 24°C e máxima de 32°C. Consenso de 0.3 mm no dia (probabilidade de 17%) e ventos fracos com rajadas fracas a moderadas de até 27 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta).",
+      "descricao": "Previsão de chuva muito fraca ou chuvisco sobre Rio das Ostras (chuva fraca / garoa intermitente). Temperaturas variando entre mínima de 23°C e máxima de 32°C. Consenso de 0.3 mm no dia (probabilidade de 17%) e ventos fracos com rajadas fracas a moderadas de até 27 km/h na faixa litorânea. Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta).",
       "inspecao_tempo_severo": {
         "data_iso": "2026-12-28",
         "data_br": "28/12/2026",
@@ -7413,7 +7419,7 @@
       "informe_populacao": [
         "Nesta segunda-feira, o avanço de uma alta pressão costeira na retaguarda do cavado estabelece ventos de Leste/Nordeste (de SSW para E), promovendo alívio térmico, nebulosidade variável e possibilidade de chuva fraca ou garoa isolada.",
         "Previsão de chuva muito fraca ou chuvisco e passageira principalmente pela manhã (consenso de 0.3 mm no dia; probabilidade de 17%).",
-        "O tempo segue quente e abafado, com mínima de 24°C ao amanhecer e máxima de 32°C à tarde, com sensação térmica variando entre a menor de 26°C e a maior de 38°C no pico do calor. Na região rural, oscilam entre 22°C e 30°C. Vigora Alerta Vermelho de Onda de Calor nº 56826 do INMET.",
+        "Temperaturas variam entre mínima de 23°C ao amanhecer e máxima de 32°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 26°C e a maior de 38°C no pico do calor. Na região rural, oscilam entre 21°C e 30°C. Vigora Alerta Vermelho de Onda de Calor nº 56826 do INMET.",
         "A umidade relativa do ar oscila entre 65% nas horas mais quentes da tarde e 100% na madrugada (Ar Muito Úmido).",
         "Ventos fracos de SSW rondando para E (3 a 14 km/h), com rajadas fracas a moderadas de até 27 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,3 a 0,5 m nas enseadas abrigadas e de 1,0 a 1,4 m em praias de mar aberto (Costazul) com ondulação de E/NE e arrebentação moderada (sem avisos da Marinha do Brasil vigentes na Área Delta)."
@@ -7426,7 +7432,7 @@
         },
         "temp": {
           "label": "TEMPERATURA",
-          "val": "24° a 32°C",
+          "val": "23° a 32°C",
           "icon": "thermometer"
         },
         "sensacao": {
@@ -7453,12 +7459,12 @@
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "0.8 a 0.8 m",
+          "val": "0.7 a 0.7 m",
           "icon": "waves"
         },
         "uv": {
           "label": "ÍNDICE UV (CPTEC)",
-          "val": "UV 13.0 (Extremo)",
+          "val": "UV 11 (Extremo)",
           "icon": "sun"
         },
         "agua_precipitavel": {
@@ -7675,7 +7681,7 @@
         "Previsão de tempo seco e estável ao longo do dia, sem chuva significativa (consenso de 0.0 mm no dia; probabilidade de 5%).",
         "Temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 35°C à tarde em rápida elevação, com sensação térmica variando entre a menor de 26°C e a maior de 40°C no pico do calor. Na região rural, oscilam entre 22°C e 33°C.",
         "A umidade relativa do ar oscila entre 41% nas horas mais quentes da tarde e 86% na madrugada (Ar Úmido).",
-        "Ventos fracos a moderados de NE rondando para ENE (19 a 23 km/h), com rajadas moderadas a fortes de até 51 km/h na orla.",
+        "Ventos fracos a moderados de NE rondando para ENE (19 a 24 km/h), com rajadas moderadas a fortes de até 51 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas abrigadas e de 0,9 a 1,3 m em praias de mar aberto sob ondulação de E e mar moderado (sem avisos da Marinha do Brasil vigentes na Área Delta)."
       ],
       "pilares": {
@@ -7713,7 +7719,7 @@
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "1.0 a 1.0 m",
+          "val": "1.0 a 1.1 m",
           "icon": "waves"
         },
         "uv": {
@@ -7916,7 +7922,7 @@
           "rajada_faixa": "Até 40 km/h",
           "rajada_pico_modelado_kmh": 39.8,
           "horario_pico": "Entre 14h e 18h (pico por volta das 15:00)",
-          "direcao_pico": "Leste-Sudeste (ESE)",
+          "direcao_pico": "Leste (E)",
           "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
           "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
           "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -7931,11 +7937,11 @@
       "sensacao_max": 40,
       "sensacao_faixa": "27° a 40°C",
       "informe_populacao": [
-        "Nesta sexta-feira, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (de NE para ESE), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
+        "Nesta sexta-feira, o fortalecimento de crista atmosférica na borda da Alta Subtropical do Atlântico Sul (ASAS), em padrão pré-frontal (de NE para E), favorece advecção de ar quente, predomínio de sol entre poucas nuvens e calor acentuado.",
         "Previsão de tempo seco e estável ao longo do dia, sem chuva significativa (consenso de 0.0 mm no dia; probabilidade de 6%).",
         "O tempo segue quente e abafado, com mínima de 24°C ao amanhecer e máxima de 34°C à tarde, com sensação térmica variando entre a menor de 27°C e a maior de 40°C no pico do calor. Na região rural, oscilam entre 22°C e 32°C.",
         "A umidade relativa do ar oscila entre 64% nas horas mais quentes da tarde e 89% na madrugada (Ar Úmido).",
-        "Ventos fracos de NE rondando para ESE (10 a 18 km/h), com rajadas moderadas de até 40 km/h na orla.",
+        "Ventos fracos de NE rondando para E (11 a 18 km/h), com rajadas moderadas de até 40 km/h na orla.",
         "Condições do mar na orla: Ondas de 0,4 a 0,6 m nas enseadas e de 0,8 a 1,2 m em praias de mar aberto com mar moderado (sem avisos da Marinha do Brasil vigentes na Área Delta)."
       ],
       "pilares": {
@@ -7973,7 +7979,7 @@
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "0.9 a 1.0 m",
+          "val": "1.0 a 1.0 m",
           "icon": "waves"
         },
         "uv": {
@@ -8147,7 +8153,7 @@
           "cod_temp_min_tende_icone": "74",
           "temp_min_tende_icone": "data:image/png;base64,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",
           "estacao": "Verão",
-          "hora": "20",
+          "hora": "21",
           "nascer": "05h03",
           "ocaso": "18h34",
           "fonte": "prevmet"
@@ -8173,7 +8179,7 @@
           "cod_temp_min_tende_icone": "74",
           "temp_min_tende_icone": "data:image/png;base64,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",
           "estacao": "Verão",
-          "hora": "20",
+          "hora": "21",
           "nascer": "05h03",
           "ocaso": "18h34",
           "fonte": "prevmet"
@@ -8199,7 +8205,7 @@
           "cod_temp_min_tende_icone": "74",
           "temp_min_tende_icone": "data:image/png;base64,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",
           "estacao": "Verão",
-          "hora": "20",
+          "hora": "21",
           "nascer": "05h03",
           "ocaso": "18h34",
           "fonte": "prevmet"
@@ -8227,7 +8233,7 @@
           "cod_temp_min_tende_icone": "74",
           "temp_min_tende_icone": "data:image/png;base64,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",
           "estacao": "Verão",
-          "hora": "20",
+          "hora": "21",
           "nascer": "05h04",
           "ocaso": "18h34",
           "fonte": "prevmet"
@@ -8253,7 +8259,7 @@
           "cod_temp_min_tende_icone": "74",
           "temp_min_tende_icone": "data:image/png;base64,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",
           "estacao": "Verão",
-          "hora": "20",
+          "hora": "21",
           "nascer": "05h04",
           "ocaso": "18h34",
           "fonte": "prevmet"
@@ -8279,7 +8285,7 @@
           "cod_temp_min_tende_icone": "74",
           "temp_min_tende_icone": "data:image/png;base64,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",
           "estacao": "Verão",
-          "hora": "20",
+          "hora": "21",
           "nascer": "05h04",
           "ocaso": "18h34",
           "fonte": "prevmet"
@@ -8306,7 +8312,7 @@
         "cod_temp_min_tende_icone": "74",
         "temp_min_tende_icone": "data:image/png;base64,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",
         "estacao": "Verão",
-        "hora": "20",
+        "hora": "21",
         "nascer": "05h04",
         "ocaso": "18h35",
         "fonte": "prevmet"
@@ -8332,7 +8338,7 @@
         "cod_temp_min_tende_icone": "10",
         "temp_min_tende_icone": "data:image/png;base64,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",
         "estacao": "Verão",
-        "hora": "20",
+        "hora": "21",
         "nascer": "05h05",
         "ocaso": "18h35",
         "fonte": "prevmet"
@@ -8358,7 +8364,7 @@
         "cod_temp_min_tende_icone": "74",
         "temp_min_tende_icone": "data:image/png;base64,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",
         "estacao": "Verão",
-        "hora": "20",
+        "hora": "21",
         "nascer": "05h06",
         "ocaso": "18h35",
         "fonte": "prevmet"
@@ -8373,8 +8379,8 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-26T20:52:46-03:00",
-    "atualizado_em_utc": "2026-12-26T23:52:46Z"
+    "atualizado_em": "2026-12-26T21:14:38-03:00",
+    "atualizado_em_utc": "2026-12-27T00:14:38Z"
   },
   "vime_inmet": {
     "vime_schema_version": 5,
@@ -11461,17 +11467,17 @@
     },
     "cached_fallback": true,
     "status_coleta": "degraded_cache",
-    "ultima_tentativa_utc": "2026-12-26T23:55:01Z",
-    "ultima_tentativa_brt": "26/12/2026 20:54 BRT",
+    "ultima_tentativa_utc": "2026-12-27T00:17:06Z",
+    "ultima_tentativa_brt": "26/12/2026 21:17 BRT",
     "erro_coleta": "HTTP Error 403: Forbidden",
-    "idade_horas": 188.6,
+    "idade_horas": 189.0,
     "desatualizado": true
   },
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-26T23:56:12Z",
-    "captura_brt": "2026-12-26 20:56",
+    "captura_utc": "2026-12-27T00:18:14Z",
+    "captura_brt": "2026-12-26 21:18",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -11483,9 +11489,9 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "26/12/2026 20:56",
-    "atualizacao_iso": "2026-12-26T20:56:34-03:00",
-    "atualizacao_utc": "2026-12-26T23:56:34Z",
+    "atualizacao_brt": "26/12/2026 21:18",
+    "atualizacao_iso": "2026-12-26T21:18:41-03:00",
+    "atualizacao_utc": "2026-12-27T00:18:41Z",
     "nota_metodologia_sombra": "O Índice de Calor NOAA/Rothfusz usa temperatura do ar e umidade relativa para condições à sombra e com vento fraco; sob sol direto, a sensação pode ser maior.",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
@@ -11524,7 +11530,7 @@
         "nome": "Cantagalo",
         "temp_c": 40.5,
         "ur_pct": 44,
-        "vento_kmh": 3.6,
+        "vento_kmh": 4.7,
         "temp_max_c": 40.9,
         "feels_like_wu_max_hoje": 53.9,
         "metodo": "Índice de Calor NOAA/Rothfusz (sombra e vento fraco)",
@@ -11536,8 +11542,8 @@
         "cor_hex": "#991B1B"
       },
       "controle_qualidade": {
-        "avaliado_em_utc": "2026-12-26T23:56:34Z",
-        "avaliado_em_brt": "26/12/2026 20:56 BRT",
+        "avaliado_em_utc": "2026-12-27T00:18:41Z",
+        "avaliado_em_brt": "26/12/2026 21:18 BRT",
         "total_avaliadas": 6,
         "total_aprovadas": 0,
         "total_ok": 0,
@@ -11552,8 +11558,8 @@
             "status_label": "Divergente",
             "motivo": "Divergência persistente ao longo do dia: 6h acima da faixa comparável (pico de -8.8°C às 14:00 frente às vizinhas).",
             "diferenca_referencia_c": -8.8,
-            "idade_minutos": 8.9,
-            "horario_leitura_brt": "26/12/2026 20:47 BRT"
+            "idade_minutos": 9.4,
+            "horario_leitura_brt": "26/12/2026 21:09 BRT"
           },
           {
             "codigo": "IRIODA16",
@@ -11562,8 +11568,8 @@
             "status_label": "Suspeita",
             "motivo": "Aquecimento persistente em 3h do dia (até +4.5°C às 14:00 frente às vizinhas).",
             "diferenca_referencia_c": 4.5,
-            "idade_minutos": 8.8,
-            "horario_leitura_brt": "26/12/2026 20:47 BRT"
+            "idade_minutos": 9.4,
+            "horario_leitura_brt": "26/12/2026 21:09 BRT"
           },
           {
             "codigo": "IRIODA15",
@@ -11572,8 +11578,8 @@
             "status_label": "Suspeita",
             "motivo": "Aquecimento persistente em 4h do dia (até +4.5°C às 15:00 frente às vizinhas).",
             "diferenca_referencia_c": 4.5,
-            "idade_minutos": 9.2,
-            "horario_leitura_brt": "26/12/2026 20:47 BRT"
+            "idade_minutos": 9.7,
+            "horario_leitura_brt": "26/12/2026 21:08 BRT"
           },
           {
             "codigo": "IRIODA6",
@@ -11582,8 +11588,8 @@
             "status_label": "Divergente",
             "motivo": "Máxima do dia (32.2°C) -7.3°C acima da referência municipal/vizinhas (39.5°C).",
             "diferenca_referencia_c": -7.3,
-            "idade_minutos": 8.9,
-            "horario_leitura_brt": "26/12/2026 20:47 BRT"
+            "idade_minutos": 9.4,
+            "horario_leitura_brt": "26/12/2026 21:09 BRT"
           },
           {
             "codigo": "ICASIM5",
@@ -11606,7 +11612,7 @@
             "horario_leitura_brt": "Offline / Sem dados recentes"
           }
         ],
-        "referencia_municipal_atual_c": 29.3,
+        "referencia_municipal_atual_c": 28.2,
         "referencia_municipal_tmax_c": 38.0,
         "referencia_fonte": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
         "limiares_resumo": {
@@ -11624,16 +11630,16 @@
         {
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
-          "temp_c": 28.4,
-          "ur_pct": 71,
-          "vento_kmh": 7.9,
-          "sensacao_c": 31.9,
+          "temp_c": 28.1,
+          "ur_pct": 73,
+          "vento_kmh": 11.2,
+          "sensacao_c": 31.1,
           "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-          "feels_like_wu_c": 31.6,
+          "feels_like_wu_c": 31.3,
           "feels_like_wu_max_hoje": 42.9,
           "feels_like_wu_fonte": "Weather Underground (PWS)",
           "feels_like_wu_sinalizado": true,
-          "ic_c": 31.6,
+          "ic_c": 31.3,
           "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_direto, sombra e vento fraco)",
           "ic_max_hoje": 42.1,
           "hora_ic_max_hoje": "10:49",
@@ -11645,10 +11651,10 @@
           "cor_pico_hoje": "#DC2626",
           "faixa": "Cuidado (27–32°C)",
           "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-26 20:47:39",
-          "horario_leitura_brt": "26/12/2026 20:47 BRT",
-          "horario_leitura_utc": "2026-12-26T23:47:39Z",
-          "idade_minutos": 8.9,
+          "ultima_leitura": "2026-12-26 21:09:19",
+          "horario_leitura_brt": "26/12/2026 21:09 BRT",
+          "horario_leitura_utc": "2026-12-27T00:09:19Z",
+          "idade_minutos": 9.4,
           "qc": {
             "codigo": "IRIODA17",
             "nome": "Praia da Tartaruga",
@@ -11665,21 +11671,21 @@
             "motivos": [
               "Divergência persistente ao longo do dia: 6h acima da faixa comparável (pico de -8.8°C às 14:00 frente às vizinhas)."
             ],
-            "temp_bruta_c": 28.4,
+            "temp_bruta_c": 28.1,
             "temp_max_bruta_c": 36.0,
-            "ur_bruta_pct": 71,
-            "ponto_orvalho_c": 22.6,
-            "ponto_orvalho_diff_c": -0.4,
-            "referencia_temp_c": 27.6,
+            "ur_bruta_pct": 73,
+            "ponto_orvalho_c": 22.8,
+            "ponto_orvalho_diff_c": -0.3,
+            "referencia_temp_c": 27.5,
             "diferenca_referencia_c": -8.8,
-            "diferenca_atual_c": 0.8,
+            "diferenca_atual_c": 0.6,
             "diferenca_tmax_c": -4.9,
             "horas_divergentes_dia": 6,
             "vizinhas_comparadas": 2,
             "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-            "horario_leitura_brt": "26/12/2026 20:47 BRT",
-            "horario_leitura_utc": "2026-12-26T23:47:39Z",
-            "idade_minutos": 8.9,
+            "horario_leitura_brt": "26/12/2026 21:09 BRT",
+            "horario_leitura_utc": "2026-12-27T00:09:19Z",
+            "idade_minutos": 9.4,
             "data_ref_brt": "2026-12-26"
           },
           "aprovada_qc": false,
@@ -11689,16 +11695,16 @@
         {
           "codigo": "IRIODA16",
           "nome": "Cantagalo",
-          "temp_c": 27.6,
-          "ur_pct": 76,
-          "vento_kmh": 3.6,
-          "sensacao_c": 32.1,
+          "temp_c": 27.5,
+          "ur_pct": 77,
+          "vento_kmh": 4.7,
+          "sensacao_c": 31.9,
           "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-          "feels_like_wu_c": 30.6,
+          "feels_like_wu_c": 30.5,
           "feels_like_wu_max_hoje": 53.9,
           "feels_like_wu_fonte": "Weather Underground (PWS)",
           "feels_like_wu_sinalizado": true,
-          "ic_c": 30.6,
+          "ic_c": 30.5,
           "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_direto, sombra e vento fraco)",
           "ic_max_hoje": 52.1,
           "hora_ic_max_hoje": "15:14",
@@ -11710,10 +11716,10 @@
           "cor_pico_hoje": "#991B1B",
           "faixa": "Cuidado (27–32°C)",
           "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-26 20:47:45",
-          "horario_leitura_brt": "26/12/2026 20:47 BRT",
-          "horario_leitura_utc": "2026-12-26T23:47:45Z",
-          "idade_minutos": 8.8,
+          "ultima_leitura": "2026-12-26 21:09:20",
+          "horario_leitura_brt": "26/12/2026 21:09 BRT",
+          "horario_leitura_utc": "2026-12-27T00:09:20Z",
+          "idade_minutos": 9.4,
           "qc": {
             "codigo": "IRIODA16",
             "nome": "Cantagalo",
@@ -11730,21 +11736,21 @@
             "motivos": [
               "Aquecimento persistente em 3h do dia (até +4.5°C às 14:00 frente às vizinhas)."
             ],
-            "temp_bruta_c": 27.6,
+            "temp_bruta_c": 27.5,
             "temp_max_bruta_c": 40.9,
-            "ur_bruta_pct": 76,
-            "ponto_orvalho_c": 23.0,
+            "ur_bruta_pct": 77,
+            "ponto_orvalho_c": 23.1,
             "ponto_orvalho_diff_c": 0.3,
-            "referencia_temp_c": 28.4,
+            "referencia_temp_c": 28.1,
             "diferenca_referencia_c": 4.5,
-            "diferenca_atual_c": -0.8,
+            "diferenca_atual_c": -0.6,
             "diferenca_tmax_c": 2.9,
             "horas_divergentes_dia": 3,
             "vizinhas_comparadas": 2,
             "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-            "horario_leitura_brt": "26/12/2026 20:47 BRT",
-            "horario_leitura_utc": "2026-12-26T23:47:45Z",
-            "idade_minutos": 8.8,
+            "horario_leitura_brt": "26/12/2026 21:09 BRT",
+            "horario_leitura_utc": "2026-12-27T00:09:20Z",
+            "idade_minutos": 9.4,
             "data_ref_brt": "2026-12-26"
           },
           "aprovada_qc": false,
@@ -11754,16 +11760,16 @@
         {
           "codigo": "IRIODA15",
           "nome": "Rocha Leão / REBIO União",
-          "temp_c": 27.3,
-          "ur_pct": 76,
-          "vento_kmh": 0.1,
-          "sensacao_c": 32.4,
+          "temp_c": 27.1,
+          "ur_pct": 77,
+          "vento_kmh": 2.9,
+          "sensacao_c": 31.6,
           "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-          "feels_like_wu_c": 29.9,
+          "feels_like_wu_c": 29.7,
           "feels_like_wu_max_hoje": 49.0,
           "feels_like_wu_fonte": "Weather Underground (PWS)",
           "feels_like_wu_sinalizado": true,
-          "ic_c": 30.0,
+          "ic_c": 29.7,
           "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_direto, sombra e vento fraco)",
           "ic_max_hoje": 47.7,
           "hora_ic_max_hoje": "14:34",
@@ -11775,10 +11781,10 @@
           "cor_pico_hoje": "#991B1B",
           "faixa": "Cuidado (27–32°C)",
           "cor_hex": "#CA8A04",
-          "ultima_leitura": "2026-12-26 20:47:24",
-          "horario_leitura_brt": "26/12/2026 20:47 BRT",
-          "horario_leitura_utc": "2026-12-26T23:47:24Z",
-          "idade_minutos": 9.2,
+          "ultima_leitura": "2026-12-26 21:08:59",
+          "horario_leitura_brt": "26/12/2026 21:08 BRT",
+          "horario_leitura_utc": "2026-12-27T00:08:59Z",
+          "idade_minutos": 9.7,
           "qc": {
             "codigo": "IRIODA15",
             "nome": "Rocha Leão / REBIO União",
@@ -11795,21 +11801,21 @@
             "motivos": [
               "Aquecimento persistente em 4h do dia (até +4.5°C às 15:00 frente às vizinhas)."
             ],
-            "temp_bruta_c": 27.3,
+            "temp_bruta_c": 27.1,
             "temp_max_bruta_c": 41.5,
-            "ur_bruta_pct": 76,
+            "ur_bruta_pct": 77,
             "ponto_orvalho_c": 22.7,
-            "ponto_orvalho_diff_c": -0.3,
-            "referencia_temp_c": 28.4,
+            "ponto_orvalho_diff_c": -0.4,
+            "referencia_temp_c": 28.1,
             "diferenca_referencia_c": 4.5,
-            "diferenca_atual_c": -1.1,
+            "diferenca_atual_c": -1.0,
             "diferenca_tmax_c": 3.5,
             "horas_divergentes_dia": 4,
             "vizinhas_comparadas": 2,
             "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-            "horario_leitura_brt": "26/12/2026 20:47 BRT",
-            "horario_leitura_utc": "2026-12-26T23:47:24Z",
-            "idade_minutos": 9.2,
+            "horario_leitura_brt": "26/12/2026 21:08 BRT",
+            "horario_leitura_utc": "2026-12-27T00:08:59Z",
+            "idade_minutos": 9.7,
             "data_ref_brt": "2026-12-26"
           },
           "aprovada_qc": false,
@@ -11819,16 +11825,16 @@
         {
           "codigo": "IRIODA6",
           "nome": "Escola Jacinto (Costazul)",
-          "temp_c": 28.1,
-          "ur_pct": 79,
-          "vento_kmh": 1.8,
-          "sensacao_c": 33.6,
+          "temp_c": 27.7,
+          "ur_pct": 81,
+          "vento_kmh": 1.4,
+          "sensacao_c": 33.3,
           "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-          "feels_like_wu_c": 32.2,
+          "feels_like_wu_c": 31.6,
           "feels_like_wu_max_hoje": 40.8,
           "feels_like_wu_fonte": "Weather Underground (PWS)",
           "feels_like_wu_sinalizado": true,
-          "ic_c": 32.2,
+          "ic_c": 31.5,
           "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_direto, sombra e vento fraco)",
           "ic_max_hoje": 40.9,
           "hora_ic_max_hoje": "18:44",
@@ -11838,12 +11844,12 @@
           "ur_pico_ic_hoje": 73,
           "faixa_pico_hoje": "Muito Alto · COR (40–44°C)",
           "cor_pico_hoje": "#DC2626",
-          "faixa": "Cuidado Extremo (32–36°C)",
-          "cor_hex": "#F97316",
-          "ultima_leitura": "2026-12-26 20:47:41",
-          "horario_leitura_brt": "26/12/2026 20:47 BRT",
-          "horario_leitura_utc": "2026-12-26T23:47:41Z",
-          "idade_minutos": 8.9,
+          "faixa": "Cuidado (27–32°C)",
+          "cor_hex": "#CA8A04",
+          "ultima_leitura": "2026-12-26 21:09:17",
+          "horario_leitura_brt": "26/12/2026 21:09 BRT",
+          "horario_leitura_utc": "2026-12-27T00:09:17Z",
+          "idade_minutos": 9.4,
           "qc": {
             "codigo": "IRIODA6",
             "nome": "Escola Jacinto (Costazul)",
@@ -11860,21 +11866,21 @@
             "motivos": [
               "Máxima do dia (32.2°C) -7.3°C acima da referência municipal/vizinhas (39.5°C)."
             ],
-            "temp_bruta_c": 28.1,
+            "temp_bruta_c": 27.7,
             "temp_max_bruta_c": 32.2,
-            "ur_bruta_pct": 79,
+            "ur_bruta_pct": 81,
             "ponto_orvalho_c": 24.1,
-            "ponto_orvalho_diff_c": 1.2,
+            "ponto_orvalho_diff_c": 1.1,
             "referencia_temp_c": 39.5,
             "diferenca_referencia_c": -7.3,
-            "diferenca_atual_c": 0.1,
+            "diferenca_atual_c": -0.1,
             "diferenca_tmax_c": -7.3,
             "horas_divergentes_dia": 0,
             "vizinhas_comparadas": 3,
             "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-            "horario_leitura_brt": "26/12/2026 20:47 BRT",
-            "horario_leitura_utc": "2026-12-26T23:47:41Z",
-            "idade_minutos": 8.9,
+            "horario_leitura_brt": "26/12/2026 21:09 BRT",
+            "horario_leitura_utc": "2026-12-27T00:09:17Z",
+            "idade_minutos": 9.4,
             "data_ref_brt": "2026-12-26"
           },
           "aprovada_qc": false,
@@ -11902,7 +11908,7 @@
         "horas_ge_40": 7,
         "horas_ge_44": 0,
         "t3d_media_c": 30.0,
-        "tmax_3d_media_c": 36.0,
+        "tmax_3d_media_c": 36.3,
         "ehi_sig": 1.21,
         "ehi_accl": 3.76,
         "ehf_local": 4.55,
@@ -12821,7 +12827,7 @@
           }
         ]
       },
-      "captura_brt": "2026-12-26 20:56"
+      "captura_brt": "2026-12-26 21:18"
     },
     "previsao_8dias_calor": [
       {
@@ -12837,7 +12843,7 @@
         "horas_ge_40": 7,
         "horas_ge_44": 0,
         "t3d_media_c": 30.0,
-        "tmax_3d_media_c": 36.0,
+        "tmax_3d_media_c": 36.3,
         "ehi_sig": 1.21,
         "ehi_accl": 3.76,
         "ehf_local": 4.55,
@@ -12857,8 +12863,8 @@
         "data_iso": "2026-12-27",
         "data_br": "27/12/2026",
         "t_min_c": 24.0,
-        "t_max_c": 38.0,
-        "t_mean_c": 31.0,
+        "t_max_c": 39.0,
+        "t_mean_c": 31.5,
         "ic_max_c": 47.7,
         "ic_min_c": 24.4,
         "hora_pico_ic": "13:00",
@@ -12866,7 +12872,7 @@
         "horas_ge_40": 5,
         "horas_ge_44": 2,
         "t3d_media_c": 29.33,
-        "tmax_3d_media_c": 34.7,
+        "tmax_3d_media_c": 35.0,
         "ehi_sig": 0.55,
         "ehi_accl": 3.09,
         "ehf_local": 1.7,
@@ -12885,22 +12891,22 @@
       {
         "data_iso": "2026-12-28",
         "data_br": "28/12/2026",
-        "t_min_c": 24.0,
+        "t_min_c": 23.0,
         "t_max_c": 32.0,
-        "t_mean_c": 28.0,
+        "t_mean_c": 27.5,
         "ic_max_c": 39.2,
         "ic_min_c": 25.2,
         "hora_pico_ic": "11:00",
         "horas_ge_36": 5,
         "horas_ge_40": 0,
         "horas_ge_44": 0,
-        "t3d_media_c": 28.83,
+        "t3d_media_c": 28.67,
         "tmax_3d_media_c": 33.7,
-        "ehi_sig": 0.05,
-        "ehi_accl": 2.59,
-        "ehf_local": 0.13,
-        "ehf_classificacao": "Leve (abaixo de 35°C)",
-        "ses_rj_alerta": "Normal / Atenção (Tmax 3d <= 35°C)",
+        "ehi_sig": -0.12,
+        "ehi_accl": 2.43,
+        "ehf_local": 0.0,
+        "ehf_classificacao": "Sem excesso (Normal)",
+        "ses_rj_alerta": "Verde — Sem excesso de calor",
         "cor_nivel_num": 3,
         "cor_nivel": "NC3",
         "cor_nome": "Calor 3 — Persistência de Calor",
@@ -13111,9 +13117,9 @@
     "atualizado_em": "2026-12-22T00:39:23-03:00",
     "horario_dado_utc": "2026-12-22T03:39:23Z",
     "horario_dado_brt": "22/12/2026 00:39 BRT",
-    "coletado_em_utc": "2026-12-26T23:55:44Z",
-    "coletado_em_brt": "26/12/2026 20:55 BRT",
-    "idade_minutos": 6976.4,
+    "coletado_em_utc": "2026-12-27T00:17:45Z",
+    "coletado_em_brt": "26/12/2026 21:17 BRT",
+    "idade_minutos": 6998.4,
     "validade_minutos": 120.0,
     "rota_usada": null,
     "erro_coleta": "direto: <urlopen error timed out> | proxy: The read operation timed out",
@@ -13228,12 +13234,12 @@
     },
     "contato_sala_situacao": "(21) 2334-9307",
     "url_oficial": "https://alertadecheias.inea.rj.gov.br/analise.php",
-    "ultima_tentativa_coleta": "2026-12-26 20:53:31 BRT"
+    "ultima_tentativa_coleta": "2026-12-26 21:15:29 BRT"
   },
   "inea_macae_ostras": {
     "fonte": "INEA - Sistema de Alerta de Cheias",
     "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-    "atualizacao": "26/12/2026 20:52",
+    "atualizacao": "26/12/2026 21:14",
     "bacia": "Rios Macaé e das Ostras",
     "alerta_macae": {
       "tem_elevacao_fora_limite": false,
@@ -13252,7 +13258,7 @@
         "curso_agua": "rio Jundiá",
         "estacao": "Jundiá",
         "tendencia": "Estável",
-        "leitura": "26/12/2026 20:30",
+        "leitura": "26/12/2026 21:00",
         "status_bruto": "VIGILÂNCIA",
         "status": "VIGILÂNCIA",
         "cor_badge": "success",
@@ -13275,7 +13281,7 @@
         "curso_agua": "rio Jundiá",
         "estacao": "Jundiá",
         "tendencia": "Estável",
-        "leitura": "26/12/2026 20:30",
+        "leitura": "26/12/2026 21:00",
         "status_bruto": "VIGILÂNCIA",
         "status": "VIGILÂNCIA",
         "cor_badge": "success",
@@ -13297,7 +13303,7 @@
         "estacao": "São Pedro",
         "codigo": "2241031",
         "tendencia": "Estável",
-        "leitura": "26/12/2026 20:30",
+        "leitura": "26/12/2026 20:45",
         "status_bruto": "VIGILÂNCIA",
         "status": "VIGILÂNCIA",
         "cor_badge": "success",
@@ -13444,7 +13450,7 @@
         "estacao": "Ponte do Baião",
         "codigo": "BE715012",
         "tendencia": "Estável",
-        "leitura": "26/12/2026 19:00",
+        "leitura": "26/12/2026 20:00",
         "status_bruto": "VIGILÂNCIA",
         "status": "VIGILÂNCIA",
         "cor_badge": "success",
@@ -13483,7 +13489,7 @@
     ]
   },
   "orla_condicoes": {
-    "atualizacao": "2026-12-26T20:54:54-03:00",
+    "atualizacao": "2026-12-26T21:16:56-03:00",
     "possui_previsao_por_dia": true,
     "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)",
     "status_geral": "Sem avisos de mau tempo vigentes na orla",
@@ -13492,27 +13498,27 @@
     "aviso_ativo": false,
     "aviso_numero": null,
     "aviso_tipo": "NORMALIDADE",
-    "mar_ondas": "1,1 a 1,8 m",
+    "mar_ondas": "1,1 a 1,7 m",
     "resumo_dias": {
       "d0": {
         "abrigadas_ondas": "0,3 a 0,7 m",
-        "oceanicas_ondas": "1,1 a 1,8 m",
-        "swell_offshore_m": 1.26,
+        "oceanicas_ondas": "1,1 a 1,7 m",
+        "swell_offshore_m": 1.2,
         "direcao_predominante": "ENE",
-        "periodo_s": 5.5
+        "periodo_s": 5.45
       },
       "d1": {
         "abrigadas_ondas": "0,3 a 0,6 m",
         "oceanicas_ondas": "0,9 a 1,5 m",
-        "swell_offshore_m": 1.06,
+        "swell_offshore_m": 1.04,
         "direcao_predominante": "ENE",
         "periodo_s": 5.65
       },
       "d2": {
         "abrigadas_ondas": "0,2 a 0,5 m",
-        "oceanicas_ondas": "0,8 a 1,3 m",
-        "swell_offshore_m": 0.9,
-        "direcao_predominante": "ENE",
+        "oceanicas_ondas": "0,7 a 1,1 m",
+        "swell_offshore_m": 0.82,
+        "direcao_predominante": "E",
         "periodo_s": 6.05
       }
     },
@@ -13554,30 +13560,30 @@
             "ondas": "1,1 a 1,6 m",
             "badge": "warning",
             "detalhe": "Swell de ENE (5.5s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 1.13,
-            "hi_m": 1.64,
+            "lo_m": 1.08,
+            "hi_m": 1.56,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
           "d1": {
             "estado": "Moderado a Agitado",
-            "ondas": "1,0 a 1,4 m",
+            "ondas": "0,9 a 1,4 m",
             "badge": "warning",
             "detalhe": "Swell de ENE (5.7s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.95,
-            "hi_m": 1.38,
+            "lo_m": 0.94,
+            "hi_m": 1.35,
             "periodo_s": 5.7,
             "direcao": "ENE"
           },
           "d2": {
             "estado": "Moderado",
-            "ondas": "0,8 a 1,2 m",
+            "ondas": "0,7 a 1,1 m",
             "badge": "success",
-            "detalhe": "Swell de ENE (6.0s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.81,
-            "hi_m": 1.17,
+            "detalhe": "Swell de E (6.0s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.74,
+            "hi_m": 1.07,
             "periodo_s": 6.0,
-            "direcao": "ENE"
+            "direcao": "E"
           }
         }
       },
@@ -13588,22 +13594,22 @@
         "grupo": "semicerrada",
         "dias": {
           "d0": {
-            "estado": "Calmo a Moderado",
-            "ondas": "0,6 a 0,9 m",
+            "estado": "Calmo",
+            "ondas": "0,5 a 0,9 m",
             "badge": "success",
             "detalhe": "Swell ENE (5.5s) na orla · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.57,
-            "hi_m": 0.91,
+            "lo_m": 0.54,
+            "hi_m": 0.86,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
           "d1": {
             "estado": "Calmo",
-            "ondas": "0,5 a 0,8 m",
+            "ondas": "0,5 a 0,7 m",
             "badge": "success",
             "detalhe": "Swell ENE (5.7s) na orla · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.48,
-            "hi_m": 0.76,
+            "lo_m": 0.47,
+            "hi_m": 0.75,
             "periodo_s": 5.7,
             "direcao": "ENE"
           },
@@ -13611,11 +13617,11 @@
             "estado": "Calmo",
             "ondas": "0,4 a 0,6 m",
             "badge": "success",
-            "detalhe": "Swell ENE (6.0s) na orla · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.41,
-            "hi_m": 0.65,
+            "detalhe": "Swell E (6.0s) na orla · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.37,
+            "hi_m": 0.59,
             "periodo_s": 6.0,
-            "direcao": "ENE"
+            "direcao": "E"
           }
         }
       },
@@ -13627,11 +13633,11 @@
         "dias": {
           "d0": {
             "estado": "Mar Muito Calmo",
-            "ondas": "0,4 a 0,6 m",
+            "ondas": "0,3 a 0,6 m",
             "badge": "success",
             "detalhe": "Enseada abrigada de swell (ENE, 5.5s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.35,
-            "hi_m": 0.6,
+            "lo_m": 0.34,
+            "hi_m": 0.58,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
@@ -13640,20 +13646,20 @@
             "ondas": "0,3 a 0,5 m",
             "badge": "success",
             "detalhe": "Enseada abrigada de swell (ENE, 5.7s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.3,
-            "hi_m": 0.51,
+            "lo_m": 0.29,
+            "hi_m": 0.5,
             "periodo_s": 5.7,
             "direcao": "ENE"
           },
           "d2": {
             "estado": "Mar Muito Calmo",
-            "ondas": "0,3 a 0,5 m",
+            "ondas": "0,2 a 0,4 m",
             "badge": "success",
-            "detalhe": "Enseada abrigada de swell (ENE, 6.0s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.25,
-            "hi_m": 0.45,
+            "detalhe": "Enseada abrigada de swell (E, 6.0s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.23,
+            "hi_m": 0.43,
             "periodo_s": 6.0,
-            "direcao": "ENE"
+            "direcao": "E"
           }
         }
       },
@@ -13668,8 +13674,8 @@
             "ondas": "0,4 a 0,6 m",
             "badge": "success",
             "detalhe": "Enseada abrigada de swell (ENE, 5.5s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.38,
-            "hi_m": 0.63,
+            "lo_m": 0.36,
+            "hi_m": 0.6,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
@@ -13678,20 +13684,20 @@
             "ondas": "0,3 a 0,5 m",
             "badge": "success",
             "detalhe": "Enseada abrigada de swell (ENE, 5.7s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.32,
-            "hi_m": 0.53,
+            "lo_m": 0.31,
+            "hi_m": 0.52,
             "periodo_s": 5.7,
             "direcao": "ENE"
           },
           "d2": {
             "estado": "Mar Muito Calmo",
-            "ondas": "0,3 a 0,5 m",
+            "ondas": "0,2 a 0,4 m",
             "badge": "success",
-            "detalhe": "Enseada abrigada de swell (ENE, 6.0s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.27,
-            "hi_m": 0.47,
+            "detalhe": "Enseada abrigada de swell (E, 6.0s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.25,
+            "hi_m": 0.45,
             "periodo_s": 6.0,
-            "direcao": "ENE"
+            "direcao": "E"
           }
         }
       },
@@ -13702,12 +13708,12 @@
         "grupo": "abrigada",
         "dias": {
           "d0": {
-            "estado": "Calmo",
-            "ondas": "0,5 a 0,7 m",
+            "estado": "Mar Muito Calmo",
+            "ondas": "0,4 a 0,7 m",
             "badge": "success",
             "detalhe": "Enseada abrigada de swell (ENE, 5.5s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.45,
-            "hi_m": 0.73,
+            "lo_m": 0.43,
+            "hi_m": 0.7,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
@@ -13716,8 +13722,8 @@
             "ondas": "0,4 a 0,6 m",
             "badge": "success",
             "detalhe": "Enseada abrigada de swell (ENE, 5.7s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.38,
-            "hi_m": 0.61,
+            "lo_m": 0.37,
+            "hi_m": 0.6,
             "periodo_s": 5.7,
             "direcao": "ENE"
           },
@@ -13725,11 +13731,11 @@
             "estado": "Mar Muito Calmo",
             "ondas": "0,3 a 0,5 m",
             "badge": "success",
-            "detalhe": "Enseada abrigada de swell (ENE, 6.0s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.32,
-            "hi_m": 0.52,
+            "detalhe": "Enseada abrigada de swell (E, 6.0s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.3,
+            "hi_m": 0.5,
             "periodo_s": 6.0,
-            "direcao": "ENE"
+            "direcao": "E"
           }
         }
       },
@@ -13740,50 +13746,12 @@
         "grupo": "abrigada",
         "dias": {
           "d0": {
-            "estado": "Calmo",
-            "ondas": "0,4 a 0,7 m",
-            "badge": "success",
-            "detalhe": "Enseada abrigada de swell (ENE, 5.5s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.44,
-            "hi_m": 0.71,
-            "periodo_s": 5.5,
-            "direcao": "ENE"
-          },
-          "d1": {
-            "estado": "Mar Muito Calmo",
-            "ondas": "0,4 a 0,6 m",
-            "badge": "success",
-            "detalhe": "Enseada abrigada de swell (ENE, 5.7s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.37,
-            "hi_m": 0.59,
-            "periodo_s": 5.7,
-            "direcao": "ENE"
-          },
-          "d2": {
-            "estado": "Mar Muito Calmo",
-            "ondas": "0,3 a 0,5 m",
-            "badge": "success",
-            "detalhe": "Enseada abrigada de swell (ENE, 6.0s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.32,
-            "hi_m": 0.52,
-            "periodo_s": 6.0,
-            "direcao": "ENE"
-          }
-        }
-      },
-      {
-        "nome": "Praia da Areia Negra",
-        "tipo_orla": "Enseada Monazítica Protegida",
-        "perfil": "Areias escuras e terapêuticas com costão protegido",
-        "grupo": "abrigada",
-        "dias": {
-          "d0": {
             "estado": "Mar Muito Calmo",
             "ondas": "0,4 a 0,7 m",
             "badge": "success",
             "detalhe": "Enseada abrigada de swell (ENE, 5.5s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.43,
-            "hi_m": 0.69,
+            "lo_m": 0.42,
+            "hi_m": 0.67,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
@@ -13801,11 +13769,49 @@
             "estado": "Mar Muito Calmo",
             "ondas": "0,3 a 0,5 m",
             "badge": "success",
-            "detalhe": "Enseada abrigada de swell (ENE, 6.0s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.31,
-            "hi_m": 0.51,
+            "detalhe": "Enseada abrigada de swell (E, 6.0s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.29,
+            "hi_m": 0.49,
             "periodo_s": 6.0,
+            "direcao": "E"
+          }
+        }
+      },
+      {
+        "nome": "Praia da Areia Negra",
+        "tipo_orla": "Enseada Monazítica Protegida",
+        "perfil": "Areias escuras e terapêuticas com costão protegido",
+        "grupo": "abrigada",
+        "dias": {
+          "d0": {
+            "estado": "Mar Muito Calmo",
+            "ondas": "0,4 a 0,7 m",
+            "badge": "success",
+            "detalhe": "Enseada abrigada de swell (ENE, 5.5s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.41,
+            "hi_m": 0.66,
+            "periodo_s": 5.5,
             "direcao": "ENE"
+          },
+          "d1": {
+            "estado": "Mar Muito Calmo",
+            "ondas": "0,4 a 0,6 m",
+            "badge": "success",
+            "detalhe": "Enseada abrigada de swell (ENE, 5.7s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.35,
+            "hi_m": 0.57,
+            "periodo_s": 5.7,
+            "direcao": "ENE"
+          },
+          "d2": {
+            "estado": "Mar Muito Calmo",
+            "ondas": "0,3 a 0,5 m",
+            "badge": "success",
+            "detalhe": "Enseada abrigada de swell (E, 6.0s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.28,
+            "hi_m": 0.48,
+            "periodo_s": 6.0,
+            "direcao": "E"
           }
         }
       },
@@ -13817,11 +13823,11 @@
         "dias": {
           "d0": {
             "estado": "Moderado a Agitado",
-            "ondas": "1,2 a 1,8 m",
+            "ondas": "1,1 a 1,7 m",
             "badge": "warning",
             "detalhe": "Swell de ENE (5.5s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 1.2,
-            "hi_m": 1.76,
+            "lo_m": 1.14,
+            "hi_m": 1.68,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
@@ -13830,20 +13836,20 @@
             "ondas": "1,0 a 1,5 m",
             "badge": "warning",
             "detalhe": "Swell de ENE (5.7s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 1.01,
-            "hi_m": 1.48,
+            "lo_m": 0.99,
+            "hi_m": 1.46,
             "periodo_s": 5.7,
             "direcao": "ENE"
           },
           "d2": {
-            "estado": "Moderado a Agitado",
-            "ondas": "0,9 a 1,3 m",
-            "badge": "warning",
-            "detalhe": "Swell de ENE (6.0s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.85,
-            "hi_m": 1.26,
+            "estado": "Moderado",
+            "ondas": "0,8 a 1,1 m",
+            "badge": "success",
+            "detalhe": "Swell de E (6.0s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.78,
+            "hi_m": 1.15,
             "periodo_s": 6.0,
-            "direcao": "ENE"
+            "direcao": "E"
           }
         }
       },
@@ -13855,11 +13861,11 @@
         "dias": {
           "d0": {
             "estado": "Mar Muito Calmo",
-            "ondas": "0,4 a 0,6 m",
+            "ondas": "0,3 a 0,6 m",
             "badge": "success",
             "detalhe": "Enseada abrigada de swell (ENE, 5.5s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.35,
-            "hi_m": 0.58,
+            "lo_m": 0.34,
+            "hi_m": 0.55,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
@@ -13868,20 +13874,20 @@
             "ondas": "0,3 a 0,5 m",
             "badge": "success",
             "detalhe": "Enseada abrigada de swell (ENE, 5.7s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.3,
-            "hi_m": 0.5,
+            "lo_m": 0.29,
+            "hi_m": 0.49,
             "periodo_s": 5.7,
             "direcao": "ENE"
           },
           "d2": {
             "estado": "Mar Muito Calmo",
-            "ondas": "0,3 a 0,5 m",
+            "ondas": "0,2 a 0,4 m",
             "badge": "success",
-            "detalhe": "Enseada abrigada de swell (ENE, 6.0s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.25,
-            "hi_m": 0.45,
+            "detalhe": "Enseada abrigada de swell (E, 6.0s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.23,
+            "hi_m": 0.43,
             "periodo_s": 6.0,
-            "direcao": "ENE"
+            "direcao": "E"
           }
         }
       },
@@ -13893,33 +13899,33 @@
         "dias": {
           "d0": {
             "estado": "Moderado / Correnteza",
-            "ondas": "0,7 a 1,1 m",
+            "ondas": "0,7 a 1,0 m",
             "badge": "warning",
             "detalhe": "Confluência fluvial sob troca de marés · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.69,
-            "hi_m": 1.07,
+            "lo_m": 0.66,
+            "hi_m": 1.02,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
           "d1": {
-            "estado": "Moderado / Correnteza",
+            "estado": "Moderado",
             "ondas": "0,6 a 0,9 m",
             "badge": "warning",
             "detalhe": "Confluência fluvial sob troca de marés · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.58,
-            "hi_m": 0.9,
+            "lo_m": 0.57,
+            "hi_m": 0.88,
             "periodo_s": 5.7,
             "direcao": "ENE"
           },
           "d2": {
             "estado": "Moderado",
-            "ondas": "0,5 a 0,8 m",
+            "ondas": "0,5 a 0,7 m",
             "badge": "warning",
             "detalhe": "Confluência fluvial sob troca de marés · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.5,
-            "hi_m": 0.77,
+            "lo_m": 0.45,
+            "hi_m": 0.7,
             "periodo_s": 6.0,
-            "direcao": "ENE"
+            "direcao": "E"
           }
         }
       },
@@ -13931,11 +13937,11 @@
         "dias": {
           "d0": {
             "estado": "Moderado a Agitado",
-            "ondas": "1,1 a 1,6 m",
+            "ondas": "1,1 a 1,5 m",
             "badge": "warning",
             "detalhe": "Swell de ENE (5.5s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 1.11,
-            "hi_m": 1.57,
+            "lo_m": 1.06,
+            "hi_m": 1.5,
             "periodo_s": 5.5,
             "direcao": "ENE"
           },
@@ -13944,20 +13950,20 @@
             "ondas": "0,9 a 1,3 m",
             "badge": "warning",
             "detalhe": "Swell de ENE (5.7s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.93,
-            "hi_m": 1.33,
+            "lo_m": 0.92,
+            "hi_m": 1.3,
             "periodo_s": 5.7,
             "direcao": "ENE"
           },
           "d2": {
             "estado": "Moderado",
-            "ondas": "0,8 a 1,1 m",
+            "ondas": "0,7 a 1,0 m",
             "badge": "success",
-            "detalhe": "Swell de ENE (6.0s) · Sem avisos vigentes na Área Delta",
-            "lo_m": 0.79,
-            "hi_m": 1.12,
+            "detalhe": "Swell de E (6.0s) · Sem avisos vigentes na Área Delta",
+            "lo_m": 0.72,
+            "hi_m": 1.02,
             "periodo_s": 6.0,
-            "direcao": "ENE"
+            "direcao": "E"
           }
         }
       }
@@ -13972,14 +13978,14 @@
       },
       {
         "praia": "Praia do Centro",
-        "detalhes": "Ondas 0,6 a 0,9 m • Calmo a Moderado",
+        "detalhes": "Ondas 0,5 a 0,9 m • Calmo",
         "status": "Liberada",
         "badge": "success",
         "icone": "waves"
       },
       {
         "praia": "Praia da Tartaruga",
-        "detalhes": "Ondas 0,4 a 0,6 m • Mar Muito Calmo",
+        "detalhes": "Ondas 0,3 a 0,6 m • Mar Muito Calmo",
         "status": "Liberada",
         "badge": "success",
         "icone": "waves"
@@ -13993,14 +13999,14 @@
       },
       {
         "praia": "Praia da Joana",
-        "detalhes": "Ondas 0,5 a 0,7 m • Calmo",
+        "detalhes": "Ondas 0,4 a 0,7 m • Mar Muito Calmo",
         "status": "Liberada",
         "badge": "success",
         "icone": "waves"
       },
       {
         "praia": "Praia do Remanso",
-        "detalhes": "Ondas 0,4 a 0,7 m • Calmo",
+        "detalhes": "Ondas 0,4 a 0,7 m • Mar Muito Calmo",
         "status": "Liberada",
         "badge": "success",
         "icone": "waves"
@@ -14014,28 +14020,28 @@
       },
       {
         "praia": "Praia do Mar do Norte",
-        "detalhes": "Ondas 1,2 a 1,8 m • Moderado a Agitado",
+        "detalhes": "Ondas 1,1 a 1,7 m • Moderado a Agitado",
         "status": "Atenção",
         "badge": "warning",
         "icone": "waves"
       },
       {
         "praia": "Praia do Cemitério",
-        "detalhes": "Ondas 0,4 a 0,6 m • Mar Muito Calmo",
+        "detalhes": "Ondas 0,3 a 0,6 m • Mar Muito Calmo",
         "status": "Liberada",
         "badge": "success",
         "icone": "waves"
       },
       {
         "praia": "Boca da Barra",
-        "detalhes": "Ondas 0,7 a 1,1 m • Moderado / Correnteza",
+        "detalhes": "Ondas 0,7 a 1,0 m • Moderado / Correnteza",
         "status": "Atenção",
         "badge": "warning",
         "icone": "waves"
       },
       {
         "praia": "Praia Virgem / Itapebussus",
-        "detalhes": "Ondas 1,1 a 1,6 m • Moderado a Agitado",
+        "detalhes": "Ondas 1,1 a 1,5 m • Moderado a Agitado",
         "status": "Atenção",
         "badge": "warning",
         "icone": "waves"
@@ -14106,7 +14112,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-26 00z",
-    "atualizacao": "26/12/2026 20:52",
+    "atualizacao": "26/12/2026 21:14",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -14192,7 +14198,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "27/12/2026",
-    "atualizacao": "26/12/2026 20:53",
+    "atualizacao": "26/12/2026 21:15",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/27-12-2026-previsao-de-riscos-geo-hidrologicos",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -14370,8 +14376,8 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-26T20:54:54-03:00",
-    "atualizado_em_utc": "2026-12-26T23:54:54Z",
+    "atualizado_em": "2026-12-26T21:16:56-03:00",
+    "atualizado_em_utc": "2026-12-27T00:16:56Z",
     "proxima_mare": {
       "tipo": "BAIXA-MAR",
       "hora": "22:58",
@@ -14611,29 +14617,11 @@
       "temperatura_min": "24",
       "vento": "7",
       "umidade": 35,
-      "temperatura_prev": "30",
+      "temperatura_prev": "28",
       "sensacao_termica": "27",
-      "hora_atual": "2026-12-26T23:00:00.000Z"
+      "hora_atual": "2026-12-27T00:00:00.000Z"
     },
     "proximos_dias": [
-      {
-        "data_atual": "27",
-        "semana_dia": "Dom",
-        "probabilidade_chuva": 5,
-        "temperatura_max": "37",
-        "temperatura_min": "24",
-        "umidade": 39,
-        "indice_uv": 13
-      },
-      {
-        "data_atual": "28",
-        "semana_dia": "Seg",
-        "probabilidade_chuva": 5,
-        "temperatura_max": "32",
-        "temperatura_min": "24",
-        "umidade": 63,
-        "indice_uv": 13
-      },
       {
         "data_atual": "29",
         "semana_dia": "Ter",
@@ -14669,6 +14657,24 @@
         "temperatura_min": "23",
         "umidade": 56,
         "indice_uv": 14
+      },
+      {
+        "data_atual": "02",
+        "semana_dia": "Sáb",
+        "probabilidade_chuva": null,
+        "temperatura_max": null,
+        "temperatura_min": null,
+        "umidade": null,
+        "indice_uv": null
+      },
+      {
+        "data_atual": "03",
+        "semana_dia": "Dom",
+        "probabilidade_chuva": null,
+        "temperatura_max": null,
+        "temperatura_min": null,
+        "umidade": null,
+        "indice_uv": null
       }
     ],
     "tem_meteograma_multimodel": true,
@@ -14797,7 +14803,7 @@
     "chuva_4d": "0.3 mm",
     "chuva_8d": "1.4 mm",
     "aviso_marinha": "NORMAL",
-    "pico_calor": "38°C",
+    "pico_calor": "39°C",
     "plancon_status": "ATENÇÃO"
   },
   "contatos_emergencia": {
