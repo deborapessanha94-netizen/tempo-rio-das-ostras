@@ -3,15 +3,15 @@
   "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
   "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
-  "atualizado_em_utc": "2026-12-27T17:47:20Z",
-  "atualizado_em_brt": "27/12/2026 14:47 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-27T17:47:20Z",
+  "atualizado_em_utc": "2026-12-27T17:51:57Z",
+  "atualizado_em_brt": "27/12/2026 14:51 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-27T17:51:57Z",
   "ultima_publicacao_utc": "2026-12-21T18:56:15Z",
   "idade_horas": 0.0,
-  "status_coleta": "ok",
-  "desatualizado": false,
-  "rota_usada": "proxy",
-  "erro_coleta": null,
+  "status_coleta": "partial_cache",
+  "desatualizado": true,
+  "rota_usada": "direto",
+  "erro_coleta": "Nenhum item encontrado no HTML de https://portal.inmet.gov.br/informativos",
   "status_fontes_editorial": {
     "notas_tecnicas": {
       "status": "ok",
@@ -21,16 +21,16 @@
       "total_coletados": 12
     },
     "informativos": {
-      "status": "ok",
-      "rota": "proxy",
-      "erro": null,
-      "total_ano_atual_portal": 51,
+      "status": "degraded_cache",
+      "rota": "direto",
+      "erro": "Nenhum item encontrado no HTML de https://portal.inmet.gov.br/informativos",
+      "total_ano_atual_portal": 0,
       "total_coletados": 6
     }
   },
   "total_notas_2026_portal": 22,
   "total_notas_coletadas": 12,
-  "total_informativos_2026_portal": 51,
+  "total_informativos_2026_portal": 0,
   "total_informativos_coletados": 6,
   "total_itens_editoriais": 18,
   "deduplicacao_resumo": {
