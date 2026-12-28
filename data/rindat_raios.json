@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "28/12/2026 18h15min",
-  "coletado_em_brt": "28/12/2026 18:20",
-  "coletado_em_utc": "2026-12-28T21:20:11.453552+00:00",
+  "rindat_atualizacao": "28/12/2026 18h30min",
+  "coletado_em_brt": "28/12/2026 18:43",
+  "coletado_em_utc": "2026-12-28T21:43:21.081647+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -35,17 +35,9 @@
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 1.7,
-    "cobertura_60min_100km_pct": 4.6
+    "cobertura_60min_100km_pct": 3.9
   },
-  "foco_mais_proximo_15min": {
-    "dist_km": 43.8,
-    "direcao": "W",
-    "azimute": 270.2,
-    "lat": -22.5252,
-    "lon": -42.3715,
-    "janela": "Últimos 15 min",
-    "referencia": "Silva Jardim"
-  },
+  "foco_mais_proximo_15min": null,
   "foco_mais_proximo_60min": {
     "dist_km": 43.8,
     "direcao": "W",
@@ -79,6 +71,22 @@
       "cor_hex": "#EAB308",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 1.7,
+      "cobertura_100km_pct": 1.6,
+      "ativa_15km": false,
+      "ativa_30km": false,
+      "ativa_50km": true,
+      "mais_proximo_km": 43.8,
+      "mais_proximo_dir": "W",
+      "mais_proximo_ref": "Silva Jardim"
+    },
+    {
+      "id": "30_45",
+      "layer": "raios0045",
+      "label": "30 a 45 min atrás",
+      "cor_hex": "#16A34A",
+      "cobertura_15km_pct": 0.0,
+      "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
       "cobertura_100km_pct": 2.2,
       "ativa_15km": false,
@@ -89,10 +97,10 @@
       "mais_proximo_ref": "Nova Friburgo"
     },
     {
-      "id": "30_45",
-      "layer": "raios0045",
-      "label": "30 a 45 min atrás",
-      "cor_hex": "#16A34A",
+      "id": "45_60",
+      "layer": "raios0060",
+      "label": "45 a 60 min atrás",
+      "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
@@ -102,22 +110,6 @@
       "ativa_50km": false,
       "mais_proximo_km": 82.0,
       "mais_proximo_dir": "WNW",
-      "mais_proximo_ref": "Nova Friburgo"
-    },
-    {
-      "id": "45_60",
-      "layer": "raios0060",
-      "label": "45 a 60 min atrás",
-      "cor_hex": "#06B6D4",
-      "cobertura_15km_pct": 0.0,
-      "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 1.5,
-      "ativa_15km": false,
-      "ativa_30km": false,
-      "ativa_50km": false,
-      "mais_proximo_km": 78.0,
-      "mais_proximo_dir": "W",
       "mais_proximo_ref": "Nova Friburgo"
     }
   ],
@@ -142,11 +134,11 @@
       "lon": -42.5311,
       "dist_ro_km": 66.1,
       "direcao_ro": "WNW",
-      "cobertura_15min_pct": 13.5,
+      "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 34.8,
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
-      "status": "Ativa (15 min)"
+      "status": "Última hora"
     },
     {
       "nome": "Silva Jardim",
@@ -155,11 +147,11 @@
       "lon": -42.3917,
       "dist_ro_km": 47.9,
       "direcao_ro": "WSW",
-      "cobertura_15min_pct": 6.4,
+      "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 6.4,
       "intensidade": "Fraca",
       "intensidade_nivel": 1,
-      "status": "Ativa (15 min)"
+      "status": "Última hora"
     },
     {
       "nome": "Casimiro de Abreu",
@@ -279,14 +271,14 @@
     "pico_cobertura_15km_pct": 0.0,
     "hora_pico_15km": null,
     "pico_cobertura_50km_pct": 1.7,
-    "hora_pico_50km": "18:15",
+    "hora_pico_50km": "18:30",
     "menor_distancia_km": 43.8,
     "menor_distancia_dir": "W",
     "menor_distancia_ref": "Silva Jardim",
-    "menor_distancia_hora": "18:15",
-    "primeiro_registro_ativo": "18:15",
-    "ultimo_registro_ativo": "18:15",
-    "total_leituras": 6,
+    "menor_distancia_hora": "18:30",
+    "primeiro_registro_ativo": "18:30",
+    "ultimo_registro_ativo": "18:30",
+    "total_leituras": 5,
     "leituras_com_raios": 1
   },
   "historico_hoje": [
@@ -361,39 +353,19 @@
     {
       "data_iso": "2026-12-28",
       "data_br": "28/12/2026",
-      "hora_brt": "17:45",
-      "rindat_atualizacao": "28/12/2026 17h45min",
-      "nivel_risco": "NORMAL",
+      "hora_brt": "18:30",
+      "rindat_atualizacao": "28/12/2026 18h30min",
+      "nivel_risco": "OBSERVAÇÃO",
       "intensidade_15km": "Sem atividade",
       "intensidade_50km": "Fraca",
       "cobertura_15min_15km_pct": 0.0,
       "cobertura_15min_50km_pct": 0.0,
       "cobertura_60min_15km_pct": 0.0,
-      "cobertura_60min_50km_pct": 0.0,
-      "mais_proximo_km": 82.0,
-      "mais_proximo_dir": "WNW",
-      "mais_proximo_ref": "Nova Friburgo",
-      "municipios_ativos_15min": []
-    },
-    {
-      "data_iso": "2026-12-28",
-      "data_br": "28/12/2026",
-      "hora_brt": "18:15",
-      "rindat_atualizacao": "28/12/2026 18h15min",
-      "nivel_risco": "OBSERVAÇÃO",
-      "intensidade_15km": "Sem atividade",
-      "intensidade_50km": "Fraca",
-      "cobertura_15min_15km_pct": 0.0,
-      "cobertura_15min_50km_pct": 1.7,
-      "cobertura_60min_15km_pct": 0.0,
       "cobertura_60min_50km_pct": 1.7,
       "mais_proximo_km": 43.8,
       "mais_proximo_dir": "W",
       "mais_proximo_ref": "Silva Jardim",
-      "municipios_ativos_15min": [
-        "Nova Friburgo",
-        "Silva Jardim"
-      ]
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -408,14 +380,14 @@
       "pico_cobertura_15km_pct": 0.0,
       "hora_pico_15km": null,
       "pico_cobertura_50km_pct": 1.7,
-      "hora_pico_50km": "18:15",
+      "hora_pico_50km": "18:30",
       "menor_distancia_km": 43.8,
       "menor_distancia_dir": "W",
       "menor_distancia_ref": "Silva Jardim",
-      "menor_distancia_hora": "18:15",
-      "primeiro_registro_ativo": "18:15",
-      "ultimo_registro_ativo": "18:15",
-      "total_leituras": 6,
+      "menor_distancia_hora": "18:30",
+      "primeiro_registro_ativo": "18:30",
+      "ultimo_registro_ativo": "18:30",
+      "total_leituras": 5,
       "leituras_com_raios": 1
     },
     {
