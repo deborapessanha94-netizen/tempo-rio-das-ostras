@@ -29,12 +29,12 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-28T02:37:36Z",
-  "atualizado_em_brt": "27/12/2026 23:37 BRT",
+  "atualizado_em_utc": "2026-12-28T06:30:42Z",
+  "atualizado_em_brt": "28/12/2026 03:30 BRT",
   "horario_carta_atual_utc": "2026-12-28T00:00:00Z",
   "horario_carta_atual_brt": "27/12/2026 21:00 BRT",
   "horario_carta_atual_rotulo": "28/12 00 UTC",
-  "idade_horas": 2.6,
+  "idade_horas": 6.5,
   "desatualizada": false,
   "carta_atual": {
     "ordem": 1,
@@ -48,7 +48,7 @@
     "hora_utc": "00 UTC",
     "horario_utc": "2026-12-28T00:00:00Z",
     "horario_brt": "27/12/2026 21:00 BRT",
-    "idade_horas": 2.6,
+    "idade_horas": 6.5,
     "desatualizada": false,
     "dimensoes_px": "1500x2219",
     "tamanho_bytes": 171726,
@@ -56,29 +56,31 @@
     "analise": {
       "versao_analise": 1,
       "fonte_analise": "CHM / Marinha do Brasil",
-      "confiabilidade_extracao": "moderada_apenas_png",
-      "texto_oficial_chm_disponivel": false,
-      "descricao_oficial": null,
-      "previsao_area_delta_24h": null,
-      "previsao_validade_utc": null,
+      "confiabilidade_extracao": "alta_texto_oficial_chm_e_png",
+      "texto_oficial_chm_disponivel": true,
+      "descricao_oficial": "ALTA 1018 EM 21S022W. ALTA 1018 EM 33S052W FRENTE FRIA EM 28S039W, 32S020W E 36S014W MOVENDO-SE PARA NE/E COM 5 NÓS. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 02N020W, 02N030W, 05N040W E 08N050W.",
+      "previsao_area_delta_24h": "VENTO NE/N 2/4. ONDAS DE NE/N 0.5/1.5",
+      "previsao_validade_utc": "281200Z até 291200Z",
       "altas": [
         {
           "hpa": 1018,
-          "lat": -21.3,
-          "lon": -22.3,
-          "coord": "21.3°S/22.3°W",
-          "dist_rj_km": 2029.7,
+          "lat": -21.0,
+          "lon": -22.0,
+          "coord": "21°S/22°W",
+          "dist_rj_km": 2065.2,
           "setor_rj": "nordeste — litoral ES/oceano",
-          "origem": "analise_png_chm"
+          "origem": "texto_oficial_chm",
+          "texto": "ALTA 1018 EM 21S022W"
         },
         {
           "hpa": 1018,
-          "lat": -33.1,
-          "lon": -52.4,
-          "coord": "33.1°S/52.4°W",
-          "dist_rj_km": 1559.9,
+          "lat": -33.0,
+          "lon": -52.0,
+          "coord": "33°S/52°W",
+          "dist_rj_km": 1526.3,
           "setor_rj": "sudoeste — SP/Sul do Brasil",
-          "origem": "analise_png_chm"
+          "origem": "texto_oficial_chm",
+          "texto": "ALTA 1018 EM 33S052W FRENTE FRIA EM 28S039W, 32S020W E 36S014W MOVENDO-SE PARA NE/E COM 5 NÓS"
         }
       ],
       "baixas": [
@@ -157,62 +159,29 @@
       ],
       "alta_dominante": {
         "hpa": 1018,
-        "lat": -21.3,
-        "lon": -22.3,
-        "coord": "21.3°S/22.3°W",
-        "dist_rj_km": 2029.7,
-        "setor_rj": "nordeste — litoral ES/oceano",
-        "origem": "analise_png_chm"
+        "lat": -33.0,
+        "lon": -52.0,
+        "coord": "33°S/52°W",
+        "dist_rj_km": 1526.3,
+        "setor_rj": "sudoeste — SP/Sul do Brasil",
+        "origem": "texto_oficial_chm",
+        "texto": "ALTA 1018 EM 33S052W FRENTE FRIA EM 28S039W, 32S020W E 36S014W MOVENDO-SE PARA NE/E COM 5 NÓS"
       },
-      "frentes": [
-        {
-          "tipo": "fria",
-          "pontos": [
-            "27.3°S/37.2°W"
-          ],
-          "ponto_mais_proximo_rj": "27.3°S/37.2°W",
-          "lat_prox": -27.3,
-          "lon_prox": -37.2,
-          "dist_rj_km": 709.0,
-          "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "movimento_texto": null,
-          "movimento_classe": "indefinido",
-          "na_area_delta": false,
-          "no_sudeste": true,
-          "origem": "analise_png_chm",
-          "texto": "Frente fria detectada visualmente na carta PNG a ~709 km de Rio das Ostras."
-        }
-      ],
-      "frente_fria_mais_proxima": {
-        "tipo": "fria",
-        "pontos": [
-          "27.3°S/37.2°W"
-        ],
-        "ponto_mais_proximo_rj": "27.3°S/37.2°W",
-        "lat_prox": -27.3,
-        "lon_prox": -37.2,
-        "dist_rj_km": 709.0,
-        "setor_rj": "sudeste — Atlântico ao largo do RJ",
-        "movimento_texto": null,
-        "movimento_classe": "indefinido",
-        "na_area_delta": false,
-        "no_sudeste": true,
-        "origem": "analise_png_chm",
-        "texto": "Frente fria detectada visualmente na carta PNG a ~709 km de Rio das Ostras."
-      },
-      "frente_fria_dist_rj_km": 709.0,
+      "frentes": [],
+      "frente_fria_mais_proxima": null,
+      "frente_fria_dist_rj_km": null,
       "frente_fria_na_area_delta": false,
-      "frente_fria_no_sudeste": true,
+      "frente_fria_no_sudeste": false,
       "frente_quente_detectada": false,
       "frente_estacionaria_detectada": false,
       "frente_oclusa_sul_detectada": true,
       "cavados": [],
       "cavado_litoral_rj": false,
-      "cavados_nota": "Sem texto oficial PARTE DOIS para este ciclo; cavados tracejados na imagem PNG não são inferidos automaticamente para evitar falsos positivos.",
+      "cavados_nota": "Cavados avaliados a partir do texto oficial CHM (PARTE DOIS — Meteoromarinha); linhas tracejadas pretas na imagem PNG não são extraídas automaticamente para evitar falsos positivos com a grade/METAREA V.",
       "zcit_ativa": true,
-      "zcit_texto": null,
-      "classificacao_sinotica": "Frente Fria no Entorno do Sudeste (CHM)",
-      "resumo_tecnico": "Alta pressão de 1018 hPa em 21.3°S/22.3°W (nordeste — litoral ES/oceano, ~2030 km); frente fria no entorno do Sudeste (~709 km em 27.3°S/37.2°W (pouco deslocamento (~709 km)))."
+      "zcit_texto": "ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 02N020W, 02N030W, 05N040W E 08N050W",
+      "classificacao_sinotica": "Alta no Atlântico (1018 hPa) (CHM)",
+      "resumo_tecnico": "Alta pressão de 1018 hPa em 33°S/52°W (sudoeste — SP/Sul do Brasil, ~1526 km)."
     }
   },
   "carta_anterior": {
@@ -227,7 +196,7 @@
     "hora_utc": "12 UTC",
     "horario_utc": "2026-12-27T12:00:00Z",
     "horario_brt": "27/12/2026 09:00 BRT",
-    "idade_horas": 14.6,
+    "idade_horas": 18.5,
     "desatualizada": false,
     "dimensoes_px": "1500x2219",
     "tamanho_bytes": 164173,
@@ -235,21 +204,20 @@
     "analise": {
       "versao_analise": 1,
       "fonte_analise": "CHM / Marinha do Brasil",
-      "confiabilidade_extracao": "alta_texto_oficial_chm_e_png",
-      "texto_oficial_chm_disponivel": true,
-      "descricao_oficial": "ALTA 1018 EM 19S020W. FRENTE FRIA EM 29S041W, 32S031W E 36S025W MOVENDO-SE PARA NE/E COM 5 NÓS. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 02N020W, 04N030W, 04N040W E 02N050W.",
-      "previsao_area_delta_24h": "VENTO NE/N 3/4. ONDAS DE NE/N 1.0/1.5",
-      "previsao_validade_utc": "280000Z até 290000Z",
+      "confiabilidade_extracao": "moderada_apenas_png",
+      "texto_oficial_chm_disponivel": false,
+      "descricao_oficial": null,
+      "previsao_area_delta_24h": null,
+      "previsao_validade_utc": null,
       "altas": [
         {
           "hpa": 1018,
-          "lat": -19.0,
-          "lon": -20.0,
-          "coord": "19°S/20°W",
-          "dist_rj_km": 2312.9,
+          "lat": -19.2,
+          "lon": -20.1,
+          "coord": "19.2°S/20.1°W",
+          "dist_rj_km": 2297.5,
           "setor_rj": "nordeste — litoral ES/oceano",
-          "origem": "texto_oficial_chm",
-          "texto": "ALTA 1018 EM 19S020W"
+          "origem": "analise_png_chm"
         },
         {
           "hpa": 1018,
@@ -310,67 +278,62 @@
       ],
       "alta_dominante": {
         "hpa": 1018,
-        "lat": -19.0,
-        "lon": -20.0,
-        "coord": "19°S/20°W",
-        "dist_rj_km": 2312.9,
+        "lat": -19.2,
+        "lon": -20.1,
+        "coord": "19.2°S/20.1°W",
+        "dist_rj_km": 2297.5,
         "setor_rj": "nordeste — litoral ES/oceano",
-        "origem": "texto_oficial_chm",
-        "texto": "ALTA 1018 EM 19S020W"
+        "origem": "analise_png_chm"
       },
       "frentes": [
         {
           "tipo": "fria",
           "pontos": [
-            "29°S/41°W",
-            "32°S/31°W",
-            "36°S/25°W"
+            "29.1°S/39.6°W"
           ],
-          "ponto_mais_proximo_rj": "29°S/41°W",
-          "lat_prox": -29.0,
-          "lon_prox": -41.0,
-          "dist_rj_km": 726.0,
-          "setor_rj": "sul — oceano/Sul do Brasil",
-          "movimento_texto": "MOVENDO-SE PARA NE/E COM 5 NÓS",
-          "movimento_classe": "aproximacao",
+          "ponto_mais_proximo_rj": "29.1°S/39.6°W",
+          "lat_prox": -29.1,
+          "lon_prox": -39.6,
+          "dist_rj_km": 821.0,
+          "setor_rj": "sudeste — Atlântico ao largo do RJ",
+          "movimento_texto": null,
+          "movimento_classe": "indefinido",
           "na_area_delta": false,
-          "no_sudeste": true,
-          "origem": "texto_oficial_chm",
-          "texto": "FRENTE FRIA EM 29S041W, 32S031W E 36S025W MOVENDO-SE PARA NE/E COM 5 NÓS"
+          "no_sudeste": false,
+          "origem": "analise_png_chm",
+          "texto": "Frente fria detectada visualmente na carta PNG a ~821 km de Rio das Ostras."
         }
       ],
       "frente_fria_mais_proxima": {
         "tipo": "fria",
         "pontos": [
-          "29°S/41°W",
-          "32°S/31°W",
-          "36°S/25°W"
+          "29.1°S/39.6°W"
         ],
-        "ponto_mais_proximo_rj": "29°S/41°W",
-        "lat_prox": -29.0,
-        "lon_prox": -41.0,
-        "dist_rj_km": 726.0,
-        "setor_rj": "sul — oceano/Sul do Brasil",
-        "movimento_texto": "MOVENDO-SE PARA NE/E COM 5 NÓS",
-        "movimento_classe": "aproximacao",
+        "ponto_mais_proximo_rj": "29.1°S/39.6°W",
+        "lat_prox": -29.1,
+        "lon_prox": -39.6,
+        "dist_rj_km": 821.0,
+        "setor_rj": "sudeste — Atlântico ao largo do RJ",
+        "movimento_texto": null,
+        "movimento_classe": "indefinido",
         "na_area_delta": false,
-        "no_sudeste": true,
-        "origem": "texto_oficial_chm",
-        "texto": "FRENTE FRIA EM 29S041W, 32S031W E 36S025W MOVENDO-SE PARA NE/E COM 5 NÓS"
+        "no_sudeste": false,
+        "origem": "analise_png_chm",
+        "texto": "Frente fria detectada visualmente na carta PNG a ~821 km de Rio das Ostras."
       },
-      "frente_fria_dist_rj_km": 726.0,
+      "frente_fria_dist_rj_km": 821.0,
       "frente_fria_na_area_delta": false,
-      "frente_fria_no_sudeste": true,
+      "frente_fria_no_sudeste": false,
       "frente_quente_detectada": false,
       "frente_estacionaria_detectada": false,
       "frente_oclusa_sul_detectada": true,
       "cavados": [],
       "cavado_litoral_rj": false,
-      "cavados_nota": "Cavados avaliados a partir do texto oficial CHM (PARTE DOIS — Meteoromarinha); linhas tracejadas pretas na imagem PNG não são extraídas automaticamente para evitar falsos positivos com a grade/METAREA V.",
+      "cavados_nota": "Sem texto oficial PARTE DOIS para este ciclo; cavados tracejados na imagem PNG não são inferidos automaticamente para evitar falsos positivos.",
       "zcit_ativa": true,
-      "zcit_texto": "ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) EM 02N020W, 04N030W, 04N040W E 02N050W",
-      "classificacao_sinotica": "Frente Fria no Entorno do Sudeste (CHM)",
-      "resumo_tecnico": "Alta pressão de 1018 hPa em 19°S/20°W (nordeste — litoral ES/oceano, ~2313 km); frente fria no entorno do Sudeste (~726 km em 29°S/41°W, movendo-se para ne/e com 5 nós)."
+      "zcit_texto": null,
+      "classificacao_sinotica": "Alta no Atlântico (1018 hPa) — Frentes Afastadas (CHM)",
+      "resumo_tecnico": "Alta pressão de 1018 hPa em 19.2°S/20.1°W (nordeste — litoral ES/oceano, ~2298 km); frente fria mais próxima afastada a ~821 km (sudeste — Atlântico ao largo do RJ, 29.1°S/39.6°W)."
     }
   },
   "comparativo_inmet_chm": {
@@ -381,17 +344,17 @@
     "chm_horario": "28/12 00 UTC",
     "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
     "chm_emitida_utc": "2026-12-28T00:00:00Z",
-    "inmet_idade_horas": 38.6,
-    "chm_idade_horas": 2.6,
+    "inmet_idade_horas": 42.5,
+    "chm_idade_horas": 6.5,
     "inmet_desatualizada": true,
     "chm_desatualizada": false,
     "defasagem_ciclos_horas": 36.0,
     "muda_leitura_12_24h": false,
-    "texto_comparativo": "INMET (26/12 12 UTC) × Marinha/CHM (28/12 00 UTC): INMET desatualizada — referência CHM. Atenção à defasagem de 36h entre ciclos (CHM está um ciclo à frente: CHM 28/12 00 UTC × INMET 26/12 12 UTC). Alta no Atlântico (ASAS): INMET posiciona em 24°S/20°W (1017 hPa) e CHM em 21.3°S/22.3°W (1018 hPa). Frentes: nenhuma das duas coloca frente fria sobre o litoral do RJ/Área Delta; no CHM, a frente mais próxima está a ~709 km (sudeste — Atlântico ao largo do RJ). Para 12–24h: A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (28/12 00 UTC) assume prioridade para as próximas 12–24h.",
+    "texto_comparativo": "INMET (26/12 12 UTC) × Marinha/CHM (28/12 00 UTC): INMET desatualizada — referência CHM. Atenção à defasagem de 36h entre ciclos (CHM está um ciclo à frente: CHM 28/12 00 UTC × INMET 26/12 12 UTC). Alta no Atlântico (ASAS): INMET posiciona em 24°S/20°W (1017 hPa) e CHM em 33°S/52°W (1018 hPa). Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta. Para 12–24h: A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (28/12 00 UTC) assume prioridade para as próximas 12–24h.",
     "impacto_12_24h": "A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (28/12 00 UTC) assume prioridade para as próximas 12–24h.",
     "detalhes_sistemas": [
-      "Alta no Atlântico (ASAS): INMET posiciona em 24°S/20°W (1017 hPa) e CHM em 21.3°S/22.3°W (1018 hPa).",
-      "Frentes: nenhuma das duas coloca frente fria sobre o litoral do RJ/Área Delta; no CHM, a frente mais próxima está a ~709 km (sudeste — Atlântico ao largo do RJ).",
+      "Alta no Atlântico (ASAS): INMET posiciona em 24°S/20°W (1017 hPa) e CHM em 33°S/52°W (1018 hPa).",
+      "Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta.",
       "Cavados: nenhuma das duas análises oficiais destaca cavado costeiro atuando diretamente sobre Rio das Ostras."
     ]
   }
