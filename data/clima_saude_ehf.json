@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "27/12/2026",
     "previsao_ate_iso": "2026-12-31",
     "previsao_ate_br": "31/12/2026",
-    "resolvido_em_utc": "2026-12-27T21:46:04.401Z",
+    "resolvido_em_utc": "2026-12-27T23:46:20.298Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-27T22:23:29Z",
-  "atualizado_em_brt": "27/12/2026 19:23 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-27T22:23:29Z",
-  "idade_horas": 0.6,
+  "atualizado_em_utc": "2026-12-27T23:56:12Z",
+  "atualizado_em_brt": "27/12/2026 20:56 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-27T23:56:12Z",
+  "idade_horas": 0.2,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -297,7 +297,7 @@
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
       "t30d_estacoes_media_c": 26.4,
-      "t3d_media_c": 28.7,
+      "t3d_media_c": 28.5,
       "tmax_3d_media_c": 33.7
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-27T22:23:29Z",
-    "ultima_verificacao_brt": "27/12/2026 19:23 BRT",
+    "ultima_verificacao_utc": "2026-12-27T23:56:12Z",
+    "ultima_verificacao_brt": "27/12/2026 20:56 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
