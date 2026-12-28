@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "28/12/2026 às 07:30h BRT",
-  "atualizacao_utc": "2026-12-28T10:30:59.658967+00:00",
+  "atualizacao_brt": "28/12/2026 às 07:55h BRT",
+  "atualizacao_utc": "2026-12-28T10:55:29.112949+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 3,
   "avisos_ativos": [],
@@ -217,20 +217,15 @@
     "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
     "portal_status": "cache_fallback",
     "portal_bloqueado_cloudflare": false,
-    "erro_coleta": "<urlopen error timed out>",
+    "erro_coleta": "HTTP Error 403: Forbidden",
     "tentativas_coleta": [
       {
         "via": "direto",
         "host": "apicommet.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
+        "resultado": "HTTP Error 403: Forbidden"
       },
       {
         "via": "direto",
-        "host": "apicommet.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
-      },
-      {
-        "via": "proxy",
         "host": "apicommet.inmet.gov.br",
         "resultado": "HTTP Error 403: Forbidden"
       },
@@ -245,19 +240,24 @@
         "resultado": "HTTP Error 403: Forbidden"
       },
       {
-        "via": "direto",
+        "via": "proxy",
         "host": "apicommet.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
+        "resultado": "HTTP Error 403: Forbidden"
       },
       {
         "via": "direto",
         "host": "apicommet.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
+        "resultado": "HTTP Error 403: Forbidden"
       },
       {
         "via": "direto",
         "host": "apicommet.inmet.gov.br",
-        "resultado": "<urlopen error timed out>"
+        "resultado": "HTTP Error 403: Forbidden"
+      },
+      {
+        "via": "direto",
+        "host": "apicommet.inmet.gov.br",
+        "resultado": "HTTP Error 403: Forbidden"
       }
     ],
     "responsavel": "Lady Custodio",
@@ -268,7 +268,7 @@
     "carta_atual_arquivo": "INMET_2026122612.png",
     "carta_atual_horario": "26/12 12 UTC",
     "carta_atual_emitida_utc": "2026-12-26T12:00:00+00:00",
-    "idade_horas": 46.8,
+    "idade_horas": 47.0,
     "desatualizada": true,
     "desatualizada_24h": true,
     "frente_fria_ativa_rj_delta": false,
@@ -310,12 +310,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2026-12-28T10:30:59Z",
-    "atualizado_em_brt": "28/12/2026 07:30 BRT",
+    "atualizado_em_utc": "2026-12-28T10:55:29Z",
+    "atualizado_em_brt": "28/12/2026 07:55 BRT",
     "horario_carta_atual_utc": "2026-12-28T00:00:00Z",
     "horario_carta_atual_brt": "27/12/2026 21:00 BRT",
     "horario_carta_atual_rotulo": "28/12 00 UTC",
-    "idade_horas": 10.5,
+    "idade_horas": 10.9,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -329,7 +329,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-28T00:00:00Z",
       "horario_brt": "27/12/2026 21:00 BRT",
-      "idade_horas": 10.5,
+      "idade_horas": 10.9,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 171726,
@@ -477,7 +477,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-27T12:00:00Z",
       "horario_brt": "27/12/2026 09:00 BRT",
-      "idade_horas": 22.5,
+      "idade_horas": 22.9,
       "desatualizada": true,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 164173,
@@ -625,8 +625,8 @@
       "chm_horario": "28/12 00 UTC",
       "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
       "chm_emitida_utc": "2026-12-28T00:00:00Z",
-      "inmet_idade_horas": 46.8,
-      "chm_idade_horas": 10.8,
+      "inmet_idade_horas": 46.9,
+      "chm_idade_horas": 10.9,
       "inmet_desatualizada": true,
       "chm_desatualizada": false,
       "defasagem_ciclos_horas": 36.0,
@@ -648,8 +648,8 @@
     "chm_horario": "28/12 00 UTC",
     "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
     "chm_emitida_utc": "2026-12-28T00:00:00Z",
-    "inmet_idade_horas": 46.8,
-    "chm_idade_horas": 10.8,
+    "inmet_idade_horas": 46.9,
+    "chm_idade_horas": 10.9,
     "inmet_desatualizada": true,
     "chm_desatualizada": false,
     "defasagem_ciclos_horas": 36.0,

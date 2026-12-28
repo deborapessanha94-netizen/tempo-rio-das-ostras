@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-28T09:55:54Z",
-  "atualizado_em_brt": "28/12/2026 06:55 BRT",
-  "emissao_grade_utc": "2026-12-28T09:47:00Z",
-  "emissao_grade_brt": "28/12/2026 06:47 BRT",
-  "idade_horas": 0.1,
+  "atualizado_em_utc": "2026-12-28T10:58:13Z",
+  "atualizado_em_brt": "28/12/2026 07:58 BRT",
+  "emissao_grade_utc": "2026-12-28T10:41:00Z",
+  "emissao_grade_brt": "28/12/2026 07:41 BRT",
+  "idade_horas": 0.3,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -161,9 +161,9 @@
       "dia": 0,
       "rotulo": "Hoje (D0)",
       "data_previsao": "2026-12-28",
-      "ultima_atualizacao_utc": "2026-12-28T07:41:00Z",
-      "ultima_atualizacao_brt": "28/12/2026 04:41 BRT",
-      "nruntimes": 5,
+      "ultima_atualizacao_utc": "2026-12-28T10:16:00Z",
+      "ultima_atualizacao_brt": "28/12/2026 07:16 BRT",
+      "nruntimes": 7,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -172,7 +172,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.09,
+          "indice_prob": 0.1,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -198,7 +198,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.09,
+            "indice_prob": 0.1,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -397,9 +397,9 @@
       "dia": 1,
       "rotulo": "Amanhã (D+1)",
       "data_previsao": "2026-12-29",
-      "ultima_atualizacao_utc": "2026-12-28T08:47:00Z",
-      "ultima_atualizacao_brt": "28/12/2026 05:47 BRT",
-      "nruntimes": 19,
+      "ultima_atualizacao_utc": "2026-12-28T10:41:00Z",
+      "ultima_atualizacao_brt": "28/12/2026 07:41 BRT",
+      "nruntimes": 18,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -408,7 +408,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.08,
+          "indice_prob": 0.09,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -434,7 +434,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.08,
+            "indice_prob": 0.09,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -487,7 +487,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.05,
+        "indice_prob": 0.06,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -514,7 +514,7 @@
           "cd_mun": "3300209",
           "nome": "Araruama",
           "destaque": false,
-          "indice_prob": 0.05,
+          "indice_prob": 0.06,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -633,9 +633,9 @@
       "dia": 2,
       "rotulo": "Em 2 dias (D+2)",
       "data_previsao": "2026-12-30",
-      "ultima_atualizacao_utc": "2026-12-28T09:47:00Z",
-      "ultima_atualizacao_brt": "28/12/2026 06:47 BRT",
-      "nruntimes": 14,
+      "ultima_atualizacao_utc": "2026-12-28T10:27:00Z",
+      "ultima_atualizacao_brt": "28/12/2026 07:27 BRT",
+      "nruntimes": 15,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -869,9 +869,9 @@
       "dia": 3,
       "rotulo": "Em 3 dias (D+3)",
       "data_previsao": "2026-12-31",
-      "ultima_atualizacao_utc": "2026-12-28T07:01:00Z",
-      "ultima_atualizacao_brt": "28/12/2026 04:01 BRT",
-      "nruntimes": 2,
+      "ultima_atualizacao_utc": "2026-12-28T10:31:00Z",
+      "ultima_atualizacao_brt": "28/12/2026 07:31 BRT",
+      "nruntimes": 3,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -880,7 +880,7 @@
           "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
           "centroide_lat": -22.3481,
           "centroide_lon": -42.1759,
-          "indice_prob": 0.02,
+          "indice_prob": 0.03,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -906,7 +906,7 @@
             "setor_aproximado": "Extremo noroeste / divisa com Casimiro de Abreu",
             "centroide_lat": -22.3481,
             "centroide_lon": -42.1759,
-            "indice_prob": 0.02,
+            "indice_prob": 0.03,
             "nivel_codigo": "EXTREMAMENTE_BAIXO",
             "nivel_rotulo": "Extremamente baixo",
             "nivel_ordem": 1,
@@ -1110,7 +1110,7 @@
       "cemaden_rj_geologico": "BAIXO",
       "cemaden_rj_hidrologico": "BAIXO",
       "cemaden_nacional_geologico": "BAIXO",
-      "rio_jundia_cota": "1.18 m",
+      "rio_jundia_cota": "1.19 m",
       "rio_jundia_status": "VIGILÂNCIA",
       "chuva_acumulada_24h_max_mm": 0.0,
       "chuva_prevista_hoje_mm": null,
@@ -1118,6 +1118,6 @@
       "inmet_cor_destaque": null
     },
     "diferencas": [],
-    "resumo": "O GeoRisk (Extremamente baixo, índice 0.09) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.18 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
+    "resumo": "O GeoRisk (Extremamente baixo, índice 0.1) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.19 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
   }
 }
