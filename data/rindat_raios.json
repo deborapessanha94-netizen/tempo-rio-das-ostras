@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "27/12/2026 20h45min",
-  "coletado_em_brt": "27/12/2026 20:48",
-  "coletado_em_utc": "2026-12-27T23:48:47.195174+00:00",
+  "rindat_atualizacao": "27/12/2026 21h15min",
+  "coletado_em_brt": "27/12/2026 21:15",
+  "coletado_em_utc": "2026-12-28T00:15:52.605617+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -35,25 +35,17 @@
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 0.0,
-    "cobertura_60min_100km_pct": 1.4
+    "cobertura_60min_100km_pct": 0.0
   },
-  "foco_mais_proximo_15min": {
-    "dist_km": 99.6,
-    "direcao": "WSW",
-    "azimute": 245.9,
-    "lat": -22.8901,
-    "lon": -42.8329,
-    "janela": "Últimos 15 min",
-    "referencia": "Araruama"
-  },
+  "foco_mais_proximo_15min": null,
   "foco_mais_proximo_60min": {
-    "dist_km": 80.7,
-    "direcao": "W",
-    "azimute": 261.9,
-    "lat": -22.6267,
-    "lon": -42.7231,
+    "dist_km": 99.5,
+    "direcao": "WSW",
+    "azimute": 243.0,
+    "lat": -22.9306,
+    "lon": -42.811,
     "janela": "Última hora",
-    "referencia": "Silva Jardim"
+    "referencia": "Araruama"
   },
   "janelas": [
     {
@@ -68,9 +60,9 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 99.6,
-      "mais_proximo_dir": "WSW",
-      "mais_proximo_ref": "Araruama"
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null
     },
     {
       "id": "15_30",
@@ -84,9 +76,9 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 99.5,
-      "mais_proximo_dir": "WSW",
-      "mais_proximo_ref": "Araruama"
+      "mais_proximo_km": null,
+      "mais_proximo_dir": null,
+      "mais_proximo_ref": null
     },
     {
       "id": "30_45",
@@ -96,13 +88,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 1.4,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 80.7,
-      "mais_proximo_dir": "W",
-      "mais_proximo_ref": "Silva Jardim"
+      "mais_proximo_km": 99.6,
+      "mais_proximo_dir": "WSW",
+      "mais_proximo_ref": "Araruama"
     },
     {
       "id": "45_60",
@@ -116,8 +108,8 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 100.9,
-      "mais_proximo_dir": "SW",
+      "mais_proximo_km": 99.5,
+      "mais_proximo_dir": "WSW",
       "mais_proximo_ref": "Araruama"
     }
   ],
@@ -155,19 +147,6 @@
       "lon": -42.3431,
       "dist_ro_km": 56.1,
       "direcao_ro": "SW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Sem registros"
-    },
-    {
-      "nome": "Nova Friburgo",
-      "regiao": "Região Serrana",
-      "lat": -22.2819,
-      "lon": -42.5311,
-      "dist_ro_km": 66.1,
-      "direcao_ro": "WNW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
       "intensidade": "Fraca",
@@ -253,6 +232,19 @@
       "status": "Sem registros"
     },
     {
+      "nome": "Nova Friburgo",
+      "regiao": "Região Serrana",
+      "lat": -22.2819,
+      "lon": -42.5311,
+      "dist_ro_km": 66.1,
+      "direcao_ro": "WNW",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
       "nome": "Campos dos Goytacazes",
       "regiao": "Norte Fluminense",
       "lat": -21.7545,
@@ -286,7 +278,7 @@
     "menor_distancia_hora": "14:45",
     "primeiro_registro_ativo": null,
     "ultimo_registro_ativo": null,
-    "total_leituras": 10,
+    "total_leituras": 11,
     "leituras_com_raios": 0
   },
   "historico_hoje": [
@@ -463,6 +455,23 @@
       "mais_proximo_dir": "WSW",
       "mais_proximo_ref": "Araruama",
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2026-12-27",
+      "data_br": "27/12/2026",
+      "hora_brt": "21:15",
+      "rindat_atualizacao": "27/12/2026 21h15min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Fraca",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 99.5,
+      "mais_proximo_dir": "WSW",
+      "mais_proximo_ref": "Araruama",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -484,7 +493,7 @@
       "menor_distancia_hora": "14:45",
       "primeiro_registro_ativo": null,
       "ultimo_registro_ativo": null,
-      "total_leituras": 10,
+      "total_leituras": 11,
       "leituras_com_raios": 0
     },
     {

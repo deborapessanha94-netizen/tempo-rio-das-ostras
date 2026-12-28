@@ -1,16 +1,16 @@
 {
   "municipio": "Rio das Ostras - RJ",
   "periodo": "27/12 (Domingo) a 03/01 (Domingo)",
-  "emissao": "27/12/2026 às 21:01h",
-  "emissao_iso": "2026-12-27T21:01:57-03:00",
-  "generation_epoch_ms": 1798416117445,
+  "emissao": "27/12/2026 às 21:28h",
+  "emissao_iso": "2026-12-27T21:28:00-03:00",
+  "generation_epoch_ms": 1798417680619,
   "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.26 m. Alerta Vermelho de Onda de Calor do INMET (nº 56876) vigente hoje com temperaturas muito acima da média e risco de calor extremo à saúde. Acumulado total de chuva previsto para os próximos 4 dias: 0.6 mm (e 1.4 mm nos 8 dias), com máxima alcançando 37°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "CONDIÇÕES REGULARES • SEM ALERTAS SEVEROS",
     "status_geral_cor": "info",
     "tem_alerta_severo": false,
     "tem_alerta_hoje": false,
-    "atualizacao_hora": "27/12/2026 às 21:07h",
+    "atualizacao_hora": "27/12/2026 às 21:34h",
     "cidade": "Rio das Ostras - RJ",
     "dias_inspecionados": [
       {
@@ -587,9 +587,9 @@
     "sintese_tecnica_precisao": "Sem alertas meteorológicos severos para o município no momento. Volume diário médio projetado hoje em 0.0 mm e rajadas Até 26 km/h."
   },
   "analise_precipitacao_multifonte": {
-    "emissao": "27/12/2026 às 21:01h",
-    "emissao_iso": "2026-12-27T21:01:57-03:00",
-    "generation_epoch_ms": 1798416117445,
+    "emissao": "27/12/2026 às 21:28h",
+    "emissao_iso": "2026-12-27T21:28:00-03:00",
+    "generation_epoch_ms": 1798417680619,
     "metodologia": "Consenso probabilístico híbrido atualizado continuamente: fontes oficiais brasileiras com peso principal — INMET (COSMO 7x7km, VIME COSMO 2,8km/7km, Satélite GOES-19 SE, Água Precipitável, CAPE, Previsão 3304524 e Avisos), CPTEC/INPE (WRF 3866, Multimodel, Municipal/6D e Probabilístico P≥5mm), INEA (Boletim Hidrometeorológico RH-VIII e RadarTool RJ), pluviômetros CEMADEN/INEA/PWS — integradas aos modelos globais ECMWF IFS (9km), NOAA GFS e DWD ICON (13km).",
     "observado_hoje_estacoes": {
       "media_mm": 0.0,
@@ -3682,17 +3682,17 @@
       },
       "cached_fallback": true,
       "status_coleta": "degraded_cache",
-      "ultima_tentativa_utc": "2026-12-28T00:06:21Z",
-      "ultima_tentativa_brt": "27/12/2026 21:06 BRT",
+      "ultima_tentativa_utc": "2026-12-28T00:32:32Z",
+      "ultima_tentativa_brt": "27/12/2026 21:32 BRT",
       "erro_coleta": "HTTP Error 403: Forbidden",
-      "idade_horas": 212.8,
+      "idade_horas": 213.3,
       "desatualizado": true
     },
     "atividade_raios": {
       "disponivel": true,
       "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-      "captura_utc": "2026-12-28T00:07:26Z",
-      "captura_brt": "2026-12-27 21:07",
+      "captura_utc": "2026-12-28T00:33:46Z",
+      "captura_brt": "2026-12-27 21:33",
       "janela_minutos": 20,
       "raio_busca_km": 50,
       "raios_25km": 0,
@@ -3710,7 +3710,7 @@
       "status_coleta": "degraded_cache",
       "horario_imagem_utc": "2026-12-26T20:10:00Z",
       "horario_imagem_brt": "26/12/2026 17:10 BRT",
-      "idade_minutos": 1659.2,
+      "idade_minutos": 1686.3,
       "desatualizado": true,
       "observacao_atual_valida": false,
       "nebulosidade_local": "poucas nuvens / aberto",
@@ -3720,27 +3720,27 @@
       "tendencia_topos_60m": "estavel",
       "umidade_media_troposfera": "baixa",
       "comparacao_modelos_1_3h": "indisponivel_cache_antigo",
-      "texto_resumo": "Coleta do satélite GOES-19/INMET temporariamente indisponível (TN: HTTP Error 403: Forbidden; VP: HTTP Error 403: Forbidden; IV: HTTP Error 403: Forbidden; VI: HTT). Mantida a última imagem válida em cache (~27h 39min), sem uso como nowcast imediato."
+      "texto_resumo": "Coleta do satélite GOES-19/INMET temporariamente indisponível (IV: HTTP Error 403: Forbidden; VP: HTTP Error 403: Forbidden; TN: HTTP Error 403: Forbidden; VA: HTT). Mantida a última imagem válida em cache (~28h 06min), sem uso como nowcast imediato."
     },
     "satelite_dsat_cptec": {
       "fonte": "DSAT / CPTEC-INPE (GOES-19)",
       "status_coleta": "ok",
       "rota_usada": "direto",
-      "horario_imagem_utc": "2026-12-27T23:40:00Z",
-      "horario_imagem_brt": "27/12/2026 20:40 BRT",
-      "idade_minutos": 9.3,
+      "horario_imagem_utc": "2026-12-28T00:10:00Z",
+      "horario_imagem_brt": "27/12/2026 21:10 BRT",
+      "idade_minutos": 6.5,
       "desatualizado": false,
       "hidroestimador_ro_mm_h": 0.0,
       "hidroestimador_25km_max_mm_h": 0.0,
       "radar_cappi_local": "Sem eco (< 10 dBZ)",
       "glm_raios_local": "sem_descargas",
-      "texto_resumo": "Mosaico RADAR (CAPPI 3km) sem ecos relevantes sobre Rio das Ostras no momento. Sem descargas elétricas GLM sobre Rio das Ostras agora, com atividade alta registrada no entorno regional (~150 km). Hidroestimador GOES-19 estima (não é medição) 0,0 mm/h sobre Rio das Ostras agora (entorno 120 km até 0.0 mm/h). Em comparação, os pluviômetros locais mediram até 0.0 mm na última hora (0.0 mm/24h) e o Rio Jundiá marca 1.26 m. TATHU identifica sistema convectivo mais próximo a 174 km a O de Rio das Ostras (fase: Estável, topo mínimo -57.7 °C, fração convectiva 0%)."
+      "texto_resumo": "Mosaico RADAR (CAPPI 3km) sem ecos relevantes sobre Rio das Ostras no momento. Sem descargas elétricas (GLM) detectadas sobre Rio das Ostras e entorno próximo. Hidroestimador GOES-19 estima (não é medição) 0,0 mm/h sobre Rio das Ostras agora (entorno 120 km até 0.0 mm/h). Em comparação, os pluviômetros locais mediram até 0.0 mm na última hora (0.0 mm/24h) e o Rio Jundiá marca 1.26 m. TATHU identifica sistema convectivo mais próximo a 254 km a O de Rio das Ostras (fase: Desintensificando, topo mínimo -47.4 °C, fração convectiva 0%)."
     },
     "inpe_queimadas": {
       "fonte": "INPE — Programa Queimadas (BDQueimadas / Risco de Fogo)",
       "status_coleta": "ok",
       "desatualizado": false,
-      "ultima_atualizacao_fonte_brt": "27/12/2026 20:40 BRT",
+      "ultima_atualizacao_fonte_brt": "27/12/2026 21:10 BRT",
       "focos_24h_cidade": 0,
       "focos_24h_raio_50km": 0,
       "focos_48h_raio_50km": 0,
@@ -3752,9 +3752,9 @@
     "cemaden_georisk": {
       "fonte": "CEMADEN / MCTI — GeoRisk (Sistema de Previsão de Riscos de Deslizamentos)",
       "status_coleta": "ok",
-      "emissao_grade_utc": "2026-12-27T23:03:00Z",
-      "emissao_grade_brt": "27/12/2026 20:03 BRT",
-      "idade_horas": 0.8,
+      "emissao_grade_utc": "2026-12-28T00:03:00Z",
+      "emissao_grade_brt": "27/12/2026 21:03 BRT",
+      "idade_horas": 0.2,
       "desatualizado": false,
       "d0_hex_max": {
         "cd_hex": "6012",
@@ -3804,7 +3804,7 @@
     },
     "global_nwp_info": {
       "disponivel": true,
-      "atualizado_em": "2026-12-27T21:07:26-03:00",
+      "atualizado_em": "2026-12-27T21:33:46-03:00",
       "modelos": {
         "ecmwf_ifs": {
           "nome": "ECMWF IFS (9 km)",
@@ -3998,7 +3998,7 @@
         "carta_atual_arquivo": "INMET_2026122612.png",
         "carta_atual_horario": "26/12 12 UTC",
         "carta_atual_emitida_utc": "2026-12-26T12:00:00+00:00",
-        "idade_horas": 36.1,
+        "idade_horas": 36.5,
         "desatualizada": true,
         "desatualizada_24h": true,
         "frente_fria_ativa_rj_delta": false,
@@ -4158,12 +4158,12 @@
             "resultado": "ok"
           }
         ],
-        "atualizado_em_utc": "2026-12-28T00:05:31Z",
-        "atualizado_em_brt": "27/12/2026 21:05 BRT",
+        "atualizado_em_utc": "2026-12-28T00:31:39Z",
+        "atualizado_em_brt": "27/12/2026 21:31 BRT",
         "horario_carta_atual_utc": "2026-12-27T12:00:00Z",
         "horario_carta_atual_brt": "27/12/2026 09:00 BRT",
         "horario_carta_atual_rotulo": "27/12 12 UTC",
-        "idade_horas": 12.1,
+        "idade_horas": 12.5,
         "desatualizada": false,
         "carta_atual": {
           "ordem": 1,
@@ -4177,7 +4177,7 @@
           "hora_utc": "12 UTC",
           "horario_utc": "2026-12-27T12:00:00Z",
           "horario_brt": "27/12/2026 09:00 BRT",
-          "idade_horas": 12.1,
+          "idade_horas": 12.5,
           "desatualizada": false,
           "dimensoes_px": "1500x2219",
           "tamanho_bytes": 164173,
@@ -4335,7 +4335,7 @@
           "hora_utc": "00 UTC",
           "horario_utc": "2026-12-27T00:00:00Z",
           "horario_brt": "26/12/2026 21:00 BRT",
-          "idade_horas": 24.1,
+          "idade_horas": 24.5,
           "desatualizada": true,
           "dimensoes_px": "1500x2219",
           "tamanho_bytes": 169024,
@@ -4465,8 +4465,8 @@
           "chm_horario": "27/12 12 UTC",
           "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
           "chm_emitida_utc": "2026-12-27T12:00:00Z",
-          "inmet_idade_horas": 36.1,
-          "chm_idade_horas": 12.1,
+          "inmet_idade_horas": 36.5,
+          "chm_idade_horas": 12.5,
           "inmet_desatualizada": true,
           "chm_desatualizada": false,
           "defasagem_ciclos_horas": 24.0,
@@ -4488,8 +4488,8 @@
         "chm_horario": "27/12 12 UTC",
         "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
         "chm_emitida_utc": "2026-12-27T12:00:00Z",
-        "inmet_idade_horas": 36.1,
-        "chm_idade_horas": 12.1,
+        "inmet_idade_horas": 36.5,
+        "chm_idade_horas": 12.5,
         "inmet_desatualizada": true,
         "chm_desatualizada": false,
         "defasagem_ciclos_horas": 24.0,
@@ -4517,19 +4517,17 @@
         "area_delta_texto": "VENTO NE/N 3/4. ONDAS DE NE/N 1.0/1.5.",
         "cruzamento": {
           "comparacao_atual_valida": true,
-          "status": "diverge",
-          "rotulo": "Divergência / Atenção no mar (prioridade ao CHM)",
+          "status": "converge",
+          "rotulo": "Converge com avisos CHM e modelos",
           "referencias": {
             "avisos_delta_ativos": 0,
-            "open_meteo_onda_24h_min_m": 0.72,
-            "open_meteo_onda_24h_max_m": 0.94,
+            "open_meteo_onda_24h_min_m": 0.7,
+            "open_meteo_onda_24h_max_m": 1.24,
             "boletim_vento_max_kmh": null,
             "boletim_rajada_max_kmh": null
           },
-          "divergencias": [
-            "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.7–0.9 m)."
-          ],
-          "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 1.5 m × Open-Meteo Marine 0.7–0.9 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
+          "divergencias": [],
+          "resumo": "O boletim Meteoromarinha 24h da Área Delta converge com os modelos e com a ausência de avisos de mau tempo ativos no CHM: ondas em sintonia (CHM 1.0 a 1.5 m × Open-Meteo 0.7–1.2 m) e vento NE/N Força 3/4 Beaufort (7–16 nós / 12–28 km/h na escala Beaufort OMM)."
         }
       }
     },
@@ -4549,9 +4547,9 @@
       "atualizado_em": "2026-12-22T00:39:23-03:00",
       "horario_dado_utc": "2026-12-22T03:39:23Z",
       "horario_dado_brt": "22/12/2026 00:39 BRT",
-      "coletado_em_utc": "2026-12-28T00:06:58Z",
-      "coletado_em_brt": "27/12/2026 21:06 BRT",
-      "idade_minutos": 8427.6,
+      "coletado_em_utc": "2026-12-28T00:33:18Z",
+      "coletado_em_brt": "27/12/2026 21:33 BRT",
+      "idade_minutos": 8453.9,
       "validade_minutos": 120.0,
       "rota_usada": null,
       "erro_coleta": "direto: <urlopen error timed out> | proxy: The read operation timed out",
@@ -6038,7 +6036,7 @@
         "chuva_1h": 0.0,
         "chuva_24h": 0.0,
         "chuva_96h": 0.0,
-        "leitura": "2026-12-27 20:10:00"
+        "leitura": "2026-12-27 21:10:00"
       },
       "inea_rio_jundia": {
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
@@ -6774,7 +6772,7 @@
           },
           "mar": {
             "label": "MAR E PRAIA",
-            "val": "0.8 a 0.9 m",
+            "val": "0.9 a 1.1 m",
             "icon": "waves"
           },
           "uv": {
@@ -6906,7 +6904,7 @@
           },
           "mar": {
             "label": "MAR E PRAIA",
-            "val": "0.7 a 0.8 m",
+            "val": "0.6 a 0.8 m",
             "icon": "waves"
           },
           "uv": {
@@ -7196,7 +7194,7 @@
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "0.8 a 0.9 m",
+          "val": "0.9 a 1.1 m",
           "icon": "waves"
         },
         "uv": {
@@ -7456,7 +7454,7 @@
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "0.7 a 0.8 m",
+          "val": "0.6 a 0.8 m",
           "icon": "waves"
         },
         "uv": {
@@ -7716,7 +7714,7 @@
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "1.0 a 1.1 m",
+          "val": "1.0 a 1.0 m",
           "icon": "waves"
         },
         "uv": {
@@ -7846,7 +7844,7 @@
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "0.9 a 0.9 m",
+          "val": "0.8 a 0.8 m",
           "icon": "waves"
         },
         "uv": {
@@ -7976,7 +7974,7 @@
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "0.7 a 0.8 m",
+          "val": "0.7 a 0.7 m",
           "icon": "waves"
         },
         "uv": {
@@ -8106,7 +8104,7 @@
         },
         "mar": {
           "label": "MAR E PRAIA",
-          "val": "0.7 a 0.8 m",
+          "val": "0.8 a 0.8 m",
           "icon": "waves"
         },
         "uv": {
@@ -8376,8 +8374,8 @@
     "url_portal": "https://meteograma.inmet.gov.br/3304524/dinamico",
     "imagem_disponivel": true,
     "imagem_path": "img/meteograma_inmet.png",
-    "atualizado_em": "2026-12-27T21:03:24-03:00",
-    "atualizado_em_utc": "2026-12-28T00:03:24Z"
+    "atualizado_em": "2026-12-27T21:29:28-03:00",
+    "atualizado_em_utc": "2026-12-28T00:29:28Z"
   },
   "vime_inmet": {
     "vime_schema_version": 5,
@@ -11464,17 +11462,17 @@
     },
     "cached_fallback": true,
     "status_coleta": "degraded_cache",
-    "ultima_tentativa_utc": "2026-12-28T00:06:21Z",
-    "ultima_tentativa_brt": "27/12/2026 21:06 BRT",
+    "ultima_tentativa_utc": "2026-12-28T00:32:32Z",
+    "ultima_tentativa_brt": "27/12/2026 21:32 BRT",
     "erro_coleta": "HTTP Error 403: Forbidden",
-    "idade_horas": 212.8,
+    "idade_horas": 213.3,
     "desatualizado": true
   },
   "atividade_raios": {
     "disponivel": true,
     "fonte": "NOAA GOES-19 GLM-L2-LCFA (Satélite Geoestacionário)",
-    "captura_utc": "2026-12-28T00:07:26Z",
-    "captura_brt": "2026-12-27 21:07",
+    "captura_utc": "2026-12-28T00:33:46Z",
+    "captura_brt": "2026-12-27 21:33",
     "janela_minutos": 20,
     "raio_busca_km": 50,
     "raios_25km": 0,
@@ -11486,9 +11484,9 @@
     "atividade_ativa": false
   },
   "indices_calor": {
-    "atualizacao_brt": "27/12/2026 21:07",
-    "atualizacao_iso": "2026-12-27T21:07:51-03:00",
-    "atualizacao_utc": "2026-12-28T00:07:51Z",
+    "atualizacao_brt": "27/12/2026 21:34",
+    "atualizacao_iso": "2026-12-27T21:34:12-03:00",
+    "atualizacao_utc": "2026-12-28T00:34:12Z",
     "nota_metodologia_sombra": "O Índice de Calor NOAA/Rothfusz usa temperatura do ar e umidade relativa para condições à sombra e com vento fraco; sob sol direto, a sensação pode ser maior.",
     "fontes_oficiais": {
       "cor_rio": "https://cor.rio/niveis-de-calor/",
@@ -11498,10 +11496,10 @@
       "ses_rj_excesso_calor": "https://cisshiny.saude.rj.gov.br/excesso_calor/"
     },
     "agora": {
-      "ic_rede_c": 34.0,
-      "temp_rede_c": 28.4,
+      "ic_rede_c": 33.5,
+      "temp_rede_c": 28.1,
       "ur_rede_pct": 86,
-      "sensacao_rede_c": 34.8,
+      "sensacao_rede_c": 34.6,
       "ic_metodo": "Índice de Calor NOAA/Rothfusz (mediana das estações aprovadas · sombra e vento fraco)",
       "sensacao_metodo": "Temperatura Aparente de Steadman (mediana das estações aprovadas · T, UR e vento)",
       "limitacao_qc": null,
@@ -11526,7 +11524,7 @@
         "nome": "Cantagalo",
         "temp_c": 39.3,
         "ur_pct": 50,
-        "vento_kmh": 3.6,
+        "vento_kmh": 1.7,
         "temp_max_c": 39.5,
         "feels_like_wu_max_hoje": 54.0,
         "metodo": "Índice de Calor NOAA/Rothfusz (sombra e vento fraco)",
@@ -11539,8 +11537,8 @@
       },
       "pico_sinalizado_excluido": null,
       "controle_qualidade": {
-        "avaliado_em_utc": "2026-12-28T00:07:51Z",
-        "avaliado_em_brt": "27/12/2026 21:07 BRT",
+        "avaliado_em_utc": "2026-12-28T00:34:12Z",
+        "avaliado_em_brt": "27/12/2026 21:34 BRT",
         "total_avaliadas": 6,
         "total_aprovadas": 2,
         "total_ok": 2,
@@ -11566,8 +11564,8 @@
             "status_label": "Divergente",
             "motivo": "Divergência persistente ao longo do dia: 10h acima da faixa comparável (pico de -10.0°C às 13:00 frente às vizinhas).",
             "diferenca_referencia_c": -10.0,
-            "idade_minutos": 10.6,
-            "horario_leitura_brt": "27/12/2026 20:57 BRT"
+            "idade_minutos": 11.1,
+            "horario_leitura_brt": "27/12/2026 21:23 BRT"
           },
           {
             "codigo": "IRIODA6",
@@ -11576,8 +11574,8 @@
             "status_label": "Divergente",
             "motivo": "Aquecimento persistente em 2h do dia (até -4.5°C às 09:00 frente às vizinhas).",
             "diferenca_referencia_c": -6.1,
-            "idade_minutos": 10.6,
-            "horario_leitura_brt": "27/12/2026 20:57 BRT"
+            "idade_minutos": 11.1,
+            "horario_leitura_brt": "27/12/2026 21:23 BRT"
           },
           {
             "codigo": "ICASIM5",
@@ -11618,16 +11616,16 @@
         {
           "codigo": "IRIODA17",
           "nome": "Praia da Tartaruga",
-          "temp_c": 28.6,
+          "temp_c": 28.4,
           "ur_pct": 85,
-          "vento_kmh": 12.2,
-          "sensacao_c": 33.2,
+          "vento_kmh": 6.5,
+          "sensacao_c": 34.0,
           "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-          "feels_like_wu_c": 34.7,
+          "feels_like_wu_c": 34.0,
           "feels_like_wu_max_hoje": 39.3,
           "feels_like_wu_fonte": "Weather Underground (PWS)",
           "feels_like_wu_sinalizado": true,
-          "ic_c": 34.6,
+          "ic_c": 34.0,
           "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_direto, sombra e vento fraco)",
           "ic_max_hoje": 38.7,
           "hora_ic_max_hoje": "12:14",
@@ -11639,10 +11637,10 @@
           "cor_pico_hoje": "#EA580C",
           "faixa": "Cuidado Extremo (32–36°C)",
           "cor_hex": "#F97316",
-          "ultima_leitura": "2026-12-27 20:57:17",
-          "horario_leitura_brt": "27/12/2026 20:57 BRT",
-          "horario_leitura_utc": "2026-12-27T23:57:17Z",
-          "idade_minutos": 10.6,
+          "ultima_leitura": "2026-12-27 21:23:08",
+          "horario_leitura_brt": "27/12/2026 21:23 BRT",
+          "horario_leitura_utc": "2026-12-28T00:23:08Z",
+          "idade_minutos": 11.1,
           "qc": {
             "codigo": "IRIODA17",
             "nome": "Praia da Tartaruga",
@@ -11659,21 +11657,21 @@
             "motivos": [
               "Divergência persistente ao longo do dia: 10h acima da faixa comparável (pico de -10.0°C às 13:00 frente às vizinhas)."
             ],
-            "temp_bruta_c": 28.6,
+            "temp_bruta_c": 28.4,
             "temp_max_bruta_c": 32.9,
             "ur_bruta_pct": 85,
-            "ponto_orvalho_c": 25.8,
-            "ponto_orvalho_diff_c": 0.2,
-            "referencia_temp_c": 28.4,
+            "ponto_orvalho_c": 25.6,
+            "ponto_orvalho_diff_c": 0.0,
+            "referencia_temp_c": 28.1,
             "diferenca_referencia_c": -10.0,
-            "diferenca_atual_c": 0.2,
+            "diferenca_atual_c": 0.3,
             "diferenca_tmax_c": -5.3,
             "horas_divergentes_dia": 10,
             "vizinhas_comparadas": 3,
             "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-            "horario_leitura_brt": "27/12/2026 20:57 BRT",
-            "horario_leitura_utc": "2026-12-27T23:57:17Z",
-            "idade_minutos": 10.6,
+            "horario_leitura_brt": "27/12/2026 21:23 BRT",
+            "horario_leitura_utc": "2026-12-28T00:23:08Z",
+            "idade_minutos": 11.1,
             "data_ref_brt": "2026-12-27"
           },
           "aprovada_qc": false,
@@ -11683,16 +11681,16 @@
         {
           "codigo": "IRIODA16",
           "nome": "Cantagalo",
-          "temp_c": 28.4,
-          "ur_pct": 86,
-          "vento_kmh": 3.6,
-          "sensacao_c": 34.6,
+          "temp_c": 28.2,
+          "ur_pct": 87,
+          "vento_kmh": 1.7,
+          "sensacao_c": 34.8,
           "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-          "feels_like_wu_c": 34.3,
+          "feels_like_wu_c": 34.0,
           "feels_like_wu_max_hoje": 54.0,
           "feels_like_wu_fonte": "Weather Underground (PWS)",
           "feels_like_wu_sinalizado": false,
-          "ic_c": 34.3,
+          "ic_c": 33.9,
           "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_ajuste_ur_alta, sombra e vento fraco)",
           "ic_max_hoje": 52.5,
           "hora_ic_max_hoje": "10:24",
@@ -11704,10 +11702,10 @@
           "cor_pico_hoje": "#991B1B",
           "faixa": "Cuidado Extremo (32–36°C)",
           "cor_hex": "#F97316",
-          "ultima_leitura": "2026-12-27 20:57:06",
-          "horario_leitura_brt": "27/12/2026 20:57 BRT",
-          "horario_leitura_utc": "2026-12-27T23:57:06Z",
-          "idade_minutos": 10.8,
+          "ultima_leitura": "2026-12-27 21:23:14",
+          "horario_leitura_brt": "27/12/2026 21:23 BRT",
+          "horario_leitura_utc": "2026-12-28T00:23:14Z",
+          "idade_minutos": 11.0,
           "qc": {
             "codigo": "IRIODA16",
             "nome": "Cantagalo",
@@ -11720,21 +11718,21 @@
             "flags": [],
             "motivo": "Leitura coerente com estações vizinhas e referência municipal.",
             "motivos": [],
-            "temp_bruta_c": 28.4,
+            "temp_bruta_c": 28.2,
             "temp_max_bruta_c": 39.5,
-            "ur_bruta_pct": 86,
+            "ur_bruta_pct": 87,
             "ponto_orvalho_c": 25.8,
-            "ponto_orvalho_diff_c": 0.3,
-            "referencia_temp_c": 28.3,
+            "ponto_orvalho_diff_c": 0.4,
+            "referencia_temp_c": 28.0,
             "diferenca_referencia_c": 2.8,
-            "diferenca_atual_c": 0.1,
+            "diferenca_atual_c": 0.2,
             "diferenca_tmax_c": 2.5,
             "horas_divergentes_dia": 0,
             "vizinhas_comparadas": 2,
             "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-            "horario_leitura_brt": "27/12/2026 20:57 BRT",
-            "horario_leitura_utc": "2026-12-27T23:57:06Z",
-            "idade_minutos": 10.8,
+            "horario_leitura_brt": "27/12/2026 21:23 BRT",
+            "horario_leitura_utc": "2026-12-28T00:23:14Z",
+            "idade_minutos": 11.0,
             "data_ref_brt": "2026-12-27"
           },
           "aprovada_qc": true,
@@ -11744,17 +11742,17 @@
         {
           "codigo": "IRIODA15",
           "nome": "Rocha Leão / REBIO União",
-          "temp_c": 28.3,
-          "ur_pct": 85,
-          "vento_kmh": 0.4,
-          "sensacao_c": 35.0,
+          "temp_c": 28.0,
+          "ur_pct": 86,
+          "vento_kmh": 0.8,
+          "sensacao_c": 34.5,
           "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
-          "feels_like_wu_c": 33.7,
+          "feels_like_wu_c": 33.1,
           "feels_like_wu_max_hoje": 53.0,
           "feels_like_wu_fonte": "Weather Underground (PWS)",
           "feels_like_wu_sinalizado": false,
-          "ic_c": 33.8,
-          "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_direto, sombra e vento fraco)",
+          "ic_c": 33.1,
+          "ic_metodo": "Índice de Calor NOAA/Rothfusz (rothfusz_ajuste_ur_alta, sombra e vento fraco)",
           "ic_max_hoje": 51.7,
           "hora_ic_max_hoje": "11:39",
           "temp_max_hoje": 40.1,
@@ -11765,10 +11763,10 @@
           "cor_pico_hoje": "#991B1B",
           "faixa": "Cuidado Extremo (32–36°C)",
           "cor_hex": "#F97316",
-          "ultima_leitura": "2026-12-27 20:57:05",
-          "horario_leitura_brt": "27/12/2026 20:57 BRT",
-          "horario_leitura_utc": "2026-12-27T23:57:05Z",
-          "idade_minutos": 10.8,
+          "ultima_leitura": "2026-12-27 21:22:57",
+          "horario_leitura_brt": "27/12/2026 21:22 BRT",
+          "horario_leitura_utc": "2026-12-28T00:22:57Z",
+          "idade_minutos": 11.3,
           "qc": {
             "codigo": "IRIODA15",
             "nome": "Rocha Leão / REBIO União",
@@ -11781,21 +11779,21 @@
             "flags": [],
             "motivo": "Leitura coerente com estações vizinhas e referência municipal.",
             "motivos": [],
-            "temp_bruta_c": 28.3,
+            "temp_bruta_c": 28.0,
             "temp_max_bruta_c": 40.1,
-            "ur_bruta_pct": 85,
-            "ponto_orvalho_c": 25.5,
-            "ponto_orvalho_diff_c": -0.3,
+            "ur_bruta_pct": 86,
+            "ponto_orvalho_c": 25.4,
+            "ponto_orvalho_diff_c": -0.4,
             "referencia_temp_c": 37.0,
             "diferenca_referencia_c": 3.1,
-            "diferenca_atual_c": -0.1,
+            "diferenca_atual_c": -0.2,
             "diferenca_tmax_c": 3.1,
             "horas_divergentes_dia": 0,
             "vizinhas_comparadas": 2,
             "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-            "horario_leitura_brt": "27/12/2026 20:57 BRT",
-            "horario_leitura_utc": "2026-12-27T23:57:05Z",
-            "idade_minutos": 10.8,
+            "horario_leitura_brt": "27/12/2026 21:22 BRT",
+            "horario_leitura_utc": "2026-12-28T00:22:57Z",
+            "idade_minutos": 11.3,
             "data_ref_brt": "2026-12-27"
           },
           "aprovada_qc": true,
@@ -11805,10 +11803,10 @@
         {
           "codigo": "IRIODA6",
           "nome": "Escola Jacinto (Costazul)",
-          "temp_c": 28.8,
-          "ur_pct": 88,
-          "vento_kmh": 7.2,
-          "sensacao_c": 34.9,
+          "temp_c": 28.7,
+          "ur_pct": 89,
+          "vento_kmh": 6.1,
+          "sensacao_c": 35.0,
           "sensacao_metodo": "Temperatura Aparente de Steadman (T, UR e vento)",
           "feels_like_wu_c": 36.0,
           "feels_like_wu_max_hoje": 50.8,
@@ -11826,10 +11824,10 @@
           "cor_pico_hoje": "#DC2626",
           "faixa": "Alto · COR (36–40°C)",
           "cor_hex": "#EA580C",
-          "ultima_leitura": "2026-12-27 20:57:15",
-          "horario_leitura_brt": "27/12/2026 20:57 BRT",
-          "horario_leitura_utc": "2026-12-27T23:57:15Z",
-          "idade_minutos": 10.6,
+          "ultima_leitura": "2026-12-27 21:23:07",
+          "horario_leitura_brt": "27/12/2026 21:23 BRT",
+          "horario_leitura_utc": "2026-12-28T00:23:07Z",
+          "idade_minutos": 11.1,
           "qc": {
             "codigo": "IRIODA6",
             "nome": "Escola Jacinto (Costazul)",
@@ -11848,21 +11846,21 @@
               "Aquecimento persistente em 2h do dia (até -4.5°C às 09:00 frente às vizinhas).",
               "Máxima do dia (33.4°C) -6.1°C acima da referência municipal/vizinhas (39.5°C)."
             ],
-            "temp_bruta_c": 28.8,
+            "temp_bruta_c": 28.7,
             "temp_max_bruta_c": 33.4,
-            "ur_bruta_pct": 88,
-            "ponto_orvalho_c": 26.6,
-            "ponto_orvalho_diff_c": 1.1,
+            "ur_bruta_pct": 89,
+            "ponto_orvalho_c": 26.7,
+            "ponto_orvalho_diff_c": 1.3,
             "referencia_temp_c": 39.5,
             "diferenca_referencia_c": -6.1,
-            "diferenca_atual_c": 0.5,
+            "diferenca_atual_c": 0.7,
             "diferenca_tmax_c": -6.1,
             "horas_divergentes_dia": 2,
             "vizinhas_comparadas": 2,
             "referencia_externa_usada": "Previsão municipal (INMET/CPTEC/Open-Meteo)",
-            "horario_leitura_brt": "27/12/2026 20:57 BRT",
-            "horario_leitura_utc": "2026-12-27T23:57:15Z",
-            "idade_minutos": 10.6,
+            "horario_leitura_brt": "27/12/2026 21:23 BRT",
+            "horario_leitura_utc": "2026-12-28T00:23:07Z",
+            "idade_minutos": 11.1,
             "data_ref_brt": "2026-12-27"
           },
           "aprovada_qc": false,
@@ -12808,7 +12806,7 @@
           }
         ]
       },
-      "captura_brt": "2026-12-27 21:07"
+      "captura_brt": "2026-12-27 21:34"
     },
     "previsao_8dias_calor": [
       {
@@ -13098,9 +13096,9 @@
     "atualizado_em": "2026-12-22T00:39:23-03:00",
     "horario_dado_utc": "2026-12-22T03:39:23Z",
     "horario_dado_brt": "22/12/2026 00:39 BRT",
-    "coletado_em_utc": "2026-12-28T00:06:58Z",
-    "coletado_em_brt": "27/12/2026 21:06 BRT",
-    "idade_minutos": 8427.6,
+    "coletado_em_utc": "2026-12-28T00:33:18Z",
+    "coletado_em_brt": "27/12/2026 21:33 BRT",
+    "idade_minutos": 8453.9,
     "validade_minutos": 120.0,
     "rota_usada": null,
     "erro_coleta": "direto: <urlopen error timed out> | proxy: The read operation timed out",
@@ -13215,12 +13213,12 @@
     },
     "contato_sala_situacao": "(21) 2334-9307",
     "url_oficial": "https://alertadecheias.inea.rj.gov.br/analise.php",
-    "ultima_tentativa_coleta": "2026-12-27 21:04:15 BRT"
+    "ultima_tentativa_coleta": "2026-12-27 21:30:22 BRT"
   },
   "inea_macae_ostras": {
     "fonte": "INEA - Sistema de Alerta de Cheias",
     "url_oficial": "https://alertadecheias.inea.rj.gov.br/dados/macae_e_das_ostras.php",
-    "atualizacao": "27/12/2026 21:03",
+    "atualizacao": "27/12/2026 21:29",
     "bacia": "Rios Macaé e das Ostras",
     "alerta_macae": {
       "tem_elevacao_fora_limite": false,
@@ -13280,7 +13278,7 @@
           "estacao": "São Romão",
           "codigo": "BE712682",
           "tendencia": "Estável",
-          "leitura": "27/12/2026 19:00",
+          "leitura": "27/12/2026 20:00",
           "status_bruto": "ATENÇÃO",
           "status": "ATENÇÃO",
           "cor_badge": "warning",
@@ -13301,7 +13299,7 @@
           "estacao": "Galdinópolis",
           "codigo": "BE7135F4",
           "tendencia": "Estável",
-          "leitura": "27/12/2026 19:00",
+          "leitura": "27/12/2026 20:00",
           "status_bruto": "ATENÇÃO",
           "status": "ATENÇÃO",
           "cor_badge": "warning",
@@ -13324,7 +13322,7 @@
         "curso_agua": "rio Jundiá",
         "estacao": "Jundiá",
         "tendencia": "Estável",
-        "leitura": "27/12/2026 20:45",
+        "leitura": "27/12/2026 21:15",
         "status_bruto": "VIGILÂNCIA",
         "status": "VIGILÂNCIA",
         "cor_badge": "success",
@@ -13347,7 +13345,7 @@
         "curso_agua": "rio Jundiá",
         "estacao": "Jundiá",
         "tendencia": "Estável",
-        "leitura": "27/12/2026 20:45",
+        "leitura": "27/12/2026 21:15",
         "status_bruto": "VIGILÂNCIA",
         "status": "VIGILÂNCIA",
         "cor_badge": "success",
@@ -13453,7 +13451,7 @@
         "estacao": "Lagoa de Imboassica",
         "codigo": "BE711318",
         "tendencia": "Estável",
-        "leitura": "27/12/2026 19:15",
+        "leitura": "27/12/2026 20:15",
         "status_bruto": "VIGILÂNCIA",
         "status": "VIGILÂNCIA",
         "cor_badge": "success",
@@ -13474,7 +13472,7 @@
         "estacao": "São Romão",
         "codigo": "BE712682",
         "tendencia": "Estável",
-        "leitura": "27/12/2026 19:00",
+        "leitura": "27/12/2026 20:00",
         "status_bruto": "ATENÇÃO",
         "status": "ATENÇÃO",
         "cor_badge": "warning",
@@ -13495,7 +13493,7 @@
         "estacao": "Galdinópolis",
         "codigo": "BE7135F4",
         "tendencia": "Estável",
-        "leitura": "27/12/2026 19:00",
+        "leitura": "27/12/2026 20:00",
         "status_bruto": "ATENÇÃO",
         "status": "ATENÇÃO",
         "cor_badge": "warning",
@@ -13555,7 +13553,7 @@
     ]
   },
   "orla_condicoes": {
-    "atualizacao": "2026-12-27T21:06:13-03:00",
+    "atualizacao": "2026-12-27T21:32:21-03:00",
     "possui_previsao_por_dia": true,
     "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)",
     "status_geral": "Sem avisos de mau tempo vigentes na orla",
@@ -14178,7 +14176,7 @@
     "url_portal": "https://previsaonumerica.cptec.inpe.br/wwatch/alt_onda/glo/",
     "modelo": "Wwatch",
     "rodada": "2026-12-27 00z",
-    "atualizacao": "27/12/2026 21:03",
+    "atualizacao": "27/12/2026 21:29",
     "produtos": {
       "alt_onda": "Altura Significativa e Direção das Ondas",
       "per_pico": "Período e Direção de Pico das Ondas",
@@ -14264,7 +14262,7 @@
     "fonte": "CEMADEN / MCTI & CEMADEN-RJ",
     "url_portal": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos",
     "data_boletim": "28/12/2026",
-    "atualizacao": "27/12/2026 21:03",
+    "atualizacao": "27/12/2026 21:29",
     "url_boletim_hoje": "https://www.gov.br/cemaden/pt-br/assuntos/riscos-geo-hidrologicos/28-12-2026-previsao-de-riscos-geo-hidrologicos",
     "cemaden_rj_tempo_real": {
       "portal_url": "https://painelcemadenrj.defesacivil.rj.gov.br/monitoramento/v2/mapa/",
@@ -14442,8 +14440,8 @@
     "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
     "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
     "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-    "atualizado_em": "2026-12-27T21:06:12-03:00",
-    "atualizado_em_utc": "2026-12-28T00:06:12Z",
+    "atualizado_em": "2026-12-27T21:32:20-03:00",
+    "atualizado_em_utc": "2026-12-28T00:32:20Z",
     "proxima_mare": {
       "tipo": "BAIXA-MAR",
       "hora": "23:49",
