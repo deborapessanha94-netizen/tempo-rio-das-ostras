@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "29/12/2026 às 16:12 BRT",
-  "atualizado_em_utc": "2026-12-29T19:12:50Z",
-  "boletim_emissao": "29/12/2026 às 16:02h",
+  "atualizado_em_brt": "29/12/2026 às 16:17 BRT",
+  "atualizado_em_utc": "2026-12-29T19:17:57Z",
+  "boletim_emissao": "29/12/2026 às 04:11h",
   "data_alvo_iso": "2026-12-29",
   "data_alvo_br": "29/12/2026",
   "dia_semana": "Terça-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-29_06h_INMET_2026122612.png_1cb00fd1_chm3ee2bc_30d144_e4c1f0a5",
-    "semanal_domingo": "sem_v3_2026-12-29_70695c3a7840",
+    "diario_06_18": "dia_v6_2026-12-29_06h_INMET_2026122612.png_1cb00fd1_chm3ee2bc_30d144_23bf6639",
+    "semanal_domingo": "sem_v3_2026-12-29_1c9dfb541367",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_b042d54d7c_2026-12-18",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2744562,
+      "tamanho_bytes": 2744603,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 73678
+      "thumb_bytes": 73672
     },
     {
       "id": "sensacao_termica_amanha",
@@ -101,11 +101,11 @@
       "download_filename": "SENSACAO_TERMICA_AMANHA_30_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "A quarta-feira 30/12/2026 será marcada por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 39ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 35ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 33ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 26ºC nas primeiras horas e máxima de 39ºC por volta das 13:00h BRT, com umidade relativa do ar entre 42% e 90% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "A quarta-feira 30/12/2026 será marcada por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 39ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 35ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 33ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 26ºC nas primeiras horas e máxima de 39ºC por volta das 13:00h BRT, com umidade relativa do ar entre 42% e 93% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 847018,
+      "tamanho_bytes": 847095,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 139256
+      "thumb_bytes": 139266
     },
     {
       "id": "sensacao_termica",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 29,5 km/h e maior rajada de 42,2 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 503771,
+      "tamanho_bytes": 508282,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58790
+      "thumb_bytes": 58590
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2150620,
+      "tamanho_bytes": 2153346,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89786
+      "thumb_bytes": 89882
     },
     {
       "id": "carta_sinotica_01",
