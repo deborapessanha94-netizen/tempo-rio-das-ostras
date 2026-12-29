@@ -3,9 +3,9 @@
   "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
   "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
-  "atualizado_em_utc": "2026-12-28T21:53:32Z",
-  "atualizado_em_brt": "28/12/2026 18:53 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-28T21:53:32Z",
+  "atualizado_em_utc": "2026-12-29T03:22:13Z",
+  "atualizado_em_brt": "29/12/2026 00:22 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-29T03:22:13Z",
   "ultima_publicacao_utc": "2026-12-21T18:56:15Z",
   "idade_horas": 0.0,
   "status_coleta": "ok",
@@ -38,91 +38,99 @@
     "pares": []
   },
   "nota_destaque_vigente": {
-    "id": "51f26b6f11",
-    "tipo_editorial": "informativo",
-    "tipo_editorial_label": "Informativo",
-    "titulo": "INFORMATIVO METEOROLÓGICO N° 51/2026",
-    "tipo": "informativo_semanal",
-    "tema": "Informativo Meteorológico Semanal",
-    "sistemas": [],
+    "id": "b042d54d7c",
+    "tipo_editorial": "nota_tecnica",
+    "tipo_editorial_label": "Nota Técnica",
+    "titulo": "Prognóstico Climático de Verão 2026/2027",
+    "tipo": "prognostico_sazonal",
+    "tema": "Prognóstico Climático de Verão",
+    "sistemas": [
+      "ZCAS",
+      "El Niño",
+      "Frente Fria",
+      "Chuva Intensa"
+    ],
     "ano_listado": 2026,
     "mes_listado": "Dezembro",
-    "publicado_em_utc": "2026-12-21T18:56:15Z",
-    "publicado_em_brt": "21/12/2026 15:56 BRT",
-    "publicado_data_brt": "21/12/2026",
+    "publicado_em_utc": "2026-12-18T13:03:07Z",
+    "publicado_em_brt": "18/12/2026 10:03 BRT",
+    "publicado_data_brt": "18/12/2026",
     "validade_inicio": "2026-12-21",
-    "validade_fim": "2026-12-28",
-    "validade_label": "Previsão de Tempo (21/12/2026 a 28/12/2026)",
+    "validade_fim": "2027-03-20",
+    "validade_label": "Verão 2026/2027 (21/12/2026 a 20/03/2027)",
     "vigente": true,
-    "relevancia_ro": "rj_direto",
+    "relevancia_ro": "sudeste",
     "regioes_citadas": [
-      "Rio de Janeiro (RJ)",
       "Região Sudeste",
       "Região Sul",
       "Região Centro-Oeste",
       "Região Nordeste",
       "Região Norte"
     ],
-    "paginas": 11,
-    "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-51.pdf",
-    "resumo_regiao": "na Região Sudeste, os acumulados podem alcançar 50 mm no extremo sul de São Paulo. No Nordeste e em grande parte do Centro- Oeste, a previsão indica volumes predominantemente baixos e distribuição irregular das chuvas, com áreas de precipitação inexpressiva, especialmente no sertão nordestino e em setores do interior do país. Na Região Sudeste, as temperaturas mínimas ficam abaixo dos 16 °C na serra da Mantiqueira, e abaixo de 18 °C no Vale do Jequitinhonha.",
+    "paginas": 8,
+    "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+    "resumo_regiao": "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais. Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas. Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C.",
     "frases_curtas_card": [
-      "na Região Sudeste, os acumulados podem alcançar 50 mm no extremo sul de São Paulo.",
-      "No Nordeste e em grande parte do Centro- Oeste, a previsão indica volumes predominantemente baixos e distribuição irregular das chuvas, com áreas de precipitação inexpressiva, especialmente no sertão nordestino e em setores do interior do país.",
-      "Na Região Sudeste, as temperaturas mínimas ficam abaixo dos 16 °C na serra da Mantiqueira, e abaixo de 18 °C no Vale do Jequitinhonha."
+      "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais.",
+      "Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas.",
+      "Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C."
     ],
     "links_oficiais": [
       {
-        "tipo_editorial": "informativo",
-        "tipo_editorial_label": "Informativo",
-        "titulo": "INFORMATIVO METEOROLÓGICO N° 51/2026",
-        "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-51.pdf",
-        "publicado_data_brt": "21/12/2026"
+        "tipo_editorial": "nota_tecnica",
+        "tipo_editorial_label": "Nota Técnica",
+        "titulo": "Prognóstico Climático de Verão 2026/2027",
+        "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+        "publicado_data_brt": "18/12/2026"
       }
     ],
     "deduplicacao": null
   },
   "destaque_editorial_vigente": {
-    "id": "51f26b6f11",
-    "tipo_editorial": "informativo",
-    "tipo_editorial_label": "Informativo",
-    "titulo": "INFORMATIVO METEOROLÓGICO N° 51/2026",
-    "tipo": "informativo_semanal",
-    "tema": "Informativo Meteorológico Semanal",
-    "sistemas": [],
+    "id": "b042d54d7c",
+    "tipo_editorial": "nota_tecnica",
+    "tipo_editorial_label": "Nota Técnica",
+    "titulo": "Prognóstico Climático de Verão 2026/2027",
+    "tipo": "prognostico_sazonal",
+    "tema": "Prognóstico Climático de Verão",
+    "sistemas": [
+      "ZCAS",
+      "El Niño",
+      "Frente Fria",
+      "Chuva Intensa"
+    ],
     "ano_listado": 2026,
     "mes_listado": "Dezembro",
-    "publicado_em_utc": "2026-12-21T18:56:15Z",
-    "publicado_em_brt": "21/12/2026 15:56 BRT",
-    "publicado_data_brt": "21/12/2026",
+    "publicado_em_utc": "2026-12-18T13:03:07Z",
+    "publicado_em_brt": "18/12/2026 10:03 BRT",
+    "publicado_data_brt": "18/12/2026",
     "validade_inicio": "2026-12-21",
-    "validade_fim": "2026-12-28",
-    "validade_label": "Previsão de Tempo (21/12/2026 a 28/12/2026)",
+    "validade_fim": "2027-03-20",
+    "validade_label": "Verão 2026/2027 (21/12/2026 a 20/03/2027)",
     "vigente": true,
-    "relevancia_ro": "rj_direto",
+    "relevancia_ro": "sudeste",
     "regioes_citadas": [
-      "Rio de Janeiro (RJ)",
       "Região Sudeste",
       "Região Sul",
       "Região Centro-Oeste",
       "Região Nordeste",
       "Região Norte"
     ],
-    "paginas": 11,
-    "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-51.pdf",
-    "resumo_regiao": "na Região Sudeste, os acumulados podem alcançar 50 mm no extremo sul de São Paulo. No Nordeste e em grande parte do Centro- Oeste, a previsão indica volumes predominantemente baixos e distribuição irregular das chuvas, com áreas de precipitação inexpressiva, especialmente no sertão nordestino e em setores do interior do país. Na Região Sudeste, as temperaturas mínimas ficam abaixo dos 16 °C na serra da Mantiqueira, e abaixo de 18 °C no Vale do Jequitinhonha.",
+    "paginas": 8,
+    "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+    "resumo_regiao": "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais. Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas. Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C.",
     "frases_curtas_card": [
-      "na Região Sudeste, os acumulados podem alcançar 50 mm no extremo sul de São Paulo.",
-      "No Nordeste e em grande parte do Centro- Oeste, a previsão indica volumes predominantemente baixos e distribuição irregular das chuvas, com áreas de precipitação inexpressiva, especialmente no sertão nordestino e em setores do interior do país.",
-      "Na Região Sudeste, as temperaturas mínimas ficam abaixo dos 16 °C na serra da Mantiqueira, e abaixo de 18 °C no Vale do Jequitinhonha."
+      "Na Região Sudeste, a previsão indica condições favoráveis para acumulados de precipitação acima da média climatológica em todos os estados, com desvios positivos podendo atingir valores superiores a 200 mm em Minas Gerais.",
+      "Recomenda-se o acompanhamento das previsões meteorológicas de tempo para os próximos dias e subsazonais (para as próximas semanas) para a região durante o período do verão, quando podem ocorrer episódios de ZCAS, contribuindo com o acúmulo de volumes expressivos de chuvas.",
+      "Quanto à temperatura, a previsão indica predomínio de valores acima da média climatológica em toda a região, com anomalias positivas de até 2,0 °C."
     ],
     "links_oficiais": [
       {
-        "tipo_editorial": "informativo",
-        "tipo_editorial_label": "Informativo",
-        "titulo": "INFORMATIVO METEOROLÓGICO N° 51/2026",
-        "url_pdf": "https://portal.inmet.gov.br/uploads/informartivos/Informativo-Semanal-51.pdf",
-        "publicado_data_brt": "21/12/2026"
+        "tipo_editorial": "nota_tecnica",
+        "tipo_editorial_label": "Nota Técnica",
+        "titulo": "Prognóstico Climático de Verão 2026/2027",
+        "url_pdf": "https://portal.inmet.gov.br/uploads/notastecnicas/Prognostico_verao_2027_CASC.pdf",
+        "publicado_data_brt": "18/12/2026"
       }
     ],
     "deduplicacao": null
@@ -134,7 +142,7 @@
       "Onda de Calor (Grande Perigo)"
     ],
     "chuva_consenso_hoje_mm": 1.2,
-    "texto": "Há aviso(s) vigente(s) do INMET para Rio das Ostras (Onda de Calor (Grande Perigo)), coerente(s) com o padrão descrito no informativo (Informativo Meteorológico Semanal). O consenso VIME/modelos do portal indica cerca de 1.2 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto do informativo semanal."
+    "texto": "Há aviso(s) vigente(s) do INMET para Rio das Ostras (Onda de Calor (Grande Perigo)), coerente(s) com o padrão descrito na nota técnica (ZCAS, El Niño, Frente Fria, Chuva Intensa). O consenso VIME/modelos do portal indica cerca de 1.2 mm para hoje, reforçando a necessidade de acompanhar a previsão diária junto da tendência sazonal da nota."
   },
   "painel_enos": {
     "disponivel": true,
@@ -210,7 +218,7 @@
       "validade_inicio": "2026-12-21",
       "validade_fim": "2026-12-28",
       "validade_label": "Previsão de Tempo (21/12/2026 a 28/12/2026)",
-      "vigente": true,
+      "vigente": false,
       "relevancia_ro": "rj_direto",
       "regioes_citadas": [
         "Rio de Janeiro (RJ)",
