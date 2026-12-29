@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-29T04:38:23Z",
-  "atualizado_em_brt": "29/12/2026 01:38 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-29T04:30:02Z",
-  "ultima_atualizacao_fonte_brt": "29/12/2026 01:30 BRT",
-  "idade_minutos": 8.4,
+  "atualizado_em_utc": "2026-12-29T07:01:22Z",
+  "atualizado_em_brt": "29/12/2026 04:01 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-29T07:00:02Z",
+  "ultima_atualizacao_fonte_brt": "29/12/2026 04:00 BRT",
+  "idade_minutos": 1.3,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -33,7 +33,7 @@
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261229_0430.csv"
+    "arquivo_10min_recente": "focos_10min_20261229_0700.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -53,7 +53,7 @@
       "raio_50km_satelite_referencia": 1,
       "raio_50km_deteccoes_brutas": 1,
       "estado_rj_satelite_referencia": 2,
-      "estado_rj_deteccoes_brutas": 17
+      "estado_rj_deteccoes_brutas": 14
     },
     "lista_recentes_48h": [
       {
@@ -179,7 +179,7 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-28T08:00:36Z",
     "ultima_atualizacao_brt": "28/12/2026 05:00 BRT",
-    "idade_horas": 20.6
+    "idade_horas": 23.0
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
@@ -191,7 +191,7 @@
     "meteorologia_referencia": {
       "temp_atual_c": 25.8,
       "umidade_atual_pct": 88.0,
-      "vento_atual_kmh": 2.9,
+      "vento_atual_kmh": 4.0,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,
