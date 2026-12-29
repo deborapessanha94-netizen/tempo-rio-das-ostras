@@ -17,15 +17,15 @@
     "min_date": "2009-01-01",
     "ultima_consolidada_iso": "2026-12-29",
     "ultima_consolidada_br": "29/12/2026",
-    "previsao_ate_iso": "2027-01-01",
-    "previsao_ate_br": "01/01/2027",
-    "resolvido_em_utc": "2026-12-29T06:51:07.620Z",
+    "previsao_ate_iso": "2027-01-02",
+    "previsao_ate_br": "02/01/2027",
+    "resolvido_em_utc": "2026-12-29T11:51:26.684Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-29T07:05:43Z",
-  "atualizado_em_brt": "29/12/2026 04:05 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-29T07:05:43Z",
-  "idade_horas": 0.2,
+  "atualizado_em_utc": "2026-12-29T12:41:00Z",
+  "atualizado_em_brt": "29/12/2026 09:41 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-29T12:41:00Z",
+  "idade_horas": 0.8,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -288,8 +288,8 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 37.2,
-    "sensacao_termica_prox_max_c": 40.3,
+    "sensacao_termica_hoje_max_c": 37.5,
+    "sensacao_termica_prox_max_c": 40.7,
     "cor_nivel_hoje": "Calor 3 — Persistência de Calor",
     "avisos_onda_calor_inmet": [
       "Onda de Calor (Grande Perigo)"
@@ -297,11 +297,11 @@
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
       "t30d_estacoes_media_c": 26.9,
-      "t3d_media_c": 29.3,
-      "tmax_3d_media_c": 35.0
+      "t3d_media_c": 29.0,
+      "tmax_3d_media_c": 34.7
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 37°C (Calor 3 — Persistência de Calor) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 31/12/2026 (EHF 4.38, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
+    "texto": "Hoje a sensação térmica/IC local chega a 38°C (Calor 3 — Persistência de Calor) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 31/12/2026 (EHF 4.38, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Aviso de onda de calor ativo no INMET para Rio das Ostras: Onda de Calor (Grande Perigo)."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-29T07:05:43Z",
-    "ultima_verificacao_brt": "29/12/2026 04:05 BRT",
+    "ultima_verificacao_utc": "2026-12-29T12:41:00Z",
+    "ultima_verificacao_brt": "29/12/2026 09:41 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
