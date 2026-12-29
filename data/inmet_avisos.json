@@ -6,11 +6,16 @@
     "cor_nome": "Vermelho",
     "cor_badge": "Alerta Vermelho • Grande Perigo",
     "cor_hex": "#EF4444",
+    "cor_inmet": "#EF4444",
     "eh_direto_ostras": true,
     "inicio": "2026-12-27 08:45",
     "fim": "2026-12-30 23:59",
-    "inicio_formatado": "27/12/2026 às 08:45",
-    "fim_formatado": "30/12/2026 às 23:59",
+    "inicio_formatado": "27/12/2026 às 08:45h",
+    "fim_formatado": "30/12/2026 às 23:59h",
+    "data_inicio": "2026-12-27",
+    "hora_inicio": "08:45",
+    "data_fim": "2026-12-30",
+    "hora_fim": "23:59",
     "riscos": [
       "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. "
     ],
