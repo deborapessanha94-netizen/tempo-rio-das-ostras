@@ -24,7 +24,7 @@
       },
       "severo_48h": {
         "ok": true,
-        "tamanho_bytes": 329255,
+        "tamanho_bytes": 335938,
         "arquivo": "img/cptec/mapa_prev_prob_48h_temposevero.png",
         "url_oficial": "https://s1.cptec.inpe.br/nowcasting/NC/PREV/mapa_prev_prob_48h_temposevero.png"
       }
@@ -48,10 +48,10 @@
     "temperatura_max": "32",
     "temperatura_min": "23",
     "vento": "8",
-    "umidade": 63,
-    "temperatura_prev": "33",
-    "sensacao_termica": "28",
-    "hora_atual": "2026-12-29T12:00:00.000Z"
+    "umidade": 65,
+    "temperatura_prev": "38",
+    "sensacao_termica": "31",
+    "hora_atual": "2026-12-29T17:00:00.000Z"
   },
   "proximos_dias": [
     {
@@ -60,16 +60,16 @@
       "probabilidade_chuva": 5,
       "temperatura_max": "34",
       "temperatura_min": "24",
-      "umidade": 49,
+      "umidade": 54,
       "indice_uv": 13
     },
     {
       "data_atual": "31",
       "semana_dia": "Qui",
       "probabilidade_chuva": 5,
-      "temperatura_max": "34",
+      "temperatura_max": "33",
       "temperatura_min": "23",
-      "umidade": 48,
+      "umidade": 53,
       "indice_uv": 13
     },
     {
@@ -78,7 +78,7 @@
       "probabilidade_chuva": 5,
       "temperatura_max": "32",
       "temperatura_min": "24",
-      "umidade": 65,
+      "umidade": 67,
       "indice_uv": 13
     },
     {
@@ -87,7 +87,7 @@
       "probabilidade_chuva": 5,
       "temperatura_max": "30",
       "temperatura_min": "23",
-      "umidade": 73,
+      "umidade": 75,
       "indice_uv": 13
     },
     {
@@ -95,7 +95,7 @@
       "semana_dia": "Dom",
       "probabilidade_chuva": 5,
       "temperatura_max": "30",
-      "temperatura_min": "24",
+      "temperatura_min": "23",
       "umidade": 78,
       "indice_uv": 14
     },

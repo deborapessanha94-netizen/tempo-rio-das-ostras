@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-29T13:00:35Z",
-  "atualizado_em_brt": "29/12/2026 10:00 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-29T13:00:02Z",
-  "ultima_atualizacao_fonte_brt": "29/12/2026 10:00 BRT",
-  "idade_minutos": 0.6,
+  "atualizado_em_utc": "2026-12-29T16:49:44Z",
+  "atualizado_em_brt": "29/12/2026 13:49 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-29T16:40:02Z",
+  "ultima_atualizacao_fonte_brt": "29/12/2026 13:40 BRT",
+  "idade_minutos": 9.7,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -33,7 +33,7 @@
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261229_1300.csv"
+    "arquivo_10min_recente": "focos_10min_20261229_1640.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -53,7 +53,7 @@
       "raio_50km_satelite_referencia": 1,
       "raio_50km_deteccoes_brutas": 1,
       "estado_rj_satelite_referencia": 2,
-      "estado_rj_deteccoes_brutas": 15
+      "estado_rj_deteccoes_brutas": 11
     },
     "lista_recentes_48h": [
       {
@@ -179,7 +179,7 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-29T08:00:32Z",
     "ultima_atualizacao_brt": "29/12/2026 05:00 BRT",
-    "idade_horas": 5.0
+    "idade_horas": 8.8
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
@@ -189,9 +189,9 @@
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 32.3,
-      "umidade_atual_pct": 54.0,
-      "vento_atual_kmh": 9.7,
+      "temp_atual_c": 30.3,
+      "umidade_atual_pct": 60.0,
+      "vento_atual_kmh": 6.8,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,
