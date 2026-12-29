@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "29/12/2026 às 00:39 BRT",
-  "atualizado_em_utc": "2026-12-29T03:39:21Z",
-  "boletim_emissao": "29/12/2026 às 00:30h",
+  "atualizado_em_brt": "29/12/2026 às 00:44 BRT",
+  "atualizado_em_utc": "2026-12-29T03:44:29Z",
+  "boletim_emissao": "28/12/2026 às 03:27h",
   "data_alvo_iso": "2026-12-29",
   "data_alvo_br": "29/12/2026",
   "dia_semana": "Terça-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-28_18h_INMET_2026122612.png_1cb00fd1_chm09c65a_2b9e52_16c283a7",
-    "semanal_domingo": "sem_v3_2026-12-29_268e77f08a7a",
+    "diario_06_18": "dia_v6_2026-12-28_18h_INMET_2026122612.png_1cb00fd1_chm09c65a_2b9e52_232074b9",
+    "semanal_domingo": "sem_v3_2026-12-29_3adc5c82a636",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_b042d54d7c_2026-12-18",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2744470,
+      "tamanho_bytes": 2744483,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 73674
+      "thumb_bytes": 73642
     },
     {
       "id": "sensacao_termica_amanha",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 6,5 km/h e maior rajada de 9,4 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 485316,
+      "tamanho_bytes": 486222,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 56766
+      "thumb_bytes": 57190
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2149729,
+      "tamanho_bytes": 2151478,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89848
+      "thumb_bytes": 89882
     },
     {
       "id": "carta_sinotica_01",
