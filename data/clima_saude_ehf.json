@@ -22,10 +22,10 @@
     "resolvido_em_utc": "2026-12-29T03:50:35.105Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-29T04:00:00Z",
-  "atualizado_em_brt": "29/12/2026 01:00 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-29T04:00:00Z",
-  "idade_horas": 0.2,
+  "atualizado_em_utc": "2026-12-29T04:44:18Z",
+  "atualizado_em_brt": "29/12/2026 01:44 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-29T04:44:18Z",
+  "idade_horas": 0.9,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -296,7 +296,7 @@
     ],
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
-      "t30d_estacoes_media_c": 26.7,
+      "t30d_estacoes_media_c": 26.9,
       "t3d_media_c": 29.3,
       "tmax_3d_media_c": 35.0
     },
@@ -321,23 +321,23 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-29T04:00:00Z",
-    "ultima_verificacao_brt": "29/12/2026 01:00 BRT",
+    "ultima_verificacao_utc": "2026-12-29T04:44:18Z",
+    "ultima_verificacao_brt": "29/12/2026 01:44 BRT",
     "disponivel": false,
-    "status_coleta": "upstream_unavailable",
+    "status_coleta": "online_pending_parser",
     "desatualizado": true,
     "rota_usada": "direto",
-    "http_status": null,
+    "http_status": 200,
     "idade_horas": null,
-    "erro_coleta": "URLError: <urlopen error timed out>",
-    "nota_status": "O painel oficial de Excesso de Calor da SES-RJ (cisshiny.saude.rj.gov.br/excesso_calor/) está temporariamente indisponível na origem (erro na inicialização do servidor Shiny). Enquanto o serviço estadual não é restabelecido, exibimos o EHF nacional oficial do Ministério da Saúde como referência ativa — sem inventar nível estadual.",
+    "erro_coleta": null,
+    "nota_status": "O aplicativo Shiny da SES-RJ voltou a responder HTTP 200 e está pronto para inspeção dos campos/escala oficiais e ativação do extrator estadual.",
     "hoje": null,
     "proximos_dias": [],
     "escala_oficial": [],
     "orientacoes_oficiais": []
   },
   "status_fontes": {
-    "ses_rj": "upstream_unavailable",
+    "ses_rj": "online_pending_parser",
     "nacional_ehf": "ok"
   },
   "comparativo_fontes": {
