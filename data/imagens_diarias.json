@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "29/12/2026 às 18:04 BRT",
-  "atualizado_em_utc": "2026-12-29T21:04:54Z",
-  "boletim_emissao": "29/12/2026 às 04:11h",
+  "atualizado_em_brt": "29/12/2026 às 18:36 BRT",
+  "atualizado_em_utc": "2026-12-29T21:36:09Z",
+  "boletim_emissao": "29/12/2026 às 18:27h",
   "data_alvo_iso": "2026-12-30",
   "data_alvo_br": "30/12/2026",
   "dia_semana": "Quarta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-29_18h_INMET_2026122612.png_1cb00fd1_chm3ee2bc_30d144_9a22a2e6",
-    "semanal_domingo": "sem_v3_2026-12-30_fd37fcadecd7",
+    "diario_06_18": "dia_v6_2026-12-29_18h_INMET_2026122612.png_1cb00fd1_chm3ee2bc_30d144_8fdb04fe",
+    "semanal_domingo": "sem_v3_2026-12-30_621ce4b6d1fa",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_b042d54d7c_2026-12-18",
@@ -52,21 +52,21 @@
       "data_iso": "2026-12-30",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Nesta quarta-feira, um sistema de alta pressão mantém ventos vindos do mar, garantindo tempo firme, períodos de sol e rápida elevação das temperaturas. Há previsão de chuvisco ou chuva muito fraca e passageira. As temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 35°C à tarde em rápida elevação. Na região rural, oscilam entre 22°C e 33°C. Vigora Alerta Vermelho de Onda de Calor nº 56912 do INMET. A umidade relativa do ar oscila entre 42% no período da tarde e 90% na madrugada. Os ventos estarão fracos, com rajadas moderadas a fortes de até 54 km/h. O mar estará moderado a agitado.",
+      "texto_resumo": "Nesta quarta-feira, um sistema de alta pressão mantém ventos vindos do mar, garantindo tempo firme, períodos de sol e rápida elevação das temperaturas. Há previsão de chuvisco ou chuva muito fraca e passageira. As temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 35°C à tarde em rápida elevação. Na região rural, oscilam entre 22°C e 33°C. Vigora Alerta Vermelho de Onda de Calor nº 56912 do INMET. A umidade relativa do ar oscila entre 42% no período da tarde e 90% na madrugada. Os ventos estarão fracos a moderados, com rajadas moderadas a fortes de até 55 km/h. O mar estará moderado a agitado.",
       "paragrafos": [
         "Nesta quarta-feira, um sistema de alta pressão mantém ventos vindos do mar, garantindo tempo firme, períodos de sol e rápida elevação das temperaturas.",
         "Há previsão de chuvisco ou chuva muito fraca e passageira.",
         "As temperaturas variam entre mínima de 24°C ao amanhecer e máxima de 35°C à tarde em rápida elevação. Na região rural, oscilam entre 22°C e 33°C. Vigora Alerta Vermelho de Onda de Calor nº 56912 do INMET.",
         "A umidade relativa do ar oscila entre 42% no período da tarde e 90% na madrugada.",
-        "Os ventos estarão fracos, com rajadas moderadas a fortes de até 54 km/h.",
+        "Os ventos estarão fracos a moderados, com rajadas moderadas a fortes de até 55 km/h.",
         "O mar estará moderado a agitado."
       ],
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/diario_atual.png",
-      "tamanho_bytes": 746017,
+      "tamanho_bytes": 747329,
       "thumb_rel": "img/imagens_diarias/thumbs/diario_atual.webp",
-      "thumb_bytes": 112596
+      "thumb_bytes": 114438
     },
     {
       "id": "inmet_56912",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2744597,
+      "tamanho_bytes": 2744596,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 73698
+      "thumb_bytes": 73644
     },
     {
       "id": "sensacao_termica_amanha",
@@ -112,17 +112,17 @@
       "categoria": "calor",
       "grupo": "diario_06_18",
       "formato": "post",
-      "titulo": "Atenção - Sensação Térmica (até 42ºC)",
+      "titulo": "Atenção - Sensação Térmica (até 41ºC)",
       "subtitulo": "Projeção de Índice de Calor para os próximos 3 dias · Post 4:5",
       "fonte": "INMET e CPTEC",
       "download_filename": "SENSACAO_TERMICA_30_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 42ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Na quarta-feira 30/12/2026 as temperaturas podem chegar em até 35ºC ao longo da tarde, com Índice de Calor (NOAA) de 39ºC. Já na quinta-feira 31/12/2026 as temperaturas alcançam 36ºC ao longo da tarde com Índice de Calor (NOAA) de 42ºC. E na sexta-feira 01/01/2027 as temperaturas alcançam 33ºC ao longo da tarde com Índice de Calor (NOAA) de 39ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 41ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Observado hoje (estação aprovada no QC): pico de 40,0ºC no Índice de Calor calculado pelo site (NOAA) em Escola Jacinto (Costazul) às 09:39 BRT (feels like coletado da estação/Weather Underground: 43,6ºC). Estação Cantagalo foi sinalizada como divergente e mantida fora do pico oficial. Na quarta-feira 30/12/2026 as temperaturas podem chegar em até 35ºC ao longo da tarde, com Índice de Calor (NOAA) de 39ºC. Já na quinta-feira 31/12/2026 as temperaturas alcançam 35ºC ao longo da tarde com Índice de Calor (NOAA) de 41ºC. E na sexta-feira 01/01/2027 as temperaturas alcançam 33ºC ao longo da tarde com Índice de Calor (NOAA) de 39ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 692688,
+      "tamanho_bytes": 784867,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_post.webp",
-      "thumb_bytes": 113302
+      "thumb_bytes": 130564
     },
     {
       "id": "vento_forte",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 29,5 km/h e maior rajada de 42,2 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 506952,
+      "tamanho_bytes": 509718,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58810
+      "thumb_bytes": 58850
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2154062,
+      "tamanho_bytes": 2150353,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89870
+      "thumb_bytes": 89884
     },
     {
       "id": "carta_sinotica_01",
@@ -220,11 +220,11 @@
       "download_filename": "PANORAMA_SEMANAL_30_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Quinta-feira 31/12 (24°C a 36°C): Sol com poucas nuvens; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas a fortes de até 48 km/h. | Sexta-feira 01/01 (24°C a 33°C): Muitas nuvens e alívio térmico; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h. | Sábado 02/01 (24°C a 30°C): Muitas nuvens e alívio térmico; tempo firme e sem previsão de chuva (0,0 mm · 10%). Ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Domingo 03/01 (24°C a 30°C): Nublado; tempo firme e sem previsão de chuva (0,1 mm · 9%). Ventos fracos, com rajadas moderadas de até 37 km/h. | Segunda-feira 04/01 (23°C a 29°C): Nublado; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,5 mm · 28%). Ventos fracos, com rajadas moderadas de até 29 km/h. | Terça-feira 05/01 (24°C a 29°C): Sol entre nuvens e aquecimento diurno; chuva fraca entre a tarde e a noite (6,4 mm · 66%). Ventos fracos a moderados, com rajadas de até 28 km/h.",
+      "texto_resumo": "Quinta-feira 31/12 (24°C a 35°C): Muitas nuvens e nebulosidade variável; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas a fortes de até 48 km/h. | Sexta-feira 01/01 (24°C a 33°C): Sol com poucas nuvens; tempo firme e sem previsão de chuva (0,0 mm · 5%). Ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Sábado 02/01 (24°C a 30°C): Muitas nuvens e alívio térmico; tempo firme e sem previsão de chuva (0,0 mm · 10%). Ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Domingo 03/01 (24°C a 30°C): Nublado; tempo firme e sem previsão de chuva (0,1 mm · 9%). Ventos fracos, com rajadas moderadas de até 37 km/h. | Segunda-feira 04/01 (24°C a 29°C): Parcialmente nublado com aberturas de sol; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,5 mm · 28%). Ventos fracos, com rajadas moderadas de até 38 km/h. | Terça-feira 05/01 (24°C a 31°C): Sol entre nuvens e aquecimento diurno; chuva fraca a moderada (chance de pancadas pontuais e trovoadas) entre a tarde e a noite (6,4 mm · 66%). Ventos fracos a moderados, com rajadas de até 27 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 920702,
+      "tamanho_bytes": 957570,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 136610
+      "thumb_bytes": 149018
     },
     {
       "id": "post_sinotica_01",
@@ -237,11 +237,11 @@
       "download_filename": "CARROSSEL_01_SINOTICA_30_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 29/12 (Terça-feira) a 05/01 (Terça-feira) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 23°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 32°C na terça-feira (29/12), com precipitação diária prevista em sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (17%)) (sob Alerta Vermelho de Onda de Calor nº 56912 do INMET).",
+      "texto_resumo": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 29/12 (Terça-feira) a 05/01 (Terça-feira) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 23°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 33°C na terça-feira (29/12), com precipitação diária prevista em sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (17%)) (sob Alerta Vermelho de Onda de Calor nº 56912 do INMET).",
       "arquivo_rel": "img/imagens_diarias/post_sinotica_01.png",
-      "tamanho_bytes": 790986,
+      "tamanho_bytes": 790906,
       "thumb_rel": "img/imagens_diarias/thumbs/post_sinotica_01.webp",
-      "thumb_bytes": 143280
+      "thumb_bytes": 143264
     },
     {
       "id": "post_termodinamica_02",
@@ -254,11 +254,11 @@
       "download_filename": "CARROSSEL_02_TERMODINAMICA_30_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de sem chuva significativa sobre a região, sob ventos fracos em superfície e rajadas moderadas a fortes de até 54 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,48 m (Status: Vigilância, ocupação de calha em 52% e ampla margem de segurança de 1,36 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de sem chuva significativa sobre a região, sob ventos fracos em superfície e rajadas moderadas a fortes de até 55 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,13 m (Status: Vigilância, ocupação de calha em 40% e ampla margem de segurança de 1,71 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 781925,
+      "tamanho_bytes": 776158,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 146304
+      "thumb_bytes": 146138
     },
     {
       "id": "post_modelagem_03",

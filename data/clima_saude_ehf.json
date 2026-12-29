@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "29/12/2026",
     "previsao_ate_iso": "2027-01-02",
     "previsao_ate_br": "02/01/2027",
-    "resolvido_em_utc": "2026-12-29T18:51:34.347Z",
+    "resolvido_em_utc": "2026-12-29T20:51:38.109Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2026-12-29T18:55:48Z",
-  "atualizado_em_brt": "29/12/2026 15:55 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-29T18:55:48Z",
-  "idade_horas": 0.1,
+  "atualizado_em_utc": "2026-12-29T21:21:16Z",
+  "atualizado_em_brt": "29/12/2026 18:21 BRT",
+  "ultima_coleta_sucesso_utc": "2026-12-29T21:21:16Z",
+  "idade_horas": 0.5,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -288,8 +288,8 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 37.2,
-    "sensacao_termica_prox_max_c": 41.3,
+    "sensacao_termica_hoje_max_c": 36.9,
+    "sensacao_termica_prox_max_c": 42.1,
     "cor_nivel_hoje": "Calor 3 — Persistência de Calor",
     "avisos_onda_calor_inmet": [
       "Onda de Calor (Grande Perigo)"
@@ -297,7 +297,7 @@
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
       "t30d_estacoes_media_c": 26.9,
-      "t3d_media_c": 28.8,
+      "t3d_media_c": 29.0,
       "tmax_3d_media_c": 34.3
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
@@ -321,8 +321,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2026-12-29T18:55:48Z",
-    "ultima_verificacao_brt": "29/12/2026 15:55 BRT",
+    "ultima_verificacao_utc": "2026-12-29T21:21:16Z",
+    "ultima_verificacao_brt": "29/12/2026 18:21 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
