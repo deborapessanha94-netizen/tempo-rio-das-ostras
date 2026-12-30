@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "30/12/2026 às 13:59 BRT",
-  "atualizado_em_utc": "2026-12-30T16:59:39Z",
-  "boletim_emissao": "30/12/2026 às 09:07h",
+  "atualizado_em_brt": "30/12/2026 às 14:27 BRT",
+  "atualizado_em_utc": "2026-12-30T17:27:23Z",
+  "boletim_emissao": "30/12/2026 às 14:18h",
   "data_alvo_iso": "2026-12-30",
   "data_alvo_br": "30/12/2026",
   "dia_semana": "Quarta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-30_06h_INMET_2026122612.png_1cb00fd1_chmfd67d1_90faf6_a353f272",
-    "semanal_domingo": "sem_v3_2026-12-30_d002c5ff4467",
+    "diario_06_18": "dia_v6_2026-12-30_06h_INMET_2026122612.png_1cb00fd1_chmfd67d1_90faf6_46752f3b",
+    "semanal_domingo": "sem_v3_2026-12-30_c3477623bcdf",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_b042d54d7c_2026-12-18",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2742723,
+      "tamanho_bytes": 2742766,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 73612
+      "thumb_bytes": 73594
     },
     {
       "id": "sensacao_termica_amanha",
@@ -93,7 +93,7 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "titulo": "Sensação Térmica — Quinta-feira 31/12/2026 (até 37ºC)",
-      "subtitulo": "Temperatura (23ºC a 36ºC) e sensação térmica do dia seguinte · Story 6K",
+      "subtitulo": "Temperatura (24ºC a 36ºC) e sensação térmica do dia seguinte · Story 6K",
       "fonte": "INMET e CPTEC",
       "data_br": "31/12/2026",
       "dia_semana": "Quinta-feira",
@@ -101,28 +101,28 @@
       "download_filename": "SENSACAO_TERMICA_AMANHA_31_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "A quinta-feira 31/12/2026 será marcada por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 37ºC. As temperaturas variam entre mínima de 23ºC ao amanhecer e máxima de 36ºC ao longo da tarde. Na região rural, oscilam entre 21ºC e 34ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 25ºC nas primeiras horas e máxima de 37ºC por volta das 12:00h BRT, com umidade relativa do ar entre 35% e 87% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "A quinta-feira 31/12/2026 será marcada por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 37ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 36ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 34ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 25ºC nas primeiras horas e máxima de 37ºC por volta das 12:00h BRT, com umidade relativa do ar entre 37% e 91% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 847161,
+      "tamanho_bytes": 844026,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 138822
+      "thumb_bytes": 138714
     },
     {
       "id": "sensacao_termica",
       "categoria": "calor",
       "grupo": "diario_06_18",
       "formato": "post",
-      "titulo": "Atenção - Sensação Térmica (até 47ºC)",
+      "titulo": "Atenção - Sensação Térmica (até 44ºC)",
       "subtitulo": "Projeção de Índice de Calor para os próximos 3 dias · Post 4:5",
       "fonte": "INMET e CPTEC",
       "download_filename": "SENSACAO_TERMICA_30_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 47ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Observado hoje (estação aprovada no QC): pico de 46,6ºC no Índice de Calor calculado pelo site (NOAA) em Cantagalo às 12:49 BRT (feels like coletado da estação/Weather Underground: 47,2ºC). Na quarta-feira 30/12/2026 as temperaturas podem chegar em até 35ºC ao longo da tarde, com Índice de Calor (NOAA) de 47ºC. Já na quinta-feira 31/12/2026 as temperaturas alcançam 36ºC ao longo da tarde com Índice de Calor (NOAA) de 37ºC. E na sexta-feira 01/01/2027 as temperaturas alcançam 32ºC ao longo da tarde com Índice de Calor (NOAA) de 40ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 44ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Observado hoje (estação aprovada no QC): pico de 44,1ºC no Índice de Calor calculado pelo site (NOAA) em Rocha Leão / REBIO União às 13:44 BRT (feels like coletado da estação/Weather Underground: 44,6ºC). Na quarta-feira 30/12/2026 as temperaturas podem chegar em até 35ºC ao longo da tarde, com Índice de Calor (NOAA) de 44ºC. Já na quinta-feira 31/12/2026 as temperaturas alcançam 36ºC ao longo da tarde com Índice de Calor (NOAA) de 37ºC. E na sexta-feira 01/01/2027 as temperaturas alcançam 32ºC ao longo da tarde com Índice de Calor (NOAA) de 40ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 757426,
+      "tamanho_bytes": 765472,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_post.webp",
-      "thumb_bytes": 121516
+      "thumb_bytes": 123390
     },
     {
       "id": "vento_forte",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 27,4 km/h e maior rajada de 36,7 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 493328,
+      "tamanho_bytes": 507197,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57456
+      "thumb_bytes": 58490
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2153076,
+      "tamanho_bytes": 2150453,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89974
+      "thumb_bytes": 89892
     },
     {
       "id": "carta_sinotica_01",
@@ -220,11 +220,11 @@
       "download_filename": "PANORAMA_SEMANAL_30_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Quinta-feira 31/12 (23°C a 36°C): Sol com poucas nuvens; tempo seco e estável ao longo do dia, sem chuva significativa (0,0 mm · 7% · Alerta INMET nº 56934). Ventos fracos, com rajadas moderadas a fortes de até 47 km/h. | Sexta-feira 01/01 (24°C a 32°C): Muitas nuvens e alívio térmico; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,2 mm · 5% · Alerta INMET nº 56934). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h. | Sábado 02/01 (23°C a 30°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro principalmente pela manhã (0,2 mm · 12% · Alerta INMET nº 56934). Ventos fracos, com rajadas moderadas de até 40 km/h. | Domingo 03/01 (23°C a 29°C): Muitas nuvens e nebulosidade variável; chuva fraca entre a tarde e a noite (1,5 mm · 50%). Ventos fracos, com rajadas moderadas de até 39 km/h. | Segunda-feira 04/01 (24°C a 30°C): Parcialmente nublado com aberturas de sol; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,6 mm · 26%). Ventos fracos, com rajadas moderadas a fortes de até 46 km/h. | Terça-feira 05/01 (24°C a 32°C): Sol entre nuvens e aquecimento diurno; chuva fraca (chance de pancadas pontuais e trovoadas) entre a tarde e a noite (4,1 mm · 49%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h.",
+      "texto_resumo": "Quinta-feira 31/12 (24°C a 36°C): Sol com poucas nuvens; tempo seco e estável ao longo do dia, sem chuva significativa (0,0 mm · 7% · Alerta INMET nº 56934). Ventos fracos, com rajadas moderadas a fortes de até 47 km/h. | Sexta-feira 01/01 (24°C a 32°C): Muitas nuvens e alívio térmico; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,2 mm · 5% · Alerta INMET nº 56934). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h. | Sábado 02/01 (23°C a 30°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro principalmente pela manhã (0,2 mm · 12% · Alerta INMET nº 56934). Ventos fracos, com rajadas moderadas de até 40 km/h. | Domingo 03/01 (23°C a 29°C): Muitas nuvens e nebulosidade variável; chuva fraca entre a tarde e a noite (1,5 mm · 50%). Ventos fracos, com rajadas moderadas de até 39 km/h. | Segunda-feira 04/01 (24°C a 30°C): Parcialmente nublado com aberturas de sol; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,6 mm · 26%). Ventos fracos, com rajadas moderadas a fortes de até 46 km/h. | Terça-feira 05/01 (24°C a 32°C): Sol entre nuvens e aquecimento diurno; chuva fraca (chance de pancadas pontuais e trovoadas) entre a tarde e a noite (4,1 mm · 49%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 951427,
+      "tamanho_bytes": 952031,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 150198
+      "thumb_bytes": 150116
     },
     {
       "id": "post_sinotica_01",
