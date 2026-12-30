@@ -7,8 +7,8 @@
   "orgao_oficial": "Marinha do Brasil — Centro de Hidrografia da Marinha (CHM / DHN)",
   "url_oficial": "https://www.marinha.mil.br/chm/tabuas-de-mare",
   "url_avisos": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
-  "atualizado_em": "2026-12-29T23:47:25-03:00",
-  "atualizado_em_utc": "2026-12-30T02:47:25Z",
+  "atualizado_em": "2026-12-30T00:06:19-03:00",
+  "atualizado_em_utc": "2026-12-30T03:06:19Z",
   "proxima_mare": {
     "tipo": "BAIXA-MAR",
     "hora": "01:30",
@@ -16,37 +16,6 @@
     "rotulo": "Baixa-mar (0.5 m)"
   },
   "dias": [
-    {
-      "data_iso": "2026-12-29",
-      "data_br": "29/12/2026",
-      "dia_semana": "Terça",
-      "eventos": [
-        {
-          "tipo": "BAIXA-MAR",
-          "hora": "00:39",
-          "altura": 0.45,
-          "rotulo": "Baixa-mar (0.5 m)"
-        },
-        {
-          "tipo": "PREAMAR",
-          "hora": "06:52",
-          "altura": 0.85,
-          "rotulo": "Preia-mar (0.8 m)"
-        },
-        {
-          "tipo": "BAIXA-MAR",
-          "hora": "13:04",
-          "altura": 0.45,
-          "rotulo": "Baixa-mar (0.5 m)"
-        },
-        {
-          "tipo": "PREAMAR",
-          "hora": "19:17",
-          "altura": 0.85,
-          "rotulo": "Preia-mar (0.8 m)"
-        }
-      ]
-    },
     {
       "data_iso": "2026-12-30",
       "data_br": "30/12/2026",
@@ -224,6 +193,37 @@
           "hora": "18:07",
           "altura": 0.17,
           "rotulo": "Baixa-mar (0.2 m)"
+        }
+      ]
+    },
+    {
+      "data_iso": "2027-01-05",
+      "data_br": "05/01/2027",
+      "dia_semana": "Terça",
+      "eventos": [
+        {
+          "tipo": "PREAMAR",
+          "hora": "00:20",
+          "altura": 1.43,
+          "rotulo": "Preia-mar (1.4 m)"
+        },
+        {
+          "tipo": "BAIXA-MAR",
+          "hora": "06:32",
+          "altura": 0.15,
+          "rotulo": "Baixa-mar (0.1 m)"
+        },
+        {
+          "tipo": "PREAMAR",
+          "hora": "12:45",
+          "altura": 1.45,
+          "rotulo": "Preia-mar (1.4 m)"
+        },
+        {
+          "tipo": "BAIXA-MAR",
+          "hora": "18:58",
+          "altura": 0.15,
+          "rotulo": "Baixa-mar (0.1 m)"
         }
       ]
     }

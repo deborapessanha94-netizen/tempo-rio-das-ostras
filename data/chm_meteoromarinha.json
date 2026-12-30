@@ -14,21 +14,21 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-30T02:38:49Z",
-  "atualizado_em_brt": "29/12/2026 23:38 BRT",
+  "atualizado_em_utc": "2026-12-30T03:05:26Z",
+  "atualizado_em_brt": "30/12/2026 00:05 BRT",
   "emissao_utc": "2026-12-29T16:13:00Z",
   "emissao_brt": "29/12/2026 13:13 BRT",
   "validade_24h_inicio_utc": "2026-12-30T00:00:00Z",
   "validade_24h_fim_utc": "2026-12-31T00:00:00Z",
   "validade_24h_inicio_brt": "29/12/2026 21:00 BRT",
   "validade_24h_fim_brt": "30/12/2026 21:00 BRT",
-  "idade_horas": 10.4,
+  "idade_horas": 10.9,
   "vencido": false,
   "desatualizado": false,
   "boletim_atual": {
     "emissao_utc": "2026-12-29T16:13:00Z",
     "emissao_brt": "29/12/2026 13:13 BRT",
-    "idade_horas": 10.4,
+    "idade_horas": 10.9,
     "validade_24h": {
       "codigo_utc": "300000Z até 310000Z",
       "inicio_utc": "2026-12-30T00:00:00Z",
@@ -305,12 +305,12 @@
     "rotulo": "Converge com avisos CHM e modelos",
     "referencias": {
       "avisos_delta_ativos": 0,
-      "open_meteo_onda_24h_min_m": 0.58,
-      "open_meteo_onda_24h_max_m": 1.2,
+      "open_meteo_onda_24h_min_m": 0.9,
+      "open_meteo_onda_24h_max_m": 1.34,
       "boletim_vento_max_kmh": null,
       "boletim_rajada_max_kmh": null
     },
     "divergencias": [],
-    "resumo": "O boletim Meteoromarinha 24h da Área Delta converge com os modelos e com a ausência de avisos de mau tempo ativos no CHM: ondas em sintonia (CHM 1.0 a 1.5 m × Open-Meteo 0.6–1.2 m) e vento E/NE Força 3/4 Beaufort (7–16 nós / 12–28 km/h na escala Beaufort OMM)."
+    "resumo": "O boletim Meteoromarinha 24h da Área Delta converge com os modelos e com a ausência de avisos de mau tempo ativos no CHM: ondas em sintonia (CHM 1.0 a 1.5 m × Open-Meteo 0.9–1.3 m) e vento E/NE Força 3/4 Beaufort (7–16 nós / 12–28 km/h na escala Beaufort OMM)."
   }
 }
