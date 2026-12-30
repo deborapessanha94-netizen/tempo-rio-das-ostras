@@ -3,7 +3,7 @@
   "status_geral_cor": "info",
   "tem_alerta_severo": false,
   "tem_alerta_hoje": false,
-  "atualizacao_hora": "30/12/2026 às 09:13h",
+  "atualizacao_hora": "30/12/2026 às 13:51h",
   "cidade": "Rio das Ostras - RJ",
   "dias_inspecionados": [
     {
@@ -41,9 +41,9 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.12",
+          "cota_atual_m": "1.10",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.72 m",
+          "margem_segura_m": "1.74 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
@@ -98,18 +98,18 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.12",
+          "cota_atual_m": "1.10",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.72 m",
+          "margem_segura_m": "1.74 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
-        "rajada_faixa": "Até 46 km/h",
-        "rajada_pico_modelado_kmh": 46.5,
-        "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
-        "direcao_pico": "Nordeste (NE)",
+        "rajada_faixa": "Até 47 km/h",
+        "rajada_pico_modelado_kmh": 47.1,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 18:00)",
+        "direcao_pico": "Leste-Nordeste (ENE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
         "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
@@ -132,39 +132,39 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 0.3,
-        "teto_tempestade_alerta_mm": 1.3,
-        "faixa_completa_txt": "0.3 mm",
+        "media_continua_modelos_mm": 0.2,
+        "teto_tempestade_alerta_mm": 1.1,
+        "faixa_completa_txt": "0.2 mm",
         "taxa_horaria_pico": "< 5 mm/h",
-        "janela_critica_horaria": "18:00 às 24:00h",
+        "janela_critica_horaria": "13:00 às 19:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "0.2 a 0.3 mm",
+            "volume_estimado": "0.2 a 0.2 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "0.3 a 1.3 mm",
+            "volume_estimado": "0.2 a 1.1 mm",
             "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "0.4 a 0.4 mm",
+            "volume_estimado": "0.2 a 0.3 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.12",
+          "cota_atual_m": "1.10",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.72 m",
+          "margem_segura_m": "1.74 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
         "rajada_faixa": "Até 40 km/h",
-        "rajada_pico_modelado_kmh": 40.5,
+        "rajada_pico_modelado_kmh": 40.4,
         "horario_pico": "Entre 14h e 18h (pico por volta das 16:00)",
         "direcao_pico": "Leste (E)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -189,39 +189,39 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 0.0,
-        "teto_tempestade_alerta_mm": 0.2,
-        "faixa_completa_txt": "0.0 mm",
-        "taxa_horaria_pico": "0 mm/h",
+        "media_continua_modelos_mm": 0.2,
+        "teto_tempestade_alerta_mm": 1.2,
+        "faixa_completa_txt": "0.2 mm",
+        "taxa_horaria_pico": "< 5 mm/h",
         "janela_critica_horaria": "13:00 às 19:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "0,0 mm (Sem chuva)",
-            "caracteristica": "Sem expectativa de acumulados significativos na faixa litorânea."
+            "volume_estimado": "0.2 a 0.2 mm",
+            "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "0.0 a 0.2 mm",
+            "volume_estimado": "0.2 a 1.2 mm",
             "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "0,0 mm (Sem chuva)",
-            "caracteristica": "Condições estáveis nos setores rurais e de transição serrana."
+            "volume_estimado": "0.2 a 0.3 mm",
+            "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.12",
+          "cota_atual_m": "1.10",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.72 m",
+          "margem_segura_m": "1.74 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
-        "rajada_faixa": "Até 42 km/h",
-        "rajada_pico_modelado_kmh": 41.6,
+        "rajada_faixa": "Até 40 km/h",
+        "rajada_pico_modelado_kmh": 40.1,
         "horario_pico": "Entre 14h e 18h (pico por volta das 13:00)",
         "direcao_pico": "Leste (E)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -246,40 +246,40 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 0.1,
-        "teto_tempestade_alerta_mm": 0.5,
-        "faixa_completa_txt": "0.1 mm",
+        "media_continua_modelos_mm": 1.5,
+        "teto_tempestade_alerta_mm": 1.5,
+        "faixa_completa_txt": "1.5 mm",
         "taxa_horaria_pico": "< 5 mm/h",
-        "janela_critica_horaria": "13:00 às 19:00h",
+        "janela_critica_horaria": "12:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "0.1 a 0.1 mm",
+            "volume_estimado": "1.1 a 1.7 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "0.1 a 0.5 mm",
+            "volume_estimado": "1.5 a 1.5 mm",
             "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "0.1 a 0.2 mm",
+            "volume_estimado": "1.9 a 2.2 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.12",
+          "cota_atual_m": "1.10",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.72 m",
+          "margem_segura_m": "1.74 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
-        "rajada_faixa": "Até 40 km/h",
-        "rajada_pico_modelado_kmh": 39.9,
-        "horario_pico": "Entre 14h e 18h (pico por volta das 14:00)",
+        "rajada_faixa": "Até 39 km/h",
+        "rajada_pico_modelado_kmh": 38.9,
+        "horario_pico": "Entre 14h e 18h (pico por volta das 13:00)",
         "direcao_pico": "Leste-Sudeste (ESE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
         "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
@@ -303,39 +303,39 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 0.2,
-        "teto_tempestade_alerta_mm": 0.8,
-        "faixa_completa_txt": "0.2 mm",
+        "media_continua_modelos_mm": 0.6,
+        "teto_tempestade_alerta_mm": 2.2,
+        "faixa_completa_txt": "0.6 mm",
         "taxa_horaria_pico": "< 5 mm/h",
-        "janela_critica_horaria": "13:00 às 19:00h",
+        "janela_critica_horaria": "18:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "0.2 a 0.2 mm",
+            "volume_estimado": "0.4 a 0.7 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "0.2 a 0.8 mm",
+            "volume_estimado": "0.6 a 2.2 mm",
             "caracteristica": "Volume baixo a moderado sem sobrecarga esperada na drenagem urbana."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "0.2 a 0.3 mm",
+            "volume_estimado": "0.8 a 0.9 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.12",
+          "cota_atual_m": "1.10",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.72 m",
+          "margem_segura_m": "1.74 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
       },
       "vento": {
-        "rajada_faixa": "Até 41 km/h",
-        "rajada_pico_modelado_kmh": 40.7,
+        "rajada_faixa": "Até 46 km/h",
+        "rajada_pico_modelado_kmh": 46.2,
         "horario_pico": "Entre 14h e 18h (pico por volta das 14:00)",
         "direcao_pico": "Leste (E)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -360,32 +360,32 @@
       "granizo": false,
       "granizo_detalhe": "Sem previsão de granizo.",
       "chuva": {
-        "media_continua_modelos_mm": 4.9,
+        "media_continua_modelos_mm": 4.1,
         "teto_tempestade_alerta_mm": 15.4,
-        "faixa_completa_txt": "4.9 mm",
+        "faixa_completa_txt": "4.1 mm",
         "taxa_horaria_pico": "< 5 mm/h",
         "janela_critica_horaria": "00:00 às 24:00h",
         "distribuicao_geografica": {
           "orla_costeira": {
             "regiao": "Orla e Praias (Costazul, Tartaruga, Bosque)",
-            "volume_estimado": "3.7 a 5.4 mm",
+            "volume_estimado": "3.1 a 4.5 mm",
             "caracteristica": "Chuva passageira com brisa marítima; menor retenção superficial."
           },
           "centro_urbano": {
             "regiao": "Centro Urbano & Baixadas",
-            "volume_estimado": "4.9 a 15.4 mm",
+            "volume_estimado": "4.1 a 15.4 mm",
             "caracteristica": "Atenção preventiva a pontos de drenagem lenta durante pancadas localizadas."
           },
           "regiao_rural": {
             "regiao": "Região Rural (Cantagalo, Palmital, Rocha Leão)",
-            "volume_estimado": "6.1 a 7.4 mm",
+            "volume_estimado": "5.1 a 6.1 mm",
             "caracteristica": "Maior potencial convectivo pela proximidade com a serra e aquecimento continental."
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.12",
+          "cota_atual_m": "1.10",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.72 m",
+          "margem_segura_m": "1.74 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
@@ -440,9 +440,9 @@
           }
         },
         "hidrologia_jundia": {
-          "cota_atual_m": "1.12",
+          "cota_atual_m": "1.10",
           "cota_transbordo_m": "2.84",
-          "margem_segura_m": "1.72 m",
+          "margem_segura_m": "1.74 m",
           "status": "Vigilância",
           "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
         }
@@ -498,9 +498,9 @@
         }
       },
       "hidrologia_jundia": {
-        "cota_atual_m": "1.12",
+        "cota_atual_m": "1.10",
         "cota_transbordo_m": "2.84",
-        "margem_segura_m": "1.72 m",
+        "margem_segura_m": "1.74 m",
         "status": "Vigilância",
         "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
       }
@@ -555,18 +555,18 @@
         }
       },
       "hidrologia_jundia": {
-        "cota_atual_m": "1.12",
+        "cota_atual_m": "1.10",
         "cota_transbordo_m": "2.84",
-        "margem_segura_m": "1.72 m",
+        "margem_segura_m": "1.74 m",
         "status": "Vigilância",
         "diagnostico": "Calha do Rio Jundiá em vazante contínua com escoamento normalizado. A bacia opera desobstruída com amortecimento suficiente para absorver os volumes previstos sem perigo imediato de extravasamento."
       }
     },
     "vento": {
-      "rajada_faixa": "Até 46 km/h",
-      "rajada_pico_modelado_kmh": 46.5,
-      "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
-      "direcao_pico": "Nordeste (NE)",
+      "rajada_faixa": "Até 47 km/h",
+      "rajada_pico_modelado_kmh": 47.1,
+      "horario_pico": "Entre 14h e 18h (pico por volta das 18:00)",
+      "direcao_pico": "Leste-Nordeste (ENE)",
       "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
       "impacto_infraestrutura": "Ventos em padrão operacional regular sem riscos estruturais.",
       "impacto_maritimo": "Mar moderado com ondas de 1,2 a 1,6 m na orla e marola de vento na faixa oceânica."
