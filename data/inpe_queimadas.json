@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-29T21:15:00Z",
-  "atualizado_em_brt": "29/12/2026 18:15 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-29T21:10:02Z",
-  "ultima_atualizacao_fonte_brt": "29/12/2026 18:10 BRT",
-  "idade_minutos": 5.0,
+  "atualizado_em_utc": "2026-12-30T01:22:43Z",
+  "atualizado_em_brt": "29/12/2026 22:22 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-30T01:20:02Z",
+  "ultima_atualizacao_fonte_brt": "29/12/2026 22:20 BRT",
+  "idade_minutos": 2.7,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -28,12 +28,11 @@
       "AQUA_M-T",
       "GOES-19",
       "METOP-B",
-      "METOP-C",
       "MSG-03",
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261229_2110.csv"
+    "arquivo_10min_recente": "focos_10min_20261230_0120.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -226,25 +225,25 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-29T08:00:32Z",
     "ultima_atualizacao_brt": "29/12/2026 05:00 BRT",
-    "idade_horas": 13.2
+    "idade_horas": 17.4
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
     "tempo_seco_quente_vento": false,
-    "periodo_chuvoso_umido": false,
+    "periodo_chuvoso_umido": true,
     "possibilidade_fumaca_vento": false,
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 27.3,
-      "umidade_atual_pct": 74.0,
-      "vento_atual_kmh": 15.5,
+      "temp_atual_c": 27.2,
+      "umidade_atual_pct": 77.0,
+      "vento_atual_kmh": 9.4,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,
       "chuva_prevista_hoje_mm": 0.0,
       "chuva_prevista_amanha_mm": 0.0
     },
-    "resumo_integrado": "Foram detectados 0 evento(s) único(s) de calor em Rio das Ostras e 2 no raio de 50 km nas últimas 24h (3 em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1)."
+    "resumo_integrado": "Foram detectados 0 evento(s) único(s) de calor em Rio das Ostras e 2 no raio de 50 km nas últimas 24h (3 em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1). O cenário úmido/chuvoso (0.0 mm medidos em 24h) mantém o risco de propagação contido — lembrando que cobertura de nuvens também pode ocultar focos aos sensores orbitais."
   }
 }
