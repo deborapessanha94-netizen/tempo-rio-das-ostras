@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-30T18:13:13Z",
-  "atualizado_em_brt": "30/12/2026 15:13 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-30T18:10:02Z",
-  "ultima_atualizacao_fonte_brt": "30/12/2026 15:10 BRT",
-  "idade_minutos": 3.2,
+  "atualizado_em_utc": "2026-12-30T19:33:04Z",
+  "atualizado_em_brt": "30/12/2026 16:33 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-30T19:30:02Z",
+  "ultima_atualizacao_fonte_brt": "30/12/2026 16:30 BRT",
+  "idade_minutos": 3.0,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -32,7 +32,7 @@
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261230_1810.csv"
+    "arquivo_10min_recente": "focos_10min_20261230_1930.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -43,33 +43,33 @@
       "raio_50km_satelite_referencia": 0,
       "raio_50km_deteccoes_brutas": 4,
       "estado_rj_satelite_referencia": 0,
-      "estado_rj_deteccoes_brutas": 5
+      "estado_rj_deteccoes_brutas": 8
     },
     "ultimas_48h": {
-      "rio_das_ostras_eventos_unicos": 1,
-      "rio_das_ostras_satelite_referencia": 1,
-      "raio_50km_eventos_unicos": 6,
-      "raio_50km_satelite_referencia": 1,
-      "raio_50km_deteccoes_brutas": 10,
-      "estado_rj_satelite_referencia": 2,
-      "estado_rj_deteccoes_brutas": 17
+      "rio_das_ostras_eventos_unicos": 0,
+      "rio_das_ostras_satelite_referencia": 0,
+      "raio_50km_eventos_unicos": 5,
+      "raio_50km_satelite_referencia": 0,
+      "raio_50km_deteccoes_brutas": 9,
+      "estado_rj_satelite_referencia": 0,
+      "estado_rj_deteccoes_brutas": 18
     },
     "lista_recentes_48h": [
       {
-        "id": "10min_202612301537_-22.7978_-42.2750",
+        "id": "78b7eb3b-6461-3532-943b-520776453530",
         "lat": -22.79777,
         "lon": -42.27496,
         "horario_utc": "2026-12-30T15:37:00Z",
         "horario_brt": "30/12/2026 12:37 BRT",
-        "municipio": "Entorno Rio das Ostras (10 min)",
-        "municipio_id": null,
-        "estado": "Rio de Janeiro",
+        "municipio": "Araruama",
+        "municipio_id": "3300209",
+        "estado": "Rio De Janeiro",
         "bioma": "Mata Atlântica",
         "em_rio_das_ostras": false,
         "distancia_ro_km": 45.3,
         "azimute_desde_ro_deg": 228.0,
         "direcao_desde_ro": "SO",
-        "frp_mw": null,
+        "frp_mw": 7.1,
         "risco_fogo_ponto": null,
         "satelite_principal": "NOAA-20",
         "satelites_detectores": [
@@ -170,29 +170,6 @@
         ],
         "deteccoes_agrupadas": 1,
         "inclui_satelite_referencia": false
-      },
-      {
-        "id": "efd67dc8-e151-3db4-9f45-34b7ad07b7f6",
-        "lat": -22.40616,
-        "lon": -41.92269,
-        "horario_utc": "2026-12-28T18:57:00Z",
-        "horario_brt": "28/12/2026 15:57 BRT",
-        "municipio": "Rio Das Ostras",
-        "municipio_id": "3304524",
-        "estado": "Rio De Janeiro",
-        "bioma": "Mata Atlântica",
-        "em_rio_das_ostras": true,
-        "distancia_ro_km": 13.6,
-        "azimute_desde_ro_deg": 10.0,
-        "direcao_desde_ro": "N",
-        "frp_mw": 8.4,
-        "risco_fogo_ponto": 0.19,
-        "satelite_principal": "AQUA_M-T",
-        "satelites_detectores": [
-          "AQUA_M-T"
-        ],
-        "deteccoes_agrupadas": 1,
-        "inclui_satelite_referencia": true
       }
     ]
   },
@@ -294,7 +271,7 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-30T08:00:24Z",
     "ultima_atualizacao_brt": "30/12/2026 05:00 BRT",
-    "idade_horas": 10.2
+    "idade_horas": 11.5
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
@@ -304,15 +281,15 @@
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 30.1,
-      "umidade_atual_pct": 59.0,
-      "vento_atual_kmh": 7.9,
+      "temp_atual_c": 29.4,
+      "umidade_atual_pct": 61.0,
+      "vento_atual_kmh": 11.2,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,
       "chuva_prevista_hoje_mm": 0.0,
       "chuva_prevista_amanha_mm": 0.0
     },
-    "resumo_integrado": "Foram detectados 0 evento(s) único(s) de calor em Rio das Ostras e 3 no raio de 50 km nas últimas 24h (6 em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1)."
+    "resumo_integrado": "Foram detectados 0 evento(s) único(s) de calor em Rio das Ostras e 3 no raio de 50 km nas últimas 24h (5 em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1)."
   }
 }

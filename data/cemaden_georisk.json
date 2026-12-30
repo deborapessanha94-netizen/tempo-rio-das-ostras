@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-30T18:13:30Z",
-  "atualizado_em_brt": "30/12/2026 15:13 BRT",
-  "emissao_grade_utc": "2026-12-30T17:41:00Z",
-  "emissao_grade_brt": "30/12/2026 14:41 BRT",
-  "idade_horas": 0.5,
+  "atualizado_em_utc": "2026-12-30T19:33:31Z",
+  "atualizado_em_brt": "30/12/2026 16:33 BRT",
+  "emissao_grade_utc": "2026-12-30T18:47:00Z",
+  "emissao_grade_brt": "30/12/2026 15:47 BRT",
+  "idade_horas": 0.8,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -869,9 +869,9 @@
       "dia": 3,
       "rotulo": "Em 3 dias (D+3)",
       "data_previsao": "2027-01-02",
-      "ultima_atualizacao_utc": "2026-12-30T16:33:00Z",
-      "ultima_atualizacao_brt": "30/12/2026 13:33 BRT",
-      "nruntimes": 7,
+      "ultima_atualizacao_utc": "2026-12-30T18:47:00Z",
+      "ultima_atualizacao_brt": "30/12/2026 15:47 BRT",
+      "nruntimes": 8,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -959,7 +959,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.02,
+        "indice_prob": 0.03,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -974,6 +974,32 @@
           "nome": "Rio das Ostras",
           "destaque": true,
           "indice_prob": 0.01,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3300209",
+          "nome": "Araruama",
+          "destaque": false,
+          "indice_prob": 0.03,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3305505",
+          "nome": "Saquarema",
+          "destaque": false,
+          "indice_prob": 0.03,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -1009,32 +1035,6 @@
           "prob_generalizados_pct": 0.0
         },
         {
-          "cd_mun": "3300209",
-          "nome": "Araruama",
-          "destaque": false,
-          "indice_prob": 0.02,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
-        },
-        {
-          "cd_mun": "3305505",
-          "nome": "Saquarema",
-          "destaque": false,
-          "indice_prob": 0.02,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
-        },
-        {
           "cd_mun": "3300704",
           "nome": "Cabo Frio",
           "destaque": false,
@@ -1048,23 +1048,10 @@
           "prob_generalizados_pct": 0.0
         },
         {
-          "cd_mun": "3300233",
-          "nome": "Armação dos Búzios",
-          "destaque": false,
-          "indice_prob": 0.0,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
-        },
-        {
           "cd_mun": "3300258",
           "nome": "Arraial do Cabo",
           "destaque": false,
-          "indice_prob": 0.0,
+          "indice_prob": 0.01,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -1077,7 +1064,7 @@
           "cd_mun": "3305208",
           "nome": "São Pedro da Aldeia",
           "destaque": false,
-          "indice_prob": 0.0,
+          "indice_prob": 0.01,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -1089,6 +1076,19 @@
         {
           "cd_mun": "3301876",
           "nome": "Iguaba Grande",
+          "destaque": false,
+          "indice_prob": 0.01,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
+          "cd_mun": "3300233",
+          "nome": "Armação dos Búzios",
           "destaque": false,
           "indice_prob": 0.0,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
