@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "30/12/2026 às 15:21 BRT",
-  "atualizado_em_utc": "2026-12-30T18:21:18Z",
+  "atualizado_em_brt": "30/12/2026 às 15:36 BRT",
+  "atualizado_em_utc": "2026-12-30T18:36:21Z",
   "boletim_emissao": "30/12/2026 às 09:07h",
   "data_alvo_iso": "2026-12-30",
   "data_alvo_br": "30/12/2026",
@@ -14,8 +14,8 @@
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-30_06h_INMET_2026122612.png_1cb00fd1_chmfd67d1_90faf6_46752f3b",
-    "semanal_domingo": "sem_v3_2026-12-30_c3477623bcdf",
+    "diario_06_18": "dia_v6_2026-12-30_06h_INMET_2026122612.png_1cb00fd1_chmfd67d1_90faf6_19806074",
+    "semanal_domingo": "sem_v3_2026-12-30_124f1ec1375f",
     "balneabilidade": "b24_2026-12-08_c94588754ce8",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_b042d54d7c_2026-12-18",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2742766,
+      "tamanho_bytes": 2742748,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 73594
+      "thumb_bytes": 73584
     },
     {
       "id": "sensacao_termica_amanha",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 28,0 km/h e maior rajada de 36,7 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 506548,
+      "tamanho_bytes": 512836,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58464
+      "thumb_bytes": 58704
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2152946,
+      "tamanho_bytes": 2151675,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89936
+      "thumb_bytes": 89944
     },
     {
       "id": "carta_sinotica_01",
@@ -254,11 +254,11 @@
       "download_filename": "CARROSSEL_02_TERMODINAMICA_30_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos a moderados em superfície e rajadas moderadas a fortes de até 53 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,10 m (Status: Vigilância, ocupação de calha em 39% e ampla margem de segurança de 1,74 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos em superfície e rajadas moderadas a fortes de até 53 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,48 m (Status: Vigilância, ocupação de calha em 52% e ampla margem de segurança de 1,36 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 783329,
+      "tamanho_bytes": 784193,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 148016
+      "thumb_bytes": 146850
     },
     {
       "id": "post_modelagem_03",
