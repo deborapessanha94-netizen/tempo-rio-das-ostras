@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-31T20:59:12Z",
-  "atualizado_em_brt": "31/12/2026 17:59 BRT",
-  "emissao_grade_utc": "2026-12-31T19:47:00Z",
-  "emissao_grade_brt": "31/12/2026 16:47 BRT",
-  "idade_horas": 1.2,
+  "atualizado_em_utc": "2026-12-31T22:02:41Z",
+  "atualizado_em_brt": "31/12/2026 19:02 BRT",
+  "emissao_grade_utc": "2026-12-31T21:21:00Z",
+  "emissao_grade_brt": "31/12/2026 18:21 BRT",
+  "idade_horas": 0.7,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -869,9 +869,9 @@
       "dia": 3,
       "rotulo": "Em 3 dias (D+3)",
       "data_previsao": "2027-01-03",
-      "ultima_atualizacao_utc": "2026-12-31T18:17:00Z",
-      "ultima_atualizacao_brt": "31/12/2026 15:17 BRT",
-      "nruntimes": 8,
+      "ultima_atualizacao_utc": "2026-12-31T21:21:00Z",
+      "ultima_atualizacao_brt": "31/12/2026 18:21 BRT",
+      "nruntimes": 9,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -947,7 +947,7 @@
       "regiao_imediata_macae_ro": {
         "cd_ime": "330014",
         "nome": "Macaé - Rio das Ostras",
-        "indice_prob": 0.05,
+        "indice_prob": 0.04,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
