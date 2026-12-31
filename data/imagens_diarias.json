@@ -5,9 +5,9 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "31/12/2026 às 15:19 BRT",
-  "atualizado_em_utc": "2026-12-31T18:19:35Z",
-  "boletim_emissao": "31/12/2026 às 15:10h",
+  "atualizado_em_brt": "31/12/2026 às 15:33 BRT",
+  "atualizado_em_utc": "2026-12-31T18:33:34Z",
+  "boletim_emissao": "31/12/2026 às 09:34h",
   "data_alvo_iso": "2026-12-31",
   "data_alvo_br": "31/12/2026",
   "dia_semana": "Quinta-feira",
@@ -15,7 +15,7 @@
   "total_imagens": 29,
   "grupos_chaves": {
     "diario_06_18": "dia_v6_2026-12-31_06h_INMET_2026122612.png_1cb00fd1_chm4039cf_2fe8d9_d16734c4",
-    "semanal_domingo": "sem_v3_2026-12-31_06cc6144dd16",
+    "semanal_domingo": "sem_v3_2026-12-31_7908a76c25a2",
     "balneabilidade": "b25_2026-12-29_5bfcc30b73bd",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_ee0c49f96a_2026-12-30",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA6 - Escola Jacinto (Costazul): maior vento de 19,8 km/h e maior rajada de 27,7 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 510616,
+      "tamanho_bytes": 508492,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58406
+      "thumb_bytes": 58430
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2152580,
+      "tamanho_bytes": 2149794,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89928
+      "thumb_bytes": 89878
     },
     {
       "id": "carta_sinotica_01",
@@ -271,11 +271,11 @@
       "download_filename": "CARROSSEL_03_MODELAGEM_31_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na sexta-feira (01/01) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (24°C a 32°C) e precipitação estimada em chuva fraca (com possibilidade de pancadas pontuais e trovoadas) (5.0 mm (P50) • Faixa 0.0–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Vermelho de Onda de Calor nº 56934 do INMET e Alerta Amarelo de Tempestade nº 56942 do INMET). No sábado (02/01), o ingresso da alta pressão migratória na retaguarda do sistema frontal reduz gradualmente a nebulosidade (0.5 mm (P50) • P25–P90: 0.1–1.3 mm (21%), sob Alerta Vermelho de Onda de Calor nº 56934 do INMET), abrindo caminho para o domínio da Alta Subtropical do Atlântico Sul (ASAS) no domingo (03/01) com predomínio de sol e rápida elevação térmica (1.5 mm (P50) • P25–P90: 0.0–1.7 mm (50%), sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.9 a 1.0 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
+      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte dos próximos dias (modelos COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC, Boletim INEA RH-VIII e modelos globais ECMWF 9km/GFS/ICON), na sexta-feira (01/01) atua o regime de cavado em médios níveis / convecção úmida, determinando contenção/declínio de temperatura (23°C a 31°C) e precipitação estimada em chuva fraca (com possibilidade de pancadas pontuais e trovoadas) (5.0 mm (P50) • Faixa 0.0–50.0 mm • Até 50 mm (Alerta INMET)) (sob Alerta Vermelho de Onda de Calor nº 56934 do INMET e Alerta Amarelo de Tempestade nº 56942 do INMET). No sábado (02/01), o ingresso da alta pressão migratória na retaguarda do sistema frontal reduz gradualmente a nebulosidade (0.5 mm (P50) • P25–P90: 0.1–1.3 mm (20%), sob Alerta Vermelho de Onda de Calor nº 56934 do INMET), abrindo caminho para o domínio da Alta Subtropical do Atlântico Sul (ASAS) no domingo (03/01) com predomínio de sol e rápida elevação térmica (1.5 mm (P50) • P25–P90: 0.0–1.7 mm (50%), sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - CHM / Marinha do Brasil), o estado do mar é caracterizado por ondas de 0.9 a 1.0 m sem avisos marítimos vigentes na Área Delta, exigindo atenção na navegação e orla. A infraestrutura meteorológica opera com monitoramento e síntese contínua 24h na nuvem.",
       "arquivo_rel": "img/imagens_diarias/post_modelagem_03.png",
-      "tamanho_bytes": 878809,
+      "tamanho_bytes": 878540,
       "thumb_rel": "img/imagens_diarias/thumbs/post_modelagem_03.webp",
-      "thumb_bytes": 151710
+      "thumb_bytes": 152088
     },
     {
       "id": "balneabilidade_story",
