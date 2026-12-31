@@ -6,10 +6,10 @@
   "url_portal_inea": "https://www.inea.rj.gov.br/rio-das-ostras/",
   "url_portal_estadual": "https://www.inea.rj.gov.br/ar-agua-e-solo/balneabilidade-das-praias/",
   "url_fonte": "https://www.inea.rj.gov.br/rio-das-ostras/",
-  "url_boletim_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/Rio-das-Ostras-08-12-26.pdf",
-  "url_boletim_municipio_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/Rio-das-Ostras-08-12-26.pdf",
+  "url_boletim_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/Rio-das-Ostras-29-12-26.pdf",
+  "url_boletim_municipio_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/Rio-das-Ostras-29-12-26.pdf",
   "url_boletim_estadual_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/221226-Boletim-de-Balneabilidade-do-Estado-do-RJ-.pdf",
-  "url_historico_ano_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico.pdf",
+  "url_historico_ano_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico-1.pdf",
   "url_qualificacao_anual_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/04/Qualificação-anual-das-praias.pdf_Rio-das-Ostras.pdf",
   "url_pbp_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/03/Percentual-de-Boletins-Próprios-MRJ-Rio-das-Ostras-2025.pdf",
   "url_mapa_pontos_inea": "https://www.inea.rj.gov.br/wp-content/uploads/2019/01/Pontos-de-Amotragem-Rio-das-Ostras.jpg",
@@ -18,15 +18,15 @@
   "url_seirhi": "https://seirhi.inea.rj.gov.br/publico",
   "url_powerbi": "https://app.powerbi.com/view?r=eyJrIjoiNWI4MDFiMzEtNGY0OS00M2Y1LWE5MWYtZWNlNzQyYmUwMjkwIiwidCI6IjZkYjc3YWU3LWQwYTQtNDYxNi1iNzM4LTg4ODE4NTQxOWIzOSJ9&pageName=64fcd9486da0b10c1015",
   "pagina_boletim_pdf": 13,
-  "boletim_numero": "24",
+  "boletim_numero": "25",
   "regiao_hidrografica": "RH-VIII (Macaé e das Ostras)",
   "circuito": "Macaé e Rio das Ostras",
-  "data_amostragem": "08/12/2026",
-  "data_coleta_iso": "2026-12-08",
-  "data_coleta_br": "08/12/2026",
-  "data_boletim": "08 de Dezembro de 2026",
-  "data_boletim_curta": "08/12/2026",
-  "idade_boletim_dias": 22,
+  "data_amostragem": "29/12/2026",
+  "data_coleta_iso": "2026-12-29",
+  "data_coleta_br": "29/12/2026",
+  "data_boletim": "29 de Dezembro de 2026",
+  "data_boletim_curta": "29/12/2026",
+  "idade_boletim_dias": 1,
   "total_pontos": 12,
   "total_proprias": 7,
   "total_improprias": 5,
@@ -90,21 +90,20 @@
     "2023": "https://www.inea.rj.gov.br/wp-content/uploads/2023/12/rio_das_ostras_historico-2.pdf",
     "2024": "https://www.inea.rj.gov.br/wp-content/uploads/2024/11/rio_das_ostras_historico-1.pdf",
     "2025": "https://www.inea.rj.gov.br/wp-content/uploads/2026/01/rio_das_ostras_historico.pdf",
-    "2026": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico.pdf"
+    "2026": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico-1.pdf"
   },
-  "portal_conectado": false,
-  "atualizado_em": "2026-12-31T01:31:30Z",
-  "ultima_sincronizacao_utc": "2026-12-31T01:31:30Z",
-  "ultima_sincronizacao_brt": "30/12/2026 22:31",
+  "portal_conectado": true,
+  "atualizado_em": "2026-12-31T02:06:32Z",
+  "ultima_sincronizacao_utc": "2026-12-31T02:06:32Z",
+  "ultima_sincronizacao_brt": "30/12/2026 23:06",
   "coleta_status": {
-    "status": "erro_mantendo_cache",
-    "atualizado_ok": false,
+    "status": "ok",
+    "atualizado_ok": true,
     "rota": "proxy_cloudflare",
-    "ultima_tentativa_utc": "2026-12-31T01:40:13Z",
-    "ultima_tentativa_brt": "30/12/2026 22:40 BRT",
-    "erro": "HTTP Error 522: <none>",
-    "ultimo_boletim_bom_br": "08/12/2026",
-    "idade_boletim_dias": 22
+    "ultima_tentativa_utc": "2026-12-31T02:06:32Z",
+    "ultima_tentativa_brt": "30/12/2026 23:06 BRT",
+    "erro": null,
+    "idade_boletim_dias": 1
   },
   "pontos": [
     {
@@ -115,8 +114,8 @@
       "status": "PRÓPRIA",
       "badge": "success",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": null,
       "praia_powerbi": "Tartarugas",
       "codigo_pbi": "RO007",
@@ -125,17 +124,12 @@
       "pbp_anual_pct": 100.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
-      "ano_corrente_proprios": 18,
-      "pct_proprios_ano_corrente": 75.0,
+      "ano_corrente_total_boletins": 25,
+      "ano_corrente_proprios": 19,
+      "pct_proprios_ano_corrente": 76.0,
       "tendencia_recente": "estavel_propria",
       "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "PRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -154,6 +148,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -170,8 +169,8 @@
       "status": "PRÓPRIA",
       "badge": "success",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": null,
       "praia_powerbi": "Bosque",
       "codigo_pbi": "RO008",
@@ -180,17 +179,12 @@
       "pbp_anual_pct": 100.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
-      "ano_corrente_proprios": 24,
+      "ano_corrente_total_boletins": 25,
+      "ano_corrente_proprios": 25,
       "pct_proprios_ano_corrente": 100.0,
       "tendencia_recente": "estavel_propria",
       "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "PRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -209,6 +203,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -225,8 +224,8 @@
       "status": "IMPRÓPRIA",
       "badge": "danger",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": "Classificada como Imprópria no boletim oficial do INEA",
       "praia_powerbi": "Centro",
       "codigo_pbi": "RO001",
@@ -235,17 +234,12 @@
       "pbp_anual_pct": 67.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
+      "ano_corrente_total_boletins": 25,
       "ano_corrente_proprios": 20,
-      "pct_proprios_ano_corrente": 83.3,
+      "pct_proprios_ano_corrente": 80.0,
       "tendencia_recente": "piora",
-      "tendencia_label": "Tendência de piora (1/5 próprias nas últimas 5 coletas)",
+      "tendencia_label": "Piora recente (0/5 próprias nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "PRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -264,6 +258,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "IMPRÓPRIA"
         }
       ],
@@ -280,8 +279,8 @@
       "status": "IMPRÓPRIA",
       "badge": "danger",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": "Classificada como Imprópria no boletim oficial do INEA",
       "praia_powerbi": "Centro",
       "codigo_pbi": "RO002",
@@ -290,17 +289,12 @@
       "pbp_anual_pct": 67.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
+      "ano_corrente_total_boletins": 25,
       "ano_corrente_proprios": 8,
-      "pct_proprios_ano_corrente": 33.3,
+      "pct_proprios_ano_corrente": 32.0,
       "tendencia_recente": "piora",
       "tendencia_label": "Piora recente (0/5 próprias nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "IMPRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -319,6 +313,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "IMPRÓPRIA"
         }
       ],
@@ -335,8 +334,8 @@
       "status": "IMPRÓPRIA",
       "badge": "danger",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": "Classificada como Imprópria no boletim oficial do INEA",
       "praia_powerbi": "Cemitério",
       "codigo_pbi": "RO004",
@@ -345,17 +344,12 @@
       "pbp_anual_pct": 67.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
+      "ano_corrente_total_boletins": 25,
       "ano_corrente_proprios": 7,
-      "pct_proprios_ano_corrente": 29.2,
+      "pct_proprios_ano_corrente": 28.0,
       "tendencia_recente": "oscilante",
-      "tendencia_label": "Oscilante (4/5 próprias nas últimas 5 coletas)",
+      "tendencia_label": "Oscilante (3/5 próprias nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "PRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -374,6 +368,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "IMPRÓPRIA"
         }
       ],
@@ -390,8 +389,8 @@
       "status": "IMPRÓPRIA",
       "badge": "danger",
       "tipo": "foz",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": "Desembocadura do Rio das Ostras / vazante pluvial",
       "praia_powerbi": "Boca da Barra",
       "codigo_pbi": "RO003",
@@ -400,17 +399,12 @@
       "pbp_anual_pct": 43.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
+      "ano_corrente_total_boletins": 25,
       "ano_corrente_proprios": 1,
-      "pct_proprios_ano_corrente": 4.2,
+      "pct_proprios_ano_corrente": 4.0,
       "tendencia_recente": "estavel_impropria",
       "tendencia_label": "Estável imprópria (0/5 nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "IMPRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -429,6 +423,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "IMPRÓPRIA"
         }
       ],
@@ -445,8 +444,8 @@
       "status": "PRÓPRIA",
       "badge": "success",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": null,
       "praia_powerbi": "Joana",
       "codigo_pbi": "RO009",
@@ -455,17 +454,12 @@
       "pbp_anual_pct": 95.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
-      "ano_corrente_proprios": 14,
-      "pct_proprios_ano_corrente": 58.3,
+      "ano_corrente_total_boletins": 25,
+      "ano_corrente_proprios": 15,
+      "pct_proprios_ano_corrente": 60.0,
       "tendencia_recente": "estavel_propria",
       "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "PRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -484,6 +478,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -500,8 +499,8 @@
       "status": "PRÓPRIA",
       "badge": "success",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": null,
       "praia_powerbi": "Areias Negras",
       "codigo_pbi": "RO010",
@@ -510,17 +509,12 @@
       "pbp_anual_pct": 100.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
-      "ano_corrente_proprios": 24,
+      "ano_corrente_total_boletins": 25,
+      "ano_corrente_proprios": 25,
       "pct_proprios_ano_corrente": 100.0,
       "tendencia_recente": "estavel_propria",
       "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "PRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -539,6 +533,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -555,8 +554,8 @@
       "status": "PRÓPRIA",
       "badge": "success",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": null,
       "praia_powerbi": "Remanso",
       "codigo_pbi": "RO011",
@@ -565,17 +564,12 @@
       "pbp_anual_pct": 100.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
-      "ano_corrente_proprios": 24,
+      "ano_corrente_total_boletins": 25,
+      "ano_corrente_proprios": 25,
       "pct_proprios_ano_corrente": 100.0,
       "tendencia_recente": "estavel_propria",
       "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "PRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -594,6 +588,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -610,8 +609,8 @@
       "status": "PRÓPRIA",
       "badge": "success",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": null,
       "praia_powerbi": "Costazul",
       "codigo_pbi": "RO012",
@@ -620,17 +619,12 @@
       "pbp_anual_pct": 100.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
-      "ano_corrente_proprios": 24,
+      "ano_corrente_total_boletins": 25,
+      "ano_corrente_proprios": 25,
       "pct_proprios_ano_corrente": 100.0,
       "tendencia_recente": "estavel_propria",
       "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "PRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -649,6 +643,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -665,8 +664,8 @@
       "status": "PRÓPRIA",
       "badge": "success",
       "tipo": "praia",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": null,
       "praia_powerbi": "Mar do Norte",
       "codigo_pbi": "RO014",
@@ -675,17 +674,12 @@
       "pbp_anual_pct": 100.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
-      "ano_corrente_proprios": 24,
+      "ano_corrente_total_boletins": 25,
+      "ano_corrente_proprios": 25,
       "pct_proprios_ano_corrente": 100.0,
       "tendencia_recente": "estavel_propria",
       "tendencia_label": "Estável própria (5/5 nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "PRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -704,6 +698,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -720,8 +719,8 @@
       "status": "IMPRÓPRIA",
       "badge": "danger",
       "tipo": "lagoa",
-      "data_coleta_iso": "2026-12-08",
-      "data_coleta_br": "08/12/2026",
+      "data_coleta_iso": "2026-12-29",
+      "data_coleta_br": "29/12/2026",
       "motivo": "Corpo lagunar com baixa renovação hídrica",
       "praia_powerbi": "Lagoa de Iriri",
       "codigo_pbi": "RO013",
@@ -730,17 +729,12 @@
       "pbp_anual_pct": 33.0,
       "ano_pbp": "2025",
       "ano_corrente": "2026",
-      "ano_corrente_total_boletins": 24,
+      "ano_corrente_total_boletins": 25,
       "ano_corrente_proprios": 3,
-      "pct_proprios_ano_corrente": 12.5,
-      "tendencia_recente": "piora",
-      "tendencia_label": "Piora recente (0/5 próprias nas últimas 5 coletas)",
+      "pct_proprios_ano_corrente": 12.0,
+      "tendencia_recente": "estavel_impropria",
+      "tendencia_label": "Estável imprópria (0/5 nas últimas 5 coletas)",
       "ultimas_5_coletas": [
-        {
-          "data_iso": "2026-09-29",
-          "data_br": "29/09/2026",
-          "status": "IMPRÓPRIA"
-        },
         {
           "data_iso": "2026-10-27",
           "data_br": "27/10/2026",
@@ -760,6 +754,11 @@
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
           "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
+          "status": "IMPRÓPRIA"
         }
       ],
       "rh": "VIII",
@@ -767,21 +766,5 @@
       "latitude": -22.51139444,
       "longitude": -41.91353333
     }
-  ],
-  "confirmacao_instagram_inea": {
-    "data": "19/12/2026",
-    "data_iso": "2026-12-19",
-    "perfil": "@rj_inea",
-    "praias_proprias_rio_das_ostras": [
-      "Tartarugas",
-      "Bosque",
-      "Joana",
-      "Areias Negras",
-      "Remanso",
-      "Costazul",
-      "Mar do Norte"
-    ],
-    "observacao": "Atualização divulgada pelo Instagram oficial do INEA para o fim de semana; não substitui a data de coleta do boletim.",
-    "registrada_em_brt": "19/12/2026 10:55"
-  }
+  ]
 }
