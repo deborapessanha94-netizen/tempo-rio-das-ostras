@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-31T03:07:25Z",
-  "atualizado_em_brt": "31/12/2026 00:07 BRT",
+  "atualizado_em_utc": "2026-12-31T06:55:07Z",
+  "atualizado_em_brt": "31/12/2026 03:55 BRT",
   "emissao_utc": "2026-12-30T17:49:00Z",
   "emissao_brt": "30/12/2026 14:49 BRT",
-  "idade_horas": 9.3,
+  "idade_horas": 13.1,
   "horizonte": {
     "inicio_utc": "2026-12-30T15:00:00Z",
     "fim_utc": "2027-01-04T09:00:00Z",
@@ -959,7 +959,7 @@
       "cptec_ww3_direcao": "SE / E (Sudeste / Leste)",
       "chm_meteoromarinha_onda_24h_max_m": 2.0,
       "avisos_delta_ativos": 0,
-      "mare_max_hoje_m": 0.9
+      "mare_max_hoje_m": 0.99
     },
     "divergencias": [],
     "resumo": "As fontes marítimas convergem para as próximas 24–72h: CHM WW3/ICON prevê ondas de 1.1 a 1.6 m em 24h (até 1.6 m em 72h, predomínio de E) e vento até 21.0 nós (38.9 km/h), em sintonia com Open-Meteo Marine (24h até 1.3 m) e CPTEC WW3 (1,2 a 1,5 m). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
