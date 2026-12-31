@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-31T12:37:53Z",
-  "atualizado_em_brt": "31/12/2026 09:37 BRT",
+  "atualizado_em_utc": "2026-12-31T15:30:53Z",
+  "atualizado_em_brt": "31/12/2026 12:30 BRT",
   "emissao_utc": "2026-12-31T10:07:00Z",
   "emissao_brt": "31/12/2026 07:07 BRT",
-  "idade_horas": 2.5,
+  "idade_horas": 5.4,
   "horizonte": {
     "inicio_utc": "2026-12-31T03:00:00Z",
     "fim_utc": "2027-01-04T21:00:00Z",
@@ -106,7 +106,7 @@
       "passos_considerados": 9,
       "onda_min_m": 1.0,
       "onda_max_m": 1.5,
-      "onda_direcao_predominante": "E",
+      "onda_direcao_predominante": "SE",
       "vento_max_nos": 22.0,
       "vento_max_kmh": 40.7,
       "vento_beaufort_max": 6,
@@ -119,7 +119,7 @@
       "horizonte_h": 72,
       "passos_considerados": 13,
       "onda_min_m": 1.0,
-      "onda_max_m": 1.6,
+      "onda_max_m": 1.7,
       "onda_direcao_predominante": "SE",
       "vento_max_nos": 22.0,
       "vento_max_kmh": 40.7,
@@ -962,6 +962,6 @@
       "mare_max_hoje_m": 0.99
     },
     "divergencias": [],
-    "resumo": "As fontes marítimas convergem para as próximas 24–72h: CHM WW3/ICON prevê ondas de 1.1 a 1.5 m em 24h (até 1.6 m em 72h, predomínio de E) e vento até 22.0 nós (40.7 km/h), em sintonia com Open-Meteo Marine (24h até 1.24 m) e CPTEC WW3 (1,2 a 1,5 m). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
+    "resumo": "As fontes marítimas convergem para as próximas 24–72h: CHM WW3/ICON prevê ondas de 1.1 a 1.5 m em 24h (até 1.7 m em 72h, predomínio de E) e vento até 22.0 nós (40.7 km/h), em sintonia com Open-Meteo Marine (24h até 1.24 m) e CPTEC WW3 (1,2 a 1,5 m). Como a saída pública do CHM não traz período de onda, o Open-Meteo Marine (~5 s) e o CPTEC WW3 (8 a 10 s) complementam o diagnóstico de período."
   }
 }
