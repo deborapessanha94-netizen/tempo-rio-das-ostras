@@ -11,11 +11,11 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2026-12-31T01:58:12Z",
-  "atualizado_em_brt": "30/12/2026 22:58 BRT",
-  "ultima_atualizacao_fonte_utc": "2026-12-31T01:50:02Z",
-  "ultima_atualizacao_fonte_brt": "30/12/2026 22:50 BRT",
-  "idade_minutos": 8.2,
+  "atualizado_em_utc": "2026-12-31T02:43:53Z",
+  "atualizado_em_brt": "30/12/2026 23:43 BRT",
+  "ultima_atualizacao_fonte_utc": "2026-12-31T02:40:02Z",
+  "ultima_atualizacao_fonte_brt": "30/12/2026 23:40 BRT",
+  "idade_minutos": 3.9,
   "desatualizado": false,
   "status_coleta": "ok",
   "rota_usada": "direto",
@@ -28,11 +28,12 @@
       "AQUA_M-T",
       "GOES-19",
       "METOP-B",
+      "METOP-C",
       "MSG-03",
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20261231_0150.csv"
+    "arquivo_10min_recente": "focos_10min_20261231_0240.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
@@ -317,7 +318,7 @@
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
     "ultima_atualizacao_utc": "2026-12-30T08:00:24Z",
     "ultima_atualizacao_brt": "30/12/2026 05:00 BRT",
-    "idade_horas": 18.0
+    "idade_horas": 18.7
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
@@ -327,9 +328,9 @@
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 26.9,
-      "umidade_atual_pct": 77.0,
-      "vento_atual_kmh": 13.7,
+      "temp_atual_c": 26.6,
+      "umidade_atual_pct": 78.0,
+      "vento_atual_kmh": 7.9,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
       "chuva_medida_24h_max_mm": 0.0,

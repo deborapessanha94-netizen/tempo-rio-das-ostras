@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "30/12/2026 às 23:17 BRT",
-  "atualizado_em_utc": "2026-12-31T02:17:39Z",
-  "boletim_emissao": "30/12/2026 às 23:10h",
+  "atualizado_em_brt": "31/12/2026 às 00:05 BRT",
+  "atualizado_em_utc": "2026-12-31T03:05:23Z",
+  "boletim_emissao": "30/12/2026 às 23:56h",
   "data_alvo_iso": "2026-12-31",
   "data_alvo_br": "31/12/2026",
   "dia_semana": "Quinta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 29,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2026-12-30_18h_INMET_2026122612.png_1cb00fd1_chmfd67d1_90faf6_b8e8fe3c",
-    "semanal_domingo": "sem_v3_2026-12-31_89b1857539d1",
+    "diario_06_18": "dia_v6_2026-12-30_18h_INMET_2026122612.png_1cb00fd1_chm07c466_90faf6_b8e8fe3c",
+    "semanal_domingo": "sem_v3_2026-12-31_95190e47046e",
     "balneabilidade": "b25_2026-12-29_5bfcc30b73bd",
     "mudanca_estacao": "est_v1_verao_2026",
     "notas_tecnicas_inmet": "nt_v2_ee0c49f96a_2026-12-30",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2742951,
+      "tamanho_bytes": 2742975,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 73588
+      "thumb_bytes": 73644
     },
     {
       "id": "sensacao_termica_amanha",
@@ -118,11 +118,11 @@
       "download_filename": "SENSACAO_TERMICA_31_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 40ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Observado hoje (estação aprovada no QC): pico de 44,1ºC no Índice de Calor calculado pelo site (NOAA) em Rocha Leão / REBIO União às 13:44 BRT (feels like coletado da estação/Weather Underground: 44,6ºC). Estação Cantagalo foi sinalizada como suspeita e mantida fora do pico oficial. Na quinta-feira 31/12/2026 as temperaturas podem chegar em até 37ºC ao longo da tarde, com Índice de Calor (NOAA) de 40ºC. Já na sexta-feira 01/01/2027 as temperaturas alcançam 32ºC ao longo da tarde com Índice de Calor (NOAA) de 39ºC. E na sábado 02/01/2027 as temperaturas alcançam 30ºC ao longo da tarde com Índice de Calor (NOAA) de 34ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "Os próximos dias serão marcados por calor e abafamento, com temperaturas elevadas e Índice de Calor calculado pelo site (NOAA/Rothfusz) de até 40ºC (referência à sombra com vento fraco; ao sol direto pode ser maior). Observado hoje (estação aprovada no QC): pico de 28,8ºC no Índice de Calor calculado pelo site (NOAA) em Escola Jacinto (Costazul) às 23:50 BRT. Na quinta-feira 31/12/2026 as temperaturas podem chegar em até 37ºC ao longo da tarde, com Índice de Calor (NOAA) de 40ºC. Já na sexta-feira 01/01/2027 as temperaturas alcançam 32ºC ao longo da tarde com Índice de Calor (NOAA) de 39ºC. E na sábado 02/01/2027 as temperaturas alcançam 30ºC ao longo da tarde com Índice de Calor (NOAA) de 34ºC. Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_post.png",
-      "tamanho_bytes": 779368,
+      "tamanho_bytes": 761699,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_post.webp",
-      "thumb_bytes": 129234
+      "thumb_bytes": 122886
     },
     {
       "id": "vento_forte",
@@ -132,14 +132,14 @@
       "titulo": "Registro de Ventos Fortes — Rede Municipal",
       "subtitulo": "Maior vento: 28,0 km/h (IRIODA6) · Maior rajada: 40,3 km/h (IRIODA16) · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
-      "download_filename": "VENTOS_FORTES_30_12_2026.png",
+      "download_filename": "VENTOS_FORTES_31_12_2026.png",
       "largura": 3375,
       "altura": 6000,
       "texto_resumo": "Maiores registros de vento hoje na rede: maior vento de 28,0 km/h (IRIODA6 - Escola Jacinto (Costazul) às 14:59) e maior rajada de 40,3 km/h (IRIODA16 - Cantagalo às 16:24).",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 498124,
+      "tamanho_bytes": 497890,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 58944
+      "thumb_bytes": 58912
     },
     {
       "id": "acumulados_24h",
@@ -149,14 +149,14 @@
       "titulo": "Acumulados de Chuva (24h)",
       "subtitulo": "Estações da rede municipal + Rio Jundiá · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
-      "download_filename": "ACUMULADOS_CHUVA_24H_30_12_2026.png",
+      "download_filename": "ACUMULADOS_CHUVA_24H_31_12_2026.png",
       "largura": 3375,
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2152278,
+      "tamanho_bytes": 2151458,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89876
+      "thumb_bytes": 89904
     },
     {
       "id": "carta_sinotica_01",
@@ -180,17 +180,17 @@
       "categoria": "carta_sinotica",
       "grupo": "diario_06_18",
       "formato": "story",
-      "titulo": "Carta Sinótica Marinha (CHM) — 30/12/2026 (12 UTC)",
+      "titulo": "Carta Sinótica Marinha (CHM) — 31/12/2026 (00 UTC)",
       "subtitulo": "Carta Sinótica oficial da Marinha do Brasil (CHM / METAREA V) · Slide 2/3 (6K)",
       "fonte": "Marinha do Brasil — CHM (METAREA V)",
-      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_30_12_2026.png",
+      "download_filename": "CARTA_SINOTICA_MARINHA_CHM_31_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (30/12/2026 · 12HMG (12 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
+      "texto_resumo": "Carta Sinótica da Marinha do Brasil / CHM (31/12/2026 · 00HMG (00 UTC)) — Análise de pressão ao nível do mar na METAREA V.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_chm_01.png",
-      "tamanho_bytes": 3576036,
+      "tamanho_bytes": 3590540,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_chm_01.webp",
-      "thumb_bytes": 147346
+      "thumb_bytes": 146972
     },
     {
       "id": "carta_sinotica_detalhamento",
@@ -203,11 +203,11 @@
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_26_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 26/12/2026, 12Z (análise de Lady Custodio), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1017 hPa), centrada em 24°S/20°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1017 hPa) posiciona-se em torno de 24°S/20°W. Mais ao norte, a ZCIT atua entre 1°N e 5°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (30/12 12 UTC): ALTA 1030 EM 35S022W. FRENTE QUASE-ESTÁCIONÁRIA EM 25S020W E 25S026W. ZCIT EM 04N020W, 04N030W, 06N040W E 05N050W. Comparativo INMET × CHM: A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (30/12 12 UTC) assume prioridade para as próximas 12–24h. Mais ao sul, o sistema frontal com ciclone no Atlântico (59°S/43°W, 982 hPa, a ~4056 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 26/12/2026, 12Z (análise de Lady Custodio), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1017 hPa), centrada em 24°S/20°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1017 hPa) posiciona-se em torno de 24°S/20°W. Mais ao norte, a ZCIT atua entre 1°N e 5°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (31/12 00 UTC): ALTA 1030 EM 36S017W. ZCIT EM 10N020W, 09N030W, 08N040W E 06N047W. Comparativo INMET × CHM: A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (31/12 00 UTC) assume prioridade para as próximas 12–24h. Mais ao sul, o sistema frontal com ciclone no Atlântico (59°S/43°W, 982 hPa, a ~4056 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 966830,
+      "tamanho_bytes": 979818,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 168054
+      "thumb_bytes": 167272
     },
     {
       "id": "semanal_story",
@@ -220,11 +220,11 @@
       "download_filename": "PANORAMA_SEMANAL_31_12_2026.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Sexta-feira 01/01 (25°C a 32°C): Muitas nuvens e alívio térmico; tempo seco e estável ao longo do dia, sem chuva significativa (0,1 mm · 7% · Alerta INMET nº 56934). Ventos fracos a moderados, com rajadas moderadas a fortes de até 42 km/h. | Sábado 02/01 (24°C a 30°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro durante a madrugada (0,6 mm · 14% · Alerta INMET nº 56934). Ventos fracos, com rajadas moderadas de até 39 km/h. | Domingo 03/01 (23°C a 30°C): Muitas nuvens e nebulosidade variável; chuva fraca entre a tarde e a noite (1,5 mm · 50%). Ventos fracos, com rajadas moderadas a fortes de até 44 km/h. | Segunda-feira 04/01 (24°C a 30°C): Nublado · Rajadas até 51 km/h; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,6 mm · 24%). Ventos fracos, com rajadas moderadas a fortes de até 51 km/h. | Terça-feira 05/01 (24°C a 33°C): Sol com poucas nuvens; chuva fraca entre a tarde e a noite (3,2 mm · 46%). Ventos fracos, com rajadas moderadas de até 38 km/h. | Quarta-feira 06/01 (23°C a 27°C): Céu nublado a parcialmente nublado; chuva moderada (chance de pancadas pontuais e trovoadas) ao longo do dia (16,0 mm · 83%). Ventos fracos, com rajadas moderadas de até 30 km/h.",
+      "texto_resumo": "Sexta-feira 01/01 (25°C a 32°C): Muitas nuvens e alívio térmico; tempo seco e estável ao longo do dia, sem chuva significativa (0,1 mm · 9% · Alerta INMET nº 56934). Ventos fracos a moderados, com rajadas moderadas a fortes de até 42 km/h. | Sábado 02/01 (24°C a 30°C): Muitas nuvens e nebulosidade variável; chuva muito fraca ou chuvisco passageiro durante a madrugada (0,6 mm · 14% · Alerta INMET nº 56934). Ventos fracos, com rajadas moderadas de até 39 km/h. | Domingo 03/01 (23°C a 30°C): Muitas nuvens e nebulosidade variável; chuva fraca entre a tarde e a noite (1,5 mm · 50%). Ventos fracos, com rajadas moderadas a fortes de até 44 km/h. | Segunda-feira 04/01 (24°C a 30°C): Nublado · Rajadas até 51 km/h; chuva muito fraca ou chuvisco passageiro concentrada no período da noite (0,6 mm · 21%). Ventos fracos, com rajadas moderadas a fortes de até 51 km/h. | Terça-feira 05/01 (24°C a 33°C): Sol com poucas nuvens; chuva fraca entre a tarde e a noite (3,2 mm · 48%). Ventos fracos, com rajadas moderadas de até 38 km/h. | Quarta-feira 06/01 (23°C a 27°C): Céu nublado a parcialmente nublado; chuva moderada (chance de pancadas pontuais e trovoadas) ao longo do dia (16,0 mm · 83%). Ventos fracos, com rajadas moderadas de até 30 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 983122,
+      "tamanho_bytes": 984102,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 155178
+      "thumb_bytes": 155182
     },
     {
       "id": "post_sinotica_01",
@@ -237,11 +237,11 @@
       "download_filename": "CARROSSEL_01_SINOTICA_31_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 30/12 (Quarta-feira) a 06/01 (Quarta-feira) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 23°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 35°C na quarta-feira (30/12), com precipitação diária prevista em chuva muito fraca ou chuvisco (0.6 mm (P50) • P25–P90: 0.0–0.6 mm (24%)) (sob Alerta Vermelho de Onda de Calor nº 56934 do INMET).",
+      "texto_resumo": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 30/12 (Quarta-feira) a 06/01 (Quarta-feira) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 23°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 35°C na quarta-feira (30/12), com precipitação diária prevista em chuva muito fraca ou chuvisco (0.6 mm (P50) • P25–P90: 0.0–0.6 mm (29%)) (sob Alerta Vermelho de Onda de Calor nº 56934 do INMET).",
       "arquivo_rel": "img/imagens_diarias/post_sinotica_01.png",
-      "tamanho_bytes": 798433,
+      "tamanho_bytes": 798390,
       "thumb_rel": "img/imagens_diarias/thumbs/post_sinotica_01.webp",
-      "thumb_bytes": 144704
+      "thumb_bytes": 144732
     },
     {
       "id": "post_termodinamica_02",
@@ -254,11 +254,11 @@
       "download_filename": "CARROSSEL_02_TERMODINAMICA_31_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos a moderados em superfície e rajadas moderadas a fortes de até 51 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,10 m (Status: Vigilância, ocupação de calha em 39% e ampla margem de segurança de 1,74 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos a moderados em superfície e rajadas moderadas a fortes de até 53 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,10 m (Status: Vigilância, ocupação de calha em 39% e ampla margem de segurança de 1,74 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 781621,
+      "tamanho_bytes": 783329,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 147940
+      "thumb_bytes": 148016
     },
     {
       "id": "post_modelagem_03",
@@ -271,11 +271,11 @@
       "download_filename": "CARROSSEL_03_MODELAGEM_31_12_2026.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte de 72 horas (rodadas COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC e modelos globais ECMWF/GFS/ICON), projeta-se a passagem gradual da instabilidade pré-frontal e o restabelecimento progressivo de subsidência atmosférica com elevação bárica na retaguarda. Para na quinta-feira (31/12), o escoamento de superfície passa por rotação gradativa dos ventos para Sudeste/Leste (rajadas regulares), com precipitação residual em declínio (sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (7%)), sob Alerta Vermelho de Onda de Calor nº 56934 do INMET). Na sexta-feira (01/01), consolida-se estabilização troposférica com redução expressiva da cobertura de nuvens, predomínio de sol e volumes pluviométricos residuais (0.1 mm (P50) • P25–P90: 0.0–0.7 mm (7%), sob Alerta Vermelho de Onda de Calor nº 56934 do INMET), estendendo-se para no sábado (02/01) com manutenção de gradiente térmico estável e chuva residual estimada em 0.6 mm (P50) • P25–P90: 0.0–1.3 mm (14%) (sob Alerta Vermelho de Onda de Calor nº 56934 do INMET). No domínio oceanográfico costeiro (Área Delta - Farol de São Tomé a Cabo Frio, sob monitoramento do CHM/Marinha do Brasil), o estado do mar é caracterizado por ondas de 1,2 a 1,6 m formadas por vagas de vento sobrepostas a ondas de gravidade oceânicas superficiais (swell de E/SE), mantendo hidrodinâmica costeira favorável sem represamento de maré na desembocadura dos canais pluviais. A infraestrutura de telemetria meteorológica e hidrológica opera com processamento autônomo e contínuo 24h na nuvem, assegurando vigilância ininterrupta dos dados sinóticos municipais.",
+      "texto_resumo": "Na evolução do prognóstico numérico de mesoescala para o horizonte de 72 horas (rodadas COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC e modelos globais ECMWF/GFS/ICON), projeta-se a passagem gradual da instabilidade pré-frontal e o restabelecimento progressivo de subsidência atmosférica com elevação bárica na retaguarda. Para na quinta-feira (31/12), o escoamento de superfície passa por rotação gradativa dos ventos para Sudeste/Leste (rajadas regulares), com precipitação residual em declínio (sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.0 mm (7%)), sob Alerta Vermelho de Onda de Calor nº 56934 do INMET). Na sexta-feira (01/01), consolida-se estabilização troposférica com redução expressiva da cobertura de nuvens, predomínio de sol e volumes pluviométricos residuais (0.1 mm (P50) • P25–P90: 0.0–0.7 mm (9%), sob Alerta Vermelho de Onda de Calor nº 56934 do INMET), estendendo-se para no sábado (02/01) com manutenção de gradiente térmico estável e chuva residual estimada em 0.6 mm (P50) • P25–P90: 0.0–1.3 mm (14%) (sob Alerta Vermelho de Onda de Calor nº 56934 do INMET). No domínio oceanográfico costeiro (Área Delta - Farol de São Tomé a Cabo Frio, sob monitoramento do CHM/Marinha do Brasil), o estado do mar é caracterizado por ondas de 1,2 a 1,6 m formadas por vagas de vento sobrepostas a ondas de gravidade oceânicas superficiais (swell de E/SE), mantendo hidrodinâmica costeira favorável sem represamento de maré na desembocadura dos canais pluviais. A infraestrutura de telemetria meteorológica e hidrológica opera com processamento autônomo e contínuo 24h na nuvem, assegurando vigilância ininterrupta dos dados sinóticos municipais.",
       "arquivo_rel": "img/imagens_diarias/post_modelagem_03.png",
-      "tamanho_bytes": 923574,
+      "tamanho_bytes": 923629,
       "thumb_rel": "img/imagens_diarias/thumbs/post_modelagem_03.webp",
-      "thumb_bytes": 162494
+      "thumb_bytes": 162526
     },
     {
       "id": "balneabilidade_story",
