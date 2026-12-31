@@ -21,6 +21,11 @@
     {
       "via": "direto",
       "host": "www.marinha.mil.br",
+      "resultado": "HTTP 404"
+    },
+    {
+      "via": "direto",
+      "host": "www.marinha.mil.br",
       "resultado": "ok"
     },
     {
@@ -29,12 +34,12 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2026-12-30T23:50:11Z",
-  "atualizado_em_brt": "30/12/2026 20:50 BRT",
+  "atualizado_em_utc": "2026-12-31T01:19:44Z",
+  "atualizado_em_brt": "30/12/2026 22:19 BRT",
   "horario_carta_atual_utc": "2026-12-30T12:00:00Z",
   "horario_carta_atual_brt": "30/12/2026 09:00 BRT",
   "horario_carta_atual_rotulo": "30/12 12 UTC",
-  "idade_horas": 11.8,
+  "idade_horas": 13.3,
   "desatualizada": false,
   "carta_atual": {
     "ordem": 1,
@@ -48,7 +53,7 @@
     "hora_utc": "12 UTC",
     "horario_utc": "2026-12-30T12:00:00Z",
     "horario_brt": "30/12/2026 09:00 BRT",
-    "idade_horas": 11.8,
+    "idade_horas": 13.3,
     "desatualizada": false,
     "dimensoes_px": "1500x2219",
     "tamanho_bytes": 168369,
@@ -159,7 +164,7 @@
     "hora_utc": "00 UTC",
     "horario_utc": "2026-12-30T00:00:00Z",
     "horario_brt": "29/12/2026 21:00 BRT",
-    "idade_horas": 23.8,
+    "idade_horas": 25.3,
     "desatualizada": true,
     "dimensoes_px": "1500x2219",
     "tamanho_bytes": 164313,
@@ -298,8 +303,8 @@
     "chm_horario": "30/12 12 UTC",
     "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
     "chm_emitida_utc": "2026-12-30T12:00:00Z",
-    "inmet_idade_horas": 107.8,
-    "chm_idade_horas": 11.8,
+    "inmet_idade_horas": 109.3,
+    "chm_idade_horas": 13.3,
     "inmet_desatualizada": true,
     "chm_desatualizada": false,
     "defasagem_ciclos_horas": 96.0,
