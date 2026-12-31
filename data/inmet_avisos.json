@@ -6,16 +6,11 @@
     "cor_nome": "Vermelho",
     "cor_badge": "Alerta Vermelho • Grande Perigo",
     "cor_hex": "#EF4444",
-    "cor_inmet": "#EF4444",
     "eh_direto_ostras": true,
     "inicio": "2026-12-27 08:45",
     "fim": "2027-01-02 23:59",
-    "inicio_formatado": "27/12/2026 às 08:45h",
-    "fim_formatado": "02/01/2027 às 23:59h",
-    "data_inicio": "2026-12-27",
-    "hora_inicio": "08:45",
-    "data_fim": "2027-01-02",
-    "hora_fim": "23:59",
+    "inicio_formatado": "27/12/2026 às 08:45",
+    "fim_formatado": "02/01/2027 às 23:59",
     "riscos": [
       "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. "
     ],
@@ -23,5 +18,49 @@
       "Contate a Defesa Civil (telefone: 199)."
     ],
     "estados": "Goiás,Minas Gerais,Bahia,São Paulo,Mato Grosso do Sul,Mato Grosso,Rio de Janeiro,Piauí,Distrito Federal,Paraná,Tocantins"
+  },
+  {
+    "id": 56942,
+    "descricao": "Tempestade",
+    "severidade": "Perigo Potencial",
+    "cor_nome": "Amarelo",
+    "cor_badge": "Alerta Amarelo • Perigo Potencial",
+    "cor_hex": "#EAB308",
+    "eh_direto_ostras": true,
+    "inicio": "2027-01-01 00:00",
+    "fim": "2027-01-01 23:59",
+    "inicio_formatado": "01/01/2027 às 00:00",
+    "fim_formatado": "01/01/2027 às 23:59",
+    "riscos": [
+      "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    ],
+    "instrucoes": [
+      "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). ",
+      "Evite usar aparelhos eletrônicos ligados à tomada. ",
+      "Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193)."
+    ],
+    "estados": "Paraná,Santa Catarina,Minas Gerais,Espírito Santo,Rio Grande do Sul,Bahia,Rio de Janeiro,São Paulo,Mato Grosso do Sul"
+  },
+  {
+    "id": 56944,
+    "descricao": "Tempestade",
+    "severidade": "Perigo Potencial",
+    "cor_nome": "Amarelo",
+    "cor_badge": "Alerta Amarelo • Perigo Potencial",
+    "cor_hex": "#EAB308",
+    "eh_direto_ostras": false,
+    "inicio": "2027-01-02 00:00",
+    "fim": "2027-01-02 23:59",
+    "inicio_formatado": "02/01/2027 às 00:00",
+    "fim_formatado": "02/01/2027 às 23:59",
+    "riscos": [
+      "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    ],
+    "instrucoes": [
+      "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). ",
+      "Evite usar aparelhos eletrônicos ligados à tomada. ",
+      "Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193)."
+    ],
+    "estados": "Paraná,Santa Catarina,Tocantins,Mato Grosso,Acre,São Paulo,Mato Grosso do Sul,Minas Gerais,Rio Grande do Sul,Rondônia,Pará,Amazonas,Rio de Janeiro,Goiás,Roraima"
   }
 ]

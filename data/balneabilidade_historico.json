@@ -1,13 +1,13 @@
 {
   "fonte": "INEA — Instituto Estadual do Ambiente (Rio das Ostras)",
   "url_pagina_municipio": "https://www.inea.rj.gov.br/rio-das-ostras/",
-  "atualizado_utc": "2026-12-31T02:53:00Z",
-  "atualizado_brt": "30/12/2026 23:53 BRT",
+  "atualizado_utc": "2026-12-31T12:31:14Z",
+  "atualizado_brt": "31/12/2026 09:31 BRT",
   "boletim_vigente": {
     "numero": "25",
     "data_iso": "2026-12-29",
     "data_br": "29/12/2026",
-    "idade_dias": 1,
+    "idade_dias": 2,
     "url_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/Rio-das-Ostras-29-12-26.pdf"
   },
   "links_historicos_disponiveis": {
@@ -28,9 +28,9 @@
   },
   "ano_corrente": {
     "ano": "2026",
-    "total_campanhas": 24,
+    "total_campanhas": 25,
     "primeira_data_iso": "2026-01-06",
-    "ultima_data_iso": "2026-12-08",
+    "ultima_data_iso": "2026-12-29",
     "datas_iso": [
       "2026-01-06",
       "2026-01-13",
@@ -55,80 +55,81 @@
       "2026-10-27",
       "2026-11-10",
       "2026-11-24",
-      "2026-12-08"
+      "2026-12-08",
+      "2026-12-29"
     ],
     "resumo_por_ponto": {
       "RO0007": {
-        "total_boletins": 24,
-        "proprias": 18,
+        "total_boletins": 25,
+        "proprias": 19,
         "improprias": 6,
-        "percentual_proprios": 75.0
+        "percentual_proprios": 76.0
       },
       "RO0008": {
-        "total_boletins": 24,
-        "proprias": 24,
+        "total_boletins": 25,
+        "proprias": 25,
         "improprias": 0,
         "percentual_proprios": 100.0
       },
       "RO0001": {
-        "total_boletins": 24,
+        "total_boletins": 25,
         "proprias": 20,
-        "improprias": 4,
-        "percentual_proprios": 83.3
+        "improprias": 5,
+        "percentual_proprios": 80.0
       },
       "RO0002": {
-        "total_boletins": 24,
+        "total_boletins": 25,
         "proprias": 8,
-        "improprias": 16,
-        "percentual_proprios": 33.3
+        "improprias": 17,
+        "percentual_proprios": 32.0
       },
       "RO0004": {
-        "total_boletins": 24,
+        "total_boletins": 25,
         "proprias": 7,
-        "improprias": 17,
-        "percentual_proprios": 29.2
+        "improprias": 18,
+        "percentual_proprios": 28.0
       },
       "RO0003": {
-        "total_boletins": 24,
+        "total_boletins": 25,
         "proprias": 1,
-        "improprias": 23,
-        "percentual_proprios": 4.2
+        "improprias": 24,
+        "percentual_proprios": 4.0
       },
       "RO0009": {
-        "total_boletins": 24,
-        "proprias": 14,
+        "total_boletins": 25,
+        "proprias": 15,
         "improprias": 10,
-        "percentual_proprios": 58.3
+        "percentual_proprios": 60.0
       },
       "RO0010": {
-        "total_boletins": 24,
-        "proprias": 24,
+        "total_boletins": 25,
+        "proprias": 25,
         "improprias": 0,
         "percentual_proprios": 100.0
       },
       "RO0011": {
-        "total_boletins": 24,
-        "proprias": 24,
+        "total_boletins": 25,
+        "proprias": 25,
         "improprias": 0,
         "percentual_proprios": 100.0
       },
       "RO0012": {
-        "total_boletins": 24,
-        "proprias": 24,
+        "total_boletins": 25,
+        "proprias": 25,
         "improprias": 0,
         "percentual_proprios": 100.0
       },
       "RO0014": {
-        "total_boletins": 24,
-        "proprias": 24,
+        "total_boletins": 25,
+        "proprias": 25,
         "improprias": 0,
         "percentual_proprios": 100.0
       },
       "RO0013": {
-        "total_boletins": 24,
+        "total_boletins": 21,
         "proprias": 3,
-        "improprias": 21,
-        "percentual_proprios": 12.5
+        "improprias": 18,
+        "percentual_proprios": 14.3
       }
     },
     "series_por_ponto": {
@@ -252,6 +253,11 @@
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
           "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
+          "status": "PRÓPRIA"
         }
       ],
       "RO0008": [
@@ -373,6 +379,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -496,6 +507,11 @@
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
           "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
+          "status": "IMPRÓPRIA"
         }
       ],
       "RO0002": [
@@ -617,6 +633,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "IMPRÓPRIA"
         }
       ],
@@ -740,6 +761,11 @@
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
           "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
+          "status": "IMPRÓPRIA"
         }
       ],
       "RO0003": [
@@ -861,6 +887,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "IMPRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "IMPRÓPRIA"
         }
       ],
@@ -984,6 +1015,11 @@
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
           "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
+          "status": "PRÓPRIA"
         }
       ],
       "RO0010": [
@@ -1105,6 +1141,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -1228,6 +1269,11 @@
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
           "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
+          "status": "PRÓPRIA"
         }
       ],
       "RO0012": [
@@ -1349,6 +1395,11 @@
         {
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
+          "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
           "status": "PRÓPRIA"
         }
       ],
@@ -1472,6 +1523,11 @@
           "data_iso": "2026-12-08",
           "data_br": "08/12/2026",
           "status": "PRÓPRIA"
+        },
+        {
+          "data_iso": "2026-12-29",
+          "data_br": "29/12/2026",
+          "status": "PRÓPRIA"
         }
       ],
       "RO0013": [
@@ -1576,108 +1632,93 @@
           "status": "IMPRÓPRIA"
         },
         {
-          "data_iso": "2026-10-27",
-          "data_br": "27/10/2026",
-          "status": "IMPRÓPRIA"
-        },
-        {
-          "data_iso": "2026-11-10",
-          "data_br": "10/11/2026",
-          "status": "IMPRÓPRIA"
-        },
-        {
           "data_iso": "2026-11-24",
           "data_br": "24/11/2026",
-          "status": "IMPRÓPRIA"
-        },
-        {
-          "data_iso": "2026-12-08",
-          "data_br": "08/12/2026",
           "status": "IMPRÓPRIA"
         }
       ]
     },
-    "url_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico.pdf"
+    "url_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico-1.pdf"
   },
   "anos_resumo": {
     "2026": {
       "ano": "2026",
-      "url_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico.pdf",
-      "total_campanhas": 24,
+      "url_pdf": "https://www.inea.rj.gov.br/wp-content/uploads/2026/12/rio_das_ostras_historico-1.pdf",
+      "total_campanhas": 25,
       "primeira_data_iso": "2026-01-06",
-      "ultima_data_iso": "2026-12-08",
+      "ultima_data_iso": "2026-12-29",
       "resumo_por_ponto": {
         "RO0007": {
-          "total_boletins": 24,
-          "proprias": 18,
+          "total_boletins": 25,
+          "proprias": 19,
           "improprias": 6,
-          "percentual_proprios": 75.0
+          "percentual_proprios": 76.0
         },
         "RO0008": {
-          "total_boletins": 24,
-          "proprias": 24,
+          "total_boletins": 25,
+          "proprias": 25,
           "improprias": 0,
           "percentual_proprios": 100.0
         },
         "RO0001": {
-          "total_boletins": 24,
+          "total_boletins": 25,
           "proprias": 20,
-          "improprias": 4,
-          "percentual_proprios": 83.3
+          "improprias": 5,
+          "percentual_proprios": 80.0
         },
         "RO0002": {
-          "total_boletins": 24,
+          "total_boletins": 25,
           "proprias": 8,
-          "improprias": 16,
-          "percentual_proprios": 33.3
+          "improprias": 17,
+          "percentual_proprios": 32.0
         },
         "RO0004": {
-          "total_boletins": 24,
+          "total_boletins": 25,
           "proprias": 7,
-          "improprias": 17,
-          "percentual_proprios": 29.2
+          "improprias": 18,
+          "percentual_proprios": 28.0
         },
         "RO0003": {
-          "total_boletins": 24,
+          "total_boletins": 25,
           "proprias": 1,
-          "improprias": 23,
-          "percentual_proprios": 4.2
+          "improprias": 24,
+          "percentual_proprios": 4.0
         },
         "RO0009": {
-          "total_boletins": 24,
-          "proprias": 14,
+          "total_boletins": 25,
+          "proprias": 15,
           "improprias": 10,
-          "percentual_proprios": 58.3
+          "percentual_proprios": 60.0
         },
         "RO0010": {
-          "total_boletins": 24,
-          "proprias": 24,
+          "total_boletins": 25,
+          "proprias": 25,
           "improprias": 0,
           "percentual_proprios": 100.0
         },
         "RO0011": {
-          "total_boletins": 24,
-          "proprias": 24,
+          "total_boletins": 25,
+          "proprias": 25,
           "improprias": 0,
           "percentual_proprios": 100.0
         },
         "RO0012": {
-          "total_boletins": 24,
-          "proprias": 24,
+          "total_boletins": 25,
+          "proprias": 25,
           "improprias": 0,
           "percentual_proprios": 100.0
         },
         "RO0014": {
-          "total_boletins": 24,
-          "proprias": 24,
+          "total_boletins": 25,
+          "proprias": 25,
           "improprias": 0,
           "percentual_proprios": 100.0
         },
         "RO0013": {
-          "total_boletins": 24,
+          "total_boletins": 21,
           "proprias": 3,
-          "improprias": 21,
-          "percentual_proprios": 12.5
+          "improprias": 18,
+          "percentual_proprios": 14.3
         }
       }
     },
