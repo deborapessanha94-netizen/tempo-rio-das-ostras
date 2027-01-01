@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "01/01/2027 14h15min",
-  "coletado_em_brt": "01/01/2027 14:26",
-  "coletado_em_utc": "2027-01-01T17:26:55.341914+00:00",
+  "rindat_atualizacao": "01/01/2027 15h00min",
+  "coletado_em_brt": "01/01/2027 15:11",
+  "coletado_em_utc": "2027-01-01T18:11:19.126862+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -26,26 +26,34 @@
   "intensidade_15km": "Sem atividade",
   "intensidade_30km": "Sem atividade",
   "intensidade_50km": "Sem atividade",
-  "intensidade_100km": "Sem atividade",
+  "intensidade_100km": "Fraca",
   "resumo_raios": {
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 0.0,
+    "cobertura_15min_100km_pct": 1.6,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 0.0,
-    "cobertura_60min_100km_pct": 0.0
+    "cobertura_60min_100km_pct": 1.6
   },
-  "foco_mais_proximo_15min": null,
+  "foco_mais_proximo_15min": {
+    "dist_km": 55.3,
+    "direcao": "WSW",
+    "azimute": 240.8,
+    "lat": -22.7686,
+    "lon": -42.4155,
+    "janela": "Últimos 15 min",
+    "referencia": "Silva Jardim"
+  },
   "foco_mais_proximo_60min": {
-    "dist_km": 150.4,
-    "direcao": "W",
-    "azimute": 264.6,
-    "lat": -22.647,
-    "lon": -43.4042,
+    "dist_km": 55.3,
+    "direcao": "WSW",
+    "azimute": 240.8,
+    "lat": -22.7686,
+    "lon": -42.4155,
     "janela": "Última hora",
-    "referencia": "Nova Friburgo"
+    "referencia": "Silva Jardim"
   },
   "janelas": [
     {
@@ -56,13 +64,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 0.0,
+      "cobertura_100km_pct": 1.6,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": null,
-      "mais_proximo_dir": null,
-      "mais_proximo_ref": null
+      "mais_proximo_km": 55.3,
+      "mais_proximo_dir": "WSW",
+      "mais_proximo_ref": "Silva Jardim"
     },
     {
       "id": "15_30",
@@ -76,7 +84,7 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 159.8,
+      "mais_proximo_km": 100.2,
       "mais_proximo_dir": "W",
       "mais_proximo_ref": "Nova Friburgo"
     },
@@ -92,7 +100,7 @@
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 150.4,
+      "mais_proximo_km": 147.6,
       "mais_proximo_dir": "W",
       "mais_proximo_ref": "Nova Friburgo"
     },
@@ -126,6 +134,32 @@
       "intensidade": "Sem atividade",
       "intensidade_nivel": 0,
       "status": "Sem registros"
+    },
+    {
+      "nome": "Araruama",
+      "regiao": "Região dos Lagos",
+      "lat": -22.8728,
+      "lon": -42.3431,
+      "dist_ro_km": 56.1,
+      "direcao_ro": "SW",
+      "cobertura_15min_pct": 20.3,
+      "cobertura_60min_pct": 20.3,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Ativa (15 min)"
+    },
+    {
+      "nome": "Silva Jardim",
+      "regiao": "Baixada Litorânea",
+      "lat": -22.6508,
+      "lon": -42.3917,
+      "dist_ro_km": 47.9,
+      "direcao_ro": "WSW",
+      "cobertura_15min_pct": 4.3,
+      "cobertura_60min_pct": 4.3,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Ativa (15 min)"
     },
     {
       "nome": "Barra de São João",
@@ -206,32 +240,6 @@
       "status": "Sem registros"
     },
     {
-      "nome": "Silva Jardim",
-      "regiao": "Baixada Litorânea",
-      "lat": -22.6508,
-      "lon": -42.3917,
-      "dist_ro_km": 47.9,
-      "direcao_ro": "WSW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Sem registros"
-    },
-    {
-      "nome": "Araruama",
-      "regiao": "Região dos Lagos",
-      "lat": -22.8728,
-      "lon": -42.3431,
-      "dist_ro_km": 56.1,
-      "direcao_ro": "SW",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Sem registros"
-    },
-    {
       "nome": "Nova Friburgo",
       "regiao": "Região Serrana",
       "lat": -22.2819,
@@ -272,13 +280,13 @@
     "hora_pico_15km": null,
     "pico_cobertura_50km_pct": 0.0,
     "hora_pico_50km": null,
-    "menor_distancia_km": 150.4,
-    "menor_distancia_dir": "W",
-    "menor_distancia_ref": "Nova Friburgo",
-    "menor_distancia_hora": "13:45",
+    "menor_distancia_km": 55.3,
+    "menor_distancia_dir": "WSW",
+    "menor_distancia_ref": "Silva Jardim",
+    "menor_distancia_hora": "15:00",
     "primeiro_registro_ativo": null,
     "ultimo_registro_ativo": null,
-    "total_leituras": 5,
+    "total_leituras": 6,
     "leituras_com_raios": 0
   },
   "historico_hoje": [
@@ -366,6 +374,26 @@
       "mais_proximo_dir": "W",
       "mais_proximo_ref": "Nova Friburgo",
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2027-01-01",
+      "data_br": "01/01/2027",
+      "hora_brt": "15:00",
+      "rindat_atualizacao": "01/01/2027 15h00min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Sem atividade",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 55.3,
+      "mais_proximo_dir": "WSW",
+      "mais_proximo_ref": "Silva Jardim",
+      "municipios_ativos_15min": [
+        "Araruama",
+        "Silva Jardim"
+      ]
     }
   ],
   "historico_7d": [
@@ -381,13 +409,13 @@
       "hora_pico_15km": null,
       "pico_cobertura_50km_pct": 0.0,
       "hora_pico_50km": null,
-      "menor_distancia_km": 150.4,
-      "menor_distancia_dir": "W",
-      "menor_distancia_ref": "Nova Friburgo",
-      "menor_distancia_hora": "13:45",
+      "menor_distancia_km": 55.3,
+      "menor_distancia_dir": "WSW",
+      "menor_distancia_ref": "Silva Jardim",
+      "menor_distancia_hora": "15:00",
       "primeiro_registro_ativo": null,
       "ultimo_registro_ativo": null,
-      "total_leituras": 5,
+      "total_leituras": 6,
       "leituras_com_raios": 0
     },
     {
