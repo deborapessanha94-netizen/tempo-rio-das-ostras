@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "01/01/2027 às 14:14h BRT",
-  "atualizacao_utc": "2027-01-01T17:14:22.212332+00:00",
+  "atualizacao_brt": "01/01/2027 às 14:22h BRT",
+  "atualizacao_utc": "2027-01-01T17:22:00.880560+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 0,
   "avisos_ativos": [],
@@ -26,111 +26,74 @@
       "ordem": 1,
       "mais_recente": true,
       "fonte": "INMET",
-      "arquivo": "INMET_2026122612.png",
-      "data_carta": "26/12/2026",
-      "horario": "26/12 12 UTC",
-      "hora_utc": "12 UTC",
-      "emitida_em_utc": "2026-12-26T12:00:00+00:00",
-      "responsavel": "Lady Custodio",
+      "arquivo": "INMET_2027010100.png",
+      "data_carta": "01/01/2027",
+      "horario": "01/01 00 UTC",
+      "hora_utc": "00 UTC",
+      "emitida_em_utc": "2027-01-01T00:00:00+00:00",
+      "responsavel": "Cristiane Goncalves",
       "url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
-      "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2026-12-26/12:00",
+      "api_imagem_url": "https://apicommet.inmet.gov.br/ANALISE/AS/analise/2027-01-01/00:00",
       "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
       "imagem_local": "img/marinha/carta_sinotica_1.png",
       "analise": {
         "versao_analise": 3,
         "fonte_carta": "INMET (Análise Sinótica Oficial)",
-        "responsavel": "Lady Custodio",
-        "descricao_oficial": "Na análise da carta sinótica de superfície das 12Z, observa-se que a Zona de Convergência Intertropical (ZCIT) atuando aproximadamente entre 1°N e 5°N sobre o Oceano Atlântico e entre 0° e 2°S sobre o Oceano Pacífico. Sobre o Oceano Pacífico, observam-se dois cavados invertidos, um próximo à costa do Peru e o outro, nas proximidades da costa norte do Chile. É possível observar a crista proveniente da Alta Subtropical do Pacífico Sul (ASPS), cujo centro localiza-se em 36°S/91°W. Sobre o Pacífico Sul encontra-se um sistema frontal com centro de 982 hPa pocisionado em torno de 59°S/93°W. Sobre o Atlântico, nota-se um sistema frontal, centrado em 59°S/43°W, com núcleo de 982 hPa. Ainda sobre o Oceano Atlântico, identifica-se cavados ao longo do litoral brasileiro. A Alta Subtropical do Atlântico Sul (ASAS), encontra-se centrada em 24°S/20°W, com núcleo de 1017 hPa. Sobre o continente, identifica-se a baixa do Chaco (BCH) com núcleo de 1005 hPa centrado em torno de 23S/62°W. Nota-se, mais a sul, a presença de uma frente fria que atua entre o norte da Argentina e do Paraguai. O Ciclone associado a este sistema está posicionado em torno de 37°S/51W xom pressão de 1002 hPa. O anticiclone pós-frontal está bastante desconfigurado, mas atuando como crista sobre a parte central da Argentina.",
+        "responsavel": "Cristiane Goncalves",
+        "descricao_oficial": "A Zona de Convergência Intertropical (ZCIT) atua aproximadamente entre 04°N e 05°N sobre o Oceano Atlântico e entre 01°S e 04°S sobre o Oceano Pacífico. No Pacífico, identifica-se um cavado próximo à costa do Peru. Sobre o Atlântico, observa-se um cavado invertido nas proximidades do litoral sul da Bahia. A Alta Subtropical do Atlântico Sul (ASAS) encontra-se centrada em torno de 31°S/20°W, com núcleo de 1026 hPa. Observam-se dois sistemas frontais sobre o Atlântico Sul. O primeiro encontra-se nas proximidades do litoral dos estados do Paraná e de São Paulo, estendendo-se em direção ao oceano. O segundo está posicionado na altura da costa da Argentina, sem atingir o continente, e está associado a um ciclone extratropical com núcleo de 978 hPa, localizado em torno de 56°S/46°W. Entre os dois sistemas frontais, observa-se uma área de alta pressão, atuando sobre parte da Região Sul do Brasil e áreas oceânicas adjacentes, na retaguarda da frente fria localizada nas proximidades do litoral do Paraná e de São Paulo. Sobre o continente, identificam-se cavados invertidos sobre a Argentina e o estado de Mato Grosso do Sul. A Alta Subtropical do Pacífico Sul (ASPS) encontra-se centrada em torno de 46°S/90°W, com núcleo de 1034 hPa.",
         "dimensoes": "900x999",
         "frente_fria_pixels_se": null,
         "frente_fria_pixels_rj_delta": null,
-        "frente_fria_dist_rj_km": 4056.5,
+        "frente_fria_dist_rj_km": 450.0,
         "frente_fria_na_area_delta": false,
-        "frente_fria_no_sudeste": false,
+        "frente_fria_no_sudeste": true,
         "cavado_litoral_rj": false,
         "cavado_sudeste": false,
         "cavado_rj_texto": "",
-        "frente_rj_texto": "",
-        "frente_sul_texto": "Sobre o Atlântico, nota-se um sistema frontal, centrado em 59°S/43°W, com núcleo de 982 hPa.",
-        "pos_frontal_texto": "O anticiclone pós-frontal está bastante desconfigurado, mas atuando como crista sobre a parte central da Argentina.",
+        "frente_rj_texto": "Entre os dois sistemas frontais, observa-se uma área de alta pressão, atuando sobre parte da Região Sul do Brasil e áreas oceânicas adjacentes, na retaguarda da frente fria localizada nas proximidades do litoral do Paraná e de São Paulo.",
+        "frente_sul_texto": "",
+        "pos_frontal_texto": "",
         "zcit_ativa": true,
-        "zcit_faixa": "1°N e 5°N sobre o Oceano Atlântico",
+        "zcit_faixa": "04°N e 05°N sobre o Oceano Atlântico",
         "altas": [
           {
-            "hpa": 1017,
-            "lat": -24.0,
+            "hpa": 1026,
+            "lat": -31.0,
             "lon": -20.0,
             "nome": "ASAS"
           }
         ],
-        "baixas": [
-          {
-            "hpa": 1005,
-            "lat": null,
-            "lon": null,
-            "nome": "Baixa do Chaco (BCH)"
-          },
-          {
-            "hpa": 982,
-            "lat": -59.0,
-            "lon": -43.0,
-            "nome": "Ciclone Frontal"
-          }
-        ],
+        "baixas": [],
         "alta_dominante": {
-          "hpa": 1017,
-          "lat": -24.0,
+          "hpa": 1026,
+          "lat": -31.0,
           "lon": -20.0,
           "nome": "ASAS"
         },
         "alta_inibidora": null,
-        "bch_info": {
-          "coord": null,
-          "lat": null,
-          "lon": null,
-          "hpa": 1005,
-          "texto": "Sobre o continente, identifica-se a baixa do Chaco (BCH) com núcleo de 1005 hPa centrado em torno de 23S/62°W."
-        },
+        "bch_info": null,
         "asas_info": {
-          "coord": "24°S/20°W",
-          "lat": -24.0,
+          "coord": "31°S/20°W",
+          "lat": -31.0,
           "lon": -20.0,
-          "hpa": 1017,
-          "texto": "A Alta Subtropical do Atlântico Sul (ASAS), encontra-se centrada em 24°S/20°W, com núcleo de 1017 hPa."
+          "hpa": 1026,
+          "texto": "A Alta Subtropical do Atlântico Sul (ASAS) encontra-se centrada em torno de 31°S/20°W, com núcleo de 1026 hPa."
         },
         "asps_info": {
-          "coord": "36°S/91°W",
-          "lat": -36.0,
-          "lon": -91.0,
-          "hpa": null,
-          "texto": "É possível observar a crista proveniente da Alta Subtropical do Pacífico Sul (ASPS), cujo centro localiza-se em 36°S/91°W."
+          "coord": "46°S/90°W",
+          "lat": -46.0,
+          "lon": -90.0,
+          "hpa": 1034,
+          "texto": "A Alta Subtropical do Pacífico Sul (ASPS) encontra-se centrada em torno de 46°S/90°W, com núcleo de 1034 hPa."
         },
-        "baixa_continental_hpa": [
-          1005
+        "baixa_continental_hpa": [],
+        "ciclones_frontais": [],
+        "ciclones_sul_profundos": [],
+        "cavados_interior_texto": [
+          "Sobre o Atlântico, observa-se um cavado invertido nas proximidades do litoral sul da Bahia."
         ],
-        "ciclones_frontais": [
-          {
-            "coord": "59°S/43°W",
-            "lat": -59.0,
-            "lon": -43.0,
-            "hpa": 982,
-            "dist_rj_km": 4056.5,
-            "texto": "Sobre o Atlântico, nota-se um sistema frontal, centrado em 59°S/43°W, com núcleo de 982 hPa."
-          }
-        ],
-        "ciclones_sul_profundos": [
-          {
-            "coord": "59°S/43°W",
-            "lat": -59.0,
-            "lon": -43.0,
-            "hpa": 982,
-            "dist_rj_km": 4056.5,
-            "texto": "Sobre o Atlântico, nota-se um sistema frontal, centrado em 59°S/43°W, com núcleo de 982 hPa."
-          }
-        ],
-        "cavados_interior_texto": [],
-        "classificacao_sinotica": "ASAS (1017 hPa) / Circulação Marítima (INMET)",
-        "resumo_tecnico": "Análise INMET (26/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1017 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~4056 km)."
+        "classificacao_sinotica": "Frente Fria avançando pelo Sudeste (~450 km) (INMET)",
+        "resumo_tecnico": "Análise INMET (01/01/2027 00Z): aproximação frontal no Sudeste (~450 km) modulando o fluxo pré-frontal no RJ."
       }
     }
   ],
@@ -139,7 +102,7 @@
     "total_cartas": 1,
     "fonte_cartas": "INMET (Análise Sinótica Oficial)",
     "portal_url": "https://tempo.inmet.gov.br/AnaliseSituacaoAtual",
-    "portal_status": "cache_fallback",
+    "portal_status": "degraded_cache",
     "portal_bloqueado_cloudflare": false,
     "erro_coleta": "HTTP Error 403: Forbidden",
     "tentativas_coleta": [
@@ -184,24 +147,24 @@
         "resultado": "HTTP Error 403: Forbidden"
       }
     ],
-    "responsavel": "Lady Custodio",
+    "responsavel": "Cristiane Goncalves",
     "ciclos_esperados_utc": [
       "00HMG (00 UTC)",
       "12HMG (12 UTC)"
     ],
-    "carta_atual_arquivo": "INMET_2026122612.png",
-    "carta_atual_horario": "26/12 12 UTC",
-    "carta_atual_emitida_utc": "2026-12-26T12:00:00+00:00",
-    "idade_horas": 149.3,
-    "desatualizada": true,
-    "desatualizada_24h": true,
+    "carta_atual_arquivo": "INMET_2027010100.png",
+    "carta_atual_horario": "01/01 00 UTC",
+    "carta_atual_emitida_utc": "2027-01-01T00:00:00+00:00",
+    "idade_horas": 17.4,
+    "desatualizada": false,
+    "desatualizada_24h": false,
     "frente_fria_ativa_rj_delta": false,
     "frente_fria_recente_rj_delta": false,
     "cavado_litoral_rj": false,
-    "frente_fria_no_sudeste": false,
-    "frente_fria_dist_atual_km": 4056.5,
+    "frente_fria_no_sudeste": true,
+    "frente_fria_dist_atual_km": 450.0,
     "frente_fria_dist_anterior_km": null,
-    "evolucao_sinotica": "Análise INMET (26/12/2026 12Z): predomínio de circulação anticiclônica (ASAS (1017 hPa)) sem frente fria sobre o RJ. Sistema frontal restrito ao Sul (~4056 km)."
+    "evolucao_sinotica": "Análise INMET (01/01/2027 00Z): aproximação frontal no Sudeste (~450 km) modulando o fluxo pré-frontal no RJ."
   },
   "cartas_sinoticas_chm": {
     "schema_version": 1,
@@ -234,12 +197,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2027-01-01T17:14:22Z",
-    "atualizado_em_brt": "01/01/2027 14:14 BRT",
+    "atualizado_em_utc": "2027-01-01T17:22:00Z",
+    "atualizado_em_brt": "01/01/2027 14:22 BRT",
     "horario_carta_atual_utc": "2027-01-01T12:00:00Z",
     "horario_carta_atual_brt": "01/01/2027 09:00 BRT",
     "horario_carta_atual_rotulo": "01/01 12 UTC",
-    "idade_horas": 5.2,
+    "idade_horas": 5.4,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -253,7 +216,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2027-01-01T12:00:00Z",
       "horario_brt": "01/01/2027 09:00 BRT",
-      "idade_horas": 5.2,
+      "idade_horas": 5.4,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 166312,
@@ -351,7 +314,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2027-01-01T00:00:00Z",
       "horario_brt": "31/12/2026 21:00 BRT",
-      "idade_horas": 17.2,
+      "idade_horas": 17.4,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 167365,
@@ -494,21 +457,21 @@
     "comparativo_inmet_chm": {
       "comparacao_atual_valida": true,
       "nivel_concordancia": "parcial_defasagem_horario",
-      "rotulo_concordancia": "INMET desatualizada — referência CHM",
-      "inmet_horario": "26/12 12 UTC",
+      "rotulo_concordancia": "Concordam no padrão geral (ciclos defasados)",
+      "inmet_horario": "01/01 00 UTC",
       "chm_horario": "01/01 12 UTC",
-      "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
+      "inmet_emitida_utc": "2027-01-01T00:00:00+00:00",
       "chm_emitida_utc": "2027-01-01T12:00:00Z",
-      "inmet_idade_horas": 149.3,
-      "chm_idade_horas": 5.3,
-      "inmet_desatualizada": true,
+      "inmet_idade_horas": 17.4,
+      "chm_idade_horas": 5.4,
+      "inmet_desatualizada": false,
       "chm_desatualizada": false,
-      "defasagem_ciclos_horas": 144.0,
+      "defasagem_ciclos_horas": 12.0,
       "muda_leitura_12_24h": false,
-      "texto_comparativo": "INMET (26/12 12 UTC) × Marinha/CHM (01/01 12 UTC): INMET desatualizada — referência CHM. Atenção à defasagem de 144h entre ciclos (CHM está um ciclo à frente: CHM 01/01 12 UTC × INMET 26/12 12 UTC). Alta no Atlântico (INMET): 1017 hPa em 24°S/20°W. Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta. Para 12–24h: A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (01/01 12 UTC) assume prioridade para as próximas 12–24h.",
-      "impacto_12_24h": "A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (01/01 12 UTC) assume prioridade para as próximas 12–24h.",
+      "texto_comparativo": "INMET (01/01 00 UTC) × Marinha/CHM (01/01 12 UTC): Concordam no padrão geral (ciclos defasados). Atenção à defasagem de 12h entre ciclos (CHM está um ciclo à frente: CHM 01/01 12 UTC × INMET 01/01 00 UTC). Alta no Atlântico (INMET): 1026 hPa em 31°S/20°W. Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta. Para 12–24h: Não muda o diagnóstico sinótico de grande escala para 12–24h (domínio de alta pressão no Atlântico e frentes afastadas da costa), mas o boletim CHM 24h indica pancadas isoladas de chuva na porção oeste da Área Delta (< 042°W) com vento NE/N moderado.",
+      "impacto_12_24h": "Não muda o diagnóstico sinótico de grande escala para 12–24h (domínio de alta pressão no Atlântico e frentes afastadas da costa), mas o boletim CHM 24h indica pancadas isoladas de chuva na porção oeste da Área Delta (< 042°W) com vento NE/N moderado.",
       "detalhes_sistemas": [
-        "Alta no Atlântico (INMET): 1017 hPa em 24°S/20°W.",
+        "Alta no Atlântico (INMET): 1026 hPa em 31°S/20°W.",
         "Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta.",
         "Cavados: nenhuma das duas análises oficiais destaca cavado costeiro atuando diretamente sobre Rio das Ostras."
       ]
@@ -517,21 +480,21 @@
   "comparativo_sinotico_inmet_chm": {
     "comparacao_atual_valida": true,
     "nivel_concordancia": "parcial_defasagem_horario",
-    "rotulo_concordancia": "INMET desatualizada — referência CHM",
-    "inmet_horario": "26/12 12 UTC",
+    "rotulo_concordancia": "Concordam no padrão geral (ciclos defasados)",
+    "inmet_horario": "01/01 00 UTC",
     "chm_horario": "01/01 12 UTC",
-    "inmet_emitida_utc": "2026-12-26T12:00:00+00:00",
+    "inmet_emitida_utc": "2027-01-01T00:00:00+00:00",
     "chm_emitida_utc": "2027-01-01T12:00:00Z",
-    "inmet_idade_horas": 149.3,
-    "chm_idade_horas": 5.3,
-    "inmet_desatualizada": true,
+    "inmet_idade_horas": 17.4,
+    "chm_idade_horas": 5.4,
+    "inmet_desatualizada": false,
     "chm_desatualizada": false,
-    "defasagem_ciclos_horas": 144.0,
+    "defasagem_ciclos_horas": 12.0,
     "muda_leitura_12_24h": false,
-    "texto_comparativo": "INMET (26/12 12 UTC) × Marinha/CHM (01/01 12 UTC): INMET desatualizada — referência CHM. Atenção à defasagem de 144h entre ciclos (CHM está um ciclo à frente: CHM 01/01 12 UTC × INMET 26/12 12 UTC). Alta no Atlântico (INMET): 1017 hPa em 24°S/20°W. Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta. Para 12–24h: A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (01/01 12 UTC) assume prioridade para as próximas 12–24h.",
-    "impacto_12_24h": "A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (01/01 12 UTC) assume prioridade para as próximas 12–24h.",
+    "texto_comparativo": "INMET (01/01 00 UTC) × Marinha/CHM (01/01 12 UTC): Concordam no padrão geral (ciclos defasados). Atenção à defasagem de 12h entre ciclos (CHM está um ciclo à frente: CHM 01/01 12 UTC × INMET 01/01 00 UTC). Alta no Atlântico (INMET): 1026 hPa em 31°S/20°W. Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta. Para 12–24h: Não muda o diagnóstico sinótico de grande escala para 12–24h (domínio de alta pressão no Atlântico e frentes afastadas da costa), mas o boletim CHM 24h indica pancadas isoladas de chuva na porção oeste da Área Delta (< 042°W) com vento NE/N moderado.",
+    "impacto_12_24h": "Não muda o diagnóstico sinótico de grande escala para 12–24h (domínio de alta pressão no Atlântico e frentes afastadas da costa), mas o boletim CHM 24h indica pancadas isoladas de chuva na porção oeste da Área Delta (< 042°W) com vento NE/N moderado.",
     "detalhes_sistemas": [
-      "Alta no Atlântico (INMET): 1017 hPa em 24°S/20°W.",
+      "Alta no Atlântico (INMET): 1026 hPa em 31°S/20°W.",
       "Frentes: nenhuma das duas indica frente fria atuando sobre o litoral do RJ ou Área Delta.",
       "Cavados: nenhuma das duas análises oficiais destaca cavado costeiro atuando diretamente sobre Rio das Ostras."
     ]
