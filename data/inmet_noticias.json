@@ -1,21 +1,69 @@
 {
   "orgao": "Instituto Nacional de Meteorologia - INMET",
   "portal_url": "https://portal.inmet.gov.br/noticias",
-  "coleta_iso": "2027-01-01T10:02:25-03:00",
-  "coleta_utc": "2027-01-01T13:02:25Z",
-  "total_noticias": 2,
+  "coleta_iso": "2027-01-01T14:11:33-03:00",
+  "coleta_utc": "2027-01-01T17:11:33Z",
+  "total_noticias": 10,
   "noticias": [
     {
-      "titulo": "Previsão aponta avanço de frente fria e temporais com queda de temperatura no Sudeste",
-      "data": "01/01/2027",
-      "url": "https://portal.inmet.gov.br/noticias",
+      "titulo": "INMET divulga condições do tempo para o  Réveillon e o feriado de Ano-Novo",
+      "data": "30/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/inmet-divulga-condições-do-tempo-para-o-réveillon-e-o-feriado-de-ano-novo",
+      "relevancia_sudeste": false
+    },
+    {
+      "titulo": "Painel El Niño: Boletim de DEZEMBRO é divulgado",
+      "data": "30/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/painel-el-niño-boletim-de-dezembro-é-divulgado",
+      "relevancia_sudeste": false
+    },
+    {
+      "titulo": "INMET divulga previsão para semana de 28 de dezembro de 2026 a 4 de Janeiro de 2027",
+      "data": "28/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/inmet-divulga-previsão-para-semana-de-28-de-dezembro-de-2026-a-4-de-janeiro-de-2027",
+      "relevancia_sudeste": false
+    },
+    {
+      "titulo": "Janeiro: como será o clima no Brasil?",
+      "data": "28/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/janeiro-como-será-o-clima-no-brasil-5",
+      "relevancia_sudeste": false
+    },
+    {
+      "titulo": "Semana do Natal deve ter calor acima da média em grande parte do Brasil, chuva no RS e no Norte e tempo seco no interior do Nordeste",
+      "data": "22/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/semana-de-natal-terá-chuvas-concentradas-no-extremo-sul-do-rs-e-no-oeste-da-amazônia-enquanto-calor-aumenta-no-brasil",
       "relevancia_sudeste": true
     },
     {
-      "titulo": "Informativo Meteorológico Semanal: Ciclone e frente fria organizam canal de umidade",
-      "data": "01/01/2027",
-      "url": "https://portal.inmet.gov.br/noticias",
+      "titulo": "Previsão de chuvas mantêm atenção às lavouras de feijão no Paraná e em Santa Catarina",
+      "data": "22/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/previsão-de-chuvas-mantêm-atenção-às-lavouras-de-feijão-no-paraná-e-em-santa-catarina",
       "relevancia_sudeste": true
+    },
+    {
+      "titulo": "INMET divulga previsão para semana de 21 a 28 de dezembro de 2026",
+      "data": "21/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/inmet-divulga-previsão-para-semana-de-21-a-28-de-dezembro-de-2026",
+      "relevancia_sudeste": false
+    },
+    {
+      "titulo": "Temperaturas elevadas no Nordeste e Sudeste. Onda de calor é confirmada em áreas da Bahia e de Minas Gerais",
+      "data": "18/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/temperaturas-elevadas-no-nordeste-e-sudeste-onda-de-calor-é-confirmada-em-áreas-da-bahia-e-de-minas-gerais",
+      "relevancia_sudeste": true
+    },
+    {
+      "titulo": "Verão deve ter calor acima da média em quase todo o país e mais chuva no Sudeste",
+      "data": "18/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/verão-deve-ter-calor-acima-da-média-em-quase-todo-o-país-e-mais-chuva-no-sudeste",
+      "relevancia_sudeste": true
+    },
+    {
+      "titulo": "Verão 2026/2027: confira a previsão para a estação",
+      "data": "18/12/2026",
+      "url": "https://portal.inmet.gov.br/noticias/verão",
+      "relevancia_sudeste": false
     }
   ]
 }

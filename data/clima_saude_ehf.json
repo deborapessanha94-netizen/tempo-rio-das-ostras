@@ -19,13 +19,13 @@
     "ultima_consolidada_br": "01/01/2027",
     "previsao_ate_iso": "2027-01-05",
     "previsao_ate_br": "05/01/2027",
-    "resolvido_em_utc": "2027-01-01T12:00:32.025Z",
+    "resolvido_em_utc": "2027-01-01T17:00:38.434Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2027-01-01T12:55:33Z",
-  "atualizado_em_brt": "01/01/2027 09:55 BRT",
-  "ultima_coleta_sucesso_utc": "2027-01-01T12:55:33Z",
-  "idade_horas": 0.9,
+  "atualizado_em_utc": "2027-01-01T17:04:06Z",
+  "atualizado_em_brt": "01/01/2027 14:04 BRT",
+  "ultima_coleta_sucesso_utc": "2027-01-01T17:04:06Z",
+  "idade_horas": 0.1,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -288,18 +288,18 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 40.0,
-    "sensacao_termica_prox_max_c": 40.0,
+    "sensacao_termica_hoje_max_c": 42.4,
+    "sensacao_termica_prox_max_c": 42.4,
     "cor_nivel_hoje": "Calor 2 — Atenção Térmica",
     "avisos_onda_calor_inmet": [],
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
-      "t30d_estacoes_media_c": 27.4,
-      "t3d_media_c": 27.8,
-      "tmax_3d_media_c": 32.0
+      "t30d_estacoes_media_c": 27.6,
+      "t3d_media_c": 27.0,
+      "tmax_3d_media_c": 30.3
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 40°C (Calor 2 — Atenção Térmica) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 01/01/2027 (EHF 0.13, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
+    "texto": "Hoje a sensação térmica/IC local chega a 42°C (Calor 2 — Atenção Térmica) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 01/01/2027 (EHF 0.13, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -319,8 +319,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2027-01-01T12:55:33Z",
-    "ultima_verificacao_brt": "01/01/2027 09:55 BRT",
+    "ultima_verificacao_utc": "2027-01-01T17:04:06Z",
+    "ultima_verificacao_brt": "01/01/2027 14:04 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
