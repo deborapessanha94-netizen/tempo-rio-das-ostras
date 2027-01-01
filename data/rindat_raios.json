@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "01/01/2027 17h00min",
-  "coletado_em_brt": "01/01/2027 17:09",
-  "coletado_em_utc": "2027-01-01T20:09:31.285143+00:00",
+  "rindat_atualizacao": "01/01/2027 18h15min",
+  "coletado_em_brt": "01/01/2027 18:21",
+  "coletado_em_utc": "2027-01-01T21:21:44.594652+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -19,41 +19,41 @@
     "lat": -22.5269,
     "lon": -41.945
   },
-  "nivel_risco": "OBSERVAÇÃO",
-  "nivel_titulo": "Instabilidades elétricas detectadas na região (30 a 50 km)",
-  "nivel_descricao": "Raios registrados na última hora no entorno regional, sem núcleo imediato sobre a área urbana de Rio das Ostras.",
-  "tendencia_50km": "Estável",
-  "intensidade_15km": "Fraca",
-  "intensidade_30km": "Fraca",
-  "intensidade_50km": "Fraca",
+  "nivel_risco": "NORMAL",
+  "nivel_titulo": "Sem atividade elétrica na última hora (raio de 50 km)",
+  "nivel_descricao": "A rede RINDAT não detectou descargas atmosféricas próximas a Rio das Ostras nos últimos 60 minutos.",
+  "tendencia_50km": "Sem atividade",
+  "intensidade_15km": "Sem atividade",
+  "intensidade_30km": "Sem atividade",
+  "intensidade_50km": "Sem atividade",
   "intensidade_100km": "Fraca",
   "resumo_raios": {
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
-    "cobertura_15min_50km_pct": 0.9,
-    "cobertura_15min_100km_pct": 3.2,
+    "cobertura_15min_50km_pct": 0.0,
+    "cobertura_15min_100km_pct": 0.0,
     "cobertura_60min_15km_pct": 0.0,
-    "cobertura_60min_30km_pct": 0.2,
-    "cobertura_60min_50km_pct": 7.7,
-    "cobertura_60min_100km_pct": 9.2
+    "cobertura_60min_30km_pct": 0.0,
+    "cobertura_60min_50km_pct": 0.0,
+    "cobertura_60min_100km_pct": 0.0
   },
   "foco_mais_proximo_15min": {
-    "dist_km": 43.9,
-    "direcao": "NW",
-    "azimute": 316.3,
-    "lat": -22.2408,
-    "lon": -42.2397,
+    "dist_km": 152.1,
+    "direcao": "W",
+    "azimute": 269.8,
+    "lat": -22.5252,
+    "lon": -43.4262,
     "janela": "Últimos 15 min",
-    "referencia": "Casimiro de Abreu"
+    "referencia": "Nova Friburgo"
   },
   "foco_mais_proximo_60min": {
-    "dist_km": 29.5,
-    "direcao": "WNW",
-    "azimute": 288.2,
-    "lat": -22.444,
-    "lon": -42.2177,
+    "dist_km": 116.6,
+    "direcao": "WSW",
+    "azimute": 243.5,
+    "lat": -22.9913,
+    "lon": -42.9648,
     "janela": "Última hora",
-    "referencia": "Casimiro de Abreu"
+    "referencia": "Araruama"
   },
   "janelas": [
     {
@@ -63,14 +63,14 @@
       "cor_hex": "#EF4444",
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
-      "cobertura_50km_pct": 0.9,
-      "cobertura_100km_pct": 3.2,
+      "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
-      "ativa_50km": true,
-      "mais_proximo_km": 43.9,
-      "mais_proximo_dir": "NW",
-      "mais_proximo_ref": "Casimiro de Abreu"
+      "ativa_50km": false,
+      "mais_proximo_km": 152.1,
+      "mais_proximo_dir": "W",
+      "mais_proximo_ref": "Nova Friburgo"
     },
     {
       "id": "15_30",
@@ -80,11 +80,11 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 2.4,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 70.9,
+      "mais_proximo_km": 152.1,
       "mais_proximo_dir": "W",
       "mais_proximo_ref": "Nova Friburgo"
     },
@@ -96,13 +96,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 2.7,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": 67.4,
-      "mais_proximo_dir": "W",
-      "mais_proximo_ref": "Nova Friburgo"
+      "mais_proximo_km": 116.6,
+      "mais_proximo_dir": "WSW",
+      "mais_proximo_ref": "Araruama"
     },
     {
       "id": "45_60",
@@ -110,15 +110,15 @@
       "label": "45 a 60 min atrás",
       "cor_hex": "#06B6D4",
       "cobertura_15km_pct": 0.0,
-      "cobertura_30km_pct": 0.2,
-      "cobertura_50km_pct": 7.5,
-      "cobertura_100km_pct": 6.6,
+      "cobertura_30km_pct": 0.0,
+      "cobertura_50km_pct": 0.0,
+      "cobertura_100km_pct": 0.0,
       "ativa_15km": false,
-      "ativa_30km": true,
-      "ativa_50km": true,
-      "mais_proximo_km": 29.5,
-      "mais_proximo_dir": "WNW",
-      "mais_proximo_ref": "Casimiro de Abreu"
+      "ativa_30km": false,
+      "ativa_50km": false,
+      "mais_proximo_km": 125.2,
+      "mais_proximo_dir": "W",
+      "mais_proximo_ref": "Nova Friburgo"
     }
   ],
   "municipios_entorno": [
@@ -131,35 +131,9 @@
       "direcao_ro": "Local",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
-    },
-    {
-      "nome": "Nova Friburgo",
-      "regiao": "Região Serrana",
-      "lat": -22.2819,
-      "lon": -42.5311,
-      "dist_ro_km": 66.1,
-      "direcao_ro": "WNW",
-      "cobertura_15min_pct": 2.8,
-      "cobertura_60min_pct": 48.2,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Ativa (15 min)"
-    },
-    {
-      "nome": "Casimiro de Abreu",
-      "regiao": "Baixada Litorânea",
-      "lat": -22.4806,
-      "lon": -42.2042,
-      "dist_ro_km": 27.1,
-      "direcao_ro": "W",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 21.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
-      "status": "Última hora"
     },
     {
       "nome": "Barra de São João",
@@ -170,8 +144,8 @@
       "direcao_ro": "SSW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -183,8 +157,8 @@
       "direcao_ro": "NE",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -196,8 +170,21 @@
       "direcao_ro": "SSE",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Casimiro de Abreu",
+      "regiao": "Baixada Litorânea",
+      "lat": -22.4806,
+      "lon": -42.2042,
+      "dist_ro_km": 27.1,
+      "direcao_ro": "W",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -209,8 +196,21 @@
       "direcao_ro": "SSW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Cabo Frio",
+      "regiao": "Região dos Lagos",
+      "lat": -22.8794,
+      "lon": -42.0189,
+      "dist_ro_km": 39.9,
+      "direcao_ro": "S",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -222,8 +222,8 @@
       "direcao_ro": "WSW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
@@ -235,17 +235,17 @@
       "direcao_ro": "SW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
-      "intensidade": "Fraca",
-      "intensidade_nivel": 1,
+      "intensidade": "Sem atividade",
+      "intensidade_nivel": 0,
       "status": "Sem registros"
     },
     {
-      "nome": "Cabo Frio",
-      "regiao": "Região dos Lagos",
-      "lat": -22.8794,
-      "lon": -42.0189,
-      "dist_ro_km": 39.9,
-      "direcao_ro": "S",
+      "nome": "Nova Friburgo",
+      "regiao": "Região Serrana",
+      "lat": -22.2819,
+      "lon": -42.5311,
+      "dist_ro_km": 66.1,
+      "direcao_ro": "WNW",
       "cobertura_15min_pct": 0.0,
       "cobertura_60min_pct": 0.0,
       "intensidade": "Sem atividade",
@@ -286,7 +286,7 @@
     "menor_distancia_hora": "17:00",
     "primeiro_registro_ativo": "17:00",
     "ultimo_registro_ativo": "17:00",
-    "total_leituras": 7,
+    "total_leituras": 8,
     "leituras_com_raios": 1
   },
   "historico_hoje": [
@@ -413,6 +413,23 @@
       "municipios_ativos_15min": [
         "Nova Friburgo"
       ]
+    },
+    {
+      "data_iso": "2027-01-01",
+      "data_br": "01/01/2027",
+      "hora_brt": "18:15",
+      "rindat_atualizacao": "01/01/2027 18h15min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Sem atividade",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 152.1,
+      "mais_proximo_dir": "W",
+      "mais_proximo_ref": "Nova Friburgo",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -434,7 +451,7 @@
       "menor_distancia_hora": "17:00",
       "primeiro_registro_ativo": "17:00",
       "ultimo_registro_ativo": "17:00",
-      "total_leituras": 7,
+      "total_leituras": 8,
       "leituras_com_raios": 1
     },
     {
