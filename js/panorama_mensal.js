@@ -21,12 +21,12 @@
       'Encerramento Oficial e Chamada de Ação'
     ],
     slideFiles: [
-      "lamina_01_abertura_novembro_2026.png",
-      "lamina_02_volume_chuva_novembro_2026.png",
-      "lamina_03_ranking_estacoes_novembro_2026.png",
-      "lamina_04_ventos_extremos_termicos_novembro_2026.png",
-      "lamina_05_sistemas_meteorologicos_novembro_2026.png",
-      "lamina_06_encerramento_oficial_novembro_2026.png"
+      "lamina_01_abertura_dezembro_2026.png",
+      "lamina_02_volume_chuva_dezembro_2026.png",
+      "lamina_03_ranking_estacoes_dezembro_2026.png",
+      "lamina_04_ventos_extremos_termicos_dezembro_2026.png",
+      "lamina_05_sistemas_meteorologicos_dezembro_2026.png",
+      "lamina_06_encerramento_oficial_dezembro_2026.png"
 ]
   };
 
