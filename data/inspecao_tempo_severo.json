@@ -1,9 +1,9 @@
 {
-  "status_geral_badge": "ALERTA PROGRAMADO (Sexta-feira) • VIGILÂNCIA PREVENTIVA",
-  "status_geral_cor": "warning",
+  "status_geral_badge": "ALERTA ATIVO HOJE • INSPEÇÃO MINUCIOSA ATIVADA",
+  "status_geral_cor": "danger",
   "tem_alerta_severo": true,
-  "tem_alerta_hoje": false,
-  "atualizacao_hora": "31/12/2026 às 23:36h",
+  "tem_alerta_hoje": true,
+  "atualizacao_hora": "01/01/2027 às 00:05h",
   "cidade": "Rio das Ostras - RJ",
   "dias_inspecionados": [
     {
@@ -49,8 +49,8 @@
         }
       },
       "vento": {
-        "rajada_faixa": "Até 49 km/h",
-        "rajada_pico_modelado_kmh": 49.0,
+        "rajada_faixa": "Até 53 km/h",
+        "rajada_pico_modelado_kmh": 52.9,
         "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
         "direcao_pico": "Nordeste (NE)",
         "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -506,8 +506,8 @@
       }
     },
     "vento": {
-      "rajada_faixa": "Até 49 km/h",
-      "rajada_pico_modelado_kmh": 49.0,
+      "rajada_faixa": "Até 53 km/h",
+      "rajada_pico_modelado_kmh": 52.9,
       "horario_pico": "Entre 14h e 18h (pico por volta das 19:00)",
       "direcao_pico": "Nordeste (NE)",
       "rotacao": "Nordeste (NE) pela manhã virando para Sul/Sudoeste (S/SW) na chegada da chuva",
@@ -577,5 +577,5 @@
       "Em caso de emergência ou alagamentos pontuais, acione a Defesa Civil Municipal pelo telefone 199 ou o Corpo de Bombeiros pelo 193."
     ]
   },
-  "sintese_tecnica_precisao": "Hoje em condição regular (0.0 mm estimados e rajadas Até 49 km/h). Vigilância preventiva ativada para Sexta-feira devido a aviso meteorológico programado."
+  "sintese_tecnica_precisao": "Atenção para Sem alertas severos vigentes na janela 13:00 às 19:00h: média contínua estimada em 0.0 mm com teto convectivo de até 0 mm e rajadas de Até 53 km/h."
 }
