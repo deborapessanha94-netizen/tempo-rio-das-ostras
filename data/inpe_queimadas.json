@@ -11,10 +11,10 @@
     "lon": -41.945
   },
   "raio_entorno_km": 50.0,
-  "atualizado_em_utc": "2027-01-01T03:12:44Z",
-  "atualizado_em_brt": "01/01/2027 00:12 BRT",
-  "ultima_atualizacao_fonte_utc": "2027-01-01T03:10:07Z",
-  "ultima_atualizacao_fonte_brt": "01/01/2027 00:10 BRT",
+  "atualizado_em_utc": "2027-01-01T11:32:35Z",
+  "atualizado_em_brt": "01/01/2027 08:32 BRT",
+  "ultima_atualizacao_fonte_utc": "2027-01-01T11:30:02Z",
+  "ultima_atualizacao_fonte_brt": "01/01/2027 08:30 BRT",
   "idade_minutos": 2.6,
   "desatualizado": false,
   "status_coleta": "ok",
@@ -33,27 +33,27 @@
       "NOAA-20",
       "NOAA-21"
     ],
-    "arquivo_10min_recente": "focos_10min_20270101_0310.csv"
+    "arquivo_10min_recente": "focos_10min_20270101_1130.csv"
   },
   "aviso_interpretacao": "Foco de calor é uma anomalia térmica detectada por satélite e não equivale automaticamente a incêndio florestal confirmado: pode corresponder a queimada controlada, fogo em pastagem ou outra fonte intensa de calor; da mesma forma, nuvens densas podem ocultar focos aos sensores orbitais.",
   "focos": {
     "ultimas_24h": {
       "rio_das_ostras_eventos_unicos": 0,
       "rio_das_ostras_satelite_referencia": 0,
-      "raio_50km_eventos_unicos": 4,
+      "raio_50km_eventos_unicos": 3,
       "raio_50km_satelite_referencia": 0,
-      "raio_50km_deteccoes_brutas": 5,
+      "raio_50km_deteccoes_brutas": 3,
       "estado_rj_satelite_referencia": 0,
-      "estado_rj_deteccoes_brutas": 28
+      "estado_rj_deteccoes_brutas": 27
     },
     "ultimas_48h": {
       "rio_das_ostras_eventos_unicos": 0,
       "rio_das_ostras_satelite_referencia": 0,
-      "raio_50km_eventos_unicos": 9,
+      "raio_50km_eventos_unicos": 7,
       "raio_50km_satelite_referencia": 0,
-      "raio_50km_deteccoes_brutas": 12,
+      "raio_50km_deteccoes_brutas": 9,
       "estado_rj_satelite_referencia": 3,
-      "estado_rj_deteccoes_brutas": 58
+      "estado_rj_deteccoes_brutas": 54
     },
     "lista_recentes_48h": [
       {
@@ -71,7 +71,7 @@
         "azimute_desde_ro_deg": 281.0,
         "direcao_desde_ro": "O",
         "frp_mw": 2.6,
-        "risco_fogo_ponto": null,
+        "risco_fogo_ponto": 0.12,
         "satelite_principal": "NOAA-20",
         "satelites_detectores": [
           "NOAA-20"
@@ -94,7 +94,7 @@
         "azimute_desde_ro_deg": 192.0,
         "direcao_desde_ro": "S",
         "frp_mw": 2.7,
-        "risco_fogo_ponto": null,
+        "risco_fogo_ponto": -999.0,
         "satelite_principal": "NOAA-21",
         "satelites_detectores": [
           "NOAA-21"
@@ -117,7 +117,7 @@
         "azimute_desde_ro_deg": 256.0,
         "direcao_desde_ro": "O",
         "frp_mw": 4.9,
-        "risco_fogo_ponto": null,
+        "risco_fogo_ponto": 0.93,
         "satelite_principal": "NOAA-21",
         "satelites_detectores": [
           "NOAA-21"
@@ -140,7 +140,7 @@
         "azimute_desde_ro_deg": 280.0,
         "direcao_desde_ro": "O",
         "frp_mw": 2.0,
-        "risco_fogo_ponto": null,
+        "risco_fogo_ponto": -999.0,
         "satelite_principal": "NOAA-21",
         "satelites_detectores": [
           "NOAA-21"
@@ -216,52 +216,6 @@
         ],
         "deteccoes_agrupadas": 1,
         "inclui_satelite_referencia": false
-      },
-      {
-        "id": "2b4fe14a-fcab-3bd1-bde1-f740b4031342",
-        "lat": -22.34466,
-        "lon": -41.78656,
-        "horario_utc": "2026-12-30T03:51:00Z",
-        "horario_brt": "30/12/2026 00:51 BRT",
-        "municipio": "Macaé",
-        "municipio_id": "3302403",
-        "estado": "Rio De Janeiro",
-        "bioma": "Mata Atlântica",
-        "em_rio_das_ostras": false,
-        "distancia_ro_km": 26.0,
-        "azimute_desde_ro_deg": 39.0,
-        "direcao_desde_ro": "NE",
-        "frp_mw": 1.5,
-        "risco_fogo_ponto": -999.0,
-        "satelite_principal": "NOAA-21",
-        "satelites_detectores": [
-          "NOAA-21"
-        ],
-        "deteccoes_agrupadas": 1,
-        "inclui_satelite_referencia": false
-      },
-      {
-        "id": "d218e741-2542-343d-b126-a13e48023529",
-        "lat": -22.57097,
-        "lon": -42.17781,
-        "horario_utc": "2026-12-30T03:51:00Z",
-        "horario_brt": "30/12/2026 00:51 BRT",
-        "municipio": "Araruama",
-        "municipio_id": "3300209",
-        "estado": "Rio De Janeiro",
-        "bioma": "Mata Atlântica",
-        "em_rio_das_ostras": false,
-        "distancia_ro_km": 24.4,
-        "azimute_desde_ro_deg": 258.0,
-        "direcao_desde_ro": "O",
-        "frp_mw": 0.7,
-        "risco_fogo_ponto": 0.76,
-        "satelite_principal": "NOAA-21",
-        "satelites_detectores": [
-          "NOAA-21"
-        ],
-        "deteccoes_agrupadas": 2,
-        "inclui_satelite_referencia": false
       }
     ]
   },
@@ -302,68 +256,68 @@
     ],
     "hoje": {
       "valor_mediano": 1.0,
-      "valor_medio": 0.814,
-      "valor_minimo": 0.2,
+      "valor_medio": 0.822,
+      "valor_minimo": 0.24,
       "valor_maximo": 1.0,
       "nivel": "Crítico",
       "nivel_maximo": "Crítico",
       "celulas_validas_municipio": 160,
       "celulas_validas_regiao_15km": 483,
       "recorte": "poligono_ibge_3304524",
-      "ultima_atualizacao_utc": "2026-12-31T09:33:57Z",
-      "ultima_atualizacao_brt": "31/12/2026 06:33 BRT"
+      "ultima_atualizacao_utc": "2027-01-01T09:40:19Z",
+      "ultima_atualizacao_brt": "01/01/2027 06:40 BRT"
     },
     "amanha": {
       "valor_mediano": 1.0,
-      "valor_medio": 0.81,
-      "valor_minimo": 0.19,
+      "valor_medio": 0.818,
+      "valor_minimo": 0.22,
       "valor_maximo": 1.0,
       "nivel": "Crítico",
       "nivel_maximo": "Crítico",
       "celulas_validas_municipio": 160,
       "celulas_validas_regiao_15km": 483,
       "recorte": "poligono_ibge_3304524",
-      "ultima_atualizacao_utc": "2026-12-31T09:33:57Z",
-      "ultima_atualizacao_brt": "31/12/2026 06:33 BRT"
+      "ultima_atualizacao_utc": "2027-01-01T09:40:32Z",
+      "ultima_atualizacao_brt": "01/01/2027 06:40 BRT"
     },
     "dia2": {
       "valor_mediano": 1.0,
-      "valor_medio": 0.807,
-      "valor_minimo": 0.19,
+      "valor_medio": 0.818,
+      "valor_minimo": 0.22,
       "valor_maximo": 1.0,
       "nivel": "Crítico",
       "nivel_maximo": "Crítico",
       "celulas_validas_municipio": 160,
       "celulas_validas_regiao_15km": 483,
       "recorte": "poligono_ibge_3304524",
-      "ultima_atualizacao_utc": "2026-12-31T09:33:57Z",
-      "ultima_atualizacao_brt": "31/12/2026 06:33 BRT"
+      "ultima_atualizacao_utc": "2027-01-01T09:40:33Z",
+      "ultima_atualizacao_brt": "01/01/2027 06:40 BRT"
     },
     "dia3": {
       "valor_mediano": 1.0,
-      "valor_medio": 0.807,
-      "valor_minimo": 0.19,
+      "valor_medio": 0.82,
+      "valor_minimo": 0.23,
       "valor_maximo": 1.0,
       "nivel": "Crítico",
       "nivel_maximo": "Crítico",
       "celulas_validas_municipio": 160,
       "celulas_validas_regiao_15km": 483,
       "recorte": "poligono_ibge_3304524",
-      "ultima_atualizacao_utc": "2026-12-31T09:33:57Z",
-      "ultima_atualizacao_brt": "31/12/2026 06:33 BRT"
+      "ultima_atualizacao_utc": "2027-01-01T09:40:33Z",
+      "ultima_atualizacao_brt": "01/01/2027 06:40 BRT"
     },
-    "ultima_atualizacao_utc": "2026-12-31T09:33:57Z"
+    "ultima_atualizacao_utc": "2027-01-01T09:40:19Z"
   },
   "fumaca_aerossois": {
     "disponivel": true,
     "produto": "media_diaria_aod469 (CAMS/ECMWF escalonado 0–1 pelo INPE)",
-    "data_referencia": "2026-12-29",
-    "aod469_escalonado_0_1": 0.04,
+    "data_referencia": "2026-12-30",
+    "aod469_escalonado_0_1": 0.029,
     "leitura_qualitativa": "Baixa carga de aerossóis",
     "nota_metodologica": "Espessura óptica total de aerossóis em 469 nm (média diária em grade 0,4°); reflete a soma de maresia costeira, poeira, umidade e eventual fumaça.",
-    "ultima_atualizacao_utc": "2026-12-31T08:00:37Z",
-    "ultima_atualizacao_brt": "31/12/2026 05:00 BRT",
-    "idade_horas": 19.2
+    "ultima_atualizacao_utc": "2027-01-01T08:00:45Z",
+    "ultima_atualizacao_brt": "01/01/2027 05:00 BRT",
+    "idade_horas": 3.5
   },
   "cruzamento_meteorologico": {
     "destaque_ui": "destaque",
@@ -373,8 +327,8 @@
     "focos_na_direcao_do_vento_24h": 0,
     "aviso_fumaca": null,
     "meteorologia_referencia": {
-      "temp_atual_c": 26.9,
-      "umidade_atual_pct": 79.0,
+      "temp_atual_c": 24.3,
+      "umidade_atual_pct": 90.0,
       "vento_atual_kmh": 9.4,
       "vento_direcao_deg": null,
       "vento_direcao_cardinal": null,
@@ -382,6 +336,6 @@
       "chuva_prevista_hoje_mm": 0.0,
       "chuva_prevista_amanha_mm": 0.0
     },
-    "resumo_integrado": "Foram detectados 0 evento(s) único(s) de calor em Rio das Ostras e 4 no raio de 50 km nas últimas 24h (9 em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1). O cenário úmido/chuvoso (0.0 mm medidos em 24h) mantém o risco de propagação contido — lembrando que cobertura de nuvens também pode ocultar focos aos sensores orbitais."
+    "resumo_integrado": "Foram detectados 0 evento(s) único(s) de calor em Rio das Ostras e 3 no raio de 50 km nas últimas 24h (7 em 48h). O Risco de Fogo oficial do INPE hoje para o município está em nível Crítico (mediana 1.00 na escala de 0 a 1). O cenário úmido/chuvoso (0.0 mm medidos em 24h) mantém o risco de propagação contido — lembrando que cobertura de nuvens também pode ocultar focos aos sensores orbitais."
   }
 }

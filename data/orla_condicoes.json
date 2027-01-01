@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2027-01-01T00:11:04-03:00",
+  "atualizacao": "2027-01-01T08:30:49-03:00",
   "possui_previsao_por_dia": true,
   "fonte_ondas_diarias": "Open-Meteo Marine + CPTEC WaveWatch + Marinha CHM (Área Delta)",
   "status_geral": "Sem avisos de mau tempo vigentes na orla",
@@ -561,10 +561,10 @@
     "estacao": "Terminal de Imbetiba (Macaé / Rio das Ostras)",
     "data": "2027-01-01",
     "proxima_mare": {
-      "tipo": "BAIXA-MAR",
-      "hora": "03:11",
-      "altura": 0.36,
-      "rotulo": "Baixa-mar (0.4 m)"
+      "tipo": "PREAMAR",
+      "hora": "09:23",
+      "altura": 1.05,
+      "rotulo": "Preia-mar (1.1 m)"
     },
     "mares_do_dia": [
       {

@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "01/01/2027 00h00min",
-  "coletado_em_brt": "01/01/2027 00:11",
-  "coletado_em_utc": "2027-01-01T03:11:34.773244+00:00",
+  "rindat_atualizacao": "01/01/2027 08h30min",
+  "coletado_em_brt": "01/01/2027 08:31",
+  "coletado_em_utc": "2027-01-01T11:31:19.878872+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -270,7 +270,7 @@
     "menor_distancia_hora": null,
     "primeiro_registro_ativo": null,
     "ultimo_registro_ativo": null,
-    "total_leituras": 1,
+    "total_leituras": 2,
     "leituras_com_raios": 0
   },
   "historico_hoje": [
@@ -292,10 +292,10 @@
       "municipios_ativos_15min": []
     },
     {
-      "data_iso": "2026-12-31",
-      "data_br": "31/12/2026",
-      "hora_brt": "23:45",
-      "rindat_atualizacao": "31/12/2026 23h45min",
+      "data_iso": "2027-01-01",
+      "data_br": "01/01/2027",
+      "hora_brt": "08:30",
+      "rindat_atualizacao": "01/01/2027 08h30min",
       "nivel_risco": "NORMAL",
       "intensidade_15km": "Sem atividade",
       "intensidade_50km": "Sem atividade",
@@ -328,7 +328,7 @@
       "menor_distancia_hora": null,
       "primeiro_registro_ativo": null,
       "ultimo_registro_ativo": null,
-      "total_leituras": 1,
+      "total_leituras": 2,
       "leituras_com_raios": 0
     },
     {
@@ -349,7 +349,7 @@
       "menor_distancia_hora": null,
       "primeiro_registro_ativo": null,
       "ultimo_registro_ativo": null,
-      "total_leituras": 12,
+      "total_leituras": 1,
       "leituras_com_raios": 0
     },
     {
