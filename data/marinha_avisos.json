@@ -15,8 +15,8 @@
   "validade": "Sem avisos de mau tempo vigentes para a Área Delta",
   "mar_ondas": "1,2 a 1,6 m (Moderado)",
   "restricao": "Condições marítimas regulares na Área Delta.",
-  "atualizacao_brt": "31/12/2026 às 23:05h BRT",
-  "atualizacao_utc": "2027-01-01T02:05:21.659546+00:00",
+  "atualizacao_brt": "31/12/2026 às 23:13h BRT",
+  "atualizacao_utc": "2027-01-01T02:13:50.261823+00:00",
   "fonte_url": "https://www.marinha.mil.br/chm/dados-do-smm-avisos-de-mau-tempo/avisos-de-mau-tempo",
   "total_avisos_brasil": 0,
   "avisos_ativos": [],
@@ -239,12 +239,12 @@
         "resultado": "ok"
       }
     ],
-    "atualizado_em_utc": "2027-01-01T02:05:21Z",
-    "atualizado_em_brt": "31/12/2026 23:05 BRT",
+    "atualizado_em_utc": "2027-01-01T02:13:50Z",
+    "atualizado_em_brt": "31/12/2026 23:13 BRT",
     "horario_carta_atual_utc": "2026-12-31T12:00:00Z",
     "horario_carta_atual_brt": "31/12/2026 09:00 BRT",
     "horario_carta_atual_rotulo": "31/12 12 UTC",
-    "idade_horas": 14.1,
+    "idade_horas": 14.2,
     "desatualizada": false,
     "carta_atual": {
       "ordem": 1,
@@ -258,7 +258,7 @@
       "hora_utc": "12 UTC",
       "horario_utc": "2026-12-31T12:00:00Z",
       "horario_brt": "31/12/2026 09:00 BRT",
-      "idade_horas": 14.1,
+      "idade_horas": 14.2,
       "desatualizada": false,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 168611,
@@ -281,55 +281,9 @@
             "setor_rj": "sudeste — Atlântico ao largo do RJ",
             "origem": "texto_oficial_chm",
             "texto": "ALTA 1030 EM 35S020W"
-          },
-          {
-            "hpa": 1022,
-            "lat": -30.5,
-            "lon": -60.4,
-            "coord": "30.5°S/60.4°W",
-            "dist_rj_km": 2035.3,
-            "setor_rj": "sudoeste — SP/Sul do Brasil",
-            "origem": "analise_png_chm"
-          },
-          {
-            "hpa": 1030,
-            "lat": -34.2,
-            "lon": -11.9,
-            "coord": "34.2°S/11.9°W",
-            "dist_rj_km": 3197.7,
-            "setor_rj": "sudeste — Atlântico ao largo do RJ",
-            "origem": "analise_png_chm"
           }
         ],
-        "baixas": [
-          {
-            "hpa": 1010,
-            "lat": -18.9,
-            "lon": -55.8,
-            "coord": "18.9°S/55.8°W",
-            "dist_rj_km": 1495.6,
-            "setor_rj": "noroeste — MG/interior",
-            "origem": "analise_png_chm"
-          },
-          {
-            "hpa": 990,
-            "lat": -43.4,
-            "lon": -32.0,
-            "coord": "43.4°S/32.0°W",
-            "dist_rj_km": 2495.1,
-            "setor_rj": "sudeste — Atlântico ao largo do RJ",
-            "origem": "analise_png_chm"
-          },
-          {
-            "hpa": 966,
-            "lat": -67.8,
-            "lon": -16.4,
-            "coord": "67.8°S/16.4°W",
-            "dist_rj_km": 5333.2,
-            "setor_rj": "sudeste — Atlântico ao largo do RJ",
-            "origem": "analise_png_chm"
-          }
-        ],
+        "baixas": [],
         "alta_dominante": {
           "hpa": 1030,
           "lat": -35.0,
@@ -419,7 +373,7 @@
       "hora_utc": "00 UTC",
       "horario_utc": "2026-12-31T00:00:00Z",
       "horario_brt": "30/12/2026 21:00 BRT",
-      "idade_horas": 26.1,
+      "idade_horas": 26.2,
       "desatualizada": true,
       "dimensoes_px": "1500x2219",
       "tamanho_bytes": 169394,
@@ -427,118 +381,29 @@
       "analise": {
         "versao_analise": 1,
         "fonte_analise": "CHM / Marinha do Brasil",
-        "confiabilidade_extracao": "moderada_apenas_png",
+        "confiabilidade_extracao": "imagem_sem_extracao",
         "texto_oficial_chm_disponivel": false,
         "descricao_oficial": null,
         "previsao_area_delta_24h": null,
         "previsao_validade_utc": null,
-        "altas": [
-          {
-            "hpa": 1018,
-            "lat": -34.5,
-            "lon": -63.5,
-            "coord": "34.5°S/63.5°W",
-            "dist_rj_km": 2483.0,
-            "setor_rj": "sudoeste — SP/Sul do Brasil",
-            "origem": "analise_png_chm"
-          },
-          {
-            "hpa": 1030,
-            "lat": -34.9,
-            "lon": -17.2,
-            "coord": "34.9°S/17.2°W",
-            "dist_rj_km": 2766.2,
-            "setor_rj": "sudeste — Atlântico ao largo do RJ",
-            "origem": "analise_png_chm"
-          }
-        ],
-        "baixas": [
-          {
-            "hpa": 1006,
-            "lat": -0.1,
-            "lon": -65.0,
-            "coord": "0.1°S/65.0°W",
-            "dist_rj_km": 3527.6,
-            "setor_rj": "noroeste — MG/interior",
-            "origem": "analise_png_chm"
-          },
-          {
-            "hpa": 1006,
-            "lat": -19.5,
-            "lon": -59.7,
-            "coord": "19.5°S/59.7°W",
-            "dist_rj_km": 1872.2,
-            "setor_rj": "noroeste — MG/interior",
-            "origem": "analise_png_chm"
-          },
-          {
-            "hpa": 962,
-            "lat": -66.9,
-            "lon": -14.5,
-            "coord": "66.9°S/14.5°W",
-            "dist_rj_km": 5295.4,
-            "setor_rj": "sudeste — Atlântico ao largo do RJ",
-            "origem": "analise_png_chm"
-          }
-        ],
-        "alta_dominante": {
-          "hpa": 1030,
-          "lat": -34.9,
-          "lon": -17.2,
-          "coord": "34.9°S/17.2°W",
-          "dist_rj_km": 2766.2,
-          "setor_rj": "sudeste — Atlântico ao largo do RJ",
-          "origem": "analise_png_chm"
-        },
-        "frentes": [
-          {
-            "tipo": "fria",
-            "pontos": [
-              "28.6°S/48.8°W"
-            ],
-            "ponto_mais_proximo_rj": "28.6°S/48.8°W",
-            "lat_prox": -28.6,
-            "lon_prox": -48.8,
-            "dist_rj_km": 982.0,
-            "setor_rj": "sudoeste — SP/Sul do Brasil",
-            "movimento_texto": null,
-            "movimento_classe": "indefinido",
-            "na_area_delta": false,
-            "no_sudeste": false,
-            "origem": "analise_png_chm",
-            "texto": "Frente fria detectada visualmente na carta PNG a ~982 km de Rio das Ostras."
-          }
-        ],
-        "frente_fria_mais_proxima": {
-          "tipo": "fria",
-          "pontos": [
-            "28.6°S/48.8°W"
-          ],
-          "ponto_mais_proximo_rj": "28.6°S/48.8°W",
-          "lat_prox": -28.6,
-          "lon_prox": -48.8,
-          "dist_rj_km": 982.0,
-          "setor_rj": "sudoeste — SP/Sul do Brasil",
-          "movimento_texto": null,
-          "movimento_classe": "indefinido",
-          "na_area_delta": false,
-          "no_sudeste": false,
-          "origem": "analise_png_chm",
-          "texto": "Frente fria detectada visualmente na carta PNG a ~982 km de Rio das Ostras."
-        },
-        "frente_fria_dist_rj_km": 982.0,
+        "altas": [],
+        "baixas": [],
+        "alta_dominante": null,
+        "frentes": [],
+        "frente_fria_mais_proxima": null,
+        "frente_fria_dist_rj_km": null,
         "frente_fria_na_area_delta": false,
         "frente_fria_no_sudeste": false,
         "frente_quente_detectada": false,
         "frente_estacionaria_detectada": false,
-        "frente_oclusa_sul_detectada": true,
+        "frente_oclusa_sul_detectada": false,
         "cavados": [],
         "cavado_litoral_rj": false,
         "cavados_nota": "Sem texto oficial PARTE DOIS para este ciclo; cavados tracejados na imagem PNG não são inferidos automaticamente para evitar falsos positivos.",
-        "zcit_ativa": true,
+        "zcit_ativa": false,
         "zcit_texto": null,
-        "classificacao_sinotica": "Alta no Atlântico (1030 hPa) — Frentes Afastadas (CHM)",
-        "resumo_tecnico": "Alta pressão de 1030 hPa em 34.9°S/17.2°W (sudeste — Atlântico ao largo do RJ, ~2766 km); frente fria mais próxima afastada a ~982 km (sudoeste — SP/Sul do Brasil, 28.6°S/48.8°W)."
+        "classificacao_sinotica": "Análise Visual CHM",
+        "resumo_tecnico": "Carta sinótica CHM coletada; confira a imagem oficial para detalhes de superfície."
       }
     },
     "comparativo_inmet_chm": {
