@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Manhã (06:00) · Hoje",
   "horario_programado": "06:00",
   "proxima_atualizacao_label": "Hoje às 18:00 BRT (Edição de Amanhã)",
-  "atualizado_em_brt": "01/01/2027 às 14:47 BRT",
-  "atualizado_em_utc": "2027-01-01T17:47:50Z",
-  "boletim_emissao": "01/01/2027 às 14:40h",
+  "atualizado_em_brt": "01/01/2027 às 14:53 BRT",
+  "atualizado_em_utc": "2027-01-01T17:53:14Z",
+  "boletim_emissao": "01/01/2027 às 10:02h",
   "data_alvo_iso": "2027-01-01",
   "data_alvo_br": "01/01/2027",
   "dia_semana": "Sexta-feira",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 27,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2027-01-01_06h_INMET_2027010100.png_70ebaa06_chm562c74_f84c33_1a3c3e87",
-    "semanal_domingo": "sem_v3_2027-01-01_c49ecbccb7b3",
+    "diario_06_18": "dia_v6_2027-01-01_06h_INMET_2026122612.png_1cb00fd1_chm562c74_f84c33_af0de3b7",
+    "semanal_domingo": "sem_v3_2027-01-01_b4e2f5f9821d",
     "balneabilidade": "b25_2026-12-29_5bfcc30b73bd",
     "mudanca_estacao": "est_v1_none",
     "notas_tecnicas_inmet": "nt_v2_ee0c49f96a_2026-12-30",
@@ -83,9 +83,9 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "arquivo_rel": "img/imagens_diarias/inmet_atual_1.png",
-      "tamanho_bytes": 2768977,
+      "tamanho_bytes": 2768986,
       "thumb_rel": "img/imagens_diarias/thumbs/inmet_atual_1.webp",
-      "thumb_bytes": 81088
+      "thumb_bytes": 81124
     },
     {
       "id": "sensacao_termica_amanha",
@@ -101,11 +101,11 @@
       "download_filename": "SENSACAO_TERMICA_AMANHA_02_01_2027.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "O sábado 02/01/2027 será marcado por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 34ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 30ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 28ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 25ºC nas primeiras horas e máxima de 34ºC por volta das 13:00h BRT, com umidade relativa do ar entre 65% e 99% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "O sábado 02/01/2027 será marcado por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 34ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 30ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 28ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 25ºC nas primeiras horas e máxima de 34ºC por volta das 13:00h BRT, com umidade relativa do ar entre 64% e 93% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 830952,
+      "tamanho_bytes": 832549,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 137578
+      "thumb_bytes": 137292
     },
     {
       "id": "sensacao_termica",
@@ -137,9 +137,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 18,0 km/h e maior rajada de 25,6 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 485495,
+      "tamanho_bytes": 478369,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57274
+      "thumb_bytes": 55058
     },
     {
       "id": "acumulados_24h",
@@ -154,9 +154,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2151566,
+      "tamanho_bytes": 2150223,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89882
+      "thumb_bytes": 89906
     },
     {
       "id": "carta_sinotica_01",
@@ -203,11 +203,11 @@
       "download_filename": "CARTA_SINOTICA_DETALHAMENTO_01_01_2027.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Na carta sinótica oficial do INMET de 01/01/2027, 00Z (análise de Cristiane Goncalves), o destaque sinótico é a aproximação de uma frente fria pelo Sudeste (~450 km), já modulando o escoamento pré-frontal sobre o litoral fluminense. Esse padrão favorece ventos pré-frontais de N/NW, elevando calor e abafamento antes da virada do tempo, com aumento de nuvens e risco de pancadas isoladas entre tarde e noite. No mar, o escoamento ainda predomina de NE/N antes do giro para sul. No Atlântico Sul, a ASAS (1026 hPa) posiciona-se em torno de 31°S/20°W; cavados invertidos atuam entre o interior do Sudeste/Centro-Oeste/Nordeste concentrando calor e umidade. Mais ao norte, a ZCIT atua entre 04°N e 05°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (01/01 12 UTC): ALTA 1022 EM 32S054W. BAIXA 1014 EM 24S043W. CAVADO EM 22S055W, 27S053W E 30S048W. FRENTE QUASE ESTACIONÁRIA EM 29S041W, 33S031W E 38S019W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) 02N020W, 03N030W, 02N040W E 01S045W. Comparativo INMET × CHM: Não muda o diagnóstico sinótico de grande escala para 12–24h (domínio de alta pressão no Atlântico e frentes afastadas da costa), mas o boletim CHM 24h indica pancadas isoladas de chuva na porção oeste da Área Delta (< 042°W) com vento NE/N moderado. Sobre o Atlântico Sul em médias e altas latitudes, ciclones oceânicos seguem gerando swell (ondulação de S/SE) com possível reflexo em séries mais espaçadas na costa entre 2 e 4 dias. No momento, não há avisos de mau tempo da Marinha vigentes para a Área Delta.",
+      "texto_resumo": "Na carta sinótica oficial do INMET de 26/12/2026, 12Z (análise de Lady Custodio), o sistema que comanda o tempo em Rio das Ostras é a Alta Subtropical do Atlântico Sul (1017 hPa), centrada em 24°S/20°W. A subsidência da alta pressão inibe nuvens de chuva organizadas, mantendo céu claro a parcialmente nublado, calor e brisa marítima à tarde. No mar, predomina vento de NE/E, fraco a moderado, com mar calmo a moderado e condição favorável à ressurgência. No Atlântico Sul, a ASAS (1017 hPa) posiciona-se em torno de 24°S/20°W. Mais ao norte, a ZCIT atua entre 1°N e 5°N sobre o Oceano Atlântico, sem impacto direto no Rio de Janeiro. Na carta da Marinha/CHM (01/01 12 UTC): ALTA 1022 EM 32S054W. BAIXA 1014 EM 24S043W. CAVADO EM 22S055W, 27S053W E 30S048W. FRENTE QUASE ESTACIONÁRIA EM 29S041W, 33S031W E 38S019W. ZONA DE CONVERGÊNCIA INTERTROPICAL (ZCIT) 02N020W, 03N030W, 02N040W E 01S045W. Comparativo INMET × CHM: A carta do INMET está desatualizada (26/12 12 UTC); a análise mais recente do CHM (01/01 12 UTC) assume prioridade para as próximas 12–24h. Mais ao sul, o sistema frontal com ciclone no Atlântico (59°S/43°W, 982 hPa, a ~4056 km de Rio das Ostras) segue afastado e não atinge diretamente a cidade agora, mas o swell (ondulação de S/SE) gerado por ele pode chegar à costa em 2 a 4 dias.",
       "arquivo_rel": "img/imagens_diarias/carta_sinotica_detalhamento.png",
-      "tamanho_bytes": 1031135,
+      "tamanho_bytes": 997190,
       "thumb_rel": "img/imagens_diarias/thumbs/carta_sinotica_detalhamento.webp",
-      "thumb_bytes": 189184
+      "thumb_bytes": 175242
     },
     {
       "id": "semanal_story",
