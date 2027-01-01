@@ -42,45 +42,45 @@
       "Anomalia de TSM global e Evolução ENOS (https://clima.cptec.inpe.br/monitoramentoglobal/pt)"
     ]
   },
-  "atualizado_em_utc": "2026-12-31T21:03:38Z",
-  "atualizado_em_brt": "31/12/2026 18:03 BRT",
-  "ultima_coleta_sucesso_utc": "2026-12-31T21:03:38Z",
-  "ultima_atualizacao_origem_utc": "2026-12-31T17:03:31Z",
-  "ultima_atualizacao_origem_brt": "31/12/2026 14:03 BRT",
-  "idade_horas": 4.0,
-  "status_coleta": "ok",
+  "atualizado_em_utc": "2027-01-01T12:55:38Z",
+  "atualizado_em_brt": "01/01/2027 09:55 BRT",
+  "ultima_coleta_sucesso_utc": "2027-01-01T12:55:38Z",
+  "ultima_atualizacao_origem_utc": null,
+  "ultima_atualizacao_origem_brt": null,
+  "idade_horas": 0.0,
+  "status_coleta": "partial",
   "desatualizado": false,
   "rota_usada": "direto",
-  "erro_coleta": null,
+  "erro_coleta": "Mapa anom_precip_mes_atual: HTTP Error 403: Forbidden; Mapa anom_tmax_mes_atual: HTTP Error 403: Forbidden; Mapa anom_tmin_mes_atual: HTTP Error 403: Forbidden",
   "frequencia_atualizacao": "Mapas parciais do mês em andamento atualizados diariamente no CPTEC/INPE; grades numéricas consolidadas (MERGE/SAMeT) fechadas mensalmente no início do mês seguinte.",
   "mes_em_andamento": {
-    "ano_mes": "2026-12",
-    "periodo_label": "Dezembro/2026 (parcial até a última atualização da origem)",
+    "ano_mes": "2027-01",
+    "periodo_label": "Janeiro/2027 (parcial até a última atualização da origem)",
     "nota_metodologica": "Para o mês em andamento, o CPTEC publica mapas diários em imagem (sem NetCDF mensal fechado); nenhum número é estimado a partir da cor do mapa. Os números de acompanhamento parcial abaixo referem-se às estações locais de Rio das Ostras comparadas à normal climatológica oficial MERGE/SAMeT.",
     "climatologia_rio_das_ostras": {
-      "mes": 12,
-      "mes_label": "Dezembro",
+      "mes": 1,
+      "mes_label": "Janeiro",
       "recorte": "Célula de grade de Rio das Ostras (-22.55°, -41.95°)",
-      "chuva_normal_mes_mm": 181.9,
+      "chuva_normal_mes_mm": 169.0,
       "chuva_normal_referencia": "1998–2024 (MERGE/CPTEC)",
-      "tmax_normal_mes_c": 30.7,
-      "tmin_normal_mes_c": 22.0,
+      "tmax_normal_mes_c": 31.9,
+      "tmin_normal_mes_c": 22.5,
       "temp_normal_referencia": "2000–2023 (SAMeT/CPTEC)"
     },
     "acompanhamento_estacoes_locais": {
       "fonte": "Rede de estações locais de Rio das Ostras (data/historico_estacoes.json)",
-      "ano_mes": "2026-12",
-      "dias_registrados": 31,
-      "chuva_acumulada_media_mm": 126.7,
-      "pct_da_normal_mensal_cptec": 69.7,
-      "dias_com_chuva": 17,
-      "temp_min_c": 19.8,
-      "temp_max_c": 37.2
+      "ano_mes": "2027-01",
+      "dias_registrados": 1,
+      "chuva_acumulada_media_mm": 0.0,
+      "pct_da_normal_mensal_cptec": 0.0,
+      "dias_com_chuva": 0,
+      "temp_min_c": 26.4,
+      "temp_max_c": 26.4
     },
     "mapas": [
       {
         "id": "anom_precip_mes_atual",
-        "titulo": "Anomalia de Precipitação — Dezembro/2026 (parcial)",
+        "titulo": "Anomalia de Precipitação — Janeiro/2027 (parcial)",
         "variavel": "Anomalia de Precipitação (mm)",
         "produto": "MERGE / CPTEC-INPE",
         "normal_climatologica": "1998–2024 (27 anos)",
@@ -91,11 +91,12 @@
         "url_origem": "https://s3.cptec.inpe.br/ioper/tempo/MERGE/FIG/CLIMATOLOGY/MONTHLY_ACCUMULATED_ANOMALY/MERGE_CPTEC_ANOMALIA_dec_2026.png",
         "atualizado_origem_utc": "2026-12-31T16:18:26Z",
         "atualizado_origem_brt": "31/12/2026 13:18 BRT",
-        "status": "ok"
+        "status": "cached_stale",
+        "erro": "HTTP Error 403: Forbidden"
       },
       {
         "id": "anom_tmax_mes_atual",
-        "titulo": "Anomalia de Temp. Máxima — Dezembro/2026 (parcial)",
+        "titulo": "Anomalia de Temp. Máxima — Janeiro/2027 (parcial)",
         "variavel": "Anomalia de Temperatura Máxima (°C)",
         "produto": "SAMeT / CPTEC-INPE",
         "normal_climatologica": "2000–2023 (24 anos)",
@@ -106,11 +107,12 @@
         "url_origem": "https://ftp.cptec.inpe.br/modelos/tempo/SAMeT/FIG/CLIMATOLOGY/MONTHLY_ANOMALY_YEARLY/TMAX/SAMeT_Anomaly_TMAX_dec_2026.png",
         "atualizado_origem_utc": "2026-12-31T03:06:54Z",
         "atualizado_origem_brt": "31/12/2026 00:06 BRT",
-        "status": "ok"
+        "status": "cached_stale",
+        "erro": "HTTP Error 403: Forbidden"
       },
       {
         "id": "anom_tmin_mes_atual",
-        "titulo": "Anomalia de Temp. Mínima — Dezembro/2026 (parcial)",
+        "titulo": "Anomalia de Temp. Mínima — Janeiro/2027 (parcial)",
         "variavel": "Anomalia de Temperatura Mínima (°C)",
         "produto": "SAMeT / CPTEC-INPE",
         "normal_climatologica": "2000–2023 (24 anos)",
@@ -121,7 +123,8 @@
         "url_origem": "https://ftp.cptec.inpe.br/modelos/tempo/SAMeT/FIG/CLIMATOLOGY/MONTHLY_ANOMALY_YEARLY/TMIN/SAMeT_Anomaly_TMIN_dec_2026.png",
         "atualizado_origem_utc": "2026-12-31T17:03:31Z",
         "atualizado_origem_brt": "31/12/2026 14:03 BRT",
-        "status": "ok"
+        "status": "cached_stale",
+        "erro": "HTTP Error 403: Forbidden"
       },
       {
         "id": "spi03_ultimo_mes",
