@@ -3,8 +3,8 @@
   "periodo": "02/01 (Sábado) a 09/01 (Sábado)",
   "emissao": "02/01/2027 às 00:08h",
   "emissao_iso": "2027-01-02T00:08:11-03:00",
-  "generation_epoch_ms": 1798859291545,
-  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.02 m. Sem avisos meteorológicos severos do INMET vigentes para hoje. Acumulado total de chuva previsto para os próximos 4 dias: 1.9 mm (e 30.0 mm nos 8 dias), com máxima alcançando 35°C.",
+  "generation_epoch_ms": 1798876432721,
+  "informe_alerta": "Rio Jundiá em regime seguro de vazante contínua com cota de 1.48 m (Status: Vigilância). Sem avisos meteorológicos severos do INMET vigentes para hoje. Acumulado total de chuva previsto para os próximos 4 dias: 1.9 mm (e 30.0 mm nos 8 dias), com máxima alcançando 35°C.",
   "inspecao_minuciosa_tempo_severo": {
     "status_geral_badge": "CONDIÇÕES REGULARES • SEM ALERTAS SEVEROS",
     "status_geral_cor": "info",
@@ -5915,8 +5915,8 @@
         "estacao": "INEA 224103620 (Rio Jundiá Ponte)",
         "chuva_1h": 0.0,
         "chuva_24h": 0.0,
-        "chuva_96h": 0.0,
-        "nivel_m": "1.02",
+        "chuva_96h": 7.6,
+        "nivel_m": "1.48",
         "status": "Vigilância"
       }
     },
@@ -6568,10 +6568,10 @@
     {
       "tipo": "hidrologico",
       "titulo": "Rio Jundiá (INEA)",
-      "status": "Vigilância",
+      "status": "VIGILÂNCIA",
       "badge": "success",
-      "detalhe": "Cota: 1.02 m (Calha a 2,84 m)",
-      "impacto": "Calha em vazante contínua com escoamento normalizado. Sem risco imediato de transbordamento."
+      "detalhe": "Cota: 1,48 m (52% da calha • Transbordo: 2,84 m)",
+      "impacto": "Calha em regime seguro (estável), com margem de 1,36 m abaixo do transbordo. Escoamento normalizado."
     },
     {
       "tipo": "maritimo",
@@ -6590,7 +6590,7 @@
       "impacto": "Sem riscos meteorológicos severos previstos para hoje."
     }
   ],
-  "sinopse_geral": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 02/01 (Sábado) a 09/01 (Sábado) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Análise INMET (01/01/2027 00Z): aproximação frontal no Sudeste (~450 km) modulando o fluxo pré-frontal no RJ. Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 24°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 30°C no sábado (02/01), com precipitação diária prevista em chuva muito fraca ou chuvisco (0.6 mm (P50) • P25–P90: 0.0–1.7 mm (48%)) (sem avisos meteorológicos vigentes).\n\nO forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos em superfície e rajadas moderadas de até 42 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,02 m (Status: Vigilância, ocupação de calha em 36% e ampla margem de segurança de 1,82 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte de 72 horas (rodadas COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC e modelos globais ECMWF/GFS/ICON), projeta-se a passagem gradual da instabilidade pré-frontal e o restabelecimento progressivo de subsidência atmosférica com elevação bárica na retaguarda. Para no domingo (03/01), o escoamento de superfície passa por rotação gradativa dos ventos para Sudeste/Leste (rajadas regulares), com precipitação residual em declínio (sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.2 mm (17%)), sem avisos meteorológicos vigentes). Na segunda-feira (04/01), consolida-se estabilização troposférica com redução expressiva da cobertura de nuvens, predomínio de sol e volumes pluviométricos residuais (0.0 mm (P50) • P25–P90: 0.0–0.2 mm (12%), sem avisos meteorológicos vigentes), estendendo-se para na terça-feira (05/01) com manutenção de gradiente térmico estável e chuva residual estimada em 1.3 mm (P50) • P25–P90: 0.0–7.6 mm (34%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - Farol de São Tomé a Cabo Frio, sob monitoramento do CHM/Marinha do Brasil), o estado do mar é caracterizado por ondas de 1,2 a 1,6 m formadas por vagas de vento sobrepostas a ondas de gravidade oceânicas superficiais (swell de E/SE), mantendo hidrodinâmica costeira favorável sem represamento de maré na desembocadura dos canais pluviais. A infraestrutura de telemetria meteorológica e hidrológica opera com processamento autônomo e contínuo 24h na nuvem, assegurando vigilância ininterrupta dos dados sinóticos municipais.",
+  "sinopse_geral": "A configuração sinótica sobre o município de Rio das Ostras e o setor costeiro da Bacia de Campos para o período de 02/01 (Sábado) a 09/01 (Sábado) é modulada pelo posicionamento da borda ocidental do Anticiclone Subtropical do Atlântico Sul (ASAS, isóbara central de ~1020-1022 hPa), mantendo gradiente bárico favorável ao escoamento contínuo de ventos de quadrante Nordeste a Leste na camada limite planetária (1000 a 850 hPa). Análise INMET (01/01/2027 00Z): aproximação frontal no Sudeste (~450 km) modulando o fluxo pré-frontal no RJ. Esse padrão de circulação zonal impõe advecção horizontal contínua de ar quente e úmido de origem marítima tropical em direção ao continente. Em médios níveis da troposfera (500 hPa), a propagação de perturbações ondulatórias baroclínicas (cavados de onda curta) gera advecção de vorticidade ciclônica relativa positiva, potencializando a convergência de massa em superfície acoplada à difluência térmica em altos níveis (250 hPa) associada ao ramo polar/subtropical do jato. O perfil térmico na superfície apresenta oscilação barométrica estável, com temperaturas oscilando entre mínima de 24°C ao amanhecer (sob resfriamento radiativo noturno) e máxima diurna de 30°C no sábado (02/01), com precipitação diária prevista em chuva muito fraca ou chuvisco (0.6 mm (P50) • P25–P90: 0.0–1.7 mm (48%)) (sem avisos meteorológicos vigentes).\n\nO forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos em superfície e rajadas moderadas de até 42 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,48 m (Status: Vigilância, ocupação de calha em 52% e ampla margem de segurança de 1,36 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.\n\nNa evolução do prognóstico numérico de mesoescala para o horizonte de 72 horas (rodadas COSMO 7km/2,8km INMET/VIME, WRF/Multimodel CPTEC e modelos globais ECMWF/GFS/ICON), projeta-se a passagem gradual da instabilidade pré-frontal e o restabelecimento progressivo de subsidência atmosférica com elevação bárica na retaguarda. Para no domingo (03/01), o escoamento de superfície passa por rotação gradativa dos ventos para Sudeste/Leste (rajadas regulares), com precipitação residual em declínio (sem chuva significativa (0.0 mm (P50) • P25–P90: 0.0–0.2 mm (17%)), sem avisos meteorológicos vigentes). Na segunda-feira (04/01), consolida-se estabilização troposférica com redução expressiva da cobertura de nuvens, predomínio de sol e volumes pluviométricos residuais (0.0 mm (P50) • P25–P90: 0.0–0.2 mm (12%), sem avisos meteorológicos vigentes), estendendo-se para na terça-feira (05/01) com manutenção de gradiente térmico estável e chuva residual estimada em 1.3 mm (P50) • P25–P90: 0.0–7.6 mm (34%) (sem avisos meteorológicos vigentes). No domínio oceanográfico costeiro (Área Delta - Farol de São Tomé a Cabo Frio, sob monitoramento do CHM/Marinha do Brasil), o estado do mar é caracterizado por ondas de 1,2 a 1,6 m formadas por vagas de vento sobrepostas a ondas de gravidade oceânicas superficiais (swell de E/SE), mantendo hidrodinâmica costeira favorável sem represamento de maré na desembocadura dos canais pluviais. A infraestrutura de telemetria meteorológica e hidrológica opera com processamento autônomo e contínuo 24h na nuvem, assegurando vigilância ininterrupta dos dados sinóticos municipais.",
   "sinopse_estruturada": {
     "periodo": "02/01 (Sábado) a 09/01 (Sábado)",
     "evolucao_3_dias": [
@@ -6880,15 +6880,15 @@
     },
     "ordem_2_hidrologia_costa": {
       "titulo": "2. Rede Hidrográfica Municipal (Rio Jundiá) & Condições Marítimas Costeiras na Orla",
-      "badge": "VIGILÂNCIA • COTA 1,02 M (ESTÁVEL)",
+      "badge": "VIGILÂNCIA • COTA 1,48 M (ESTÁVEL)",
       "badge_mar": "MAR MODERADO • ONDAS 1,2 A 1,6 M",
-      "cota": "1.02 m",
+      "cota": "1.48 m",
       "status": "Vigilância",
-      "texto": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos em superfície e rajadas moderadas de até 42 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,02 m (Status: Vigilância, ocupação de calha em 36% e ampla margem de segurança de 1,82 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto": "O forte aquecimento diabático por radiação solar em superfície durante o ciclo diurno estabelece taxas de lapso superadiabáticas junto ao solo, promovendo forçamento termodinâmico ascensional e desestabilização vertical da troposfera. A conjugação entre elevado teor de água precipitável na coluna troposférica (PWAT de 55 a 60 aferida no VIME/INMET), umidade relativa em superfície e disponibilidade de Energia Potencial Convectiva Disponível (CAPE de 750 a 1000 — monitorados de 24h a 174h no VIME/INMET) sustenta o desenvolvimento de nuvens cumuliformes (Cumulus congestus e eventuais núcleos de Cumulonimbus - Cb). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. Esse padrão determina ocorrência de chuva muito fraca ou chuvisco sobre a região, sob ventos fracos em superfície e rajadas moderadas de até 42 km/h na orla marítima. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,48 m (Status: Vigilância, ocupação de calha em 52% e ampla margem de segurança de 1,36 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "estacoes": [
         {
           "nome": "Rio Jundiá (INEA)",
-          "valor": "1,02 m (0,0 mm 24h)"
+          "valor": "1,48 m (0,0 mm 24h)"
         },
         {
           "nome": "Palmital (CEMADEN)",
@@ -14606,7 +14606,7 @@
       "risco_sab": "NORMAL",
       "risco_dom": "NORMAL",
       "risco_seg": "NORMAL",
-      "impactos": "Monitoramento da calha do Rio Jundiá (1.02 m); calha em regime seguro de vazante contínua com escoamento livre.",
+      "impactos": "Monitoramento da calha do Rio Jundiá (1,48 m); calha em regime seguro de vazante contínua com escoamento livre.",
       "acoes": "Monitoramento contínuo das áreas ribeirinhas e prontidão técnica preventiva."
     },
     {
@@ -14656,7 +14656,7 @@
     "fonte": "INMET / IAG-USP (https://portal.inmet.gov.br/paginas/luas)"
   },
   "kpis": {
-    "jundia_nivel": "1.02 m",
+    "jundia_nivel": "1.48 m",
     "jundia_status": "Vigilância",
     "chuva_3d": "0.6 mm",
     "chuva_4d": "1.9 mm",

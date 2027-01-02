@@ -5,8 +5,8 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "02/01/2027 às 00:16 BRT",
-  "atualizado_em_utc": "2027-01-02T03:16:45Z",
+  "atualizado_em_brt": "02/01/2027 às 04:58 BRT",
+  "atualizado_em_utc": "2027-01-02T07:58:08Z",
   "boletim_emissao": "02/01/2027 às 00:08h",
   "data_alvo_iso": "2027-01-02",
   "data_alvo_br": "02/01/2027",
@@ -14,7 +14,7 @@
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 26,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2027-01-01_18h_INMET_2027010100.png_70ebaa06_chm7e9569_63cc52_bca7d9e4",
+    "diario_06_18": "dia_v6_2027-01-01_18h_INMET_2027010100.png_70ebaa06_chm7e9569_63cc52_55e04a92",
     "semanal_domingo": "sem_v3_2027-01-02_ca49763349a6",
     "balneabilidade": "b25_2026-12-29_5bfcc30b73bd",
     "mudanca_estacao": "est_v1_none",
@@ -111,16 +111,16 @@
       "grupo": "diario_06_18",
       "formato": "story",
       "titulo": "Registro de Ventos — IRIODA17 - Praia da Tartaruga",
-      "subtitulo": "Maior vento: 1,4 km/h · Maior rajada: 3,6 km/h · Stories 6K",
+      "subtitulo": "Maior vento: 8,3 km/h · Maior rajada: 13,0 km/h · Stories 6K",
       "fonte": "Estações Meteorológicas do Município",
       "download_filename": "VENTOS_02_01_2027.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 1,4 km/h e maior rajada de 3,6 km/h.",
+      "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 8,3 km/h e maior rajada de 13,0 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 478179,
+      "tamanho_bytes": 488169,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 56664
+      "thumb_bytes": 57138
     },
     {
       "id": "acumulados_24h",
@@ -135,9 +135,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2150723,
+      "tamanho_bytes": 2151326,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89944
+      "thumb_bytes": 89938
     },
     {
       "id": "carta_sinotica_01",
