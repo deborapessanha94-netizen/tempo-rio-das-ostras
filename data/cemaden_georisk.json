@@ -149,11 +149,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2027-01-02T16:20:07Z",
-  "atualizado_em_brt": "02/01/2027 13:20 BRT",
-  "emissao_grade_utc": "2027-01-02T16:19:00Z",
-  "emissao_grade_brt": "02/01/2027 13:19 BRT",
-  "idade_horas": 0.0,
+  "atualizado_em_utc": "2027-01-02T16:56:56Z",
+  "atualizado_em_brt": "02/01/2027 13:56 BRT",
+  "emissao_grade_utc": "2027-01-02T16:37:00Z",
+  "emissao_grade_brt": "02/01/2027 13:37 BRT",
+  "idade_horas": 0.3,
   "desatualizado": false,
   "mapa_local": "img/cemaden/georisk_rio_das_ostras.png",
   "horizontes": {
@@ -397,9 +397,9 @@
       "dia": 1,
       "rotulo": "Amanhã (D+1)",
       "data_previsao": "2027-01-03",
-      "ultima_atualizacao_utc": "2027-01-02T16:19:00Z",
-      "ultima_atualizacao_brt": "02/01/2027 13:19 BRT",
-      "nruntimes": 18,
+      "ultima_atualizacao_utc": "2027-01-02T16:37:00Z",
+      "ultima_atualizacao_brt": "02/01/2027 13:37 BRT",
+      "nruntimes": 19,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -524,6 +524,19 @@
           "prob_generalizados_pct": 0.0
         },
         {
+          "cd_mun": "3301306",
+          "nome": "Casimiro de Abreu",
+          "destaque": false,
+          "indice_prob": 0.04,
+          "nivel_codigo": "EXTREMAMENTE_BAIXO",
+          "nivel_rotulo": "Extremamente baixo",
+          "nivel_ordem": 1,
+          "cor": "#4D9C4D",
+          "prob_pontuais_pct": 0.0,
+          "prob_esparsos_pct": 0.0,
+          "prob_generalizados_pct": 0.0
+        },
+        {
           "cd_mun": "3305505",
           "nome": "Saquarema",
           "destaque": false,
@@ -539,19 +552,6 @@
         {
           "cd_mun": "3302403",
           "nome": "Macaé",
-          "destaque": false,
-          "indice_prob": 0.03,
-          "nivel_codigo": "EXTREMAMENTE_BAIXO",
-          "nivel_rotulo": "Extremamente baixo",
-          "nivel_ordem": 1,
-          "cor": "#4D9C4D",
-          "prob_pontuais_pct": 0.0,
-          "prob_esparsos_pct": 0.0,
-          "prob_generalizados_pct": 0.0
-        },
-        {
-          "cd_mun": "3301306",
-          "nome": "Casimiro de Abreu",
           "destaque": false,
           "indice_prob": 0.03,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
@@ -869,9 +869,9 @@
       "dia": 3,
       "rotulo": "Em 3 dias (D+3)",
       "data_previsao": "2027-01-05",
-      "ultima_atualizacao_utc": "2027-01-02T12:32:00Z",
-      "ultima_atualizacao_brt": "02/01/2027 09:32 BRT",
-      "nruntimes": 6,
+      "ultima_atualizacao_utc": "2027-01-02T16:26:00Z",
+      "ultima_atualizacao_brt": "02/01/2027 13:26 BRT",
+      "nruntimes": 7,
       "fonte_chuva_observada": "PCD",
       "rio_das_ostras_grade_hex": {
         "nivel_maximo": {
@@ -959,7 +959,7 @@
       "regiao_imediata_cabo_frio": {
         "cd_ime": "330013",
         "nome": "Cabo Frio",
-        "indice_prob": 0.2,
+        "indice_prob": 0.19,
         "nivel_codigo": "EXTREMAMENTE_BAIXO",
         "nivel_rotulo": "Extremamente baixo",
         "nivel_ordem": 1,
@@ -986,7 +986,7 @@
           "cd_mun": "3305505",
           "nome": "Saquarema",
           "destaque": false,
-          "indice_prob": 0.21,
+          "indice_prob": 0.2,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -999,7 +999,7 @@
           "cd_mun": "3300209",
           "nome": "Araruama",
           "destaque": false,
-          "indice_prob": 0.2,
+          "indice_prob": 0.19,
           "nivel_codigo": "EXTREMAMENTE_BAIXO",
           "nivel_rotulo": "Extremamente baixo",
           "nivel_ordem": 1,
@@ -1110,7 +1110,7 @@
       "cemaden_rj_geologico": "BAIXO",
       "cemaden_rj_hidrologico": "BAIXO",
       "cemaden_nacional_geologico": "BAIXO",
-      "rio_jundia_cota": "1.08 m",
+      "rio_jundia_cota": "1.09 m",
       "rio_jundia_status": "VIGILÂNCIA",
       "chuva_acumulada_24h_max_mm": 0.0,
       "chuva_prevista_hoje_mm": null,
@@ -1118,6 +1118,6 @@
       "inmet_cor_destaque": null
     },
     "diferencas": [],
-    "resumo": "O GeoRisk (Extremamente baixo, índice 0.11) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.08 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
+    "resumo": "O GeoRisk (Extremamente baixo, índice 0.11) está alinhado ao cenário observado de chuva em 24h (0.0 mm máx.), Rio Jundiá (1.09 m · VIGILÂNCIA) e painéis CEMADEN-RJ (Geológico: BAIXO / Hidrológico: BAIXO)."
   }
 }

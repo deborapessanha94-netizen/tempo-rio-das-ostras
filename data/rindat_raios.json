@@ -9,9 +9,9 @@
   "portal_url": "https://www.rindat.com.br/",
   "tms_base_url": "https://rindat.com.br/tms/1.0.0",
   "timestamp_endpoint": "https://rindat.com.br/riak/rindat/dataatualizacao/",
-  "rindat_atualizacao": "02/01/2027 13h15min",
-  "coletado_em_brt": "02/01/2027 13:18",
-  "coletado_em_utc": "2027-01-02T16:18:21.539897+00:00",
+  "rindat_atualizacao": "02/01/2027 13h45min",
+  "coletado_em_brt": "02/01/2027 13:55",
+  "coletado_em_utc": "2027-01-02T16:55:38.713312+00:00",
   "online": true,
   "erro_coleta": null,
   "centro_referencia": {
@@ -25,20 +25,36 @@
   "tendencia_50km": "Sem atividade",
   "intensidade_15km": "Sem atividade",
   "intensidade_30km": "Sem atividade",
-  "intensidade_50km": "Sem atividade",
-  "intensidade_100km": "Sem atividade",
+  "intensidade_50km": "Fraca",
+  "intensidade_100km": "Fraca",
   "resumo_raios": {
     "cobertura_15min_15km_pct": 0.0,
     "cobertura_15min_30km_pct": 0.0,
     "cobertura_15min_50km_pct": 0.0,
-    "cobertura_15min_100km_pct": 0.0,
+    "cobertura_15min_100km_pct": 2.7,
     "cobertura_60min_15km_pct": 0.0,
     "cobertura_60min_30km_pct": 0.0,
     "cobertura_60min_50km_pct": 0.0,
-    "cobertura_60min_100km_pct": 0.0
+    "cobertura_60min_100km_pct": 2.7
   },
-  "foco_mais_proximo_15min": null,
-  "foco_mais_proximo_60min": null,
+  "foco_mais_proximo_15min": {
+    "dist_km": 52.2,
+    "direcao": "N",
+    "azimute": 1.5,
+    "lat": -22.0576,
+    "lon": -41.9321,
+    "janela": "Últimos 15 min",
+    "referencia": "Macaé"
+  },
+  "foco_mais_proximo_60min": {
+    "dist_km": 52.2,
+    "direcao": "N",
+    "azimute": 1.5,
+    "lat": -22.0576,
+    "lon": -41.9321,
+    "janela": "Última hora",
+    "referencia": "Macaé"
+  },
   "janelas": [
     {
       "id": "0_15",
@@ -48,13 +64,13 @@
       "cobertura_15km_pct": 0.0,
       "cobertura_30km_pct": 0.0,
       "cobertura_50km_pct": 0.0,
-      "cobertura_100km_pct": 0.0,
+      "cobertura_100km_pct": 2.7,
       "ativa_15km": false,
       "ativa_30km": false,
       "ativa_50km": false,
-      "mais_proximo_km": null,
-      "mais_proximo_dir": null,
-      "mais_proximo_ref": null
+      "mais_proximo_km": 52.2,
+      "mais_proximo_dir": "N",
+      "mais_proximo_ref": "Macaé"
     },
     {
       "id": "15_30",
@@ -117,6 +133,19 @@
       "cobertura_60min_pct": 0.0,
       "intensidade": "Sem atividade",
       "intensidade_nivel": 0,
+      "status": "Sem registros"
+    },
+    {
+      "nome": "Campos dos Goytacazes",
+      "regiao": "Norte Fluminense",
+      "lat": -21.7545,
+      "lon": -41.3244,
+      "dist_ro_km": 107.1,
+      "direcao_ro": "NE",
+      "cobertura_15min_pct": 0.0,
+      "cobertura_60min_pct": 0.0,
+      "intensidade": "Fraca",
+      "intensidade_nivel": 1,
       "status": "Sem registros"
     },
     {
@@ -235,19 +264,6 @@
       "intensidade": "Sem atividade",
       "intensidade_nivel": 0,
       "status": "Sem registros"
-    },
-    {
-      "nome": "Campos dos Goytacazes",
-      "regiao": "Norte Fluminense",
-      "lat": -21.7545,
-      "lon": -41.3244,
-      "dist_ro_km": 107.1,
-      "direcao_ro": "NE",
-      "cobertura_15min_pct": 0.0,
-      "cobertura_60min_pct": 0.0,
-      "intensidade": "Sem atividade",
-      "intensidade_nivel": 0,
-      "status": "Sem registros"
     }
   ],
   "tiles_lidos": 36,
@@ -259,18 +275,18 @@
     "teve_atividade_municipio_15km": false,
     "pico_nivel": "NORMAL",
     "pico_intensidade_15km": "Sem atividade",
-    "pico_intensidade_50km": "Sem atividade",
+    "pico_intensidade_50km": "Fraca",
     "pico_cobertura_15km_pct": 0.0,
     "hora_pico_15km": null,
     "pico_cobertura_50km_pct": 0.0,
     "hora_pico_50km": null,
-    "menor_distancia_km": null,
-    "menor_distancia_dir": null,
-    "menor_distancia_ref": null,
-    "menor_distancia_hora": null,
+    "menor_distancia_km": 52.2,
+    "menor_distancia_dir": "N",
+    "menor_distancia_ref": "Macaé",
+    "menor_distancia_hora": "13:45",
     "primeiro_registro_ativo": null,
     "ultimo_registro_ativo": null,
-    "total_leituras": 5,
+    "total_leituras": 6,
     "leituras_com_raios": 0
   },
   "historico_hoje": [
@@ -358,6 +374,23 @@
       "mais_proximo_dir": null,
       "mais_proximo_ref": null,
       "municipios_ativos_15min": []
+    },
+    {
+      "data_iso": "2027-01-02",
+      "data_br": "02/01/2027",
+      "hora_brt": "13:45",
+      "rindat_atualizacao": "02/01/2027 13h45min",
+      "nivel_risco": "NORMAL",
+      "intensidade_15km": "Sem atividade",
+      "intensidade_50km": "Fraca",
+      "cobertura_15min_15km_pct": 0.0,
+      "cobertura_15min_50km_pct": 0.0,
+      "cobertura_60min_15km_pct": 0.0,
+      "cobertura_60min_50km_pct": 0.0,
+      "mais_proximo_km": 52.2,
+      "mais_proximo_dir": "N",
+      "mais_proximo_ref": "Macaé",
+      "municipios_ativos_15min": []
     }
   ],
   "historico_7d": [
@@ -368,18 +401,18 @@
       "teve_atividade_municipio_15km": false,
       "pico_nivel": "NORMAL",
       "pico_intensidade_15km": "Sem atividade",
-      "pico_intensidade_50km": "Sem atividade",
+      "pico_intensidade_50km": "Fraca",
       "pico_cobertura_15km_pct": 0.0,
       "hora_pico_15km": null,
       "pico_cobertura_50km_pct": 0.0,
       "hora_pico_50km": null,
-      "menor_distancia_km": null,
-      "menor_distancia_dir": null,
-      "menor_distancia_ref": null,
-      "menor_distancia_hora": null,
+      "menor_distancia_km": 52.2,
+      "menor_distancia_dir": "N",
+      "menor_distancia_ref": "Macaé",
+      "menor_distancia_hora": "13:45",
       "primeiro_registro_ativo": null,
       "ultimo_registro_ativo": null,
-      "total_leituras": 5,
+      "total_leituras": 6,
       "leituras_com_raios": 0
     },
     {
