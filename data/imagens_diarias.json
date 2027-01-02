@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "01/01/2027 às 22:42 BRT",
-  "atualizado_em_utc": "2027-01-02T01:42:25Z",
-  "boletim_emissao": "01/01/2027 às 18:34h",
+  "atualizado_em_brt": "01/01/2027 às 23:05 BRT",
+  "atualizado_em_utc": "2027-01-02T02:05:21Z",
+  "boletim_emissao": "01/01/2027 às 22:57h",
   "data_alvo_iso": "2027-01-02",
   "data_alvo_br": "02/01/2027",
   "dia_semana": "Sábado",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 26,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2027-01-01_18h_INMET_2027010100.png_70ebaa06_chm7e9569_f84c33_5be1e8fe",
-    "semanal_domingo": "sem_v3_2027-01-02_2f56f8838c16",
+    "diario_06_18": "dia_v6_2027-01-01_18h_INMET_2027010100.png_70ebaa06_chm7e9569_f84c33_4f1521f8",
+    "semanal_domingo": "sem_v3_2027-01-02_fc8399e698b0",
     "balneabilidade": "b25_2026-12-29_5bfcc30b73bd",
     "mudanca_estacao": "est_v1_none",
     "notas_tecnicas_inmet": "nt_v2_ee0c49f96a_2026-12-30",
@@ -82,11 +82,11 @@
       "download_filename": "SENSACAO_TERMICA_AMANHA_02_01_2027.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "O sábado 02/01/2027 será marcado por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 33ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 30ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 28ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 24ºC nas primeiras horas e máxima de 33ºC por volta das 12:00h BRT, com umidade relativa do ar entre 65% e 100% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "O sábado 02/01/2027 será marcado por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 33ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 30ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 28ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 24ºC nas primeiras horas e máxima de 33ºC por volta das 12:00h BRT, com umidade relativa do ar entre 66% e 100% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 828315,
+      "tamanho_bytes": 826572,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 137742
+      "thumb_bytes": 137762
     },
     {
       "id": "sensacao_termica",
@@ -118,9 +118,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 20,2 km/h e maior rajada de 27,7 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 479733,
+      "tamanho_bytes": 481856,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57098
+      "thumb_bytes": 57118
     },
     {
       "id": "acumulados_24h",
@@ -135,9 +135,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2150157,
+      "tamanho_bytes": 2149563,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89848
+      "thumb_bytes": 89840
     },
     {
       "id": "carta_sinotica_01",
@@ -201,11 +201,11 @@
       "download_filename": "PANORAMA_SEMANAL_02_01_2027.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "Domingo 03/01 (23°C a 30°C): Muitas nuvens e nebulosidade variável; chuva fraca entre a manhã e a noite (1,5 mm · 50%). Ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Segunda-feira 04/01 (22°C a 30°C): Muitas nuvens e nebulosidade variável; tempo firme e sem previsão de chuva (0,0 mm · 10%). Ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Terça-feira 05/01 (22°C a 30°C): Poucas nuvens · Rajadas até 41 km/h; chuva fraca entre a tarde e a noite (1,3 mm · 31%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h. | Quarta-feira 06/01 (24°C a 31°C): Sol entre nuvens e aquecimento diurno; chuva fraca (chance de pancadas pontuais e trovoadas) entre a tarde e a noite (5,7 mm · 82%). Ventos fracos, com rajadas moderadas de até 36 km/h. | Quinta-feira 07/01 (23°C a 31°C): Céu nublado a parcialmente nublado; chuva fraca a moderada entre a tarde e a noite (10,3 mm · 80%). Ventos fracos, com rajadas moderadas de até 37 km/h. | Sexta-feira 08/01 (22°C a 29°C): Sol entre nuvens e aquecimento diurno; chuva fraca entre a madrugada e a tarde (9,1 mm · 81%). Ventos fracos a moderados, com rajadas de até 23 km/h.",
+      "texto_resumo": "Domingo 03/01 (23°C a 30°C): Muitas nuvens e nebulosidade variável; chuva fraca entre a manhã e a noite (1,5 mm · 50%). Ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Segunda-feira 04/01 (22°C a 30°C): Muitas nuvens e nebulosidade variável; tempo firme e sem previsão de chuva (0,0 mm · 10%). Ventos fracos, com rajadas moderadas a fortes de até 42 km/h. | Terça-feira 05/01 (22°C a 30°C): Poucas nuvens · Rajadas até 41 km/h; chuva fraca entre a tarde e a noite (1,3 mm · 31%). Ventos fracos, com rajadas moderadas a fortes de até 41 km/h. | Quarta-feira 06/01 (24°C a 31°C): Sol entre nuvens e aquecimento diurno; chuva fraca (chance de pancadas pontuais e trovoadas) entre a tarde e a noite (5,7 mm · 82%). Ventos fracos, com rajadas moderadas de até 36 km/h. | Quinta-feira 07/01 (23°C a 31°C): Céu nublado a parcialmente nublado; chuva fraca a moderada entre a tarde e a noite (10,3 mm · 80%). Ventos fracos, com rajadas moderadas de até 38 km/h. | Sexta-feira 08/01 (22°C a 29°C): Sol entre nuvens e aquecimento diurno; chuva fraca entre a madrugada e a tarde (9,1 mm · 81%). Ventos fracos a moderados, com rajadas de até 23 km/h.",
       "arquivo_rel": "img/imagens_diarias/semanal_story.png",
-      "tamanho_bytes": 952159,
+      "tamanho_bytes": 953825,
       "thumb_rel": "img/imagens_diarias/thumbs/semanal_story.webp",
-      "thumb_bytes": 149636
+      "thumb_bytes": 149592
     },
     {
       "id": "post_sinotica_01",
@@ -235,11 +235,11 @@
       "download_filename": "CARROSSEL_02_TERMODINAMICA_02_01_2027.png",
       "largura": 3375,
       "altura": 4219,
-      "texto_resumo": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 55 a 60, CAPE 750 a 1000 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 42 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) projeta chuva de 1 a 10 mm no curto prazo com elevações pontuais nos rios monitorados, enquanto os Alertas Oficiais de Tempestade do INMET sinalizam risco de pancadas convectivas localizadas e pontuais. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,01 m (Status: Vigilância, ocupação de calha em 36% e ampla margem de segurança de 1,83 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
+      "texto_resumo": "O forte aquecimento diabático pré-frontal aliado à alta disponibilidade de umidade e expressiva Energia Potencial Convectiva Disponível (PWAT VIME 55 a 60, CAPE 750 a 1000 — analisados de 24h a 174h) sustenta nuvens de grande desenvolvimento vertical (Cumulonimbus - Cb), com risco de descargas elétricas atmosféricas (raios) e rajadas de vento convectivas (até 42 km/h na orla marítima). Os mapas probabilísticos do CPTEC/INPE apontam Tempestades para Chuva Intensa e Tempestades para Tempo Severo nas próximas 24h. O Boletim Hidrometeorológico Oficial da Sala de Situação do INEA (Alerta de Cheias) para a Região Hidrográfica RH-VIII (Macaé e Rio das Ostras) projeta chuva de 1 a 10 mm no curto prazo com elevações pontuais nos rios monitorados, enquanto os Alertas Oficiais de Tempestade do INMET sinalizam risco de pancadas convectivas localizadas e pontuais. No monitoramento hidrometeorológico, a Bacia Hidrográfica do Rio Jundiá opera em regime fluviométrico de estabilidade, com a estação telemétrica municipal (INEA 2241036) registrando cota de 1,02 m (Status: Vigilância, ocupação de calha em 36% e ampla margem de segurança de 1,82 m abaixo da cota de transbordo de 2,84 m), garantindo escoamento pluvial pleno nos canais urbanos.",
       "arquivo_rel": "img/imagens_diarias/post_termodinamica_02.png",
-      "tamanho_bytes": 779509,
+      "tamanho_bytes": 777923,
       "thumb_rel": "img/imagens_diarias/thumbs/post_termodinamica_02.webp",
-      "thumb_bytes": 141178
+      "thumb_bytes": 141226
     },
     {
       "id": "post_modelagem_03",
