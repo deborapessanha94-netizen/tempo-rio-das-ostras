@@ -11,21 +11,21 @@
     "uf": "RJ",
     "regiao": "Sudeste"
   },
-  "data_referencia_iso": "2027-01-01",
-  "data_referencia_br": "01/01/2027",
+  "data_referencia_iso": "2027-01-02",
+  "data_referencia_br": "02/01/2027",
   "janela_operacional": {
     "min_date": "2009-01-01",
-    "ultima_consolidada_iso": "2027-01-01",
-    "ultima_consolidada_br": "01/01/2027",
+    "ultima_consolidada_iso": "2027-01-02",
+    "ultima_consolidada_br": "02/01/2027",
     "previsao_ate_iso": "2027-01-05",
     "previsao_ate_br": "05/01/2027",
-    "resolvido_em_utc": "2027-01-02T02:01:00.285Z",
+    "resolvido_em_utc": "2027-01-02T03:00:18.419Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2027-01-02T02:24:50Z",
-  "atualizado_em_brt": "01/01/2027 23:24 BRT",
-  "ultima_coleta_sucesso_utc": "2027-01-02T02:24:50Z",
-  "idade_horas": 0.4,
+  "atualizado_em_utc": "2027-01-02T03:02:07Z",
+  "atualizado_em_brt": "02/01/2027 00:02 BRT",
+  "ultima_coleta_sucesso_utc": "2027-01-02T03:02:07Z",
+  "idade_horas": 0.0,
   "status_coleta": "ok",
   "desatualizado": false,
   "rota_usada": "direto",
@@ -41,49 +41,31 @@
     "geoses": 0.19
   },
   "hoje": {
-    "data_iso": "2027-01-01",
-    "data_br": "01/01/2027",
-    "ehf": 0.13,
-    "ratio_ehf99": 0.022,
-    "ehi_sig": 0.08,
-    "ehi_accl": 1.55,
+    "data_iso": "2027-01-02",
+    "data_br": "02/01/2027",
+    "ehf": 0.0,
+    "ratio_ehf99": 0.0,
+    "ehi_sig": -1.28,
+    "ehi_accl": 0.09,
     "severidade_codigo": "Normal",
     "severidade_label": "Sem excesso",
     "severidade_cor": "#D6EDC4",
     "severidade_ordem": 0,
-    "tmin_c": 24.5,
-    "tmean_c": 28.75,
-    "tmax_c": 33.0,
+    "tmin_c": 24.4,
+    "tmean_c": 27.35,
+    "tmax_c": 30.3,
     "regime": "operacional",
     "eh_hoje_painel": true,
     "eh_previsao": true
   },
   "proximos_dias": [
     {
-      "data_iso": "2027-01-01",
-      "data_br": "01/01/2027",
-      "ehf": 0.13,
-      "ratio_ehf99": 0.022,
-      "ehi_sig": 0.08,
-      "ehi_accl": 1.55,
-      "severidade_codigo": "Normal",
-      "severidade_label": "Sem excesso",
-      "severidade_cor": "#D6EDC4",
-      "severidade_ordem": 0,
-      "tmin_c": 24.5,
-      "tmean_c": 28.75,
-      "tmax_c": 33.0,
-      "regime": "operacional",
-      "eh_hoje_painel": true,
-      "eh_previsao": true
-    },
-    {
       "data_iso": "2027-01-02",
       "data_br": "02/01/2027",
       "ehf": 0.0,
       "ratio_ehf99": 0.0,
-      "ehi_sig": null,
-      "ehi_accl": null,
+      "ehi_sig": -1.28,
+      "ehi_accl": 0.09,
       "severidade_codigo": "Normal",
       "severidade_label": "Sem excesso",
       "severidade_cor": "#D6EDC4",
@@ -92,7 +74,7 @@
       "tmean_c": 27.35,
       "tmax_c": 30.3,
       "regime": "operacional",
-      "eh_hoje_painel": false,
+      "eh_hoje_painel": true,
       "eh_previsao": true
     },
     {
@@ -148,27 +130,27 @@
       "regime": "operacional",
       "eh_hoje_painel": false,
       "eh_previsao": true
-    }
-  ],
-  "observados_recentes": [
+    },
     {
-      "data_iso": "2026-12-27",
-      "data_br": "27/12/2026",
-      "ehf": 2.47,
-      "ratio_ehf99": 0.426,
-      "ehi_sig": 0.83,
-      "ehi_accl": 2.96,
+      "data_iso": "2027-01-06",
+      "data_br": "06/01/2027",
+      "ehf": 0.0,
+      "ratio_ehf99": 0.0,
+      "ehi_sig": null,
+      "ehi_accl": null,
       "severidade_codigo": "Normal",
       "severidade_label": "Sem excesso",
       "severidade_cor": "#D6EDC4",
       "severidade_ordem": 0,
-      "tmin_c": 23.3,
-      "tmean_c": 30.35,
-      "tmax_c": 37.4,
+      "tmin_c": null,
+      "tmean_c": null,
+      "tmax_c": null,
       "regime": "operacional",
       "eh_hoje_painel": false,
-      "eh_previsao": false
-    },
+      "eh_previsao": true
+    }
+  ],
+  "observados_recentes": [
     {
       "data_iso": "2026-12-28",
       "data_br": "28/12/2026",
@@ -240,6 +222,24 @@
       "regime": "operacional",
       "eh_hoje_painel": false,
       "eh_previsao": false
+    },
+    {
+      "data_iso": "2027-01-01",
+      "data_br": "01/01/2027",
+      "ehf": 0.13,
+      "ratio_ehf99": 0.022,
+      "ehi_sig": 0.08,
+      "ehi_accl": 1.55,
+      "severidade_codigo": "Normal",
+      "severidade_label": "Sem excesso",
+      "severidade_cor": "#D6EDC4",
+      "severidade_ordem": 0,
+      "tmin_c": 24.5,
+      "tmean_c": 28.75,
+      "tmax_c": 33.0,
+      "regime": "operacional",
+      "eh_hoje_painel": false,
+      "eh_previsao": false
     }
   ],
   "outros_modos_painel": {
@@ -288,9 +288,9 @@
   ],
   "cruzamento_portal": {
     "disponivel": true,
-    "sensacao_termica_hoje_max_c": 38.4,
-    "sensacao_termica_prox_max_c": 38.4,
-    "cor_nivel_hoje": "Calor 2 — Atenção Térmica",
+    "sensacao_termica_hoje_max_c": 33.1,
+    "sensacao_termica_prox_max_c": 36.6,
+    "cor_nivel_hoje": "Calor 1 — Normalidade",
     "avisos_onda_calor_inmet": [],
     "estacoes_locais_apoio": {
       "dias_observados_base": 30,
@@ -299,7 +299,7 @@
       "tmax_3d_media_c": 30.3
     },
     "explicacao_ehf_vs_sensacao": "A sensação térmica (IC) mede o desconforto instantâneo de calor + umidade no pico da tarde; já o EHF do Ministério da Saúde mede o estresse térmico acumulado em janelas de 3 dias (incluindo noites quentes) comparado ao extremo histórico do próprio município e aos últimos 30 dias.",
-    "texto": "Hoje a sensação térmica/IC local chega a 38°C (Calor 2 — Atenção Térmica) pelo abafamento no pico da tarde, enquanto o EHF oficial segue em 'Sem excesso' — pois o EHF avalia a persistência de 3 dias de temperatura média acima do extremo histórico de Rio das Ostras (28.8°C), não apenas o pico horário. Nos próximos dias, o EHF volta a ficar positivo em 01/01/2027 (EHF 0.13, ainda na faixa 'Sem excesso' na régua EHF99), acompanhando a subida da temperatura média. Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
+    "texto": "Sensação térmica prevista de até 33°C (Calor 1 — Normalidade) em sintonia com o EHF oficial (Sem excesso). Para os próximos dias da janela operacional (ECMWF), o painel mantém nível 'Sem excesso' em Rio das Ostras. Sem aviso ativo de onda de calor do INMET para Rio das Ostras no momento."
   },
   "orientacoes_saude": [
     "Beba água com frequência ao longo do dia, mesmo sem sentir sede.",
@@ -319,8 +319,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2027-01-02T02:24:50Z",
-    "ultima_verificacao_brt": "01/01/2027 23:24 BRT",
+    "ultima_verificacao_utc": "2027-01-02T03:02:07Z",
+    "ultima_verificacao_brt": "02/01/2027 00:02 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,

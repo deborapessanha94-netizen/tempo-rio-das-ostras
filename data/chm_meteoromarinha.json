@@ -14,21 +14,21 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2027-01-02T02:50:34Z",
-  "atualizado_em_brt": "01/01/2027 23:50 BRT",
+  "atualizado_em_utc": "2027-01-02T03:11:46Z",
+  "atualizado_em_brt": "02/01/2027 00:11 BRT",
   "emissao_utc": "2027-01-02T01:07:00Z",
   "emissao_brt": "01/01/2027 22:07 BRT",
   "validade_24h_inicio_utc": "2027-01-02T12:00:00Z",
   "validade_24h_fim_utc": "2027-01-03T12:00:00Z",
   "validade_24h_inicio_brt": "02/01/2027 09:00 BRT",
   "validade_24h_fim_brt": "03/01/2027 09:00 BRT",
-  "idade_horas": 1.7,
+  "idade_horas": 2.1,
   "vencido": false,
   "desatualizado": false,
   "boletim_atual": {
     "emissao_utc": "2027-01-02T01:07:00Z",
     "emissao_brt": "01/01/2027 22:07 BRT",
-    "idade_horas": 1.7,
+    "idade_horas": 2.1,
     "validade_24h": {
       "codigo_utc": "021200Z até 031200Z",
       "inicio_utc": "2027-01-02T12:00:00Z",
@@ -305,14 +305,14 @@
     "rotulo": "Divergência / Atenção no mar (prioridade ao CHM)",
     "referencias": {
       "avisos_delta_ativos": 0,
-      "open_meteo_onda_24h_min_m": 0.82,
-      "open_meteo_onda_24h_max_m": 1.04,
+      "open_meteo_onda_24h_min_m": 0.64,
+      "open_meteo_onda_24h_max_m": 0.76,
       "boletim_vento_max_kmh": null,
       "boletim_rajada_max_kmh": null
     },
     "divergencias": [
-      "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 2.0 m × Open-Meteo Marine 0.8–1.0 m)."
+      "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 2.0 m × Open-Meteo Marine 0.6–0.8 m)."
     ],
-    "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 2.0 m × Open-Meteo Marine 0.8–1.0 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
+    "resumo": "Ondas 24h: CHM indica mar mais agitado (CHM Área Delta até 2.0 m × Open-Meteo Marine 0.6–0.8 m). Para navegação e pesca na Área Delta, dê peso prioritário ao boletim oficial da Marinha (CHM)."
   }
 }

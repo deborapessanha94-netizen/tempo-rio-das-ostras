@@ -3,27 +3,27 @@
   "fonte": "INMET — Notas Técnicas e Informativos Oficiais (portal.inmet.gov.br)",
   "portal_url": "https://portal.inmet.gov.br/notasTecnicas",
   "portal_informativos_url": "https://portal.inmet.gov.br/informativos",
-  "atualizado_em_utc": "2027-01-02T02:49:57Z",
-  "atualizado_em_brt": "01/01/2027 23:49 BRT",
-  "ultima_coleta_sucesso_utc": "2027-01-02T02:49:57Z",
+  "atualizado_em_utc": "2027-01-02T03:01:28Z",
+  "atualizado_em_brt": "02/01/2027 00:01 BRT",
+  "ultima_coleta_sucesso_utc": "2027-01-02T03:01:28Z",
   "ultima_publicacao_utc": "2026-12-30T18:39:17Z",
   "idade_horas": 0.0,
-  "status_coleta": "partial_cache",
-  "desatualizado": true,
-  "rota_usada": "proxy",
-  "erro_coleta": "Falha ao acessar https://portal.inmet.gov.br/informativos: HTTP Error 500: Internal Server Error",
+  "status_coleta": "ok",
+  "desatualizado": false,
+  "rota_usada": "direto",
+  "erro_coleta": null,
   "status_fontes_editorial": {
     "notas_tecnicas": {
       "status": "ok",
-      "rota": "proxy",
+      "rota": "direto",
       "erro": null,
       "total_ano_atual_portal": 0,
       "total_coletados": 12
     },
     "informativos": {
-      "status": "degraded_cache",
-      "rota": null,
-      "erro": "Falha ao acessar https://portal.inmet.gov.br/informativos: HTTP Error 500: Internal Server Error",
+      "status": "ok",
+      "rota": "direto",
+      "erro": null,
       "total_ano_atual_portal": 0,
       "total_coletados": 6
     }
