@@ -1,16 +1,21 @@
 [
   {
-    "id": 56954,
+    "id": 56958,
     "descricao": "Tempestade",
     "severidade": "Perigo Potencial",
     "cor_nome": "Amarelo",
     "cor_badge": "Alerta Amarelo • Perigo Potencial",
     "cor_hex": "#EAB308",
+    "cor_inmet": "#EAB308",
     "eh_direto_ostras": false,
-    "inicio": "2027-01-03 00:00",
-    "fim": "2027-01-03 23:59",
-    "inicio_formatado": "03/01/2027 às 00:00",
-    "fim_formatado": "03/01/2027 às 23:59",
+    "inicio": "2027-01-02 09:00",
+    "fim": "2027-01-02 23:59",
+    "inicio_formatado": "02/01/2027 às 09:00h",
+    "fim_formatado": "02/01/2027 às 23:59h",
+    "data_inicio": "2027-01-02",
+    "hora_inicio": "09:00",
+    "data_fim": "2027-01-02",
+    "hora_fim": "23:59",
     "riscos": [
       "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     ],
@@ -19,6 +24,60 @@
       "Evite usar aparelhos eletrônicos ligados à tomada. ",
       "Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193)."
     ],
-    "estados": "Goiás,Minas Gerais,Paraná,Tocantins,São Paulo,Mato Grosso,Mato Grosso do Sul,Maranhão,Bahia,Rio de Janeiro,Piauí,Distrito Federal"
+    "estados": "Goiás,Minas Gerais,Ceará,Bahia,Paraná,Santa Catarina,Pará,Tocantins,Maranhão,Rio Grande do Norte,Piauí,São Paulo,Pernambuco,Alagoas,Paraíba,Mato Grosso do Sul,Rio Grande do Sul,Mato Grosso,Rio de Janeiro,Sergipe"
+  },
+  {
+    "id": 56962,
+    "descricao": "Tempestade",
+    "severidade": "Perigo Potencial",
+    "cor_nome": "Amarelo",
+    "cor_badge": "Alerta Amarelo • Perigo Potencial",
+    "cor_hex": "#EAB308",
+    "cor_inmet": "#EAB308",
+    "eh_direto_ostras": false,
+    "inicio": "2027-01-03 00:00",
+    "fim": "2027-01-03 23:59",
+    "inicio_formatado": "03/01/2027 às 00:00h",
+    "fim_formatado": "03/01/2027 às 23:59h",
+    "data_inicio": "2027-01-03",
+    "hora_inicio": "00:00",
+    "data_fim": "2027-01-03",
+    "hora_fim": "23:59",
+    "riscos": [
+      "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    ],
+    "instrucoes": [
+      "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). ",
+      "Evite usar aparelhos eletrônicos ligados à tomada. ",
+      "Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193)."
+    ],
+    "estados": "Goiás,Minas Gerais,Paraná,Santa Catarina,Tocantins,São Paulo,Mato Grosso,Mato Grosso do Sul,Rio Grande do Sul,Maranhão,Piauí,Bahia,Rio de Janeiro,Distrito Federal,Pará"
+  },
+  {
+    "id": 56965,
+    "descricao": "Tempestade",
+    "severidade": "Perigo Potencial",
+    "cor_nome": "Amarelo",
+    "cor_badge": "Alerta Amarelo • Perigo Potencial",
+    "cor_hex": "#EAB308",
+    "cor_inmet": "#EAB308",
+    "eh_direto_ostras": false,
+    "inicio": "2027-01-04 00:00",
+    "fim": "2027-01-05 23:59",
+    "inicio_formatado": "04/01/2027 às 00:00h",
+    "fim_formatado": "05/01/2027 às 23:59h",
+    "data_inicio": "2027-01-04",
+    "hora_inicio": "00:00",
+    "data_fim": "2027-01-05",
+    "hora_fim": "23:59",
+    "riscos": [
+      "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    ],
+    "instrucoes": [
+      "Em caso de rajadas de vento: (não se abrigue debaixo de árvores, pois há leve risco de queda e descargas elétricas e não estacione veículos próximos a torres de transmissão e placas de propaganda). ",
+      "Evite usar aparelhos eletrônicos ligados à tomada. ",
+      "Obtenha mais informações junto à Defesa Civil (telefone 199) e ao Corpo de Bombeiros (telefone 193)."
+    ],
+    "estados": "Goiás,Minas Gerais,Paraná,Santa Catarina,Pará,Tocantins,Maranhão,Rio Grande do Sul,São Paulo,Piauí,Mato Grosso do Sul,Bahia,Rio de Janeiro,Distrito Federal"
   }
 ]

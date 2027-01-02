@@ -30,11 +30,11 @@
       "resultado": "ok"
     }
   ],
-  "atualizado_em_utc": "2027-01-02T11:44:35Z",
-  "atualizado_em_brt": "02/01/2027 08:44 BRT",
+  "atualizado_em_utc": "2027-01-02T15:33:11Z",
+  "atualizado_em_brt": "02/01/2027 12:33 BRT",
   "emissao_utc": "2027-01-02T09:58:00Z",
   "emissao_brt": "02/01/2027 06:58 BRT",
-  "idade_horas": 1.8,
+  "idade_horas": 5.6,
   "horizonte": {
     "inicio_utc": "2027-01-02T03:00:00Z",
     "fim_utc": "2027-01-06T21:00:00Z",
@@ -90,22 +90,8 @@
     "24h": {
       "horizonte_h": 24,
       "passos_considerados": 5,
-      "onda_min_m": 1.1,
+      "onda_min_m": 1.2,
       "onda_max_m": 1.6,
-      "onda_direcao_predominante": "SE",
-      "vento_max_nos": 12.0,
-      "vento_max_kmh": 22.2,
-      "vento_beaufort_max": 4,
-      "vento_direcao_predominante": "E",
-      "rajada_max_nos": 22.0,
-      "rajada_max_kmh": 40.7,
-      "visibilidade_min_km": 3.1
-    },
-    "48h": {
-      "horizonte_h": 48,
-      "passos_considerados": 9,
-      "onda_min_m": 1.1,
-      "onda_max_m": 2.0,
       "onda_direcao_predominante": "SE",
       "vento_max_nos": 14.0,
       "vento_max_kmh": 25.9,
@@ -115,10 +101,10 @@
       "rajada_max_kmh": 46.3,
       "visibilidade_min_km": 3.1
     },
-    "72h": {
-      "horizonte_h": 72,
-      "passos_considerados": 13,
-      "onda_min_m": 1.1,
+    "48h": {
+      "horizonte_h": 48,
+      "passos_considerados": 9,
+      "onda_min_m": 1.2,
       "onda_max_m": 2.0,
       "onda_direcao_predominante": "SE",
       "vento_max_nos": 15.0,
@@ -127,6 +113,20 @@
       "vento_direcao_predominante": "E",
       "rajada_max_nos": 25.0,
       "rajada_max_kmh": 46.3,
+      "visibilidade_min_km": 3.1
+    },
+    "72h": {
+      "horizonte_h": 72,
+      "passos_considerados": 13,
+      "onda_min_m": 1.2,
+      "onda_max_m": 2.0,
+      "onda_direcao_predominante": "SE",
+      "vento_max_nos": 18.0,
+      "vento_max_kmh": 33.3,
+      "vento_beaufort_max": 5,
+      "vento_direcao_predominante": "E",
+      "rajada_max_nos": 28.0,
+      "rajada_max_kmh": 51.9,
       "visibilidade_min_km": 3.1
     }
   },
