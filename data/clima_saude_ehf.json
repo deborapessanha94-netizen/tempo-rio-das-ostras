@@ -22,14 +22,14 @@
     "resolvido_em_utc": "2027-01-02T03:00:18.419Z",
     "frequencia_atualizacao": "Diária (consolidada após 04h BRT; previsão de hoje + até 4 dias via ECMWF IFS)"
   },
-  "atualizado_em_utc": "2027-01-02T03:02:07Z",
-  "atualizado_em_brt": "02/01/2027 00:02 BRT",
+  "atualizado_em_utc": "2027-01-02T11:34:59Z",
+  "atualizado_em_brt": "02/01/2027 08:34 BRT",
   "ultima_coleta_sucesso_utc": "2027-01-02T03:02:07Z",
-  "idade_horas": 0.0,
-  "status_coleta": "ok",
-  "desatualizado": false,
+  "idade_horas": 8.5,
+  "status_coleta": "degraded_cache",
+  "desatualizado": true,
   "rota_usada": "direto",
-  "erro_coleta": null,
+  "erro_coleta": "Falha ao coletar https://clima.saude.gov.br/rj/rio-das-ostras?modo=ehf: HTTP Error 403: Forbidden",
   "nivel_alto_ativo": false,
   "nivel_elevado_ativo": false,
   "limiares_municipio": {
@@ -319,8 +319,8 @@
       "uf": "RJ",
       "regiao_saude": "Baixada Litorânea"
     },
-    "ultima_verificacao_utc": "2027-01-02T03:02:07Z",
-    "ultima_verificacao_brt": "02/01/2027 00:02 BRT",
+    "ultima_verificacao_utc": "2027-01-02T11:34:59Z",
+    "ultima_verificacao_brt": "02/01/2027 08:34 BRT",
     "disponivel": false,
     "status_coleta": "online_pending_parser",
     "desatualizado": true,
@@ -336,12 +336,12 @@
   },
   "status_fontes": {
     "ses_rj": "online_pending_parser",
-    "nacional_ehf": "ok"
+    "nacional_ehf": "degraded_cache"
   },
   "comparativo_fontes": {
-    "fonte_ativa_principal": "nacional_ehf_contingencia",
+    "fonte_ativa_principal": "nenhuma_atualizada",
     "ambas_disponiveis": false,
     "divergem": false,
-    "resumo": "Painel estadual SES-RJ indisponível na origem no momento; a referência oficial ativa de saúde é o EHF nacional do Ministério da Saúde ('Sem excesso' hoje)."
+    "resumo": "As duas fontes oficiais de excesso de calor (SES-RJ e Ministério da Saúde) estão indisponíveis ou desatualizadas nesta coleta; consulte a sensação térmica e os avisos do INMET enquanto a sincronização se normaliza."
   }
 }
