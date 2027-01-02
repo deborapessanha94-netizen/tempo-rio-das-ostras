@@ -5,17 +5,17 @@
   "turno_titulo": "Edição Noite (18:00) · Amanhã",
   "horario_programado": "18:00",
   "proxima_atualizacao_label": "Amanhã às 06:00 BRT (Edição de Hoje)",
-  "atualizado_em_brt": "01/01/2027 às 22:37 BRT",
-  "atualizado_em_utc": "2027-01-02T01:37:02Z",
-  "boletim_emissao": "01/01/2027 às 22:28h",
+  "atualizado_em_brt": "01/01/2027 às 22:42 BRT",
+  "atualizado_em_utc": "2027-01-02T01:42:25Z",
+  "boletim_emissao": "01/01/2027 às 18:34h",
   "data_alvo_iso": "2027-01-02",
   "data_alvo_br": "02/01/2027",
   "dia_semana": "Sábado",
   "formato_padrao": "Stories 6K (3375×6000 · 9:16) · Posts 4:5 (3375×4219) · Cartão Horizontal",
   "total_imagens": 26,
   "grupos_chaves": {
-    "diario_06_18": "dia_v6_2027-01-01_18h_INMET_2027010100.png_70ebaa06_chm7e9569_f84c33_4f1521f8",
-    "semanal_domingo": "sem_v3_2027-01-02_f3660646f97f",
+    "diario_06_18": "dia_v6_2027-01-01_18h_INMET_2027010100.png_70ebaa06_chm7e9569_f84c33_5be1e8fe",
+    "semanal_domingo": "sem_v3_2027-01-02_2f56f8838c16",
     "balneabilidade": "b25_2026-12-29_5bfcc30b73bd",
     "mudanca_estacao": "est_v1_none",
     "notas_tecnicas_inmet": "nt_v2_ee0c49f96a_2026-12-30",
@@ -82,11 +82,11 @@
       "download_filename": "SENSACAO_TERMICA_AMANHA_02_01_2027.png",
       "largura": 3375,
       "altura": 6000,
-      "texto_resumo": "O sábado 02/01/2027 será marcado por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 33ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 30ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 28ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 24ºC nas primeiras horas e máxima de 33ºC por volta das 12:00h BRT, com umidade relativa do ar entre 66% e 100% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
+      "texto_resumo": "O sábado 02/01/2027 será marcado por calor e abafamento em Rio das Ostras, com temperaturas elevadas e Índice de Calor (NOAA) de até 33ºC. As temperaturas variam entre mínima de 24ºC ao amanhecer e máxima de 30ºC ao longo da tarde. Na região rural, oscilam entre 22ºC e 28ºC. O Índice de Calor calculado pelo site (NOAA/Rothfusz, sombra e vento fraco) oscila entre mínima de 24ºC nas primeiras horas e máxima de 33ºC por volta das 12:00h BRT, com umidade relativa do ar entre 65% e 100% (ao sol direto pode ser maior). Recomendações: Evitar exercícios físicos ao ar livre entre 11:00h e 15:00h, umidificar o ambiente, consumir bastante água, utilizar protetor solar adequado e se proteger do sol sempre que possível.",
       "arquivo_rel": "img/imagens_diarias/sensacao_termica_amanha_story.png",
-      "tamanho_bytes": 826572,
+      "tamanho_bytes": 828315,
       "thumb_rel": "img/imagens_diarias/thumbs/sensacao_termica_amanha_story.webp",
-      "thumb_bytes": 137762
+      "thumb_bytes": 137742
     },
     {
       "id": "sensacao_termica",
@@ -118,9 +118,9 @@
       "altura": 6000,
       "texto_resumo": "Maior registro de vento do dia em IRIODA17 - Praia da Tartaruga: maior vento de 20,2 km/h e maior rajada de 27,7 km/h.",
       "arquivo_rel": "img/imagens_diarias/vento_forte_story.png",
-      "tamanho_bytes": 482767,
+      "tamanho_bytes": 479733,
       "thumb_rel": "img/imagens_diarias/thumbs/vento_forte_story.webp",
-      "thumb_bytes": 57150
+      "thumb_bytes": 57098
     },
     {
       "id": "acumulados_24h",
@@ -135,9 +135,9 @@
       "altura": 6000,
       "texto_resumo": "Acumulados de chuva nas últimas 24h em Rio das Ostras: média da rede de 0,0 mm e pico de 0,0 mm entre 7 pontos monitorados.",
       "arquivo_rel": "img/imagens_diarias/acumulados_24h_story.png",
-      "tamanho_bytes": 2149362,
+      "tamanho_bytes": 2150157,
       "thumb_rel": "img/imagens_diarias/thumbs/acumulados_24h_story.webp",
-      "thumb_bytes": 89838
+      "thumb_bytes": 89848
     },
     {
       "id": "carta_sinotica_01",
